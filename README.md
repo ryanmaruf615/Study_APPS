@@ -240,6 +240,16 @@ with the environment variable `FT_ENABLE_PAID_API=1` and a key — never by acci
 
 ---
 
+### Backup on GitHub (private)
+
+The project is stored in the **private** repository `github.com/ryanmaruf615/Study_APPS` (branch `main`).
+After changes, double-click **`scripts\upload-to-github.bat`** — it commits everything and pushes it (the GitHub
+sign-in is remembered). Not uploaded (see `.gitignore`): `node_modules/` (run `npm install` after cloning), `logs/`,
+the local chat settings and `slides_review/_render/`. Keep the repository private: it contains the textbooks and the
+professor's slides.
+
+---
+
 ## 4. Troubleshooting
 
 | Problem | Fix |
