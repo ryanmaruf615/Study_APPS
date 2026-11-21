@@ -25,5 +25,15 @@
   .nvec,.nhat{position:relative;display:inline-block;line-height:1;padding-top:.34em;margin-top:-.2em}
   .nvec::after{content:"";position:absolute;top:.02em;left:-.04em;right:-.12em;height:.36em;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 8'%3E%3Cpath d='M1 4H17M13 1L18 4L13 7' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat center/100% 100%;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 8'%3E%3Cpath d='M1 4H17M13 1L18 4L13 7' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat center/100% 100%}
   .nul{text-decoration:underline;text-underline-offset:.16em}
+  /* professor twists: full question + complete worked solution */
+  .solbox .tw-fq{background:#101b2e;border:1px solid #2f4a78;border-left:4px solid #7aa2f7;border-radius:9px;padding:9px 12px;margin:4px 0 8px;color:#dbe6f7;line-height:1.6}
+  .solbox .tw-fq b{color:#9cc0ff}
+  .solbox .tw-given{background:#151d29;border:1px solid #2c3a4f;border-radius:8px;padding:7px 11px;margin:0 0 6px;color:#cfd9e6;font-size:14px}
+  .solbox .tw-given b{color:#8fb4ff}
+  .solbox .tw-step{display:flex;align-items:baseline;gap:8px;margin:10px 0 2px;color:var(--gold);font-weight:600;font-size:14px}
+  .solbox .tw-n{flex:none;display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--gold);color:#1b1503;font:700 11px 'Spline Sans Mono',monospace}
+  .solbox .tw-note{margin:6px 0;padding:6px 10px;border-left:3px solid #8bd17c;background:#16201a;border-radius:6px;color:#cfe8c9;font-size:13.5px}
+  .solbox .tw-res{margin:10px 0 2px;padding:8px 12px;border-radius:9px;background:#0e1d1c;border:1px solid #23504a;border-left:4px solid #4fd1c5;color:#bff5ec;font-size:14.5px}
+  .solbox .tw-res b{color:#4fd1c5}
   @media print{nav.tabs{display:none}.panel{display:block!important}.solbox{display:block!important}}
 </style>

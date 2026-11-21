@@ -1,0 +1,291 @@
+"""Full worked solutions for the "Professor twists" of New Exercises 1–5.
+
+Each twist gets: the full twisted question, Given / Find, numbered steps (slide formula → substitution) and the result.
+The script replaces the content of every <div class="solbox"> in the twists tab of tools/new_exercises/new_exercise*.html
+(in on-page order) — run it, then  python tools/build_new_exercises.py  to rebuild the pages.
+Line markers:  "Q:" full question · "G:" given/find · "#" step title · "=" equation line · "R:" result · "N:" note
+"""
+import re
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent
+
+T = {
+'new_exercise1_vector_calculus.html': [
+ ["Q: Given the vector field F = y e<sub>x</sub> + x e<sub>y</sub> (F<sub>z</sub> = 0). Calculate div F and curl F and decide: is F a source field, a swirl (vortex) field, both or neither?",
+  "G: <b>Given:</b> F<sub>x</sub> = y, F<sub>y</sub> = x, F<sub>z</sub> = 0. <b>Find:</b> ∇•F, ∇×F, type of field.",
+  "# Divergence (slide 1.55: ∇•F = ∂F<sub>x</sub>/∂x + ∂F<sub>y</sub>/∂y + ∂F<sub>z</sub>/∂z)",
+  "= ∇•F = ∂(y)/∂x + ∂(x)/∂y + ∂(0)/∂z = 0 + 0 + 0 = 0",
+  "# Curl (slide 1.55, determinant form)",
+  "= ∇×F = (∂F<sub>z</sub>/∂y − ∂F<sub>y</sub>/∂z) e<sub>x</sub> + (∂F<sub>x</sub>/∂z − ∂F<sub>z</sub>/∂x) e<sub>y</sub> + (∂F<sub>y</sub>/∂x − ∂F<sub>x</sub>/∂y) e<sub>z</sub>",
+  "= = (0 − 0) e<sub>x</sub> + (0 − 0) e<sub>y</sub> + (1 − 1) e<sub>z</sub> = 0",
+  "# Interpretation",
+  "= div F = 0 ⇒ no sources · curl F = 0 ⇒ no swirl",
+  "R: ∇•F = 0, ∇×F = 0 ⇒ <b>neither</b> a source nor a swirl field. (F = grad(xy) — a gradient field has no curl.)"],
+ ["Q: For the scalar field φ = r² = x² + y² + z², calculate the gradient grad φ and then the divergence of this gradient, div(grad φ).",
+  "G: <b>Given:</b> φ = x² + y² + z². <b>Find:</b> ∇φ and ∇•(∇φ).",
+  "# Gradient (slide 1.55: ∇φ = (∂φ/∂x, ∂φ/∂y, ∂φ/∂z))",
+  "= ∇φ = (2x, 2y, 2z) = 2 r  (r = position vector)",
+  "# Divergence of the gradient",
+  "= ∇•(∇φ) = ∂(2x)/∂x + ∂(2y)/∂y + ∂(2z)/∂z = 2 + 2 + 2 = 6",
+  "N: ∇•(∇φ) = Δφ is the Laplace operator of slide 2.3 (wave equation) — the result is a scalar.",
+  "R: grad(r²) = 2 r = (2x, 2y, 2z); div grad(r²) = Δ(r²) = 6."],
+ ["Q: Verify the identity div(curl F) = 0 for the vector field F = yz e<sub>x</sub> + 0 e<sub>y</sub> + x² e<sub>z</sub>: first calculate curl F, then its divergence.",
+  "G: <b>Given:</b> F<sub>x</sub> = yz, F<sub>y</sub> = 0, F<sub>z</sub> = x². <b>Find:</b> ∇×F and ∇•(∇×F).",
+  "# Curl (slide 1.55)",
+  "= x-component: ∂F<sub>z</sub>/∂y − ∂F<sub>y</sub>/∂z = ∂(x²)/∂y − 0 = 0",
+  "= y-component: ∂F<sub>x</sub>/∂z − ∂F<sub>z</sub>/∂x = ∂(yz)/∂z − ∂(x²)/∂x = y − 2x",
+  "= z-component: ∂F<sub>y</sub>/∂x − ∂F<sub>x</sub>/∂y = 0 − ∂(yz)/∂y = −z",
+  "= ∇×F = (0, y − 2x, −z)",
+  "# Divergence of the curl",
+  "= ∇•(∇×F) = ∂(0)/∂x + ∂(y − 2x)/∂y + ∂(−z)/∂z = 0 + 1 − 1 = 0 ✓",
+  "R: ∇×F = (0, y − 2x, −z) and ∇•(∇×F) = 0 — the identity holds."],
+ ["Q: Without calculating anything: which of the two expressions is a vector and which is a scalar — ∇•(∇φ) or ∇×(∇×F)? Give the reason.",
+  "G: <b>Given:</b> φ is a scalar field, F a vector field. <b>Find:</b> the type of each result.",
+  "# ∇•(∇φ) (slide 1.12: dot product → scalar)",
+  "= ∇φ is a vector; the dot product ∇• of a vector gives a scalar ⇒ ∇•(∇φ) is a <b>scalar</b> (the Laplacian Δφ)",
+  "# ∇×(∇×F) (slide 1.12: cross product → vector)",
+  "= ∇×F is a vector; the cross product ∇× of a vector gives a vector ⇒ ∇×(∇×F) is a <b>vector</b>",
+  "R: ∇•(∇φ) = scalar · ∇×(∇×F) = vector."],
+ ["Q: For the rotation field F = −y e<sub>x</sub> + x e<sub>y</sub> (the “rotation” example of the explorer) calculate div F and curl F.",
+  "G: <b>Given:</b> F<sub>x</sub> = −y, F<sub>y</sub> = x, F<sub>z</sub> = 0. <b>Find:</b> ∇•F, ∇×F.",
+  "# Divergence (slide 1.55)",
+  "= ∇•F = ∂(−y)/∂x + ∂(x)/∂y + 0 = 0",
+  "# Curl (slide 1.55)",
+  "= ∇×F = (0 − 0) e<sub>x</sub> + (0 − 0) e<sub>y</sub> + (∂x/∂x − ∂(−y)/∂y) e<sub>z</sub> = (1 + 1) e<sub>z</sub> = 2 e<sub>z</sub>",
+  "R: ∇•F = 0, ∇×F = (0, 0, 2) — a pure swirl field (no sources), like the field pictures of New Exercise 2.5 / 2.6."],
+],
+'new_exercise2_maxwell.html': [
+ ["Q: The charge Q is now spread evenly through the whole volume of a sphere of radius R (ρ = const) in a material with permittivity ε. Calculate the electric field E(r) inside the sphere (r &lt; R) and compare it with the value at the surface.",
+  "G: <b>Given:</b> total charge Q, radius R, ρ = Q / (4/3 πR³), permittivity ε. <b>Find:</b> E(r) for r &lt; R.",
+  "# Gauss’s law (slide 1.24): ∯ D•dS = Q<sub>enc</sub>, Gaussian sphere of radius r &lt; R",
+  "= by symmetry D = D(r) e<sub>r</sub> ⇒ ∯ D•dS = D(r)·4πr²",
+  "# Enclosed charge (slide 1.35: integrate ρ over the enclosed volume)",
+  "= Q<sub>enc</sub> = ρ·(4/3)πr³ = Q·r³/R³",
+  "# Solve for D and E (slide 1.31: D = εE)",
+  "= D(r)·4πr² = Q r³/R³ ⇒ D(r) = Q r/(4πR³) ⇒ E(r) = Q r/(4π ε R³)",
+  "# Check at the surface r = R",
+  "= E(R) = Q/(4π ε R²) = the outside (point-charge) value — the field is continuous",
+  "R: E(r) = Q r /(4π ε R³) e<sub>r</sub> for r &lt; R — it grows linearly from 0 at the centre to Q/(4π ε R²) at the surface."],
+ ["Q: Use numbers for the charged shell of 2.8: Q = 1 nC, R = 10 cm, and the surrounding material has ε<sub>r</sub> = 4. Calculate E just outside the shell. What would it be in vacuum, and what is E inside the shell?",
+  "G: <b>Given:</b> Q = 10⁻⁹ C, R = 0.1 m, ε<sub>r</sub> = 4, ε<sub>0</sub> = 8.8541·10⁻¹² As/Vm. <b>Find:</b> E(R⁺), E in vacuum, E inside.",
+  "# Gauss outside the shell (slides 1.24, 1.36): D·4πR² = Q, E = D/(ε<sub>0</sub>ε<sub>r</sub>) (slide 1.32)",
+  "= E = Q/(4π ε<sub>0</sub> ε<sub>r</sub> R²) = 10⁻⁹ / (4π·8.8541·10⁻¹²·4·0.1²)",
+  "= = 10⁻⁹ / 4.4506·10⁻¹² = 224.7 V/m",
+  "# Vacuum (ε<sub>r</sub> = 1)",
+  "= E = 4·224.7 = 898.8 V/m",
+  "# Inside the shell",
+  "= Gaussian sphere r &lt; R encloses no charge ⇒ D·4πr² = 0 ⇒ E = 0",
+  "R: E(R⁺) = 224.7 V/m in the material (898.8 V/m in vacuum); E = 0 inside."],
+ ["Q: Could the field E = x e<sub>x</sub> − y e<sub>y</sub> be an electrostatic field? Check its divergence and curl.",
+  "G: <b>Given:</b> E<sub>x</sub> = x, E<sub>y</sub> = −y, E<sub>z</sub> = 0. <b>Find:</b> ∇•E, ∇×E, decision.",
+  "# Divergence (slide 1.55)",
+  "= ∇•E = ∂x/∂x + ∂(−y)/∂y = 1 − 1 = 0 ⇒ ρ = ε ∇•E = 0 (no charge in this region)",
+  "# Curl (slide 1.55)",
+  "= ∇×E = (0 − 0, 0 − 0, ∂(−y)/∂x − ∂x/∂y) = (0, 0, 0)",
+  "# Electrostatics (slide 1.57): curl E = 0 is required",
+  "= curl E = 0 ✓",
+  "R: Yes — curl E = 0, so it can be an electrostatic field (in a charge-free region, because div E = 0)."],
+ ["Q: Copper (σ = 5.8·10⁷ S/m, ε ≈ ε<sub>0</sub>) carries a field at f = 1 MHz. In Ampère’s law curl H = σE + jωεE, which term dominates? Decide with slide 2.29.",
+  "G: <b>Given:</b> σ = 5.8·10⁷ S/m, ε = ε<sub>0</sub>, f = 10⁶ Hz. <b>Find:</b> σ/(ωε) and the dominant term.",
+  "# Displacement term (slide 2.23: curl H = σE + jωεE)",
+  "= ωε<sub>0</sub> = 2π·10⁶·8.8541·10⁻¹² = 5.56·10⁻⁵ S/m",
+  "# Ratio (slide 2.29)",
+  "= σ/(ωε) = 5.8·10⁷ / 5.56·10⁻⁵ = 1.04·10¹² ≫ 1",
+  "R: σ ≫ ωε ⇒ good conductor: curl H ≈ σE — the conduction current dominates, the displacement current is negligible."],
+ ["Q: A permanent magnet is pushed into a coil that is connected to a meter. Does a current flow while the magnet moves? And after it has stopped inside the coil?",
+  "G: <b>Given:</b> moving magnet ⇒ B through the coil changes in time. <b>Find:</b> induced voltage / current.",
+  "# Faraday (slides 1.47, 1.48)",
+  "= V = ∮ E•ds = −∬<sub>S</sub> ∂B/∂t • dS",
+  "# While the magnet moves",
+  "= the flux through the coil changes ⇒ ∂B/∂t ≠ 0 ⇒ V ≠ 0 ⇒ current flows",
+  "# After it stops",
+  "= B is constant ⇒ ∂B/∂t = 0 ⇒ V = 0 ⇒ no current (statement 6 of task 2.1)",
+  "R: Current only while the magnet moves; none when it is at rest — only a changing B induces a voltage."],
+],
+'new_exercise3_plane_waves.html': [
+ ["Q: Repeat task 3.1 for f = 100 MHz in a water-like medium with ε<sub>r</sub> = 81, μ<sub>r</sub> = 1: calculate the wavenumber k, the wavelength λ, the wave impedance Z and the phase velocity v<sub>p</sub>.",
+  "G: <b>Given:</b> f = 10⁸ Hz, ε<sub>r</sub> = 81, μ<sub>r</sub> = 1, c<sub>0</sub> = 2.998·10⁸ m/s, Z<sub>0</sub> = 376.73 Ω. <b>Find:</b> k, λ, Z, v<sub>p</sub>.",
+  "# Refractive index (slide 2.17)",
+  "= n = √(μ<sub>r</sub>ε<sub>r</sub>) = √81 = 9",
+  "# Wavelength and wavenumber (slides 2.14, 2.17)",
+  "= λ = λ<sub>0</sub>/n = c<sub>0</sub>/(f n) = 2.998·10⁸/(10⁸·9) = 0.333 m",
+  "= k = 2π/λ = 2π·10⁸·9/2.998·10⁸ = 18.86 rad/m",
+  "# Impedance (slide 2.15) and phase velocity (slide 2.17)",
+  "= Z = √(μ/ε) = Z<sub>0</sub>/n = 376.73/9 = 41.9 Ω",
+  "= v<sub>p</sub> = c<sub>0</sub>/n = 2.998·10⁸/9 = 3.33·10⁷ m/s",
+  "R: k = 18.86 rad/m, λ = 0.333 m, Z = 41.9 Ω, v<sub>p</sub> = 3.33·10⁷ m/s (f stays 100 MHz)."],
+ ["Q: In the same medium as task 3.2 (k = 46.86 rad/m, Z = 168.5 Ω) the magnetic field is now H = 2 e<sub>y</sub> cos(ωt − kz) A/m. Find the electric field E(z,t) and check the direction of propagation.",
+  "G: <b>Given:</b> H = 2 e<sup>−jkz</sup> e<sub>y</sub> (phasor), Z = √(μ/ε) = 168.5 Ω. <b>Find:</b> E.",
+  "# Ampère without sources (slide 2.4): curl H = jωεE",
+  "= ∇×H = (∂H<sub>z</sub>/∂y − ∂H<sub>y</sub>/∂z, …, …) = (−∂H<sub>y</sub>/∂z, 0, 0) = (2jk e<sup>−jkz</sup>, 0, 0)",
+  "# Solve for E",
+  "= E<sub>x</sub> = 2jk e<sup>−jkz</sup>/(jωε) = 2 (k/ωε) e<sup>−jkz</sup> = 2Z e<sup>−jkz</sup>, since k/(ωε) = ω√(με)/(ωε) = √(μ/ε) = Z (slide 2.15)",
+  "= E<sub>x</sub> = 2·168.5 = 337 V/m",
+  "# Direction check (slide 2.11): S = E × H",
+  "= e<sub>x</sub> × e<sub>y</sub> = +e<sub>z</sub> ✓ — propagation in +z as the phase (ωt − kz) says",
+  "R: E = +337 e<sub>x</sub> cos(ωt − kz) V/m."],
+ ["Q: Write the real (physical) field E(z,t) of the phasor E = E<sub>0</sub>(e<sub>x</sub> − j e<sub>y</sub>) e<sup>j(ωt − kz)</sup> and name the polarization.",
+  "G: <b>Given:</b> Jones vector (1, −j), time factor e<sup>jωt</sup>. <b>Find:</b> E(z,t) = Re{…} and the polarization.",
+  "# Write −j as a phase",
+  "= −j = e<sup>−jπ/2</sup>",
+  "# Real part of each component",
+  "= E<sub>x</sub> = Re{E<sub>0</sub> e<sup>j(ωt−kz)</sup>} = E<sub>0</sub> cos(ωt − kz)",
+  "= E<sub>y</sub> = Re{E<sub>0</sub> e<sup>j(ωt−kz−π/2)</sup>} = E<sub>0</sub> cos(ωt − kz − π/2) = E<sub>0</sub> sin(ωt − kz)",
+  "# Polarization from the Jones vector (slide 2.20)",
+  "= |e<sub>x</sub>| = |e<sub>y</sub>|, phase difference 90° ⇒ circular; (1, −j) ⇒ right-hand circular",
+  "R: E(z,t) = E<sub>0</sub>[cos(ωt − kz) e<sub>x</sub> + sin(ωt − kz) e<sub>y</sub>] — right-hand circular (named from the Jones vector, slide 2.20)."],
+ ["Q: The wall of task 3.4 is made of aluminium instead of copper: σ = 3.5·10⁷ S/m, μ = μ<sub>0</sub>, f = 2.45 GHz. Calculate the skin depth δ and the thickness 3δ.",
+  "G: <b>Given:</b> σ = 3.5·10⁷ S/m, μ<sub>0</sub> = 1.2566·10⁻⁶ Vs/Am, f = 2.45·10⁹ Hz. <b>Find:</b> δ, 3δ.",
+  "# Good conductor? (slide 2.29)",
+  "= σ/(ωε<sub>0</sub>) = 3.5·10⁷/(2π·2.45·10⁹·8.854·10⁻¹²) = 2.6·10⁸ ≫ 1 ✓",
+  "# Skin depth (slide 2.32)",
+  "= δ = 1/√(π f μ σ) = 1/√(π·2.45·10⁹·1.2566·10⁻⁶·3.5·10⁷) = 1/√(3.385·10¹¹)",
+  "= δ = 1.72·10⁻⁶ m = 1.72 µm",
+  "R: δ = 1.72 µm, 3δ = 5.2 µm (a bit thicker than for copper, because σ is smaller)."],
+ ["Q: Calculate the magnitude of the time-averaged Poynting vector |S| for the wave of task 3.2 (E<sub>0</sub> = 337 V/m, H<sub>0</sub> = 2 A/m, Z = 168.5 Ω).",
+  "G: <b>Given:</b> E<sub>0</sub> = 337 V/m, H<sub>0</sub> = 2 A/m, Z = 168.5 Ω. <b>Find:</b> |S|.",
+  "# Time-averaged Poynting vector (slides 2.11, 2.12): S = ½ Re{E × H*}",
+  "= |S| = ½ E<sub>0</sub> H<sub>0</sub> = ½·337·2 = 337 W/m²",
+  "# Check with the impedance form (slide 2.12, Z instead of Z<sub>0</sub>)",
+  "= |S| = ½ |E<sub>0</sub>|²/Z = ½·337²/168.5 = 337 W/m² ✓",
+  "R: |S| = 337 W/m², directed along the propagation direction."],
+],
+'new_exercise4_interfaces.html': [
+ ["Q: Task 4.1 from the other side: the plane wave now travels from the dielectric (ε<sub>r</sub> = 4, μ<sub>r</sub> = 1) into air at normal incidence. Calculate r and t and check energy conservation.",
+  "G: <b>Given:</b> medium 1: ε<sub>r</sub> = 4 ⇒ Z<sub>1</sub> = Z<sub>0</sub>/2 = 188.4 Ω; medium 2: air, Z<sub>2</sub> = 376.7 Ω. <b>Find:</b> r, t.",
+  "# Coefficients (slide 3.4)",
+  "= r = (Z<sub>2</sub> − Z<sub>1</sub>)/(Z<sub>2</sub> + Z<sub>1</sub>) = (376.7 − 188.4)/(376.7 + 188.4) = +1/3",
+  "= t = 2Z<sub>2</sub>/(Z<sub>2</sub> + Z<sub>1</sub>) = 753.5/565.1 = 4/3",
+  "# Checks",
+  "= 1 + r = 4/3 = t ✓ (E continuous at the interface)",
+  "= power (slide 2.12, S = ½|E|²/Z): reflected r² = 1/9, transmitted t²·Z<sub>1</sub>/Z<sub>2</sub> = (16/9)·(1/2) = 8/9 ⇒ 1/9 + 8/9 = 1 ✓",
+  "N: t &gt; 1 is allowed — the coefficients are for the amplitude, not for the power (slide 3.3).",
+  "R: r = +1/3 (no phase flip), t = 4/3."],
+ ["Q: Task 4.2 as a TE wave: the same dry wall (ε<sub>r</sub> = 5) and the same angle φ<sub>i</sub> = 40°, but E is now perpendicular to the plane of incidence. Calculate r<sub>TE</sub> and t<sub>TE</sub>.",
+  "G: <b>Given:</b> Z<sub>1</sub> = 376.73 Ω, Z<sub>2</sub> = Z<sub>0</sub>/√5 = 168.48 Ω, φ<sub>i</sub> = 40°. <b>Find:</b> r<sub>TE</sub>, t<sub>TE</sub>.",
+  "# Snell (slide 3.17)",
+  "= sin φ<sub>t</sub> = (n<sub>1</sub>/n<sub>2</sub>) sin φ<sub>i</sub> = sin 40°/√5 = 0.2875 ⇒ φ<sub>t</sub> = 16.71°, cos φ<sub>t</sub> = 0.9578",
+  "# TE coefficients (slide 3.18)",
+  "= Z<sub>2</sub> cos φ<sub>i</sub> = 168.48·0.7660 = 129.06 · Z<sub>1</sub> cos φ<sub>t</sub> = 376.73·0.9578 = 360.83",
+  "= r<sub>TE</sub> = (Z<sub>2</sub> cos φ<sub>i</sub> − Z<sub>1</sub> cos φ<sub>t</sub>)/(Z<sub>2</sub> cos φ<sub>i</sub> + Z<sub>1</sub> cos φ<sub>t</sub>) = −231.77/489.89 = −0.473",
+  "= t<sub>TE</sub> = 2Z<sub>2</sub> cos φ<sub>i</sub>/(Z<sub>2</sub> cos φ<sub>i</sub> + Z<sub>1</sub> cos φ<sub>t</sub>) = 258.12/489.89 = 0.527",
+  "# Check",
+  "= 1 + r<sub>TE</sub> = 0.527 = t<sub>TE</sub> ✓ (tangential E continuous)",
+  "R: r<sub>TE</sub> = −0.473, t<sub>TE</sub> = 0.527 (TM gave −0.283 / 0.574 — TE reflects more)."],
+ ["Q: Task 4.2 at the Brewster angle φ<sub>i</sub> = 65.9° (TM wave, dry wall ε<sub>r</sub> = 5): calculate φ<sub>t</sub>, r<sub>TM</sub> and t<sub>TM</sub>.",
+  "G: <b>Given:</b> φ<sub>i</sub> = φ<sub>B</sub> = tan⁻¹√5 = 65.9°, Z<sub>1</sub> = 376.73 Ω, Z<sub>2</sub> = 168.48 Ω. <b>Find:</b> φ<sub>t</sub>, r<sub>TM</sub>, t<sub>TM</sub>.",
+  "# Snell (slide 3.17)",
+  "= sin φ<sub>t</sub> = sin 65.9°/√5 = 0.9129/2.2361 = 0.4082 ⇒ φ<sub>t</sub> = 24.1° (and φ<sub>B</sub> + φ<sub>t</sub> = 90°)",
+  "# TM coefficients (slide 3.17)",
+  "= Z<sub>2</sub> cos φ<sub>t</sub> = 168.48·0.9129 = 153.8 · Z<sub>1</sub> cos φ<sub>i</sub> = 376.73·0.4082 = 153.8",
+  "= r<sub>TM</sub> = (153.8 − 153.8)/(153.8 + 153.8) = 0 — Brewster condition of slide 3.21",
+  "= t<sub>TM</sub> = 2Z<sub>2</sub> cos φ<sub>i</sub>/(Z<sub>2</sub> cos φ<sub>t</sub> + Z<sub>1</sub> cos φ<sub>i</sub>) = 2·168.48·0.4082/307.6 = 0.447",
+  "R: φ<sub>t</sub> = 24.1°, r<sub>TM</sub> = 0, t<sub>TM</sub> = 0.447 (= 1/√5) — no reflected TM wave."],
+ ["Q: In task 4.3 (perfect conductor at z = 0, wave from air with λ = 1 m), at which positions in front of the wall is the magnetic field H zero at all times? How large is |E| there?",
+  "G: <b>Given:</b> PEC ⇒ r = −1 (slide 3.5), k = 2π/λ = 2π rad/m. <b>Find:</b> z with H = 0.",
+  "# Fields in front of the wall (slide 3.3 with r = −1)",
+  "= E<sub>1</sub> = E<sub>0</sub>(e<sup>−jkz</sup> − e<sup>+jkz</sup>) = −2jE<sub>0</sub> sin(kz)",
+  "= H<sub>1</sub> = H<sub>0</sub>(e<sup>−jkz</sup> + e<sup>+jkz</sup>) = 2H<sub>0</sub> cos(kz)",
+  "# H = 0",
+  "= cos(2πz) = 0 ⇒ 2πz = −π/2, −3π/2, … ⇒ z = −0.25 m, −0.75 m, … (z = −λ/4 − nλ/2)",
+  "# E at these points",
+  "= |sin(kz)| = 1 ⇒ |E| = 2E<sub>0</sub> (maximum of the standing wave)",
+  "R: H = 0 at z = −0.25 m, −0.75 m, −1.25 m, … in front of the wall; there |E| = 2E<sub>0</sub> is maximal."],
+ ["Q: In task 4.4 (TE wave, E<sub>0</sub> = 100 V/m, f = 100 MHz, φ<sub>i</sub> = 45°, medium 2: ε<sub>r</sub> = 9, interface x = 0 with medium 1 at x &gt; 0) calculate the electric field at the point P(−1, 0, 1) m, which now lies in the dielectric.",
+  "G: <b>Given:</b> t<sub>TE</sub> = 0.390 (from 4.4) ⇒ tE<sub>0</sub> = 39.0 V/m, k<sub>2</sub> = 3k<sub>0</sub> = 6.287 rad/m, phase reference at the origin. <b>Find:</b> E(P).",
+  "# Transmission angle (Snell, slide 3.17)",
+  "= sin φ<sub>t</sub> = sin 45°/3 = 0.2357 ⇒ cos φ<sub>t</sub> = 0.9718",
+  "# Transmitted wave vector (slide 3.15, normal = x, medium 2 at x &lt; 0)",
+  "= k<sub>t</sub> = k<sub>2</sub>(sin φ<sub>t</sub> e<sub>z</sub> − cos φ<sub>t</sub> e<sub>x</sub>)",
+  "# Phase at P, r = (−1, 0, 1) m",
+  "= k<sub>t</sub>•r = 6.287·(0.2357·1 + 0.9718·1) = 6.287·1.2075 = 7.592 rad",
+  "# Field (slide 3.18, TE: E along y)",
+  "= E(P) = tE<sub>0</sub> e<sup>−j k<sub>t</sub>•r</sup> e<sub>y</sub> = 39.0·e<sup>−j7.592</sup> e<sub>y</sub> V/m",
+  "R: E(P) = 39.0·e<sup>−j7.592</sup> e<sub>y</sub> V/m ⇒ |E(P)| = 39.0 V/m (only the phase depends on the position)."],
+],
+'new_exercise5_parallel_plate.html': [
+ ["Q: A parallel-plate waveguide with plate distance b = 2 cm, filled with air, is operated at f = 20 GHz. How many TE modes can propagate, and which is the highest?",
+  "G: <b>Given:</b> b = 0.02 m, ε<sub>r</sub> = 1, f = 20 GHz. <b>Find:</b> propagating TE<sub>m</sub>.",
+  "# Cut-off frequency (slide 4.19)",
+  "= f<sub>c,m</sub> = m/(2b√(με)) = m·c<sub>0</sub>/(2b) = m·3·10⁸/0.04 = m·7.5 GHz",
+  "# Compare with 20 GHz (a mode propagates if f &gt; f<sub>c,m</sub>)",
+  "= TE<sub>1</sub>: 7.5 GHz ✓ · TE<sub>2</sub>: 15 GHz ✓ · TE<sub>3</sub>: 22.5 GHz ✗",
+  "N: TE<sub>0</sub> does not exist (slide 4.16).",
+  "R: 2 TE modes (TE<sub>1</sub>, TE<sub>2</sub>); the highest is TE<sub>2</sub>."],
+ ["Q: A parallel-plate waveguide with b = 5 cm is operated at f = 10 GHz. Which relative permittivity ε<sub>r</sub> of the filling is needed so that exactly 10 TE modes propagate? Give the minimum (and the allowed range).",
+  "G: <b>Given:</b> b = 0.05 m, f = 10 GHz. <b>Find:</b> ε<sub>r</sub> with TE<sub>1</sub> … TE<sub>10</sub> propagating, TE<sub>11</sub> cut off.",
+  "# Cut-off with filling (slide 4.19)",
+  "= f<sub>c,m</sub> = m·c<sub>0</sub>/(2b√ε<sub>r</sub>) = m·3 GHz/√ε<sub>r</sub>",
+  "# TE<sub>10</sub> must propagate",
+  "= 10·3 GHz/√ε<sub>r</sub> &lt; 10 GHz ⇒ √ε<sub>r</sub> &gt; 3 ⇒ ε<sub>r</sub> &gt; 9",
+  "# TE<sub>11</sub> must stay cut off (exactly 10)",
+  "= 11·3 GHz/√ε<sub>r</sub> ≥ 10 GHz ⇒ √ε<sub>r</sub> ≤ 3.3 ⇒ ε<sub>r</sub> ≤ 10.89",
+  "R: 9 &lt; ε<sub>r</sub> ≤ 10.89 — the minimum is just above ε<sub>r</sub> = 9."],
+ ["Q: The TE<sub>4</sub> mode of task 5.1 (b = 5 cm, air) at f = 10 GHz: by how many dB is it attenuated over a length of 1 cm?",
+  "G: <b>Given:</b> b = 0.05 m, m = 4, f = 10 GHz, z = 0.01 m. <b>Find:</b> attenuation in dB.",
+  "# Wavenumbers (slides 2.14, 4.9)",
+  "= k = 2πf/c<sub>0</sub> = 2π·10¹⁰/2.998·10⁸ = 209.6 rad/m",
+  "= k<sub>x</sub> = mπ/b = 4π/0.05 = 251.3 rad/m &gt; k ⇒ below cut-off (f<sub>c,4</sub> = 12 GHz)",
+  "# k<sub>z</sub> is imaginary (slide 4.19): k<sub>z</sub> = −jα",
+  "= α = √(k<sub>x</sub>² − k²) = √(251.3² − 209.6²) = 138.7 1/m",
+  "# Attenuation over 1 cm (slide 2.27: amplitude ∝ e<sup>−αz</sup>)",
+  "= A = 20·log<sub>10</sub>(e<sup>αz</sup>) = 8.686·α·z = 8.686·138.7·0.01 = 12.0 dB",
+  "R: TE<sub>4</sub> is evanescent at 10 GHz: α = 138.7 1/m ⇒ 12.0 dB per cm."],
+ ["Q: Task 5.2 with the filling from the start: the waveguide is filled with a material of refractive index n = 3.2. Which plate spacing b allows only the TEM mode below 5 GHz?",
+  "G: <b>Given:</b> n = 3.2, f<sub>max</sub> = 5 GHz. <b>Find:</b> b<sub>max</sub>.",
+  "# Only TEM (TM<sub>0</sub>, slide 4.22) ⇒ the first higher mode (m = 1) must be cut off up to 5 GHz",
+  "= f<sub>c,1</sub> = c<sub>0</sub>/(2bn) ≥ 5 GHz (slides 4.19, 2.17: √(με) = n/c<sub>0</sub>)",
+  "# Solve for b",
+  "= b ≤ c<sub>0</sub>/(2n·5 GHz) = 3·10⁸/(2·3.2·5·10⁹) = 9.4·10⁻³ m",
+  "R: b ≤ 0.94 cm (= 3 cm/3.2)."],
+ ["Q: For the TE<sub>1</sub> mode of task 5.1 (b = 5 cm, air) at f = 10 GHz: calculate the ratio |H<sub>x</sub>|/|E<sub>y</sub>| in the middle of the gap and the resulting wave impedance E/H.",
+  "G: <b>Given:</b> b = 0.05 m, m = 1, f = 10 GHz, μ<sub>0</sub> = 1.2566·10⁻⁶ Vs/Am. <b>Find:</b> |H<sub>x</sub>|/|E<sub>y</sub>| at x = b/2.",
+  "# Fields of TE<sub>m</sub> (slide 4.16)",
+  "= E<sub>y</sub> = E<sub>0</sub> sin(πx/b) e<sup>−jk<sub>z</sub>z</sup>, H<sub>x</sub> = −E<sub>0</sub>(k<sub>z</sub>/ωμ) sin(πx/b) e<sup>−jk<sub>z</sub>z</sup>",
+  "= ⇒ |H<sub>x</sub>|/|E<sub>y</sub>| = k<sub>z</sub>/(ωμ<sub>0</sub>) (the same at every x; at x = b/2 both are maximal)",
+  "# k<sub>z</sub> (slide 4.9 / 4.19)",
+  "= k = 209.6 rad/m, k<sub>x</sub> = π/0.05 = 62.8 rad/m ⇒ k<sub>z</sub> = √(209.6² − 62.8²) = 199.9 rad/m",
+  "# Ratio",
+  "= k<sub>z</sub>/(ωμ<sub>0</sub>) = 199.9/(2π·10¹⁰·1.2566·10⁻⁶) = 2.53·10⁻³ S",
+  "R: |H<sub>x</sub>|/|E<sub>y</sub>| = 2.53·10⁻³ S ⇒ E/H = 395 Ω (larger than Z<sub>0</sub> = 376.7 Ω, because k<sub>z</sub> &lt; k)."],
+],
+}
+
+
+def render(lines):
+    out = []
+    n = 0
+    for ln in lines:
+        if ln.startswith('Q: '):
+            out.append(f'<div class="tw-fq"><b>Full question.</b> {ln[3:]}</div>')
+        elif ln.startswith('G: '):
+            out.append(f'<div class="tw-given">{ln[3:]}</div>')
+        elif ln.startswith('# '):
+            n += 1
+            out.append(f'<div class="tw-step"><span class="tw-n">{n}</span>{ln[2:]}</div>')
+        elif ln.startswith('= '):
+            out.append(f'<div class="solline">{ln[2:]}</div>')
+        elif ln.startswith('N: '):
+            out.append(f'<div class="tw-note">{ln[3:]}</div>')
+        elif ln.startswith('R: '):
+            out.append(f'<div class="tw-res"><b>Result:</b> {ln[3:]}</div>')
+    return ''.join(out)
+
+
+def main():
+    for name, twists in T.items():
+        f = ROOT / name
+        html = f.read_text(encoding='utf-8')
+        boxes = list(re.finditer(r'(<div class="twist">.*?<div class="solbox">)(.*?)(</div><div class="from">)', html, re.S))
+        if len(boxes) != len(twists):
+            raise SystemExit(f'{name}: {len(boxes)} twists on the page, {len(twists)} solutions')
+        for m, lines in zip(reversed(boxes), reversed(twists)):
+            html = html[:m.start(2)] + render(lines) + html[m.end(2):]
+        html = html.replace('<button class="solbtn">Show solution ▾</button>', '<button class="solbtn">Show full question + complete solution ▾</button>')
+        f.write_text(html, encoding='utf-8')
+        print(f'{name}: {len(twists)} twists written')
+
+
+if __name__ == '__main__':
+    main()
