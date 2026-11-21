@@ -1,0 +1,280 @@
+<!-- NOTATION-CSS:BEGIN -->
+<style>
+.nvec,.nhat{position:relative;display:inline-block;line-height:1;padding-top:.34em;margin-top:-.2em;font-style:inherit}
+.nvec::after,.nhat::after{content:"";position:absolute;top:.02em;background:currentColor;pointer-events:none}
+.nvec::after{left:-.04em;right:-.12em;height:.36em;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 8'%3E%3Cpath d='M1 4H17M13 1L18 4L13 7' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat center/100% 100%;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 8'%3E%3Cpath d='M1 4H17M13 1L18 4L13 7' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat center/100% 100%}
+.nhat::after{left:12%;right:12%;height:.28em;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M1 5L5 1L9 5' fill='none' stroke='black' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat center/100% 100%;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M1 5L5 1L9 5' fill='none' stroke='black' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat center/100% 100%}
+.nul{text-decoration:underline;text-underline-offset:.16em;text-decoration-thickness:.07em}
+</style>
+<!-- NOTATION-CSS:END -->
+<!-- SLIDE-CHECK:BEGIN -->
+<details open id="slide-check" style="max-width:1100px;margin:14px auto 6px;padding:12px 16px;border:1px solid #2f5f56;border-left:4px solid #5fd0bd;border-radius:12px;background:#0f1f1d;color:#d8efe9;font:14px/1.55 Inter,Segoe UI,system-ui,sans-serif;position:relative;z-index:2"><summary style="cursor:pointer;font-weight:700;color:#5fd0bd">✓ Slide check — which professor’s slides this page explains</summary><ul style="margin:8px 0 0;padding-left:20px"><li style="margin:3px 0"><a href="/page/lecture-3#s3-11" target="_top" style="color:#7fd9c8">3.11</a> plane of incidence, <a href="/page/lecture-3#s3-15" target="_top" style="color:#7fd9c8">3.15</a> wave vectors, <a href="/page/lecture-3#s3-17" target="_top" style="color:#7fd9c8">3.17</a> Snell’s law</li></ul></details>
+<!-- SLIDE-CHECK:END -->
+
+<style>
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+.pill{padding:5px 12px;border-radius:999px;border:0.5px solid var(--color-border-secondary);background:transparent;color:var(--color-text-secondary);cursor:pointer;font-size:12px;white-space:nowrap;transition:.15s}
+.pill:hover{background:var(--color-background-secondary)}
+.pill.on{background:var(--color-background-info);color:var(--color-text-info);border-color:transparent}
+.eq{background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:10px 14px;margin:8px 0;font-family:var(--font-mono);font-size:13px;line-height:1.95;border:0.5px solid var(--color-border-tertiary)}
+.tip{border-left:3px solid var(--color-text-warning);background:var(--color-background-warning);color:var(--color-text-warning);padding:8px 12px;margin:8px 0;font-size:13px;border-radius:0 var(--border-radius-md) var(--border-radius-md) 0;line-height:1.5}
+.inf{border-left:3px solid var(--color-text-info);background:var(--color-background-info);color:var(--color-text-info);padding:8px 12px;margin:8px 0;font-size:13px;border-radius:0 var(--border-radius-md) var(--border-radius-md) 0;line-height:1.5}
+.ok{border-left:3px solid var(--color-text-success);background:var(--color-background-success);color:var(--color-text-success);padding:8px 12px;margin:8px 0;font-size:13px;border-radius:0 var(--border-radius-md) var(--border-radius-md) 0;line-height:1.5}
+.vc{background:var(--color-background-secondary);border-radius:var(--border-radius-md);border:0.5px solid var(--color-border-tertiary);padding:8px 10px;text-align:center}
+.vs{font-size:11px;color:var(--color-text-secondary);display:block;margin-bottom:3px}
+.vn{font-size:17px;font-weight:500;font-family:var(--font-mono);display:block}
+.bp{font-size:14px;line-height:1.75;margin:6px 0;color:var(--color-text-primary)}
+.bh{font-size:15px;font-weight:500;margin:12px 0 6px}
+.t2{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:8px 0}
+</style>
+
+<h2 class="sr-only">Interactive lesson on oblique incidence of EM waves at interfaces</h2>
+
+<div style="padding:.4rem 0">
+
+<div style="display:flex;gap:5px;flex-wrap:wrap;margin-bottom:12px" id="pills"></div>
+
+<div style="border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);overflow:hidden;background:var(--color-background-primary);margin-bottom:10px">
+<svg id="rsvg" width="100%" viewBox="0 0 600 300" style="display:block">
+  <defs>
+    <marker id="ma" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="600" height="150" fill="#3B8BD4" opacity=".05"/>
+  <rect x="0" y="150" width="600" height="150" fill="#1D9E75" opacity=".05"/>
+  <text id="dn1" x="12" y="19" font-family="var(--font-sans)" font-size="12" fill="#3B8BD4" font-weight="500">Medium 1</text>
+  <text id="dn1v" x="12" y="33" font-family="var(--font-sans)" font-size="11" fill="var(--color-text-secondary)">n₁ = 1.0</text>
+  <text id="dn2" x="12" y="284" font-family="var(--font-sans)" font-size="12" fill="#1D9E75" font-weight="500">Medium 2</text>
+  <text id="dn2v" x="12" y="270" font-family="var(--font-sans)" font-size="11" fill="var(--color-text-secondary)">n₂ = 1.5</text>
+  <line x1="0" y1="150" x2="600" y2="150" stroke="var(--color-border-secondary)" stroke-width="1.5"/>
+  <line x1="300" y1="56" x2="300" y2="248" stroke="var(--color-border-tertiary)" stroke-width="1" stroke-dasharray="5 4"/>
+  <text x="306" y="62" font-family="var(--font-sans)" font-size="11" fill="var(--color-text-secondary)">normal</text>
+  <line id="ri" x1="157" y1="28" x2="300" y2="150" stroke="#3B8BD4" stroke-width="2" marker-end="url(#ma)"/>
+  <line id="rr" x1="300" y1="150" x2="443" y2="28" stroke="#D85A30" stroke-width="2" marker-end="url(#ma)"/>
+  <line id="rt" x1="300" y1="150" x2="415" y2="272" stroke="#1D9E75" stroke-width="2" marker-end="url(#ma)"/>
+  <path id="ai" d="" fill="none" stroke="#3B8BD4" stroke-width="1.3"/>
+  <path id="ar" d="" fill="none" stroke="#D85A30" stroke-width="1.3"/>
+  <path id="at" d="" fill="none" stroke="#1D9E75" stroke-width="1.3"/>
+  <text id="ali" x="0" y="0" font-family="var(--font-sans)" font-size="13" fill="#3B8BD4" font-weight="500">φᵢ</text>
+  <text id="alr" x="0" y="0" font-family="var(--font-sans)" font-size="13" fill="#D85A30" font-weight="500">φᵣ</text>
+  <text id="alt" x="0" y="0" font-family="var(--font-sans)" font-size="13" fill="#1D9E75" font-weight="500">φₜ</text>
+  <text id="rli" x="0" y="0" font-family="var(--font-sans)" font-size="11" fill="#3B8BD4">incident</text>
+  <text id="rlr" x="0" y="0" font-family="var(--font-sans)" font-size="11" fill="#D85A30">reflected</text>
+  <text id="rlt" x="0" y="0" font-family="var(--font-sans)" font-size="11" fill="#1D9E75">transmitted</text>
+  <text id="svpi" x="588" y="52" font-family="var(--font-sans)" font-size="12" fill="#3B8BD4" text-anchor="end" font-weight="500">φᵢ=35°</text>
+  <text id="svpt" x="588" y="260" font-family="var(--font-sans)" font-size="12" fill="#1D9E75" text-anchor="end">φₜ=22.5°</text>
+  <text id="svmd" x="588" y="22" font-family="var(--font-sans)" font-size="11" fill="var(--color-text-secondary)" text-anchor="end">TE mode</text>
+  <g id="fg"></g>
+</svg>
+</div>
+
+<div style="display:grid;grid-template-columns:1fr 1fr auto;gap:10px;margin-bottom:10px;align-items:end;font-size:13px">
+  <div>
+    <span style="font-size:12px;color:var(--color-text-secondary);display:block;margin-bottom:3px">φᵢ = <b id="lphi">35</b>°</span>
+    <input type="range" id="slphi" min="1" max="89" value="35" style="width:100%">
+  </div>
+  <div>
+    <span style="font-size:12px;color:var(--color-text-secondary);display:block;margin-bottom:3px">n₂ = <b id="ln2">1.5</b> &nbsp;(n₁=<b id="ln1">1.0</b>)</span>
+    <input type="range" id="sln2" min="5" max="30" value="15" style="width:100%">
+  </div>
+  <div style="display:flex;flex-direction:column;gap:5px">
+    <label style="display:flex;align-items:center;gap:6px;cursor:pointer;font-size:12px;white-space:nowrap">
+      <input type="checkbox" id="ctm"> TM mode
+    </label>
+    <button onclick="flipMedia()" style="padding:4px 10px;border-radius:var(--border-radius-md);border:0.5px solid var(--color-border-secondary);background:transparent;font-size:12px;cursor:pointer;color:var(--color-text-secondary)">↕ Flip n₁↔n₂</button>
+  </div>
+</div>
+
+<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-bottom:10px">
+  <div class="vc"><span class="vs" id="lmr">rTE</span><span class="vn" id="vr">—</span></div>
+  <div class="vc"><span class="vs" id="lmt">tTE</span><span class="vn" id="vt">—</span></div>
+  <div class="vc"><span class="vs">φᵢ</span><span class="vn" id="vphi">35°</span></div>
+  <div class="vc"><span class="vs">φₜ</span><span class="vn" id="vphit">—</span></div>
+</div>
+
+<div id="tirw" style="display:none;font-size:13px;margin-bottom:10px;padding:8px 12px;border:0.5px solid var(--color-border-danger);border-radius:var(--border-radius-md);background:var(--color-background-danger);color:var(--color-text-danger)">⚠️ Total Internal Reflection — no transmitted wave, r = 1 (perfect reflection)</div>
+
+<div id="body"></div>
+
+<div style="display:flex;justify-content:space-between;align-items:center;margin-top:14px">
+  <button id="bprev" onclick="go(-1)" style="padding:7px 18px;border-radius:var(--border-radius-md);border:0.5px solid var(--color-border-secondary);background:transparent;color:var(--color-text-secondary);cursor:pointer;font-size:13px">← Prev</button>
+  <span id="ctr" style="font-size:12px;color:var(--color-text-secondary)">1 / 8</span>
+  <button id="bnext" onclick="go(1)" style="padding:7px 18px;border-radius:var(--border-radius-md);border:0.5px solid var(--color-border-info);background:var(--color-background-info);color:var(--color-text-info);cursor:pointer;font-size:13px">Next →</button>
+</div>
+</div>
+
+<script>
+const secs=[
+{k:"Overview",t:"What is oblique incidence?",h:`
+<p class="bp">In <strong>normal incidence</strong>, the wave hits the surface straight on (φᵢ = 0°). In <strong>oblique incidence</strong>, the wave arrives at an angle. This creates three waves at the interface that you must analyze:</p>
+<div class="t2">
+  <div class="vc" style="text-align:left;padding:10px 12px"><span style="color:#3B8BD4;font-weight:500">● Incident ray</span><br><span style="font-size:12px;color:var(--color-text-secondary)">The incoming wave in Medium 1</span></div>
+  <div class="vc" style="text-align:left;padding:10px 12px"><span style="color:#D85A30;font-weight:500">● Reflected ray</span><br><span style="font-size:12px;color:var(--color-text-secondary)">Bounces back into Medium 1</span></div>
+</div>
+<div class="vc" style="text-align:left;padding:10px 12px;margin-bottom:8px"><span style="color:#1D9E75;font-weight:500">● Transmitted (refracted) ray</span><br><span style="font-size:12px;color:var(--color-text-secondary)">Passes into Medium 2, possibly at a different angle φₜ</span></div>
+<div class="inf">💡 Drag the φᵢ slider and watch! The <strong>reflected angle always equals the incident angle</strong>: φᵣ = φᵢ. The transmitted angle changes according to Snell's law.</div>
+<div class="tip">📝 Always measure angles from the NORMAL (dashed vertical line), NEVER from the surface. This is the most common exam mistake!</div>`},
+
+{k:"Plane",t:"Plane of incidence — the starting concept",h:`
+<p class="bp">Before anything else, you need to know what the <strong>plane of incidence</strong> is. It is the plane defined by two vectors: the incident wave vector <strong>k</strong>ᵢ and the surface normal vector <strong><span class="nhat">n</span></strong>.</p>
+<p class="bp">In the 2D diagram, the plane of incidence is the entire page (the x–z plane). All three rays — incident, reflected, and transmitted — always remain in this plane.</p>
+<div class="vc" style="padding:12px;margin:10px 0">
+  <p style="margin:0 0 6px;font-size:13px;font-weight:500">Why it matters:</p>
+  <p style="margin:0;font-size:13px;color:var(--color-text-secondary)">An EM wave has both <strong>E</strong> and <strong>H</strong> fields. These fields can be oriented in two ways relative to the plane of incidence — giving us <strong>TE</strong> and <strong>TM</strong> polarizations. They behave completely differently at the interface!</p>
+</div>
+<div class="inf">🔷 Real-world analogy: imagine throwing a Frisbee at a wall at an angle. The Frisbee, the reflected Frisbee, and the line perpendicular to the wall all define a flat plane. How the Frisbee spins (flat vs. vertical) determines the "polarization."</div>`},
+
+{k:"TE wave",t:"TE wave — Transverse Electric",h:`
+<h3 class="bh">TE = the E-field is perpendicular to the plane of incidence</h3>
+<p class="bp">In a TE wave, the electric field <strong>E</strong> points out of the page (⊙ symbol on the rays = "coming toward you"). The H-field lies within the plane of incidence.</p>
+<div class="t2">
+  <div class="vc"><span class="vs">E-field direction</span><span style="font-size:18px">⊙</span><span style="font-size:12px;color:var(--color-text-secondary)">perpendicular to plane</span></div>
+  <div class="vc"><span class="vs">H-field direction</span><span style="font-size:18px">↗</span><span style="font-size:12px;color:var(--color-text-secondary)">within the plane, tilted</span></div>
+</div>
+<p class="bp">Make sure "TM mode" is unchecked above — you will see the ⊙ E-field dots on all three rays.</p>
+<div class="eq"><b>TE Fresnel equations (from exam sheet):</b><br>rTE = (Z₂ cosφᵢ − Z₁ cosφₜ) / (Z₂ cosφᵢ + Z₁ cosφₜ)<br>tTE = 2Z₂ cosφᵢ / (Z₂ cosφᵢ + Z₁ cosφₜ)</div>
+<div class="ok">✅ Identity: 1 + rTE = tTE &nbsp;&nbsp;← use this to check your answer!</div>
+<div class="tip">📝 Memory trick: In TE, the angle φᵢ appears with Z₂ first in the numerator: Z₂cosφᵢ − Z₁cosφₜ. Think: "TE → incident angle (φᵢ) is first."</div>`},
+
+{k:"TM wave",t:"TM wave — Transverse Magnetic",h:`
+<h3 class="bh">TM = the H-field is perpendicular to the plane of incidence</h3>
+<p class="bp">In a TM wave, the magnetic field <strong>H</strong> points out of the page (⊙). The E-field lies within the plane of incidence, tilted along the ray direction — so E has both x and z components.</p>
+<div class="t2">
+  <div class="vc"><span class="vs">H-field direction</span><span style="font-size:18px">⊙</span><span style="font-size:12px;color:var(--color-text-secondary)">perpendicular to plane</span></div>
+  <div class="vc"><span class="vs">E-field direction</span><span style="font-size:18px">↗</span><span style="font-size:12px;color:var(--color-text-secondary)">within the plane, tilted</span></div>
+</div>
+<p class="bp">Toggle "TM mode" above. Notice: the ⊙ symbols now say <strong>H</strong> instead of E. Also notice that the r value changes — TE and TM reflect differently!</p>
+<div class="eq"><b>TM Fresnel equations (from exam sheet):</b><br>rTM = (Z₂ cosφₜ − Z₁ cosφᵢ) / (Z₂ cosφₜ + Z₁ cosφᵢ)<br>tTM = 2Z₂ cosφᵢ / (Z₂ cosφₜ + Z₁ cosφᵢ)</div>
+<div class="ok">✅ Identity: 1 + rTM = (cosφₜ/cosφᵢ) · tTM &nbsp;&nbsp;← note the extra cos ratio!</div>
+<div class="tip">📝 Memory trick: In TM, the transmitted angle φₜ appears first in the numerator: Z₂cosφₜ − Z₁cosφᵢ. Think: "TM → Transmitted angle (φₜ) is first."</div>`},
+
+{k:"Fresnel",t:"Fresnel equations — all four formulas",h:`
+<p class="bp">These are the heart of this chapter. All four come from applying boundary conditions (tangential E and H continuous at the interface) to the wave equations.</p>
+<div class="eq"><b style="color:#3B8BD4">TE wave (E ⊥ plane):</b><br>rTE = (Z₂ cosφᵢ − Z₁ cosφₜ) / (Z₂ cosφᵢ + Z₁ cosφₜ)<br>tTE = 2Z₂ cosφᵢ / (Z₂ cosφᵢ + Z₁ cosφₜ)<br><br><b style="color:#D85A30">TM wave (H ⊥ plane):</b><br>rTM = (Z₂ cosφₜ − Z₁ cosφᵢ) / (Z₂ cosφₜ + Z₁ cosφᵢ)<br>tTM = 2Z₂ cosφᵢ / (Z₂ cosφₜ + Z₁ cosφᵢ)<br><br><b>Useful identities (from exam sheet):</b><br>1 + rTE = tTE<br>1 + rTM = (cosφₜ / cosφᵢ) · tTM</div>
+<div class="inf">💡 Z = √(μ/ε) is the wave impedance. For non-magnetic dielectrics (μ₁=μ₂=μ₀): Z = Z₀/n where Z₀=377 Ω. So Z₂/Z₁ = n₁/n₂.</div>
+<div class="tip">📝 All four formulas are given in your exam sheet! Your job is: (1) identify TE vs TM from the problem, (2) find φᵢ and φₜ using Snell's law, (3) substitute into the right formula.</div>`},
+
+{k:"Snell's",t:"Snell's law — finding the transmitted angle",h:`
+<p class="bp">When the wave crosses the interface, the tangential component of the wave vector k must be continuous. Since k=ωn/c, this gives us Snell's law:</p>
+<div class="eq">n₁ · sinφᵢ = n₂ · sinφₜ<br><br>Or (from exam sheet): sinφᵢ / sinφₜ = n₂ / n₁<br><br>Also: φᵢ = φᵣ &nbsp;(law of reflection)</div>
+<div class="t2">
+  <div class="vc"><span class="vs">n₂ &gt; n₁ (denser)</span><span style="font-size:13px;font-weight:500">φₜ &lt; φᵢ</span><span style="font-size:12px;color:var(--color-text-secondary)">Ray bends toward normal</span></div>
+  <div class="vc"><span class="vs">n₂ &lt; n₁ (less dense)</span><span style="font-size:13px;font-weight:500">φₜ &gt; φᵢ</span><span style="font-size:12px;color:var(--color-text-secondary)">Ray bends away from normal</span></div>
+</div>
+<div class="ok">🎯 Example: n₁=1.0, n₂=1.5, φᵢ=30°<br>sinφₜ = (n₁/n₂)·sinφᵢ = (1.0/1.5)·0.5 = 0.333<br>φₜ = arcsin(0.333) = <b>19.5°</b> — try this on the slider!</div>
+<div class="tip">📝 In exam: you almost always need Snell's law FIRST to find φₜ, then plug into the Fresnel equations. Never skip this step!</div>`},
+
+{k:"Critical",t:"Critical angle & Total Internal Reflection",h:`
+<p class="bp">When going from a <strong>denser to less dense medium</strong> (n₁ &gt; n₂), there is a special angle where the transmitted ray bends all the way to 90° — it just grazes the surface. This is the <strong>critical angle</strong>.</p>
+<div class="eq">Setting φₜ = 90°: n₁·sinφC = n₂·sin90° = n₂<br><br>φC = arcsin(n₂/n₁) &nbsp;&nbsp;← <b>only valid when n₁ &gt; n₂ !</b></div>
+<p class="bp">For φᵢ &gt; φC: <strong>Total Internal Reflection (TIR)</strong> — no wave enters Medium 2, r = 1, and t = 0. This is how optical fibers work!</p>
+<div class="t2">
+  <div class="vc"><span class="vs">Glass → Air</span><span style="font-size:16px;font-weight:500">φC = 41.8°</span><span style="font-size:12px;color:var(--color-text-secondary)">n₁=1.5, n₂=1.0: arcsin(1/1.5)</span></div>
+  <div class="vc"><span class="vs">Water → Air</span><span style="font-size:16px;font-weight:500">φC = 48.8°</span><span style="font-size:12px;color:var(--color-text-secondary)">n₁=1.33, n₂=1.0: arcsin(1/1.33)</span></div>
+</div>
+<div class="inf">🔷 Demo: Click "↕ Flip n₁↔n₂" above (sets n₁=1.5, n₂=1.0). Then drag φᵢ past 42°. Watch the red TIR warning appear and the green ray disappear!</div>
+<div class="tip">📝 Most common exam question: "Find the critical angle for glass (n=1.5) to air." Answer: φC = arcsin(1.0/1.5) = <strong>41.8°</strong></div>`},
+
+{k:"Brewster",t:"Brewster angle — zero TM reflection",h:`
+<p class="bp">The <strong>Brewster angle</strong> is the special incident angle where the TM reflection coefficient becomes exactly zero: rTM = 0. No TM wave is reflected!</p>
+<p class="bp">Setting the rTM numerator to zero: Z₂·cosφₜ = Z₁·cosφᵢ, then solving with Snell's law (for non-magnetic materials, μ₁ = μ₂):</p>
+<div class="eq">φB = tan⁻¹(√(ε₂/ε₁)) = tan⁻¹(n₂/n₁) &nbsp;&nbsp;← from exam sheet</div>
+<p class="bp">At φB, only the TE wave reflects. So the reflected beam is purely TE-polarized. This is the physics behind polarizing sunglasses — they block the dominant TE-polarized glare from roads and water!</p>
+<div class="t2">
+  <div class="vc"><span class="vs">Air → Glass (n=1.5)</span><span style="font-size:16px;font-weight:500">φB = 56.3°</span><span style="font-size:12px;color:var(--color-text-secondary)">arctan(1.5/1.0)</span></div>
+  <div class="vc"><span class="vs">Key property</span><span style="font-size:16px;font-weight:500">rTM = 0</span><span style="font-size:12px;color:var(--color-text-secondary)">rTE ≠ 0 at any angle</span></div>
+</div>
+<div class="ok">🎯 Demo: Check "TM mode", set n₁=1.0, n₂=1.5, drag φᵢ to ~56°. Watch rTM turn green (→ 0)!</div>
+<div class="tip">📝 Important: The TE wave NEVER has a Brewster angle at dielectric interfaces. Only TM can achieve zero reflection. The professor may ask you to prove why!</div>`}
+];
+
+let cur=0, phiD=35, n1=1.0, n2=1.5, isTM=false;
+const toR=d=>d*Math.PI/180, toD=r=>r*180/Math.PI;
+const CX=300, CY=150, RL=120, AR=40;
+
+function ud(){
+  const pi=toR(phiD);
+  const sp=(n1/n2)*Math.sin(pi);
+  const tir=sp>=1.0;
+  const pt=tir?Math.PI/2:Math.asin(sp);
+
+  const ix=CX-RL*Math.sin(pi), iy=CY-RL*Math.cos(pi);
+  const rx=CX+RL*Math.sin(pi), ry=CY-RL*Math.cos(pi);
+  const tx=tir?CX+6:CX+RL*Math.sin(pt);
+  const ty=tir?CY+18:CY+RL*Math.cos(pt);
+
+  const sl=(id,x1,y1,x2,y2)=>{const e=document.getElementById(id);e.setAttribute('x1',x1);e.setAttribute('y1',y1);e.setAttribute('x2',x2);e.setAttribute('y2',y2);};
+  sl('ri',ix,iy,CX,CY); sl('rr',CX,CY,rx,ry); sl('rt',CX,CY,tx,ty);
+  document.getElementById('rt').style.opacity=tir?'0.15':'1';
+
+  const sa=(id,x1,y1,x2,y2,sw)=>document.getElementById(id).setAttribute('d',`M ${x1} ${y1} A ${AR} ${AR} 0 0 ${sw} ${x2} ${y2}`);
+  sa('ai',CX,CY-AR,CX-AR*Math.sin(pi),CY-AR*Math.cos(pi),0);
+  sa('ar',CX,CY-AR,CX+AR*Math.sin(pi),CY-AR*Math.cos(pi),1);
+  if(!tir){
+    sa('at',CX,CY+AR,CX+AR*Math.sin(pt),CY+AR*Math.cos(pt),1);
+    ['at','alt'].forEach(x=>document.getElementById(x).style.display='');
+  } else {
+    ['at','alt'].forEach(x=>document.getElementById(x).style.display='none');
+  }
+
+  const sp2=(id,x,y)=>{const e=document.getElementById(id);e.setAttribute('x',x);e.setAttribute('y',y);};
+  sp2('ali',CX-(AR+17)*Math.sin(pi/2)-6, CY-(AR+17)*Math.cos(pi/2)+4);
+  sp2('alr',CX+(AR+17)*Math.sin(pi/2)-2, CY-(AR+17)*Math.cos(pi/2)+4);
+  if(!tir) sp2('alt',CX+(AR+17)*Math.sin(pt/2)+1, CY+(AR+17)*Math.cos(pt/2)+4);
+
+  const sl2=(id,x,y,a)=>{const e=document.getElementById(id);e.setAttribute('x',x);e.setAttribute('y',y);if(a)e.setAttribute('text-anchor',a);};
+  sl2('rli',ix-6,iy-5,'end'); sl2('rlr',rx+4,ry-5,'start');
+  document.getElementById('rlt').style.display=tir?'none':'';
+  if(!tir) sl2('rlt',tx+4,ty+4,'start');
+
+  const g=t=>document.getElementById(t);
+  g('dn1v').textContent=`n₁ = ${n1.toFixed(1)}`; g('dn2v').textContent=`n₂ = ${n2.toFixed(1)}`;
+  g('ln1').textContent=n1.toFixed(1); g('ln2').textContent=n2.toFixed(1);
+  g('svpi').textContent=`φᵢ=${phiD}°`;
+  g('svpt').textContent=tir?'TIR':`φₜ=${toD(pt).toFixed(1)}°`;
+  g('svmd').textContent=isTM?'TM mode':'TE mode';
+
+  const Z1=1/n1, Z2=1/n2, ci=Math.cos(pi), ct=tir?0:Math.cos(pt);
+  let r=0, t2=0;
+  if(!isTM){r=tir?1:(Z2*ci-Z1*ct)/(Z2*ci+Z1*ct);t2=tir?0:2*Z2*ci/(Z2*ci+Z1*ct);}
+  else{r=tir?1:(Z2*ct-Z1*ci)/(Z2*ct+Z1*ci);t2=tir?0:2*Z2*ci/(Z2*ct+Z1*ci);}
+
+  const re=g('vr'), te=g('vt');
+  re.textContent=r.toFixed(3); te.textContent=tir?'0.000':t2.toFixed(3);
+  re.style.color=Math.abs(r)<0.02?'var(--color-text-success)':Math.abs(r)>0.98?'var(--color-text-danger)':'';
+  g('vphi').textContent=phiD+'°';
+  g('vphit').textContent=tir?'TIR':toD(pt).toFixed(1)+'°';
+  g('lmr').textContent=isTM?'rTM':'rTE';
+  g('lmt').textContent=isTM?'tTM':'tTE';
+  g('tirw').style.display=tir?'':'none';
+  g('lphi').textContent=phiD;
+
+  const fl=isTM?'H':'E';
+  const imx=(ix+CX)/2, imy=(iy+CY)/2, rmx=(rx+CX)/2, rmy=(ry+CY)/2;
+  const dot=(x,y,c)=>`<circle cx="${x}" cy="${y}" r="7" fill="none" stroke="${c}" stroke-width="1.2"/><circle cx="${x}" cy="${y}" r="2.5" fill="${c}"/><text x="${x+10}" y="${y+4}" font-family="var(--font-sans)" font-size="10" fill="${c}">${fl}</text>`;
+  let fi=dot(imx,imy,'#3B8BD4')+dot(rmx,rmy,'#D85A30');
+  if(!tir){const tmx=(tx+CX)/2,tmy=(ty+CY)/2;fi+=dot(tmx,tmy,'#1D9E75');}
+  document.getElementById('fg').innerHTML=fi;
+}
+
+function rend(){
+  const p=document.getElementById('pills');
+  p.innerHTML=secs.map((s,i)=>`<button class="pill${i===cur?' on':''}" onclick="gt(${i})">${s.k}</button>`).join('');
+  document.getElementById('body').innerHTML=`<h3 style="font-size:16px;font-weight:500;margin:0 0 10px">${secs[cur].t}</h3>${secs[cur].h}`;
+  document.getElementById('ctr').textContent=`${cur+1} / ${secs.length}`;
+  const pb=document.getElementById('bprev');
+  pb.style.opacity=cur===0?'0.35':'1';
+  pb.disabled=cur===0;
+}
+
+function gt(i){cur=i;rend();}
+function go(d){cur=Math.max(0,Math.min(secs.length-1,cur+d));rend();}
+function flipMedia(){const tmp=n1;n1=n2;n2=tmp;const sv=Math.max(5,Math.min(30,Math.round(n2*10)));document.getElementById('sln2').value=sv;ud();}
+
+document.getElementById('slphi').oninput=e=>{phiD=parseInt(e.target.value);ud();};
+document.getElementById('sln2').oninput=e=>{n2=parseInt(e.target.value)/10;n1=1.0;ud();};
+document.getElementById('ctm').onchange=e=>{isTM=e.target.checked;ud();};
+
+rend(); ud();
+</script>

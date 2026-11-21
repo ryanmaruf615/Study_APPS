@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>What a coordinate flip does to r and t</title>
+<style>
+:root{
+  --bg:#10151b;--panel:#19202a;--panel2:#212b37;--ink:#e9eef3;--muted:#94a1ae;--line:#324050;
+  --x:#42a5f5;--y:#f0716a;--z:#39c08a;--live:#39c08a;--zero:#5b6672;--accent:#7c6cf0;
+  --keep:#39c08a;--flip:#f0b13a;
+  --r1:#1f2d3d;--r2:#2c2333;
+}
+*{box-sizing:border-box;}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Georgia","Times New Roman",serif;line-height:1.6;padding:24px 18px 60px;}
+.wrap{max-width:1100px;margin:0 auto;}
+h1{font-size:24px;font-weight:600;margin:0 0 4px;}
+.subt{color:var(--muted);font-size:15px;margin:0 0 22px;font-style:italic;}
+.layout{display:grid;grid-template-columns:1fr 1.05fr;gap:22px;}
+@media(max-width:880px){.layout{grid-template-columns:1fr;}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px 20px;}
+.card h2{font-size:13px;font-weight:600;margin:0 0 12px;letter-spacing:.5px;text-transform:uppercase;
+  color:var(--muted);font-family:"Helvetica Neue",Arial,sans-serif;}
+svg{width:100%;height:auto;display:block;}
+.row{display:flex;align-items:center;gap:12px;margin-bottom:14px;
+  font-family:"Helvetica Neue",Arial,sans-serif;font-size:14px;}
+.row .lab{width:120px;color:var(--muted);}
+.toggle{display:inline-flex;border:1px solid var(--line);border-radius:9px;overflow:hidden;flex:1;}
+.toggle button{flex:1;background:var(--panel2);color:var(--muted);border:none;padding:8px 10px;
+  cursor:pointer;transition:.15s;font-size:13px;font-family:"Helvetica Neue",Arial,sans-serif;}
+.toggle button.on{background:var(--accent);color:#fff;}
+.coef{display:flex;gap:14px;margin:10px 0;}
+.coefbox{flex:1;background:var(--panel2);border:1px solid var(--line);border-radius:10px;
+  padding:12px 14px;text-align:center;transition:.25s;}
+.coefbox.changed{border-color:var(--flip);box-shadow:0 0 0 1px var(--flip) inset;}
+.coefbox .k{font-family:"Helvetica Neue",Arial,sans-serif;font-size:12px;color:var(--muted);
+  text-transform:uppercase;letter-spacing:.6px;}
+.coefbox .v{font-family:"Courier New",monospace;font-size:26px;margin-top:4px;}
+.coefbox.r .v{color:var(--y);} .coefbox.t .v{color:var(--z);}
+.ledger{margin-top:6px;}
+.li{display:flex;align-items:flex-start;gap:10px;background:var(--panel2);border:1px solid var(--line);
+  border-radius:9px;padding:10px 13px;margin-bottom:9px;font-size:14.5px;}
+.li .pill{flex:none;font-family:"Helvetica Neue",Arial,sans-serif;font-size:10.5px;font-weight:600;
+  letter-spacing:.6px;text-transform:uppercase;padding:3px 9px;border-radius:20px;margin-top:2px;}
+.pill.keep{background:rgba(57,192,138,.16);color:var(--keep);}
+.pill.flip{background:rgba(240,177,58,.16);color:var(--flip);}
+.li .txt{flex:1;}
+.li .txt b{color:var(--ink);}
+.sub{vertical-align:sub;font-size:.72em;}
+.bignote{font-family:"Helvetica Neue",Arial,sans-serif;font-size:14px;border-radius:9px;padding:11px 14px;
+  margin-top:4px;background:var(--panel2);border:1px solid var(--line);color:var(--muted);}
+.bignote.keep{border-color:rgba(57,192,138,.4);color:var(--keep);}
+.bignote.flip{border-color:rgba(240,177,58,.45);color:var(--flip);}
+.explain{grid-column:1/-1;background:var(--panel);border:1px solid var(--line);border-radius:14px;
+  padding:18px 22px;font-size:15px;}
+.explain b{color:var(--ink);}
+.explain code{background:var(--panel2);padding:1px 6px;border-radius:5px;
+  font-family:"Courier New",monospace;font-size:13px;color:var(--live);}
+.legend{display:flex;gap:18px;flex-wrap:wrap;margin-top:8px;
+  font-family:"Helvetica Neue",Arial,sans-serif;font-size:12px;color:var(--muted);}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>What happens to r and t when you flip the coordinate convention</h1>
+  <p class="subt">Same interface at z=0. Flip the x-symbol (⊗↔⊙) or reverse the z-axis, and see which symbols flip and which stay put.</p>
+
+  <div class="layout">
+
+    <!-- LEFT: axes + interface -->
+    <div class="card">
+      <h2>Axes &amp; interface</h2>
+      <svg id="scene" viewBox="0 0 420 320" aria-label="axes and interface">
+        <!-- media -->
+        <rect x="20" y="50" width="180" height="180" fill="var(--r1)" stroke="var(--line)"/>
+        <rect x="200" y="50" width="200" height="180" fill="var(--r2)" stroke="var(--line)"/>
+        <line x1="200" y1="42" x2="200" y2="238" stroke="var(--muted)" stroke-width="1.4" stroke-dasharray="5 4"/>
+        <text x="200" y="34" fill="var(--muted)" font-size="12" font-family="Helvetica,Arial" text-anchor="middle">z = 0</text>
+        <text id="m1lbl" x="55" y="72" fill="var(--x)" font-size="12.5" font-family="Helvetica,Arial">medium 1</text>
+        <text id="m2lbl" x="310" y="72" fill="var(--z)" font-size="12.5" font-family="Helvetica,Arial">medium 2</text>
+
+        <!-- incident -->
+        <line id="incA" x1="55" y1="120" x2="185" y2="120" stroke="var(--x)" stroke-width="3" marker-end="url(#ai)"/>
+        <text id="incT" x="60" y="112" fill="var(--x)" font-size="12.5" font-family="Helvetica,Arial">incident</text>
+        <!-- transmitted -->
+        <line id="traA" x1="215" y1="120" x2="380" y2="120" stroke="var(--z)" stroke-width="3" marker-end="url(#at)"/>
+        <text id="traT" x="300" y="112" fill="var(--z)" font-size="12.5" font-family="Helvetica,Arial">transmitted</text>
+
+        <!-- small axis tripod bottom-left -->
+        <g transform="translate(70,275)">
+          <line x1="0" y1="0" x2="48" y2="0" stroke="var(--z)" stroke-width="2.4" marker-end="url(#az)"/>
+          <text x="56" y="4" fill="var(--z)" font-size="15" font-family="Georgia" font-style="italic">z</text>
+          <line x1="0" y1="0" x2="0" y2="-42" stroke="var(--y)" stroke-width="2.4" marker-end="url(#ay)"/>
+          <text x="-3" y="-48" fill="var(--y)" font-size="15" font-family="Georgia" font-style="italic">y</text>
+          <g id="xsym"></g>
+          <text x="-22" y="6" fill="var(--x)" font-size="15" font-family="Georgia" font-style="italic">x</text>
+        </g>
+        <defs>
+          <marker id="ai" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M2 1L8 5L2 9" fill="none" stroke="var(--x)" stroke-width="1.6"/></marker>
+          <marker id="at" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M2 1L8 5L2 9" fill="none" stroke="var(--z)" stroke-width="1.6"/></marker>
+          <marker id="az" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M2 1L8 5L2 9" fill="none" stroke="var(--z)" stroke-width="1.6"/></marker>
+          <marker id="ay" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M2 1L8 5L2 9" fill="none" stroke="var(--y)" stroke-width="1.6"/></marker>
+        </defs>
+      </svg>
+      <div class="legend">
+        <span><i style="color:var(--x)">⊗</i> x into page &nbsp; <i style="color:var(--x)">⊙</i> x out of page</span>
+      </div>
+      <div class="bignote" id="verdict"></div>
+    </div>
+
+    <!-- RIGHT: controls + coefficients + ledger -->
+    <div class="card">
+      <h2>Flip a convention</h2>
+      <div class="row"><span class="lab">x-axis symbol</span>
+        <div class="toggle" id="xTog">
+          <button data-v="in" class="on">⊗ into page</button>
+          <button data-v="out">⊙ out of page</button>
+        </div>
+      </div>
+      <div class="row"><span class="lab">z-axis direction</span>
+        <div class="toggle" id="zTog">
+          <button data-v="fwd" class="on">→ as drawn</button>
+          <button data-v="rev">← reversed</button>
+        </div>
+      </div>
+
+      <h2 style="margin-top:6px;">Coefficients</h2>
+      <div class="coef">
+        <div class="coefbox r" id="rbox"><div class="k">r</div><div class="v" id="rval">+0.33</div></div>
+        <div class="coefbox t" id="tbox"><div class="k">t</div><div class="v" id="tval">+1.33</div></div>
+      </div>
+      <p style="font-family:'Helvetica Neue',Arial;font-size:12.5px;color:var(--muted);margin:0 0 14px;">
+        (fixed example: k<sub>z1</sub>=2, k<sub>z2</sub>=1)</p>
+
+      <h2>What each flip does to the symbols</h2>
+      <div class="ledger" id="ledger"></div>
+    </div>
+
+    <div class="explain">
+      <p style="margin-top:0"><b>The ⊗ ↔ ⊙ flip is pure bookkeeping.</b> Switching x from "into page" to "out of page" reverses the x-axis. Nothing physical moves — same wave, same interface, same measured reflection. In the math, the unit vector <code>x̂ → −x̂</code> and the right-hand rule both flip, and those two sign changes cancel. <b>r and t are untouched</b> because they live on the z-axis (built from k<sub>z</sub>), which you never touched.</p>
+      <p><b>Reversing z is the flip that actually rewrites the answer.</b> It swaps which medium is "incidence" and which is "transmission," so <code>k_z1 ↔ k_z2</code>. That turns <code>r</code> into <code>−r</code> and changes <code>t</code> — because now you're describing the wave coming from the other side. This is a genuinely different problem, not a relabel.</p>
+      <p><b>Rule of thumb:</b> flipping an axis <i>perpendicular</i> to propagation (x or y here) only flips the written signs of that axis's field components and leaves r, t, and all magnitudes alone. Flipping the <i>propagation</i> axis (z) changes the physics of the setup.</p>
+    </div>
+
+  </div>
+</div>
+
+<script>
+(function(){
+  let xdir="in", zdir="fwd";
+  const KZ1=2, KZ2=1;
+  const $=id=>document.getElementById(id);
+
+  function drawX(){
+    const r=12;
+    let s=`<circle cx="0" cy="0" r="${r}" fill="#141b22" stroke="var(--x)" stroke-width="2.2"/>`;
+    if(xdir==="in"){
+      const d=r*0.6;
+      s+=`<line x1="${-d}" y1="${-d}" x2="${d}" y2="${d}" stroke="var(--x)" stroke-width="2.2"/>`;
+      s+=`<line x1="${-d}" y1="${d}" x2="${d}" y2="${-d}" stroke="var(--x)" stroke-width="2.2"/>`;
+    }else{
+      s+=`<circle cx="0" cy="0" r="3" fill="var(--x)"/>`;
+    }
+    $('xsym').innerHTML=s;
+  }
+
+  function fmt(v){const r=Math.round(v*100)/100;return (r>=0?'+':'')+r.toFixed(2);}
+
+  function update(){
+    drawX();
+
+    // effective kz depends on z direction (reversing z swaps the two media)
+    const k1 = (zdir==="fwd")?KZ1:KZ2;
+    const k2 = (zdir==="fwd")?KZ2:KZ1;
+    const r=(k1-k2)/(k1+k2);
+    const t=2*k1/(k1+k2);
+    $('rval').textContent=fmt(r);
+    $('tval').textContent=fmt(t);
+
+    // baseline (no flips) is r=+0.33, t=+1.33
+    const rChanged = (zdir==="rev");
+    const tChanged = (zdir==="rev");
+    $('rbox').classList.toggle('changed', rChanged);
+    $('tbox').classList.toggle('changed', tChanged);
+
+    // swap medium labels + arrow colors when z reversed
+    $('m1lbl').textContent = (zdir==="fwd")?"medium 1":"medium 2";
+    $('m2lbl').textContent = (zdir==="fwd")?"medium 2":"medium 1";
+    $('incT').textContent  = (zdir==="fwd")?"incident":"transmitted";
+    $('traT').textContent  = (zdir==="fwd")?"transmitted":"incident";
+
+    // ledger
+    const items=[];
+    // x flip row
+    if(xdir==="out"){
+      items.push(['flip','<b>x̂ → −x̂</b>: any E or H component written with an x label flips its sign (e.g. E<span class="sub">x</span> → −E<span class="sub">x</span>). Right-hand rule also flips — the two cancel.']);
+      items.push(['keep','<b>r, t unchanged</b>: they depend only on k<span class="sub">z1</span>, k<span class="sub">z2</span> (the z-axis), which the x-flip does not touch.']);
+      items.push(['keep','<b>All field magnitudes unchanged</b>: only labels flip, no measurable change.']);
+    }else{
+      items.push(['keep','<b>x as drawn (⊗)</b>: standard right-handed set x,y,z. Nothing flipped.']);
+    }
+    // z flip row
+    if(zdir==="rev"){
+      items.push(['flip','<b>k<span class="sub">z1</span> ↔ k<span class="sub">z2</span></b>: reversing z swaps incidence and transmission sides — a different physical scenario.']);
+      items.push(['flip','<b>r → −r</b> and <b>t changes</b>: the answer genuinely rewrites because you now describe the wave from the other side.']);
+    }else{
+      items.push(['keep','<b>z as drawn (→)</b>: medium 1 is the incidence side, medium 2 the transmission side. Standard setup.']);
+    }
+    $('ledger').innerHTML = items.map(([k,txt])=>
+      `<div class="li"><span class="pill ${k}">${k==='keep'?'unchanged':'flips'}</span><span class="txt">${txt}</span></div>`
+    ).join('');
+
+    // verdict box
+    if(zdir==="rev"){
+      $('verdict').className="bignote flip";
+      $('verdict').innerHTML="Reversing z is a <b>real change</b>: r and t are different now (you swapped the two media).";
+    }else if(xdir==="out"){
+      $('verdict').className="bignote keep";
+      $('verdict').innerHTML="⊗ → ⊙ is <b>pure relabeling</b>: r and t are exactly the same. Only x-component signs flip on paper.";
+    }else{
+      $('verdict').className="bignote";
+      $('verdict').innerHTML="Original convention as in the exercise. Flip a toggle to see the effect.";
+    }
+  }
+
+  document.querySelectorAll('#xTog button').forEach(b=>b.addEventListener('click',()=>{
+    document.querySelectorAll('#xTog button').forEach(x=>x.classList.remove('on'));
+    b.classList.add('on'); xdir=b.dataset.v; update();
+  }));
+  document.querySelectorAll('#zTog button').forEach(b=>b.addEventListener('click',()=>{
+    document.querySelectorAll('#zTog button').forEach(x=>x.classList.remove('on'));
+    b.classList.add('on'); zdir=b.dataset.v; update();
+  }));
+
+  update();
+})();
+</script>
+</body>
+</html>

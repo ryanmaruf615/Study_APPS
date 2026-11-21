@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Balanis Ch. 1 — Antennas (types, radiation mechanism, current on a thin wire)</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,800&family=Spline+Sans+Mono:wght@400;500;600&family=Spline+Sans:wght@400;500;600;700&display=swap');
+  :root{--bg:#0d1117;--panel:#161b22;--panel-2:#1c2330;--ink:#e8edf4;--muted:#8b97a7;--line:#2a3240;
+    --e:#5b8cff;--h:#ff5c5c;--acc:#5fd0bd;--gold:#ffb347;--eq:#7aa2f7;--inc:#5b8cff;--ref:#ff8a5c;--tra:#5fd0bd}
+  *{box-sizing:border-box}
+  body{margin:0;background:radial-gradient(1200px 600px at 80% -10%, #1a2433 0%, transparent 60%), var(--bg);color:var(--ink);font-family:'Spline Sans',system-ui,sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1180px;margin:0 auto;padding:34px 22px 80px}
+  header.hero{border-bottom:1px solid var(--line);padding-bottom:24px;margin-bottom:8px}
+  .kicker{font-family:'Spline Sans Mono',monospace;font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--acc);margin:0 0 10px}
+  h1{font-family:'Fraunces',serif;font-weight:800;font-size:clamp(30px,5vw,52px);line-height:1.02;margin:0 0 12px;letter-spacing:-.01em}
+  h1 em{font-style:italic;color:var(--acc)}
+  .lede{color:var(--muted);max-width:800px;font-size:16.5px;margin:0}
+  nav.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:30px 0 22px}
+  nav.tabs button{font-family:'Spline Sans Mono',monospace;font-size:13px;background:var(--panel);color:var(--muted);border:1px solid var(--line);padding:10px 16px;border-radius:10px;cursor:pointer;transition:.18s;letter-spacing:.02em}
+  nav.tabs button:hover{color:var(--ink);border-color:#3a4658}
+  nav.tabs button.active{background:linear-gradient(180deg,#243042,#1a2230);color:var(--ink);border-color:var(--acc);box-shadow:0 0 0 1px var(--acc) inset,0 6px 18px -10px var(--acc)}
+  .panel{display:none;animation:fade .35s ease}.panel.show{display:block}
+  @keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  .grid{display:grid;grid-template-columns:1.05fr .95fr;gap:22px;align-items:start}
+  @media(max-width:880px){.grid{grid-template-columns:1fr}}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px 22px}
+  .stack>.card+.card{margin-top:22px}
+  .card h2{font-family:'Fraunces',serif;font-weight:600;font-size:22px;margin:0 0 4px}
+  .card h3{font-size:15px;margin:18px 0 8px;color:var(--acc);font-family:'Spline Sans Mono',monospace;letter-spacing:.03em;text-transform:uppercase;font-weight:500}
+  .card p,.card li{color:#cdd6e2;font-size:15px}
+  .card p{margin:8px 0}
+  .muted{color:var(--muted)}
+  svg{display:block;width:100%;height:auto;border-radius:12px;background:#0a0e14;border:1px solid var(--line)}
+  .controls{display:flex;flex-direction:column;gap:14px;margin-top:14px}
+  .ctrl label{display:flex;justify-content:space-between;font-size:13.5px;font-family:'Spline Sans Mono',monospace;color:var(--muted);margin-bottom:6px}
+  .ctrl label b{color:var(--ink);font-weight:600}
+  input[type=range]{width:100%;-webkit-appearance:none;height:5px;border-radius:5px;background:var(--line);outline:none}
+  input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;background:var(--acc);cursor:pointer;border:3px solid #0d1117;box-shadow:0 0 0 1px var(--acc)}
+  input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:var(--acc);cursor:pointer;border:3px solid #0d1117}
+  .readout{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+  .stat{background:var(--panel-2);border:1px solid var(--line);border-radius:10px;padding:11px 13px}
+  .stat .k{font-size:11.5px;color:var(--muted);font-family:'Spline Sans Mono',monospace}
+  .stat .v{font-size:18px;font-family:'Spline Sans Mono',monospace;margin-top:3px;font-weight:600}
+  .eqline{font-family:'Spline Sans Mono',monospace;background:#10151d;border:1px solid var(--line);border-left:3px solid var(--eq);border-radius:8px;padding:11px 14px;margin:10px 0;font-size:14.2px;color:#dbe5f0;overflow-x:auto;line-height:1.75}
+  .eqline .c{color:var(--muted)}
+  .eqline.res{border-left-color:var(--acc);background:#0f1b1b}
+  .steps{counter-reset:s}
+  .step{counter-increment:s;position:relative;padding-left:34px;margin:16px 0}
+  .step::before{content:counter(s);position:absolute;left:0;top:1px;width:24px;height:24px;border-radius:50%;background:var(--acc);color:#0d1117;font-weight:700;font-size:13px;display:grid;place-items:center;font-family:'Spline Sans Mono',monospace}
+  .step h4{margin:0 0 4px;font-size:15px}
+  .note{background:#16201a;border:1px solid #2a4030;border-left:3px solid var(--acc);border-radius:8px;padding:11px 14px;font-size:13.8px;color:#bfe3da;margin:14px 0}
+  .warn{background:#221b10;border:1px solid #4a3a1c;border-left:3px solid var(--gold);border-radius:8px;padding:11px 14px;font-size:13.8px;color:#f1dcb3;margin:14px 0}
+  .fix{background:#2a1418;border:1px solid #5a2a33;border-left:3px solid #ff5c7c;border-radius:8px;padding:11px 14px;font-size:13.8px;color:#ffd3db;margin:14px 0}
+  .legend{display:flex;gap:16px;flex-wrap:wrap;margin:12px 0 4px;font-size:13px;font-family:'Spline Sans Mono',monospace}
+  .legend span{display:flex;align-items:center;gap:7px;color:var(--muted)}
+  .dot{width:11px;height:11px;border-radius:3px;display:inline-block}
+  table.t{width:100%;border-collapse:collapse;font-size:14px;margin:10px 0}
+  table.t th,table.t td{border-bottom:1px solid var(--line);padding:8px 9px;text-align:left;vertical-align:top}
+  table.t th{font-family:'Spline Sans Mono',monospace;font-size:11.5px;letter-spacing:.06em;color:var(--muted);font-weight:500}
+  table.t td.m{font-family:'Spline Sans Mono',monospace;color:#dbe5f0}
+  .tw{overflow-x:auto}
+  .twists{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;margin-top:6px}
+  .twist{background:linear-gradient(180deg,var(--panel),#13181f);border:1px solid var(--line);border-radius:14px;padding:18px 19px;transition:.2s;position:relative;overflow:hidden}
+  .twist:hover{border-color:#3a4658;transform:translateY(-2px)}
+  .twist .num{font-family:'Spline Sans Mono',monospace;font-size:12px;color:var(--acc);letter-spacing:.1em}
+  .twist h4{font-family:'Fraunces',serif;font-size:18.5px;margin:6px 0 8px;font-weight:600;line-height:1.2}
+  .twist p{font-size:13.8px;color:#bcc7d4;margin:7px 0}
+  .twist .eq{font-family:'Spline Sans Mono',monospace;font-size:12.6px;color:var(--eq);background:#10151d;border-radius:7px;padding:8px 10px;margin-top:10px;border:1px solid var(--line);white-space:normal;word-break:break-word}
+  .twist .from{font-size:11.5px;color:var(--muted);margin-top:9px;font-family:'Spline Sans Mono',monospace}
+  .solbtn{margin-top:11px;font-family:'Spline Sans Mono',monospace;font-size:12px;background:#13201e;color:var(--acc);border:1px solid #2a4a44;padding:7px 13px;border-radius:8px;cursor:pointer;transition:.15s;width:100%;text-align:left}
+  .solbtn:hover{background:#15282e;border-color:var(--acc)}
+  .solbox{display:none;margin-top:10px;padding:12px 14px;background:#0c1418;border:1px solid #243b36;border-left:3px solid var(--acc);border-radius:8px}
+  .solbox.open{display:block;animation:fade .25s ease}
+  .solline{font-family:'Spline Sans Mono',monospace;font-size:12.8px;color:#cfe4dd;margin:5px 0;line-height:1.45}
+  .difficulty{position:absolute;top:14px;right:14px;display:flex;gap:3px}
+  .difficulty i{width:6px;height:6px;border-radius:50%;background:var(--line)}.difficulty i.f{background:var(--acc)}
+  .vec{display:inline-flex;align-items:center;gap:4px;font-family:'Spline Sans Mono',monospace;vertical-align:middle}
+  .vec .col{display:inline-flex;flex-direction:column;text-align:right;line-height:1.35;border-left:2px solid var(--acc);border-right:2px solid var(--acc);border-radius:6px;padding:2px 8px}
+  footer{margin-top:46px;padding-top:20px;border-top:1px solid var(--line);color:var(--muted);font-size:13px;font-family:'Spline Sans Mono',monospace}
+</style>
+<style>
+.bk-map td,.bk-map th{vertical-align:top}
+.bk-map a,.bk-tags a{color:#7fd9c8;text-decoration:none;border-bottom:1px dotted #3c6e66}
+.bk-item{background:linear-gradient(180deg,var(--panel),#13181f);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:0 0 14px}
+.bk-head{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:baseline;justify-content:space-between}
+.bk-ref{font:600 12px 'Spline Sans Mono',monospace;color:#ffb347;letter-spacing:.03em}
+.bk-tags{font:12px 'Spline Sans Mono',monospace;color:#8b97a7}
+.bk-item h4{margin:6px 0 8px;font-size:17px}
+.bk-q{color:#d6dee9;line-height:1.6}
+.bk-beyond{margin-top:8px;font-size:13px;color:#f3dcae;background:#2a1d0c;border:1px solid #5a4318;border-radius:8px;padding:6px 10px}
+.bk-st{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:4px 16px;padding:7px 4px;border-bottom:1px dashed #243040}
+.bk-st:last-child{border-bottom:0}
+.bk-st .m{font-family:'Spline Sans Mono',monospace;font-size:13.5px;color:#e8eef7;overflow-x:auto}
+.bk-st .w{font-size:13.5px;color:#9fb0c8}
+.bk-res{margin-top:10px;padding:8px 12px;border-radius:8px;border:1px solid #2f6f55;background:#10231b;color:#d8f3e6}
+.bk-note{margin-top:8px;font-size:13.5px;color:#c9d6e6}
+.bk-count{font:12px 'Spline Sans Mono',monospace;color:#8b97a7;margin:0 0 12px}
+.bk-tools{display:flex;gap:8px;margin:0 0 12px;flex-wrap:wrap}
+.bk-tools button{font:12px 'Spline Sans Mono',monospace;background:#13201e;color:var(--acc);border:1px solid #2a4a44;padding:6px 11px;border-radius:8px;cursor:pointer}
+.bk-topic h3{margin:0 0 6px}
+@media (max-width:760px){.bk-st{grid-template-columns:1fr}}
+</style>
+</head><body>
+<div class="wrap">
+  <header class="hero">
+    <p class="kicker">Book 6 of 15 · Lectures 6–7 · Antenna basics, parameters, matching</p>
+    <p class="kicker">C. A. Balanis, Antenna Theory — Analysis and Design, 3rd ed. · Chapter 1: Antennas · pp. 1–26</p>
+    <h1>Balanis, Chapter 1 — <em>Antennas</em></h1>
+    <p class="lede">The descriptive start of the antenna part of the course: the antenna families of slides 6.6–6.12, the radiation rules of slide 6.21 and the sinusoidal dipole currents sketched on slide 8.6. Read it for understanding — there is nothing to calculate.</p>
+  </header>
+  <div class="note" style="margin:0 0 16px">How to use this page: <b>Map to slides</b> shows which book sections belong to which slides and exercises.
+  <b>Examples</b> and <b>Problems</b> contain every related item of the chapter — restated in our own words with the book’s numbers
+  (page numbers are the printed book pages) and solved step by step with the professor’s slide formulas. Anything that needs more than the slides is marked &#9888;.</div>
+  <nav class="tabs">
+    <button data-tab="map" class="active">Map to slides</button>
+    <button data-tab="topics">What the book adds</button>
+    <button data-tab="ex">Examples (0)</button>
+    <button data-tab="pr">Problems (0)</button>
+    <button data-tab="skip">Not on the slides</button>
+  </nav>
+  <section class="panel show" id="tab-map"><div class="card">
+    <h2>Book sections → professor’s slides → exercises</h2>
+    <div class="tw"><table class="t bk-map"><tr><th>Section</th><th>Page</th><th>Topic</th><th>Slides</th><th>Exercises</th><th>Note</th></tr><tr><td>1.1 Introduction: definition, antenna as a transition device</td><td>1</td><td>Thevenin equivalent of a transmitting antenna, standing waves in the line</td><td><a href="/page/lecture-6#s6-3" target="_top">6.3</a>, <a href="/page/lecture-7#s7-2" target="_top">7.2</a></td><td>—</td><td></td></tr><tr><td>1.2.1 Wire antennas</td><td>4</td><td>dipole, loop, helix</td><td><a href="/page/lecture-6#s6-6" target="_top">6.6</a></td><td>—</td><td></td></tr><tr><td>1.2.2 Aperture antennas</td><td>4</td><td>pyramidal horn, conical horn, rectangular waveguide</td><td><a href="/page/lecture-6#s6-7" target="_top">6.7</a></td><td>—</td><td></td></tr><tr><td>1.2.3 Microstrip antennas</td><td>4</td><td>rectangular and other patch shapes</td><td><a href="/page/lecture-6#s6-9" target="_top">6.9</a></td><td>—</td><td></td></tr><tr><td>1.2.4 Array antennas</td><td>5</td><td>Yagi–Uda, aperture array, microstrip patch array, slotted waveguide</td><td><a href="/page/lecture-6#s6-12" target="_top">6.12</a></td><td><a href="/page/exercise-11" target="_top">Ex 11</a></td><td></td></tr><tr><td>1.2.5–1.2.6 Reflector and lens antennas</td><td>6</td><td>parabolic, Cassegrain, Gregorian; lens with n &gt; 1 and n &lt; 1</td><td><a href="/page/lecture-6#s6-8" target="_top">6.8</a>, <a href="/page/lecture-6#s6-10" target="_top">6.10</a></td><td><a href="/page/exercise-8" target="_top">Ex 8</a></td><td></td></tr><tr><td>1.3 Radiation mechanism (single wire, two wires, dipole)</td><td>7</td><td>radiation needs a time-varying current or accelerated/decelerated charge</td><td><a href="/page/lecture-6#s6-21" target="_top">6.21</a></td><td>—</td><td></td></tr><tr><td>1.4 Current distribution on a thin wire antenna</td><td>17</td><td>opening a two-wire line gives the standing-wave dipole current I₀ sin[k(l/2 − |z|)]</td><td><a href="/page/lecture-8#s8-6" target="_top">8.6</a>, <a href="/page/lecture-8#s8-7" target="_top">8.7</a></td><td><a href="/page/exercise-13" target="_top">Ex 13</a></td><td></td></tr><tr><td>1.5 Historical advancement, future challenges</td><td>20</td><td>log-periodic and frequency-independent antennas, methods of analysis</td><td><a href="/page/lecture-6#s6-11" target="_top">6.11</a>, <a href="/page/lecture-6#s6-15" target="_top">6.15</a></td><td>—</td><td>history is not on the slides</td></tr></table></div>
+    <h2 style="margin-top:20px">Notation: book ↔ slides</h2>
+    <div class="tw"><table class="t"><tr><th>Book</th><th>Slides</th><th>Remark</th></tr><tr><td>q<sub>l</sub> (charge per unit length), v<sub>z</sub> (velocity)</td><td>—</td><td>I<sub>z</sub> = q<sub>l</sub> v<sub>z</sub> (1-1c)</td></tr><tr><td>l·dI_z/dt = l·q<sub>l</sub>·dv_z/dt (1-2)</td><td>slide 6.21 in words</td><td>the basic radiation equation: time-varying current ⇔ accelerated charge</td></tr></table></div>
+  </div></section>
+  <section class="panel" id="tab-topics"><div class="grid" style="grid-template-columns:1fr"><div class="card bk-topic"><h3>When does a wire radiate? (slide 6.21)</h3><p>Balanis 1.3.1 gives the same three rules as slide 6.21: (1) a charge at rest does not radiate; (2) a charge with uniform velocity does not radiate on a straight, infinite wire, but it does where the wire is bent, curved, discontinuous, terminated or truncated; (3) a charge oscillating in time radiates even on a straight wire. In one line: l·dI/dt = l·q<sub>l</sub>·dv/dt — to create radiation there must be a time-varying current or an acceleration of charge.</p></div><div class="card bk-topic"><h3>From a transmission line to a dipole (slide 8.6)</h3><p>On an open two-wire line the currents in the two wires are equal and opposite and their fields cancel. Bend the last quarter-wavelengths apart and the currents on the two arms point the same way: the standing-wave current I₀ sin[k(l/2 − |z|)] of slide 8.6 now radiates. Balanis’ Figure 1.16 sketches the currents for l ≪ λ (nearly triangular — the short dipole of slide 6.47), l = λ/2, λ/2 &lt; l &lt; λ and λ &lt; l &lt; 3λ/2, like slide 8.6 — including the 180° current reversal on the arms when l &gt; λ, which splits the pattern into lobes (slide 8.9).</p></div><div class="card bk-topic"><h3>Antenna families (slides 6.6–6.15)</h3><p>Wire, aperture, microstrip, array, reflector and lens antennas (Balanis 1.2) are the families of slides 6.6–6.12. The slides add a second grouping by bandwidth and size — short, resonant and broadband antennas (6.13–6.15) — which Balanis treats in later chapters (Ch. 9–11).</p></div></div></section>
+  <section class="panel" id="tab-ex"><div class="card"><p>Chapter 1 of Balanis has no worked examples — it is descriptive. The calculations start in <a href="/page/book-balanis-2" target="_top">Chapter 2</a>.</p></div></section>
+  <section class="panel" id="tab-pr"><div class="card"><p>Chapter 1 of Balanis has no end-of-chapter problems.</p></div></section>
+  <section class="panel" id="tab-skip"><div class="card"><h2>Left out — not covered by the slides</h2>
+    <div class="tw"><table class="t"><tr><th>Item</th><th>Why it is not included</th></tr><tr><td>1.3.4 Computer animation-visualization</td><td>refers to the book’s CD</td></tr><tr><td>1.5 Historical advancement</td><td>background reading only</td></tr></table></div></div></section>
+  <footer>C. A. Balanis, Antenna Theory — Analysis and Design, 3rd ed. — Chapter 1: Antennas. Problems restated in our own words; solutions use the professor’s slides (slide numbers linked).</footer>
+</div>
+<script>
+const tabs=document.querySelectorAll('nav.tabs button'),panels=document.querySelectorAll('.panel');
+tabs.forEach(b=>b.addEventListener('click',()=>{tabs.forEach(x=>x.classList.remove('active'));panels.forEach(p=>p.classList.remove('show'));b.classList.add('active');document.getElementById('tab-'+b.dataset.tab).classList.add('show');}));
+const NS='http://www.w3.org/2000/svg';
+function el(t,a,x){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(x!=null)e.textContent=x;return e;}
+function clr(s){while(s.firstChild)s.removeChild(s.firstChild);}
+function arr(s,x1,y1,x2,y2,c,w,op){if(Math.hypot(x2-x1,y2-y1)<1.5)return;s.appendChild(el('line',{x1,y1,x2,y2,stroke:c,'stroke-width':w||2,opacity:op??1,'stroke-linecap':'round'}));const a=Math.atan2(y2-y1,x2-x1),h=7;s.appendChild(el('polygon',{points:`${x2},${y2} ${x2-h*Math.cos(a-.45)},${y2-h*Math.sin(a-.45)} ${x2-h*Math.cos(a+.45)},${y2-h*Math.sin(a+.45)}`,fill:c,opacity:op??1}));}
+function txt(s,x,y,t,c,sz,anc){s.appendChild(el('text',{x,y,fill:c||'#8b97a7','font-size':sz||12,'font-family':'monospace','text-anchor':anc||'start'},t));}
+
+
+document.querySelectorAll('.solbtn').forEach(b=>b.addEventListener('click',function(){const box=document.getElementById(this.dataset.t);const o=box.classList.toggle('open');this.innerHTML=o?'Hide solution &#9652;':'Show solution &#9662;';}));
+(function(){const h=decodeURIComponent(location.hash.slice(1));const it=h&&document.getElementById(h);if(!it||!it.classList.contains('bk-item'))return;const pn=it.closest('.panel');const b=pn&&document.querySelector('nav.tabs button[data-tab="'+pn.id.replace('tab-','')+'"]');if(b)b.click();it.style.outline='2px solid var(--acc)';it.style.outlineOffset='3px';setTimeout(()=>it.scrollIntoView({block:'start'}),60);})();
+document.querySelectorAll('[data-all]').forEach(b=>b.addEventListener('click',function(){const open=this.dataset.all==='open';this.closest('.panel').querySelectorAll('.solbox').forEach(x=>x.classList.toggle('open',open));this.closest('.panel').querySelectorAll('.solbtn').forEach(x=>x.innerHTML=open?'Hide solution &#9652;':'Show solution &#9662;');}));
+
+</script>
+</body></html>

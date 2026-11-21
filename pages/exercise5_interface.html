@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Field Theory &mdash; Exercise 5 Interactive</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,800&family=Spline+Sans+Mono:wght@400;500;600&family=Spline+Sans:wght@400;500;600;700&display=swap');
+  :root{--bg:#0d1117;--panel:#161b22;--panel-2:#1c2330;--ink:#e8edf4;--muted:#8b97a7;--line:#2a3240;
+    --e:#5b8cff;--h:#ff5c5c;--acc:#5fd0bd;--gold:#ffb347;--eq:#7aa2f7;--inc:#5b8cff;--ref:#ff8a5c;--tra:#5fd0bd}
+  *{box-sizing:border-box}
+  body{margin:0;background:radial-gradient(1200px 600px at 80% -10%, #1a2433 0%, transparent 60%), var(--bg);color:var(--ink);font-family:'Spline Sans',system-ui,sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1180px;margin:0 auto;padding:34px 22px 80px}
+  header.hero{border-bottom:1px solid var(--line);padding-bottom:24px;margin-bottom:8px}
+  .kicker{font-family:'Spline Sans Mono',monospace;font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--acc);margin:0 0 10px}
+  h1{font-family:'Fraunces',serif;font-weight:800;font-size:clamp(30px,5vw,52px);line-height:1.02;margin:0 0 12px;letter-spacing:-.01em}
+  h1 em{font-style:italic;color:var(--acc)}
+  .lede{color:var(--muted);max-width:800px;font-size:16.5px;margin:0}
+  nav.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:30px 0 22px}
+  nav.tabs button{font-family:'Spline Sans Mono',monospace;font-size:13px;background:var(--panel);color:var(--muted);border:1px solid var(--line);padding:10px 16px;border-radius:10px;cursor:pointer;transition:.18s;letter-spacing:.02em}
+  nav.tabs button:hover{color:var(--ink);border-color:#3a4658}
+  nav.tabs button.active{background:linear-gradient(180deg,#243042,#1a2230);color:var(--ink);border-color:var(--acc);box-shadow:0 0 0 1px var(--acc) inset,0 6px 18px -10px var(--acc)}
+  .panel{display:none;animation:fade .35s ease}.panel.show{display:block}
+  @keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  .grid{display:grid;grid-template-columns:1.05fr .95fr;gap:22px;align-items:start}
+  @media(max-width:880px){.grid{grid-template-columns:1fr}}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px 22px}
+  .stack>.card+.card{margin-top:22px}
+  .card h2{font-family:'Fraunces',serif;font-weight:600;font-size:22px;margin:0 0 4px}
+  .card h3{font-size:15px;margin:18px 0 8px;color:var(--acc);font-family:'Spline Sans Mono',monospace;letter-spacing:.03em;text-transform:uppercase;font-weight:500}
+  .card p,.card li{color:#cdd6e2;font-size:15px}
+  .card p{margin:8px 0}
+  .muted{color:var(--muted)}
+  svg{display:block;width:100%;height:auto;border-radius:12px;background:#0a0e14;border:1px solid var(--line)}
+  .controls{display:flex;flex-direction:column;gap:14px;margin-top:14px}
+  .ctrl label{display:flex;justify-content:space-between;font-size:13.5px;font-family:'Spline Sans Mono',monospace;color:var(--muted);margin-bottom:6px}
+  .ctrl label b{color:var(--ink);font-weight:600}
+  input[type=range]{width:100%;-webkit-appearance:none;height:5px;border-radius:5px;background:var(--line);outline:none}
+  input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;background:var(--acc);cursor:pointer;border:3px solid #0d1117;box-shadow:0 0 0 1px var(--acc)}
+  input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:var(--acc);cursor:pointer;border:3px solid #0d1117}
+  .readout{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+  .stat{background:var(--panel-2);border:1px solid var(--line);border-radius:10px;padding:11px 13px}
+  .stat .k{font-size:11.5px;color:var(--muted);font-family:'Spline Sans Mono',monospace}
+  .stat .v{font-size:18px;font-family:'Spline Sans Mono',monospace;margin-top:3px;font-weight:600}
+  .eqline{font-family:'Spline Sans Mono',monospace;background:#10151d;border:1px solid var(--line);border-left:3px solid var(--eq);border-radius:8px;padding:11px 14px;margin:10px 0;font-size:14.2px;color:#dbe5f0;overflow-x:auto;line-height:1.75}
+  .eqline .c{color:var(--muted)}
+  .eqline.res{border-left-color:var(--acc);background:#0f1b1b}
+  .steps{counter-reset:s}
+  .step{counter-increment:s;position:relative;padding-left:34px;margin:16px 0}
+  .step::before{content:counter(s);position:absolute;left:0;top:1px;width:24px;height:24px;border-radius:50%;background:var(--acc);color:#0d1117;font-weight:700;font-size:13px;display:grid;place-items:center;font-family:'Spline Sans Mono',monospace}
+  .step h4{margin:0 0 4px;font-size:15px}
+  .note{background:#16201a;border:1px solid #2a4030;border-left:3px solid var(--acc);border-radius:8px;padding:11px 14px;font-size:13.8px;color:#bfe3da;margin:14px 0}
+  .warn{background:#221b10;border:1px solid #4a3a1c;border-left:3px solid var(--gold);border-radius:8px;padding:11px 14px;font-size:13.8px;color:#f1dcb3;margin:14px 0}
+  .fix{background:#2a1418;border:1px solid #5a2a33;border-left:3px solid #ff5c7c;border-radius:8px;padding:11px 14px;font-size:13.8px;color:#ffd3db;margin:14px 0}
+  .legend{display:flex;gap:16px;flex-wrap:wrap;margin:12px 0 4px;font-size:13px;font-family:'Spline Sans Mono',monospace}
+  .legend span{display:flex;align-items:center;gap:7px;color:var(--muted)}
+  .dot{width:11px;height:11px;border-radius:3px;display:inline-block}
+  table.t{width:100%;border-collapse:collapse;font-size:14px;margin:10px 0}
+  table.t th,table.t td{border-bottom:1px solid var(--line);padding:8px 9px;text-align:left;vertical-align:top}
+  table.t th{font-family:'Spline Sans Mono',monospace;font-size:11.5px;letter-spacing:.06em;color:var(--muted);font-weight:500}
+  table.t td.m{font-family:'Spline Sans Mono',monospace;color:#dbe5f0}
+  .tw{overflow-x:auto}
+  .twists{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;margin-top:6px}
+  .twist{background:linear-gradient(180deg,var(--panel),#13181f);border:1px solid var(--line);border-radius:14px;padding:18px 19px;transition:.2s;position:relative;overflow:hidden}
+  .twist:hover{border-color:#3a4658;transform:translateY(-2px)}
+  .twist .num{font-family:'Spline Sans Mono',monospace;font-size:12px;color:var(--acc);letter-spacing:.1em}
+  .twist h4{font-family:'Fraunces',serif;font-size:18.5px;margin:6px 0 8px;font-weight:600;line-height:1.2}
+  .twist p{font-size:13.8px;color:#bcc7d4;margin:7px 0}
+  .twist .eq{font-family:'Spline Sans Mono',monospace;font-size:12.6px;color:var(--eq);background:#10151d;border-radius:7px;padding:8px 10px;margin-top:10px;border:1px solid var(--line);white-space:normal;word-break:break-word}
+  .twist .from{font-size:11.5px;color:var(--muted);margin-top:9px;font-family:'Spline Sans Mono',monospace}
+  .solbtn{margin-top:11px;font-family:'Spline Sans Mono',monospace;font-size:12px;background:#13201e;color:var(--acc);border:1px solid #2a4a44;padding:7px 13px;border-radius:8px;cursor:pointer;transition:.15s;width:100%;text-align:left}
+  .solbtn:hover{background:#15282e;border-color:var(--acc)}
+  .solbox{display:none;margin-top:10px;padding:12px 14px;background:#0c1418;border:1px solid #243b36;border-left:3px solid var(--acc);border-radius:8px}
+  .solbox.open{display:block;animation:fade .25s ease}
+  .solline{font-family:'Spline Sans Mono',monospace;font-size:12.8px;color:#cfe4dd;margin:5px 0;line-height:1.45}
+  .difficulty{position:absolute;top:14px;right:14px;display:flex;gap:3px}
+  .difficulty i{width:6px;height:6px;border-radius:50%;background:var(--line)}.difficulty i.f{background:var(--acc)}
+  .vec{display:inline-flex;align-items:center;gap:4px;font-family:'Spline Sans Mono',monospace;vertical-align:middle}
+  .vec .col{display:inline-flex;flex-direction:column;text-align:right;line-height:1.35;border-left:2px solid var(--acc);border-right:2px solid var(--acc);border-radius:6px;padding:2px 8px}
+  footer{margin-top:46px;padding-top:20px;border-top:1px solid var(--line);color:var(--muted);font-size:13px;font-family:'Spline Sans Mono',monospace}
+</style>
+<!-- NOTATION-CSS:BEGIN -->
+<style>
+.nvec,.nhat{position:relative;display:inline-block;line-height:1;padding-top:.34em;margin-top:-.2em;font-style:inherit}
+.nvec::after,.nhat::after{content:"";position:absolute;top:.02em;background:currentColor;pointer-events:none}
+.nvec::after{left:-.04em;right:-.12em;height:.36em;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 8'%3E%3Cpath d='M1 4H17M13 1L18 4L13 7' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat center/100% 100%;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 8'%3E%3Cpath d='M1 4H17M13 1L18 4L13 7' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat center/100% 100%}
+.nhat::after{left:12%;right:12%;height:.28em;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M1 5L5 1L9 5' fill='none' stroke='black' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat center/100% 100%;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M1 5L5 1L9 5' fill='none' stroke='black' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat center/100% 100%}
+.nul{text-decoration:underline;text-underline-offset:.16em;text-decoration-thickness:.07em}
+</style>
+<!-- NOTATION-CSS:END -->
+</head>
+<body>
+<!-- SLIDE-CHECK:BEGIN -->
+<details open id="slide-check" style="max-width:1100px;margin:14px auto 6px;padding:12px 16px;border:1px solid #2f5f56;border-left:4px solid #5fd0bd;border-radius:12px;background:#0f1f1d;color:#d8efe9;font:14px/1.55 Inter,Segoe UI,system-ui,sans-serif;position:relative;z-index:2"><summary style="cursor:pointer;font-weight:700;color:#5fd0bd">✓ Slide check — the solution on this page uses only the professor’s slides</summary><ul style="margin:8px 0 0;padding-left:20px"><li style="margin:3px 0"><a href="/page/lecture-3#s3-20" target="_top" style="color:#7fd9c8">3.20</a> critical angle φ<sub>C</sub> = arcsin(n₂/n₁)</li><li style="margin:3px 0"><a href="/page/lecture-3#s3-12" target="_top" style="color:#7fd9c8">3.12</a> TE wave / <a href="/page/lecture-3#s3-13" target="_top" style="color:#7fd9c8">3.13</a> TM wave — split of the given vector</li><li style="margin:3px 0"><a href="/page/lecture-2#s2-7" target="_top" style="color:#7fd9c8">2.7</a> E₀·k = 0 — the TM part must be ⊥ k</li><li style="margin:3px 0"><a href="/page/lecture-3#s3-17" target="_top" style="color:#7fd9c8">3.17</a> Snell, r<sub>TM</sub>, t<sub>TM</sub>, <a href="/page/lecture-3#s3-18" target="_top" style="color:#7fd9c8">3.18</a> r<sub>TE</sub>, t<sub>TE</sub></li><li style="margin:3px 0"><a href="/page/lecture-3#s3-16" target="_top" style="color:#7fd9c8">3.16</a> TM field components E<sub>x</sub> = tE₀cosφₜ, |E<sub>z</sub>| = tE₀sinφₜ, H<sub>y</sub> = tE₀/Z₂</li><li style="margin:3px 0"><a href="/page/lecture-3#s3-1" target="_top" style="color:#7fd9c8">3.1</a> boundary conditions used as checks (E<sub>t</sub>, D<sub>n</sub> continuous)</li><li style="margin:3px 0"><a href="/page/lecture-3#s3-21" target="_top" style="color:#7fd9c8">3.21</a> Brewster angle (why r<sub>TM</sub> &lt; 0)</li></ul><div style="margin-top:10px;padding:8px 12px;border-radius:9px;background:#2a1d0c;border:1px solid #5a4318;color:#f3dcae"><b>Not on the slides — background only, do not use as the exam method:</b><ul style="margin:6px 0 0;padding-left:20px"><li style="margin:3px 0">Unit vectors <span class="nhat">p</span>ᵢ, <span class="nhat">p</span>ᵣ, <span class="nhat">p</span>ₜ — a compact way of writing slide 3.16; same numbers. In the exam write the components as on slide 3.16 (see the Study Coach “Line by line”).</li><li style="margin:3px 0">Evanescent-field decay constant α = k₀√(n₁²sin²θᵢ − n₂²) and “frustrated total reflection” — not on the slides; for n₂ = 1.5 the slide answer is simply total reflection (slide 3.20).</li><li style="margin:3px 0">Power fractions T = |t|²(Z₁/Z₂)(cosθₜ/cosθᵢ) — not on the slides (slide 3.3: amplitude only).</li></ul></div></details>
+<!-- SLIDE-CHECK:END -->
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="wrap">
+  <header class="hero">
+    <p class="kicker">Field Theory &middot; Exercise 5 &middot; Plane wave at a dielectric interface</p>
+    <h1>A mixed TE/TM wave <em>crosses an interface</em></h1>
+    <p class="lede">Part (a): the critical angle of glass/air and what it means. Part (b): a wave with <b>E<sub>i</sub> = (0.8, 1, 0.6)E<sub>0</sub></b> hits the interface n<sub>1</sub> = 2 &rarr; n<sub>2</sub> = 1.7 at 53.13&deg;: split it into TE + TM, apply the sheet&rsquo;s Fresnel formulas, and build the fields in <b>both</b> media (E and H). Then n<sub>2</sub> = 1.5 &mdash; total internal reflection.</p>
+  </header>
+
+  <nav class="tabs">
+    <button data-tab="q" class="active">Question &amp; setup</button>
+    <button data-tab="a">a &middot; Critical angle</button>
+    <button data-tab="split">b &middot; TE / TM split</button>
+    <button data-tab="fres">b &middot; Fresnel coefficients</button>
+    <button data-tab="fields">b &middot; E in both media</button>
+    <button data-tab="hf">b &middot; H in both media</button>
+    <button data-tab="n15">n<sub>2</sub> = 1.5</button>
+    <button data-tab="twist">&#8635; Twisted questions</button>
+    <button data-tab="sum">&check; Summary</button>
+  </nav>
+
+  <!-- ===== QUESTION ===== -->
+  <section class="panel show" id="tab-q">
+    <div class="grid">
+      <div class="stack">
+        <div class="card">
+          <h2>The original question</h2>
+          <p>A plane wave is incident on a material interface. The plane of incidence is the x&ndash;z plane, the interface lies at z = 0. Both media are non-magnetic (&mu;<sub>r</sub> = 1).</p>
+          <p><b>a)</b> Determine the critical angle for total reflection at a glass/air interface (n<sub>glass</sub> = 1.5). Discuss the physical meaning of the angle.</p>
+          <p><b>b)</b> Consider the following situation: &theta;<sub>i</sub> = 53.13&deg;, n<sub>1</sub> = 2, n<sub>2</sub> = 1.7. The electric field vector of the incident wave is
+            <span class="vec">E<sub>i</sub> = <span class="col"><span>0.8</span><span>1</span><span>0.6</span></span> E<sub>0</sub></span> (x, y, z).
+            Determine the electric field in medium 2. What happens if n<sub>2</sub> = 1.5?</p>
+        </div>
+        <div class="card">
+          <h2>What this page adds &mdash; and why</h2>
+          <div class="steps">
+            <div class="step"><h4>Reflected E-field (medium 1)</h4><p>The question asks only for medium 2, but reflection and transmission are two halves of the same boundary problem; once r is known the reflected field costs nothing.</p></div>
+            <div class="step"><h4>Magnetic field in both regions</h4><p>From Faraday&rsquo;s law (H = k&#770; &times; E/Z), exactly the Exercise 2 method.</p></div>
+            <div class="step"><h4>TE + TM decomposition</h4><p>The vector mixes a y-part (&perp; plane of incidence = TE) and an x&ndash;z part (TM). The Fresnel formulas apply to each polarization separately.</p></div>
+          </div>
+          <div class="warn"><b>Honest physics note.</b> The in-plane part of the given vector, (E<sub>x</sub>, E<sub>z</sub>) = (0.8, 0.6), is <i>parallel</i> to k<sub>i</sub> = (sin&theta;<sub>i</sub>, 0, cos&theta;<sub>i</sub>) = (0.8, 0, 0.6) &mdash; a longitudinal component, which a plane wave cannot have (&nabla;&middot;E = 0). The only self-consistent reading: take its magnitude &radic;(0.8&sup2; + 0.6&sup2;) = 1 as the TM amplitude, oriented <b>perpendicular to k</b>. This does not change any Fresnel coefficient.</div>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Geometry &mdash; drag the angle and n<sub>2</sub></h3>
+        <svg id="geoSvg" viewBox="0 0 440 300"></svg>
+        <div class="controls">
+          <div class="ctrl"><label><span>angle of incidence &theta;<sub>i</sub></span> <b id="giO">53.13&deg;</b></label><input type="range" id="gi" min="0" max="89" step="0.01" value="53.13"></div>
+          <div class="ctrl"><label><span>n<sub>2</sub> (n<sub>1</sub> = 2)</span> <b id="gnO">1.70</b></label><input type="range" id="gn" min="1" max="3" step="0.01" value="1.7"></div>
+        </div>
+        <div class="readout" id="geoOut"></div>
+        <div class="legend"><span><i class="dot" style="background:var(--inc)"></i> incident</span><span><i class="dot" style="background:var(--ref)"></i> reflected</span><span><i class="dot" style="background:var(--tra)"></i> transmitted</span></div>
+        <p class="muted" style="font-size:13px">Coordinates as in the slides: x along the interface, z into medium 2, interface at z = 0; medium 1 above (z &lt; 0).</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== A ===== -->
+  <section class="panel" id="tab-a">
+    <div class="grid">
+      <div class="card">
+        <h2>Part (a) &mdash; critical angle glass/air</h2>
+        <p>At the critical angle the transmitted ray grazes the surface: &theta;<sub>t</sub> = 90&deg;.</p>
+        <div class="steps">
+          <div class="step"><h4>Snell with &theta;<sub>t</sub> = 90&deg;</h4><div class="eqline">n<sub>1</sub> sin&theta;<sub>c</sub> = n<sub>2</sub> sin90&deg; &rArr; sin&theta;<sub>c</sub> = n<sub>2</sub>/n<sub>1</sub></div></div>
+          <div class="step"><h4>Glass (1.5) &rarr; air (1)</h4><div class="eqline">&theta;<sub>c</sub> = arcsin(1/1.5) = arcsin(0.6667)</div><div class="eqline res">&theta;<sub>c</sub> = 41.81&deg;</div></div>
+        </div>
+        <h3>Physical meaning</h3>
+        <p>Light going from the denser medium (glass) into the less dense one (air) is bent away from the normal. For every angle <b>above 41.81&deg;</b> it cannot enter the air at all: <b>total internal reflection</b>, |r| = 1 for TE and TM. No power crosses the boundary; on the air side only an evanescent field exists that decays exponentially away from the surface. This is how optical fibres guide light.</p>
+        <div class="note">A critical angle only exists from the denser to the less dense medium (n<sub>1</sub> &gt; n<sub>2</sub>). From air into glass sin&theta;<sub>t</sub> = sin&theta;<sub>i</sub>/1.5 &lt; 1 always.</div>
+      </div>
+      <div class="card">
+        <h3>Glass &rarr; air: below and above &theta;<sub>c</sub></h3>
+        <svg id="critSvg" viewBox="0 0 440 280"></svg>
+        <div class="controls">
+          <div class="ctrl"><label><span>angle in the glass &theta;<sub>i</sub></span> <b id="ciO">30&deg;</b></label><input type="range" id="ci" min="0" max="89" value="30"></div>
+          <div class="ctrl"><label><span>n<sub>glass</sub></span> <b id="cnO">1.50</b></label><input type="range" id="cn" min="1.05" max="2.5" step="0.01" value="1.5"></div>
+        </div>
+        <div class="readout" id="critOut"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SPLIT ===== -->
+  <section class="panel" id="tab-split">
+    <div class="grid">
+      <div class="card">
+        <h2>Part (b) &mdash; splitting the incident wave into TE + TM</h2>
+        <p>Plane of incidence = x&ndash;z plane. By the slide definitions:</p>
+        <div class="tw"><table class="t">
+          <tr><th>Polarization</th><th>E-field direction</th><th>From the given vector</th><th>Amplitude</th></tr>
+          <tr><td>TE (s)</td><td>along y, &perp; plane of incidence</td><td class="m">E<sub>y</sub> = 1</td><td class="m">E<sub>0,TE</sub> = 1</td></tr>
+          <tr><td>TM (p)</td><td>in the x&ndash;z plane, &perp; k</td><td class="m">(E<sub>x</sub>, E<sub>z</sub>) = (0.8, 0.6)</td><td class="m">E<sub>0,TM</sub> = &radic;(0.64 + 0.36) = 1</td></tr>
+        </table></div>
+        <p>Both amplitudes are 1&middot;E<sub>0</sub>. Each part is treated with its own Fresnel formula, then the results are added (superposition).</p>
+        <h3>Orientation of the TM part</h3>
+        <div class="eqline">k&#770;<sub>i</sub> = (sin&theta;<sub>i</sub>, 0, cos&theta;<sub>i</sub>) = (0.8, 0, 0.6) &nbsp;&nbsp; p&#770;<sub>i</sub> = (cos&theta;<sub>i</sub>, 0, &minus;sin&theta;<sub>i</sub>) = (0.6, 0, &minus;0.8)<br>
+          check: k&#770;<sub>i</sub>&middot;p&#770;<sub>i</sub> = 0.48 &minus; 0.48 = 0 &check; &nbsp; k&#770;<sub>i</sub> &times; p&#770;<sub>i</sub> = +y&#770; (H of the TM wave along +y)</div>
+        <div class="eqline res">E<sub>i</sub> = E<sub>0</sub>[ y&#770; (TE) + (0.6, 0, &minus;0.8) (TM) ] e<sup>&minus;jk<sub>1</sub>(0.8x + 0.6z)</sup></div>
+        <div class="note">With this orientation the sheet&rsquo;s convention holds: the tangential (x) parts satisfy cos&theta;<sub>i</sub>(1 + r<sub>TM</sub>) = cos&theta;<sub>t</sub>&middot;t<sub>TM</sub>, which is exactly 1 + r<sub>TM</sub> = (cos&theta;<sub>t</sub>/cos&theta;<sub>i</sub>)t<sub>TM</sub>.</div>
+      </div>
+      <div class="card">
+        <h3>The given vector vs. a real plane wave</h3>
+        <svg id="splitSvg" viewBox="0 0 440 300"></svg>
+        <div class="legend"><span><i class="dot" style="background:#8b97a7"></i> k&#770;<sub>i</sub></span><span><i class="dot" style="background:var(--gold)"></i> given in-plane part (0.8, 0.6)</span><span><i class="dot" style="background:var(--e)"></i> TM part used (&perp; k)</span><span><i class="dot" style="background:var(--acc)"></i> TE part (&odot; y)</span></div>
+        <p class="muted" style="font-size:13px">The gold arrow lies on top of k&#770;: it is longitudinal. The blue arrow has the same length but is turned 90&deg; &mdash; that is the TM field a plane wave can actually carry.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FRESNEL ===== -->
+  <section class="panel" id="tab-fres">
+    <div class="grid">
+      <div class="card">
+        <h2>Angles and Fresnel coefficients</h2>
+        <div class="steps">
+          <div class="step"><h4>Snell</h4><div class="eqline">sin&theta;<sub>t</sub> = (n<sub>1</sub>/n<sub>2</sub>) sin&theta;<sub>i</sub> = (2/1.7)&middot;0.800 = 0.9412 &rArr; &theta;<sub>t</sub> = 70.25&deg;<br>cos&theta;<sub>i</sub> = 0.600 &nbsp;&nbsp; cos&theta;<sub>t</sub> = 0.338</div></div>
+          <div class="step"><h4>Impedances (non-magnetic: Z = Z<sub>0</sub>/n)</h4><div class="eqline">Z<sub>1</sub> = 377/2.0 = 188.5 &Omega; &nbsp;&nbsp; Z<sub>2</sub> = 377/1.7 = 221.8 &Omega;</div></div>
+          <div class="step"><h4>TE</h4><div class="eqline">Z<sub>2</sub>cos&theta;<sub>i</sub> &minus; Z<sub>1</sub>cos&theta;<sub>t</sub> = 133.1 &minus; 63.7 = 69.4 &nbsp;&nbsp; sum = 196.8<br>r<sub>TE</sub> = 69.4/196.8 = +0.3525 &nbsp;&nbsp; t<sub>TE</sub> = 2&middot;221.8&middot;0.600/196.8 = 1.3525 &nbsp; (1 + r = t &check;)</div></div>
+          <div class="step"><h4>TM</h4><div class="eqline">Z<sub>2</sub>cos&theta;<sub>t</sub> &minus; Z<sub>1</sub>cos&theta;<sub>i</sub> = 74.9 &minus; 113.1 = &minus;38.2 &nbsp;&nbsp; sum = 188.0<br>r<sub>TM</sub> = &minus;38.2/188.0 = &minus;0.2029 &nbsp;&nbsp; t<sub>TM</sub> = 266.2/188.0 = 1.4152<br>check: 1 + r<sub>TM</sub> = 0.797 = (0.338/0.600)&middot;1.4152 &check;</div></div>
+        </div>
+        <div class="eqline res">r<sub>TE</sub> = +0.3525 &nbsp; t<sub>TE</sub> = 1.3525 &nbsp;&nbsp;|&nbsp;&nbsp; r<sub>TM</sub> = &minus;0.2029 &nbsp; t<sub>TM</sub> = 1.4152</div>
+        <div class="note">r<sub>TM</sub> is negative because 53.13&deg; is above the Brewster angle &theta;<sub>B</sub> = tan<sup>&minus;1</sup>&radic;(&epsilon;<sub>2</sub>/&epsilon;<sub>1</sub>) = tan<sup>&minus;1</sup>(1.7/2) = 40.36&deg; (slide 3.21) (where r<sub>TM</sub> = 0) but still below the critical angle &theta;<sub>c</sub> = arcsin(1.7/2) = 58.21&deg;. Power check: R<sub>TE</sub> = 12.4 %, T<sub>TE</sub> = 87.6 %; R<sub>TM</sub> = 4.1 %, T<sub>TM</sub> = 95.9 % (sum 1 &check;).</div>
+      </div>
+      <div class="card">
+        <h3>Coefficients vs. angle (n<sub>1</sub> = 2)</h3>
+        <svg id="fresSvg" viewBox="0 0 440 300"></svg>
+        <div class="controls">
+          <div class="ctrl"><label><span>n<sub>2</sub></span> <b id="fnO">1.70</b></label><input type="range" id="fn" min="1" max="3" step="0.01" value="1.7"></div>
+        </div>
+        <div class="legend"><span><i class="dot" style="background:var(--e)"></i> r<sub>TE</sub></span><span><i class="dot" style="background:var(--ref)"></i> r<sub>TM</sub></span><span><i class="dot" style="background:#9cb8ff"></i> t<sub>TE</sub></span><span><i class="dot" style="background:#ffc29e"></i> t<sub>TM</sub></span></div>
+        <p class="muted" style="font-size:13px">Grey line: operating point 53.13&deg;. Gold: Brewster. Teal: critical angle (only when n<sub>2</sub> &lt; n<sub>1</sub>). Beyond &theta;<sub>c</sub>: |r| = 1, no transmitted power.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FIELDS ===== -->
+  <section class="panel" id="tab-fields">
+    <div class="grid">
+      <div class="card">
+        <h2>Electric field in medium 1 and medium 2</h2>
+        <p>Unit vectors of each wave (all &perp; to their own k):</p>
+        <div class="eqline">TE: y&#770; for all three waves<br>TM: p&#770;<sub>i</sub> = (cos&theta;<sub>i</sub>, 0, &minus;sin&theta;<sub>i</sub>), &nbsp; p&#770;<sub>r</sub> = (cos&theta;<sub>i</sub>, 0, +sin&theta;<sub>i</sub>), &nbsp; p&#770;<sub>t</sub> = (cos&theta;<sub>t</sub>, 0, &minus;sin&theta;<sub>t</sub>)</div>
+        <h3>Reflected wave (medium 1)</h3>
+        <div class="eqline">E<sub>r</sub> = r<sub>TE</sub>&middot;y&#770; + r<sub>TM</sub>&middot;p&#770;<sub>r</sub> = 0.3525 y&#770; &minus; 0.2029&middot;(0.6, 0, 0.8)</div>
+        <div class="eqline res">E<sub>r</sub> = (&minus;0.122, +0.353, &minus;0.162) E<sub>0</sub> &nbsp;&middot;&nbsp; e<sup>&minus;jk<sub>1</sub>(x sin&theta;<sub>i</sub> &minus; z cos&theta;<sub>i</sub>)</sup></div>
+        <h3>Transmitted wave (medium 2) &mdash; the original ask</h3>
+        <div class="eqline">E<sub>t</sub> = t<sub>TE</sub>&middot;y&#770; + t<sub>TM</sub>&middot;p&#770;<sub>t</sub> = 1.3525 y&#770; + 1.4152&middot;(0.338, 0, &minus;0.941)</div>
+        <div class="eqline res">E<sub>t</sub> = (+0.478, +1.353, &minus;1.332) E<sub>0</sub> &nbsp;&middot;&nbsp; e<sup>&minus;jk<sub>2</sub>(x sin&theta;<sub>t</sub> + z cos&theta;<sub>t</sub>)</sup></div>
+        <div class="note" id="slide-method"><b>Slide method (exam form, slide 3.16):</b> TE part E<sub>y,t</sub> = t<sub>TE</sub>&middot;1 = 1.353. TM part: E<sub>x,t</sub> = t<sub>TM</sub>E<sub>0</sub>cos&phi;<sub>t</sub> = 1.4152&middot;0.338 = 0.478 and |E<sub>z,t</sub>| = t<sub>TM</sub>E<sub>0</sub>sin&phi;<sub>t</sub> = 1.4152&middot;0.941 = 1.332.<br>
+          <b>Sign of E<sub>z,t</sub>:</b> slide 3.16 is drawn with the wave travelling towards &minus;x (x up); in this exercise it travels towards +x (x right, z down). The slides fix the sign for you: slide 2.7 (E<sub>0</sub>&middot;k = 0) with k<sub>t</sub> &prop; (0.941, 0, 0.338) gives 0.478&middot;0.941 + E<sub>z,t</sub>&middot;0.338 = 0 &rArr; <b>E<sub>z,t</sub> = &minus;1.332</b>; slide 3.1 (normal D continuous) confirms it below. Taking +1.332 literally from slide 3.16 would break both slide rules.</div>
+        <h3>Checks</h3>
+        <div class="eqline">transverse: E<sub>t</sub>&middot;k&#770;<sub>t</sub> = 0.478&middot;0.941 &minus; 1.332&middot;0.338 = 0 &check; &nbsp; E<sub>r</sub>&middot;k&#770;<sub>r</sub> = &minus;0.122&middot;0.8 + (&minus;0.162)(&minus;0.6) = 0 &check;<br>
+          tangential E<sub>x</sub>: 0.600 + (&minus;0.122) = 0.478 &check; &nbsp; tangential E<sub>y</sub>: 1 + 0.353 = 1.353 &check;<br>
+          normal D<sub>z</sub>: n<sub>1</sub>&sup2;(&minus;0.800 &minus; 0.162) = 4&middot;(&minus;0.962) = &minus;3.85 = n<sub>2</sub>&sup2;&middot;(&minus;1.332) = 2.89&middot;(&minus;1.332) &check;</div>
+        <div class="fix"><b>Correction to the earlier long version of this page:</b> it oriented the TM part as (cos&theta;, 0, +sin&theta;), which is not perpendicular to k, and therefore gave E<sub>r</sub> = (&minus;0.122, +0.353, <b>+0.162</b>) and E<sub>t</sub> = (+0.478, +1.353, <b>+1.332</b>). The z-components must have the opposite sign (all three checks above fail otherwise). The x- and y-components and every coefficient were already correct.</div>
+        <div class="note">|t| &gt; 1 is fine: the transmitted amplitude grows, but the wave also travels at a flatter angle and in a medium with a different Z, so the power still balances (R + T = 1).</div>
+      </div>
+      <div class="card">
+        <h3>The three E-vectors in the x&ndash;z plane (+ the y-part)</h3>
+        <svg id="vecSvg" viewBox="0 0 440 320"></svg>
+        <div class="legend"><span><i class="dot" style="background:var(--inc)"></i> incident</span><span><i class="dot" style="background:var(--ref)"></i> reflected</span><span><i class="dot" style="background:var(--tra)"></i> transmitted</span></div>
+        <div class="tw"><table class="t">
+          <tr><th>wave</th><th>E<sub>x</sub></th><th>E<sub>y</sub> (TE)</th><th>E<sub>z</sub></th><th>|E|</th></tr>
+          <tr><td>incident</td><td class="m">+0.600</td><td class="m">+1.000</td><td class="m">&minus;0.800</td><td class="m">1.414</td></tr>
+          <tr><td>reflected</td><td class="m">&minus;0.122</td><td class="m">+0.353</td><td class="m">&minus;0.162</td><td class="m">0.408</td></tr>
+          <tr><td>transmitted</td><td class="m">+0.478</td><td class="m">+1.353</td><td class="m">&minus;1.332</td><td class="m">1.957</td></tr>
+        </table></div>
+        <p class="muted" style="font-size:13px">All values &times; E<sub>0</sub>. Arrows show the in-plane (TM) part drawn on each ray; the y-component (TE) is listed in the table.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== H ===== -->
+  <section class="panel" id="tab-hf">
+    <div class="grid">
+      <div class="card">
+        <h2>Magnetic field in both media</h2>
+        <p>Faraday (Exercise 2 method): &nabla; &times; E = &minus;j&omega;&mu;H &rArr; for each plane wave H = (1/Z)&middot;k&#770; &times; E, |H| = |E|/Z.</p>
+        <h3>TM part &mdash; H along y</h3>
+        <div class="eqline">incident: k&#770;<sub>i</sub> &times; p&#770;<sub>i</sub> = +y&#770; &rArr; H<sub>y,i</sub> = E<sub>0,TM</sub>/Z<sub>1</sub> = 1/188.5 = +5.31&middot;10<sup>&minus;3</sup> E<sub>0</sub><br>
+          reflected: k&#770;<sub>r</sub> &times; p&#770;<sub>r</sub> = &minus;y&#770; &rArr; H<sub>y,r</sub> = &minus;r<sub>TM</sub>/Z<sub>1</sub> = +0.2029/188.5 = +1.08&middot;10<sup>&minus;3</sup> E<sub>0</sub><br>
+          transmitted: k&#770;<sub>t</sub> &times; p&#770;<sub>t</sub> = +y&#770; &rArr; H<sub>y,t</sub> = t<sub>TM</sub>/Z<sub>2</sub> = 1.4152/221.8 = +6.38&middot;10<sup>&minus;3</sup> E<sub>0</sub></div>
+        <h3>TE part &mdash; H in the x&ndash;z plane</h3>
+        <div class="eqline">incident: (1/Z<sub>1</sub>)k&#770;<sub>i</sub> &times; y&#770; = (1/Z<sub>1</sub>)(&minus;cos&theta;<sub>i</sub>, 0, sin&theta;<sub>i</sub>) = 5.31&middot;10<sup>&minus;3</sup>&middot;(&minus;0.600, 0, 0.800) E<sub>0</sub><br>
+          reflected: (r<sub>TE</sub>/Z<sub>1</sub>)k&#770;<sub>r</sub> &times; y&#770; = (0.3525/188.5)(+0.600, 0, 0.800) = 1.87&middot;10<sup>&minus;3</sup>&middot;(0.600, 0, 0.800) E<sub>0</sub><br>
+          transmitted: (t<sub>TE</sub>/Z<sub>2</sub>)(&minus;cos&theta;<sub>t</sub>, 0, sin&theta;<sub>t</sub>) = 6.10&middot;10<sup>&minus;3</sup>&middot;(&minus;0.338, 0, 0.941) E<sub>0</sub></div>
+        <div class="tw"><table class="t">
+          <tr><th>quantity (A/m per V/m of E<sub>0</sub>)</th><th>incident</th><th>reflected</th><th>transmitted</th></tr>
+          <tr><td>TM: H<sub>y</sub></td><td class="m">+5.31e-3</td><td class="m">+1.08e-3</td><td class="m">+6.38e-3</td></tr>
+          <tr><td>TE: |H|</td><td class="m">5.31e-3</td><td class="m">1.87e-3</td><td class="m">6.10e-3</td></tr>
+        </table></div>
+        <div class="note">Sign of the reflected TM H: H<sub>y,r</sub> = &minus;r<sub>TM</sub>E<sub>0</sub>/Z<sub>1</sub> &mdash; the reflected H flips relative to E because k<sub>z</sub> reverses (same reason as (1 &minus; r)/Z<sub>1</sub> in Exercise 2). Tangential H<sub>y</sub> check: (1/188.5)(1 &minus; r<sub>TM</sub>)&middot;&hellip; continuity holds with t<sub>TM</sub>/Z<sub>2</sub>: 5.31 + 1.08 = 6.39 &asymp; 6.38 (&times;10<sup>&minus;3</sup>) &check;</div>
+        <div class="note">Link to Exercise 2: there free space gave Z = &radic;(&mu;<sub>0</sub>/&epsilon;<sub>0</sub>) = 377 &Omega;. Here the same formula gives Z<sub>1</sub> = 377/2 = 188.5 &Omega; and Z<sub>2</sub> = 377/1.7 = 221.8 &Omega;.</div>
+      </div>
+      <div class="card">
+        <h3>H-vectors (TE part) on the three rays</h3>
+        <svg id="hSvg" viewBox="0 0 440 300"></svg>
+        <div class="legend"><span><i class="dot" style="background:var(--h)"></i> H of the TE part (in plane)</span><span><i class="dot" style="background:#ffd0d0"></i> &odot; H<sub>y</sub> of the TM part</span></div>
+        <p class="muted" style="font-size:13px">Arrow length &prop; |H|. Each H is perpendicular to its own ray and to E (E<sub>TE</sub> &odot; along y).</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== n2 = 1.5 ===== -->
+  <section class="panel" id="tab-n15">
+    <div class="grid">
+      <div class="card">
+        <h2>What happens if n<sub>2</sub> = 1.5?</h2>
+        <div class="steps">
+          <div class="step"><h4>Snell check</h4><div class="eqline">sin&theta;<sub>t</sub> = (2/1.5)&middot;0.800 = 1.067 &gt; 1 &rArr; no real angle</div></div>
+          <div class="step"><h4>Critical angle</h4><div class="eqline">&theta;<sub>c</sub> = arcsin(1.5/2) = arcsin(0.75) = 48.59&deg; &lt; 53.13&deg;</div></div>
+          <div class="step"><h4>Consequence</h4><div class="eqline res">Total internal reflection: |r<sub>TE</sub>| = |r<sub>TM</sub>| = 1, no propagating wave in medium 2</div></div>
+          <div class="step"><h4>The evanescent field in medium 2</h4><div class="eqline">k<sub>x</sub> = n<sub>1</sub>k<sub>0</sub>sin&theta;<sub>i</sub> = 1.6k<sub>0</sub> &gt; k<sub>2</sub> = 1.5k<sub>0</sub> &rArr; k<sub>z2</sub> = &minus;j&alpha;, &alpha; = k<sub>0</sub>&radic;(1.6&sup2; &minus; 1.5&sup2;) = 0.557k<sub>0</sub><br>
+            E<sub>2</sub> &prop; e<sup>&minus;&alpha;z</sup>e<sup>&minus;jk<sub>x</sub>x</sup>: decays to 1/e within z = 1/&alpha; = 0.286&lambda;<sub>0</sub></div></div>
+        </div>
+        <p>All energy returns into medium 1. The field still reaches a little into medium 2 (an evanescent wave travelling along x), but it carries no power across the interface &mdash; unless a third medium comes close (frustrated TIR, the principle of fibre couplers).</p>
+      </div>
+      <div class="card">
+        <h3>Field magnitude across the interface</h3>
+        <svg id="evSvg" viewBox="0 0 440 260"></svg>
+        <div class="controls"><div class="ctrl"><label><span>n<sub>2</sub></span> <b id="enO">1.50</b></label><input type="range" id="en" min="1" max="1.99" step="0.01" value="1.5"></div></div>
+        <div class="readout" id="evOut"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== TWISTS ===== -->
+  <section class="panel" id="tab-twist">
+    <div class="card" style="margin-bottom:18px">
+      <h2>Twisted questions &mdash; how the professor can re-pose Exercise 5</h2>
+      <p>Knobs: the <b>materials</b> (n<sub>1</sub>, n<sub>2</sub>, direction), the <b>angle</b> (vs. Brewster and critical angle), the <b>polarization mix</b> of the given vector, and <b>follow-ups</b> (power, evanescent field). &ldquo;Show solution&rdquo; gives the short version; &ldquo;Full solution&rdquo; opens the complete question and every calculation.</p>
+    </div>
+    <div class="twists" id="twistGrid"></div>
+  </section>
+
+  <!-- ===== SUMMARY ===== -->
+  <section class="panel" id="tab-sum">
+    <div class="card">
+      <h2>Summary of all results</h2>
+      <div class="tw"><table class="t">
+        <tr><th>Quantity</th><th>Value</th></tr>
+        <tr><td>Critical angle glass/air (a)</td><td class="m">41.81&deg;</td></tr>
+        <tr><td>Transmission angle &theta;<sub>t</sub></td><td class="m">70.25&deg;</td></tr>
+        <tr><td>Impedances</td><td class="m">Z<sub>1</sub> = 188.5 &Omega;, Z<sub>2</sub> = 221.8 &Omega;</td></tr>
+        <tr><td>r<sub>TE</sub>, t<sub>TE</sub></td><td class="m">+0.3525, +1.3525</td></tr>
+        <tr><td>r<sub>TM</sub>, t<sub>TM</sub></td><td class="m">&minus;0.2029, +1.4152</td></tr>
+        <tr><td>E in medium 1 (reflected)</td><td class="m">(&minus;0.122, +0.353, &minus;0.162) E<sub>0</sub></td></tr>
+        <tr><td>E in medium 2 (transmitted)</td><td class="m">(+0.478, +1.353, &minus;1.332) E<sub>0</sub></td></tr>
+        <tr><td>H<sub>y</sub> (TM): reflected / transmitted</td><td class="m">+1.08e-3 / +6.38e-3 (&times; E<sub>0</sub>, A/m)</td></tr>
+        <tr><td>|H| (TE): reflected / transmitted</td><td class="m">1.87e-3 / 6.10e-3 (&times; E<sub>0</sub>, A/m)</td></tr>
+        <tr><td>Brewster angle (n<sub>1</sub> = 2, n<sub>2</sub> = 1.7)</td><td class="m">40.36&deg;</td></tr>
+        <tr><td>Critical angle (n<sub>1</sub> = 2, n<sub>2</sub> = 1.7)</td><td class="m">58.21&deg;</td></tr>
+        <tr><td>If n<sub>2</sub> = 1.5</td><td class="m">&theta;<sub>c</sub> = 48.59&deg; &lt; 53.13&deg; &rArr; total internal reflection</td></tr>
+      </table></div>
+      <p class="muted">The earlier long-form version of this exercise is still available as &ldquo;Exercise 5 &mdash; original long version&rdquo; on the dashboard (its E<sub>z</sub> signs are corrected here).</p>
+    </div>
+  </section>
+
+  <footer>Solved with the Plane Waves lecture slides and the Winter 25/26 exam equation sheet (Snell, Fresnel TE/TM, impedance, Faraday) &middot; Md Maruf Hossain &mdash; Field Theory for Optical and Microwave Systems.</footer>
+</div>
+
+<script>
+const tabs=document.querySelectorAll('nav.tabs button'),panels=document.querySelectorAll('.panel');
+tabs.forEach(b=>b.addEventListener('click',()=>{tabs.forEach(x=>x.classList.remove('active'));panels.forEach(p=>p.classList.remove('show'));b.classList.add('active');document.getElementById('tab-'+b.dataset.tab).classList.add('show');}));
+const NS='http://www.w3.org/2000/svg';
+function el(t,a,x){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(x!=null)e.textContent=x;return e;}
+function clr(s){while(s.firstChild)s.removeChild(s.firstChild);}
+function arr(s,x1,y1,x2,y2,c,w,op){if(Math.hypot(x2-x1,y2-y1)<1.5)return;s.appendChild(el('line',{x1,y1,x2,y2,stroke:c,'stroke-width':w||2,opacity:op??1,'stroke-linecap':'round'}));const a=Math.atan2(y2-y1,x2-x1),h=7;s.appendChild(el('polygon',{points:`${x2},${y2} ${x2-h*Math.cos(a-.45)},${y2-h*Math.sin(a-.45)} ${x2-h*Math.cos(a+.45)},${y2-h*Math.sin(a+.45)}`,fill:c,opacity:op??1}));}
+function txt(s,x,y,t,c,sz,anc){s.appendChild(el('text',{x,y,fill:c||'#8b97a7','font-size':sz||12,'font-family':'monospace','text-anchor':anc||'start'},t));}
+const C={inc:'#5b8cff',ref:'#ff8a5c',tra:'#5fd0bd',muted:'#8b97a7',line:'#2a3240',gold:'#ffb347',h:'#ff5c5c'};
+const D=Math.PI/180;
+function fres(n1,n2,ti){const st=n1/n2*Math.sin(ti*D);if(st>1)return null;const ci=Math.cos(ti*D),ct=Math.sqrt(1-st*st),Z1=377/n1,Z2=377/n2;
+  return {tt:Math.asin(st)/D,ci,ct,rte:(Z2*ci-Z1*ct)/(Z2*ci+Z1*ct),tte:2*Z2*ci/(Z2*ci+Z1*ct),rtm:(Z2*ct-Z1*ci)/(Z2*ct+Z1*ci),ttm:2*Z2*ci/(Z2*ct+Z1*ci)};}
+function fmt(v){return (v<0?'−':'+')+Math.abs(v).toFixed(4);}
+
+/* geometry */
+function drawGeo(){
+  const ti=+gi.value,n2=+gn.value,n1=2; document.getElementById('giO').textContent=ti.toFixed(2)+'°'; document.getElementById('gnO').textContent=n2.toFixed(2);
+  const s=document.getElementById('geoSvg');clr(s);const W=440,H=300,cx=220,cy=150,R=125;
+  s.appendChild(el('rect',{x:0,y:0,width:W,height:cy,fill:'#13202c'}));s.appendChild(el('rect',{x:0,y:cy,width:W,height:H-cy,fill:'#1d2836'}));
+  s.appendChild(el('line',{x1:0,y1:cy,x2:W,y2:cy,stroke:'#c9d2de','stroke-width':1.5}));s.appendChild(el('line',{x1:cx,y1:10,x2:cx,y2:H-10,stroke:C.muted,'stroke-dasharray':'4 4'}));
+  txt(s,10,20,`medium 1  n1 = 2   Z1 = ${(377/2).toFixed(1)} Ω`);txt(s,10,H-10,`medium 2  n2 = ${n2.toFixed(2)}   Z2 = ${(377/n2).toFixed(1)} Ω`);
+  arr(s,W-60,cy,W-20,cy,C.muted,1.2);txt(s,W-16,cy+4,'x');arr(s,30,cy+20,30,cy+60,C.muted,1.2);txt(s,36,cy+62,'z');
+  const a=ti*D;arr(s,cx-R*Math.sin(a),cy-R*Math.cos(a),cx,cy,C.inc,3);
+  const F=fres(n1,n2,ti);const out=document.getElementById('geoOut');
+  if(F){const b=F.tt*D;arr(s,cx,cy,cx+R*Math.sin(a),cy-R*Math.cos(a),C.ref,2.4);arr(s,cx,cy,cx+R*Math.sin(b),cy+R*Math.cos(b),C.tra,3);
+    out.innerHTML=[['θt',F.tt.toFixed(2)+'°'],['r_TE / t_TE',F.rte.toFixed(3)+' / '+F.tte.toFixed(3)],['r_TM / t_TM',F.rtm.toFixed(3)+' / '+F.ttm.toFixed(3)],['θB / θc',(Math.atan(n2/n1)/D).toFixed(2)+'° / '+(n2<n1?(Math.asin(n2/n1)/D).toFixed(2)+'°':'—')]].map(([k,v])=>`<div class="stat"><div class="k">${k}</div><div class="v">${v}</div></div>`).join('');}
+  else{arr(s,cx,cy,cx+R*Math.sin(a),cy-R*Math.cos(a),C.ref,3.4);txt(s,cx+12,cy+40,'total internal reflection: evanescent field only',C.tra);
+    out.innerHTML=`<div class="stat"><div class="k">regime</div><div class="v">TIR, |r| = 1</div></div><div class="stat"><div class="k">θc</div><div class="v">${(Math.asin(n2/n1)/D).toFixed(2)}°</div></div>`;}
+}
+const gi=document.getElementById('gi'),gn=document.getElementById('gn');gi.addEventListener('input',drawGeo);gn.addEventListener('input',drawGeo);
+
+/* critical angle */
+function drawCrit(){
+  const ti=+document.getElementById('ci').value,n=+document.getElementById('cn').value;document.getElementById('ciO').textContent=ti+'°';document.getElementById('cnO').textContent=n.toFixed(2);
+  const s=document.getElementById('critSvg');clr(s);const W=440,H=280,cx=220,cy=140,R=120;
+  s.appendChild(el('rect',{x:0,y:0,width:W,height:cy,fill:'#11161e'}));s.appendChild(el('rect',{x:0,y:cy,width:W,height:H-cy,fill:'#1f2b3a'}));
+  s.appendChild(el('line',{x1:0,y1:cy,x2:W,y2:cy,stroke:'#c9d2de','stroke-width':1.5}));s.appendChild(el('line',{x1:cx,y1:10,x2:cx,y2:H-10,stroke:C.muted,'stroke-dasharray':'4 4'}));
+  txt(s,10,20,'air  n = 1');txt(s,10,H-10,'glass  n = '+n.toFixed(2));
+  const a=ti*D,tc=Math.asin(1/n)/D;arr(s,cx-R*Math.sin(a),cy+R*Math.cos(a),cx,cy,C.inc,3);
+  const st=n*Math.sin(a);
+  if(st<=1){const b=Math.asin(st);arr(s,cx,cy,cx+R*Math.sin(b),cy-R*Math.cos(b),C.tra,3);arr(s,cx,cy,cx+R*0.6*Math.sin(a),cy+R*0.6*Math.cos(a),C.ref,1.8,.7);}
+  else{arr(s,cx,cy,cx+R*Math.sin(a),cy+R*Math.cos(a),C.ref,3.2);for(let i=1;i<=4;i++)s.appendChild(el('line',{x1:cx-60,y1:cy-i*7,x2:cx+60,y2:cy-i*7,stroke:C.tra,opacity:(0.55*Math.exp(-i*0.6)).toFixed(2),'stroke-width':2}));txt(s,cx+66,cy-14,'evanescent',C.tra);}
+  s.appendChild(el('path',{d:`M ${cx} ${cy+R*0.45} L ${cx-R*0.45*Math.sin(tc*D)} ${cy+R*0.45*Math.cos(tc*D)}`,stroke:C.gold,'stroke-dasharray':'3 3'}));
+  document.getElementById('critOut').innerHTML=[['θc = arcsin(1/n)',tc.toFixed(2)+'°'],['regime',st<=1?'refraction, θt = '+(Math.asin(st)/D).toFixed(1)+'°':'total internal reflection']].map(([k,v])=>`<div class="stat"><div class="k">${k}</div><div class="v" style="font-size:15px">${v}</div></div>`).join('');
+}
+['ci','cn'].forEach(i=>document.getElementById(i).addEventListener('input',drawCrit));
+
+/* split */
+function drawSplit(){
+  const s=document.getElementById('splitSvg');clr(s);const cx=200,cy=160,L=120,a=53.13*D;
+  s.appendChild(el('line',{x1:20,y1:cy,x2:420,y2:cy,stroke:C.line}));s.appendChild(el('line',{x1:cx,y1:20,x2:cx,y2:290,stroke:C.line}));
+  txt(s,410,cy-6,'x');txt(s,cx+6,284,'z');
+  const kx=Math.sin(a),kz=Math.cos(a);
+  arr(s,cx,cy,cx+L*kx,cy+L*kz,C.muted,2.5);txt(s,cx+L*kx+6,cy+L*kz+4,'direction of k_i = (0.8, 0, 0.6)');
+  arr(s,cx,cy,cx+L*0.8,cy+L*0.6,C.gold,4);txt(s,cx+L*0.8-40,cy+L*0.6+30,'given (0.8, ·, 0.6): along k!',C.gold);
+  arr(s,cx,cy,cx+L*0.6,cy-L*0.8,'#5b8cff',3);txt(s,cx+L*0.6+6,cy-L*0.8,'TM used: (0.6, 0, −0.8)  ⊥ k','#9cb8ff');
+  s.appendChild(el('circle',{cx:cx-70,cy:cy-70,r:11,fill:'none',stroke:C.tra,'stroke-width':2}));s.appendChild(el('circle',{cx:cx-70,cy:cy-70,r:3,fill:C.tra}));txt(s,cx-150,cy-90,'TE: E_y = 1 (⊙ y)',C.tra);
+  s.appendChild(el('path',{d:`M ${cx+28*kx} ${cy+28*kz} L ${cx+28*kx+28*0.6} ${cy+28*kz-28*0.8} L ${cx+28*0.6} ${cy-28*0.8}`,fill:'none',stroke:C.muted}));
+}
+
+/* fresnel chart */
+function drawFres(){
+  const n2=+document.getElementById('fn').value,n1=2;document.getElementById('fnO').textContent=n2.toFixed(2);
+  const s=document.getElementById('fresSvg');clr(s);const X0=44,X1=428,Y0=14,Y1=268,vmin=-1,vmax=2;
+  const xs=a=>X0+a/90*(X1-X0),ys=v=>Y1-(v-vmin)/(vmax-vmin)*(Y1-Y0);
+  for(let v=-1;v<=2;v+=0.5){s.appendChild(el('line',{x1:X0,y1:ys(v),x2:X1,y2:ys(v),stroke:v===0?'#3a4658':C.line,'stroke-width':v===0?1.3:.6}));txt(s,X0-6,ys(v)+4,v.toFixed(1),C.muted,10,'end');}
+  for(let a=0;a<=90;a+=15)txt(s,xs(a),Y1+14,a+'°',C.muted,10,'middle');
+  const ser=[['rte','#5b8cff',2.2,''],['rtm','#ff8a5c',2.2,''],['tte','#9cb8ff',1.5,'5 3'],['ttm','#ffc29e',1.5,'5 3']];
+  const tc=n2<n1?Math.asin(n2/n1)/D:91;
+  ser.forEach(([k,c,w,da])=>{let d='',st=false;for(let a=0;a<=89.8;a+=0.2){let v;const F=fres(n1,n2,a);if(F)v=F[k];else v=k[0]==='r'?1:0;d+=(st?'L':'M')+xs(a).toFixed(1)+','+ys(v).toFixed(1)+' ';st=true;}s.appendChild(el('path',{d,fill:'none',stroke:c,'stroke-width':w,'stroke-dasharray':da}));});
+  const tb=Math.atan(n2/n1)/D;s.appendChild(el('line',{x1:xs(tb),y1:Y0,x2:xs(tb),y2:Y1,stroke:C.gold,'stroke-dasharray':'3 3'}));txt(s,xs(tb)+3,Y0+10,'B '+tb.toFixed(1)+'°',C.gold,10);
+  if(tc<90){s.appendChild(el('line',{x1:xs(tc),y1:Y0,x2:xs(tc),y2:Y1,stroke:C.tra,'stroke-dasharray':'3 3'}));txt(s,xs(tc)+3,Y0+22,'c '+tc.toFixed(1)+'°',C.tra,10);}
+  s.appendChild(el('line',{x1:xs(53.13),y1:Y0,x2:xs(53.13),y2:Y1,stroke:C.muted,'stroke-dasharray':'2 4'}));
+}
+document.getElementById('fn').addEventListener('input',drawFres);
+
+/* E vectors */
+function drawVec(){
+  const s=document.getElementById('vecSvg');clr(s);const W=440,H=320,cx=220,cy=160,R=130,ti=53.13*D,tt=70.25*D,sc=48;
+  s.appendChild(el('rect',{x:0,y:0,width:W,height:cy,fill:'#13202c'}));s.appendChild(el('rect',{x:0,y:cy,width:W,height:H-cy,fill:'#1d2836'}));
+  s.appendChild(el('line',{x1:0,y1:cy,x2:W,y2:cy,stroke:'#c9d2de'}));
+  const rays=[['i',cx-R*Math.sin(ti),cy-R*Math.cos(ti),cx,cy,C.inc,[0.6,-0.8]],['r',cx,cy,cx+R*Math.sin(ti),cy-R*Math.cos(ti),C.ref,[-0.122,-0.162]],['t',cx,cy,cx+R*Math.sin(tt),cy+R*Math.cos(tt),C.tra,[0.478,-1.332]]];
+  rays.forEach(([n,x1,y1,x2,y2,c,v])=>{s.appendChild(el('line',{x1,y1,x2,y2,stroke:c,'stroke-width':1.4,opacity:.5,'stroke-dasharray':'5 4'}));
+    const mx=(x1+x2)/2,my=(y1+y2)/2;arr(s,mx,my,mx+v[0]*sc,my+v[1]*sc,c,3);});
+  txt(s,10,20,'medium 1: incident + reflected');txt(s,10,H-10,'medium 2: transmitted');
+  txt(s,W-150,cy-8,'x →');txt(s,W-150,cy+20,'z ↓ into medium 2');
+}
+
+/* H vectors */
+function drawH(){
+  const s=document.getElementById('hSvg');clr(s);const W=440,H=300,cx=220,cy=150,R=120,ti=53.13*D,tt=70.25*D,sc=9000;
+  s.appendChild(el('rect',{x:0,y:0,width:W,height:cy,fill:'#13202c'}));s.appendChild(el('rect',{x:0,y:cy,width:W,height:H-cy,fill:'#1d2836'}));
+  s.appendChild(el('line',{x1:0,y1:cy,x2:W,y2:cy,stroke:'#c9d2de'}));
+  const hs=[[cx-R*Math.sin(ti),cy-R*Math.cos(ti),cx,cy,C.inc,[-0.6*5.31e-3,0.8*5.31e-3]],[cx,cy,cx+R*Math.sin(ti),cy-R*Math.cos(ti),C.ref,[0.6*1.87e-3,0.8*1.87e-3]],[cx,cy,cx+R*Math.sin(tt),cy+R*Math.cos(tt),C.tra,[-0.338*6.10e-3,0.941*6.10e-3]]];
+  hs.forEach(([x1,y1,x2,y2,c,v])=>{s.appendChild(el('line',{x1,y1,x2,y2,stroke:c,'stroke-width':1.4,opacity:.5,'stroke-dasharray':'5 4'}));const mx=(x1+x2)/2,my=(y1+y2)/2;arr(s,mx,my,mx+v[0]*sc,my+v[1]*sc,C.h,3);
+    s.appendChild(el('circle',{cx:mx-16,cy:my,r:7,fill:'none',stroke:'#ffd0d0'}));s.appendChild(el('circle',{cx:mx-16,cy:my,r:2,fill:'#ffd0d0'}));});
+}
+
+/* evanescent */
+function drawEv(){
+  const n2=+document.getElementById('en').value,n1=2,ti=53.13;document.getElementById('enO').textContent=n2.toFixed(2);
+  const s=document.getElementById('evSvg');clr(s);const X0=30,X1=430,Y0=20,Y1=220,mid=230;
+  const kx=n1*Math.sin(ti*D),tir=kx>n2,al=tir?Math.sqrt(kx*kx-n2*n2):0;
+  s.appendChild(el('rect',{x:mid,y:Y0,width:X1-mid,height:Y1-Y0,fill:'#1d2836'}));s.appendChild(el('line',{x1:mid,y1:Y0,x2:mid,y2:Y1,stroke:'#c9d2de'}));
+  txt(s,X0,Y1+18,'medium 1 (z < 0)');txt(s,mid+6,Y1+18,'medium 2 (z > 0)');
+  let d='';for(let i=0;i<=200;i++){const z=-1.5+3*i/200,X=X0+(z+1.5)/3*(X1-X0);let v;if(z<0)v=1;else v=tir?Math.exp(-2*Math.PI*al*z):0.8;d+=(i?'L':'M')+X.toFixed(1)+','+(Y1-v*150).toFixed(1)+' ';}
+  s.appendChild(el('path',{d,fill:'none',stroke:C.tra,'stroke-width':2.4}));txt(s,X0,Y0+10,'|E| envelope (sketch), z in units of λ0');
+  document.getElementById('evOut').innerHTML=tir?`<div class="stat"><div class="k">regime</div><div class="v">TIR</div></div><div class="stat"><div class="k">decay depth 1/α</div><div class="v">${(1/(2*Math.PI*al)).toFixed(3)} λ0</div></div>`:`<div class="stat"><div class="k">regime</div><div class="v">transmission</div></div><div class="stat"><div class="k">θt</div><div class="v">${(Math.asin(kx/n2)/D).toFixed(2)}°</div></div>`;
+}
+document.getElementById('en').addEventListener('input',drawEv);
+
+/* twists */
+const twists=[
+ {n:'V1',d:1,k:'material',t:'Critical angle for other materials',p:'Find &theta;<sub>c</sub> for dense glass (n = 1.8) and for water (n = 1.333) against air.',eq:'&theta;<sub>c</sub> = arcsin(n<sub>2</sub>/n<sub>1</sub>)',sol:['n = 1.8: arcsin(1/1.8) = 33.75&deg;','water: arcsin(1/1.333) = 48.61&deg;','denser material &rArr; smaller critical angle']},
+ {n:'V2',d:1,k:'direction',t:'From air into glass',p:'The wave now travels from air (n<sub>1</sub> = 1) into glass (n<sub>2</sub> = 1.5) at 53.13&deg;. Is there a critical angle?',eq:'sin&theta;<sub>t</sub> = sin&theta;<sub>i</sub>/1.5 &lt; 1',sol:['No critical angle (n<sub>1</sub> &lt; n<sub>2</sub>): &theta;<sub>t</sub> = 32.23&deg;','r<sub>TE</sub> = &minus;0.358, t<sub>TE</sub> = 0.642','r<sub>TM</sub> = &minus;0.031 (close to Brewster 56.31&deg;), t<sub>TM</sub> = 0.687']},
+ {n:'V3',d:2,k:'angle',t:'Incidence exactly at the Brewster angle',p:'n<sub>1</sub> = 2, n<sub>2</sub> = 1.7: at which angle is the reflected wave purely TE? Give the reflected field for the given vector.',eq:'&theta;<sub>B</sub> = arctan(n<sub>2</sub>/n<sub>1</sub>) = 40.36&deg;',sol:['&theta;<sub>B</sub> = 40.36&deg;, r<sub>TM</sub> = 0','reflected field only along y: E<sub>r</sub> = r<sub>TE</sub>(40.36&deg;)&middot;y&#770;','&theta;<sub>B</sub> + &theta;<sub>t</sub> = 90&deg;']},
+ {n:'V4',d:2,k:'angle',t:'Smaller angle: 30&deg;',p:'Same media (2 &rarr; 1.7), same field vector, but &theta;<sub>i</sub> = 30&deg;.',eq:'sin&theta;<sub>t</sub> = (2/1.7)&middot;0.5 = 0.588',sol:['&theta;<sub>t</sub> = 36.03&deg;','r<sub>TE</sub> = +0.115, t<sub>TE</sub> = 1.115','r<sub>TM</sub> = +0.047, t<sub>TM</sub> = 1.121 (below Brewster &rArr; positive)']},
+ {n:'V5',d:1,k:'polarization',t:'Purely TE incident wave',p:'E<sub>i</sub> = (0, 1, 0)E<sub>0</sub>. Fields in medium 2?',eq:'E<sub>t</sub> = t<sub>TE</sub>E<sub>0</sub> y&#770;',sol:['only TE: E<sub>t</sub> = 1.3525E<sub>0</sub> y&#770;','E<sub>r</sub> = 0.3525E<sub>0</sub> y&#770;','no x/z components at all']},
+ {n:'V6',d:2,k:'power',t:'How much power is reflected?',p:'Reflected and transmitted power fractions for TE and TM at 53.13&deg; (2 &rarr; 1.7).',eq:'T = |t|&sup2;(Z<sub>1</sub>/Z<sub>2</sub>)(cos&theta;<sub>t</sub>/cos&theta;<sub>i</sub>)',sol:['TE: R = 12.4 %, T = 87.6 %','TM: R = 4.1 %, T = 95.9 %','R + T = 1 for both &check;']},
+ {n:'V7',d:3,k:'evanescent',t:'Decay depth for n<sub>2</sub> = 1.5',p:'Total internal reflection at 53.13&deg;: how fast does the field decay in medium 2?',eq:'&alpha; = k<sub>0</sub>&radic;(n<sub>1</sub>&sup2;sin&sup2;&theta;<sub>i</sub> &minus; n<sub>2</sub>&sup2;)',sol:['&alpha; = k<sub>0</sub>&radic;(2.56 &minus; 2.25) = 0.557k<sub>0</sub>','1/&alpha; = 0.286&lambda;<sub>0</sub>','e.g. &lambda;<sub>0</sub> = 1 &mu;m &rArr; 0.29 &mu;m']},
+ {n:'V8',d:2,k:'given vector',t:'A properly transverse incident vector',p:'E<sub>i</sub> = (0.6, 1, &minus;0.8)E<sub>0</sub> at 53.13&deg;. Same results?',eq:'(0.6, 0, &minus;0.8)&middot;(0.8, 0, 0.6) = 0',sol:['now the TM part (0.6, &minus;0.8) is &perp; k: amplitude 1','all coefficients and fields identical to the corrected solution','E<sub>t</sub> = (0.478, 1.353, &minus;1.332)E<sub>0</sub>']},
+ {n:'V9',d:3,k:'sweep',t:'Find the n<sub>2</sub> where TIR starts at 53.13&deg;',p:'n<sub>1</sub> = 2, &theta;<sub>i</sub> = 53.13&deg;: below which n<sub>2</sub> is the wave totally reflected?',eq:'n<sub>2</sub> &lt; n<sub>1</sub>sin&theta;<sub>i</sub>',sol:['n<sub>2,crit</sub> = 2&middot;0.8 = 1.6','n<sub>2</sub> = 1.7 &gt; 1.6 &rArr; transmission','n<sub>2</sub> = 1.5 &lt; 1.6 &rArr; TIR']},
+];
+const grid=document.getElementById('twistGrid');
+twists.forEach((t,idx)=>{const c=document.createElement('div');c.className='twist';let d='';for(let i=0;i<3;i++)d+='<i class="'+(i<t.d?'f':'')+'"></i>';
+  c.innerHTML='<div class="difficulty">'+d+'</div><div class="num">'+t.n+' &middot; '+t.k+'</div><h4>'+t.t+'</h4><p>'+t.p+'</p><div class="eq">'+t.eq+'</div>'+
+  '<button class="solbtn" data-i="'+idx+'">Show solution &#9662;</button><div class="solbox" id="sol'+idx+'">'+t.sol.map(l=>'<div class="solline">'+l+'</div>').join('')+'</div>';grid.appendChild(c);});
+document.querySelectorAll('.solbtn').forEach(b=>b.addEventListener('click',function(){const box=document.getElementById('sol'+this.dataset.i);const o=box.classList.toggle('open');this.innerHTML=o?'Hide solution &#9652;':'Show solution &#9662;';}));
+
+drawGeo();drawCrit();drawSplit();drawFres();drawVec();drawH();drawEv();
+</script>
+
+
+
+
+
+
+
+<!-- TWIST-MODAL:BEGIN (generated by tools/inject_twists.py — edit tools/twist_solutions/*.js and re-run) -->
+<style>
+.twm-btn{display:inline-flex;align-items:center;gap:6px;margin-top:10px;padding:6px 12px;border-radius:999px;border:1px solid #2f6f66;
+  background:#0f2421;color:#7fe3d3;font:600 12.5px/1.2 system-ui,-apple-system,"Segoe UI",sans-serif;cursor:pointer;letter-spacing:.01em}
+.twm-btn:hover{background:#143430;border-color:#4fd1c5;color:#c9fff6}
+.twm-ov{position:fixed;inset:0;z-index:2147483000;background:rgba(4,7,11,.74);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);
+  display:none;align-items:center;justify-content:center;padding:2.5vh 2vw}
+.twm-ov.open{display:flex}
+.twm-box{width:min(1020px,96vw);max-height:95vh;display:flex;flex-direction:column;background:#11161e;color:#e3e9f1;border:1px solid #2c3644;
+  border-radius:16px;box-shadow:0 30px 80px rgba(0,0,0,.55);overflow:hidden;font:15px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+.twm-head{display:flex;align-items:flex-start;gap:12px;padding:16px 20px 14px;border-bottom:1px solid #2c3644;background:#141b25}
+.twm-head .twm-meta{flex:1;min-width:0}
+.twm-tag{font:600 11px/1.2 ui-monospace,"Cascadia Code",Consolas,monospace;letter-spacing:.1em;text-transform:uppercase;color:#ffb347}
+.twm-q{margin:6px 0 0;font-size:17px;font-weight:650;line-height:1.35;color:#f3f6fa}
+.twm-x{flex:none;width:36px;height:36px;border-radius:10px;border:1px solid #2c3644;background:#1a2230;color:#c3cdd9;font-size:20px;cursor:pointer;line-height:1}
+.twm-x:hover{background:#243042;color:#fff}
+.twm-body{padding:18px 22px 24px;overflow-y:auto;overscroll-behavior:contain}
+.twm-body h4{margin:18px 0 6px;font-size:14.5px;color:#ffcf8a;display:flex;gap:9px;align-items:baseline}
+.twm-body h4 .twm-n{flex:none;width:22px;height:22px;border-radius:50%;background:#ffb347;color:#11161e;font:700 12px/22px ui-monospace,monospace;text-align:center}
+.twm-body p{margin:6px 0;color:#d2dae4}
+.twm-given{background:#151d29;border:1px solid #2c3a4f;border-radius:10px;padding:10px 14px;margin:0 0 6px;color:#cfd9e6}
+.twm-given b:first-child{color:#8fb4ff}
+.twm-eq{font:14px/1.75 ui-monospace,"Cascadia Code",Consolas,monospace;background:#0c1118;border:1px solid #263142;border-left:3px solid #7aa2f7;
+  border-radius:8px;padding:9px 13px;margin:7px 0;overflow-x:auto;color:#dfe8f3;white-space:normal}
+.twm-res{font:600 15px/1.7 ui-monospace,"Cascadia Code",Consolas,monospace;background:#0e1d1c;border:1px solid #23504a;border-left:4px solid #4fd1c5;
+  border-radius:10px;padding:11px 14px;margin:16px 0 8px;color:#bff5ec}
+.twm-res::before{content:"RESULT";display:block;font:700 10.5px/1 system-ui,sans-serif;letter-spacing:.14em;color:#4fd1c5;margin-bottom:6px}
+.twm-note{background:#16201a;border:1px solid #2a4030;border-left:3px solid #8bd17c;border-radius:8px;padding:10px 13px;margin:12px 0 0;color:#cfe8c9;font-size:14px}
+.twm-note::before{content:"WHY / EXAM TIP";display:block;font:700 10.5px/1 system-ui,sans-serif;letter-spacing:.14em;color:#8bd17c;margin-bottom:6px}
+.twm-warn{background:#231b0f;border:1px solid #4a3a1c;border-left:3px solid #f0b13a;border-radius:8px;padding:10px 13px;margin:10px 0;color:#f1dcb3;font-size:14px}
+.twm-fix{background:#2a1418;border:1px solid #5a2a33;border-left:3px solid #ff5c7c;border-radius:8px;padding:10px 13px;margin:0 0 12px;color:#ffd3db;font-size:14px}
+.twm-fix::before{content:"CORRECTION TO THE SHORT ANSWER";display:block;font:700 10.5px/1 system-ui,sans-serif;letter-spacing:.14em;color:#ff8da1;margin-bottom:6px}
+.twm-fq{background:#101b2e;border:1px solid #2f4a78;border-left:4px solid #7aa2f7;border-radius:10px;padding:12px 15px;margin:0 0 6px;color:#dbe6f7;font-size:15px;line-height:1.65}
+.twm-fq::before{content:"FULL QUESTION (WITH THE TWIST)";display:block;font:700 10.5px/1 system-ui,sans-serif;letter-spacing:.14em;color:#7aa2f7;margin-bottom:8px}
+.twm-fq ol,.twm-fq ul{margin:6px 0 0;padding-left:22px}
+.twm-solhead{display:flex;align-items:center;gap:10px;margin:18px 0 4px;font:700 11px/1 system-ui,sans-serif;letter-spacing:.16em;color:#ffb347}
+.twm-solhead::after{content:"";flex:1;height:1px;background:#2c3644}
+.twm-clone{margin-top:4px}
+.twm-clone *{max-height:none!important}
+.twm-foot{display:flex;align-items:center;gap:10px;padding:10px 16px;border-top:1px solid #2c3644;background:#141b25;font:13px system-ui,sans-serif;color:#8b97a7}
+.twm-foot button{border:1px solid #2c3644;background:#1a2230;color:#d4dce7;border-radius:9px;padding:7px 13px;cursor:pointer;font:600 13px system-ui,sans-serif}
+.twm-foot button:hover:not(:disabled){background:#243042}
+.twm-foot button:disabled{opacity:.35;cursor:default}
+.twm-foot .twm-sp{flex:1}
+@media (max-width:640px){.twm-ov{padding:0}.twm-box{width:100vw;max-height:100vh;height:100vh;border-radius:0}.twm-body{padding:14px 14px 20px}}
+@media print{.twm-ov,.twm-btn{display:none!important}}
+</style>
+<script>
+(function(){
+  var CFG = {"card": "#twistGrid .twist", "title": "h4", "tag": ".num"};
+  var SOL = [
+{ g:'n<sub>1</sub> = 1.8 (flint glass) or 1.333 (water), n<sub>2</sub> = 1 (air).',
+  s:['§Condition','=&theta;<sub>t</sub> = 90&deg; &rArr; n<sub>1</sub>sin&theta;<sub>c</sub> = n<sub>2</sub> &rArr; &theta;<sub>c</sub> = arcsin(n<sub>2</sub>/n<sub>1</sub>)',
+     '§Flint glass','=&theta;<sub>c</sub> = arcsin(1/1.8) = arcsin(0.5556) = 33.75&deg;',
+     '§Water','=&theta;<sub>c</sub> = arcsin(1/1.333) = arcsin(0.7502) = 48.61&deg;',
+     '§Compare with ordinary glass','=n = 1.5: 41.81&deg;'],
+  r:'Flint glass 33.75&deg;, water 48.61&deg; (glass 41.81&deg;): the denser the material, the smaller &theta;<sub>c</sub>.',
+  n:'A small critical angle traps light easily &mdash; this is why diamond (n = 2.42, &theta;<sub>c</sub> = 24.4&deg;) sparkles.'},
+{ g:'Air (n<sub>1</sub> = 1, Z<sub>1</sub> = 377 &Omega;) &rarr; glass (n<sub>2</sub> = 1.5, Z<sub>2</sub> = 251.3 &Omega;), &theta;<sub>i</sub> = 53.13&deg;.',
+  s:['§Critical angle?','=n<sub>1</sub> &lt; n<sub>2</sub> &rArr; sin&theta;<sub>t</sub> = sin&theta;<sub>i</sub>/1.5 &le; 1/1.5 &lt; 1 for every angle &rArr; no critical angle',
+     '§Snell','=sin&theta;<sub>t</sub> = 0.800/1.5 = 0.5333 &rArr; &theta;<sub>t</sub> = 32.23&deg;, cos&theta;<sub>t</sub> = 0.8459, cos&theta;<sub>i</sub> = 0.600',
+     '§Products','=Z<sub>2</sub>cos&theta;<sub>i</sub> = 150.8 &nbsp; Z<sub>1</sub>cos&theta;<sub>t</sub> = 318.9 &nbsp; Z<sub>2</sub>cos&theta;<sub>t</sub> = 212.6 &nbsp; Z<sub>1</sub>cos&theta;<sub>i</sub> = 226.2',
+     '§TE','=r<sub>TE</sub> = (150.8 &minus; 318.9)/469.7 = &minus;0.358 &nbsp;&nbsp; t<sub>TE</sub> = 301.6/469.7 = 0.642',
+     '§TM','=r<sub>TM</sub> = (212.6 &minus; 226.2)/438.8 = &minus;0.031 &nbsp;&nbsp; t<sub>TM</sub> = 301.6/438.8 = 0.687',
+     '§Why r<sub>TM</sub> is so small','=&theta;<sub>B</sub> = arctan(1.5/1) = 56.31&deg; &mdash; 53.13&deg; is close to the Brewster angle'],
+  r:'No critical angle. &theta;<sub>t</sub> = 32.23&deg;; r<sub>TE</sub> = &minus;0.358, t<sub>TE</sub> = 0.642; r<sub>TM</sub> = &minus;0.031, t<sub>TM</sub> = 0.687.',
+  n:'Into a denser medium the wave bends towards the normal; r<sub>TE</sub> is negative (phase jump of 180&deg;).'},
+{ g:'n<sub>1</sub> = 2 &rarr; n<sub>2</sub> = 1.7, E<sub>0,TE</sub> = E<sub>0,TM</sub> = 1.',
+  s:['§Brewster angle (sheet)','=&theta;<sub>B</sub> = arctan&radic;(&epsilon;<sub>2</sub>/&epsilon;<sub>1</sub>) = arctan(n<sub>2</sub>/n<sub>1</sub>) = arctan(0.85) = 40.36&deg;',
+     '§Transmission angle','=sin&theta;<sub>t</sub> = (2/1.7)sin40.36&deg; = 0.7619 &rArr; &theta;<sub>t</sub> = 49.64&deg; (= 90&deg; &minus; 40.36&deg; &check;)',
+     '§Coefficients','=cos&theta;<sub>i</sub> = 0.7619, cos&theta;<sub>t</sub> = 0.6476; Z<sub>1</sub> = 188.5, Z<sub>2</sub> = 221.8 &Omega;',
+     '=r<sub>TM</sub> = (221.8&middot;0.6476 &minus; 188.5&middot;0.7619)/(&hellip;) = (143.6 &minus; 143.6)/287.2 = 0 &nbsp;&nbsp; t<sub>TM</sub> = 2&middot;221.8&middot;0.7619/287.2 = 1.176',
+     '=r<sub>TE</sub> = (221.8&middot;0.7619 &minus; 188.5&middot;0.6476)/(169.0 + 122.1) = 46.9/291.1 = +0.161 &nbsp;&nbsp; t<sub>TE</sub> = 1.161',
+     '§Fields','=E<sub>r</sub> = 0.161E<sub>0</sub> y&#770; (purely TE)','=E<sub>t</sub> = 1.161E<sub>0</sub> y&#770; + 1.176E<sub>0</sub>(cos&theta;<sub>t</sub>, 0, &minus;sin&theta;<sub>t</sub>) = (0.762, 1.161, &minus;0.896)E<sub>0</sub>'],
+  r:'&theta;<sub>i</sub> = &theta;<sub>B</sub> = 40.36&deg;: E<sub>r</sub> = 0.161E<sub>0</sub> y&#770; only; E<sub>t</sub> = (0.762, 1.161, &minus;0.896)E<sub>0</sub>.',
+  n:'At the Brewster angle reflected and transmitted rays are perpendicular (&theta;<sub>B</sub> + &theta;<sub>t</sub> = 90&deg;). The reflected light is fully TE (s) polarized.'},
+{ g:'n<sub>1</sub> = 2 &rarr; n<sub>2</sub> = 1.7, &theta;<sub>i</sub> = 30&deg;.',
+  s:['§Snell','=sin&theta;<sub>t</sub> = (2/1.7)&middot;0.5 = 0.5882 &rArr; &theta;<sub>t</sub> = 36.03&deg;, cos&theta;<sub>t</sub> = 0.8087, cos&theta;<sub>i</sub> = 0.8660',
+     '§Products (Z<sub>1</sub> = 188.5, Z<sub>2</sub> = 221.8 &Omega;)','=Z<sub>2</sub>cos&theta;<sub>i</sub> = 192.1 &nbsp; Z<sub>1</sub>cos&theta;<sub>t</sub> = 152.4 &nbsp; Z<sub>2</sub>cos&theta;<sub>t</sub> = 179.4 &nbsp; Z<sub>1</sub>cos&theta;<sub>i</sub> = 163.2',
+     '§TE','=r<sub>TE</sub> = (192.1 &minus; 152.4)/344.5 = +0.115 &nbsp;&nbsp; t<sub>TE</sub> = 384.2/344.5 = 1.115',
+     '§TM','=r<sub>TM</sub> = (179.4 &minus; 163.2)/342.6 = +0.047 &nbsp;&nbsp; t<sub>TM</sub> = 384.2/342.6 = 1.121',
+     '§Fields in medium 2 (for amplitudes 1)','=E<sub>t</sub> = 1.115 y&#770; + 1.121(0.8087, 0, &minus;0.5882) = (0.907, 1.115, &minus;0.659)E<sub>0</sub>'],
+  r:'&theta;<sub>t</sub> = 36.03&deg;; r<sub>TE</sub> = +0.115, t<sub>TE</sub> = 1.115; r<sub>TM</sub> = +0.047, t<sub>TM</sub> = 1.121.',
+  n:'Below the Brewster angle (40.36&deg;) r<sub>TM</sub> is positive; above it (as at 53.13&deg;) it is negative.'},
+{ g:'E<sub>i</sub> = (0, 1, 0)E<sub>0</sub>, 2 &rarr; 1.7, 53.13&deg;.',
+  s:['§Only the TE coefficients are needed','=r<sub>TE</sub> = +0.3525, t<sub>TE</sub> = 1.3525 (from the main solution)',
+     '§Reflected','=E<sub>r</sub> = 0.3525E<sub>0</sub> y&#770; &middot; e<sup>&minus;jk<sub>1</sub>(x sin&theta;<sub>i</sub> &minus; z cos&theta;<sub>i</sub>)</sup>',
+     '§Transmitted','=E<sub>t</sub> = 1.3525E<sub>0</sub> y&#770; &middot; e<sup>&minus;jk<sub>2</sub>(x sin&theta;<sub>t</sub> + z cos&theta;<sub>t</sub>)</sup>, &theta;<sub>t</sub> = 70.25&deg;',
+     '§Check','=tangential E at z = 0: 1 + 0.3525 = 1.3525 &check;'],
+  r:'E<sub>r</sub> = 0.3525E<sub>0</sub> y&#770;, E<sub>t</sub> = 1.3525E<sub>0</sub> y&#770; (no x or z components).',
+  n:'A TE wave stays TE: reflection and transmission never mix TE and TM at a plane interface.'},
+{ g:'2 &rarr; 1.7, 53.13&deg;: Z<sub>1</sub> = 188.5, Z<sub>2</sub> = 221.8 &Omega;, cos&theta;<sub>i</sub> = 0.600, cos&theta;<sub>t</sub> = 0.338.',
+  s:['§Formulas','=R = |r|&sup2; &nbsp;&nbsp; T = |t|&sup2;&middot;(Z<sub>1</sub>/Z<sub>2</sub>)&middot;(cos&theta;<sub>t</sub>/cos&theta;<sub>i</sub>)',
+     '§Factor','=(Z<sub>1</sub>/Z<sub>2</sub>)(cos&theta;<sub>t</sub>/cos&theta;<sub>i</sub>) = 0.85&middot;0.5632 = 0.4787',
+     '§TE','=R = 0.3525&sup2; = 0.124 &nbsp;&nbsp; T = 1.3525&sup2;&middot;0.4787 = 0.876',
+     '§TM','=R = 0.2029&sup2; = 0.041 &nbsp;&nbsp; T = 1.4152&sup2;&middot;0.4787 = 0.959',
+     '§Check','=TE: 0.124 + 0.876 = 1 &check; &nbsp; TM: 0.041 + 0.959 = 1 &check;'],
+  r:'TE: 12.4 % reflected, 87.6 % transmitted. TM: 4.1 % reflected, 95.9 % transmitted.',
+  n:'Even though |t| &gt; 1, less than 100 % of the power is transmitted: the transmitted beam is wider (cos&theta;<sub>t</sub> &lt; cos&theta;<sub>i</sub>) and Z<sub>2</sub> &gt; Z<sub>1</sub>.'},
+{ g:'n<sub>1</sub> = 2, n<sub>2</sub> = 1.5, &theta;<sub>i</sub> = 53.13&deg; (&theta;<sub>c</sub> = 48.59&deg;).',
+  s:['§Tangential wavenumber (continuous across the interface)','=k<sub>x</sub> = n<sub>1</sub>k<sub>0</sub>sin&theta;<sub>i</sub> = 2&middot;0.8&middot;k<sub>0</sub> = 1.6k<sub>0</sub>',
+     '§Wavenumber in medium 2','=k<sub>2</sub> = n<sub>2</sub>k<sub>0</sub> = 1.5k<sub>0</sub> &lt; k<sub>x</sub>',
+     '§z-component becomes imaginary','=k<sub>z2</sub> = &radic;(k<sub>2</sub>&sup2; &minus; k<sub>x</sub>&sup2;) = &minus;j&alpha;, &alpha; = k<sub>0</sub>&radic;(1.6&sup2; &minus; 1.5&sup2;) = k<sub>0</sub>&radic;0.31 = 0.557k<sub>0</sub>',
+     '§Field','=E<sub>2</sub> &prop; e<sup>&minus;&alpha;z</sup>&middot;e<sup>&minus;jk<sub>x</sub>x</sup>: travels along x, decays along z',
+     '§1/e depth','=1/&alpha; = 1/(0.557&middot;2&pi;/&lambda;<sub>0</sub>) = 0.286&lambda;<sub>0</sub>'],
+  r:'Evanescent field, decay to 1/e within 0.286&lambda;<sub>0</sub>; no power crosses the interface (|r| = 1).',
+  n:'If a second dense medium is brought closer than about a wavelength, the evanescent field couples into it (frustrated total internal reflection).'},
+{ g:'E<sub>i</sub> = (0.6, 1, &minus;0.8)E<sub>0</sub>, k&#770;<sub>i</sub> = (0.8, 0, 0.6).',
+  s:['§Transversality','=E<sub>i</sub>&middot;k&#770;<sub>i</sub> = 0.6&middot;0.8 + 0 + (&minus;0.8)&middot;0.6 = 0 &check; valid plane wave',
+     '§Decomposition','=TE: E<sub>y</sub> = 1 &nbsp;&nbsp; TM: (0.6, 0, &minus;0.8) = 1&middot;p&#770;<sub>i</sub> with p&#770;<sub>i</sub> = (cos&theta;<sub>i</sub>, 0, &minus;sin&theta;<sub>i</sub>)',
+     '§Medium 2','=E<sub>t</sub> = t<sub>TE</sub>y&#770; + t<sub>TM</sub>(cos&theta;<sub>t</sub>, 0, &minus;sin&theta;<sub>t</sub>) = 1.3525y&#770; + 1.4152(0.338, 0, &minus;0.941)',
+     '=E<sub>t</sub> = (0.478, 1.353, &minus;1.332)E<sub>0</sub>'],
+  r:'Same as the corrected main result: E<sub>t</sub> = (0.478, 1.353, &minus;1.332)E<sub>0</sub>.',
+  n:'This is the vector the exercise should have given; it shows why the magnitude-1 reading of (0.8, 0.6) is the right interpretation.'},
+{ g:'n<sub>1</sub> = 2, &theta;<sub>i</sub> = 53.13&deg;, n<sub>2</sub> variable.',
+  s:['§TIR condition','=sin&theta;<sub>t</sub> = (n<sub>1</sub>/n<sub>2</sub>)sin&theta;<sub>i</sub> &gt; 1 &hArr; n<sub>2</sub> &lt; n<sub>1</sub>sin&theta;<sub>i</sub>',
+     '§Insert','=n<sub>2,crit</sub> = 2&middot;0.8 = 1.6',
+     '§Check both cases','=n<sub>2</sub> = 1.7 &gt; 1.6 &rArr; transmitted (&theta;<sub>t</sub> = 70.25&deg;) &nbsp;&nbsp; n<sub>2</sub> = 1.5 &lt; 1.6 &rArr; TIR'],
+  r:'Total internal reflection for n<sub>2</sub> &lt; 1.6.',
+  n:'Equivalent statement: &theta;<sub>c</sub>(n<sub>2</sub> = 1.6) = arcsin(0.8) = 53.13&deg; exactly.'}
+];
+  var QST = [
+"A plane wave travels inside a transparent material and hits the interface to air (n = 1). Determine the critical angle for total reflection for <b>dense flint glass (n = 1.8)</b> and for <b>water (n = 1.333)</b>, and discuss how the critical angle depends on the refractive index.",
+"A plane wave now travels from <b>air (n<sub>1</sub> = 1)</b> into <b>glass (n<sub>2</sub> = 1.5)</b> under &theta;<sub>i</sub> = 53.13&deg; (plane of incidence x&ndash;z, interface z = 0, non-magnetic media). Is there a critical angle? Calculate the transmission angle and the TE and TM reflection and transmission coefficients.",
+"A plane wave with E<sub>i</sub> = (0.8, 1, 0.6)E<sub>0</sub> travels from medium 1 (n<sub>1</sub> = 2) to medium 2 (n<sub>2</sub> = 1.7). At which angle of incidence is the reflected wave <b>purely TE-polarized</b>? Give the reflected and transmitted fields at this angle.",
+"A plane wave with the field vector E<sub>i</sub> = (0.8, 1, 0.6)E<sub>0</sub> (TE and TM amplitude 1 each) travels from n<sub>1</sub> = 2 into n<sub>2</sub> = 1.7, now under <b>&theta;<sub>i</sub> = 30&deg;</b>. Calculate the transmission angle and r<sub>TE</sub>, t<sub>TE</sub>, r<sub>TM</sub>, t<sub>TM</sub>.",
+"The incident wave of Exercise 5 (n<sub>1</sub> = 2 &rarr; n<sub>2</sub> = 1.7, &theta;<sub>i</sub> = 53.13&deg;) is now <b>purely TE-polarized</b>: E<sub>i</sub> = (0, 1, 0)E<sub>0</sub>. Determine the electric field in medium 1 (reflected) and in medium 2.",
+"For the situation of Exercise 5 (n<sub>1</sub> = 2 &rarr; n<sub>2</sub> = 1.7, &theta;<sub>i</sub> = 53.13&deg;), calculate the fractions of the incident power that are reflected and transmitted, separately for the TE and the TM part, and verify energy conservation.",
+"In Exercise 5 the second medium is changed to <b>n<sub>2</sub> = 1.5</b> (n<sub>1</sub> = 2, &theta;<sub>i</sub> = 53.13&deg;). The wave is totally reflected. Describe the field in medium 2 and calculate the distance over which its amplitude decays to 1/e (in units of the free-space wavelength &lambda;<sub>0</sub>).",
+"The incident field of Exercise 5 is now given as the properly transverse vector <b>E<sub>i</sub> = (0.6, 1, &minus;0.8)E<sub>0</sub></b> (n<sub>1</sub> = 2 &rarr; n<sub>2</sub> = 1.7, &theta;<sub>i</sub> = 53.13&deg;). Show that it is a valid plane-wave field and determine the electric field in medium 2.",
+"For the set-up of Exercise 5 (n<sub>1</sub> = 2, &theta;<sub>i</sub> = 53.13&deg;), below which refractive index n<sub>2</sub> of the second medium does total internal reflection occur?"
+];
+  function ready(fn){ if(document.readyState!=='loading') setTimeout(fn,0); else document.addEventListener('DOMContentLoaded',function(){setTimeout(fn,0);}); }
+  function txt(el){ return el ? el.textContent.replace(/\s+/g,' ').trim() : ''; }
+
+  function render(sol){
+    if(!sol) return '';
+    var h='', n=0;
+    if(sol.fix) h+='<div class="twm-fix">'+sol.fix+'</div>';
+    if(sol.g) h+='<div class="twm-given"><b>Given:</b> '+sol.g+'</div>';
+    (sol.s||[]).forEach(function(line){
+      var c=line.charAt(0), rest=line.slice(1);
+      if(c==='§'){ n++; h+='<h4><span class="twm-n">'+n+'</span><span>'+rest+'</span></h4>'; }
+      else if(c==='='){ h+='<div class="twm-eq">'+rest+'</div>'; }
+      else if(c==='!'){ h+='<div class="twm-warn">'+rest+'</div>'; }
+      else { h+='<p>'+line+'</p>'; }
+    });
+    if(sol.r) h+='<div class="twm-res">'+sol.r+'</div>';
+    if(sol.n) h+='<div class="twm-note">'+sol.n+'</div>';
+    return h;
+  }
+
+  ready(function(){
+    var items=[];
+    if(CFG.mode==='pairs'){
+      // heading + answer block pairs inside a section (e.g. "Q1." h3 followed by a .note)
+      var start=document.querySelector(CFG.start);
+      for(var el=start?start.nextElementSibling:null; el && !el.matches(CFG.stop); el=el.nextElementSibling){
+        if(el.matches(CFG.q)){
+          var ans=el.nextElementSibling;
+          while(ans && !ans.matches(CFG.a) && !ans.matches(CFG.q) && !ans.matches(CFG.stop)) ans=ans.nextElementSibling;
+          if(ans && ans.matches(CFG.a)) items.push({card:ans, q:txt(el), clone:ans, tag:CFG.tagText||''});
+        }
+      }
+    } else {
+      document.querySelectorAll(CFG.card).forEach(function(c){
+        items.push({card:c, q:txt(c.querySelector(CFG.title)), tag:CFG.tag?txt(c.querySelector(CFG.tag)):'', clone:CFG.clone?c.querySelector(CFG.clone):null});
+      });
+    }
+    if(!items.length) return;
+
+    var ov=document.createElement('div'); ov.className='twm-ov'; ov.setAttribute('role','dialog'); ov.setAttribute('aria-modal','true');
+    ov.innerHTML='<div class="twm-box"><div class="twm-head"><div class="twm-meta"><div class="twm-tag"></div><div class="twm-q"></div></div>'+
+      '<button class="twm-x" type="button" aria-label="Close">&times;</button></div><div class="twm-body"></div>'+
+      '<div class="twm-foot"><button type="button" data-d="-1">&larr; Previous twist</button><span class="twm-pos"></span><span class="twm-sp"></span>'+
+      '<span>Esc to close</span><button type="button" data-d="1">Next twist &rarr;</button></div></div>';
+    document.body.appendChild(ov);
+    var cur=-1, tagEl=ov.querySelector('.twm-tag'), qEl=ov.querySelector('.twm-q'), body=ov.querySelector('.twm-body'), pos=ov.querySelector('.twm-pos');
+    var prevB=ov.querySelector('[data-d="-1"]'), nextB=ov.querySelector('[data-d="1"]'), lastFocus=null;
+
+    function show(i){
+      cur=i; var it=items[i], sol=SOL[i]||null;
+      tagEl.textContent=(CFG.label||'Twist')+' '+(i+1)+(it.tag?' · '+it.tag:'');
+      qEl.textContent=it.q;
+      var h='';
+      var fq=(QST[i]||'');
+      if(fq) h+='<div class="twm-fq">'+fq+'</div><div class="twm-solhead">SOLUTION</div>';
+      if(sol && sol.fix) h+='<div class="twm-fix">'+sol.fix+'</div>';
+      if(it.clone){
+        var cl=it.clone.cloneNode(true); cl.removeAttribute('id'); cl.style.display='block'; cl.classList.add('open');
+        cl.querySelectorAll('.twm-btn').forEach(function(b){b.remove();});
+        cl.querySelectorAll('[style*="display:none"],[style*="display: none"]').forEach(function(e){e.style.display='';});
+        h+='<div class="twm-clone">'+cl.outerHTML+'</div>';
+        if(sol){ var extra=Object.assign({},sol); delete extra.fix; h+=render(extra); }
+      } else {
+        h+= sol ? render(Object.assign({},sol,{fix:null})) : '<p>No extended solution yet.</p>';
+      }
+      body.innerHTML=h; body.scrollTop=0;
+      pos.textContent=(i+1)+' / '+items.length;
+      prevB.disabled=i===0; nextB.disabled=i===items.length-1;
+    }
+    function open(i){ lastFocus=document.activeElement; show(i); ov.classList.add('open'); document.documentElement.style.overflow='hidden'; ov.querySelector('.twm-x').focus(); }
+    function close(){ ov.classList.remove('open'); document.documentElement.style.overflow=''; if(lastFocus&&lastFocus.focus) lastFocus.focus(); }
+
+    items.forEach(function(it,i){
+      var b=document.createElement('button'); b.type='button'; b.className='twm-btn'; b.innerHTML='Full solution &#10530;';
+      b.addEventListener('click',function(e){ e.stopPropagation(); e.preventDefault(); open(i); });
+      if(CFG.mode==='pairs') it.card.appendChild(b);
+      else (CFG.btnIn ? (it.card.querySelector(CFG.btnIn)||it.card) : it.card).appendChild(b);
+    });
+    ov.addEventListener('click',function(e){ if(e.target===ov) close(); });
+    ov.querySelector('.twm-x').addEventListener('click',close);
+    prevB.addEventListener('click',function(){ if(cur>0) show(cur-1); });
+    nextB.addEventListener('click',function(){ if(cur<items.length-1) show(cur+1); });
+    document.addEventListener('keydown',function(e){
+      if(!ov.classList.contains('open')) return;
+      if(e.key==='Escape'){ e.preventDefault(); e.stopPropagation(); close(); }
+      else if(e.key==='ArrowRight' && cur<items.length-1){ e.stopPropagation(); show(cur+1); }
+      else if(e.key==='ArrowLeft' && cur>0){ e.stopPropagation(); show(cur-1); }
+      else e.stopPropagation();
+    },true);
+  });
+})();
+</script>
+<!-- TWIST-MODAL:END -->
+
+</body>
+</html>

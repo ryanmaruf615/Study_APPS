@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Field Theory Study Hub</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='9' fill='%23a46bff'/%3E%3Cpath d='M5 20c3-9 6-9 9 0s6 9 9 0 6-9 9 0' fill='none' stroke='%23ffffff' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/assets/app.css">
+<script src="/assets/common.js"></script>
+<script src="/assets/shell.js"></script>
+<script src="/assets/coach-data.js"></script>
+<script src="/assets/coach-solve.js"></script>
+<script src="/assets/lecture-examples.js"></script>
+<script src="/assets/coach-examples.js"></script>
+<script src="/assets/coach-new.js"></script>
+<script src="/assets/coach.js"></script>
+<script src="/assets/chat.js" defer></script>
+</head>
+<body class="viewer app">
+
+<aside class="side" id="side" aria-label="Menu"></aside>
+<div class="side-scrim" id="side-scrim"></div>
+
+<div class="vmain">
+<header class="vbar">
+  <button class="icon-btn" id="menu" type="button" title="Show / hide the menu (M)" aria-label="Menu"></button>
+  <a class="icon-btn" id="home" href="/" title="Dashboard (H)"><span id="home-i"></span><span class="hide-sm">Dashboard</span></a>
+  <div class="crumbs" id="crumbs"></div>
+  <div class="grp">
+    <button class="icon-btn" id="prev" type="button" aria-label="Previous page"></button>
+    <button class="icon-btn" id="next" type="button" aria-label="Next page"></button>
+    <span class="sep"></span>
+    <div class="zoom" role="group" aria-label="Zoom the page">
+      <button class="icon-btn" id="zout" type="button" title="Zoom out (−)" aria-label="Zoom out"></button>
+      <button class="icon-btn zval" id="zval" type="button" title="Reset to 100% (0)">100%</button>
+      <button class="icon-btn" id="zin" type="button" title="Zoom in (+)" aria-label="Zoom in"></button>
+    </div>
+    <span class="sep"></span>
+    <button class="icon-btn hide-sm" id="reload" type="button" title="Reload page" aria-label="Reload page"></button>
+    <button class="icon-btn hide-sm" id="print" type="button" title="Print this page" aria-label="Print"></button>
+    <a class="icon-btn hide-sm" id="open" target="_blank" rel="noopener" title="Open standalone in a new tab" aria-label="Open standalone"></a>
+    <button class="icon-btn" id="focus" type="button" title="Focus mode — hide this bar (F)" aria-label="Focus mode"></button>
+  </div>
+</header>
+
+<button class="icon-btn focus-exit" id="focus-exit" type="button" title="Exit focus mode (Esc)"></button>
+
+<div class="frame-wrap">
+  <div class="loading" id="loading"><div><div class="spinner"></div>Loading page…</div></div>
+  <iframe id="frame" title="Study page"></iframe>
+</div>
+</div>
+
+<script>
+(() => {
+  const { esc, badge, ICONS } = Hub;
+  const $ = (id) => document.getElementById(id);
+  const slug = decodeURIComponent(location.pathname.replace(/^\/page\//, '').replace(/\/$/, ''));
+  const frame = $('frame');
+
+  $('menu').innerHTML = ICONS.menu;
+  $('home-i').outerHTML = ICONS.home;
+  $('prev').innerHTML = ICONS.chevLeft + '<span class="hide-sm">Prev</span>';
+  $('next').innerHTML = '<span class="hide-sm">Next</span>' + ICONS.chevRight;
+  $('reload').innerHTML = ICONS.reload;
+  $('zout').innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5M8 11h6"/></svg>';
+  $('zin').innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5M8 11h6M11 8v6"/></svg>';
+  $('print').innerHTML = ICONS.print;
+  $('open').innerHTML = ICONS.external;
+  $('focus').innerHTML = ICONS.expand;
+  $('focus-exit').innerHTML = ICONS.shrink;
+  Shell.mount({});
+
+  // Load the study page right away (it does not depend on the page list).
+  const rawUrl = `/raw/${encodeURIComponent(slug)}${location.hash || ''}`;
+  frame.src = rawUrl;
+  $('open').href = `/raw/${encodeURIComponent(slug)}`;
+  // ---- Keep your place inside the page: coming back (Back button / Prev-Next) restores the scroll position.
+  const SS = (k, v) => { try { if (v === undefined) return sessionStorage.getItem(k); sessionStorage.setItem(k, v); } catch { return null; } };
+  const posKey = 'hub.page.pos.' + slug;
+  const navType = ((performance.getEntriesByType && performance.getEntriesByType('navigation')[0]) || {}).type;
+  frame.addEventListener('load', () => {
+    try {
+      const w = frame.contentWindow;
+      let t = null;
+      w.addEventListener('scroll', () => { clearTimeout(t); t = setTimeout(() => SS(posKey, String(Math.round(w.scrollY))), 150); }, { passive: true });
+      w.addEventListener('pagehide', () => SS(posKey, String(Math.round(w.scrollY))));
+      const y = +SS(posKey);
+      if (navType === 'back_forward' && y && !location.hash) {
+        w.history.scrollRestoration = 'manual';
+        const go = () => w.scrollTo(0, y);
+        go(); setTimeout(go, 350); setTimeout(go, 1000);   // again after the page's own scripts have built their content
+      }
+    } catch { /* not same-origin */ }
+  });
+  // Dashboard button / H key: come back to the same spot of the dashboard
+  $('home').addEventListener('click', () => SS('hub.dash.return', '1'));
+  // ---- Zoom the study page (50 % … 200 %, remembered for all pages)
+  const ZMIN = 0.5, ZMAX = 2;
+  let zoom = Math.min(ZMAX, Math.max(ZMIN, +Hub.store.get('hub.zoom', 1) || 1));
+  function applyZoom() {
+    $('zval').textContent = `${Math.round(zoom * 100)}%`;
+    $('zout').disabled = zoom <= ZMIN + 1e-9;
+    $('zin').disabled = zoom >= ZMAX - 1e-9;
+    try {
+      const d = frame.contentDocument;
+      if (d && d.documentElement) d.documentElement.style.zoom = zoom === 1 ? '' : String(zoom);
+    } catch { /* not same-origin */ }
+  }
+  function setZoom(z) {
+    const w = frame.contentWindow;
+    let ratio = 0;
+    try { ratio = w.scrollY / Math.max(1, w.document.documentElement.scrollHeight); } catch { /* ignore */ }
+    zoom = Math.min(ZMAX, Math.max(ZMIN, Math.round(z * 10) / 10));
+    Hub.store.set('hub.zoom', zoom);
+    applyZoom();
+    try { w.scrollTo(0, ratio * w.document.documentElement.scrollHeight); } catch { /* ignore */ }   // stay at the same part of the page
+  }
+  $('zin').addEventListener('click', () => setZoom(zoom + 0.1));
+  $('zout').addEventListener('click', () => setZoom(zoom - 0.1));
+  $('zval').addEventListener('click', () => setZoom(1));
+  applyZoom();
+
+  frame.addEventListener('load', () => {
+    applyZoom();
+    $('loading').classList.add('done');
+    // Let keyboard shortcuts keep working after clicks inside the page.
+    try {
+      frame.contentWindow.addEventListener('keydown', onKey);
+    } catch { /* cross-origin — not expected */ }
+  });
+
+  let pages = [];
+  let idx = -1;
+
+  function go(i) {
+    if (i < 0 || i >= pages.length) return;
+    location.href = `/page/${encodeURIComponent(pages[i].slug)}`;
+  }
+
+  function setFocus(on) {
+    document.body.classList.toggle('focus', on);
+    Hub.store.set('hub.focus', on);
+  }
+
+  function onKey(e) {
+    const t = e.target;
+    const typing = t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName));
+    if (e.key === 'Escape') {
+      if (window.Coach && Coach.isOpen()) Coach.close();
+      else if (document.body.classList.contains('side-open')) Shell.close();
+      else if (document.body.classList.contains('focus')) setFocus(false);
+      return;
+    }
+    if (typing || e.ctrlKey || e.metaKey || e.altKey) return;
+    if (e.key === '[') go(idx - 1);
+    else if (e.key === ']') go(idx + 1);
+    else if (e.key === 'f' || e.key === 'F') setFocus(!document.body.classList.contains('focus'));
+    else if (e.key === 'm' || e.key === 'M') Shell.toggle();
+    else if (e.key === 'h' || e.key === 'H') { SS('hub.dash.return', '1'); location.href = '/'; }
+    else if ((e.key === 'c' || e.key === 'C') && window.Coach) Coach.toggle();
+    else if (e.key === '+' || e.key === '=') setZoom(zoom + 0.1);
+    else if (e.key === '-' || e.key === '_') setZoom(zoom - 0.1);
+    else if (e.key === '0') setZoom(1);
+  }
+  document.addEventListener('keydown', onKey);
+
+  $('prev').addEventListener('click', () => go(idx - 1));
+  $('next').addEventListener('click', () => go(idx + 1));
+  $('reload').addEventListener('click', () => { $('loading').classList.remove('done'); frame.contentWindow.location.reload(); });
+  $('print').addEventListener('click', () => { frame.contentWindow.focus(); frame.contentWindow.print(); });
+  $('focus').addEventListener('click', () => setFocus(true));
+  $('focus-exit').addEventListener('click', () => setFocus(false));
+  $('menu').addEventListener('click', () => Shell.toggle());
+  if (Hub.store.get('hub.focus', false)) setFocus(true);
+
+  Hub.loadPages().then((data) => {
+    pages = data.pages;
+    idx = pages.findIndex((p) => p.slug === slug);
+    const page = pages[idx];
+    if (!page) { location.replace('/'); return; }
+    window.HubPage = page; // the study chat sends this page as context
+    Shell.setData(data, slug);
+
+    Hub.recordVisit(slug);
+    const { cat, prefix } = Hub.label(page, data.categories);
+    document.title = `${prefix}${page.title} · Field Theory Hub`;
+    $('crumbs').innerHTML = `<span class="cat-${esc(page.category)}" style="display:contents">${badge(page)}</span>
+      <div class="ttl"><div class="t" title="${esc(page.title)}">${esc(page.title)}</div>
+      <div class="c">${esc(cat)}${page.number && page.category === 'exercises' ? ' · Exercise ' + esc(page.number) : ''}${page.number && page.category === 'newexercises' ? ' · Exercise ' + esc(String(page.number).replace(/^N/, '')) + ' (WS 2026/27 sheet)' : ''}${page.number && page.category === 'concepts' ? ' · Step ' + esc(page.number) + ' of reading order' : ''} · ${idx + 1} of ${pages.length}</div></div>`;
+
+    const prev = pages[idx - 1];
+    const next = pages[idx + 1];
+    $('prev').disabled = !prev;
+    $('next').disabled = !next;
+    $('prev').title = prev ? `Previous: ${prev.title}  ( [ )` : '';
+    $('next').title = next ? `Next: ${next.title}  ( ] )` : '';
+
+    // Study coach: floating button + window with theories, tips and the way of thinking (exercise pages only).
+    if ((page.category === 'exercises' || page.category === 'newexercises') && window.Coach && Coach.init(page)) {
+      setInterval(() => {
+        try { Coach.setCovered(!!frame.contentDocument.querySelector('.twm-ov.open')); } catch { /* page not ready */ }
+      }, 400);
+    }
+  }).catch(() => {
+    $('crumbs').innerHTML = '<div class="ttl"><div class="t">Study page</div></div>';
+  });
+})();
+</script>
+</body>
+</html>

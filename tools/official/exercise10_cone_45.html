@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Field Theory &mdash; Exercise 10 Interactive</title>
+@@CSS@@
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <p class="kicker">Field Theory &middot; Exercise 10 &middot; Directivity of a conical pattern</p>
+    <h1>All power into a <em>45&deg; cone</em></h1>
+    <p class="lede">The antenna radiates uniformly into a cone of half-angle 45&deg; and not at all outside. One integral &mdash; the beam solid angle &mdash; gives the directivity. The same result drives the cone approximation of Exercise 8.</p>
+  </header>
+  <nav class="tabs">
+    <button data-tab="q" class="active">Question</button>
+    <button data-tab="sol">Solution</button>
+    <button data-tab="explore">Explore &theta;<sub>0</sub></button>
+    <button data-tab="twist">&#8635; Twisted questions</button>
+    <button data-tab="sum">&check; Summary</button>
+  </nav>
+
+  <section class="panel show" id="tab-q">
+    <div class="grid">
+      <div class="card">
+        <h2>The original question (Exercise 10)</h2>
+        <p>An antenna has a conical radiation pattern with a normalized radiation intensity <b>F(&theta;) = 1 for &theta; between 0&deg; and 45&deg;</b> and zero intensity for &theta; between 45&deg; and 180&deg;. The pattern is independent of the azimuth angle &phi;.</p>
+        <p><b>Calculate the directivity.</b></p>
+      </div>
+      <div class="card">
+        <h3>The pattern</h3>
+        <svg id="coneSvg" viewBox="0 0 440 280"></svg>
+        <p class="muted" style="font-size:13px">Cross-section through the axis (&theta; measured from +z). Rotating it about the axis gives the 3-D cone.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel" id="tab-sol">
+    <div class="grid">
+      <div class="card">
+        <h2>Solution</h2>
+        <div class="steps">
+          <div class="step"><h4>Directivity definition (exam sheet)</h4><div class="eqline">D<sub>0</sub> = 4&pi; / &Omega;<sub>A</sub>, &nbsp;&nbsp; &Omega;<sub>A</sub> = &int;<sub>0</sub><sup>2&pi;</sup>&int;<sub>0</sub><sup>&pi;</sup> |F(&theta;,&phi;)|&sup2; sin&theta; d&theta; d&phi;</div></div>
+          <div class="step"><h4>Insert F = 1 for &theta; &le; 45&deg;, 0 otherwise</h4><div class="eqline">&Omega;<sub>A</sub> = &int;<sub>0</sub><sup>2&pi;</sup>d&phi; &middot; &int;<sub>0</sub><sup>&pi;/4</sup> sin&theta; d&theta; = 2&pi;&middot;[&minus;cos&theta;]<sub>0</sub><sup>&pi;/4</sup> = 2&pi;(1 &minus; cos45&deg;)</div></div>
+          <div class="step"><h4>Numbers</h4><div class="eqline">1 &minus; cos45&deg; = 1 &minus; 0.70711 = 0.29289 &nbsp;&rArr;&nbsp; &Omega;<sub>A</sub> = 2&pi;&middot;0.29289 = 1.840 sr</div></div>
+          <div class="step"><h4>Directivity</h4><div class="eqline res">D<sub>0</sub> = 4&pi;/1.840 = 2/(1 &minus; cos45&deg;) = <b>6.83</b> &nbsp;&rArr;&nbsp; 10log(6.83) = <b>8.34 dBi</b></div></div>
+        </div>
+        <div class="note">General result: D<sub>0</sub> = 2/(1 &minus; cos&theta;<sub>0</sub>). Check the limits: &theta;<sub>0</sub> = 90&deg; (hemisphere) &rArr; 2; &theta;<sub>0</sub> = 180&deg; (sphere) &rArr; 1 (isotropic).</div>
+        <div class="warn">Trap: do not forget the sin&theta; in d&Omega; = sin&theta; d&theta; d&phi;. Without it you would get &Omega; = 2&pi;&middot;&pi;/4 and the wrong D<sub>0</sub> = 2.55.</div>
+      </div>
+      <div class="card">
+        <h3>Solid angle on the unit sphere</h3>
+        <svg id="solidSvg" viewBox="0 0 440 280"></svg>
+        <p class="muted" style="font-size:13px">The cone cuts a cap of area 2&pi;(1 &minus; cos&theta;<sub>0</sub>) out of the unit sphere (area 4&pi;). D<sub>0</sub> = sphere / cap.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel" id="tab-explore">
+    <div class="grid">
+      <div class="card">
+        <h2>D<sub>0</sub> as a function of the cone half-angle</h2>
+        <svg id="dSvg" viewBox="0 0 440 280"></svg>
+      </div>
+      <div class="card">
+        <div class="controls"><div class="ctrl"><label><span>half-angle &theta;<sub>0</sub></span> <b id="tO">45&deg;</b></label><input type="range" id="tR" min="1" max="180" step="0.5" value="45"></div></div>
+        <div class="readout" id="dOut"></div>
+        <div class="note">Exercise 8 uses the same formula with &theta;<sub>0</sub> = HPBW/2 = 5&deg; &rArr; D<sub>0</sub> = 525.6 (27.2 dBi).</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel" id="tab-twist">
+    <div class="card" style="margin-bottom:18px"><h2>Twisted questions &mdash; how the professor can re-pose Exercise 10</h2><p>Knobs: the cone angle, the pattern shape inside the cone, half-space patterns, efficiency, and the reverse question (angle from D<sub>0</sub>).</p></div>
+    <div class="twists" id="twistGrid"></div>
+  </section>
+
+  <section class="panel" id="tab-sum">
+    <div class="card"><h2>Summary</h2><div class="tw"><table class="t">
+      <tr><th>quantity</th><th>value</th></tr>
+      <tr><td>beam solid angle &Omega;<sub>A</sub> = 2&pi;(1 &minus; cos45&deg;)</td><td class="m">1.840 sr</td></tr>
+      <tr><td>directivity D<sub>0</sub> = 4&pi;/&Omega;<sub>A</sub></td><td class="m"><b>6.83 = 8.34 dBi</b></td></tr>
+      <tr><td>general</td><td class="m">D<sub>0</sub> = 2/(1 &minus; cos&theta;<sub>0</sub>)</td></tr>
+    </table></div></div>
+  </section>
+  <footer>Exercise 10 as given on the professor&rsquo;s sheet &middot; directivity integral from the Winter 25/26 exam sheet &middot; the extended cone-directivity guide is kept as a topic guide.</footer>
+</div>
+<script>
+@@JS@@
+const C={e:'#5b8cff',h:'#ff5c5c',acc:'#5fd0bd',muted:'#8b97a7',line:'#2a3240',gold:'#ffb347'};
+const D0=t=>2/(1-Math.cos(t*Math.PI/180));
+function drawCone(id,t0){const s=document.getElementById(id);clr(s);const cx=220,cy=230,R=190,a=t0*Math.PI/180;
+  s.appendChild(el('line',{x1:cx,y1:cy,x2:cx,y2:20,stroke:C.muted,'stroke-dasharray':'4 4'}));txt(s,cx+6,26,'z (θ = 0)');
+  s.appendChild(el('path',{d:`M ${cx} ${cy} L ${cx-R*Math.sin(a)} ${cy-R*Math.cos(a)} A ${R} ${R} 0 0 1 ${cx+R*Math.sin(a)} ${cy-R*Math.cos(a)} Z`,fill:'rgba(95,208,189,.35)',stroke:C.acc,'stroke-width':2}));
+  s.appendChild(el('path',{d:`M ${cx} ${cy-50} A 50 50 0 0 1 ${cx+50*Math.sin(a)} ${cy-50*Math.cos(a)}`,fill:'none',stroke:C.gold,'stroke-width':1.5}));
+  txt(s,cx+50*Math.sin(a/2)+6,cy-50*Math.cos(a/2)-4,'θ₀ = '+t0+'°',C.gold,12);txt(s,20,cy+30>270?268:cy+30,'F = 1 inside the cone, F = 0 outside',C.acc);}
+drawCone('coneSvg',45);
+(function(){const s=document.getElementById('solidSvg');const cx=220,cy=150,R=110,a=Math.PI/4;
+  s.appendChild(el('circle',{cx,cy,r:R,fill:'none',stroke:C.muted}));s.appendChild(el('ellipse',{cx,cy,rx:R,ry:24,fill:'none',stroke:C.line,'stroke-dasharray':'4 4'}));
+  const yc=cy-R*Math.cos(a),rc=R*Math.sin(a);
+  s.appendChild(el('path',{d:`M ${cx-rc} ${yc} A ${R} ${R} 0 0 1 ${cx+rc} ${yc} A ${rc} ${rc*0.22} 0 0 1 ${cx-rc} ${yc} Z`,fill:'rgba(95,208,189,.45)',stroke:C.acc}));
+  s.appendChild(el('ellipse',{cx,cy:yc,rx:rc,ry:rc*0.22,fill:'none',stroke:C.acc}));
+  s.appendChild(el('line',{x1:cx,y1:cy,x2:cx-rc,y2:yc,stroke:C.gold}));s.appendChild(el('line',{x1:cx,y1:cy,x2:cx+rc,y2:yc,stroke:C.gold}));
+  txt(s,cx+R+8,cy-R+20,'cap area = 2π(1 - cos45°) = 1.840',C.acc,12);txt(s,cx+R+8,cy-R+38,'sphere area = 4π = 12.566',C.muted,12);txt(s,cx+R+8,cy-R+56,'D0 = 12.566/1.840 = 6.83','#e8edf4',12);})();
+function drawD(){const t=+document.getElementById('tR').value;document.getElementById('tO').textContent=t+'°';const s=document.getElementById('dSvg');clr(s);
+  const X0=50,X1=428,Y0=14,Y1=250,lmin=0,lmax=3;const xs=v=>X0+v/180*(X1-X0),ys=l=>Y1-(l-lmin)/(lmax-lmin)*(Y1-Y0);
+  for(let l=0;l<=3;l++){s.appendChild(el('line',{x1:X0,y1:ys(l),x2:X1,y2:ys(l),stroke:C.line,'stroke-width':.6}));txt(s,X0-5,ys(l)+4,Math.pow(10,l)+'',C.muted,10,'end');}
+  for(let v=0;v<=180;v+=30)txt(s,xs(v),Y1+16,v+'°',C.muted,10,'middle');
+  let d='';for(let v=1;v<=180;v+=0.5){d+=(v===1?'M':'L')+xs(v).toFixed(1)+','+ys(Math.log10(D0(v))).toFixed(1)+' ';}s.appendChild(el('path',{d,fill:'none',stroke:C.acc,'stroke-width':2.4}));
+  s.appendChild(el('circle',{cx:xs(t),cy:ys(Math.log10(D0(t))),r:5,fill:C.gold}));s.appendChild(el('circle',{cx:xs(45),cy:ys(Math.log10(D0(45))),r:4,fill:'none',stroke:'#e8edf4'}));txt(s,xs(45)+6,ys(Math.log10(D0(45)))-6,'Ex 10: 6.83','#e8edf4',11);
+  const d0=D0(t);document.getElementById('dOut').innerHTML=[['Ω_A',(2*Math.PI*(1-Math.cos(t*Math.PI/180))).toFixed(4)+' sr'],['D0',d0.toFixed(2)],['D0 [dBi]',(10*Math.log10(d0)).toFixed(2)],['vs isotropic',d0>=1?'×'+d0.toFixed(1):'']].map(([k,v])=>`<div class="stat"><div class="k">${k}</div><div class="v">${v}</div></div>`).join('');}
+document.getElementById('tR').addEventListener('input',drawD);drawD();
+const twists=[
+ {n:'V1',d:1,k:'angle',t:'Cone of 30&deg; instead of 45&deg;',p:'F = 1 for 0 &le; &theta; &le; 30&deg;, else 0.',eq:'D<sub>0</sub> = 2/(1 &minus; cos30&deg;)',sol:['1 &minus; cos30&deg; = 0.13397','D<sub>0</sub> = 14.93 = 11.74 dBi','narrower cone &rArr; higher directivity']},
+ {n:'V2',d:1,k:'hemisphere',t:'Uniform over the upper hemisphere',p:'F = 1 for 0 &le; &theta; &le; 90&deg;.',eq:'&Omega;<sub>A</sub> = 2&pi;',sol:['D<sub>0</sub> = 4&pi;/2&pi; = 2','= 3.01 dBi','like an ideal antenna above a ground plane']},
+ {n:'V3',d:2,k:'reverse',t:'Which cone gives 10 dBi?',p:'Find &theta;<sub>0</sub> for D<sub>0</sub> = 10 dBi.',eq:'1 &minus; cos&theta;<sub>0</sub> = 2/D<sub>0</sub>',sol:['D<sub>0</sub> = 10 &rArr; 1 &minus; cos&theta;<sub>0</sub> = 0.2','cos&theta;<sub>0</sub> = 0.8 &rArr; &theta;<sub>0</sub> = 36.87&deg;','full cone 73.7&deg;']},
+ {n:'V4',d:2,k:'shape',t:'F = cos&theta; inside the 45&deg; cone',p:'F(&theta;) = cos&theta; for &theta; &le; 45&deg;, 0 elsewhere.',eq:'&Omega;<sub>A</sub> = 2&pi;&int;cos&sup2;&theta; sin&theta; d&theta;',sol:['&Omega;<sub>A</sub> = (2&pi;/3)(1 &minus; cos&sup3;45&deg;) = (2&pi;/3)(0.6464) = 1.354 sr','D<sub>0</sub> = 4&pi;/1.354 = 9.28','= 9.68 dBi (tapered beam &rArr; higher)']},
+ {n:'V5',d:2,k:'efficiency',t:'Gain with 80 % efficiency',p:'The 45&deg;-cone antenna has &epsilon;<sub>rad</sub> = 80 %.',eq:'G = &epsilon;D<sub>0</sub>',sol:['G = 0.8&middot;6.83 = 5.46','= 8.34 &minus; 0.97 = 7.37 dBi','losses cost 0.97 dB']},
+ {n:'V6',d:3,k:'two cones',t:'Radiation into two opposite 45&deg; cones',p:'F = 1 for &theta; &le; 45&deg; and for &theta; &ge; 135&deg;.',eq:'&Omega;<sub>A</sub> = 2&middot;2&pi;(1 &minus; cos45&deg;)',sol:['&Omega;<sub>A</sub> = 3.680 sr','D<sub>0</sub> = 3.41 = 5.33 dBi','half the single-cone value']},
+];
+const grid=document.getElementById('twistGrid');
+twists.forEach((t,idx)=>{const c=document.createElement('div');c.className='twist';let d='';for(let i=0;i<3;i++)d+='<i class="'+(i<t.d?'f':'')+'"></i>';
+  c.innerHTML='<div class="difficulty">'+d+'</div><div class="num">'+t.n+' &middot; '+t.k+'</div><h4>'+t.t+'</h4><p>'+t.p+'</p><div class="eq">'+t.eq+'</div><button class="solbtn" data-i="'+idx+'">Show solution &#9662;</button><div class="solbox" id="sol'+idx+'">'+t.sol.map(l=>'<div class="solline">'+l+'</div>').join('')+'</div>';grid.appendChild(c);});
+document.querySelectorAll('.solbtn').forEach(b=>b.addEventListener('click',function(){const box=document.getElementById('sol'+this.dataset.i);const o=box.classList.toggle('open');this.innerHTML=o?'Hide solution &#9652;':'Show solution &#9662;';}));
+</script>
+</body>
+</html>

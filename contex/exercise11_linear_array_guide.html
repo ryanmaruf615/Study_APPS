@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Exercise 11 — Linear Array of Isotropic Radiators</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Syne:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a0c10;--bg2:#111318;--bg3:#181c24;--bg4:#1e2330;
+--border:rgba(255,255,255,0.07);--border2:rgba(255,255,255,0.14);
+--text:#e8eaf0;--text2:#c2c6d6;--text3:#9096ac;--muted:#7a8099;--dim:#3d4460;
+--blue:#5b8df6;--blue2:#8fb2ff;--green:#3ecfaa;--teal2:#5fe3c0;--orange:#f0854a;
+--purple:#c97cf4;--yellow:#f5c842;--red:#f0554a;--amber:#f0a83a;
+--acc:#3ecfaa;--acc2:#5fe3c0;
+--mono:'JetBrains Mono',monospace;--sans:'Syne',sans-serif;}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);font-size:14px;line-height:1.65}
+.container{max-width:1100px;margin:0 auto;padding:0 24px}
+.nav{background:rgba(10,12,16,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--border2);position:sticky;top:0;z-index:300}
+.nav-inner{max-width:1100px;margin:0 auto;padding:0 24px;display:flex;align-items:center;gap:4px;height:52px;overflow-x:auto;scrollbar-width:none}
+.nav-inner::-webkit-scrollbar{display:none}
+.nav-brand{font-family:var(--mono);font-weight:700;font-size:12px;color:var(--acc);letter-spacing:.04em;padding-right:16px;border-right:1px solid var(--border2);margin-right:8px;flex-shrink:0}
+.nav a{color:var(--muted);text-decoration:none;font-size:11.5px;font-weight:500;padding:6px 10px;border-radius:6px;white-space:nowrap;font-family:var(--mono);transition:all .15s;flex-shrink:0}
+.nav a:hover{color:var(--text);background:var(--bg3)}
+.hero{padding:52px 0 36px;border-bottom:1px solid var(--border)}
+.tag{display:inline-block;font-family:var(--mono);font-size:11px;color:var(--acc);background:rgba(91,141,246,.1);border:1px solid rgba(91,141,246,.3);padding:4px 12px;border-radius:20px;margin-bottom:18px}
+h1{font-size:2.1rem;font-weight:800;letter-spacing:-.02em;margin-bottom:12px}
+.hero p{color:var(--text3);font-size:14.5px;max-width:700px}
+section{padding:40px 0;border-bottom:1px solid var(--border)}
+.sec-head{display:flex;align-items:baseline;gap:12px;margin-bottom:20px;flex-wrap:wrap}
+.bar{width:4px;height:22px;background:linear-gradient(var(--acc),var(--acc2));border-radius:2px;display:inline-block}
+h2{font-size:1.4rem;font-weight:700;letter-spacing:-.01em}
+.sec-sub{color:var(--muted);font-size:12px;font-family:var(--mono)}
+.card{background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:18px 20px;margin-bottom:14px}
+.card .name{font-weight:700;font-size:14.5px;margin-bottom:8px;color:var(--text)}
+.formula{font-family:var(--mono);background:var(--bg4);border-radius:7px;padding:12px 14px;margin:10px 0;font-size:13.5px;color:var(--blue2);overflow-x:auto}
+.desc{color:var(--text3);font-size:13px;line-height:1.6}
+.note{color:var(--amber);font-size:12px;margin-top:8px;font-family:var(--mono)}
+.tip{color:var(--teal2);font-size:12.5px;margin-top:8px;font-family:var(--mono)}
+.step{display:flex;gap:14px;margin-bottom:18px}
+.step-num{flex-shrink:0;width:30px;height:30px;border-radius:8px;background:var(--bg4);border:1px solid var(--border2);display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-weight:700;color:var(--acc);font-size:13px}
+.step-content{flex:1}
+.step-content .stitle{font-weight:700;margin-bottom:4px;font-size:13.5px}
+.result-box{background:rgba(62,207,170,.08);border:1px solid rgba(62,207,170,.3);border-radius:10px;padding:14px 18px;margin-top:10px}
+.result-box .rlabel{font-family:var(--mono);font-size:10.5px;color:var(--teal2);text-transform:uppercase;letter-spacing:.05em;margin-bottom:4px}
+.result-box .rval{font-family:var(--mono);font-size:15px;color:var(--text);font-weight:700}
+canvas{width:100%;background:var(--bg2);border:1px solid var(--border2);border-radius:12px;display:block}
+.calc-panel{background:var(--bg2);border:1px solid var(--border2);border-radius:14px;padding:22px;margin-top:16px}
+.calc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+.calc-row{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.calc-row label{font-size:11.5px;color:var(--text3);width:120px;flex-shrink:0;font-family:var(--mono)}
+.calc-row input,.calc-row select{flex:1;background:var(--bg4);border:1px solid var(--border2);border-radius:6px;padding:7px 10px;color:var(--text);font-family:var(--mono);font-size:12.5px}
+.calc-out-row{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--border);font-family:var(--mono);font-size:12.5px}
+.calc-out-row span:first-child{color:var(--muted)}
+.calc-out-row span:last-child{color:var(--teal2);font-weight:700;text-align:right}
+.twist-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.twist-card{background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:16px;cursor:pointer;transition:border .15s}
+.twist-card:hover{border-color:var(--acc)}
+.twist-card .tcat{font-family:var(--mono);font-size:10px;color:var(--acc);text-transform:uppercase;margin-bottom:6px}
+.twist-card .tq{font-size:13px;font-weight:600;margin-bottom:8px}
+.twist-card .tans{font-size:12px;color:var(--text3);max-height:0;overflow:hidden;transition:max-height .3s}
+.twist-card.open .tans{max-height:600px;margin-top:8px}
+.twist-card .thint{font-family:var(--mono);font-size:10.5px;color:var(--dim)}
+.tbl-wrap{background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:6px 12px;overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+th{text-align:left;color:var(--muted);font-family:var(--mono);font-weight:500;font-size:11px;text-transform:uppercase;padding:8px 12px;border-bottom:1px solid var(--border2)}
+td{padding:9px 12px;border-bottom:1px solid var(--border);color:var(--text2)}
+td.mono{font-family:var(--mono)}
+.controls-row{display:flex;gap:16px;flex-wrap:wrap;margin-top:14px;align-items:center}
+.controls-row label{font-family:var(--mono);font-size:11.5px;color:var(--text3);display:flex;align-items:center;gap:6px}
+.controls-row input[type=range]{width:130px}
+.catcount{display:inline-block;background:var(--bg4);color:var(--acc);font-family:var(--mono);font-size:11px;padding:3px 10px;border-radius:12px;margin-left:8px}
+ul.tips{padding-left:20px;color:var(--text2);font-size:13px;line-height:2}
+footer{padding:30px 0;text-align:center;color:var(--dim);font-family:var(--mono);font-size:11px}
+</style></head><body>
+
+<nav class="nav"><div class="nav-inner">
+<span class="nav-brand">EXERCISE 11</span>
+<a href="#problem">Problem</a><a href="#theory">Theory</a><a href="#solution">Solution a-d</a>
+<a href="#viz">AF Visualizer</a><a href="#steering">Steering</a><a href="#grating">Grating Lobes</a>
+<a href="#tips">Tips</a><a href="#calc">Calculator</a><a href="#twists">Twists</a>
+</div></nav>
+
+<div class="hero"><div class="container">
+<div class="tag">Field Theory &middot; Exercise 11 &middot; Linear Antenna Array</div>
+<h1>Exercise 11 &mdash; Linear Array of Isotropic Radiators</h1>
+<p>A uniform linear array of N isotropic radiators with equal spacing d and equal excitation. Find the normalized array factor, main lobe direction, SLL, the effect of dipole elements, and the large-array HPBW. This is the densest formula-toolkit exercise in the course &mdash; almost every array question the professor can ask lives here.</p>
+</div></div>
+
+<section id="problem"><div class="container">
+<div class="sec-head"><span class="bar"></span><h2>The Problem</h2></div>
+<div class="card">
+<div class="name">Given</div>
+<div class="desc">A linear array of N = 4 isotropic radiators positioned along the y-axis at y = 0, d, 2d, 3d. Excitation currents are constant: I&#8345; = I = const., with uniform phase (no progressive phase shift, &alpha; = 0). Element spacing d = &lambda;/2.</div>
+<div class="formula">N = 4 &nbsp;|&nbsp; d = &lambda;/2 &nbsp;|&nbsp; I&#8345; = const. &nbsp;|&nbsp; &alpha; = 0</div>
+<div class="name" style="margin-top:14px">Find</div>
+<div class="desc">
+(a) Main lobe direction and the SLL &nbsp;&middot;&nbsp;
+(b) How the pattern changes if the isotropic radiators are replaced with x-oriented ideal dipoles &nbsp;&middot;&nbsp;
+(c) What happens as the number of elements increases &nbsp;&middot;&nbsp;
+(d) For array length 20&lambda; (Nd &#8811; &lambda;), calculate the HPBW using the common approximation
+</div>
+</div>
+</div></section>
+
+<section id="theory"><div class="container">
+<div class="sec-head"><span class="bar"></span><h2>Theory &mdash; The Array Factor Toolkit</h2></div>
+<div class="card">
+<div class="name">The two formulas everything reduces to</div>
+<div class="formula">AF = (1/N) &middot; sin(N&psi;/2) / sin(&psi;/2) &nbsp;&nbsp;where&nbsp;&nbsp; &psi; = kd&middot;cos&theta; + &alpha;</div>
+<div class="desc">&psi; is the total phase difference between adjacent elements as seen in direction &theta;. It bundles two things: the geometric path-length phase (kd cos&theta;) and the deliberately applied electronic phase (&alpha;). Every question about beam direction, nulls, steering, or grating lobes is really a question about &psi;.</div>
+<div class="tip">Master key: set &psi; = 0 to find the main beam. That single condition answers broadside/endfire/steering/&Delta;&alpha; questions.</div>
+</div>
+<div class="tbl-wrap"><table>
+<tr><th>Quantity</th><th>Condition / Formula</th><th>Notes</th></tr>
+<tr><td>Main beam</td><td class="mono">&psi;=0 &rArr; cos&theta;&#8320; = &minus;&alpha;/(kd)</td><td>All elements add in phase</td></tr>
+<tr><td>Nulls</td><td class="mono">&theta;&#8345; = cos&#8315;&sup1;(&minus;&alpha;/kd &plusmn; n&lambda;/Nd)</td><td>n=1,2,3... (skip multiples of N)</td></tr>
+<tr><td>SLL (first)</td><td class="mono">20log[(1/N)&middot;1/sin(3&pi;/2N)]</td><td>&rarr; &minus;13.2 dB as N&rarr;&infin;</td></tr>
+<tr><td>HPBW (Nd&#8811;&lambda;)</td><td class="mono">0.886&middot;&lambda;/(Nd) rad</td><td>Large-array approximation only</td></tr>
+<tr><td>Directivity</td><td class="mono">D&#8320; &asymp; 2Nd/&lambda;</td><td>Broadside, large array</td></tr>
+<tr><td>Steering phase</td><td class="mono">&alpha; = &minus;kd&middot;cos&theta;&#8320;</td><td>Mind the negative sign</td></tr>
+<tr><td>Total pattern</td><td class="mono">F = EF &times; AF</td><td>Multiply, never add</td></tr>
+</table></div>
+</div></section>
+
+<section id="solution"><div class="container">
+<div class="sec-head"><span class="bar"></span><h2>Complete Solution</h2></div>
+
+<div class="card"><div class="name">Part (a) &mdash; Main lobe direction and SLL</div>
+<div class="step"><div class="step-num">1</div><div class="step-content">
+<div class="stitle">Write &psi; for this array</div>
+<div class="desc">With d=&lambda;/2, kd = (2&pi;/&lambda;)(&lambda;/2) = &pi;. With &alpha;=0:</div>
+<div class="formula">&psi; = &pi;&middot;cos&theta;</div>
+</div></div>
+<div class="step"><div class="step-num">2</div><div class="step-content">
+<div class="stitle">Main lobe: set &psi;=0</div>
+<div class="formula">&pi;cos&theta; = 0 &rArr; cos&theta; = 0 &rArr; &theta;&#8320; = 90&deg; (broadside)</div>
+<div class="desc">With no progressive phase, the beam always points perpendicular to the array axis. Makes physical sense: only at broadside do all four elements have zero path-length difference to the far-field point.</div>
+</div></div>
+<div class="step"><div class="step-num">3</div><div class="step-content">
+<div class="stitle">Find the nulls (to locate the side lobes)</div>
+<div class="formula">cos&theta;&#8345; = &plusmn;n&lambda;/(Nd) = &plusmn;n&lambda;/(4&middot;&lambda;/2) = &plusmn;n/2</div>
+<div class="desc">n=1: cos&theta;=&plusmn;0.5 &rArr; &theta; = 60&deg;, 120&deg;. n=2: cos&theta;=&plusmn;1 &rArr; &theta; = 0&deg;, 180&deg;. So nulls at 0&deg;, 60&deg;, 120&deg;, 180&deg;.</div>
+</div></div>
+<div class="step"><div class="step-num">4</div><div class="step-content">
+<div class="stitle">Compute the SLL from the formula</div>
+<div class="formula">SLL = 20log[(1/4)&middot;1/sin(3&pi;/8)] = 20log[(0.25)(1/0.92388)] = 20log(0.27060) = &minus;11.35 dB</div>
+<div class="desc">The first side lobe peaks roughly halfway between the nulls at 60&deg; and 0&deg;, i.e. near &theta;&asymp;41&deg; (and mirrored at 139&deg;).</div>
+</div></div>
+<div class="result-box"><div class="rlabel">Part (a) result</div><div class="rval">Main lobe: &theta;&#8320; = 90&deg; (broadside) &nbsp;|&nbsp; SLL &asymp; &minus;11.3 dB &nbsp;|&nbsp; nulls at 0&deg;, 60&deg;, 120&deg;, 180&deg;</div></div>
+</div>
+
+<div class="card"><div class="name">Part (b) &mdash; Replacing isotropic radiators with x-oriented dipoles</div>
+<div class="step"><div class="step-num">1</div><div class="step-content">
+<div class="stitle">Apply pattern multiplication</div>
+<div class="formula">F(&theta;,&phi;) = EF(&theta;,&phi;) &middot; AF(&theta;,&phi;)</div>
+<div class="desc">The array factor is <b>unchanged</b> &mdash; it depends only on geometry (N, d, &alpha;), never on what kind of element you use. Only the element factor is new.</div>
+</div></div>
+<div class="step"><div class="step-num">2</div><div class="step-content">
+<div class="stitle">Insert the dipole element pattern</div>
+<div class="desc">An ideal dipole has element pattern proportional to sin(angle from its own axis). In the plane of interest, this contributes a sin&theta;-type factor that is zero along the dipole axis.</div>
+<div class="formula">F(&theta;) = sin&theta; &middot; (1/4)&middot;sin(4&psi;/2)/sin(&psi;/2)</div>
+</div></div>
+<div class="step"><div class="step-num">3</div><div class="step-content">
+<div class="stitle">Consequences</div>
+<div class="desc">New nulls appear wherever the element pattern is zero (&theta;=0&deg;, 180&deg;) &mdash; on top of the array factor's own nulls. Side lobes near the array axis get suppressed by the element pattern taper, so the effective SLL in those directions improves. The broadside main beam at 90&deg; is unaffected (sin90&deg;=1, maximum of both factors).</div>
+</div></div>
+<div class="result-box"><div class="rlabel">Part (b) result</div><div class="rval">F = sin&theta; &times; AF(&theta;). Extra nulls at 0&deg;/180&deg;; main beam still 90&deg;; near-axis side lobes suppressed.</div></div>
+</div>
+
+<div class="card"><div class="name">Part (c) &mdash; Effect of increasing N</div>
+<div class="tbl-wrap"><table>
+<tr><th>Property</th><th>Trend as N &uarr;</th><th>Reason</th></tr>
+<tr><td>Beamwidth (HPBW)</td><td class="mono">decreases &prop; &lambda;/(Nd)</td><td>Larger effective aperture</td></tr>
+<tr><td>Directivity D&#8320;</td><td class="mono">increases &prop; 2Nd/&lambda;</td><td>Energy squeezed into narrower beam</td></tr>
+<tr><td>SLL</td><td class="mono">improves toward &minus;13.2 dB</td><td>Uniform-excitation ceiling</td></tr>
+<tr><td>Number of side lobes</td><td class="mono">increases</td><td>More nulls fit in visible space</td></tr>
+<tr><td>Main beam direction</td><td class="mono">unchanged (90&deg;)</td><td>Depends only on &alpha;, not N</td></tr>
+</table></div>
+<div class="result-box"><div class="rlabel">Part (c) result</div><div class="rval">More elements &rarr; narrower beam, higher directivity, lower SLL (floor &minus;13.2 dB), more side lobes.</div></div>
+</div>
+
+<div class="card"><div class="name">Part (d) &mdash; HPBW for a 20&lambda; array</div>
+<div class="step"><div class="step-num">1</div><div class="step-content">
+<div class="stitle">Identify Nd</div>
+<div class="desc">Array length = Nd = 20&lambda;. Since Nd &#8811; &lambda;, the large-array approximation is valid.</div>
+</div></div>
+<div class="step"><div class="step-num">2</div><div class="step-content">
+<div class="stitle">Apply the approximation (result in radians)</div>
+<div class="formula">&theta;_HPBW &asymp; 0.886&middot;&lambda;/(Nd) = 0.886&lambda;/(20&lambda;) = 0.0443 rad</div>
+</div></div>
+<div class="step"><div class="step-num">3</div><div class="step-content">
+<div class="stitle">Convert to degrees</div>
+<div class="formula">0.0443 &times; 180/&pi; = 2.54&deg;</div>
+</div></div>
+<div class="result-box"><div class="rlabel">Part (d) result</div><div class="rval">HPBW &asymp; 2.54&deg; &nbsp;(and D&#8320; &asymp; 2&times;20 = 40, i.e. 16.0 dBi)</div></div>
+</div>
+</div></section>
+
+<section id="viz"><div class="container">
+<div class="sec-head"><span class="bar"></span><h2>Array Factor Visualizer</h2><span class="sec-sub">Cartesian + polar, live</span></div>
+<canvas id="afCanvas" width="900" height="440"></canvas>
+<div class="controls-row">
+<label>N <input type="range" id="v-n" min="2" max="20" step="1" value="4"><span id="v-n-val">4</span></label>
+<label>d (&times;&lambda;) <input type="range" id="v-d" min="0.1" max="1.5" step="0.05" value="0.5"><span id="v-d-val">0.50</span></label>
+<label>steer &theta;&#8320; (&deg;) <input type="range" id="v-steer" min="0" max="180" step="1" value="90"><span id="v-steer-val">90</span></label>
+<label>elements
+<select id="v-elem"><option value="iso">Isotropic</option><option value="dip">Dipole (sin&theta;)</option></select></label>
+</div>
+<div class="result-box"><div class="rlabel">Live readout</div><div class="rval" id="viz-out">&mdash;</div></div>
+</div></section>
+
+<section id="steering"><div class="container">
+<div class="sec-head"><span class="bar"></span><h2>Beam Steering &mdash; The &psi;=0 Machine</h2></div>
+<div class="card">
+<div class="name">Every steering question in one line</div>
+<div class="formula">&psi; = 0 &rArr; kd&middot;cos&theta;&#8320; + &alpha; = 0 &rArr; &alpha; = &minus;kd&middot;cos&theta;&#8320; &nbsp;&nbsp;or&nbsp;&nbsp; cos&theta;&#8320; = &minus;&alpha;/(kd)</div>
+</div>
+<div class="tbl-wrap"><table>
+<tr><th>Case</th><th>&alpha;</th><th>Beam direction &theta;&#8320;</th></tr>
+<tr><td>Broadside</td><td class="mono">0</td><td class="mono">90&deg; (perpendicular to axis)</td></tr>
+<tr><td>Endfire (forward)</td><td class="mono">&minus;kd</td><td class="mono">0&deg;</td></tr>
+<tr><td>Endfire (backward)</td><td class="mono">+kd</td><td class="mono">180&deg;</td></tr>
+<tr><td>Scanned to &theta;&#8320;</td><td class="mono">&minus;kd cos&theta;&#8320;</td><td class="mono">&theta;&#8320; (arbitrary)</td></tr>
+</table></div>
+<div class="card" style="margin-top:14px">
+<div class="name">&Delta;&alpha; (delta-alpha) questions</div>
+<div class="desc">"How much must the phase change to move the beam from &theta;&#8321; to &theta;&#8322;?" &mdash; compute &alpha; at each angle and subtract:</div>
+<div class="formula">&Delta;&alpha; = &alpha;&#8322; &minus; &alpha;&#8321; = &minus;kd(cos&theta;&#8322; &minus; cos&theta;&#8321;)</div>
+<div class="desc">Example: d=&lambda;/2 (kd=&pi;), steering from 90&deg; to 60&deg;: &Delta;&alpha; = &minus;&pi;(cos60&deg; &minus; cos90&deg;) = &minus;&pi;(0.5&minus;0) = &minus;&pi;/2 = &minus;90&deg;.</div>
+</div>
+</div></section>
+
+<section id="grating"><div class="container">
+<div class="sec-head"><span class="bar"></span><h2>Grating Lobes &mdash; The Spacing Rule</h2></div>
+<div class="card">
+<div class="desc">A grating lobe is an unwanted second main beam of equal strength. It occurs when &psi; advances by a full 2&pi; between elements, i.e. when the geometry can't distinguish one direction from another.</div>
+<div class="formula">d(cos&theta; &minus; cos&theta;&#8320;) = m&lambda; &nbsp;(m = &plusmn;1, &plusmn;2, ...) has a real solution</div>
+<div class="tbl-wrap"><table>
+<tr><th>Spacing</th><th>Broadside</th><th>Steered to endfire</th></tr>
+<tr><td class="mono">d &lt; &lambda;/2</td><td class="tag-good">Safe always</td><td class="tag-good">Safe for full scan</td></tr>
+<tr><td class="mono">d = &lambda;/2</td><td class="tag-good">Safe</td><td class="tag-warn">Marginal at extreme scan</td></tr>
+<tr><td class="mono">d = &lambda;</td><td class="tag-warn">Grating lobes at 0&deg;, 180&deg;</td><td class="tag-warn">Severe</td></tr>
+<tr><td class="mono">d &gt; &lambda;</td><td class="tag-warn">Multiple grating lobes</td><td class="tag-warn">Severe</td></tr>
+</table></div>
+<div class="note">Design rule from the slides: keep d &lt; &lambda;/2 for grating-lobe-free scanning over the full range. This is why &lambda;/2 is the default spacing in nearly every array problem.</div>
+</div>
+</div></section>
+
+<section id="tips"><div class="container">
+<div class="sec-head"><span class="bar"></span><h2>Tips &amp; Tricks</h2></div>
+<div class="card"><ul class="tips">
+<li><b>Compute kd first, always.</b> For d=&lambda;/2, kd=&pi;. For d=&lambda;/4, kd=&pi;/2. For d=&lambda;, kd=2&pi;. Having this number ready makes every subsequent step one line.</li>
+<li><b>&psi;=0 is the universal main-beam condition.</b> Broadside, endfire, steering, &Delta;&alpha; &mdash; all the same equation solved for different unknowns.</li>
+<li><b>Watch the sign in &alpha;=&minus;kd cos&theta;&#8320;.</b> Dropping the minus sign steers the beam to the mirror-image angle &mdash; the single most common array mistake.</li>
+<li><b>HPBW formula gives RADIANS.</b> 0.886&lambda;/(Nd) is in radians. Multiply by 180/&pi; before reporting.</li>
+<li><b>The large-array formulas need Nd &#8811; &lambda;</b> (rule of thumb Nd &gt; 5&lambda;). For N=4, d=&lambda;/2 (Nd=2&lambda;) they're rough at best &mdash; if the question gives a small array and asks for exact HPBW, you must use the full AF.</li>
+<li><b>SLL is negative and approaches &minus;13.2 dB.</b> If you compute a positive SLL or something below &minus;14 dB for a uniform array, recheck &mdash; uniform excitation cannot beat &minus;13.2 dB.</li>
+<li><b>Pattern multiplication never changes the AF.</b> Changing the element type only adds an element factor; nulls of the AF stay exactly where they were.</li>
+<li><b>Nulls skip n = multiples of N.</b> At n=N the numerator and denominator both vanish &mdash; that's the main beam (or a grating lobe), not a null.</li>
+<li><b>Rounding N:</b> design questions ("find N for HPBW &le; X") always round <b>up</b>, since more elements narrow the beam further.</li>
+</ul></div>
+</div></section>
+
+<section id="calc"><div class="container">
+<div class="sec-head"><span class="bar"></span><h2>Live Calculator</h2></div>
+<div class="calc-panel"><div class="calc-grid">
+<div>
+<div class="calc-row"><label>N</label><input type="number" id="c-n" value="4"></div>
+<div class="calc-row"><label>d (&times;&lambda;)</label><input type="number" id="c-d" value="0.5" step="0.05"></div>
+<div class="calc-row"><label>steer &theta;&#8320; (&deg;)</label><input type="number" id="c-steer" value="90"></div>
+<div class="calc-row"><label>target HPBW (&deg;)</label><input type="number" id="c-target" value="15"></div>
+</div>
+<div>
+<div class="calc-out-row"><span>kd</span><span id="o-kd">3.1416 rad (180.0&deg;)</span></div>
+<div class="calc-out-row"><span>required &alpha;</span><span id="o-alpha">0.0&deg;</span></div>
+<div class="calc-out-row"><span>Nd/&lambda; (aperture)</span><span id="o-nd">2.00</span></div>
+<div class="calc-out-row"><span>HPBW (large-array)</span><span id="o-hpbw">25.38&deg;</span></div>
+<div class="calc-out-row"><span>D&#8320;</span><span id="o-d0">4.00 (6.02 dBi)</span></div>
+<div class="calc-out-row"><span>SLL</span><span id="o-sll">-11.30 dB</span></div>
+<div class="calc-out-row"><span>Nulls</span><span id="o-nulls">&mdash;</span></div>
+<div class="calc-out-row"><span>Grating lobe risk</span><span id="o-grating">Safe</span></div>
+<div class="calc-out-row"><span>N needed for target HPBW</span><span id="o-nneed">7</span></div>
+</div>
+</div></div>
+</div></section>
+
+<section id="twists"><div class="container">
+<div class="sec-head"><span class="bar"></span><h2>Exam Twist Variants<span class="catcount" id="twistcount"></span></h2><span class="sec-sub">Click any card to reveal</span></div>
+<div class="twist-grid">
+
+<div class="twist-card"><div class="tcat">A &middot; Geometry</div><div class="tq">"Same 4-element array but d = &lambda;/4. How do the pattern and SLL change?"</div>
+<div class="tans">kd=&pi;/2, so &psi;=(&pi;/2)cos&theta;. Nulls: cos&theta;=&plusmn;n&lambda;/(Nd)=&plusmn;n/1=&plusmn;n. Only n=1 works (cos&theta;=&plusmn;1 &rarr; &theta;=0&deg;,180&deg;). Aperture Nd=&lambda; is half as big, so the beam is roughly twice as wide. SLL formula depends only on N, so SLL stays &minus;11.3 dB &mdash; but fewer side lobes appear in visible space.</div>
+<div class="thint">SLL depends on N only. Beamwidth depends on Nd. Don't confuse the two.</div></div>
+
+<div class="twist-card"><div class="tcat">A &middot; Geometry</div><div class="tq">"For d = &lambda;, determine where grating lobes appear and their levels."</div>
+<div class="tans">kd=2&pi;. &psi;=2&pi;cos&theta;. &psi;=&plusmn;2&pi; when cos&theta;=&plusmn;1 &rarr; &theta;=0&deg;,180&deg;. At those angles AF reaches full magnitude 1 &mdash; grating lobes at endfire with the SAME level as the main beam.</div>
+<div class="thint">Grating lobes are full-strength, not side lobes. d=&lambda; is the classic trigger.</div></div>
+
+<div class="twist-card"><div class="tcat">A &middot; Geometry</div><div class="tq">"N = 16, d = &lambda;/2. Find HPBW, D&#8320;, and SLL."</div>
+<div class="tans">Nd=8&lambda;. HPBW=0.886/8=0.11075 rad=6.35&deg;. D&#8320;=2&times;8=16 (12.0 dBi). SLL=20log[(1/16)/sin(3&pi;/32)]=20log[(0.0625)/(0.29028)]=20log(0.21531)=&minus;13.3 dB.</div>
+<div class="thint">At N=16 the SLL has essentially reached the &minus;13.2 dB uniform-array floor.</div></div>
+
+<div class="twist-card"><div class="tcat">A &middot; Geometry</div><div class="tq">"Compare N=20 with d=&lambda;/2 versus N=10 with d=&lambda; (both 10&lambda; aperture)."</div>
+<div class="tans">Both have Nd=10&lambda; so identical HPBW (0.0886 rad=5.08&deg;) and identical D&#8320;&asymp;20 (13.0 dBi). BUT the d=&lambda; case has grating lobes at 0&deg;/180&deg;, making it useless despite matching on paper. Same directivity, catastrophically different real pattern.</div>
+<div class="thint">Directivity alone never tells the whole story &mdash; always check spacing for grating lobes.</div></div>
+
+<div class="twist-card"><div class="tcat">B &middot; Steering</div><div class="tq">"Steer the 4-element &lambda;/2 array to &theta;&#8320; = 60&deg;. Find the required &alpha;."</div>
+<div class="tans">&alpha;=&minus;kd cos&theta;&#8320;=&minus;&pi;&middot;cos60&deg;=&minus;&pi;(0.5)=&minus;&pi;/2 rad = &minus;90&deg;. Each successive element lags the previous by 90&deg;.</div>
+<div class="thint">Convert to degrees for the answer, but keep the sign &mdash; negative means progressive lag.</div></div>
+
+<div class="twist-card"><div class="tcat">B &middot; Steering</div><div class="tq">"What &alpha; converts the broadside array into an endfire array?"</div>
+<div class="tans">Endfire at &theta;&#8320;=0&deg;: &alpha;=&minus;kd cos0&deg;=&minus;kd=&minus;&pi; rad=&minus;180&deg; (for d=&lambda;/2). For &theta;&#8320;=180&deg;: &alpha;=+&pi;=+180&deg;.</div>
+<div class="thint">Endfire is just the extreme case of steering, &theta;&#8320;=0&deg; or 180&deg;.</div></div>
+
+<div class="twist-card"><div class="tcat">B &middot; Delta-alpha</div><div class="tq">"The beam must move from 90&deg; to 45&deg;. Find &Delta;&alpha; for d=&lambda;/2."</div>
+<div class="tans">&Delta;&alpha;=&minus;kd(cos45&deg;&minus;cos90&deg;)=&minus;&pi;(0.7071&minus;0)=&minus;2.221 rad=&minus;127.3&deg;.</div>
+<div class="thint">Subtract the two cosines, multiply by &minus;kd. One line.</div></div>
+
+<div class="twist-card"><div class="tcat">B &middot; Steering limits</div><div class="tq">"With d=&lambda;/2, over what range of &theta;&#8320; can the beam be steered without grating lobes?"</div>
+<div class="tans">Grating condition: |cos&theta; &minus; cos&theta;&#8320;| = m&lambda;/d = 2m. Since |cos&theta;&minus;cos&theta;&#8320;| &le; 2 always, m=1 requires exactly 2, achievable only at the extreme (&theta;&#8320;=0&deg; or 180&deg; with &theta; at the opposite end). So d=&lambda;/2 permits full 0&deg;&ndash;180&deg; scanning, marginal only at the exact endpoints.</div>
+<div class="thint">&lambda;/2 is the largest spacing giving full scan freedom &mdash; that's why it's the standard choice.</div></div>
+
+<div class="twist-card"><div class="tcat">C &middot; Design (reversed)</div><div class="tq">"Design an array with d=&lambda;/2 at 1 GHz having HPBW &le; 15&deg;. Find N and the resulting SLL."</div>
+<div class="tans">15&deg;=0.2618 rad. 0.886&lambda;/(Nd)&le;0.2618 with d=0.5&lambda; &rArr; 0.886/(0.5N)&le;0.2618 &rArr; N&ge;1.772/0.2618=6.77 &rarr; <b>N=7</b>. SLL=20log[(1/7)/sin(3&pi;/14)]=20log[0.142857/0.62349]=20log(0.22913)=&minus;12.8 dB. (&lambda;=0.3m, so array length=3&times;0.15=0.9m.)</div>
+<div class="thint">Always round N UP. This exact problem is the original Ex.11 design case.</div></div>
+
+<div class="twist-card"><div class="tcat">C &middot; Design (reversed)</div><div class="tq">"What array length Nd is needed for a 1&deg; beamwidth?"</div>
+<div class="tans">1&deg;=0.017453 rad. Nd=0.886&lambda;/0.017453=50.8&lambda;. At 10 GHz (&lambda;=0.03m) that's 1.52 m of physical array.</div>
+<div class="thint">Beamwidth is set by aperture Nd, not by N alone. Solve for Nd first, then split into N and d.</div></div>
+
+<div class="twist-card"><div class="tcat">C &middot; Design (reversed)</div><div class="tq">"An array must achieve D&#8320; = 20 dBi. What aperture length is required?"</div>
+<div class="tans">20 dBi &rarr; D&#8320;=100. D&#8320;&asymp;2Nd/&lambda; &rArr; Nd=100&lambda;/2=50&lambda;. With d=&lambda;/2, N=100 elements.</div>
+<div class="thint">dBi&rarr;linear first, then invert D&#8320;=2Nd/&lambda;.</div></div>
+
+<div class="twist-card"><div class="tcat">D &middot; Element swap</div><div class="tq">"Replace isotropic elements with half-wave dipoles. Does the SLL change?"</div>
+<div class="tans">The AF's own SLL relative to the AF main beam is unchanged (&minus;11.3 dB for N=4). But the TOTAL pattern's side lobes are multiplied by the element pattern, which tapers away from broadside &mdash; so side lobes far from broadside are suppressed and the effective total-pattern SLL improves.</div>
+<div class="thint">Distinguish "SLL of the AF" from "SLL of the total pattern." The professor tests this distinction.</div></div>
+
+<div class="twist-card"><div class="tcat">D &middot; Element swap</div><div class="tq">"Elements have their own directivity of 1.64 each (half-wave dipoles). Estimate the array's total directivity for N=8, d=&lambda;/2."</div>
+<div class="tans">AF directivity: D_AF&asymp;2Nd/&lambda;=2&times;4=8. With directive elements the total is approximately the product: D_total&asymp;1.64&times;8&asymp;13.1 (11.2 dBi). (Exact requires the full integral, but the product rule is the standard estimate.)</div>
+<div class="thint">Directivities multiply in linear units (add in dB) when patterns multiply.</div></div>
+
+<div class="twist-card"><div class="tcat">E &middot; Excitation taper</div><div class="tq">"Amplitudes are tapered instead of uniform. Qualitatively, what happens to SLL and HPBW?"</div>
+<div class="tans">Tapering (stronger center, weaker edges) lowers SLL substantially below the &minus;13.2 dB uniform floor, but widens the main beam and slightly reduces directivity. It's the classic trade: side lobe suppression costs beamwidth. Uniform excitation gives maximum directivity but worst SLL.</div>
+<div class="thint">Same trade-off appears in Ex.15 aperture tapering (c=1 uniform vs 0.81 cosine vs 0.667 cos&sup2;).</div></div>
+
+<div class="twist-card"><div class="tcat">E &middot; Element failure</div><div class="tq">"One element in the 4-element array fails (zero current). Describe the effect."</div>
+<div class="tans">Effectively an amplitude taper with a hole: the array becomes non-uniform and asymmetric. Consequences: raised side lobes (nulls no longer perfectly cancel), slight beam-pointing error, reduced directivity (less total radiating aperture in use), and a distorted, asymmetric pattern.</div>
+<div class="thint">Perfect nulls require perfectly balanced contributions &mdash; any missing element fills the nulls in.</div></div>
+
+<div class="twist-card"><div class="tcat">F &middot; Nulls</div><div class="tq">"For N=6, d=&lambda;/2, &alpha;=0, list all nulls in 0&deg;&ndash;180&deg;."</div>
+<div class="tans">cos&theta;&#8345;=&plusmn;n&lambda;/(Nd)=&plusmn;n/3. n=1: cos&theta;=&plusmn;0.333&rarr;70.5&deg;,109.5&deg;. n=2: &plusmn;0.667&rarr;48.2&deg;,131.8&deg;. n=3: &plusmn;1&rarr;0&deg;,180&deg;. (n=6 would be the main beam &mdash; skip multiples of N.) Nulls: 0&deg;, 48.2&deg;, 70.5&deg;, 109.5&deg;, 131.8&deg;, 180&deg;.</div>
+<div class="thint">Increment n until |n&lambda;/Nd|&gt;1, and skip n that are multiples of N.</div></div>
+
+<div class="twist-card"><div class="tcat">F &middot; Null placement</div><div class="tq">"Place a null exactly at &theta;=45&deg; using a 4-element array. What d is needed (&alpha;=0)?"</div>
+<div class="tans">cos45&deg;=0.7071=n&lambda;/(Nd). Take n=1: 0.7071=&lambda;/(4d) &rArr; d=&lambda;/(4&times;0.7071)=0.354&lambda;. Check: d&lt;&lambda;/2 so no grating lobes &mdash; valid design.</div>
+<div class="thint">Null-steering questions invert the null formula for d (or &alpha;), then you verify no grating lobes.</div></div>
+
+<div class="twist-card"><div class="tcat">G &middot; Mixed with Ex.12</div><div class="tq">"The N=7 array (D&#8320;&asymp;7, &epsilon;=90%) at 1 GHz transmits 40 dBm to a receiver 10 km away with G_r=3 dBi. Find P_r."</div>
+<div class="tans">D&#8320;&asymp;2Nd/&lambda;=2&times;3.5=7 &rarr; 8.45 dBi. G_t=8.45+10log(0.9)=8.45&minus;0.46=7.99 dBi. &lambda;=0.3m. L_fs=20log(4&pi;&times;10000/0.3)=20log(418879)=112.4 dB. P_r=40+7.99+3&minus;112.4=&minus;61.4 dBm.</div>
+<div class="thint">Array directivity feeding straight into Friis &mdash; the professor's favourite cross-exercise combo.</div></div>
+
+<div class="twist-card"><div class="tcat">G &middot; Mixed with Ex.10</div><div class="tq">"Convert the 20&lambda; array's beam (HPBW=2.54&deg;) into an equivalent cone half-angle and compare directivities."</div>
+<div class="tans">Cone: &theta;&#8320;=HPBW/2=1.27&deg;=0.02217 rad. D&#8320;=2/(1&minus;cos1.27&deg;)=2/0.0002457=8140 (39.1 dBi). Array formula: D&#8320;&asymp;2Nd/&lambda;=40 (16 dBi). Huge discrepancy &mdash; because a linear array is only narrow in ONE plane; it stays broad in the orthogonal plane, whereas the cone assumes a pencil beam narrow in both.</div>
+<div class="thint">Excellent conceptual trap. Linear arrays are fan beams, not pencil beams. Never apply the cone formula to a 1-D array.</div></div>
+
+<div class="twist-card"><div class="tcat">G &middot; Mixed with Ex.9</div><div class="tq">"Show that the N=2 case of the general AF reduces to the double-dipole cosine formula."</div>
+<div class="tans">AF=(1/2)sin(2&psi;/2)/sin(&psi;/2)=(1/2)sin&psi;/sin(&psi;/2). Using sin&psi;=2sin(&psi;/2)cos(&psi;/2): AF=(1/2)&middot;2sin(&psi;/2)cos(&psi;/2)/sin(&psi;/2)=cos(&psi;/2)=cos(kd cos&theta;/2 + &alpha;/2). With &alpha;=0 this is exactly the Exercise 9 array factor.</div>
+<div class="thint">Ex.9 is a special case of Ex.11, not a separate theory. Stating this earns full marks on "derive" questions.</div></div>
+
+<div class="twist-card"><div class="tcat">H &middot; Planar extension</div><div class="tq">"Extend to a 4&times;4 planar array with d&#8339;=d&#8342;=&lambda;/2. Estimate directivity."</div>
+<div class="tans">A separable planar array's directivity is roughly the product of the two linear-array directivities: D&#8339;&asymp;2(4&times;0.5)=4, D&#8342;&asymp;4, D_total&asymp;&pi;&middot;... using the aperture form D&#8320;&asymp;&pi;D&#8339;D&#8342; gives &asymp;&pi;&times;4&times;4&asymp;50 (17 dBi). Now it IS a pencil beam, narrow in both planes.</div>
+<div class="thint">Going 2-D turns a fan beam into a pencil beam &mdash; this bridges Ex.11 into Ex.15 aperture theory.</div></div>
+
+<div class="twist-card"><div class="tcat">H &middot; Continuous limit</div><div class="tq">"As N&rarr;&infin; with fixed aperture L=10&lambda;, what does the array become?"</div>
+<div class="tans">It becomes a continuous line source. The discrete AF sum turns into an integral, giving a sinc-type pattern. The HPBW and directivity keep the same aperture-based values (HPBW&asymp;0.886&lambda;/L, D&#8320;&asymp;2L/&lambda;) since those depend only on L &mdash; but grating lobes vanish entirely because spacing &rarr; 0.</div>
+<div class="thint">Continuous aperture = infinite-N array. This is the conceptual bridge to Ex.15.</div></div>
+
+<div class="twist-card"><div class="tcat">I &middot; Conceptual</div><div class="tq">"Why does SLL stop improving beyond about &minus;13.2 dB no matter how large N gets?"</div>
+<div class="tans">Because &minus;13.2 dB is the intrinsic side lobe level of a UNIFORMLY excited aperture &mdash; the Fourier transform of a rectangular (uniform) amplitude distribution is a sinc function whose first side lobe sits at &minus;13.2 dB. Only changing the excitation (tapering) can beat it; adding elements cannot.</div>
+<div class="thint">SLL is set by the excitation SHAPE; beamwidth/directivity are set by aperture SIZE.</div></div>
+
+<div class="twist-card"><div class="tcat">I &middot; Conceptual</div><div class="tq">"Is the main-beam direction affected by N or d?"</div>
+<div class="tans">No. From &psi;=0, cos&theta;&#8320;=&minus;&alpha;/(kd). With &alpha;=0 the beam is at 90&deg; regardless of N or d. Changing d changes the beam direction only when &alpha;&ne;0 (since d appears in kd). N never affects beam direction at all &mdash; only beamwidth, SLL and directivity.</div>
+<div class="thint">Direction = phase (&alpha;). Width/gain = aperture (Nd). Keep these two mental buckets separate.</div></div>
+
+<div class="twist-card"><div class="tcat">I &middot; Trap</div><div class="tq">"A student computes HPBW=0.886&lambda;/(Nd)=0.0443 and reports 0.0443&deg;. What went wrong?"</div>
+<div class="tans">The formula returns RADIANS. 0.0443 rad &times; 180/&pi; = 2.54&deg;. Reporting the raw number as degrees under-reports the beamwidth by a factor of 57.3.</div>
+<div class="thint">Any beamwidth answer under ~0.5 should trigger suspicion that you forgot the radian conversion.</div></div>
+
+</div></div></section>
+
+<footer>Field Theory &middot; Exercise 11 &middot; Linear Array of Isotropic Radiators &middot; all formulas from Part 6/7 slides and the exam equation sheet</footer>
+
+<script>
+var tc=document.getElementById('twistcount');
+if(tc) tc.textContent = document.querySelectorAll('.twist-card').length + ' variants';
+document.querySelectorAll('.twist-card').forEach(function(c){
+  c.addEventListener('click',function(){c.classList.toggle('open');});
+});
+
+var cv=document.getElementById('afCanvas'), c=cv.getContext('2d');
+function afVal(thetaDeg,N,dL,alpha,elem){
+  var th=thetaDeg*Math.PI/180, k=2*Math.PI;
+  var psi=k*dL*Math.cos(th)+alpha;
+  var den=Math.sin(psi/2), af;
+  if(Math.abs(den)<1e-9){af=1;} else {af=Math.abs(Math.sin(N*psi/2)/(N*den));}
+  if(elem==='dip') af*=Math.abs(Math.sin(th));
+  return af;
+}
+function draw(){
+  var N=parseInt(document.getElementById('v-n').value);
+  var dL=parseFloat(document.getElementById('v-d').value);
+  var st=parseFloat(document.getElementById('v-steer').value);
+  var elem=document.getElementById('v-elem').value;
+  document.getElementById('v-n-val').textContent=N;
+  document.getElementById('v-d-val').textContent=dL.toFixed(2);
+  document.getElementById('v-steer-val').textContent=st;
+  var k=2*Math.PI, alpha=-k*dL*Math.cos(st*Math.PI/180);
+  var W=cv.width,H=cv.height; c.clearRect(0,0,W,H);
+  // LEFT: cartesian
+  var pL=50,pT=25,pW=W*0.50,pH=H-80;
+  c.strokeStyle='rgba(255,255,255,0.07)'; c.fillStyle='#7a8099'; c.font='10.5px JetBrains Mono, monospace';
+  for(var v=0;v<=1.001;v+=0.25){var y=pT+(1-v)*pH;c.beginPath();c.moveTo(pL,y);c.lineTo(pL+pW,y);c.stroke();c.fillText(v.toFixed(2),8,y+4);}
+  for(var dg=0;dg<=180;dg+=30){var x=pL+(dg/180)*pW;c.beginPath();c.moveTo(x,pT);c.lineTo(x,pT+pH);c.stroke();c.fillText(dg+'°',x-9,pT+pH+16);}
+  c.fillText('θ (deg) — Cartesian |AF|',pL+pW/2-70,pT+pH+34);
+  var mx=0,mth=90;
+  for(var dg=0;dg<=180;dg+=0.25){var v=afVal(dg,N,dL,alpha,elem);if(v>mx){mx=v;mth=dg;}}
+  c.strokeStyle='#3ecfaa';c.lineWidth=2;c.beginPath();
+  for(var dg=0;dg<=180;dg+=0.25){
+    var v=afVal(dg,N,dL,alpha,elem)/(mx||1);
+    var x=pL+(dg/180)*pW,y=pT+(1-v)*pH;
+    if(dg===0)c.moveTo(x,y);else c.lineTo(x,y);
+  }
+  c.stroke();
+  var bx=pL+(mth/180)*pW;
+  c.fillStyle='#f0854a';c.beginPath();c.arc(bx,pT,5,0,7);c.fill();
+  c.fillText('beam '+mth.toFixed(1)+'°',bx+7,pT+12);
+  // RIGHT: polar
+  var ox=W*0.78, oy=H/2, R=Math.min(H/2-40,W*0.19);
+  c.strokeStyle='rgba(255,255,255,0.08)';
+  [0.25,0.5,0.75,1].forEach(function(f){c.beginPath();c.arc(ox,oy,R*f,0,2*Math.PI);c.stroke();});
+  for(var a=0;a<360;a+=30){var r=a*Math.PI/180;c.beginPath();c.moveTo(ox,oy);c.lineTo(ox+R*Math.sin(r),oy-R*Math.cos(r));c.stroke();}
+  c.fillStyle='#7a8099';c.fillText('0°',ox-6,oy-R-7);c.fillText('90°',ox+R+5,oy+4);
+  c.strokeStyle='#5b8df6';c.lineWidth=2;c.beginPath();
+  for(var dg=0;dg<=360;dg+=0.5){
+    var vv=afVal(dg<=180?dg:360-dg,N,dL,alpha,elem)/(mx||1);
+    var r=vv*R,th=dg*Math.PI/180;
+    var x=ox+r*Math.sin(th),y=oy-r*Math.cos(th);
+    if(dg===0)c.moveTo(x,y);else c.lineTo(x,y);
+  }
+  c.closePath();c.stroke();
+  c.fillStyle='rgba(91,141,246,0.12)';c.fill();
+  // readout
+  var Nd=N*dL;
+  var hp=(0.886/Nd)*180/Math.PI;
+  var sll=20*Math.log10((1/N)*(1/Math.sin(3*Math.PI/(2*N))));
+  var d0=2*Nd;
+  var gl = (dL>=1)?'GRATING LOBES present':(dL>0.5?'risk if steered near endfire':'safe');
+  document.getElementById('viz-out').textContent='N='+N+', d='+dL.toFixed(2)+'λ, beam='+mth.toFixed(1)+'° | HPBW≈'+hp.toFixed(2)+'° | SLL='+sll.toFixed(1)+' dB | D₀≈'+d0.toFixed(1)+' ('+(10*Math.log10(d0)).toFixed(1)+' dBi) | '+gl;
+}
+['v-n','v-d','v-steer','v-elem'].forEach(function(id){document.getElementById(id).addEventListener('input',draw);});
+draw();
+
+function calcUpdate(){
+  var N=parseFloat(document.getElementById('c-n').value)||4;
+  var dL=parseFloat(document.getElementById('c-d').value)||0.5;
+  var st=parseFloat(document.getElementById('c-steer').value);
+  var tg=parseFloat(document.getElementById('c-target').value)||15;
+  var k=2*Math.PI, kd=k*dL;
+  var alpha=-kd*Math.cos(st*Math.PI/180);
+  document.getElementById('o-kd').textContent=kd.toFixed(4)+' rad ('+(kd*180/Math.PI).toFixed(1)+'°)';
+  document.getElementById('o-alpha').textContent=(alpha*180/Math.PI).toFixed(1)+'° ('+alpha.toFixed(4)+' rad)';
+  var Nd=N*dL;
+  document.getElementById('o-nd').textContent=Nd.toFixed(2);
+  document.getElementById('o-hpbw').textContent=((0.886/Nd)*180/Math.PI).toFixed(2)+'°';
+  var d0=2*Nd;
+  document.getElementById('o-d0').textContent=d0.toFixed(2)+' ('+(10*Math.log10(d0)).toFixed(2)+' dBi)';
+  var sll=20*Math.log10((1/N)*(1/Math.sin(3*Math.PI/(2*N))));
+  document.getElementById('o-sll').textContent=sll.toFixed(2)+' dB';
+  var nulls=[];
+  for(var n=1;n<=60;n++){
+    if(n%N===0) continue;
+    [1,-1].forEach(function(s){
+      var val=-alpha/kd + s*n/(Nd);
+      if(val>=-1&&val<=1){var t=Math.acos(val)*180/Math.PI;nulls.push(Math.round(t*10)/10);}
+    });
+  }
+  nulls=Array.from(new Set(nulls)).sort(function(a,b){return a-b;});
+  document.getElementById('o-nulls').textContent=nulls.length?nulls.slice(0,10).map(function(x){return x.toFixed(1)+'°';}).join(', ')+(nulls.length>10?' …':''):'none';
+  document.getElementById('o-grating').textContent=(dL>=1)?'GRATING LOBES (d≥λ)':(dL>0.5?'Risk when steered near endfire':'Safe (d≤λ/2)');
+  var need=Math.ceil(0.886/((tg*Math.PI/180)*dL));
+  document.getElementById('o-nneed').textContent=need+' elements';
+}
+document.querySelectorAll('.calc-panel input').forEach(function(e){e.addEventListener('input',calcUpdate);});
+calcUpdate();
+</script></body></html>

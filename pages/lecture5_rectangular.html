@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lecture 5 — Rectangular Waveguides</title>
+<style>
+:root{--bg:#0d1117;--bg2:#141a23;--bg3:#1b2330;--line:#263042;--ink:#e6ebf3;--ink2:#b5c0cf;--mute:#7c889a;
+  --acc:#f5c451;--acc2:#5fd0bd;--blue:#7aa2ff;--red:#ff7b86;--mono:'JetBrains Mono',Consolas,monospace}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:15.5px/1.65 Inter,"Segoe UI",system-ui,sans-serif}
+.wrap{max-width:1060px;margin:0 auto;padding:0 20px 80px}
+header.hero{padding:40px 0 22px;border-bottom:1px solid var(--line);margin-bottom:22px}
+.kick{font:500 12px/1.3 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--acc)}
+h1{font:700 clamp(28px,4.4vw,44px)/1.1 Georgia,"Times New Roman",serif;margin:12px 0 10px}
+.lede{color:var(--ink2);max-width:820px;margin:0}
+.rule{margin-top:16px;padding:10px 14px;border:1px solid #4a3d18;background:#1f1a0c;border-left:4px solid var(--acc);border-radius:10px;color:#f1dfae;font-size:14px}
+nav.toc{position:sticky;top:0;z-index:5;background:rgba(13,17,23,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);margin:0 -20px 18px;padding:8px 20px;display:flex;gap:6px 14px;flex-wrap:wrap;align-items:center;font:12.5px/1.4 var(--mono)}
+nav.toc a{color:var(--ink2);text-decoration:none}nav.toc a:hover{color:var(--acc)}
+nav.toc button{margin-left:auto;background:var(--bg3);border:1px solid var(--line);color:var(--ink);border-radius:8px;padding:5px 10px;font:12px var(--mono);cursor:pointer}
+nav.toc button:hover{border-color:var(--acc)}
+h2.sec{font:700 22px/1.25 Georgia,serif;margin:34px 0 12px;padding-top:6px;color:var(--acc);scroll-margin-top:60px}
+.sl{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:14px 18px 12px;margin:0 0 12px;scroll-margin-top:60px}
+.sl.ex{border-color:#2f5f56;background:#11201e}
+.sl.ex .sl-n{background:var(--acc2);color:#0d1117}
+.sl-h{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.sl-n{flex:none;font:700 12px/1 var(--mono);background:var(--acc);color:#1b1503;border-radius:6px;padding:5px 7px}
+.sl-h h3{margin:0;font-size:16.5px;font-weight:650;flex:1;min-width:200px}
+.sl-tag{font:600 11px/1 var(--mono);color:var(--acc2);border:1px solid #2f5f56;border-radius:999px;padding:4px 8px;text-transform:uppercase;letter-spacing:.06em}
+.sl-btn{flex:none;background:none;border:1px solid var(--line);color:var(--ink2);border-radius:8px;padding:4px 9px;font:12px var(--mono);cursor:pointer}
+.sl-btn:hover{color:var(--ink);border-color:var(--ink2)}
+.sl p{margin:8px 0 0;color:var(--ink2)}
+.sl ul{margin:8px 0 0;padding-left:20px;color:var(--ink2)}
+.sl li{margin:3px 0}
+.sl b,.sl strong{color:var(--ink)}
+.eq{white-space:pre-wrap;margin:9px 0 0;padding:9px 13px;background:var(--bg3);border:1px solid var(--line);border-left:3px solid var(--acc);border-radius:9px;font:14.5px/1.85 var(--mono);color:#f2f5fa;overflow-x:auto}
+.eq.key{border-left-color:var(--acc2);box-shadow:inset 0 0 0 1px #24423d}
+.eq .c{color:var(--mute);font-size:12.5px}
+.note{margin:9px 0 0;padding:8px 12px;border-radius:9px;background:#13202f;border:1px solid #23395a;color:#c9dbf5;font-size:14px}
+.warn{margin:9px 0 0;padding:8px 12px;border-radius:9px;background:#2a1418;border:1px solid #5a2630;color:#ffd0d5;font-size:14px}
+table.t{border-collapse:collapse;margin:9px 0 0;font-size:14px;min-width:260px}
+table.t th,table.t td{border:1px solid var(--line);padding:5px 10px;text-align:left}
+table.t th{background:var(--bg3);color:var(--ink);font-weight:600}
+table.t td{color:var(--ink2)}
+.tw{overflow-x:auto}
+.shot{display:none;margin:12px 0 4px}
+.shot.on{display:block}
+.shot img{display:block;width:100%;max-width:820px;border-radius:8px;border:1px solid var(--line);background:#fff}
+.shot .cap{font:11.5px var(--mono);color:var(--mute);margin-top:4px}
+.figs{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0 4px}
+.figs figure{margin:0;flex:0 1 auto;max-width:100%;background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden;cursor:zoom-in}
+.sl p a,.sl li a,.sl .note a{color:var(--acc2)}
+.figs img{display:block;width:100%;height:auto;max-height:520px;object-fit:contain;background:#fff}
+.figs figcaption{background:var(--bg3);color:var(--ink2);font:12.5px/1.45 Inter,"Segoe UI",system-ui,sans-serif;padding:6px 10px;border-top:1px solid var(--line)}
+.figs figcaption b{color:var(--acc);font:700 11px var(--mono);margin-right:6px}
+#figzoom{position:fixed;inset:0;z-index:80;background:rgba(5,8,12,.88);display:none;align-items:center;justify-content:center;padding:24px;cursor:zoom-out}
+#figzoom.on{display:flex}
+#figzoom figure{margin:0;max-width:min(1400px,96vw)}
+#figzoom img{display:block;max-width:100%;max-height:84vh;background:#fff;border-radius:10px}
+#figzoom figcaption{color:#d6dee9;font-size:14px;margin-top:8px;text-align:center}
+body.no-figs .figs{display:none}
+.use{margin-top:30px;background:#101a28;border:1px solid #2b4366;border-radius:14px;padding:16px 20px}
+.use h2{margin:0 0 8px;font:700 20px Georgia,serif;color:var(--blue)}
+.use li{margin:5px 0;color:var(--ink2)}
+.use a{color:var(--acc2)}
+sub,sup{font-size:.72em;line-height:0}
+.vec{text-decoration:none;position:relative}
+footer{margin-top:40px;color:var(--mute);font:12px var(--mono);border-top:1px solid var(--line);padding-top:14px}
+@media print{nav.toc,.sl-btn,#figzoom{display:none}.sl{break-inside:avoid}.figs img{max-height:none}}
+</style>
+<!-- LEARN-CSS:BEGIN -->
+<style>
+.easy{margin:12px 0 2px;padding:12px 16px 13px;border-radius:10px;background:#11221e;border:1px solid #275a50;color:#d3efe8;font-size:14.5px;line-height:1.6}
+.easy p{margin:7px 0 0}
+.easy-ex{margin:10px 0 0;padding:9px 12px 10px;border-radius:9px;background:#1b1a10;border:1px solid #5a4d1c;color:#f1e6c2}
+.easy-ex .exl{display:inline-block;font:700 10.5px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:#1b1503;background:#e0b23a;border-radius:5px;padding:4px 6px}
+.easy-ex p{margin:6px 0 0}
+.easy .lbl{display:inline-block;margin-right:7px;font:700 10.5px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:#0d1117;background:var(--acc2);border-radius:5px;padding:4px 6px;vertical-align:1px}
+.term{border-bottom:1px dotted var(--acc2);cursor:help}
+.term:hover,.term:focus{color:#fff;background:rgba(95,208,189,.14);outline:none;border-radius:3px}
+#termtip{position:fixed;z-index:60;max-width:min(360px,calc(100vw - 24px));background:#1b2330;border:1px solid #3a4b66;border-radius:11px;padding:10px 13px;font-size:13.5px;line-height:1.5;color:#e6ebf3;box-shadow:0 10px 30px rgba(0,0,0,.45);display:none}
+#termtip b{color:var(--acc2);display:block;margin-bottom:3px;font-size:14px}
+#termtip a{color:var(--acc);font:12px var(--mono);text-decoration:none}
+.terms-panel{margin:6px 0 18px;background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:2px 16px}
+.terms-panel summary{cursor:pointer;padding:10px 0;font-weight:650;color:var(--acc2)}
+.terms-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px;padding:2px 0 14px}
+.terms-grid div{background:var(--bg3);border:1px solid var(--line);border-radius:10px;padding:8px 11px;font-size:13.5px;color:var(--ink2);line-height:1.5}
+.terms-grid div b{display:block;color:var(--ink);font-size:14px;margin-bottom:2px}
+.terms-grid div a{color:var(--acc);font:11.5px var(--mono);text-decoration:none}
+.learn-tg{display:inline-flex;align-items:center;gap:5px;color:var(--ink2);cursor:pointer;font:12px var(--mono)}
+.viz{background:#0f1622;border:1px solid #2b4366;border-radius:14px;padding:12px 14px;margin:-4px 0 14px}
+.viz-h{display:flex;align-items:center;gap:8px;color:var(--blue);font-size:15px}
+.viz-ic{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:6px;background:var(--blue);color:#0d1117;font-size:11px}
+.viz-c{display:flex;flex-wrap:wrap;gap:6px 18px;margin:10px 0 8px}
+.viz-c label{display:flex;align-items:center;gap:8px;font:12.5px var(--mono);color:var(--ink2)}
+.viz-c input[type=range]{width:150px;accent-color:var(--acc2)}
+.viz-c select{background:var(--bg3);color:var(--ink);border:1px solid var(--line);border-radius:7px;padding:4px 6px;font:12.5px var(--mono)}
+.viz-c b{color:var(--acc);min-width:64px;font-weight:600}
+.viz canvas{display:block;border-radius:10px;max-width:100%}
+.viz-eq{margin-top:10px;padding:9px 12px 10px;border-radius:10px;background:#0b1220;border:1px solid #23314a;font:13px/1.5 var(--mono)}
+.viz-eq .eqt{font:700 11.5px var(--mono);color:var(--acc);text-transform:uppercase;letter-spacing:.05em;margin-bottom:4px}
+.viz-eq .eqt span{text-transform:none;letter-spacing:0;font-weight:400;color:#e0b23a}
+.viz-eq .er{display:grid;grid-template-columns:minmax(170px,38%) 1fr;gap:12px;padding:4px 7px;border-radius:7px;transition:background .5s}
+.viz-eq .er+.er{border-top:1px dashed #1e2a3e}
+.viz-eq .er.chg{background:rgba(245,196,81,.17)}
+.viz-eq .el{color:#9fb0c8}
+.viz-eq .ev{color:#e8eef7}
+.viz-eq .ev b{color:#f5c451}
+.viz-why{margin-top:8px;padding:9px 12px;border-left:3px solid var(--acc2);background:rgba(95,208,189,.07);border-radius:7px;font-size:14px;line-height:1.55;color:#d6efe9}
+@media (max-width:700px){.viz-eq .er{grid-template-columns:1fr;gap:2px}}
+.viz-o{margin-top:8px;font-size:14px;color:#d6dee9}
+.viz-o b{color:var(--acc)}
+.viz-n{margin-top:5px;font-size:12.5px;color:var(--mute)}
+.worked{margin:10px 0 2px;border:1px solid #4a3d18;background:#1c180c;border-radius:10px;padding:2px 13px}
+.worked summary{cursor:pointer;padding:8px 0;color:#f1dfae;font-size:14.5px}
+.worked summary i{color:var(--mute);font-style:normal;font-size:12.5px}
+.worked .lbl{display:inline-block;margin-right:7px;font:700 10.5px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:#1b1503;background:var(--acc);border-radius:5px;padding:4px 6px;vertical-align:1px}
+.worked .wq{margin:2px 0 8px;color:var(--ink2);font-size:14px}
+.worked ol{margin:0 0 6px;padding-left:24px}
+.worked li{margin:0 0 8px;color:var(--mute)}
+.worked .wm{font:14px/1.7 var(--mono);color:#f2f5fa;background:var(--bg3);border-left:3px solid var(--acc);border-radius:7px;padding:4px 10px;overflow-x:auto;white-space:pre-wrap}
+.worked .ww{font-size:13.5px;color:var(--ink2);margin:3px 0 0 2px}
+.worked .wr{margin:4px 0 10px;padding:8px 11px;border-radius:8px;background:#11221e;border:1px solid #275a50;color:#d3efe8;font-size:14px}
+.ex-list{margin:0;padding:0 0 12px 22px;color:var(--ink2);font-size:14px}
+.ex-list li{margin:4px 0}.ex-list a{color:var(--acc);font:12.5px var(--mono);text-decoration:none;margin-right:6px}
+.bookbox{margin:10px 0 2px;border:1px solid #23415f;background:#0d1826;border-radius:10px;padding:2px 13px}
+.bookbox summary{cursor:pointer;padding:8px 0;color:#cfe2ff;font-size:14.5px}
+.bookbox summary i{color:var(--mute);font-style:normal;font-size:12.5px}
+.bookbox .lbl{display:inline-block;margin-right:7px;font:700 10.5px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:#06121f;background:#7aa2ff;border-radius:5px;padding:4px 6px;vertical-align:1px}
+.bookbox ul{margin:0 0 6px;padding-left:20px}
+.bookbox li{margin:5px 0;color:var(--ink2);font-size:14px}
+.bookbox a{color:#9cc0ff;text-decoration:none;font:13px var(--mono)}
+.bookbox a:hover{text-decoration:underline}
+.bookbox .bkn{display:inline-block;min-width:30px;margin-right:6px;font:700 10.5px var(--mono);color:#0b1220;background:#5fd0bd;border-radius:4px;padding:2px 4px;text-align:center}
+.bookbox .bkt{color:var(--ink2)}
+.bookbox .bkx{color:#f3c56b}
+.bookbox .bkh{margin:0 0 8px;font-size:12.5px;color:var(--mute)}
+body.no-easy .easy,body.no-viz .viz,body.no-books .bookbox{display:none}
+@media print{.viz,#termtip{display:none!important}}
+</style>
+<!-- LEARN-CSS:END -->
+<!-- NOTATION-CSS:BEGIN -->
+<style>
+.nvec,.nhat{position:relative;display:inline-block;line-height:1;padding-top:.34em;margin-top:-.2em;font-style:inherit}
+.nvec::after,.nhat::after{content:"";position:absolute;top:.02em;background:currentColor;pointer-events:none}
+.nvec::after{left:-.04em;right:-.12em;height:.36em;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 8'%3E%3Cpath d='M1 4H17M13 1L18 4L13 7' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat center/100% 100%;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 8'%3E%3Cpath d='M1 4H17M13 1L18 4L13 7' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat center/100% 100%}
+.nhat::after{left:12%;right:12%;height:.28em;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M1 5L5 1L9 5' fill='none' stroke='black' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat center/100% 100%;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M1 5L5 1L9 5' fill='none' stroke='black' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat center/100% 100%}
+.nul{text-decoration:underline;text-underline-offset:.16em;text-decoration-thickness:.07em}
+</style>
+<!-- NOTATION-CSS:END -->
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+  <div class="kick">Professor’s slides · Deck 5 · Part 5 Rectangular Waveguides · 30 slides · WS 2026/27</div>
+  <h1>Lecture 5 — Rectangular Waveguides</h1>
+  <p class="lede">Standard waveguide sizes, transverse fields from the longitudinal components E<sub>z</sub>, H<sub>z</sub>; TE modes (H<sub>z</sub>-solution, boundary conditions ⇒ k<sub>x</sub> = mπ/a, k<sub>y</sub> = nπ/b), mode patterns, the dispersion diagram, the propagation condition and cut-off frequencies, TM modes — and waveguide losses (ohmic loss, dielectric loss, loss tangent). Every figure of the slides is shown inside its card.</p>
+  <div class="rule"><b>Geometry:</b> wide side a along x, narrow side b along y (a &gt; b), propagation along z, PEC walls. In old Exercise 7 the professor labels the wide side <b>b</b> — read the labels of each figure.</div>
+</header>
+<nav class="toc"><a href="#gen">1 · Waveguides &amp; analysis</a><a href="#te">2 · TE modes</a><a href="#disp">3 · Dispersion &amp; cut-off</a><a href="#tm">4 · TM modes</a><a href="#loss">5 · Waveguide losses</a><a href="#use">Used in exercises</a><button type="button" id="allslides">Show all original slides</button></nav>
+
+<h2 class="sec" id="gen">1 · Waveguides and the analysis method</h2>
+
+<section class="sl" data-s="5.1"><div class="sl-h"><span class="sl-n">5.1</span><h3>Rectangular waveguides</h3></div><p>Section title.</p></section>
+
+<section class="sl" data-s="5.2"><div class="sl-h"><span class="sl-n">5.2</span><h3>Waveguides and their dimensions</h3></div>
+<p>Table of standard rectangular waveguides (R band WR-430 … WR-1.5) with their frequency limits (GHz) and inner dimensions a × b in inches and mm. Example: <b>WR-90 (X band) 8.2–12.4 GHz, a = 22.86 mm, b = 10.16 mm</b> (TE<sub>10</sub> cut-off c/(2a) = 6.56 GHz); <b>WR-340 (D band) 2.2–3.3 GHz, a = 86.36 mm, b = 43.18 mm</b> (used in slides 5.26 and 5.30). Photos: WR-90 and WR-3 (220–330 GHz, next to a coin). Source: doi.org/10.1007/s10762-020-00735-w.</p></section>
+
+<section class="sl" data-s="5.3"><div class="sl-h"><span class="sl-n">5.3</span><h3>Waveguide analysis</h3></div>
+<p>All transverse field components (E<sub>x</sub>, E<sub>y</sub>, H<sub>x</sub>, H<sub>y</sub>) can be expressed in terms of the longitudinal components (E<sub>z</sub>, H<sub>z</sub>). Note that subscripts might change, depending on how the direction of propagation is defined (in this lecture: z). Approach for wave propagation in z-direction:</p>
+<div class="eq key"><span class="nvec">E</span>(x,y,z) = <span class="nvec">E</span>(x,y) e<sup>−jk<sub>z</sub>z</sup>        <span class="nvec">H</span>(x,y,z) = <span class="nvec">H</span>(x,y) e<sup>−jk<sub>z</sub>z</sup></div></section>
+
+<section class="sl" data-s="5.4"><div class="sl-h"><span class="sl-n">5.4</span><h3>Maxwell’s equations with ∂/∂z → −jk<sub>z</sub></h3></div>
+<p>Sinusoidal time dependence; z-dependence e<sup>−jk<sub>z</sub>z</sup>.</p>
+<div class="eq key">Faraday:  (1) ∂E<sub>z</sub>/∂y + jk<sub>z</sub>E<sub>y</sub> = −jωμH<sub>x</sub>     (2) ∂E<sub>z</sub>/∂x + jk<sub>z</sub>E<sub>x</sub> = +jωμH<sub>y</sub>     (3) ∂E<sub>y</sub>/∂x − ∂E<sub>x</sub>/∂y = −jωμH<sub>z</sub><br>Ampère:  (4) ∂H<sub>z</sub>/∂y + jk<sub>z</sub>H<sub>y</sub> = jωεE<sub>x</sub>     (5) ∂H<sub>z</sub>/∂x + jk<sub>z</sub>H<sub>x</sub> = −jωεE<sub>y</sub>     (6) ∂H<sub>y</sub>/∂x − ∂H<sub>x</sub>/∂y = jωεE<sub>z</sub></div></section>
+
+<section class="sl" data-s="5.5"><div class="sl-h"><span class="sl-n">5.5</span><h3>Transverse components as a function of E<sub>z</sub>, H<sub>z</sub></h3></div>
+<p>Result for E<sub>x</sub>, E<sub>y</sub>, H<sub>x</sub>, H<sub>y</sub> as function of E<sub>z</sub>, H<sub>z</sub>. Once E<sub>z</sub>, H<sub>z</sub> have been found, all field components can be calculated:</p>
+<div class="eq key">H<sub>x</sub> = j/(k² − k<sub>z</sub>²) · ( ωε ∂E<sub>z</sub>/∂y − k<sub>z</sub> ∂H<sub>z</sub>/∂x )<br>H<sub>y</sub> = −j/(k² − k<sub>z</sub>²) · ( ωε ∂E<sub>z</sub>/∂x + k<sub>z</sub> ∂H<sub>z</sub>/∂y )<br>E<sub>x</sub> = −j/(k² − k<sub>z</sub>²) · ( k<sub>z</sub> ∂E<sub>z</sub>/∂x + ωμ ∂H<sub>z</sub>/∂y )<br>E<sub>y</sub> = j/(k² − k<sub>z</sub>²) · ( −k<sub>z</sub> ∂E<sub>z</sub>/∂y + ωμ ∂H<sub>z</sub>/∂x )        k² = k<sub>x</sub>² + k<sub>y</sub>² + k<sub>z</sub>²</div></section>
+
+<h2 class="sec" id="te">2 · TE modes (E<sub>z</sub> = 0)</h2>
+
+<section class="sl" data-s="5.6"><div class="sl-h"><span class="sl-n">5.6</span><h3>TE waves — wave equation for H<sub>z</sub></h3></div>
+<p>No E-field in z-direction (E<sub>z</sub> = 0); E-field depends on x, y; in general <span class="nvec">k</span> ≠ <span class="nvec">z</span>; a &gt; b. Resulting wave equation for H<sub>z</sub>:</p>
+<div class="eq">∂²H<sub>z</sub>(x,y)/∂x² + ∂²H<sub>z</sub>(x,y)/∂y² − k<sub>z</sub>²H<sub>z</sub>(x,y) = −ω²μεH<sub>z</sub>(x,y)</div>
+<div class="eq key">∂²H<sub>z</sub>/∂x² + ∂²H<sub>z</sub>/∂y² + k<sub>c</sub>²H<sub>z</sub> = 0        k<sub>c</sub>² = k² − k<sub>z</sub>²</div></section>
+
+<section class="sl" data-s="5.7"><div class="sl-h"><span class="sl-n">5.7</span><h3>Product of two 1D functions</h3></div>
+<p>The solution can be written as a product of two 1D functions; the overall solution is the product of the individual solutions:</p>
+<div class="eq">H<sub>z</sub>(x,y) = H<sub>z</sub>(x) H<sub>z</sub>(y)<br>H<sub>z</sub>(x) = A cos(k<sub>x</sub>x) + B sin(k<sub>x</sub>x)        H<sub>z</sub>(y) = C cos(k<sub>y</sub>y) + D sin(k<sub>y</sub>y)        ω²με = k<sub>x</sub>² + k<sub>y</sub>² + k<sub>z</sub>²</div>
+<div class="eq key">H<sub>z</sub>(x,y) = [A cos(k<sub>x</sub>x) + B sin(k<sub>x</sub>x)] [C cos(k<sub>y</sub>y) + D sin(k<sub>y</sub>y)]</div></section>
+
+<section class="sl" data-s="5.8"><div class="sl-h"><span class="sl-n">5.8</span><h3>Boundary conditions for the electric field</h3></div>
+<div class="eq key">E<sub>x</sub>(x,y) = 0 for y = 0 and y = b (all x)        E<sub>y</sub>(x,y) = 0 for x = 0 and x = a (all y)</div>
+<p>Tangential E vanishes on all four PEC walls (figures: E<sub>x</sub> along the top/bottom walls, E<sub>y</sub> along the side walls).</p></section>
+
+<section class="sl" data-s="5.9"><div class="sl-h"><span class="sl-n">5.9</span><h3>E<sub>x</sub>, E<sub>y</sub> from Maxwell’s equations</h3></div>
+<p>E<sub>x</sub> and E<sub>y</sub> have to be derived from Maxwell’s equations (slide 5.5 with E<sub>z</sub> = 0):</p>
+<div class="eq">E<sub>x</sub> = (−j/k<sub>c</sub>²) ωμ ∂H<sub>z</sub>/∂y        E<sub>y</sub> = (j/k<sub>c</sub>²) ωμ ∂H<sub>z</sub>/∂x        k<sub>c</sub>² = k² − k<sub>z</sub>²</div>
+<div class="eq">E<sub>x</sub> = (−jk<sub>y</sub>/k<sub>c</sub>²) ωμ [A cos(k<sub>x</sub>x) + B sin(k<sub>x</sub>x)] [−C sin(k<sub>y</sub>y) + D cos(k<sub>y</sub>y)]<br>E<sub>y</sub> = (jk<sub>x</sub>/k<sub>c</sub>²) ωμ [−A sin(k<sub>x</sub>x) + B cos(k<sub>x</sub>x)] [C cos(k<sub>y</sub>y) + D sin(k<sub>y</sub>y)]</div></section>
+
+<section class="sl" data-s="5.10"><div class="sl-h"><span class="sl-n">5.10</span><h3>Boundary conditions at x = 0 and y = 0 ⇒ B = D = 0</h3></div>
+<div class="eq">H<sub>z</sub> = A cos(k<sub>x</sub>x) C cos(k<sub>y</sub>y)<br>H<sub>x</sub> = j(k<sub>x</sub>/k<sub>c</sub>²) k<sub>z</sub> AC sin(k<sub>x</sub>x) cos(k<sub>y</sub>y)        H<sub>y</sub> = j(k<sub>y</sub>/k<sub>c</sub>²) k<sub>z</sub> AC cos(k<sub>x</sub>x) sin(k<sub>y</sub>y)<br>E<sub>x</sub> = (jk<sub>y</sub>/k<sub>c</sub>²) ωμ AC cos(k<sub>x</sub>x) sin(k<sub>y</sub>y)        E<sub>y</sub> = −(jk<sub>x</sub>/k<sub>c</sub>²) ωμ AC sin(k<sub>x</sub>x) cos(k<sub>y</sub>y)        E<sub>z</sub> = 0</div></section>
+
+<section class="sl" data-s="5.11"><div class="sl-h"><span class="sl-n">5.11</span><h3>Boundary conditions at x = a and y = b ⇒ k<sub>x</sub>, k<sub>y</sub></h3></div>
+<div class="eq">E<sub>x</sub> = (jk<sub>y</sub>/k<sub>c</sub>²) ωμ AC cos(k<sub>x</sub>x) sin(k<sub>y</sub>y)        E<sub>y</sub> = −(jk<sub>x</sub>/k<sub>c</sub>²) ωμ AC sin(k<sub>x</sub>x) cos(k<sub>y</sub>y)</div>
+<div class="eq key">k<sub>x</sub> = mπ/a        k<sub>y</sub> = nπ/b</div>
+<div class="note">The slide writes “0 = …cos(k<sub>x</sub>a) sin(k<sub>y</sub>y) ⇒ k<sub>x</sub> = mπ/a” and “0 = …sin(k<sub>x</sub>x) cos(k<sub>y</sub>b) ⇒ k<sub>y</sub> = nπ/b”. Read it as: E<sub>y</sub> ∝ sin(k<sub>x</sub>x) must vanish at x = a ⇒ sin(k<sub>x</sub>a) = 0 ⇒ k<sub>x</sub> = mπ/a; E<sub>x</sub> ∝ sin(k<sub>y</sub>y) must vanish at y = b ⇒ k<sub>y</sub> = nπ/b. The results are correct.</div></section>
+
+<section class="sl" data-s="5.12"><div class="sl-h"><span class="sl-n">5.12</span><h3>TE<sub>mn</sub> — final equations</h3></div>
+<div class="eq">k² = k<sub>x</sub>² + k<sub>y</sub>² + k<sub>z</sub>²        k<sub>c</sub>² = k² − k<sub>z</sub>²        k<sub>c</sub>² = k<sub>x</sub>² + k<sub>y</sub>²</div>
+<div class="eq key">H<sub>x</sub> = j (k<sub>z</sub>/k<sub>c</sub>²) k<sub>x</sub> H<sub>0</sub> sin(mπx/a) cos(nπy/b) e<sup>−jk<sub>z</sub>z</sup>   <span class="c">(printed with k<sub>y</sub>; slide 5.10 gives k<sub>x</sub>)</span><br>H<sub>y</sub> = j (k<sub>y</sub>/k<sub>c</sub>²) k<sub>z</sub> H<sub>0</sub> cos(mπx/a) sin(nπy/b) e<sup>−jk<sub>z</sub>z</sup><br>H<sub>z</sub> = H<sub>0</sub> cos(mπx/a) cos(nπy/b) e<sup>−jk<sub>z</sub>z</sup><br>E<sub>x</sub> = (jk<sub>y</sub>/k<sub>c</sub>²) ωμ H<sub>0</sub> cos(mπx/a) sin(nπy/b) e<sup>−jk<sub>z</sub>z</sup><br>E<sub>y</sub> = −(jk<sub>x</sub>/k<sub>c</sub>²) ωμ H<sub>0</sub> sin(mπx/a) cos(nπy/b) e<sup>−jk<sub>z</sub>z</sup><br>E<sub>z</sub> = 0</div>
+<p>TE<sub>10</sub> (m = 1, n = 0): only E<sub>y</sub> ∝ sin(πx/a), H<sub>x</sub> ∝ sin(πx/a), H<sub>z</sub> ∝ cos(πx/a) — the field picture of old Exercise 7.</p></section>
+
+<section class="sl ex" data-s="5.13"><div class="sl-h"><span class="sl-n">5.13</span><h3>Meaning of m and n</h3><span class="sl-tag">Example</span></div>
+<div class="eq key">Parameter m: number of half cosine/sine waves in x-direction        Parameter n: number of half cosine/sine waves in y-direction</div>
+<p>Example on the slide: m = 4 ⇒ k<sub>x</sub> = 4π/a (four half waves across a); n = 2 ⇒ k<sub>y</sub> = 2π/b.</p></section>
+
+<section class="sl ex" data-s="5.14"><div class="sl-h"><span class="sl-n">5.14</span><h3>Electric field patterns (a = 2b)</h3><span class="sl-tag">Example</span></div>
+<p>Patterns of the electric field for a rectangular waveguide, m, n = 0 … 2. m = n = 0: (E, H = 0) — TE<sub>00</sub> does not exist. TE<sub>10</sub>: arrows along y, one maximum across a; TE<sub>01</sub>: arrows along x, one maximum across b; TE<sub>20</sub>: two maxima of opposite direction across a. Use this grid to assign field pictures to mode names (old Exercise 6).</p></section>
+
+<h2 class="sec" id="disp">3 · Dispersion diagram and cut-off frequencies</h2>
+
+<section class="sl ex" data-s="5.15"><div class="sl-h"><span class="sl-n">5.15</span><h3>Dispersion diagram for TE modes (a = 6 cm, b = 3 cm)</h3><span class="sl-tag">Example</span></div>
+<p>k<sub>z</sub> versus frequency for a plane wave (straight line k = ω/c) and the modes TE<sub>10</sub>, TE<sub>01</sub>, TE<sub>11</sub>. Each mode starts at its cut-off and approaches the plane-wave line at high frequency. * The y-axis shows the real part of the complex propagation constant <span class="nul">k</span><sub>z</sub>.</p>
+<div class="eq">with slide 5.18 (air):  f<sub>c,mn</sub> = (c<sub>0</sub>/2)√((m/a)² + (n/b)²)<br>TE<sub>10</sub>: 3·10<sup>8</sup>/(2·0.06) = 2.5 GHz    TE<sub>01</sub> = TE<sub>20</sub>: 3·10<sup>8</sup>/(2·0.03) = 5 GHz    TE<sub>11</sub>: 1.5·10<sup>8</sup>·√(1/0.06² + 1/0.03²) = 5.59 GHz</div>
+<div class="note"><b>Single-mode operation</b> between the cut-off of the fundamental mode (2.5 GHz) and the next mode (5 GHz) — marked on the slide.</div></section>
+
+<section class="sl ex" data-s="5.16"><div class="sl-h"><span class="sl-n">5.16</span><h3>Dispersion diagram with a dielectric filling</h3><span class="sl-tag">Example</span></div>
+<p>TE<sub>10</sub> of the same guide for ε<sub>r</sub> = 1, 3, 5, 7: the cut-off frequency is shifted towards lower frequencies for an increasing permittivity.</p>
+<div class="eq">f<sub>c,10</sub> = 1/(2a√(με)) = 2.5 GHz/√ε<sub>r</sub> ⇒ 2.5 · 1.44 · 1.12 · 0.94 GHz for ε<sub>r</sub> = 1 · 3 · 5 · 7</div></section>
+
+<section class="sl" data-s="5.17"><div class="sl-h"><span class="sl-n">5.17</span><h3>TE — cut-off frequencies: propagating or attenuated</h3></div>
+<div class="eq">k² = k<sub>x</sub>² + k<sub>y</sub>² + k<sub>z</sub>²        k² = ω²με        k<sub>x</sub> = mπ/a        k<sub>y</sub> = nπ/b</div>
+<div class="eq key">k<sub>z</sub> = √( ω²με − ( (mπ/a)² + (nπ/b)² ) )</div>
+<div class="eq key">propagating wave for  ω²με &gt; (mπ/a)² + (nπ/b)²   (k<sub>z</sub> is real)        attenuated wave for  ω²με &lt; (mπ/a)² + (nπ/b)²   (k<sub>z</sub> is imaginary)</div></section>
+
+<section class="sl" data-s="5.18"><div class="sl-h"><span class="sl-n">5.18</span><h3>Cut-off frequencies for the m,n-modes</h3></div>
+<div class="eq key">f<sub>c</sub> = (1/(2π√(με))) · √( (mπ/a)² + (nπ/b)² )</div>
+<p>For an air-filled waveguide we get:</p>
+<div class="eq key">f<sub>c</sub> = (1/(2π√(μ<sub>0</sub>ε<sub>0</sub>))) · √( (mπ/a)² + (nπ/b)² )        f<sub>c</sub> = (c<sub>0</sub>/2) · √( (m/a)² + (n/b)² )</div>
+<div class="warn">Misprint on the slide: the second term is printed “(mπ/b)²” and “(m/b)²” — it must be the y index n: (nπ/b)², (n/b)². It follows from slide 5.17 with k<sub>z</sub> = 0.</div></section>
+
+<h2 class="sec" id="tm">4 · TM modes (H<sub>z</sub> = 0)</h2>
+
+<section class="sl" data-s="5.19"><div class="sl-h"><span class="sl-n">5.19</span><h3>TM waves — wave equation for E<sub>z</sub></h3></div>
+<p>No H-field in z-direction (H<sub>z</sub> = 0); H-field depends on x, y; in general <span class="nvec">k</span> ≠ <span class="nvec">z</span>; a &gt; b. Resulting wave equation for E<sub>z</sub>:</p>
+<div class="eq">∂²E<sub>z</sub>/∂x² + ∂²E<sub>z</sub>/∂y² − E<sub>z</sub>k<sub>z</sub>² = −ω²μεE<sub>z</sub></div>
+<div class="eq key">∂²E<sub>z</sub>/∂x² + ∂²E<sub>z</sub>/∂y² + k<sub>c</sub>²E<sub>z</sub> = 0        k<sub>c</sub>² = k² − k<sub>z</sub>²</div></section>
+
+<section class="sl" data-s="5.20"><div class="sl-h"><span class="sl-n">5.20</span><h3>TM — product solution</h3></div>
+<div class="eq">E<sub>z</sub>(x,y) = E<sub>z</sub>(x)E<sub>z</sub>(y)        E<sub>z</sub>(x) = A cos(k<sub>x</sub>x) + B sin(k<sub>x</sub>x)        E<sub>z</sub>(y) = C cos(k<sub>y</sub>y) + D sin(k<sub>y</sub>y)        ω²με = k<sub>x</sub>² + k<sub>y</sub>² + k<sub>z</sub>²</div>
+<div class="eq key">E<sub>z</sub>(x,y) = [A cos(k<sub>x</sub>x) + B sin(k<sub>x</sub>x)] [C cos(k<sub>y</sub>y) + D sin(k<sub>y</sub>y)]</div></section>
+
+<section class="sl" data-s="5.21"><div class="sl-h"><span class="sl-n">5.21</span><h3>TM — boundary conditions for the electric field</h3></div>
+<div class="eq key">E<sub>z</sub>(x,y) = 0 for y = 0 and y = b (all x)        E<sub>z</sub>(x,y) = 0 for x = 0 and x = a (all y)</div>
+<p>E<sub>z</sub> is tangential to all four walls.</p></section>
+
+<section class="sl" data-s="5.22"><div class="sl-h"><span class="sl-n">5.22</span><h3>TM — applying the boundary conditions</h3></div>
+<div class="eq">x = 0, y = 0 ⇒ only the sine terms survive:  E<sub>z</sub> = B sin(k<sub>x</sub>x) D sin(k<sub>y</sub>y)<br>x = a, y = b:  0 = B sin(k<sub>x</sub>a) D sin(k<sub>y</sub>y) ⇒ k<sub>x</sub> = mπ/a        0 = B sin(k<sub>x</sub>a) D sin(k<sub>y</sub>b) ⇒ k<sub>y</sub> = nπ/b   <span class="c">(printed “mπ/b”)</span></div>
+<p>(The slide text says “the amplitudes B and D are both found to be zero” but keeps the sine terms — it is the cosine amplitudes A and C that vanish.)</p></section>
+
+<section class="sl" data-s="5.23"><div class="sl-h"><span class="sl-n">5.23</span><h3>TM<sub>mn</sub> — final equations</h3></div>
+<div class="eq">k² = k<sub>x</sub>² + k<sub>y</sub>² + k<sub>z</sub>²        k<sub>c</sub>² = k² − k<sub>z</sub>²        k<sub>c</sub>² = k<sub>x</sub>² + k<sub>y</sub>²</div>
+<div class="eq key">H<sub>x</sub> = j(ωεk<sub>y</sub>/k<sub>c</sub>²) E<sub>0</sub> sin(mπx/a) cos(nπy/b) e<sup>−jk<sub>z</sub>z</sup>        H<sub>y</sub> = −j(ωεk<sub>x</sub>/k<sub>c</sub>²) E<sub>0</sub> cos(mπx/a) sin(nπy/b) e<sup>−jk<sub>z</sub>z</sup>        H<sub>z</sub> = 0<br>E<sub>x</sub> = −j(k<sub>x</sub>/k<sub>c</sub>²) k<sub>z</sub> E<sub>0</sub> cos(mπx/a) sin(nπy/b) e<sup>−jk<sub>z</sub>z</sup>        E<sub>y</sub> = −j(k<sub>y</sub>/k<sub>c</sub>²) k<sub>z</sub> E<sub>0</sub> sin(mπx/a) cos(nπy/b) e<sup>−jk<sub>z</sub>z</sup><br>E<sub>z</sub> = E<sub>0</sub> sin(k<sub>x</sub>x) sin(k<sub>y</sub>y) e<sup>−jk<sub>z</sub>z</sup></div></section>
+
+<section class="sl ex" data-s="5.24"><div class="sl-h"><span class="sl-n">5.24</span><h3>Magnetic field patterns of the TM modes (a = 2b)</h3><span class="sl-tag">Example</span></div>
+<p>Every pattern with m = 0 or n = 0 is empty (E, H = 0): <b>TM modes need m ≥ 1 and n ≥ 1</b>; the lowest TM mode is TM<sub>11</sub>. Shown: TM<sub>11</sub>, TM<sub>12</sub>, TM<sub>21</sub>, TM<sub>22</sub> with closed H loops.</p></section>
+
+<h2 class="sec" id="loss">5 · Waveguide losses</h2>
+
+<section class="sl" data-s="5.25"><div class="sl-h"><span class="sl-n">5.25</span><h3>Waveguide losses</h3></div><p>Section title.</p></section>
+
+<section class="sl ex" data-s="5.26"><div class="sl-h"><span class="sl-n">5.26</span><h3>Ohmic losses</h3><span class="sl-tag">Example</span></div>
+<p>Finite conductivity of the metal. Ohmic loss of the fundamental TE mode (TE<sub>10</sub>):</p>
+<div class="eq key">α<sub>c</sub> = 8,686 R<sub>s</sub> ( 1 + (2b/a)(f<sub>c</sub>/f)² ) / ( b Z<sub>0</sub> √(1 − (f<sub>c</sub>/f)²) )   [dB/m]        R<sub>s</sub> = 1/(σδ)   <span class="c">sheet resistance</span></div>
+<p>Example: <b>WR340 waveguide</b>, a = 86,36 mm, b = 43,18 mm, bandwidth 2,2–3,3 GHz ⇒ losses at 3 GHz: <b>α<sub>TE10</sub> = 0,0124 dB/m</b>. (δ = skin depth, slide 2.32.)</p></section>
+
+<section class="sl" data-s="5.27"><div class="sl-h"><span class="sl-n">5.27</span><h3>Dielectric losses</h3></div>
+<p>The waveguide might be filled with a material:</p>
+<div class="eq key">α<sub>d</sub> = 27,26 tan δ / ( λ √(1 − (λ/λ<sub>c</sub>)²) )   [dB/m]        tan δ : loss tangent</div>
+<ul><li>Loss tangent: ratio of the real part and the imaginary part of <span class="nul">ε</span>.</li><li>The higher the imaginary part, the higher the losses of a material.</li><li>Usually specified in the datasheet of a material / of a substrate.</li></ul>
+<p>λ = wavelength inside the filling, λ<sub>c</sub> = cut-off wavelength of the mode (see the example on slide 5.30).</p></section>
+
+<section class="sl" data-s="5.28"><div class="sl-h"><span class="sl-n">5.28</span><h3>Loss tangent</h3></div>
+<p>The (frequency dependent) loss properties of a material are described by the loss tangent.</p>
+<div class="eq key"><span class="nul">ε</span> = ε<sub>0</sub> ( ε<sub>r</sub> + σ/(jωε<sub>0</sub>) ) = (ε′ − jε″)   ⇒   tan δ = ε″/ε′</div>
+<p>Rogers PCB (HF printed circuit boards) — RO4003, RO4350, RO4360 &amp; Co.: datasheet with dielectric constant ε<sub>r</sub> (3.38 / 3.48 at 10 GHz) and dissipation factor tan δ (0.0027 / 0.0037 at 10 GHz).</p>
+<div class="note">This is the complex permittivity of slide 2.23 written as ε′ − jε″ (ε″ = σ/ω).</div></section>
+
+<section class="sl" data-s="5.29"><div class="sl-h"><span class="sl-n">5.29</span><h3>Loss tangent of different materials</h3></div>
+<div class="tw"><table class="t"><tr><th>Material</th><th>ε<sub>r</sub></th><th>tan δ (@ 25 °C)</th></tr>
+<tr><td>Alumina</td><td>9.6–10</td><td>0.0002 @ 1 GHz</td></tr>
+<tr><td>FR-4</td><td>4.2–4.9</td><td>0.002 @ 3 GHz</td></tr>
+<tr><td>Fused quartz</td><td>3.78</td><td>0.0001 @ 10 GHz</td></tr>
+<tr><td>GaAs</td><td>13.1</td><td>0.0016 @ 10 GHz</td></tr>
+<tr><td>Plexiglas</td><td>2.6</td><td>0.0057 @ 3 GHz</td></tr>
+<tr><td>Polyethylene</td><td>2.25</td><td>0.004 @ 10 GHz</td></tr>
+<tr><td>Silicon</td><td>11.9</td><td>0.004 @ 10 GHz</td></tr>
+<tr><td>Teflon</td><td>2.08</td><td>0.0004 @ 10 GHz</td></tr>
+<tr><td>Water</td><td>77</td><td>0.157 @ 3 GHz</td></tr></table></div>
+<p>The loss tangent does also depend on temperature.</p></section>
+
+<section class="sl ex" data-s="5.30"><div class="sl-h"><span class="sl-n">5.30</span><h3>Waveguide losses: dielectric losses — example</h3><span class="sl-tag">Example</span></div>
+<p>Example: WR340 waveguide. Filling material: ε<sub>r</sub> = 2,55, tan δ = 0,006. Wavelength at 3 GHz inside the material λ = 0,063 m. Cut-off wavelength of the TE<sub>10</sub> mode: λ<sub>c</sub> = 0,172 m.</p>
+<div class="eq key">α<sub>d</sub> = 27,26 · 0,006 / ( 0,063 · √(1 − (0,063/0,172)²) ) = 2,8 dB/m</div>
+<p>Total loss: dielectric loss + ohmic loss ⇒ <b>α = 2,8124 dB/m</b>.</p>
+<div class="note">Where the numbers come from (slides 2.17, 5.18): λ = c<sub>0</sub>/(f√ε<sub>r</sub>) = 0.1/1.597 = 0.0626 m; λ<sub>c</sub> = c<sub>0</sub>/f<sub>c,10</sub> = 2a = 2·86.36 mm = 0.1727 m.</div></section>
+
+<div class="use" id="use"><h2>Where Lecture 5 is used in the exercises</h2>
+<ul>
+<li><b>Mode patterns and indices</b> (5.13, 5.14) and <b>cut-off frequencies</b> (5.17, 5.18): old <a href="/page/exercise-6" target="_top">Exercise 6</a> — TE<sub>10</sub> 14.02 GHz, TE<sub>20</sub> 28.04 GHz, TE<sub>01</sub> 34.88 GHz for a = 1.07 cm, b = 0.43 cm.</li>
+<li><b>TE<sub>10</sub> field components</b> (5.12) and the propagation condition (5.17): old <a href="/page/exercise-7" target="_top">Exercise 7</a> — with the wide side labelled b: E<sub>y</sub> ∝ sin(πx/b), f<sub>c</sub> = c/(2b).</li>
+<li><b>TM needs m, n ≥ 1</b> (5.24): the first TM mode in Exercise 6 is TM<sub>11</sub> (37.60 GHz).</li>
+<li><b>Attenuation in dB with the factor 8,686</b> (5.26): converting e<sup>−αz</sup> into dB in <a href="/page/new-exercise-5" target="_top">New Exercise 5.2</a> (evanescent TM<sub>4</sub> mode).</li>
+</ul>
+<p class="lede" style="margin-top:8px;font-size:14px">Not on any slide: wave impedance Z<sub>TE</sub>, group velocity — they are marked as “background only” on the exercise pages. The cut-off wavelength λ<sub>c</sub> appears only in the loss example (5.27, 5.30).</p></div>
+
+<footer>Transcribed from the professor’s slides (slides/5.pdf). Every graph and sketch of a slide is shown inside its card (click a figure to enlarge it); “Original slide” shows the whole slide.</footer>
+</div>
+<script src="/assets/slide-figs.js"></script>
+<script type="importmap">{"imports":{"three":"/assets/vendor/three/three.module.min.js"}}</script>
+<script type="module" src="/assets/v3d/index.js"></script>
+<script>
+(() => {
+  // Figures cut from the slides (public/slide-figs.js, built by tools/extract_figures.py): shown inside the card,
+  // after the transcribed text and before the learning boxes. Click = enlarge.
+  const FIGS = window.SLIDE_FIGS || {};
+  const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+  document.querySelectorAll('.sl[data-s]').forEach((card) => {
+    const list = FIGS[card.dataset.s];
+    if (!list || !list.length) return;
+    const box = document.createElement('div');
+    box.className = 'figs';
+    box.innerHTML = list.map((f, i) => `<figure style="width:${f.dw || 480}px">` +
+      `<img src="${f.src}" width="${f.w}" height="${f.h}" loading="lazy" alt="Slide ${card.dataset.s} — ${esc(f.cap)}">` +
+      `<figcaption><b>Fig. ${card.dataset.s}${list.length > 1 ? 'abcdefgh'[i] : ''}</b>${esc(f.cap)}</figcaption></figure>`).join('');
+    card.appendChild(box);
+  });
+  const zoom = document.createElement('div');
+  zoom.id = 'figzoom';
+  zoom.innerHTML = '<figure><img alt=""><figcaption></figcaption></figure>';
+  document.body.appendChild(zoom);
+  document.addEventListener('click', (e) => {
+    const fig = e.target.closest('.figs figure');
+    if (fig) {
+      const img = fig.querySelector('img');
+      zoom.querySelector('img').src = img.src;
+      zoom.querySelector('img').alt = img.alt;
+      zoom.querySelector('figcaption').textContent = fig.querySelector('figcaption').textContent;
+      zoom.classList.add('on');
+    } else if (e.target.closest('#figzoom')) zoom.classList.remove('on');
+  });
+  addEventListener('keydown', (e) => { if (e.key === 'Escape' && zoom.classList.contains('on')) { zoom.classList.remove('on'); e.stopPropagation(); } }, true);
+})();
+(() => {
+  // Each slide card gets an "Original slide" button that loads the slide image lazily.
+  const deck = document.body.dataset.deck = '5';
+  document.querySelectorAll('.sl[data-s]').forEach((card) => {
+    const n = card.dataset.s;
+    card.id = 's' + n.replace('.', '-');
+    const head = card.querySelector('.sl-h');
+    const num = String(n).split('.')[1].padStart(2, '0');
+    const btn = document.createElement('button');
+    btn.className = 'sl-btn'; btn.type = 'button'; btn.textContent = 'Original slide';
+    const box = document.createElement('div');
+    box.className = 'shot';
+    box.innerHTML = `<img alt="Slide ${n}" loading="lazy" data-src="/assets/slides/d${deck}/${deck}-${num}.webp"><div class="cap">Slide ${n} — professor’s original</div>`;
+    head.appendChild(btn);
+    head.after(box);
+    btn.addEventListener('click', () => show(box, !box.classList.contains('on')));
+  });
+  function show(box, on) {
+    const img = box.querySelector('img');
+    if (on && !img.src) img.src = img.dataset.src;
+    box.classList.toggle('on', on);
+    box.previousElementSibling.querySelector('.sl-btn').textContent = on ? 'Hide slide' : 'Original slide';
+  }
+  // Jump to a slide given in the URL (#s2-28) and open its original image.
+  if (location.hash) {
+    const t = document.getElementById(location.hash.slice(1));
+    if (t && t.classList.contains('sl')) {
+      const box = t.querySelector('.shot'); if (box) show(box, true);
+      t.style.outline = '2px solid var(--acc)';
+      // scroll again while figures, visuals and learning aids are still being added above the slide
+      let moved = false;
+      addEventListener('wheel', () => { moved = true; }, { once: true, passive: true });
+      addEventListener('touchmove', () => { moved = true; }, { once: true, passive: true });
+      [50, 400, 1000, 2000].forEach((ms) => setTimeout(() => { if (!moved) t.scrollIntoView(); }, ms));
+      addEventListener('load', () => { if (!moved) t.scrollIntoView(); });
+    }
+  }
+  const all = document.getElementById('allslides');
+  if (all) all.addEventListener('click', () => {
+    const on = all.dataset.on !== '1';
+    all.dataset.on = on ? '1' : '0';
+    all.textContent = on ? 'Hide all original slides' : 'Show all original slides';
+    document.querySelectorAll('.shot').forEach((b) => show(b, on));
+  });
+})();
+</script>
+<script src="/assets/lecture-terms.js"></script>
+<script src="/assets/lecture-easy.js"></script>
+<script src="/assets/lecture-viz.js"></script>
+<script src="/assets/lecture-viz-oblique.js"></script>
+<script src="/assets/lecture-viz-antenna.js"></script>
+<script src="/assets/lecture-examples.js"></script>
+<script src="/assets/lecture-books.js"></script>
+<script src="/assets/lecture-learn.js"></script>
+</body>
+</html>

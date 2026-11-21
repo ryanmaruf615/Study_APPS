@@ -1,0 +1,1045 @@
+{
+  "site": {
+    "title": "Field Theory Study Hub",
+    "subtitle": "Optical & Microwave Systems · Antenna Design · Winter 25/26"
+  },
+  "categories": [
+    {
+      "id": "lectures",
+      "name": "Professor’s Lecture Slides",
+      "blurb": "Read first: the professor’s 8 slide decks, slide by slide — every equation, figure and example. Only these equations are used in the exercises."
+    },
+    {
+      "id": "newexercises",
+      "name": "New Exercises (WS 2026/27)",
+      "blurb": "The professor’s new exercise sheets #1–#5 (Winter 2026/27): every task solved step by step with the slide equations only, with the sheet’s figures, explorers, twists and the Study Coach."
+    },
+    {
+      "id": "exercises",
+      "name": "Exercises",
+      "blurb": "One page per exercise — worked solutions, simulations and exam twists."
+    },
+    {
+      "id": "books",
+      "name": "Book",
+      "blurb": "The textbooks the professor recommends (slide 1.3) — only the chapters that match the slides, with every related example and problem solved step by step with the slide formulas."
+    },
+    {
+      "id": "guides",
+      "name": "Complete Exam Guides",
+      "blurb": "Multi-exercise interactive guides covering Ex 8–15 in one place."
+    },
+    {
+      "id": "concepts",
+      "name": "Concepts & Explorers",
+      "blurb": "Read in this order: Step 1 → Step 11. Each step builds on the previous one."
+    },
+    {
+      "id": "reference",
+      "name": "Formulas & Reference",
+      "blurb": "Formula sheets, symbol glossaries and exam reference cards."
+    },
+    {
+      "id": "other",
+      "name": "Other",
+      "blurb": "Pages found in the pages folder that are not yet catalogued."
+    }
+  ],
+  "pages": [
+    {
+      "file": "lecture1_maxwell.html",
+      "slug": "lecture-1",
+      "category": "lectures",
+      "title": "Lecture 1 — Materials & Maxwell’s Equations",
+      "description": "Slides 1.1–1.58 (new Part 1 deck, WS 2026/27): HF engineering & transmission media, notation, fields, Coulomb’s law and flux, permittivity & permeability, currents, the four Maxwell equations in integral and differential form, static fields and free space — with every figure.",
+      "tags": [
+        "Slides",
+        "Maxwell",
+        "Figures"
+      ],
+      "number": "1"
+    },
+    {
+      "file": "lecture2_waves.html",
+      "slug": "lecture-2",
+      "category": "lectures",
+      "title": "Lecture 2 — Electromagnetic Waves",
+      "description": "Slides 2.1–2.32 (new Part 2 deck, WS 2026/27): wave equation, plane waves, TEM, Poynting vector and its magnitude, wave parameters, polarization, waves in lossy media, skin depth — with every figure of the slides.",
+      "tags": [
+        "Slides",
+        "Plane waves",
+        "Figures"
+      ],
+      "number": "2"
+    },
+    {
+      "file": "lecture3_interfaces.html",
+      "slug": "lecture-3",
+      "category": "lectures",
+      "title": "Lecture 3 — Boundary Conditions & Interfaces",
+      "description": "Slides 3.1–3.22 (new Part 3 deck, WS 2026/27): boundary conditions, normal incidence, PEC and good conductors, wire-grid polarizer example, oblique incidence TE/TM, Fresnel equations, critical and Brewster angle — with every figure.",
+      "tags": [
+        "Slides",
+        "Interfaces",
+        "Figures"
+      ],
+      "number": "3"
+    },
+    {
+      "file": "lecture4_parallel_plate.html",
+      "slug": "lecture-4",
+      "category": "lectures",
+      "title": "Lecture 4 — Waveguides: Parallel-Plate Guide",
+      "description": "Slides 4.1–4.23 (new Part 4 deck, WS 2026/27): rectangular and dielectric waveguides, parallel-plate TE and TM modes, field patterns and simulations, dispersion relation, cut-off, TM0 = TEM — with every figure.",
+      "tags": [
+        "Slides",
+        "Waveguides",
+        "Figures"
+      ],
+      "number": "4"
+    },
+    {
+      "file": "lecture5_rectangular.html",
+      "slug": "lecture-5",
+      "category": "lectures",
+      "title": "Lecture 5 — Rectangular Waveguides",
+      "description": "Slides 5.1–5.30 (new Part 5 deck, WS 2026/27): waveguide sizes, transverse fields from Ez/Hz, TE and TM modes, cut-off frequencies, dispersion diagram, field patterns, ohmic and dielectric losses, loss tangent — with every figure.",
+      "tags": [
+        "Slides",
+        "Waveguides",
+        "Figures"
+      ],
+      "number": "5"
+    },
+    {
+      "file": "lecture6_antenna_basics.html",
+      "slug": "lecture-6",
+      "category": "lectures",
+      "title": "Lecture 6 — Antenna Design 1: Parameters & Dipoles",
+      "description": "Slides 6.1–6.48: antenna types, field regions, Poynting vector, radiation pattern, HPBW, directivity, efficiency, gain, ideal and short dipole.",
+      "tags": [
+        "Slides",
+        "Antennas"
+      ],
+      "number": "6"
+    },
+    {
+      "file": "lecture7_arrays_links.html",
+      "slug": "lecture-7",
+      "category": "lectures",
+      "title": "Lecture 7 — Antenna Design 2: Impedance, Arrays, Link Budget",
+      "description": "Slides 7.1–7.44: input impedance, radiation and loss resistance, double dipole, array factor, linear and phased arrays, effective aperture, Friis equation.",
+      "tags": [
+        "Slides",
+        "Arrays"
+      ],
+      "number": "7"
+    },
+    {
+      "file": "lecture8_dipoles_apertures.html",
+      "slug": "lecture-8",
+      "category": "lectures",
+      "title": "Lecture 8 — Finite Dipoles, Image Theory, Apertures",
+      "description": "Slides 8.1–8.41: finite-length dipoles, space factor, HPBW/directivity table, line sources, image theory, quarter-wave monopole, aperture antennas.",
+      "tags": [
+        "Slides",
+        "Apertures"
+      ],
+      "number": "8"
+    },
+    {
+      "file": "new_exercise1_vector_calculus.html",
+      "category": "newexercises",
+      "slug": "new-exercise-1",
+      "number": "N1",
+      "title": "Repetition of Vector Calculus",
+      "description": "New sheet #1: grad, div and curl with the Nabla operator — which notations are correct, which identities hold (div curl ≡ 0, curl grad ≡ 0), and six fields simplified step by step; field explorer and twists.",
+      "tags": [
+        "Vector calculus",
+        "Nabla",
+        "New sheet",
+        "Twists"
+      ]
+    },
+    {
+      "file": "new_exercise2_maxwell.html",
+      "category": "newexercises",
+      "slug": "new-exercise-2",
+      "number": "N2",
+      "title": "Maxwell’s Equations",
+      "description": "New sheet #2: true/false statements checked with Maxwell’s equations, div and curl of field pictures, div curl = 0, electrostatic curl = 0, charge conservation, Gauß’s law for a charged hollow sphere in an LHI material, Ampère for conductors and insulators.",
+      "tags": [
+        "Maxwell",
+        "Gauß",
+        "New sheet",
+        "Twists"
+      ]
+    },
+    {
+      "file": "new_exercise3_plane_waves.html",
+      "category": "newexercises",
+      "slug": "new-exercise-3",
+      "number": "N3",
+      "title": "Plane Wave Propagation",
+      "description": "New sheet #3: k, λ, Z and v_p at 20 MHz in εr = 9; E from a given H with Maxwell (1 GHz, ε = 5ε0); the real field of E0(x + jy); LHCP + RHCP = linear; copper wall of a microwave oven (3δ = 4.0 µm); wave calculator and polarization explorer.",
+      "tags": [
+        "Interactive",
+        "Plane waves",
+        "Polarization",
+        "New sheet"
+      ]
+    },
+    {
+      "file": "new_exercise4_interfaces.html",
+      "category": "newexercises",
+      "slug": "new-exercise-4",
+      "number": "N4",
+      "title": "Plane Waves at Interfaces",
+      "description": "New sheet #4: r = −1/3, t = 2/3 at εr = 4; TM wave on a dry wall (εr = 5) at 40° with r_TM = −0.283, t_TM = 0.574 and Brewster 65.9°; standing wave at a PEC and H(z,t) at z = −0.5 m; TE wave at 45° onto εr = 9 — E at P(1,0,1) m and the H amplitudes.",
+      "tags": [
+        "Interactive",
+        "Fresnel",
+        "Interface",
+        "New sheet"
+      ]
+    },
+    {
+      "file": "new_exercise5_parallel_plate.html",
+      "category": "newexercises",
+      "slug": "new-exercise-5",
+      "number": "N5",
+      "title": "Parallel Plate Waveguides",
+      "description": "New sheet #5: b = 5 cm — TE₁ cut-off 3 GHz, 3 TE modes at 10 GHz, field sketches, with εr = 4: 1.5 GHz and 6 modes; TEM-only design b ≤ 3 cm, TM₃ cut-off 4.69 GHz with n = 3.2 and the evanescent TM₄ mode attenuated by 48 dB over 2 cm; mode explorer.",
+      "tags": [
+        "Interactive",
+        "Waveguides",
+        "Cut-off",
+        "New sheet"
+      ]
+    },
+    {
+      "file": "exercise2_simulation.html",
+      "slug": "exercise-2",
+      "category": "exercises",
+      "number": "2",
+      "title": "Circularly Polarized Wave at an Interface",
+      "description": "Real field, magnetic field & wave impedance, and reflection / transmission coefficients for a circularly polarized plane wave hitting a wall — with sliders.",
+      "tags": [
+        "Interactive",
+        "Simulation",
+        "Polarization"
+      ]
+    },
+    {
+      "file": "exercise2_twisted_questions.html",
+      "category": "exercises",
+      "slug": "exercise-2-twisted",
+      "number": "2",
+      "title": "Exercise 2 — Twisted Practice Questions (6)",
+      "description": "Six re-posed versions of Exercise 2: x − jy polarization, εr = 4 into vacuum, TE at 45°, a metal surface (Z from slide 3.6), the Brewster angle and a circular wave at glass — slide-cited solutions plus a slide check of the sheet.",
+      "tags": [
+        "Worked solution",
+        "Polarization",
+        "Interface",
+        "Twists"
+      ]
+    },
+    {
+      "file": "exercise3_wire_grid_soil.html",
+      "slug": "exercise-3",
+      "category": "exercises",
+      "number": "3",
+      "title": "Wire-Grid Medium & Lossy Soil (3a + 3b)",
+      "description": "3a: plane wave on a half-space of metal rods, σ = (0, ∞, 0) — fields in regions I & II, standing wave, surface current. 3b: TE / TM r, t at a soil surface (100 MHz, 40°) and the skin-depth trap.",
+      "tags": [
+        "Interactive",
+        "Anisotropic medium",
+        "Skin depth",
+        "Twists"
+      ]
+    },
+    {
+      "file": "exercise_solution_live.html",
+      "slug": "exercise-soil-interface",
+      "category": "exercises",
+      "number": "3b",
+      "title": "Exercise 3b Variant — Soil Interface with Live Convention (180 MHz)",
+      "description": "Exercise 3b solved at f = 180 MHz (φᵢ = 40°, εr2 = 3): TE / TM oblique incidence where the coordinate-convention toggles (⊗/⊙ x-axis, reversed z) actually re-run the math.",
+      "tags": [
+        "Interactive",
+        "Oblique incidence",
+        "TE / TM"
+      ]
+    },
+    {
+      "file": "exercise4_simulation.html",
+      "slug": "exercise-4",
+      "category": "exercises",
+      "number": "4",
+      "title": "TE Wave in a Parallel-Plate Waveguide",
+      "description": "PEC plates b = 5 cm apart: cut-off frequency, propagating modes at 10 GHz, transverse field sketch, dielectric fill and twisted questions — with the 3D setup redrawn.",
+      "tags": [
+        "Interactive",
+        "Simulation",
+        "Waveguide"
+      ]
+    },
+    {
+      "file": "exercise5_interface.html",
+      "slug": "exercise-5",
+      "category": "exercises",
+      "number": "5",
+      "title": "Mixed TE/TM Wave at a Dielectric Interface",
+      "description": "Critical angle glass/air; E = (0.8, 1, 0.6)E0 at 53.13° from n1 = 2 into n2 = 1.7: TE/TM split, Fresnel coefficients, E and H in both media (with corrected E_z signs), n2 = 1.5 total internal reflection, twisted questions.",
+      "tags": [
+        "Interactive",
+        "Oblique incidence",
+        "TE / TM",
+        "Twists"
+      ]
+    },
+    {
+      "file": "Exercise5_extended.html",
+      "slug": "exercise-5-long",
+      "category": "exercises",
+      "number": "5",
+      "title": "Exercise 5 — Original Long Version (light-style reading copy)",
+      "description": "The earlier long-form write-up of Exercise 5, kept so nothing is lost. Note: its E_z signs in part (b) are corrected in the new Exercise 5 page.",
+      "tags": [
+        "Worked solution",
+        "Interface",
+        "Reflection"
+      ]
+    },
+    {
+      "file": "exercise6_waveguide_modes.html",
+      "slug": "exercise-6",
+      "category": "exercises",
+      "number": "6",
+      "title": "Rectangular Waveguide Modes — Count the Humps",
+      "description": "Assign TE10 / TE20 / TE01 to the three patterns, cut-off frequencies (a = 1.07 cm, b = 0.43 cm), TM modes, the a/b rule for the fundamental mode, live m/n simulator, pattern quiz, mode ladder and twisted questions.",
+      "tags": [
+        "Interactive",
+        "Waveguide",
+        "Simulator",
+        "Twists"
+      ]
+    },
+    {
+      "file": "Exercise6_extended.html",
+      "slug": "exercise-6-long",
+      "category": "exercises",
+      "number": "6",
+      "title": "Exercise 6 — Original Long Version (reading copy)",
+      "description": "The earlier long-form write-up of Exercise 6, kept so nothing is lost.",
+      "tags": [
+        "Interactive",
+        "Simulation",
+        "Waveguide"
+      ]
+    },
+    {
+      "file": "exercise7_waveguide_mode.html",
+      "slug": "exercise-7",
+      "category": "exercises",
+      "number": "7",
+      "title": "Rectangular Waveguide — Read the Field Picture",
+      "description": "E or H? Wall test on the professor's figure, E_y with the propagation direction, H via Faraday (both ±z), TE10 with the side-b label trap, top-view animation, mode explorer, WR-90 numbers and 12 twists.",
+      "tags": [
+        "Interactive",
+        "Waveguide",
+        "Faraday",
+        "Twists"
+      ]
+    },
+    {
+      "file": "exercise8_parabolic_reflector_guide.html",
+      "slug": "exercise-8",
+      "category": "exercises",
+      "number": "8",
+      "title": "Parabolic Reflector — Complete Guide",
+      "description": "Measured radiation pattern (dBm vs angle): read HPBW & SLL off the graph, directivity via the cone approximation, gain from radiation efficiency, far-field distance.",
+      "tags": [
+        "Worked solution",
+        "Antenna",
+        "Directivity"
+      ]
+    },
+    {
+      "file": "exercise8_complete.html",
+      "slug": "exercise-8-study-guide",
+      "category": "exercises",
+      "number": "8",
+      "title": "Parabolic Reflector — Study Guide (Live Calc & Exam Twists)",
+      "description": "The original question, reading the graph, a) HPBW & SLL, b) directivity, c) gain, d) far field, a live calculator, exam twists and a checklist.",
+      "tags": [
+        "Interactive",
+        "Calculator",
+        "Antenna"
+      ]
+    },
+    {
+      "file": "exercise9_car_antenna.html",
+      "category": "exercises",
+      "slug": "exercise-9",
+      "number": "9",
+      "title": "Radiation Efficiency of a Car Antenna (Short Dipole)",
+      "description": "The professor's Exercise 9: 1.575 m steel antenna, short-dipole model, R_rad, R_L (skin effect) and efficiency at 1 MHz (3.6 %) and 20 MHz (76.7 %), efficiency-vs-frequency explorer, twists.",
+      "tags": [
+        "Interactive",
+        "Efficiency",
+        "Official question",
+        "Twists"
+      ]
+    },
+    {
+      "file": "exercise9_double_dipole_guide.html",
+      "slug": "double-dipole-guide",
+      "category": "exercises",
+      "number": "9x",
+      "title": "Double Dipole — Extra Topic Guide (pattern multiplication)",
+      "description": "Not the official Exercise 9 (that is the car-antenna efficiency). Two-element arrays, nulls, pattern multiplication and 21 twists — useful background for Exercise 11.",
+      "tags": [
+        "Worked solution",
+        "Arrays",
+        "Dipole"
+      ]
+    },
+    {
+      "file": "exercise10_cone_45.html",
+      "category": "exercises",
+      "slug": "exercise-10",
+      "number": "10",
+      "title": "Directivity of a 45° Conical Pattern",
+      "description": "The professor's Exercise 10: F = 1 for θ ≤ 45°, beam solid angle 2π(1 − cos45°), D0 = 6.83 (8.34 dBi), θ0 explorer and twists.",
+      "tags": [
+        "Interactive",
+        "Directivity",
+        "Official question",
+        "Twists"
+      ]
+    },
+    {
+      "file": "exercise10_conical_directivity_guide.html",
+      "slug": "exercise-10-guide",
+      "category": "exercises",
+      "number": "10",
+      "title": "Conical Pattern Directivity — Extended Topic Guide",
+      "description": "General cone-directivity guide with other angles, patterns and 23 twists (the official 45° question has its own page).",
+      "tags": [
+        "Worked solution",
+        "Directivity"
+      ]
+    },
+    {
+      "file": "exercise11_linear_array_guide.html",
+      "slug": "exercise-11",
+      "category": "exercises",
+      "number": "11",
+      "title": "Linear Array of Isotropic Radiators",
+      "description": "Uniform linear array of N elements: normalized array factor, main-lobe direction, SLL, dipole elements and the large-array HPBW — the densest formula toolkit in the course.",
+      "tags": [
+        "Worked solution",
+        "Arrays"
+      ]
+    },
+    {
+      "file": "exercise11_complete.html",
+      "slug": "exercise-11-study-guide",
+      "category": "exercises",
+      "number": "11",
+      "title": "Linear Array — Study Guide (Live Graph & Exam Twists)",
+      "description": "N = 4 isotropic elements, d = λ/2: original question, theory, solution, rad/deg, live array-factor graph, exam twists and checklist.",
+      "tags": [
+        "Interactive",
+        "Live graph",
+        "Arrays"
+      ]
+    },
+    {
+      "file": "exercise_antenna_array_exam.html",
+      "category": "exercises",
+      "slug": "exercise-array-exam",
+      "number": "Arr",
+      "title": "Antenna Array — Exam Exercise (N = 4, d = λ/2, α = −π/2)",
+      "description": "Exam-style array question: far-field distance 0.45 m, main beam at 60°, SLL −11.35 dB, HPBW, D0 = 4 and the dipole element factor — 8 slide-cited steps, a slide check of the sheet and a polar-plot explorer.",
+      "tags": [
+        "Interactive",
+        "Arrays",
+        "Exam practice",
+        "Worked solution"
+      ]
+    },
+    {
+      "file": "exercise12_cellular_downlink.html",
+      "category": "exercises",
+      "slug": "exercise-12",
+      "number": "12",
+      "title": "Cellular Downlink — 8 Users at 1 GHz",
+      "description": "The professor's Exercise 12: short-dipole gain 1.76 dBi, 32.97 dBm per channel, R_max = 41.2 km at −80 dBm, +6.02 dB to double the range, range halves at 2 GHz; link calculator and twists.",
+      "tags": [
+        "Interactive",
+        "Link budget",
+        "Official question",
+        "Twists"
+      ]
+    },
+    {
+      "file": "exercise12_link_budget_guide.html",
+      "slug": "exercise-12-guide",
+      "category": "exercises",
+      "number": "12",
+      "title": "Friis Link Budget — Extended Topic Guide",
+      "description": "General link-budget guide with example numbers and 23 twists (the official 8-user downlink has its own page).",
+      "tags": [
+        "Worked solution",
+        "Link budget"
+      ]
+    },
+    {
+      "file": "exercise13_finite_dipole_guide.html",
+      "slug": "exercise-13",
+      "category": "exercises",
+      "number": "13",
+      "title": "Finite-Length Dipole Antennas",
+      "description": "Ideal, short, half-wave and full-wave dipoles: how the pattern narrows and splits with l/λ, radiation resistance, efficiency and the quarter-wave monopole.",
+      "tags": [
+        "Worked solution",
+        "Dipole"
+      ]
+    },
+    {
+      "file": "exercise14_chamber_measurement.html",
+      "category": "exercises",
+      "slug": "exercise-14",
+      "number": "14",
+      "title": "Anechoic-Chamber Measurement — Gain & Aperture Efficiency",
+      "description": "The professor's Exercise 14: far field 4.17 m < 5 m, G_R = 26.0 dB, A_e = 31.3 cm² (TX) and 286.5 cm² (RX), aperture efficiency 58.4 %; measurement calculator and twists.",
+      "tags": [
+        "Interactive",
+        "Measurement",
+        "Official question",
+        "Twists"
+      ]
+    },
+    {
+      "file": "exercise14_antenna_measurement_guide.html",
+      "slug": "exercise-14-guide",
+      "category": "exercises",
+      "number": "14",
+      "title": "Antenna Measurement — Extended Topic Guide",
+      "description": "General measurement guide with example numbers and 22 twists (the official chamber question has its own page).",
+      "tags": [
+        "Worked solution",
+        "Measurement"
+      ]
+    },
+    {
+      "file": "exercise15_rectangular_aperture_guide.html",
+      "slug": "exercise-15",
+      "category": "exercises",
+      "number": "15",
+      "title": "Rectangular Aperture Antenna",
+      "description": "lx = ly = 4λ at 10 GHz with uniform current: directivity, HPBW and FNBW — apertures as the continuous-source limit of arrays.",
+      "tags": [
+        "Worked solution",
+        "Aperture"
+      ]
+    },
+    {
+      "file": "exercise_supplementary_a_g.html",
+      "category": "exercises",
+      "slug": "exercise-supplementary",
+      "number": "S",
+      "title": "Supplementary Exercises a–g (waves, interfaces, waveguides)",
+      "description": "Seven supplementary problems: plane wave fields and frequency, an oblique plane wave, the field at an interface, Brewster incidence, an evanescent mode, TM21 and a TE10 guide with a dielectric step — each solved with the slide formulas, with drawings and a calculator.",
+      "tags": [
+        "Worked solution",
+        "Plane waves",
+        "Interface",
+        "Waveguide"
+      ]
+    },
+    {
+      "file": "book_pozar_ch1_em_theory.html",
+      "slug": "book-pozar-1",
+      "category": "books",
+      "title": "Pozar Ch. 1 — Electromagnetic Theory (plane waves, reflection, oblique incidence)",
+      "description": "Pozar, Microwave Engineering, Ch. 1 matched to Lectures 1–3: Maxwell, plane waves, lossy media and skin depth, polarization, Poynting vector, normal and oblique reflection, Brewster/critical angle, image theory — 5 examples and 13 problems solved with the slide formulas.",
+      "tags": [
+        "Book",
+        "Pozar",
+        "Plane waves",
+        "Interfaces",
+        "P1"
+      ],
+      "number": "1",
+      "group": "Lectures 1–3 · Maxwell’s equations, plane waves, reflection",
+      "code": "P1"
+    },
+    {
+      "file": "book_collin_ch2_em_theory.html",
+      "slug": "book-collin-2",
+      "category": "books",
+      "title": "Collin Ch. 2 — Electromagnetic Theory (media, plane waves, reflection, dipole fields)",
+      "description": "Collin, Foundations for Microwave Engineering, Ch. 2 matched to Lectures 1–3 (+ 6, 8): constitutive relations, conduction vs displacement current, plane waves, reflection from dielectrics and conductors, matching layers, fields of a short current element, image theory — 12 problems solved with the slide formulas.",
+      "tags": [
+        "Book",
+        "Collin",
+        "Plane waves",
+        "Interfaces",
+        "C2"
+      ],
+      "number": "2",
+      "group": "Lectures 1–3 · Maxwell’s equations, plane waves, reflection",
+      "code": "C2"
+    },
+    {
+      "file": "book_born_wolf_ch1_em_field.html",
+      "slug": "book-born-wolf-1",
+      "category": "books",
+      "title": "Born & Wolf Ch. 1 — Basic Properties of the EM Field (Fresnel, Brewster, total reflection)",
+      "description": "Born & Wolf, Principles of Optics, Ch. 1 matched to Lectures 1–3: Maxwell, plane waves, polarization, Fresnel formulae, reflectivity, Brewster angle, total reflection and the Fresnel rhomb, anti-reflection films — 7 worked results of the book re-derived with the slide formulas.",
+      "tags": [
+        "Book",
+        "Born & Wolf",
+        "Polarization",
+        "Interfaces",
+        "BW1"
+      ],
+      "number": "3",
+      "group": "Lectures 1–3 · Maxwell’s equations, plane waves, reflection",
+      "code": "BW1"
+    },
+    {
+      "file": "book_pozar_ch3_waveguides.html",
+      "slug": "book-pozar-3",
+      "category": "books",
+      "title": "Pozar Ch. 3 — Waveguides (TEM/TE/TM, parallel-plate and rectangular guide)",
+      "description": "Pozar, Microwave Engineering, Ch. 3 (Sections 3.1–3.3, 3.10) matched to Lectures 4–5: transverse fields from E_z/H_z, parallel-plate modes, rectangular waveguide cut-offs, K-band guide of Exercise 6 with a dielectric, below-cut-off attenuator, dielectric step, wave velocities — 2 examples and 7 problems.",
+      "tags": [
+        "Book",
+        "Pozar",
+        "Waveguide",
+        "Cut-off",
+        "P3"
+      ],
+      "number": "4",
+      "group": "Lectures 4–5 · Waveguides",
+      "code": "P3"
+    },
+    {
+      "file": "book_collin_ch3_waveguides.html",
+      "slug": "book-collin-3",
+      "category": "books",
+      "title": "Collin Ch. 3 — Waveguides (TEM/TE/TM classification, rectangular guide, wave velocities)",
+      "description": "Collin, Foundations for Microwave Engineering, Ch. 3 (Sections 3.7, 3.17, 3.19) matched to Lectures 4–5: TEM/TE/TM classification, rectangular waveguide TE₁₀, dielectric filling, lossy filling, wall currents, dielectric step, guide wavelength and pulse delay — 8 problems solved with the slide formulas.",
+      "tags": [
+        "Book",
+        "Collin",
+        "Waveguide",
+        "Cut-off",
+        "C3"
+      ],
+      "number": "5",
+      "group": "Lectures 4–5 · Waveguides",
+      "code": "C3"
+    },
+    {
+      "file": "book_balanis_ch1_antennas.html",
+      "slug": "book-balanis-1",
+      "category": "books",
+      "title": "Balanis Ch. 1 — Antennas (types, radiation mechanism, current on a thin wire)",
+      "description": "Balanis, Antenna Theory, Ch. 1 matched to slides 6.6–6.15, 6.21 and 8.6: wire, aperture, microstrip, array, reflector and lens antennas, when charges radiate, and how the standing-wave current of a dipole grows out of an opened two-wire line. A reading map (the chapter has no examples or problems).",
+      "tags": [
+        "Book",
+        "Balanis",
+        "Antenna types",
+        "Radiation",
+        "B1"
+      ],
+      "number": "6",
+      "group": "Lectures 6–7 · Antenna basics, parameters, matching",
+      "code": "B1"
+    },
+    {
+      "file": "book_balanis_ch2_parameters.html",
+      "slug": "book-balanis-2",
+      "category": "books",
+      "title": "Balanis Ch. 2 — Fundamental Parameters of Antennas (pattern, directivity, gain, aperture, Friis)",
+      "description": "Balanis, Antenna Theory, Ch. 2 matched to Lectures 6–7: power density, radiation intensity, HPBW/FNBW, exact directivity integrals, efficiency and gain, input impedance and loss resistance, polarization loss, effective aperture, Friis link budgets — 14 examples and 47 problems solved with the slide formulas.",
+      "tags": [
+        "Book",
+        "Balanis",
+        "Directivity",
+        "Link budget",
+        "B2"
+      ],
+      "number": "7",
+      "group": "Lectures 6–7 · Antenna basics, parameters, matching",
+      "code": "B2"
+    },
+    {
+      "file": "book_pozar_ch2_transmission_lines.html",
+      "slug": "book-pozar-2",
+      "category": "books",
+      "title": "Pozar Ch. 2 — Transmission Line Theory (reflection coefficient, SWR, return loss, mismatch, λ/4 transformer)",
+      "description": "Pozar, Microwave Engineering, Ch. 2 as background for slides 6.38 and 7.2 (antenna mismatch) and the plane-wave analogy of slides 3.3–3.5: reflection coefficient, SWR, return loss, input impedance, power to a mismatched antenna, quarter-wave transformer — 2 examples and 8 problems.",
+      "tags": [
+        "Book",
+        "Pozar",
+        "Transmission line",
+        "Mismatch",
+        "P2"
+      ],
+      "number": "8",
+      "group": "Lectures 6–7 · Antenna basics, parameters, matching",
+      "code": "P2"
+    },
+    {
+      "file": "book_balanis_ch6_arrays.html",
+      "slug": "book-balanis-6",
+      "category": "books",
+      "title": "Balanis Ch. 6 — Arrays (two-element, uniform linear, broadside, phased/scanning, directivity)",
+      "description": "Balanis, Antenna Theory, Ch. 6 matched to Lecture 7: pattern multiplication, two-element nulls with phase, uniform linear array factor, broadside and end-fire, beam steering, HPBW/FNBW/SLL, directivity 2Nd/λ — all 8 worked examples checked numerically with the slide formulas.",
+      "tags": [
+        "Book",
+        "Balanis",
+        "Array",
+        "Beam steering",
+        "B6"
+      ],
+      "number": "9",
+      "group": "Lecture 7 · Arrays, link budget, measurement",
+      "code": "B6"
+    },
+    {
+      "file": "book_pozar_ch14_antennas_links.html",
+      "slug": "book-pozar-14",
+      "category": "books",
+      "title": "Pozar Ch. 14 — Antennas and Wireless Links (far field, directivity, aperture efficiency, link budget)",
+      "description": "Pozar, Microwave Engineering, Ch. 14 (Sections 14.1–14.2) matched to Lectures 6–7: far-field distance, dipole pattern, directivity, aperture efficiency, power density and safety, DBS and LEO satellite link budgets, radio vs cable — 5 examples and 8 problems solved with the slide formulas.",
+      "tags": [
+        "Book",
+        "Pozar",
+        "Link budget",
+        "Antenna",
+        "P14"
+      ],
+      "number": "10",
+      "group": "Lecture 7 · Arrays, link budget, measurement",
+      "code": "P14"
+    },
+    {
+      "file": "book_balanis_ch17_measurements.html",
+      "slug": "book-balanis-17",
+      "category": "books",
+      "title": "Balanis Ch. 17 — Antenna Measurements (ranges, far-field distance, gain by Friis: two-antenna, three-antenna, gain transfer)",
+      "description": "Balanis, Antenna Theory, Ch. 17 matched to Exercise 14 and slides 6.24, 6.38, 7.40–7.43, 8.31: anechoic chambers and ranges, the 2D²/λ criterion, absolute gain by the two- and three-antenna methods, gain transfer, directivity from measured beamwidths, radiation efficiency — 6 worked applications.",
+      "tags": [
+        "Book",
+        "Balanis",
+        "Measurement",
+        "Exercise 14",
+        "B17"
+      ],
+      "number": "11",
+      "group": "Lecture 7 · Arrays, link budget, measurement",
+      "code": "B17"
+    },
+    {
+      "file": "book_balanis_ch4_wire_antennas.html",
+      "slug": "book-balanis-4",
+      "category": "books",
+      "title": "Balanis Ch. 4 — Linear Wire Antennas (ideal, short, λ/2 dipoles, image theory, monopole)",
+      "description": "Balanis, Antenna Theory, Ch. 4 matched to Lectures 6–8: Hertzian and short dipole, field regions, finite-length dipoles with sinusoidal current, radiation and input resistance, the λ/2 dipole, image theory for vertical and horizontal dipoles, the λ/4 monopole — 3 examples and 26 problems solved with the slide formulas.",
+      "tags": [
+        "Book",
+        "Balanis",
+        "Dipole",
+        "Image theory",
+        "B4"
+      ],
+      "number": "12",
+      "group": "Lecture 8 · Dipoles, ground plane, line sources, apertures, horns",
+      "code": "B4"
+    },
+    {
+      "file": "book_balanis_ch7_continuous_sources.html",
+      "slug": "book-balanis-7",
+      "category": "books",
+      "title": "Balanis Ch. 7 — Continuous Sources (line sources, Fourier transform method, tapered distributions)",
+      "description": "Balanis, Antenna Theory, Ch. 7 matched to slides 8.3–8.4, 8.14–8.15 and 8.27–8.31: space factor of a line source, the Fourier transform method, uniform/triangular/cosine/cosine² distributions (the slide 8.14 table, checked by exact integration), rectangular apertures — 1 example and 6 problems.",
+      "tags": [
+        "Book",
+        "Balanis",
+        "Line source",
+        "Fourier transform",
+        "B7"
+      ],
+      "number": "13",
+      "group": "Lecture 8 · Dipoles, ground plane, line sources, apertures, horns",
+      "code": "B7"
+    },
+    {
+      "file": "book_balanis_ch12_apertures.html",
+      "slug": "book-balanis-12",
+      "category": "books",
+      "title": "Balanis Ch. 12 — Aperture Antennas (rectangular uniform and TE10 apertures, directivity, aperture efficiency)",
+      "description": "Balanis, Antenna Theory, Ch. 12 matched to slides 8.26–8.36 and Exercise 15: aperture space factor, uniform and TE10 rectangular apertures, beamwidths and side lobes, D₀ = 4πab/λ² · c (slide 8.31), aperture efficiency, waveguide apertures in Friis links — 1 example and 12 problems.",
+      "tags": [
+        "Book",
+        "Balanis",
+        "Aperture",
+        "Directivity",
+        "B12"
+      ],
+      "number": "14",
+      "group": "Lecture 8 · Dipoles, ground plane, line sources, apertures, horns",
+      "code": "B12"
+    },
+    {
+      "file": "book_balanis_ch13_horns.html",
+      "slug": "book-balanis-13",
+      "category": "books",
+      "title": "Balanis Ch. 13 — Horn Antennas (E- and H-plane sectoral, pyramidal, optimum horns)",
+      "description": "Balanis, Antenna Theory, Ch. 13 matched to slides 8.37–8.41: quadratic aperture phase, E- and H-plane sectoral horns, the (λ/b)D_H curves of slide 8.39 (recomputed exactly), optimum flare a₁ = √(3λρ₂), pyramidal horns, aperture efficiency and received power — 4 examples and 7 problems.",
+      "tags": [
+        "Book",
+        "Balanis",
+        "Horn",
+        "Aperture",
+        "B13"
+      ],
+      "number": "15",
+      "group": "Lecture 8 · Dipoles, ground plane, line sources, apertures, horns",
+      "code": "B13"
+    },
+    {
+      "file": "field_theory_exam_guide_ex2_7.html",
+      "slug": "exam-guide-ex2-7",
+      "category": "guides",
+      "number": "2–7",
+      "title": "Complete Interactive Exam Guide (Ex 2–7)",
+      "description": "Exercises 2–7 in one page: polarization & normal incidence, wire grid & soil (TE/TM, skin depth), parallel-plate and rectangular waveguide calculators, interface fields, mode reading — plus a waves & waveguides master formula sheet and exam traps.",
+      "tags": [
+        "Interactive",
+        "Calculators",
+        "Waves & waveguides"
+      ]
+    },
+    {
+      "file": "field_theory_complete_exam_guide.html",
+      "slug": "exam-guide-ex8-15",
+      "category": "guides",
+      "number": "8–15",
+      "title": "Complete Interactive Exam Guide (Ex 8–15)",
+      "description": "Exercises 8–15 in one page: polar & graph plotters, live array-factor and link-budget calculators, cone and aperture directivity tools.",
+      "tags": [
+        "Interactive",
+        "Calculators",
+        "All antenna exercises"
+      ]
+    },
+    {
+      "file": "Field_Theory_Complete_Interactive_Guide 33333.html",
+      "slug": "exam-guide-dipole-patterns",
+      "category": "guides",
+      "number": "8–15",
+      "title": "Complete Interactive Exam Guide (Dipole-Pattern Edition)",
+      "description": "Exercises 8, 9, 10, 11, 12, 14, 15 with interactive polar & Cartesian radiation patterns, array factor, link budget, cone directivity and aperture calculators.",
+      "tags": [
+        "Interactive",
+        "Radiation patterns",
+        "Calculators"
+      ]
+    },
+    {
+      "file": "study_roadmap.html",
+      "slug": "study-roadmap",
+      "category": "concepts",
+      "title": "Study Roadmap — Every Exercise → Its Concepts",
+      "description": "Start here. Maps Exercises 2–15, Exercise 7 and Supplementary a–g to exactly which concept sections solve them, plus a universal 7-step solving flow for changed questions.",
+      "tags": [
+        "Start here",
+        "Map"
+      ],
+      "number": "1"
+    },
+    {
+      "file": "right_hand_rule.html",
+      "slug": "right-hand-rule",
+      "category": "concepts",
+      "title": "Right-Handed vs Left-Handed Coordinate Systems",
+      "description": "One rule that works every time: the right-hand rule, the cross-product check, and the flip-counting shortcut from the base system.",
+      "tags": [
+        "Coordinates",
+        "Quick rule"
+      ],
+      "number": "2"
+    },
+    {
+      "file": "field_theory_guide.html",
+      "slug": "coordinate-systems-em-waves",
+      "category": "concepts",
+      "title": "Coordinate Systems & EM Waves",
+      "description": "⊗/⊙ symbols, right-hand rule, flip counter, all 8 handedness systems, total field equations, TE modes, wave simulator and Exercise G.",
+      "tags": [
+        "Interactive",
+        "Coordinates",
+        "Wave simulator"
+      ],
+      "number": "3"
+    },
+    {
+      "file": "foundations_1_maxwell_plane_waves.html",
+      "slug": "foundations-1-maxwell-plane-waves",
+      "category": "concepts",
+      "title": "Foundations 1 — Maxwell, Plane Waves, Polarization & Power",
+      "description": "Phasor ↔ real fields, Maxwell & the curl recipe (H from E), plane-wave parameters, waves in any direction, polarization & handedness, Poynting power. Worked: Supp a, Supp b, Ex 2.",
+      "tags": [
+        "Interactive",
+        "New",
+        "Supp a, b"
+      ],
+      "number": "4"
+    },
+    {
+      "file": "foundations_2_interfaces_media.html",
+      "slug": "foundations-2-interfaces-media",
+      "category": "concepts",
+      "title": "Foundations 2 — Interfaces, Boundary Conditions, Lossy & Anisotropic Media",
+      "description": "Boundary conditions & PEC, full normal-incidence derivation with standing waves, TE or TM in any (rotated) drawing, loss tangent & skin depth, anisotropic media. Worked: Supp c, Supp d.",
+      "tags": [
+        "Interactive",
+        "New",
+        "Supp c, d"
+      ],
+      "number": "5"
+    },
+    {
+      "file": "oblique_incidence_lesson.html",
+      "slug": "oblique-incidence-lesson",
+      "category": "concepts",
+      "title": "Oblique Incidence — Interactive Lesson",
+      "description": "Step-by-step lesson with a live ray diagram: plane of incidence, TE / TM waves, Fresnel equations, Snell's law, critical angle & TIR, Brewster angle.",
+      "tags": [
+        "Interactive",
+        "Lesson",
+        "Fresnel"
+      ],
+      "number": "6"
+    },
+    {
+      "file": "oblique_incidence_guide.html",
+      "slug": "oblique-incidence",
+      "category": "concepts",
+      "title": "Oblique Incidence — Complete Guide",
+      "description": "All phase-factor cases, TE and TM field expressions, E_tot = E_in + E_ref for every configuration and an interactive case builder.",
+      "tags": [
+        "Interactive",
+        "Oblique incidence"
+      ],
+      "number": "7"
+    },
+    {
+      "file": "oblique_incidence_guide 22.html",
+      "slug": "oblique-incidence-extended",
+      "category": "concepts",
+      "title": "Oblique Incidence — Complete Guide (Extended Edition)",
+      "description": "Phase factors, TE & TM waves, case builder, E_tot summary, 'Which equation?', wave simulator, sample questions and exam notes.",
+      "tags": [
+        "Interactive",
+        "Oblique incidence",
+        "Sample questions"
+      ],
+      "number": "8"
+    },
+    {
+      "file": "coordinate_flip_effect.html",
+      "slug": "coordinate-flip-effect",
+      "category": "concepts",
+      "title": "What a Coordinate Flip Does to r and t",
+      "description": "Same interface at z = 0: flip the x-symbol or reverse the z-axis and see which symbols in the reflection / transmission coefficients flip and which stay.",
+      "tags": [
+        "Interactive",
+        "Conventions",
+        "Reflection"
+      ],
+      "number": "9"
+    },
+    {
+      "file": "foundations_3_waveguides.html",
+      "slug": "foundations-3-waveguides",
+      "category": "concepts",
+      "title": "Foundations 3 — Waveguides from Scratch",
+      "description": "Why modes exist, parallel-plate TE/TM/TEM fields, cut-off & evanescent attenuation, rectangular TE_mn/TM_mn field table, reading E vs H field pictures with a mode viewer. Worked: Ex 4, Ex 7, Supp e, Supp f.",
+      "tags": [
+        "Interactive",
+        "New",
+        "Ex 7",
+        "Supp e, f"
+      ],
+      "number": "10"
+    },
+    {
+      "file": "axis_convention_explorer.html",
+      "slug": "axis-convention-explorer",
+      "category": "concepts",
+      "title": "Coordinate Convention & the TE Equations",
+      "description": "Flip the x-axis (⊗ ↔ ⊙) and choose which dimension lies along each axis — watch the fundamental mode and its surviving field components change.",
+      "tags": [
+        "Interactive",
+        "Waveguide",
+        "Conventions"
+      ],
+      "number": "11"
+    },
+    {
+      "file": "field_theory_formula_symbol_reference.html",
+      "slug": "formula-symbol-reference",
+      "category": "reference",
+      "title": "Formula & Symbol Reference",
+      "description": "Every formula and symbol from Parts 6, 7, 8 and the exam equation sheet in one searchable page, with array-factor, Friis and aperture live calculators.",
+      "tags": [
+        "Searchable",
+        "Formulas",
+        "Calculator"
+      ]
+    },
+    {
+      "file": "field_theory_complete 55555555555.html",
+      "slug": "complete-reference-glossary",
+      "category": "reference",
+      "title": "Complete Exam Reference & Glossary",
+      "description": "Formulas, tables and exam rules (basics, single antenna, dipoles, arrays, steering, aperture, link budget) plus the full symbol glossary and calculator.",
+      "tags": [
+        "Searchable",
+        "Formulas",
+        "Glossary"
+      ]
+    },
+    {
+      "file": "field_theory_exam_reference 444444.html",
+      "slug": "antenna-design-exam-reference",
+      "category": "reference",
+      "title": "Antenna Design Exam Reference",
+      "description": "Basics & conversions, single antenna, dipoles, arrays, steering, aperture / 2D, link budget, unit converter and exam rules.",
+      "tags": [
+        "Formulas",
+        "Converter"
+      ]
+    },
+    {
+      "file": "field_theory_symbols_glossary 55555.html",
+      "slug": "symbols-glossary",
+      "category": "reference",
+      "title": "Symbols & Notation Glossary",
+      "description": "Constants, Greek letters, antenna & array symbols, waves, abbreviations, units and trig identities — searchable.",
+      "tags": [
+        "Searchable",
+        "Glossary"
+      ]
+    }
+  ]
+}

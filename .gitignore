@@ -1,0 +1,16 @@
+# reinstall with: npm install
+node_modules/
+
+# created at run time / on this PC only
+logs/
+data/chat-settings.json
+data/claude-chat/
+.claude/
+
+# large renders that the tools can recreate (python tools/render_deck.py)
+slides_review/_render/
+
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db

@@ -1,0 +1,1216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Exercise 11 — Linear Array Complete Study Guide</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Syne:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0a0c10;--bg2:#111318;--bg3:#181c24;--bg4:#1e2230;
+  --border:rgba(255,255,255,0.07);--border2:rgba(255,255,255,0.14);
+  --text:#e8eaf0;--muted:#7a8099;--dim:#3d4460;
+  --blue:#5b8df6;--green:#3ecfaa;--orange:#f0854a;--purple:#c97cf4;
+  --yellow:#f5c842;--red:#f0554a;
+  --mono:'JetBrains Mono',monospace;--sans:'Syne',sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);font-size:14px;line-height:1.6}
+/* NAV */
+.hdr{background:var(--bg2);border-bottom:1px solid var(--border2);position:sticky;top:0;z-index:200;display:flex;align-items:stretch}
+.hdr-brand{padding:11px 20px;border-right:1px solid var(--border2);display:flex;flex-direction:column;justify-content:center;flex-shrink:0}
+.hdr-brand .t1{font-size:14px;font-weight:800;letter-spacing:-.02em}
+.hdr-brand .t2{font-size:10px;color:var(--muted);font-family:var(--mono)}
+.hdr-nav{display:flex;align-items:center;gap:1px;padding:0 8px;overflow-x:auto;flex:1;scrollbar-width:none}
+.hdr-nav::-webkit-scrollbar{display:none}
+.hdr-nav a{color:var(--muted);text-decoration:none;font-size:11px;font-weight:500;padding:5px 9px;border-radius:5px;white-space:nowrap;font-family:var(--mono);transition:all .15s}
+.hdr-nav a:hover,.hdr-nav a.active{color:var(--text);background:var(--bg3)}
+.hdr-pill{padding:11px 14px;border-left:1px solid var(--border2);display:flex;align-items:center;flex-shrink:0}
+.pill{font-size:10px;font-family:var(--mono);padding:3px 9px;border-radius:20px;background:rgba(91,141,246,.12);color:var(--blue);border:1px solid rgba(91,141,246,.3)}
+/* WRAP */
+.wrap{max-width:1280px;margin:0 auto;padding:28px 20px 80px}
+/* SECTION HEADERS */
+.sec-hdr{display:flex;align-items:center;gap:10px;margin-bottom:16px;margin-top:40px}
+.sec-num{font-size:10px;font-family:var(--mono);color:var(--muted);letter-spacing:.1em;text-transform:uppercase}
+.sec-title{font-size:19px;font-weight:700}
+.sec-line{flex:1;height:1px;background:var(--border)}
+/* CARDS */
+.card{background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:16px 18px;transition:border-color .2s}
+.card:hover{border-color:var(--border2)}
+.card-title{font-size:11px;font-family:var(--mono);font-weight:500;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin-bottom:11px;padding-bottom:7px;border-bottom:1px solid var(--border)}
+.bl{border-left:3px solid var(--blue)}.gl{border-left:3px solid var(--green)}.ol{border-left:3px solid var(--orange)}.pl{border-left:3px solid var(--purple)}.yl{border-left:3px solid var(--yellow)}.rl{border-left:3px solid var(--red)}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+/* EQ */
+.eql{font-size:11px;color:var(--muted);margin-top:9px;margin-bottom:3px;font-family:var(--mono)}
+.eq{font-family:var(--mono);font-size:12.5px;background:var(--bg3);border-left:2px solid var(--border2);border-radius:0 5px 5px 0;padding:5px 10px;color:var(--text);line-height:1.7;margin-bottom:2px}
+.eq.kb{border-left-color:var(--blue);color:#a8c4ff}
+.eq.kg{border-left-color:var(--green);color:#7de8cc}
+.eq.ko{border-left-color:var(--orange);color:#f5b07a}
+.eq.kp{border-left-color:var(--purple);color:#d4a6f8}
+.eq.ky{border-left-color:var(--yellow);color:#f5d87a}
+/* ALERTS */
+.tip{font-size:12px;background:rgba(245,200,66,.08);border:1px solid rgba(245,200,66,.2);border-radius:6px;padding:7px 10px;color:var(--yellow);margin-top:8px;font-family:var(--mono)}
+.tip::before{content:"\26A0 "}
+.danger{font-size:12px;background:rgba(240,85,74,.08);border:1px solid rgba(240,85,74,.2);border-radius:6px;padding:7px 10px;color:var(--red);margin-top:8px;font-family:var(--mono)}
+.danger::before{content:"\2717 "}
+.ok{font-size:12px;background:rgba(62,207,170,.07);border:1px solid rgba(62,207,170,.2);border-radius:6px;padding:7px 10px;color:var(--green);margin-top:6px;font-family:var(--mono)}
+.ok::before{content:"\2713 "}
+.info{font-size:12px;background:rgba(91,141,246,.07);border:1px solid rgba(91,141,246,.2);border-radius:6px;padding:7px 10px;color:var(--blue);margin-top:6px;font-family:var(--mono)}
+.info::before{content:"\2139 "}
+/* STEP BOX */
+.step-box{background:var(--bg3);border-radius:8px;padding:14px 16px;margin:10px 0}
+.step-n{font-size:10px;font-family:var(--mono);color:var(--yellow);font-weight:700;text-transform:uppercase;letter-spacing:.08em;margin-bottom:4px}
+.step-text{font-size:13px;line-height:1.7}
+/* RESULT BOX */
+.result{background:rgba(62,207,170,.07);border:1px solid rgba(62,207,170,.3);border-radius:8px;padding:12px 16px;margin-top:12px}
+.result-label{font-size:10px;font-family:var(--mono);color:var(--green);font-weight:700;text-transform:uppercase;letter-spacing:.08em;margin-bottom:6px}
+.result-val{font-family:var(--mono);font-size:14px;font-weight:700;color:var(--green)}
+/* TWIST CARD */
+.twist{background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:16px 18px;margin-bottom:12px}
+.twist-header{display:flex;align-items:center;gap:10px;margin-bottom:12px;cursor:pointer;user-select:none}
+.twist-badge{font-size:10px;font-family:var(--mono);font-weight:700;padding:2px 9px;border-radius:12px;flex-shrink:0}
+.tb-b{background:rgba(91,141,246,.15);color:var(--blue);border:1px solid rgba(91,141,246,.3)}
+.tb-g{background:rgba(62,207,170,.12);color:var(--green);border:1px solid rgba(62,207,170,.3)}
+.tb-o{background:rgba(240,133,74,.12);color:var(--orange);border:1px solid rgba(240,133,74,.3)}
+.tb-p{background:rgba(201,124,244,.12);color:var(--purple);border:1px solid rgba(201,124,244,.3)}
+.tb-y{background:rgba(245,200,66,.12);color:var(--yellow);border:1px solid rgba(245,200,66,.3)}
+.tb-r{background:rgba(240,85,74,.12);color:var(--red);border:1px solid rgba(240,85,74,.3)}
+.twist-title{font-size:14px;font-weight:700}
+.twist-toggle{margin-left:auto;color:var(--muted);font-size:18px;transition:transform .2s}
+.twist-body{display:none}
+.twist-body.open{display:block}
+.twist-q{font-size:13px;color:var(--muted);background:var(--bg3);border-radius:6px;padding:10px 14px;margin-bottom:12px;font-style:italic;border-left:3px solid var(--dim)}
+/* TABLE */
+table{width:100%;border-collapse:collapse;font-family:var(--mono);font-size:12px;margin-top:5px}
+th{background:var(--bg3);color:var(--muted);padding:6px 8px;text-align:center;font-weight:500;border:1px solid var(--border);font-size:11px}
+td{padding:5px 8px;border:1px solid var(--border);text-align:center;color:var(--text)}
+tr:hover td{background:rgba(255,255,255,.02)}
+/* CANVAS AREA */
+.plot-wrap{background:var(--bg3);border-radius:10px;padding:12px;border:1px solid var(--border2)}
+.plot-controls{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:12px;align-items:center}
+.ctrl-label{font-size:11px;color:var(--muted);font-family:var(--mono)}
+.ctrl-slider{-webkit-appearance:none;width:120px;height:4px;border-radius:2px;background:var(--border2);outline:none;cursor:pointer}
+.ctrl-slider::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:14px;border-radius:50%;background:var(--blue);cursor:pointer}
+.ctrl-val{font-size:12px;font-family:var(--mono);color:var(--blue);min-width:50px;font-weight:700}
+.ctrl-select{background:var(--bg2);border:1px solid var(--border2);color:var(--text);font-family:var(--mono);font-size:12px;padding:4px 8px;border-radius:5px;outline:none;cursor:pointer}
+/* HERO */
+.hero{background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:22px 26px;margin-bottom:24px;display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.hs .hl{font-size:10px;font-family:var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin-bottom:4px}
+.hs .hv{font-size:20px;font-weight:800;font-family:var(--mono)}
+.hs .hn{font-size:11px;color:var(--muted);font-family:var(--mono);margin-top:2px}
+/* RADIO CONVERSION BOX */
+.conv-box{background:rgba(245,200,66,.06);border:1px solid rgba(245,200,66,.25);border-radius:10px;padding:16px 18px;margin-bottom:16px}
+.conv-title{font-size:13px;font-weight:700;color:var(--yellow);margin-bottom:10px}
+.conv-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.conv-case{background:var(--bg3);border-radius:7px;padding:10px 12px}
+.conv-case-title{font-size:11px;font-family:var(--mono);color:var(--yellow);margin-bottom:5px;font-weight:600}
+/* RADIANS/DEGREES ALWAYS BOX */
+.always-box{background:rgba(240,85,74,.06);border:2px solid rgba(240,85,74,.3);border-radius:10px;padding:16px 18px;margin:12px 0}
+/* RESPONSIVE */
+@media(max-width:900px){.g3,.g4{grid-template-columns:1fr 1fr}.hero{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.g2,.g3,.g4{grid-template-columns:1fr}.hero{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<!-- SLIDE-CHECK:BEGIN -->
+<details open id="slide-check" style="max-width:1100px;margin:14px auto 6px;padding:12px 16px;border:1px solid #2f5f56;border-left:4px solid #5fd0bd;border-radius:12px;background:#0f1f1d;color:#d8efe9;font:14px/1.55 Inter,Segoe UI,system-ui,sans-serif;position:relative;z-index:2"><summary style="cursor:pointer;font-weight:700;color:#5fd0bd">✓ Slide check — the solution on this page uses only the professor’s slides</summary><ul style="margin:8px 0 0;padding-left:20px"><li style="margin:3px 0"><a href="/page/lecture-7#s7-18" target="_top" style="color:#7fd9c8">7.18</a> normalized array factor, <a href="/page/lecture-7#s7-22" target="_top" style="color:#7fd9c8">7.22</a> nulls, HPBW, FNBW</li><li style="margin:3px 0"><a href="/page/lecture-7#s7-23" target="_top" style="color:#7fd9c8">7.23</a> SLL formula and table (N = 4: −11.35 dB)</li><li style="margin:3px 0"><a href="/page/lecture-7#s7-24" target="_top" style="color:#7fd9c8">7.24</a> D₀ ≈ 2Nd/λ, <a href="/page/lecture-7#s7-10" target="_top" style="color:#7fd9c8">7.10</a> element × array factor</li></ul></details>
+<!-- SLIDE-CHECK:END -->
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<header class="hdr">
+  <div class="hdr-brand">
+    <div class="t1">Exercise 11</div>
+    <div class="t2">Linear Array Complete Study</div>
+  </div>
+  <nav class="hdr-nav">
+    <a href="#original">Original Q</a>
+    <a href="#theory">Theory</a>
+    <a href="#solution">Solution</a>
+    <a href="#radians">Rad/Deg</a>
+    <a href="#interactive">Live Graph</a>
+    <a href="#twists">Exam Twists</a>
+    <a href="#checklist">Checklist</a>
+  </nav>
+  <div class="hdr-pill"><span class="pill">From Prof. Slides</span></div>
+</header>
+
+<main class="wrap">
+
+<!-- HERO -->
+<div class="hero" style="margin-top:0">
+  <div class="hs"><div class="hl">Array</div><div class="hv" style="color:var(--blue)">N = 4</div><div class="hn">isotropic elements</div></div>
+  <div class="hs"><div class="hl">Spacing</div><div class="hv" style="color:var(--green)">&#x3BB;/2</div><div class="hn">standard, no grating lobes</div></div>
+  <div class="hs"><div class="hl">Main beam</div><div class="hv" style="color:var(--orange)">90&#xB0;</div><div class="hn">broadside (&#x3B1; = 0)</div></div>
+  <div class="hs"><div class="hl">SLL</div><div class="hv" style="color:var(--purple)">&#x2212;11.3 dB</div><div class="hn">N=4 uniform array</div></div>
+</div>
+
+<!-- ORIGINAL QUESTION -->
+<section id="original">
+  <div class="sec-hdr"><span class="sec-num">01</span><h2 class="sec-title">Original Exercise 11 — The Question</h2><div class="sec-line"></div></div>
+
+  <div class="card bl" style="margin-bottom:12px">
+    <div class="card-title">Problem Statement (exactly as given by professor)</div>
+    <p style="font-size:14px;line-height:1.8;margin-bottom:12px">
+      The figure shows a <strong>linear array of isotropic radiators</strong>. Determine the magnitude of the normalized array factor AF, for I<sub>n</sub> = I = const. and d = &#x3BB;/2.
+    </p>
+    <div class="g2" style="margin-top:8px">
+      <div>
+        <div style="font-size:13px;font-weight:600;margin-bottom:8px;color:var(--blue)">Sub-questions:</div>
+        <div style="font-size:13px;line-height:2.1">
+          <div><span style="color:var(--yellow);font-family:var(--mono);font-weight:700">a)</span> Calculate the <strong>main lobe direction</strong> and determine the <strong>SLL</strong>.</div>
+          <div><span style="color:var(--yellow);font-family:var(--mono);font-weight:700">b)</span> How does the pattern change if isotropic radiators are replaced with <strong>x-oriented ideal dipoles</strong>?</div>
+          <div><span style="color:var(--yellow);font-family:var(--mono);font-weight:700">c)</span> What happens if the <strong>number of elements is increased</strong>?</div>
+          <div><span style="color:var(--yellow);font-family:var(--mono);font-weight:700">d)</span> Assume array length 20&#x3BB; (Nd &#x226B; &#x3BB;). Calculate the <strong>HPBW</strong> with approximation.</div>
+        </div>
+      </div>
+      <!-- SVG Diagram of array -->
+      <div style="display:flex;justify-content:center;align-items:center">
+        <svg viewBox="0 0 200 260" width="180" height="220" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <marker id="arrow" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto">
+              <path d="M0,0 L8,4 L0,8 Z" fill="#5b8df6"/>
+            </marker>
+            <marker id="arrowg" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto">
+              <path d="M0,0 L8,4 L0,8 Z" fill="#3ecfaa"/>
+            </marker>
+          </defs>
+          <!-- Y axis -->
+          <line x1="80" y1="230" x2="80" y2="20" stroke="#5b8df6" stroke-width="1.5" marker-end="url(#arrow)"/>
+          <text x="88" y="18" fill="#5b8df6" font-size="13" font-family="JetBrains Mono">y</text>
+          <!-- X axis -->
+          <line x1="80" y1="230" x2="180" y2="230" stroke="#3ecfaa" stroke-width="1.5" marker-end="url(#arrowg)"/>
+          <text x="184" y="234" fill="#3ecfaa" font-size="13" font-family="JetBrains Mono">x</text>
+          <!-- Elements -->
+          <circle cx="80" cy="230" r="5" fill="#f0854a" stroke="#f5c842" stroke-width="1.5"/>
+          <circle cx="80" cy="175" r="5" fill="#f0854a" stroke="#f5c842" stroke-width="1.5"/>
+          <circle cx="80" cy="120" r="5" fill="#f0854a" stroke="#f5c842" stroke-width="1.5"/>
+          <circle cx="80" cy="65"  r="5" fill="#f0854a" stroke="#f5c842" stroke-width="1.5"/>
+          <!-- Labels -->
+          <text x="90" y="235" fill="#e8eaf0" font-size="12" font-family="JetBrains Mono">I&#x2080; (0)</text>
+          <text x="90" y="180" fill="#e8eaf0" font-size="12" font-family="JetBrains Mono">I&#x2081; (d)</text>
+          <text x="90" y="125" fill="#e8eaf0" font-size="12" font-family="JetBrains Mono">I&#x2082; (2d)</text>
+          <text x="90" y="70"  fill="#e8eaf0" font-size="12" font-family="JetBrains Mono">I&#x2083; (3d)</text>
+          <!-- d brace -->
+          <line x1="65" y1="230" x2="65" y2="175" stroke="#7a8099" stroke-width="1" stroke-dasharray="3,2"/>
+          <text x="30" y="207" fill="#7a8099" font-size="11" font-family="JetBrains Mono">d=&#x3BB;/2</text>
+          <!-- N label -->
+          <text x="14" y="150" fill="#c97cf4" font-size="11" font-family="JetBrains Mono" font-weight="700">N=4</text>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <div class="g4">
+    <div class="card gl"><div class="card-title">Given</div>
+      <div class="eql">Elements</div><div class="eq kb">N = 4</div>
+      <div class="eql">Spacing</div><div class="eq kb">d = &#x3BB;/2</div>
+      <div class="eql">Excitation</div><div class="eq kb">I&#x2099; = I = const.</div>
+      <div class="eql">Phase shift</div><div class="eq kb">&#x3B1; = 0 (no steering)</div>
+    </div>
+    <div class="card ol"><div class="card-title">Phase Parameter &#x3C8;</div>
+      <div class="eql">General</div><div class="eq ko">&#x3C8; = k&#xB7;d&#xB7;cos&#x3B8; + &#x3B1;</div>
+      <div class="eql">With d=&#x3BB;/2, &#x3B1;=0</div><div class="eq ko">&#x3C8; = (2&#x3C0;/&#x3BB;)&#xB7;(&#x3BB;/2)&#xB7;cos&#x3B8;</div>
+      <div class="eq ko">&#x3C8; = &#x3C0;&#xB7;cos&#x3B8;</div>
+    </div>
+    <div class="card pl"><div class="card-title">Array Factor AF</div>
+      <div class="eql">Closed form</div>
+      <div class="eq kp">AF = (1/N) &#xB7; sin(N&#x3C8;/2) / sin(&#x3C8;/2)</div>
+      <div class="eql">For N=4</div>
+      <div class="eq kp">AF = (1/4) &#xB7; sin(2&#x3C8;) / sin(&#x3C8;/2)</div>
+    </div>
+    <div class="card yl"><div class="card-title">Main Beam</div>
+      <div class="eql">Condition</div><div class="eq ky">&#x3C8; = 0</div>
+      <div class="eql">&#x21D2; &#x3C0;&#xB7;cos&#x3B8; = 0</div><div class="eq ky">cos&#x3B8; = 0</div>
+      <div class="eql">&#x21D2; Main beam at</div><div class="eq ky">&#x3B8; = 90&#xB0; (broadside)</div>
+    </div>
+  </div>
+</section>
+
+<!-- THEORY -->
+<section id="theory">
+  <div class="sec-hdr"><span class="sec-num">02</span><h2 class="sec-title">Theory — What You Must Know</h2><div class="sec-line"></div></div>
+  <div class="g3">
+    <div class="card bl">
+      <div class="card-title">Array Factor Anatomy</div>
+      <div class="eql">Phase parameter (key to everything)</div>
+      <div class="eq kb">&#x3C8; = k&#xB7;d&#xB7;cos&#x3B8; + &#x3B1;</div>
+      <div style="font-size:11px;color:var(--muted);font-family:var(--mono);margin-top:6px;line-height:1.9">
+        k = 2&#x3C0;/&#x3BB; (wave number)<br>
+        d = element spacing [m]<br>
+        &#x3B8; = elevation angle (0&#xB0;=z, 90&#xB0;=xy plane)<br>
+        &#x3B1; = progressive phase shift [rad]
+      </div>
+      <div class="eql">Normalized AF</div>
+      <div class="eq kb">AF = (1/N) &#xB7; sin(N&#x3C8;/2) / sin(&#x3C8;/2)</div>
+      <div class="eql">Total pattern (always multiply!)</div>
+      <div class="eq kb">F = EF(&#x3B8;,&#x3C6;) &#xD7; AF(&#x3B8;,&#x3C6;)</div>
+    </div>
+    <div class="card gl">
+      <div class="card-title">Key Results for d=&#x3BB;/2</div>
+      <div class="eql">&#x3C8; simplifies to</div>
+      <div class="eq kg">&#x3C8; = &#x3C0;&#xB7;cos&#x3B8;</div>
+      <div class="eql">Main beam (&#x3C8;=0)</div>
+      <div class="eq kg">&#x3B8;_m = 90&#xB0; (broadside, &#x3B1;=0)</div>
+      <div class="eql">Null positions (n=1,2,..., n&#x2260;N)</div>
+      <div class="eq kg">&#x3B8;_null = cos&#x207B;&#xB9;(&#xB12n/N) for N=4: &#xB1;60&#xB0;,&#xB1;120&#xB0;</div>
+      <div class="eql">SLL (N=4 from table)</div>
+      <div class="eq kg">SLL = &#x2212;11.3 dB</div>
+      <div class="eql">HPBW large array approx</div>
+      <div class="eq kg">&#x3B8;_HPBW &#x2248; 0.886&#x3BB;/(Nd) [rad]</div>
+    </div>
+    <div class="card ol">
+      <div class="card-title">Pattern Multiplication Rule</div>
+      <div class="eql">Replace isotropic with dipoles</div>
+      <div class="eq ko">F_total = EF(dipole) &#xD7; AF</div>
+      <div class="eql">x-oriented dipoles, array along y (&#x3B8; from the y-axis)</div>
+      <div class="eq ko">y&ndash;z plane: EF = 1 &#x21D2; F = AF (unchanged)</div>
+      <div class="eq ko">x&ndash;y plane: EF = |cos&#x3B8;| &#x21D2; F = |cos&#x3B8;|&#xB7;AF</div>
+      <div class="eql">Effect on pattern</div>
+      <div class="ok">x&ndash;y plane: dipole null along &#xB1;x cancels the broadside main beam (&#x3B8; = 90&#xB0;)</div>
+      <div class="ok">Array nulls at same positions</div>
+      <div class="ok">Overall shape: dipole pattern &#xD7; AF shape (corrected; earlier version used sin&#x3B8;)</div>
+      <div class="tip">For isotropic elements EF=1, so F=AF exactly</div>
+    </div>
+  </div>
+
+  <div class="g2" style="margin-top:12px">
+    <div class="card rl">
+      <div class="card-title">What happens when N increases? (part c)</div>
+      <table>
+        <tr><th>Effect</th><th>Why</th><th>Formula</th></tr>
+        <tr><td style="color:var(--green);text-align:left">Beam narrows</td><td style="text-align:left">Larger aperture Nd</td><td>&#x3B8;_HPBW &#x221D; &#x3BB;/(Nd)</td></tr>
+        <tr><td style="color:var(--green);text-align:left">SLL decreases</td><td style="text-align:left">More cancelation</td><td>SLL &#x2192; &#x2212;13.46 dB (&#x221E;)</td></tr>
+        <tr><td style="color:var(--green);text-align:left">Directivity rises</td><td style="text-align:left">More focused beam</td><td>D &#x2248; 2Nd/&#x3BB;</td></tr>
+        <tr><td style="color:var(--orange);text-align:left">More sidelobes</td><td style="text-align:left">More nulls = N&#x2212;1</td><td>nulls = N&#x2212;1</td></tr>
+      </table>
+    </div>
+    <div class="card pl">
+      <div class="card-title">Large array HPBW — part d (array length = 20&#x3BB;)</div>
+      <div class="step-box">
+        <div class="step-n">Step 1 — Identify Nd</div>
+        <div class="step-text">Array length = 20&#x3BB;, so Nd = 20&#x3BB;</div>
+      </div>
+      <div class="step-box">
+        <div class="step-n">Step 2 — Apply approximation (Nd &#x226B; &#x3BB;)</div>
+        <div class="eq kp" style="margin:4px 0">&#x3B8;_HPBW &#x2248; 0.886 &#xB7; &#x3BB; / (Nd) = 0.886/20 = 0.0443 rad</div>
+      </div>
+      <div class="step-box">
+        <div class="step-n">Step 3 — Convert to degrees</div>
+        <div class="eq kp" style="margin:4px 0">&#x3B8;_HPBW = 0.0443 &#xD7; 180/&#x3C0; = 2.54&#xB0;</div>
+      </div>
+      <div class="result"><div class="result-label">&#x2705; Final Answer</div><div class="result-val">HPBW = 2.54&#xB0; for array length 20&#x3BB;</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- RADIANS/DEGREES SECTION — WHEN TO CONVERT -->
+<section id="radians">
+  <div class="sec-hdr"><span class="sec-num">03</span><h2 class="sec-title">When HPBW is Given in Degrees — Full Conversion Guide</h2><div class="sec-line"></div></div>
+
+  <div class="always-box">
+    <div style="font-size:14px;font-weight:700;color:var(--red);margin-bottom:8px">&#x26A0; The #1 rule: ALWAYS convert degrees to radians before using the HPBW formula</div>
+    <div style="font-size:13px;color:var(--muted);font-family:var(--mono)">The formula &#x3B8;_HPBW &#x2248; 0.886&#xB7;&#x3BB;/(Nd) gives the answer in <strong style="color:var(--text)">radians</strong>. If the question gives HPBW in degrees, you MUST convert first.</div>
+  </div>
+
+  <div class="conv-box">
+    <div class="conv-title">&#x21D4; Complete Conversion Cases</div>
+    <div class="conv-grid">
+      <div class="conv-case">
+        <div class="conv-case-title">CASE 1: HPBW given in degrees, find N</div>
+        <div style="font-size:12px;font-family:var(--mono);line-height:2">
+          <div style="color:var(--muted)">e.g. "HPBW better than 15&#xB0;"</div>
+          <div><span style="color:var(--yellow)">Step 1:</span> Convert: 15&#xB0; &#xD7; &#x3C0;/180 = 0.2618 rad</div>
+          <div><span style="color:var(--yellow)">Step 2:</span> Apply: 0.886/(Nd/&#x3BB;) &#x2264; 0.2618</div>
+          <div><span style="color:var(--yellow)">Step 3:</span> Solve for N: N &#x2265; 1.772/0.2618 = 6.77</div>
+          <div><span style="color:var(--yellow)">Step 4:</span> Round UP: N = 7</div>
+        </div>
+      </div>
+      <div class="conv-case">
+        <div class="conv-case-title">CASE 2: Given N and d, find HPBW in degrees</div>
+        <div style="font-size:12px;font-family:var(--mono);line-height:2">
+          <div style="color:var(--muted)">e.g. N=16, d=&#x3BB;/2, find HPBW</div>
+          <div><span style="color:var(--yellow)">Step 1:</span> Nd = 16&#xD7;&#x3BB;/2 = 8&#x3BB;</div>
+          <div><span style="color:var(--yellow)">Step 2:</span> &#x3B8; = 0.886/8 = 0.11075 rad</div>
+          <div><span style="color:var(--yellow)">Step 3:</span> Convert: 0.11075&#xD7;180/&#x3C0; = 6.35&#xB0;</div>
+          <div><span style="color:var(--yellow)">&#x2705; Result:</span> HPBW = 6.35&#xB0;</div>
+        </div>
+      </div>
+      <div class="conv-case">
+        <div class="conv-case-title">CASE 3: Array length given in &#x3BB;, find HPBW</div>
+        <div style="font-size:12px;font-family:var(--mono);line-height:2">
+          <div style="color:var(--muted)">e.g. "array length = 20&#x3BB;"</div>
+          <div><span style="color:var(--yellow)">Step 1:</span> Nd = 20&#x3BB;</div>
+          <div><span style="color:var(--yellow)">Step 2:</span> &#x3B8; = 0.886&#x3BB;/(20&#x3BB;) = 0.0443 rad</div>
+          <div><span style="color:var(--yellow)">Step 3:</span> Convert: 0.0443&#xD7;180/&#x3C0; = 2.54&#xB0;</div>
+          <div><span style="color:var(--yellow)">&#x2705; Result:</span> HPBW = 2.54&#xB0;</div>
+        </div>
+      </div>
+      <div class="conv-case">
+        <div class="conv-case-title">CASE 4: "HPBW better than X&#xB0;" — which way?</div>
+        <div style="font-size:12px;font-family:var(--mono);line-height:2">
+          <div style="color:var(--muted)">"better" always means NARROWER beam</div>
+          <div><span style="color:var(--red)">WRONG:</span> HPBW &#x2265; X&#xB0;</div>
+          <div><span style="color:var(--green)">CORRECT:</span> HPBW &#x2264; X&#xB0;</div>
+          <div><span style="color:var(--yellow)">Why:</span> Smaller angle = more focused</div>
+          <div><span style="color:var(--yellow)">&#x2192;</span> So N &#x2265; 1.772/(X&#xB7;&#x3C0;/180)</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="g3" style="margin-top:12px">
+    <div class="card yl">
+      <div class="card-title">Quick angle reference — always handy</div>
+      <table>
+        <tr><th>Degrees</th><th>Radians (exact)</th><th>Radians (decimal)</th></tr>
+        <tr><td>10&#xB0;</td><td>&#x3C0;/18</td><td>0.1745</td></tr>
+        <tr><td>15&#xB0;</td><td>&#x3C0;/12</td><td>0.2618</td></tr>
+        <tr><td>20&#xB0;</td><td>&#x3C0;/9</td><td>0.3491</td></tr>
+        <tr><td>30&#xB0;</td><td>&#x3C0;/6</td><td>0.5236</td></tr>
+        <tr><td>45&#xB0;</td><td>&#x3C0;/4</td><td>0.7854</td></tr>
+        <tr><td>60&#xB0;</td><td>&#x3C0;/3</td><td>1.0472</td></tr>
+        <tr><td>90&#xB0;</td><td>&#x3C0;/2</td><td>1.5708</td></tr>
+      </table>
+    </div>
+    <div class="card gl">
+      <div class="card-title">Live converter</div>
+      <div style="display:flex;align-items:center;gap:10px;margin:8px 0;flex-wrap:wrap">
+        <label style="font-size:11px;color:var(--muted);font-family:var(--mono)">Degrees &#x2192;</label>
+        <input type="number" id="cv-deg" value="15" step="any" style="background:var(--bg3);border:1px solid var(--border2);border-radius:5px;color:var(--text);font-family:var(--mono);font-size:13px;padding:4px 8px;width:80px;outline:none">
+        <span style="font-size:18px;color:var(--muted)">&#x2192;</span>
+        <span id="cv-rad" style="font-family:var(--mono);font-size:14px;font-weight:700;color:var(--green)">0.2618 rad</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:10px;margin:8px 0;flex-wrap:wrap">
+        <label style="font-size:11px;color:var(--muted);font-family:var(--mono)">Radians &#x2192;</label>
+        <input type="number" id="cv-rad-in" value="0.2618" step="any" style="background:var(--bg3);border:1px solid var(--border2);border-radius:5px;color:var(--text);font-family:var(--mono);font-size:13px;padding:4px 8px;width:80px;outline:none">
+        <span style="font-size:18px;color:var(--muted)">&#x2192;</span>
+        <span id="cv-deg-out" style="font-family:var(--mono);font-size:14px;font-weight:700;color:var(--blue)">15.00&#xB0;</span>
+      </div>
+      <div style="height:1px;background:var(--border);margin:10px 0"></div>
+      <div style="font-size:11px;color:var(--muted);font-family:var(--mono);margin-bottom:6px">HPBW &#x2192; min N (d=&#x3BB;/2)</div>
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+        <label style="font-size:11px;color:var(--muted);font-family:var(--mono)">HPBW (&#xB0;) &#x2192;</label>
+        <input type="number" id="cv-hpbw" value="15" step="any" style="background:var(--bg3);border:1px solid var(--border2);border-radius:5px;color:var(--text);font-family:var(--mono);font-size:13px;padding:4px 8px;width:70px;outline:none">
+        <span id="cv-n" style="font-family:var(--mono);font-size:12px;font-weight:700;color:var(--orange)">N &#x2265; 6.77 &#x21D2; N = 7</span>
+      </div>
+    </div>
+    <div class="card rl">
+      <div class="card-title">Danger zones — common mistakes</div>
+      <div class="danger">Forgetting to convert degrees to radians before plugging into HPBW formula</div>
+      <div class="danger">Rounding N DOWN instead of UP (always UP!)</div>
+      <div class="danger">Misreading "better than 15&#xB0;" as HPBW &#x2265; 15&#xB0; (it means &#x2264; 15&#xB0;)</div>
+      <div class="danger">Using 0.886 when Nd is NOT &#x226B; &#x3BB; — check condition first!</div>
+      <div class="tip">After finding N, always verify: compute HPBW with that N and confirm it satisfies the constraint</div>
+    </div>
+  </div>
+</section>
+
+<!-- INTERACTIVE GRAPH -->
+<section id="interactive">
+  <div class="sec-hdr"><span class="sec-num">04</span><h2 class="sec-title">Interactive Live Pattern Plotter</h2><div class="sec-line"></div></div>
+  <div class="card bl">
+    <div class="card-title">Adjust parameters and watch the radiation pattern animate in real time</div>
+    <div class="plot-controls">
+      <span class="ctrl-label">N elements:</span>
+      <input type="range" class="ctrl-slider" id="sl-N" min="2" max="20" value="4" step="1">
+      <span class="ctrl-val" id="lbl-N">4</span>
+      <span class="ctrl-label" style="margin-left:12px">Spacing d/&#x3BB;:</span>
+      <input type="range" class="ctrl-slider" id="sl-d" min="0.1" max="1.5" value="0.5" step="0.05">
+      <span class="ctrl-val" id="lbl-d">0.50&#x3BB;</span>
+      <span class="ctrl-label" style="margin-left:12px">Phase &#x3B1; (&#xB0;):</span>
+      <input type="range" class="ctrl-slider" id="sl-a" min="-180" max="180" value="0" step="5">
+      <span class="ctrl-val" id="lbl-a">0&#xB0;</span>
+      <span class="ctrl-label" style="margin-left:12px">Element:</span>
+      <select class="ctrl-select" id="sl-elem">
+        <option value="iso">Isotropic</option>
+        <option value="dipole">x-dipole (sin&#x3B8;)</option>
+      </select>
+      <button id="btn-anim" style="margin-left:auto;background:rgba(91,141,246,.15);border:1px solid rgba(91,141,246,.3);color:var(--blue);font-family:var(--mono);font-size:11px;padding:5px 12px;border-radius:5px;cursor:pointer">&#x25B6; Animate &#x3B1;</button>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+      <div class="plot-wrap">
+        <div style="font-size:11px;font-family:var(--mono);color:var(--muted);margin-bottom:6px;text-align:center">Polar Pattern |AF(&#x3B8;)|</div>
+        <canvas id="polar-canvas" width="340" height="340" style="width:100%;max-width:340px;display:block;margin:0 auto"></canvas>
+      </div>
+      <div class="plot-wrap">
+        <div style="font-size:11px;font-family:var(--mono);color:var(--muted);margin-bottom:6px;text-align:center">Cartesian Pattern |AF| vs &#x3B8;</div>
+        <canvas id="cart-canvas" width="340" height="340" style="width:100%;max-width:340px;display:block;margin:0 auto"></canvas>
+      </div>
+    </div>
+    <!-- Live stats below -->
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px">
+      <div style="background:var(--bg3);border-radius:7px;padding:8px 12px;text-align:center">
+        <div style="font-size:10px;font-family:var(--mono);color:var(--muted);margin-bottom:3px">Main Beam</div>
+        <div id="stat-beam" style="font-size:15px;font-weight:700;font-family:var(--mono);color:var(--blue)">90.0&#xB0;</div>
+      </div>
+      <div style="background:var(--bg3);border-radius:7px;padding:8px 12px;text-align:center">
+        <div style="font-size:10px;font-family:var(--mono);color:var(--muted);margin-bottom:3px">HPBW (approx)</div>
+        <div id="stat-hpbw" style="font-size:15px;font-weight:700;font-family:var(--mono);color:var(--green)">&#x2014;</div>
+      </div>
+      <div style="background:var(--bg3);border-radius:7px;padding:8px 12px;text-align:center">
+        <div style="font-size:10px;font-family:var(--mono);color:var(--muted);margin-bottom:3px">SLL</div>
+        <div id="stat-sll" style="font-size:15px;font-weight:700;font-family:var(--mono);color:var(--purple)">&#x2014;</div>
+      </div>
+      <div style="background:var(--bg3);border-radius:7px;padding:8px 12px;text-align:center">
+        <div style="font-size:10px;font-family:var(--mono);color:var(--muted);margin-bottom:3px">Directivity</div>
+        <div id="stat-d0" style="font-size:15px;font-weight:700;font-family:var(--mono);color:var(--orange)">&#x2014;</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXAM TWISTS -->
+<section id="twists">
+  <div class="sec-hdr"><span class="sec-num">05</span><h2 class="sec-title">All Professor Exam Twists — With Full Solutions</h2><div class="sec-line"></div></div>
+  <div class="info" style="margin-bottom:16px">Click any twist card to expand the full solution. The professor will definitely use one of these patterns.</div>
+
+  <!-- TWIST 1 -->
+  <div class="twist">
+    <div class="twist-header" onclick="toggleTwist(this)">
+      <span class="twist-badge tb-b">Twist 1</span>
+      <span class="twist-title">HPBW given in degrees — find N</span>
+      <span style="font-size:11px;font-family:var(--mono);color:var(--muted);margin-left:8px">(Most likely exam question)</span>
+      <span class="twist-toggle">&#x25BC;</span>
+    </div>
+    <div class="twist-body">
+      <div class="twist-q">"Design an array of isotropic radiators with HPBW better than 15&#xB0; at f = 1 GHz. How many elements are required if d = &#x3BB;/2? What is the SLL?"</div>
+      <div class="step-box"><div class="step-n">Step 1 — Find &#x3BB;</div><div class="step-text">&#x3BB; = c/f = 3&#xD7;10&#x2078; / 10&#x2079; = <strong>0.30 m</strong></div></div>
+      <div class="step-box"><div class="step-n">Step 2 — Find d</div><div class="step-text">d = &#x3BB;/2 = 0.15 m</div></div>
+      <div class="step-box"><div class="step-n">Step 3 — Convert HPBW constraint to radians</div><div class="step-text">15&#xB0; &#xD7; &#x3C0;/180 = <strong>0.2618 rad</strong></div></div>
+      <div class="step-box"><div class="step-n">Step 4 — Apply HPBW formula (d=&#x3BB;/2 &#x21D2; Nd = N&#x3BB;/2)</div>
+        <div class="eq ko" style="margin:5px 0">&#x3B8;_HPBW &#x2248; 0.886&#x3BB;/(Nd) = 0.886/(N/2) = 1.772/N [rad]</div>
+        <div class="step-text">Set 1.772/N &#x2264; 0.2618 &#x21D2; N &#x2265; 1.772/0.2618 = <strong>6.77</strong></div>
+      </div>
+      <div class="step-box"><div class="step-n">Step 5 — Round UP</div><div class="step-text">N must be whole number &#x21D2; <strong>N = 7</strong></div></div>
+      <div class="step-box"><div class="step-n">Step 6 — Verify</div><div class="step-text">&#x3B8;_HPBW = 1.772/7 = 0.253 rad = 14.5&#xB0; &#x2264; 15&#xB0; &#x2713;</div></div>
+      <div class="step-box"><div class="step-n">Step 7 — Compute SLL</div>
+        <div class="eq ko" style="margin:5px 0">SLL = 20&#xB7;log[1/(7&#xB7;sin(3&#x3C0;/14))]</div>
+        <div class="step-text">sin(3&#x3C0;/14) = sin(38.57&#xB0;) = 0.6235</div>
+        <div class="eq ko" style="margin:5px 0">SLL = 20&#xB7;log(1/(7&#xD7;0.6235)) = 20&#xB7;log(0.2290) = <strong>&#x2212;12.8 dB</strong></div>
+      </div>
+      <div class="result"><div class="result-label">&#x2705; Answer</div><div class="result-val">N = 7 elements &nbsp;|&nbsp; HPBW = 14.5&#xB0; &nbsp;|&nbsp; SLL = &#x2212;12.8 dB</div></div>
+    </div>
+  </div>
+
+  <!-- TWIST 2 -->
+  <div class="twist">
+    <div class="twist-header" onclick="toggleTwist(this)">
+      <span class="twist-badge tb-g">Twist 2</span>
+      <span class="twist-title">Different spacing d = &#x3BB;/4</span>
+      <span class="twist-toggle">&#x25BC;</span>
+    </div>
+    <div class="twist-body">
+      <div class="twist-q">"The same 4-element array uses d = &#x3BB;/4 instead. How does the pattern change? Are there grating lobes?"</div>
+      <div class="step-box"><div class="step-n">Step 1 — New &#x3C8;</div>
+        <div class="eq kg" style="margin:5px 0">&#x3C8; = k&#xB7;(&#x3BB;/4)&#xB7;cos&#x3B8; = (&#x3C0;/2)&#xB7;cos&#x3B8;</div>
+      </div>
+      <div class="step-box"><div class="step-n">Step 2 — Main beam (&#x3C8;=0)</div>
+        <div class="step-text">Still at &#x3B8; = 90&#xB0; (no change with &#x3B1;=0)</div>
+      </div>
+      <div class="step-box"><div class="step-n">Step 3 — New null positions</div>
+        <div class="step-text">Nulls when N&#x3C8;/2 = n&#x3C0;: 4&#xB7;(&#x3C0;/2)cos&#x3B8;/2 = n&#x3C0; &#x21D2; &#x3C0;cos&#x3B8; = n&#x3C0; &#x21D2; cos&#x3B8; = n</div>
+        <div class="step-text">only n=&#xB1;1 possible: &#x3B8; = 0&#xB0; and 180&#xB0; (end-fire). First side lobe at &#x3C8; &#x2248; 3&#x3C0;/N = 2.36 rad &gt; &#x3C0;/2 lies outside the visible region &#x21D2; no side lobes at all. Exact HPBW &#x2248; 54&#xB0; (was 26&#xB0; for d=&#x3BB;/2).</div>
+      </div>
+      <div class="step-box"><div class="step-n">Step 4 — Grating lobe check</div>
+        <div class="step-text">d = &#x3BB;/4 &lt; &#x3BB;/2 &#x21D2; no grating lobes guaranteed</div>
+        <div class="ok">No grating lobes with d=&#x3BB;/4</div>
+      </div>
+      <div class="result"><div class="result-label">&#x2705; Answer</div><div class="result-val">About twice as wide a beam (HPBW &#x2248; 54&#xB0;), nulls only at 0&#xB0;/180&#xB0;, no visible side lobes, same main lobe direction. No grating lobes.</div></div>
+    </div>
+  </div>
+
+  <!-- TWIST 3 -->
+  <div class="twist">
+    <div class="twist-header" onclick="toggleTwist(this)">
+      <span class="twist-badge tb-o">Twist 3</span>
+      <span class="twist-title">Beam steering — steer to &#x3B8;&#x2080; = 60&#xB0;</span>
+      <span class="twist-toggle">&#x25BC;</span>
+    </div>
+    <div class="twist-body">
+      <div class="twist-q">"Steer the main beam of the 4-element array (d=&#x3BB;/2) to &#x3B8;&#x2080; = 60&#xB0;. What progressive phase &#x3B1; is needed?"</div>
+      <div class="step-box"><div class="step-n">Step 1 — Use beam steering formula</div>
+        <div class="eq ko" style="margin:5px 0">&#x3B1; = &#x2212;k&#xB7;d&#xB7;cos&#x3B8;&#x2080;</div>
+      </div>
+      <div class="step-box"><div class="step-n">Step 2 — Substitute</div>
+        <div class="eq ko" style="margin:5px 0">&#x3B1; = &#x2212;(2&#x3C0;/&#x3BB;)&#xB7;(&#x3BB;/2)&#xB7;cos60&#xB0;</div>
+        <div class="eq ko" style="margin:5px 0">&#x3B1; = &#x2212;&#x3C0;&#xB7;cos60&#xB0; = &#x2212;&#x3C0;&#xB7;0.5 = &#x2212;&#x3C0;/2</div>
+      </div>
+      <div class="step-box"><div class="step-n">Step 3 — Convert to degrees (if needed)</div>
+        <div class="step-text">&#x3B1; = &#x2212;&#x3C0;/2 = &#x2212;1.5708 rad = &#x2212;90&#xB0;</div>
+      </div>
+      <div class="step-box"><div class="step-n">Step 4 — Verify: &#x3C8;=0 condition</div>
+        <div class="step-text">&#x3C8; = &#x3C0;cos&#x3B8; + &#x3B1; = &#x3C0;&#xB7;0.5 + (&#x2212;&#x3C0;/2) = 0 &#x2713; at &#x3B8;=60&#xB0;</div>
+      </div>
+      <div class="danger">Never forget the negative sign! &#x3B1; = &#x2212;kd&#xB7;cos&#x3B8;&#x2080;, not +kd&#xB7;cos&#x3B8;&#x2080;</div>
+      <div class="result"><div class="result-label">&#x2705; Answer</div><div class="result-val">&#x3B1; = &#x2212;&#x3C0;/2 rad = &#x2212;90&#xB0; (progressive phase per element)</div></div>
+    </div>
+  </div>
+
+  <!-- TWIST 4 -->
+  <div class="twist">
+    <div class="twist-header" onclick="toggleTwist(this)">
+      <span class="twist-badge tb-p">Twist 4</span>
+      <span class="twist-title">Grating lobes with d = &#x3BB;</span>
+      <span class="twist-toggle">&#x25BC;</span>
+    </div>
+    <div class="twist-body">
+      <div class="twist-q">"For d = &#x3BB;, determine where grating lobes appear and their levels."</div>
+      <div class="step-box"><div class="step-n">Step 1 — Phase parameter with d=&#x3BB;</div>
+        <div class="eq kp" style="margin:5px 0">&#x3C8; = (2&#x3C0;/&#x3BB;)&#xB7;&#x3BB;&#xB7;cos&#x3B8; = 2&#x3C0;&#xB7;cos&#x3B8;</div>
+      </div>
+      <div class="step-box"><div class="step-n">Step 2 — Find grating lobes (&#x3C8; = &#xB12&#x3C0;m)</div>
+        <div class="step-text">2&#x3C0;&#xB7;cos&#x3B8; = &#xB12&#x3C0; &#x21D2; cos&#x3B8; = &#xB11</div>
+        <div class="step-text">&#x3B8; = 0&#xB0; and &#x3B8; = 180&#xB0;</div>
+      </div>
+      <div class="step-box"><div class="step-n">Step 3 — Grating lobe level</div>
+        <div class="step-text">At &#x3C8; = &#xB12&#x3C0;: AF = 1 (same as main lobe!)</div>
+      </div>
+      <div class="danger">d = &#x3BB; &#x21D2; grating lobes at &#x3B8;=0&#xB0; and 180&#xB0; with SAME level as main beam</div>
+      <div class="result"><div class="result-label">&#x2705; Answer</div><div class="result-val">Grating lobes at &#x3B8; = 0&#xB0; and 180&#xB0;, equal level to main beam (0 dB)</div></div>
+    </div>
+  </div>
+
+  <!-- TWIST 5 -->
+  <div class="twist">
+    <div class="twist-header" onclick="toggleTwist(this)">
+      <span class="twist-badge tb-y">Twist 5</span>
+      <span class="twist-title">Replace with dipoles (pattern multiplication)</span>
+      <span class="twist-toggle">&#x25BC;</span>
+    </div>
+    <div class="twist-body">
+      <div class="twist-q">"Replace the isotropic radiators with x-oriented ideal dipoles. How does the radiation pattern change?"</div>
+      <div class="step-box"><div class="step-n">Step 1 — x-oriented dipole element factor</div>
+        <div class="eq ky" style="margin:5px 0">EF = sin(angle to the x-axis): y&ndash;z plane EF = 1; x&ndash;y plane EF = |cos&#x3B8;| (&#x3B8; from the array axis y)</div>
+      </div>
+      <div class="step-box"><div class="step-n">Step 2 — Apply pattern multiplication</div>
+        <div class="eq ky" style="margin:5px 0">y&ndash;z plane: F = AF &nbsp;&nbsp; x&ndash;y plane: F = |cos&#x3B8;| &#xD7; AF(&#x3B8;)</div>
+      </div>
+      <div class="step-box"><div class="step-n">Step 3 — Identify changes</div>
+        <div class="ok">Array nulls: same positions (from AF)</div>
+        <div class="ok">x&ndash;y plane: new null at &#x3B8; = 90&#xB0; (dipole axis along x) &#x21D2; the broadside main beam is cancelled</div>
+        <div class="ok">y&ndash;z plane: pattern unchanged (main beam still 90&#xB0;)</div>
+        <div class="ok">Pattern shape: EF &#xD7; AF combined</div>
+      </div>
+      <div class="result"><div class="result-label">&#x2705; Answer</div><div class="result-val">y&ndash;z plane: F = AF (unchanged). x&ndash;y plane: F = |cos&#x3B8;|&#xB7;AF &mdash; main beam cancelled, array nulls remain.</div></div>
+    </div>
+  </div>
+
+  <!-- TWIST 6 -->
+  <div class="twist">
+    <div class="twist-header" onclick="toggleTwist(this)">
+      <span class="twist-badge tb-r">Twist 6</span>
+      <span class="twist-title">N = 16, find HPBW and Directivity</span>
+      <span class="twist-toggle">&#x25BC;</span>
+    </div>
+    <div class="twist-body">
+      <div class="twist-q">"For N = 16 elements with d = &#x3BB;/2, calculate the HPBW and directivity."</div>
+      <div class="step-box"><div class="step-n">Step 1 — HPBW in radians</div>
+        <div class="eq ko" style="margin:5px 0">&#x3B8;_HPBW &#x2248; 0.886&#x3B8;/(Nd) = 0.886&#x3BB;/(16&#xB7;&#x3BB;/2) = 0.886/8 = 0.1108 rad</div>
+      </div>
+      <div class="step-box"><div class="step-n">Step 2 — Convert to degrees</div>
+        <div class="eq ko" style="margin:5px 0">0.1108 &#xD7; 180/&#x3C0; = <strong>6.35&#xB0;</strong></div>
+      </div>
+      <div class="step-box"><div class="step-n">Step 3 — Directivity</div>
+        <div class="eq ko" style="margin:5px 0">D&#x2080; &#x2248; 2Nd/&#x3BB; = 2&#xD7;16&#xD7;(&#x3BB;/2)/&#x3BB; = 16</div>
+        <div class="eq ko" style="margin:5px 0">D&#x2080; = 16 = 12.0 dBi</div>
+      </div>
+      <div class="result"><div class="result-label">&#x2705; Answer</div><div class="result-val">HPBW = 6.35&#xB0; &nbsp;|&nbsp; D&#x2080; = 16 = 12.0 dBi</div></div>
+    </div>
+  </div>
+
+  <!-- TWIST 7 -->
+  <div class="twist">
+    <div class="twist-header" onclick="toggleTwist(this)">
+      <span class="twist-badge tb-b">Twist 7</span>
+      <span class="twist-title">N = 2 elements — exact pattern, no approximation</span>
+      <span class="twist-toggle">&#x25BC;</span>
+    </div>
+    <div class="twist-body">
+      <div class="twist-q">"Reduce to N = 2 elements with d = &#x3BB;/2. Find the exact AF and HPBW."</div>
+      <div class="step-box"><div class="step-n">Step 1 — AF for N=2</div>
+        <div class="eq kb" style="margin:5px 0">AF = (1/2)&#xB7;sin(&#x3C8;)/sin(&#x3C8;/2) = (1/2)&#xB7;2sin(&#x3C8;/2)cos(&#x3C8;/2)/sin(&#x3C8;/2) = cos(&#x3C8;/2)</div>
+        <div class="eq kb" style="margin:5px 0">AF = cos(&#x3C0;cos&#x3B8;/2)</div>
+      </div>
+      <div class="step-box"><div class="step-n">Step 2 — Find HPBW (AF = 1/&#x221A;2)</div>
+        <div class="step-text">cos(&#x3C0;cos&#x3B8;/2) = 1/&#x221A;2 &#x21D2; &#x3C0;cos&#x3B8;/2 = &#x3C0;/4 &#x21D2; cos&#x3B8; = 1/2 &#x21D2; &#x3B8; = 60&#xB0;</div>
+      </div>
+      <div class="step-box"><div class="step-n">Step 3 — HPBW = 2&#xD7;(90&#xB0;&#x2212;60&#xB0;)</div>
+        <div class="step-text">HPBW = 2&#xD7;30&#xB0; = <strong>60&#xB0;</strong></div>
+      </div>
+      <div class="info">Note: The 0.886 approximation gives 1.772/2 rad = 50.8&#xB0; — slightly off because Nd is NOT &#x226B; &#x3BB; for N=2. Use exact method for small N!</div>
+      <div class="result"><div class="result-label">&#x2705; Answer</div><div class="result-val">AF = cos(&#x3C0;cos&#x3B8;/2) &nbsp;|&nbsp; HPBW = 60&#xB0; (exact)</div></div>
+    </div>
+  </div>
+
+  <!-- TWIST 8 -->
+  <div class="twist">
+    <div class="twist-header" onclick="toggleTwist(this)">
+      <span class="twist-badge tb-g">Twist 8</span>
+      <span class="twist-title">Find N for HPBW = 5&#xB0; at 2.4 GHz, d = &#x3BB;/2</span>
+      <span class="twist-toggle">&#x25BC;</span>
+    </div>
+    <div class="twist-body">
+      <div class="twist-q">"Design an array with HPBW &#x2264; 5&#xB0; at 2.4 GHz with d = &#x3BB;/2. How many elements?"</div>
+      <div class="step-box"><div class="step-n">Step 1 — Find &#x3BB; at 2.4 GHz</div>
+        <div class="step-text">&#x3BB; = 3&#xD7;10&#x2078; / 2.4&#xD7;10&#x2079; = 0.125 m</div>
+      </div>
+      <div class="step-box"><div class="step-n">Step 2 — Convert 5&#xB0; to radians</div>
+        <div class="eq kg" style="margin:5px 0">5&#xB0; &#xD7; &#x3C0;/180 = 0.08727 rad</div>
+      </div>
+      <div class="step-box"><div class="step-n">Step 3 — Solve for N (d=&#x3BB;/2)</div>
+        <div class="eq kg" style="margin:5px 0">1.772/N &#x2264; 0.08727 &#x21D2; N &#x2265; 1.772/0.08727 = 20.3</div>
+        <div class="step-text">Round UP: <strong>N = 21</strong></div>
+      </div>
+      <div class="step-box"><div class="step-n">Step 4 — Verify</div>
+        <div class="step-text">&#x3B8;_HPBW = 1.772/21 = 0.0844 rad = 4.83&#xB0; &#x2264; 5&#xB0; &#x2713;</div>
+      </div>
+      <div class="result"><div class="result-label">&#x2705; Answer</div><div class="result-val">N = 21 elements &nbsp;|&nbsp; HPBW = 4.83&#xB0;</div></div>
+    </div>
+  </div>
+
+  <!-- TWIST 9 -->
+  <div class="twist">
+    <div class="twist-header" onclick="toggleTwist(this)">
+      <span class="twist-badge tb-o">Twist 9</span>
+      <span class="twist-title">Array length given, not N — find HPBW</span>
+      <span class="twist-toggle">&#x25BC;</span>
+    </div>
+    <div class="twist-body">
+      <div class="twist-q">"An array has total length L = 10&#x3BB;. Find the HPBW in degrees and radians."</div>
+      <div class="step-box"><div class="step-n">Step 1 — Identify Nd</div>
+        <div class="step-text">Array length L = Nd = 10&#x3BB;</div>
+      </div>
+      <div class="step-box"><div class="step-n">Step 2 — Apply approximation (10&#x3BB; &#x226B; &#x3BB;)</div>
+        <div class="eq ko" style="margin:5px 0">&#x3B8;_HPBW &#x2248; 0.886&#x3BB;/(10&#x3BB;) = 0.0886 rad</div>
+      </div>
+      <div class="step-box"><div class="step-n">Step 3 — Convert to degrees</div>
+        <div class="eq ko" style="margin:5px 0">0.0886 &#xD7; 180/&#x3C0; = <strong>5.08&#xB0;</strong></div>
+      </div>
+      <div class="result"><div class="result-label">&#x2705; Answer</div><div class="result-val">HPBW = 0.0886 rad = 5.08&#xB0; for 10&#x3BB; array</div></div>
+    </div>
+  </div>
+
+</section>
+
+<!-- EXAM CHECKLIST -->
+<section id="checklist">
+  <div class="sec-hdr"><span class="sec-num">06</span><h2 class="sec-title">Exam Checklist — Before You Write the Answer</h2><div class="sec-line"></div></div>
+  <div class="g2">
+    <div class="card yl">
+      <div class="card-title">8-step procedure for any array HPBW problem</div>
+      <div style="font-family:var(--mono);font-size:12px;line-height:2.3">
+        <div><span style="color:var(--yellow)">&#x2610; Step 1:</span> Find &#x3BB; = c/f = 3&#xD7;10&#x2078;/f</div>
+        <div><span style="color:var(--yellow)">&#x2610; Step 2:</span> Find element spacing d</div>
+        <div><span style="color:var(--yellow)">&#x2610; Step 3:</span> Convert HPBW from degrees to radians (&#xD7;&#x3C0;/180)</div>
+        <div><span style="color:var(--yellow)">&#x2610; Step 4:</span> Apply &#x3B8;_HPBW &#x2248; 0.886&#x3BB;/(Nd) to solve for N</div>
+        <div><span style="color:var(--yellow)">&#x2610; Step 5:</span> Round N UP (never down!)</div>
+        <div><span style="color:var(--yellow)">&#x2610; Step 6:</span> Verify: re-compute HPBW with rounded N</div>
+        <div><span style="color:var(--yellow)">&#x2610; Step 7:</span> Compute SLL = 20&#xB7;log[1/(N&#xB7;sin(3&#x3C0;/2N))]</div>
+        <div><span style="color:var(--yellow)">&#x2610; Step 8:</span> Compute D&#x2080; = 2Nd/&#x3BB; if asked</div>
+      </div>
+    </div>
+    <div>
+      <div class="card rl" style="margin-bottom:12px">
+        <div class="card-title">When does 0.886 formula apply?</div>
+        <div class="ok">Nd &#x226B; &#x3BB; (at least 3&#x3BB;, ideally 10&#x3BB;+)</div>
+        <div class="ok">Broadside array (&#x3B1; = 0 or small &#x3B1;)</div>
+        <div class="ok">Large N (N &#x2265; 5 as rough rule)</div>
+        <div class="danger">N = 2: use exact formula cos(&#x3C0;cos&#x3B8;/2)</div>
+        <div class="danger">Nd &#x2248; &#x3BB;: approximation inaccurate, use exact AF</div>
+      </div>
+      <div class="card gl">
+        <div class="card-title">SLL quick-lookup table</div>
+        <table>
+          <tr><th>N</th><th>SLL (dB)</th><th>HPBW (d=&#x3BB;/2)</th><th>D&#x2080;</th></tr>
+          <tr><td>2</td><td>&#x2014;</td><td>60&#xB0;</td><td>2</td></tr>
+          <tr><td>4</td><td>&#x2212;11.3</td><td>25.4&#xB0;</td><td>4</td></tr>
+          <tr><td>7</td><td>&#x2212;12.8</td><td>14.5&#xB0;</td><td>7</td></tr>
+          <tr><td>10</td><td>&#x2212;13.1</td><td>10.1&#xB0;</td><td>10</td></tr>
+          <tr><td>16</td><td>&#x2212;13.3</td><td>6.35&#xB0;</td><td>16</td></tr>
+          <tr><td>40</td><td>&#x2212;13.4</td><td>2.54&#xB0;</td><td>40</td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<script>
+/* ── TOGGLE TWISTS ── */
+function toggleTwist(hdr){
+  var body = hdr.nextElementSibling;
+  var arrow = hdr.querySelector('.twist-toggle');
+  var open = body.classList.toggle('open');
+  arrow.style.transform = open ? 'rotate(180deg)' : '';
+}
+
+/* ── CONVERTERS ── */
+document.getElementById('cv-deg').addEventListener('input', function(){
+  var d = parseFloat(this.value);
+  if(!isNaN(d)) document.getElementById('cv-rad').textContent = (d*Math.PI/180).toFixed(5)+' rad';
+});
+document.getElementById('cv-rad-in').addEventListener('input', function(){
+  var r = parseFloat(this.value);
+  if(!isNaN(r)) document.getElementById('cv-deg-out').textContent = (r*180/Math.PI).toFixed(4)+'\u00b0';
+});
+document.getElementById('cv-hpbw').addEventListener('input', function(){
+  var h = parseFloat(this.value);
+  if(!isNaN(h) && h>0){
+    var hr = h*Math.PI/180;
+    var Nm = 1.772/hr;
+    document.getElementById('cv-n').textContent = 'N \u2265 '+Nm.toFixed(2)+' \u21d2 N = '+Math.ceil(Nm);
+  }
+});
+
+/* ── ARRAY FACTOR ── */
+function af(N, d_lambda, alpha_deg, theta_deg){
+  var alpha = alpha_deg * Math.PI / 180;
+  var theta = theta_deg * Math.PI / 180;
+  var k = 2 * Math.PI;
+  var psi = k * d_lambda * Math.cos(theta) + alpha;
+  if(Math.abs(Math.sin(psi/2)) < 1e-10) return 1.0;
+  var val = Math.sin(N * psi / 2) / (N * Math.sin(psi/2));
+  return Math.abs(val);
+}
+
+function ef(type, theta_deg){
+  if(type === 'dipole') return Math.abs(Math.sin(theta_deg * Math.PI / 180));
+  return 1.0;
+}
+
+/* ── DRAW POLAR ── */
+function drawPolar(canvas, N, d_lambda, alpha_deg, elemType){
+  var ctx = canvas.getContext('2d');
+  var W = canvas.width, H = canvas.height;
+  var cx = W/2, cy = H/2, R = Math.min(W,H)*0.42;
+  ctx.clearRect(0, 0, W, H);
+
+  // Background
+  ctx.fillStyle = '#181c24';
+  ctx.fillRect(0,0,W,H);
+
+  // Grid circles
+  for(var i=1; i<=4; i++){
+    ctx.beginPath();
+    ctx.arc(cx, cy, R*i/4, 0, 2*Math.PI);
+    ctx.strokeStyle = 'rgba(255,255,255,0.07)';
+    ctx.lineWidth = 1;
+    ctx.stroke();
+    ctx.fillStyle = '#7a8099';
+    ctx.font = '10px JetBrains Mono';
+    ctx.fillText((i*0.25).toFixed(2), cx+2, cy - R*i/4 + 12);
+  }
+
+  // Axes lines
+  var angles = [0,30,60,90,120,150,180,210,240,270,300,330];
+  angles.forEach(function(a){
+    var r = a * Math.PI / 180;
+    ctx.beginPath();
+    ctx.moveTo(cx, cy);
+    ctx.lineTo(cx + R*Math.cos(r), cy - R*Math.sin(r));
+    ctx.strokeStyle = 'rgba(255,255,255,0.05)';
+    ctx.lineWidth = 1;
+    ctx.stroke();
+    // Labels
+    var lx = cx + (R+16)*Math.cos(r);
+    var ly = cy - (R+16)*Math.sin(r);
+    ctx.fillStyle = '#7a8099';
+    ctx.font = '10px JetBrains Mono';
+    ctx.textAlign = 'center';
+    ctx.fillText(a+'\u00b0', lx, ly+4);
+  });
+
+  // Pattern
+  ctx.beginPath();
+  var first = true;
+  for(var t=0; t<=360; t+=0.5){
+    var r_val = af(N, d_lambda, alpha_deg, t) * ef(elemType, t);
+    var r_px = r_val * R;
+    var angle_r = t * Math.PI / 180;
+    var px = cx + r_px * Math.cos(angle_r);
+    var py = cy - r_px * Math.sin(angle_r);
+    if(first){ ctx.moveTo(px, py); first=false; }
+    else ctx.lineTo(px, py);
+  }
+  ctx.closePath();
+  ctx.strokeStyle = '#5b8df6';
+  ctx.lineWidth = 2;
+  ctx.stroke();
+  ctx.fillStyle = 'rgba(91,141,246,0.08)';
+  ctx.fill();
+
+  // HPBW indicator (green dashed lines)
+  var hpbw_rad = 0.886 / (N * d_lambda);
+  var beam_center = Math.acos(-alpha_deg * Math.PI / 180 / (2 * Math.PI * d_lambda)) * 180 / Math.PI;
+  if(!isNaN(beam_center)){
+    var half = hpbw_rad * 180 / Math.PI / 2;
+    [beam_center + half, beam_center - half].forEach(function(ang){
+      var a_r = ang * Math.PI / 180;
+      ctx.beginPath();
+      ctx.setLineDash([4, 3]);
+      ctx.moveTo(cx, cy);
+      ctx.lineTo(cx + R*0.95*Math.cos(a_r), cy - R*0.95*Math.sin(a_r));
+      ctx.strokeStyle = '#3ecfaa';
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+      ctx.setLineDash([]);
+    });
+  }
+
+  ctx.textAlign = 'left';
+}
+
+/* ── DRAW CARTESIAN ── */
+function drawCart(canvas, N, d_lambda, alpha_deg, elemType){
+  var ctx = canvas.getContext('2d');
+  var W = canvas.width, H = canvas.height;
+  var pad = {t:20, b:30, l:36, r:10};
+  var pw = W - pad.l - pad.r, ph = H - pad.t - pad.b;
+  ctx.clearRect(0, 0, W, H);
+  ctx.fillStyle = '#181c24';
+  ctx.fillRect(0,0,W,H);
+
+  // Axes
+  ctx.strokeStyle = 'rgba(255,255,255,0.2)';
+  ctx.lineWidth = 1;
+  ctx.beginPath();
+  ctx.moveTo(pad.l, pad.t); ctx.lineTo(pad.l, pad.t+ph);
+  ctx.moveTo(pad.l, pad.t+ph); ctx.lineTo(pad.l+pw, pad.t+ph);
+  ctx.stroke();
+
+  // Grid lines
+  for(var i=1; i<=4; i++){
+    var y = pad.t + ph - (i/4)*ph;
+    ctx.beginPath();
+    ctx.setLineDash([3,3]);
+    ctx.moveTo(pad.l, y); ctx.lineTo(pad.l+pw, y);
+    ctx.strokeStyle = 'rgba(255,255,255,0.06)';
+    ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.fillStyle = '#7a8099';
+    ctx.font = '10px JetBrains Mono';
+    ctx.textAlign = 'right';
+    ctx.fillText((i*0.25).toFixed(2), pad.l-3, y+3);
+  }
+
+  // Angle labels
+  [0,45,90,135,180].forEach(function(a){
+    var x = pad.l + (a/180)*pw;
+    ctx.fillStyle = '#7a8099';
+    ctx.font = '10px JetBrains Mono';
+    ctx.textAlign = 'center';
+    ctx.fillText(a+'\u00b0', x, pad.t+ph+14);
+  });
+
+  // Pattern line
+  ctx.beginPath();
+  var firstC = true;
+  for(var t=0; t<=180; t+=0.5){
+    var val = af(N, d_lambda, alpha_deg, t) * ef(elemType, t);
+    var x = pad.l + (t/180)*pw;
+    var y = pad.t + ph - val*ph;
+    if(firstC){ ctx.moveTo(x, y); firstC=false; }
+    else ctx.lineTo(x, y);
+  }
+  ctx.strokeStyle = '#f0854a';
+  ctx.lineWidth = 2;
+  ctx.stroke();
+
+  // HPBW region shading
+  var hpbw_deg = 0.886 / (N * d_lambda) * 180 / Math.PI;
+  var bc = 90;
+  if(alpha_deg !== 0){
+    var tmp = Math.cos((alpha_deg * Math.PI/180) / (2*Math.PI*d_lambda));
+    if(!isNaN(Math.acos(tmp))) bc = Math.acos(tmp)*180/Math.PI;
+  }
+  var x1 = pad.l + ((bc - hpbw_deg/2)/180)*pw;
+  var x2 = pad.l + ((bc + hpbw_deg/2)/180)*pw;
+  ctx.fillStyle = 'rgba(62,207,170,0.07)';
+  ctx.fillRect(Math.max(pad.l,x1), pad.t, Math.min(x2,pad.l+pw)-Math.max(pad.l,x1), ph);
+
+  // y=1/sqrt(2) line
+  var y3dB = pad.t + ph - (1/Math.sqrt(2))*ph;
+  ctx.beginPath();
+  ctx.setLineDash([4,3]);
+  ctx.moveTo(pad.l, y3dB); ctx.lineTo(pad.l+pw, y3dB);
+  ctx.strokeStyle = 'rgba(245,200,66,0.5)';
+  ctx.lineWidth = 1;
+  ctx.stroke();
+  ctx.setLineDash([]);
+  ctx.fillStyle = '#f5c842';
+  ctx.font = '9px JetBrains Mono';
+  ctx.textAlign = 'left';
+  ctx.fillText('1/\u221a2 (-3dB)', pad.l+pw-65, y3dB-3);
+
+  ctx.textAlign = 'left';
+}
+
+/* ── UPDATE STATS ── */
+function updateStats(N, d_lambda, alpha_deg){
+  var cos_theta0 = -(alpha_deg*Math.PI/180) / (2*Math.PI*d_lambda);
+  var beam_angle = 90;
+  if(Math.abs(cos_theta0) <= 1) beam_angle = Math.acos(cos_theta0)*180/Math.PI;
+  document.getElementById('stat-beam').textContent = beam_angle.toFixed(1)+'\u00b0';
+
+  var hpbw_rad = 0.886/(N*d_lambda);
+  var hpbw_deg = hpbw_rad*180/Math.PI;
+  document.getElementById('stat-hpbw').textContent = hpbw_deg.toFixed(2)+'\u00b0';
+
+  var sll = 20*Math.log10(1/(N*Math.sin(3*Math.PI/(2*N))));
+  document.getElementById('stat-sll').textContent = sll.toFixed(2)+' dB';
+
+  var d0 = 2*N*d_lambda;
+  document.getElementById('stat-d0').textContent = d0.toFixed(1)+' ('+( 10*Math.log10(d0)).toFixed(1)+' dBi)';
+}
+
+/* ── MAIN RENDER ── */
+function render(){
+  var N = parseInt(document.getElementById('sl-N').value);
+  var d = parseFloat(document.getElementById('sl-d').value);
+  var a = parseFloat(document.getElementById('sl-a').value);
+  var elem = document.getElementById('sl-elem').value;
+  document.getElementById('lbl-N').textContent = N;
+  document.getElementById('lbl-d').textContent = d.toFixed(2)+'\u03bb';
+  document.getElementById('lbl-a').textContent = (a>=0?'+':'')+a+'\u00b0';
+  drawPolar(document.getElementById('polar-canvas'), N, d, a, elem);
+  drawCart(document.getElementById('cart-canvas'), N, d, a, elem);
+  updateStats(N, d, a);
+}
+
+['sl-N','sl-d','sl-a','sl-elem'].forEach(function(id){
+  document.getElementById(id).addEventListener('input', render);
+});
+render();
+
+/* ── ANIMATION ── */
+var animFrame = null, animDir = 1, animVal = 0;
+document.getElementById('btn-anim').addEventListener('click', function(){
+  if(animFrame){
+    cancelAnimationFrame(animFrame);
+    animFrame = null;
+    this.textContent = '\u25b6 Animate \u03b1';
+  } else {
+    this.textContent = '\u23f9 Stop';
+    var sl = document.getElementById('sl-a');
+    function step(){
+      animVal += animDir * 2;
+      if(animVal >= 180 || animVal <= -180) animDir *= -1;
+      sl.value = animVal;
+      render();
+      animFrame = requestAnimationFrame(step);
+    }
+    animFrame = requestAnimationFrame(step);
+  }
+});
+</script>
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- TWIST-MODAL:BEGIN (generated by tools/inject_twists.py — edit tools/twist_solutions/*.js and re-run) -->
+<style>
+.twm-btn{display:inline-flex;align-items:center;gap:6px;margin-top:10px;padding:6px 12px;border-radius:999px;border:1px solid #2f6f66;
+  background:#0f2421;color:#7fe3d3;font:600 12.5px/1.2 system-ui,-apple-system,"Segoe UI",sans-serif;cursor:pointer;letter-spacing:.01em}
+.twm-btn:hover{background:#143430;border-color:#4fd1c5;color:#c9fff6}
+.twm-ov{position:fixed;inset:0;z-index:2147483000;background:rgba(4,7,11,.74);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);
+  display:none;align-items:center;justify-content:center;padding:2.5vh 2vw}
+.twm-ov.open{display:flex}
+.twm-box{width:min(1020px,96vw);max-height:95vh;display:flex;flex-direction:column;background:#11161e;color:#e3e9f1;border:1px solid #2c3644;
+  border-radius:16px;box-shadow:0 30px 80px rgba(0,0,0,.55);overflow:hidden;font:15px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+.twm-head{display:flex;align-items:flex-start;gap:12px;padding:16px 20px 14px;border-bottom:1px solid #2c3644;background:#141b25}
+.twm-head .twm-meta{flex:1;min-width:0}
+.twm-tag{font:600 11px/1.2 ui-monospace,"Cascadia Code",Consolas,monospace;letter-spacing:.1em;text-transform:uppercase;color:#ffb347}
+.twm-q{margin:6px 0 0;font-size:17px;font-weight:650;line-height:1.35;color:#f3f6fa}
+.twm-x{flex:none;width:36px;height:36px;border-radius:10px;border:1px solid #2c3644;background:#1a2230;color:#c3cdd9;font-size:20px;cursor:pointer;line-height:1}
+.twm-x:hover{background:#243042;color:#fff}
+.twm-body{padding:18px 22px 24px;overflow-y:auto;overscroll-behavior:contain}
+.twm-body h4{margin:18px 0 6px;font-size:14.5px;color:#ffcf8a;display:flex;gap:9px;align-items:baseline}
+.twm-body h4 .twm-n{flex:none;width:22px;height:22px;border-radius:50%;background:#ffb347;color:#11161e;font:700 12px/22px ui-monospace,monospace;text-align:center}
+.twm-body p{margin:6px 0;color:#d2dae4}
+.twm-given{background:#151d29;border:1px solid #2c3a4f;border-radius:10px;padding:10px 14px;margin:0 0 6px;color:#cfd9e6}
+.twm-given b:first-child{color:#8fb4ff}
+.twm-eq{font:14px/1.75 ui-monospace,"Cascadia Code",Consolas,monospace;background:#0c1118;border:1px solid #263142;border-left:3px solid #7aa2f7;
+  border-radius:8px;padding:9px 13px;margin:7px 0;overflow-x:auto;color:#dfe8f3;white-space:normal}
+.twm-res{font:600 15px/1.7 ui-monospace,"Cascadia Code",Consolas,monospace;background:#0e1d1c;border:1px solid #23504a;border-left:4px solid #4fd1c5;
+  border-radius:10px;padding:11px 14px;margin:16px 0 8px;color:#bff5ec}
+.twm-res::before{content:"RESULT";display:block;font:700 10.5px/1 system-ui,sans-serif;letter-spacing:.14em;color:#4fd1c5;margin-bottom:6px}
+.twm-note{background:#16201a;border:1px solid #2a4030;border-left:3px solid #8bd17c;border-radius:8px;padding:10px 13px;margin:12px 0 0;color:#cfe8c9;font-size:14px}
+.twm-note::before{content:"WHY / EXAM TIP";display:block;font:700 10.5px/1 system-ui,sans-serif;letter-spacing:.14em;color:#8bd17c;margin-bottom:6px}
+.twm-warn{background:#231b0f;border:1px solid #4a3a1c;border-left:3px solid #f0b13a;border-radius:8px;padding:10px 13px;margin:10px 0;color:#f1dcb3;font-size:14px}
+.twm-fix{background:#2a1418;border:1px solid #5a2a33;border-left:3px solid #ff5c7c;border-radius:8px;padding:10px 13px;margin:0 0 12px;color:#ffd3db;font-size:14px}
+.twm-fix::before{content:"CORRECTION TO THE SHORT ANSWER";display:block;font:700 10.5px/1 system-ui,sans-serif;letter-spacing:.14em;color:#ff8da1;margin-bottom:6px}
+.twm-fq{background:#101b2e;border:1px solid #2f4a78;border-left:4px solid #7aa2f7;border-radius:10px;padding:12px 15px;margin:0 0 6px;color:#dbe6f7;font-size:15px;line-height:1.65}
+.twm-fq::before{content:"FULL QUESTION (WITH THE TWIST)";display:block;font:700 10.5px/1 system-ui,sans-serif;letter-spacing:.14em;color:#7aa2f7;margin-bottom:8px}
+.twm-fq ol,.twm-fq ul{margin:6px 0 0;padding-left:22px}
+.twm-solhead{display:flex;align-items:center;gap:10px;margin:18px 0 4px;font:700 11px/1 system-ui,sans-serif;letter-spacing:.16em;color:#ffb347}
+.twm-solhead::after{content:"";flex:1;height:1px;background:#2c3644}
+.twm-clone{margin-top:4px}
+.twm-clone *{max-height:none!important}
+.twm-foot{display:flex;align-items:center;gap:10px;padding:10px 16px;border-top:1px solid #2c3644;background:#141b25;font:13px system-ui,sans-serif;color:#8b97a7}
+.twm-foot button{border:1px solid #2c3644;background:#1a2230;color:#d4dce7;border-radius:9px;padding:7px 13px;cursor:pointer;font:600 13px system-ui,sans-serif}
+.twm-foot button:hover:not(:disabled){background:#243042}
+.twm-foot button:disabled{opacity:.35;cursor:default}
+.twm-foot .twm-sp{flex:1}
+@media (max-width:640px){.twm-ov{padding:0}.twm-box{width:100vw;max-height:100vh;height:100vh;border-radius:0}.twm-body{padding:14px 14px 20px}}
+@media print{.twm-ov,.twm-btn{display:none!important}}
+</style>
+<script>
+(function(){
+  var CFG = {"card": "#twists .twist", "title": ".twist-title", "clone": ".twist-body", "btnIn": ".twist-header"};
+  var SOL = [
+{},
+{ g:'N = 4, d = &lambda;/4, &alpha; = 0.',
+  s:['§Phase parameter','=&psi; = kd&middot;cos&theta; = (2&pi;/&lambda;)(&lambda;/4)cos&theta; = (&pi;/2)cos&theta; &nbsp;&rArr;&nbsp; visible region: &minus;&pi;/2 &le; &psi; &le; &pi;/2',
+     '§Nulls: N&psi;/2 = n&pi; (n &ne; 0)','=2&psi; = n&pi; &rArr; &psi; = n&pi;/2 &rArr; (&pi;/2)cos&theta; = n&pi;/2 &rArr; cos&theta; = n','=only n = &plusmn;1 is possible &rArr; nulls at &theta; = 0&deg; and 180&deg; (end-fire) only',
+     '§Side lobes','=first side lobe of a 4-element array at &psi; &asymp; 3&pi;/N = 2.36 rad &gt; &pi;/2 &rArr; outside the visible region &rArr; <b>no side lobes at all</b>',
+     '§Exact HPBW','=AF = sin(2&psi;)/(4sin(&psi;/2)) = 0.707 &rArr; &psi; = 0.715 rad &rArr; cos&theta; = 0.455 &rArr; &theta; = 62.9&deg; &rArr; HPBW = 2(90&deg; &minus; 62.9&deg;) = 54.2&deg;','=(d = &lambda;/2 gave HPBW = 26.3&deg; exact)'],
+  r:'d = &lambda;/4: main beam still at 90&deg;, beam about twice as wide (HPBW &asymp; 54&deg;), nulls only at 0&deg;/180&deg;, no visible side lobes, no grating lobes.',
+  n:'Halving d halves the aperture Nd (from 2&lambda; to &lambda;): the beam gets twice as wide and the directivity D &asymp; 2Nd/&lambda; halves from 4 to 2.'},
+{},
+{ n:'Rule for grating lobes with &alpha; = 0: they appear at |cos&theta;| = m&lambda;/d. For d &lt; &lambda; none are visible; d = &lambda; puts them exactly at end-fire.'},
+{ g:'4 elements on the y-axis (figure), d = &lambda;/2, ideal dipoles along x. &theta; = angle from the array axis (y), as in &psi; = kd cos&theta;.',
+  s:['§Element factor of an x-dipole','=EF = |sin(angle between r&#770; and x&#770;)| = &radic;(1 &minus; (r&#770;&middot;x&#770;)&sup2;)',
+     '§Plane y&ndash;z (perpendicular to the dipoles)','=r&#770; = (0, cos&theta;, sin&theta;) &rArr; r&#770;&middot;x&#770; = 0 &rArr; EF = 1 &rArr; F = AF: pattern unchanged',
+     '§Plane x&ndash;y (the plane of the drawing)','=r&#770; = (sin&theta;, cos&theta;, 0) &rArr; r&#770;&middot;x&#770; = sin&theta; &rArr; EF = |cos&theta;| &rArr; F = |cos&theta;|&middot;AF',
+     'At broadside (&theta; = 90&deg;, i.e. along &plusmn;x) the dipoles have their own null, exactly where the array factor has its main beam &rArr; the main beam disappears in this plane.',
+     '§What is left in the x&ndash;y plane','=F = |cos&theta;|&middot;|AF|: zeros at 90&deg; (EF) and at 60&deg;, 120&deg;, 0&deg;, 180&deg; (AF). Largest remaining lobe &asymp; 0.20 (&minus;13.8 dB) near &theta; &asymp; 40&deg;/140&deg; (the former side lobes).'],
+  r:'y&ndash;z plane: no change (F = AF). x&ndash;y plane: F = |cos&theta;|&middot;AF &mdash; the broadside main beam is cancelled; only weak lobes (&minus;13.8 dB) remain. The array nulls stay where they were.',
+  n:'Pattern multiplication: always write the element factor as sin(angle to the dipole&rsquo;s OWN axis), then express that angle in the plane you are asked about. "sin&theta;" is only right when the dipoles lie along the axis from which &theta; is measured.'},
+{ n:'Consistency check: for a linear array HPBW (rad) &asymp; 1.772/D<sub>0</sub> = 1.772/16 = 0.111 rad &check;.'},
+{ n:'For small N always prefer the exact AF: the 0.886&lambda;/(Nd) rule assumes Nd &raquo; &lambda;. For N = 4 (d = &lambda;/2) the exact HPBW is 26.3&deg; vs 25.4&deg; from the approximation.'},
+{ n:'Physical size at 2.4 GHz: Nd = 21&middot;0.0625 m = 1.31 m.'},
+{ n:'Equivalent: N = 20 elements at d = &lambda;/2, directivity D<sub>0</sub> &asymp; 2Nd/&lambda; = 20 (13 dBi).'}
+];
+  var QST = [
+"Design a linear array of isotropic radiators with a <b>HPBW better than 15&deg;</b> at f = 1 GHz. How many elements are required if the element spacing is d = &lambda;/2? What is the resulting SLL?",
+"The linear array of Exercise 11 (N = 4 isotropic radiators along the y-axis, I<sub>n</sub> = I = const.) now uses the spacing <b>d = &lambda;/4</b> instead of &lambda;/2. Determine the array factor, the main-lobe direction, the nulls, the side lobes and whether grating lobes occur.",
+"The beam of the linear array of Exercise 11 (N = 4 isotropic radiators, d = &lambda;/2) shall be steered to <b>&theta;<sub>0</sub> = 60&deg;</b>. Which progressive phase shift &alpha; between neighbouring elements is required?",
+"The linear array of Exercise 11 (N = 4 isotropic radiators, I<sub>n</sub> = I) now uses the spacing <b>d = &lambda;</b>. Determine where grating lobes appear and their level.",
+"The isotropic radiators of the linear array of Exercise 11 (N = 4 elements on the y-axis at 0, d, 2d, 3d, d = &lambda;/2) are replaced with <b>x-oriented ideal dipoles</b>. How does the radiation pattern change?",
+"A linear array of <b>N = 16</b> isotropic elements with d = &lambda;/2 is given. Calculate the HPBW (in rad and degrees) and the directivity.",
+"The linear array is reduced to <b>N = 2</b> isotropic elements with d = &lambda;/2. Find the exact array factor and the exact HPBW, and compare with the large-array approximation.",
+"Design a linear array with <b>HPBW &le; 5&deg;</b> at <b>f = 2.4 GHz</b> and d = &lambda;/2. How many elements are needed?",
+"A uniform linear array has a total length of <b>L = Nd = 10&lambda;</b>. Calculate the HPBW in radians and degrees with the common approximation."
+];
+  function ready(fn){ if(document.readyState!=='loading') setTimeout(fn,0); else document.addEventListener('DOMContentLoaded',function(){setTimeout(fn,0);}); }
+  function txt(el){ return el ? el.textContent.replace(/\s+/g,' ').trim() : ''; }
+
+  function render(sol){
+    if(!sol) return '';
+    var h='', n=0;
+    if(sol.fix) h+='<div class="twm-fix">'+sol.fix+'</div>';
+    if(sol.g) h+='<div class="twm-given"><b>Given:</b> '+sol.g+'</div>';
+    (sol.s||[]).forEach(function(line){
+      var c=line.charAt(0), rest=line.slice(1);
+      if(c==='§'){ n++; h+='<h4><span class="twm-n">'+n+'</span><span>'+rest+'</span></h4>'; }
+      else if(c==='='){ h+='<div class="twm-eq">'+rest+'</div>'; }
+      else if(c==='!'){ h+='<div class="twm-warn">'+rest+'</div>'; }
+      else { h+='<p>'+line+'</p>'; }
+    });
+    if(sol.r) h+='<div class="twm-res">'+sol.r+'</div>';
+    if(sol.n) h+='<div class="twm-note">'+sol.n+'</div>';
+    return h;
+  }
+
+  ready(function(){
+    var items=[];
+    if(CFG.mode==='pairs'){
+      // heading + answer block pairs inside a section (e.g. "Q1." h3 followed by a .note)
+      var start=document.querySelector(CFG.start);
+      for(var el=start?start.nextElementSibling:null; el && !el.matches(CFG.stop); el=el.nextElementSibling){
+        if(el.matches(CFG.q)){
+          var ans=el.nextElementSibling;
+          while(ans && !ans.matches(CFG.a) && !ans.matches(CFG.q) && !ans.matches(CFG.stop)) ans=ans.nextElementSibling;
+          if(ans && ans.matches(CFG.a)) items.push({card:ans, q:txt(el), clone:ans, tag:CFG.tagText||''});
+        }
+      }
+    } else {
+      document.querySelectorAll(CFG.card).forEach(function(c){
+        items.push({card:c, q:txt(c.querySelector(CFG.title)), tag:CFG.tag?txt(c.querySelector(CFG.tag)):'', clone:CFG.clone?c.querySelector(CFG.clone):null});
+      });
+    }
+    if(!items.length) return;
+
+    var ov=document.createElement('div'); ov.className='twm-ov'; ov.setAttribute('role','dialog'); ov.setAttribute('aria-modal','true');
+    ov.innerHTML='<div class="twm-box"><div class="twm-head"><div class="twm-meta"><div class="twm-tag"></div><div class="twm-q"></div></div>'+
+      '<button class="twm-x" type="button" aria-label="Close">&times;</button></div><div class="twm-body"></div>'+
+      '<div class="twm-foot"><button type="button" data-d="-1">&larr; Previous twist</button><span class="twm-pos"></span><span class="twm-sp"></span>'+
+      '<span>Esc to close</span><button type="button" data-d="1">Next twist &rarr;</button></div></div>';
+    document.body.appendChild(ov);
+    var cur=-1, tagEl=ov.querySelector('.twm-tag'), qEl=ov.querySelector('.twm-q'), body=ov.querySelector('.twm-body'), pos=ov.querySelector('.twm-pos');
+    var prevB=ov.querySelector('[data-d="-1"]'), nextB=ov.querySelector('[data-d="1"]'), lastFocus=null;
+
+    function show(i){
+      cur=i; var it=items[i], sol=SOL[i]||null;
+      tagEl.textContent=(CFG.label||'Twist')+' '+(i+1)+(it.tag?' · '+it.tag:'');
+      qEl.textContent=it.q;
+      var h='';
+      var fq=(QST[i]||'');
+      if(fq) h+='<div class="twm-fq">'+fq+'</div><div class="twm-solhead">SOLUTION</div>';
+      if(sol && sol.fix) h+='<div class="twm-fix">'+sol.fix+'</div>';
+      if(it.clone){
+        var cl=it.clone.cloneNode(true); cl.removeAttribute('id'); cl.style.display='block'; cl.classList.add('open');
+        cl.querySelectorAll('.twm-btn').forEach(function(b){b.remove();});
+        cl.querySelectorAll('[style*="display:none"],[style*="display: none"]').forEach(function(e){e.style.display='';});
+        h+='<div class="twm-clone">'+cl.outerHTML+'</div>';
+        if(sol){ var extra=Object.assign({},sol); delete extra.fix; h+=render(extra); }
+      } else {
+        h+= sol ? render(Object.assign({},sol,{fix:null})) : '<p>No extended solution yet.</p>';
+      }
+      body.innerHTML=h; body.scrollTop=0;
+      pos.textContent=(i+1)+' / '+items.length;
+      prevB.disabled=i===0; nextB.disabled=i===items.length-1;
+    }
+    function open(i){ lastFocus=document.activeElement; show(i); ov.classList.add('open'); document.documentElement.style.overflow='hidden'; ov.querySelector('.twm-x').focus(); }
+    function close(){ ov.classList.remove('open'); document.documentElement.style.overflow=''; if(lastFocus&&lastFocus.focus) lastFocus.focus(); }
+
+    items.forEach(function(it,i){
+      var b=document.createElement('button'); b.type='button'; b.className='twm-btn'; b.innerHTML='Full solution &#10530;';
+      b.addEventListener('click',function(e){ e.stopPropagation(); e.preventDefault(); open(i); });
+      if(CFG.mode==='pairs') it.card.appendChild(b);
+      else (CFG.btnIn ? (it.card.querySelector(CFG.btnIn)||it.card) : it.card).appendChild(b);
+    });
+    ov.addEventListener('click',function(e){ if(e.target===ov) close(); });
+    ov.querySelector('.twm-x').addEventListener('click',close);
+    prevB.addEventListener('click',function(){ if(cur>0) show(cur-1); });
+    nextB.addEventListener('click',function(){ if(cur<items.length-1) show(cur+1); });
+    document.addEventListener('keydown',function(e){
+      if(!ov.classList.contains('open')) return;
+      if(e.key==='Escape'){ e.preventDefault(); e.stopPropagation(); close(); }
+      else if(e.key==='ArrowRight' && cur<items.length-1){ e.stopPropagation(); show(cur+1); }
+      else if(e.key==='ArrowLeft' && cur>0){ e.stopPropagation(); show(cur-1); }
+      else e.stopPropagation();
+    },true);
+  });
+})();
+</script>
+<!-- TWIST-MODAL:END -->
+
+</body>
+</html>

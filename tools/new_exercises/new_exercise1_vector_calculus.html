@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Field Theory &mdash; New Exercise 1: Repetition of Vector Calculus</title>
+@@CSS@@
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <p class="kicker">Field Theory &middot; New exercise sheet #1 &middot; Winter 2026/27</p>
+    <h1>Repetition of <em>vector calculus</em></h1>
+    <p class="lede">grad, div and curl written with the Nabla operator of the lecture (slide 1.55): which notations are right, which identities really are zero, and six fields simplified line by line. Every step uses only the professor’s definitions.</p>
+  </header>
+  <nav class="tabs">
+    <button data-tab="sheet" class="active">Sheet</button>
+    <button data-tab="tools">The tools (slides)</button>
+    <button data-tab="q1">1.1 &middot; notations</button>
+    <button data-tab="q2">1.2 &middot; identities</button>
+    <button data-tab="q3">1.3 &middot; simplify a&ndash;f</button>
+    <button data-tab="exp">Field explorer</button>
+    <button data-tab="tw">Twists</button>
+    <button data-tab="sum">&check; Summary</button>
+  </nav>
+
+  <section class="panel show" id="tab-sheet"><div class="card">
+    <h2>The exercise sheet</h2>
+    <p class="muted">Prof. Dr.-Ing. Thorsten Göbel · Field Theory for Optical and Microwave Systems · Exercise #1: Repetition of vector calculus.</p>
+    @@SHEET:1@@
+  </div></section>
+
+  <section class="panel" id="tab-tools"><div class="card">
+    <h2>The only tools you need — all from Lecture 1</h2>
+    <div class="steps">
+      <div class="step"><h4>Nabla / del operator (slide 1.55)</h4>
+        <div class="eqline">∇ = ( ∂/∂x , ∂/∂y , ∂/∂z )<sup>T</sup> &nbsp; <span class="c">a vector of derivatives</span></div>
+        <p>Slide 1.55 writes every Maxwell equation twice: <b>div D = ∇•D</b> and <b>curl E = ∇ × E</b>. So div is “Nabla <i>dot</i>” and curl is “Nabla <i>cross</i>”.</p></div>
+      <div class="step"><h4>Scalar product and cross product (slide 1.12)</h4>
+        <div class="eqline"><span class="nvec">X</span>•<span class="nvec">Y</span> = X<sub>x</sub>Y<sub>x</sub> + X<sub>y</sub>Y<sub>y</sub> + X<sub>z</sub>Y<sub>z</sub> &nbsp; <span class="c">scalar product → a number</span></div>
+        <div class="eqline"><span class="nvec">X</span> × <span class="nvec">Y</span> = ( X<sub>y</sub>Y<sub>z</sub> − X<sub>z</sub>Y<sub>y</sub> , X<sub>z</sub>Y<sub>x</sub> − X<sub>x</sub>Y<sub>z</sub> , X<sub>x</sub>Y<sub>y</sub> − X<sub>y</sub>Y<sub>x</sub> ) &nbsp; <span class="c">vector product → a vector</span></div></div>
+      <div class="step"><h4>Put Nabla into the two products (slides 1.55, 4.4)</h4>
+        <div class="eqline">grad φ = ∇φ = ( ∂φ/∂x , ∂φ/∂y , ∂φ/∂z ) &nbsp; <span class="c">scalar field → vector</span></div>
+        <div class="eqline">div <span class="nvec">F</span> = ∇•<span class="nvec">F</span> = ∂F<sub>x</sub>/∂x + ∂F<sub>y</sub>/∂y + ∂F<sub>z</sub>/∂z &nbsp; <span class="c">vector → scalar</span></div>
+        <div class="eqline">curl <span class="nvec">F</span> = ∇ × <span class="nvec">F</span> = ( ∂F<sub>z</sub>/∂y − ∂F<sub>y</sub>/∂z , ∂F<sub>x</sub>/∂z − ∂F<sub>z</sub>/∂x , ∂F<sub>y</sub>/∂x − ∂F<sub>x</sub>/∂y ) &nbsp; <span class="c">vector → vector</span></div>
+        <p>The three curl components are exactly the left-hand sides written out on slide 4.4 (“∂E<sub>z</sub>/∂y − ∂E<sub>y</sub>/∂z = −jωμH<sub>x</sub>” …).</p></div>
+    </div>
+    <div class="note">Exam method: write ∇ as a column vector, form the dot or cross product component by component, then differentiate. Nothing else is needed for this sheet.</div>
+  </div></section>
+
+  <section class="panel" id="tab-q1"><div class="card">
+    <div class="qbox"><h3>1.1 &mdash; Find the correct statements</h3>
+      <p>grad φ ≡ ∇φ &nbsp;·&nbsp; grad φ ≡ ∇²φ &nbsp;·&nbsp; div <span class="nvec">D</span> ≡ ∇•<span class="nvec">D</span> &nbsp;·&nbsp; div <span class="nvec">D</span> ≡ ∇ × <span class="nvec">D</span> &nbsp;·&nbsp; curl <span class="nvec">E</span> ≡ ∇•<span class="nvec">E</span> &nbsp;·&nbsp; curl <span class="nvec">E</span> ≡ ∇ × <span class="nvec">E</span></p></div>
+    <div class="tw"><table class="t tf"><tr><th>verdict</th><th>statement</th><th>why (slides 1.55 / 1.12)</th></tr>
+      <tr><td><span class="ans ok">✓ correct</span></td><td class="m">grad φ ≡ ∇φ</td><td>Nabla applied to a scalar: the vector (∂φ/∂x, ∂φ/∂y, ∂φ/∂z).</td></tr>
+      <tr><td><span class="ans no">✗ wrong</span></td><td class="m">grad φ ≡ ∇²φ</td><td>∇²φ = ∇•(∇φ) = div grad φ is a <b>scalar</b> (the Laplacian Δ of slide 2.3); grad φ is a vector.</td></tr>
+      <tr><td><span class="ans ok">✓ correct</span></td><td class="m">div <span class="nvec">D</span> ≡ ∇•<span class="nvec">D</span></td><td>Slide 1.55: “div D(r,t) = ρ” and “∇•D(r,t) = ρ” are the same Gauß law.</td></tr>
+      <tr><td><span class="ans no">✗ wrong</span></td><td class="m">div <span class="nvec">D</span> ≡ ∇ × <span class="nvec">D</span></td><td>div gives a scalar (it equals the scalar ρ); ∇ × D is a vector — that is curl.</td></tr>
+      <tr><td><span class="ans no">✗ wrong</span></td><td class="m">curl <span class="nvec">E</span> ≡ ∇•<span class="nvec">E</span></td><td>∇•E is a scalar; curl E = −∂B/∂t is a vector (slide 1.55).</td></tr>
+      <tr><td><span class="ans ok">✓ correct</span></td><td class="m">curl <span class="nvec">E</span> ≡ ∇ × <span class="nvec">E</span></td><td>Slide 1.55: “curl E(r,t) = −∂B/∂t” and “∇ × E(r,t) = −∂B/∂t”.</td></tr>
+    </table></div>
+    <div class="note">Shortcut: check the <b>type</b> of both sides. grad → vector, div → scalar, curl → vector. If the two sides are not the same type, the statement is wrong.</div>
+  </div></section>
+
+  <section class="panel" id="tab-q2"><div class="card">
+    <div class="qbox"><h3>1.2 &mdash; Verify if the following expressions are correct</h3>
+      <p>div curl ≡ 0 &nbsp;·&nbsp; curl curl ≡ 0 &nbsp;·&nbsp; grad div ≡ 0 &nbsp;·&nbsp; curl grad ≡ 0 &nbsp;·&nbsp; div(a<span class="nvec">F</span>) = a div <span class="nvec">F</span> for a = const. &nbsp;·&nbsp; curl(<span class="nvec">L</span> + <span class="nvec">W</span>) = curl <span class="nvec">L</span> + curl <span class="nvec">W</span></p></div>
+    <div class="steps">
+      <div class="step"><h4><span class="ans ok">✓</span> div curl ≡ 0 — write it out with ∇ (slide 1.55)</h4>
+        <div class="eqline">∇•(∇ × F) = ∂/∂x(∂F<sub>z</sub>/∂y − ∂F<sub>y</sub>/∂z) + ∂/∂y(∂F<sub>x</sub>/∂z − ∂F<sub>z</sub>/∂x) + ∂/∂z(∂F<sub>y</sub>/∂x − ∂F<sub>x</sub>/∂y)</div>
+        <div class="eqline res">= (∂²F<sub>z</sub>/∂x∂y − ∂²F<sub>z</sub>/∂y∂x) + (∂²F<sub>x</sub>/∂y∂z − ∂²F<sub>x</sub>/∂z∂y) + (∂²F<sub>y</sub>/∂z∂x − ∂²F<sub>y</sub>/∂x∂z) = 0</div>
+        <p class="muted">The order of differentiation does not matter, so the terms cancel in pairs. Physically: the field lines of a curl are closed loops — they never start or end (compare slide 1.40).</p></div>
+      <div class="step"><h4><span class="ans no">✗</span> curl curl ≡ 0 — counter-example</h4>
+        <div class="eqline">F = (0, x², 0): &nbsp; ∇ × F = (0, 0, 2x) &nbsp; ⇒ &nbsp; ∇ × (∇ × F) = (∂(2x)/∂y, −∂(2x)/∂x, 0) = (0, −2, 0) ≠ 0</div>
+        <p class="muted">One example is enough to disprove an “≡ 0”. (curl curl is what produces the wave equation from Faraday and Ampère, slide 2.3 — it is certainly not zero.)</p></div>
+      <div class="step"><h4><span class="ans no">✗</span> grad div ≡ 0 — counter-example</h4>
+        <div class="eqline">F = (x², 0, 0): &nbsp; ∇•F = 2x &nbsp; ⇒ &nbsp; ∇(2x) = (2, 0, 0) ≠ 0</div></div>
+      <div class="step"><h4><span class="ans ok">✓</span> curl grad ≡ 0 — write it out</h4>
+        <div class="eqline">∇ × (∇φ) = ( ∂²φ/∂y∂z − ∂²φ/∂z∂y , ∂²φ/∂z∂x − ∂²φ/∂x∂z , ∂²φ/∂x∂y − ∂²φ/∂y∂x )</div>
+        <div class="eqline res">= (0, 0, 0)</div>
+        <p class="muted">This is why an electrostatic field, which can be written as the gradient of a potential φ<sub>E</sub> (slide 1.18), has curl E = 0 (slide 1.57) — see New Exercise 2.4.</p></div>
+      <div class="step"><h4><span class="ans ok">✓</span> div(a<span class="nvec">F</span>) = a div <span class="nvec">F</span> (a = const.)</h4>
+        <div class="eqline">∇•(aF) = ∂(aF<sub>x</sub>)/∂x + ∂(aF<sub>y</sub>)/∂y + ∂(aF<sub>z</sub>)/∂z = a(∂F<sub>x</sub>/∂x + ∂F<sub>y</sub>/∂y + ∂F<sub>z</sub>/∂z) = a ∇•F</div>
+        <p class="muted">A constant can be pulled out of every derivative. (If a depended on x, y, z this would be wrong.)</p></div>
+      <div class="step"><h4><span class="ans ok">✓</span> curl(<span class="nvec">L</span> + <span class="nvec">W</span>) = curl <span class="nvec">L</span> + curl <span class="nvec">W</span></h4>
+        <div class="eqline">x-component: ∂(L<sub>z</sub> + W<sub>z</sub>)/∂y − ∂(L<sub>y</sub> + W<sub>y</sub>)/∂z = (∂L<sub>z</sub>/∂y − ∂L<sub>y</sub>/∂z) + (∂W<sub>z</sub>/∂y − ∂W<sub>y</sub>/∂z)</div>
+        <p class="muted">Same for y and z. The derivative of a sum is the sum of the derivatives — curl is linear. (The same linearity lets us add incident and reflected waves in Lecture 3.)</p></div>
+    </div>
+    <div class="tw"><table class="t"><tr><th>expression</th><th>result</th></tr>
+      <tr><td class="m">div curl ≡ 0</td><td><span class="ans ok">correct</span></td></tr><tr><td class="m">curl curl ≡ 0</td><td><span class="ans no">wrong</span></td></tr>
+      <tr><td class="m">grad div ≡ 0</td><td><span class="ans no">wrong</span></td></tr><tr><td class="m">curl grad ≡ 0</td><td><span class="ans ok">correct</span></td></tr>
+      <tr><td class="m">div(aF) = a div F</td><td><span class="ans ok">correct</span></td></tr><tr><td class="m">curl(L + W) = curl L + curl W</td><td><span class="ans ok">correct</span></td></tr></table></div>
+  </div></section>
+
+  <section class="panel" id="tab-q3"><div class="card">
+    <div class="qbox"><h3>1.3 &mdash; Simplify the following expressions (hint: use the Del / Nabla operator)</h3>
+      <p>a) grad(ax + by + cz) &nbsp; b) grad(xyz) &nbsp; c) div(ax<span class="nvec">e</span><sub>x</sub> + by<span class="nvec">e</span><sub>y</sub> + cz<span class="nvec">e</span><sub>z</sub>) &nbsp; d) div(xyz•(<span class="nvec">e</span><sub>x</sub> + <span class="nvec">e</span><sub>y</sub> + <span class="nvec">e</span><sub>z</sub>)) &nbsp; e) curl(ax<span class="nvec">e</span><sub>x</sub> + by<span class="nvec">e</span><sub>y</sub> + cz<span class="nvec">e</span><sub>z</sub>) &nbsp; f) curl(xyz•(<span class="nvec">e</span><sub>x</sub> + <span class="nvec">e</span><sub>y</sub> + <span class="nvec">e</span><sub>z</sub>))</p></div>
+    <div class="steps">
+      <div class="step"><h4>a) grad(ax + by + cz) — Nabla on a scalar (slide 1.55)</h4>
+        <div class="eqline">∇φ = ( ∂(ax+by+cz)/∂x , ∂(…)/∂y , ∂(…)/∂z )</div>
+        <div class="eqline res">grad(ax + by + cz) = a<span class="nvec">e</span><sub>x</sub> + b<span class="nvec">e</span><sub>y</sub> + c<span class="nvec">e</span><sub>z</sub> &nbsp; <span class="c">(constant vector)</span></div></div>
+      <div class="step"><h4>b) grad(xyz)</h4>
+        <div class="eqline">∂(xyz)/∂x = yz, &nbsp; ∂(xyz)/∂y = xz, &nbsp; ∂(xyz)/∂z = xy</div>
+        <div class="eqline res">grad(xyz) = yz<span class="nvec">e</span><sub>x</sub> + xz<span class="nvec">e</span><sub>y</sub> + xy<span class="nvec">e</span><sub>z</sub></div></div>
+      <div class="step"><h4>c) div(ax, by, cz) — Nabla “dot” (slides 1.12, 1.55)</h4>
+        <div class="eqline">∇•F = ∂(ax)/∂x + ∂(by)/∂y + ∂(cz)/∂z</div>
+        <div class="eqline res">div = a + b + c &nbsp; <span class="c">(a constant source strength everywhere)</span></div></div>
+      <div class="step"><h4>d) div(xyz, xyz, xyz)</h4>
+        <div class="eqline">∇•F = ∂(xyz)/∂x + ∂(xyz)/∂y + ∂(xyz)/∂z = yz + xz + xy</div>
+        <div class="eqline res">div = xy + yz + xz</div></div>
+      <div class="step"><h4>e) curl(ax, by, cz) — Nabla “cross”</h4>
+        <div class="eqline">x: ∂(cz)/∂y − ∂(by)/∂z = 0 − 0 &nbsp; y: ∂(ax)/∂z − ∂(cz)/∂x = 0 − 0 &nbsp; z: ∂(by)/∂x − ∂(ax)/∂y = 0 − 0</div>
+        <div class="eqline res">curl(ax<span class="nvec">e</span><sub>x</sub> + by<span class="nvec">e</span><sub>y</sub> + cz<span class="nvec">e</span><sub>z</sub>) = <span class="nvec">0</span></div>
+        <p class="muted">Each component depends only on its own coordinate — there is no swirl. Check with 1.2: this field is grad(½ax² + ½by² + ½cz²), and curl grad ≡ 0.</p></div>
+      <div class="step"><h4>f) curl(xyz, xyz, xyz)</h4>
+        <div class="eqline">x: ∂(xyz)/∂y − ∂(xyz)/∂z = xz − xy &nbsp; y: ∂(xyz)/∂z − ∂(xyz)/∂x = xy − yz &nbsp; z: ∂(xyz)/∂x − ∂(xyz)/∂y = yz − xz</div>
+        <div class="eqline res">curl = x(z − y)<span class="nvec">e</span><sub>x</sub> + y(x − z)<span class="nvec">e</span><sub>y</sub> + z(y − x)<span class="nvec">e</span><sub>z</sub></div>
+        <p class="muted">Check with 1.2 (div curl ≡ 0): ∂(xz − xy)/∂x + ∂(xy − yz)/∂y + ∂(yz − xz)/∂z = (z − y) + (x − z) + (y − x) = 0 ✓</p></div>
+    </div>
+  </div></section>
+
+  <section class="panel" id="tab-exp"><div class="grid">
+    <div class="card"><h2>Field explorer</h2>
+      <p class="muted">Arrows of the field in the plane z = z₀. Click anywhere to measure div F and (curl F)<sub>z</sub> there — computed numerically, so you can check your hand results of 1.3.</p>
+      <div class="ctlrow"><label>field <select id="f1sel">
+        <option value="c">c) (ax, by, cz)</option><option value="d">d)/f) xyz·(1, 1, 1)</option><option value="g">grad(xyz) (b)</option><option value="r">rotation (−y, x, 0)</option></select></label></div>
+      <div class="ctlrow" id="f1abc"><label>a <input type="range" id="f1a" min="-2" max="2" step="0.5" value="1"><b id="f1av">1</b></label><label>b <input type="range" id="f1b" min="-2" max="2" step="0.5" value="1"><b id="f1bv">1</b></label><label>c <input type="range" id="f1c" min="-2" max="2" step="0.5" value="1"><b id="f1cv">1</b></label></div>
+      <div class="ctlrow"><label>slice z₀ <input type="range" id="f1z" min="-1.5" max="1.5" step="0.5" value="1"><b id="f1zv">1</b></label></div>
+      <div class="out" id="f1out"></div>
+    </div>
+    <div class="card"><svg id="f1svg"></svg></div>
+  </div></section>
+
+  <section class="panel" id="tab-tw"><div class="card"><h2>Professor twists — the same tools, new numbers</h2>
+    <div class="twists">
+      <div class="twist"><div class="num">TWIST 1</div><h4>div and curl of (y, x, 0)</h4><p>Is this field a source field, a swirl field, both or neither?</p>
+        <button class="solbtn">Show solution ▾</button><div class="solbox"><div class="solline">div = ∂y/∂x + ∂x/∂y + 0 = 0</div><div class="solline">curl = (0 − 0, 0 − 0, ∂x/∂x − ∂y/∂y) = (0, 0, 0)</div><div class="solline">⇒ neither: no sources and no swirl (it is grad(xy)).</div></div><div class="from">slides 1.12, 1.55</div></div>
+      <div class="twist"><div class="num">TWIST 2</div><h4>grad of r² = x² + y² + z²</h4><p>Find grad(r²) and div grad(r²).</p>
+        <button class="solbtn">Show solution ▾</button><div class="solbox"><div class="solline">grad r² = (2x, 2y, 2z) = 2<span class="nvec">r</span></div><div class="solline">div(2x, 2y, 2z) = 2 + 2 + 2 = 6 = ∇²(r²)</div><div class="solline">The second result is the Laplacian Δ of slide 2.3 — a scalar.</div></div><div class="from">slides 1.55, 2.3</div></div>
+      <div class="twist"><div class="num">TWIST 3</div><h4>Verify div curl = 0 for (yz, 0, x²)</h4><p>Compute the curl, then its divergence.</p>
+        <button class="solbtn">Show solution ▾</button><div class="solbox"><div class="solline">curl = (0 − 0, y − 2x, 0 − z) = (0, y − 2x, −z)</div><div class="solline">div = 0 + 1 + (−1) = 0 ✓</div></div><div class="from">slide 1.55</div></div>
+      <div class="twist"><div class="num">TWIST 4</div><h4>Which is a vector: ∇•(∇φ) or ∇ × (∇ × F)?</h4><p>Decide without calculating.</p>
+        <button class="solbtn">Show solution ▾</button><div class="solbox"><div class="solline">∇•(∇φ): dot product → scalar (the Laplacian).</div><div class="solline">∇ × (∇ × F): cross product of a vector → vector.</div></div><div class="from">slide 1.12</div></div>
+      <div class="twist"><div class="num">TWIST 5</div><h4>curl of (−y, x, 0)</h4><p>The “rotation” field of the explorer. Find div and curl.</p>
+        <button class="solbtn">Show solution ▾</button><div class="solbox"><div class="solline">div = ∂(−y)/∂x + ∂x/∂y = 0</div><div class="solline">curl = (0, 0, ∂x/∂x − ∂(−y)/∂y) = (0, 0, 2)</div><div class="solline">A pure swirl field — the kind of picture in New Exercise 2.5/2.6.</div></div><div class="from">slides 1.55, 4.4</div></div>
+    </div></div></section>
+
+  <section class="panel" id="tab-sum"><div class="card"><h2>Summary</h2><div class="tw"><table class="t">
+    <tr><th>task</th><th>result</th></tr>
+    <tr><td>1.1</td><td class="m">correct: grad φ ≡ ∇φ, div D ≡ ∇•D, curl E ≡ ∇ × E · wrong: grad φ ≡ ∇²φ, div D ≡ ∇ × D, curl E ≡ ∇•E</td></tr>
+    <tr><td>1.2</td><td class="m">correct: div curl ≡ 0, curl grad ≡ 0, div(aF) = a div F, curl(L+W) = curl L + curl W · wrong: curl curl ≡ 0, grad div ≡ 0</td></tr>
+    <tr><td>1.3 a</td><td class="m">a e<sub>x</sub> + b e<sub>y</sub> + c e<sub>z</sub></td></tr>
+    <tr><td>1.3 b</td><td class="m">yz e<sub>x</sub> + xz e<sub>y</sub> + xy e<sub>z</sub></td></tr>
+    <tr><td>1.3 c</td><td class="m">a + b + c</td></tr>
+    <tr><td>1.3 d</td><td class="m">xy + yz + xz</td></tr>
+    <tr><td>1.3 e</td><td class="m">0</td></tr>
+    <tr><td>1.3 f</td><td class="m">x(z − y) e<sub>x</sub> + y(x − z) e<sub>y</sub> + z(y − x) e<sub>z</sub></td></tr>
+  </table></div></div></section>
+  <footer>New Exercise #1 (WS 2026/27) · solved with the professor’s slides 1.12 (products), 1.55 (Nabla, div, curl), 4.4 (curl in components), 2.3 (Laplacian).</footer>
+</div>
+<script>
+@@JS@@
+(function(){
+  const $=(i)=>document.getElementById(i), svg=$('f1svg');
+  function draw(){
+    const t=$('f1sel').value, a=+$('f1a').value, b=+$('f1b').value, c=+$('f1c').value, z=+$('f1z').value;
+    ['a','b','c'].forEach(k=>$('f1'+k+'v').textContent=$('f1'+k).value); $('f1zv').textContent=z;
+    $('f1abc').style.display=t==='c'?'flex':'none';
+    const F={c:(x,y)=>[a*x,b*y], d:(x,y)=>[x*y*z,x*y*z], g:(x,y)=>[y*z,x*z], r:(x,y)=>[-y,x]}[t];
+    fieldPlot(svg,F,{onProbe:({x,y,div,curl})=>{
+      let d3=div, c3=curl, note='';
+      if(t==='c'){d3=a+b+c; note='div (with ∂F<sub>z</sub>/∂z = c) = a + b + c';}
+      if(t==='d'){d3=div+x*y; note='div in 3-D = xy + yz + xz (the plot misses ∂F<sub>z</sub>/∂z = xy)';}
+      if(t==='g'){d3=0; note='div grad(xyz) = 0 + 0 + 0';}
+      $('f1out').innerHTML=`point (x, y, z) = (${x.toFixed(2)}, ${y.toFixed(2)}, ${z})<br>numerical div F = <b>${fmtN(d3)}</b> &nbsp; (curl F)<sub>z</sub> = <b>${fmtN(c3)}</b>`+
+        (t==='d'?`<br>formula 1.3 f: (curl F)<sub>z</sub> = z(y − x) = <b>${fmtN(z*(y-x))}</b>`:'')+(note?`<br><span style="color:#8b97a7">${note}</span>`:'');
+    }});
+  }
+  ['f1sel','f1a','f1b','f1c','f1z'].forEach(i=>$(i).addEventListener('input',draw)); draw();
+})();
+</script>
+</body>
+</html>

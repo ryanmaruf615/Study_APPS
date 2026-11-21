@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Field Theory &mdash; Exercise 2 Twisted Practice Questions</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,800&family=Spline+Sans+Mono:wght@400;500;600&family=Spline+Sans:wght@400;500;600;700&display=swap');
+  :root{--bg:#0d1117;--panel:#161b22;--panel-2:#1c2330;--ink:#e8edf4;--muted:#8b97a7;--line:#2a3240;
+    --e:#5b8cff;--h:#ff5c5c;--acc:#5fd0bd;--gold:#ffb347;--eq:#7aa2f7;--inc:#5b8cff;--ref:#ff8a5c;--tra:#5fd0bd}
+  *{box-sizing:border-box}
+  body{margin:0;background:radial-gradient(1200px 600px at 80% -10%, #1a2433 0%, transparent 60%), var(--bg);color:var(--ink);font-family:'Spline Sans',system-ui,sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1180px;margin:0 auto;padding:34px 22px 80px}
+  header.hero{border-bottom:1px solid var(--line);padding-bottom:24px;margin-bottom:8px}
+  .kicker{font-family:'Spline Sans Mono',monospace;font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--acc);margin:0 0 10px}
+  h1{font-family:'Fraunces',serif;font-weight:800;font-size:clamp(30px,5vw,52px);line-height:1.02;margin:0 0 12px;letter-spacing:-.01em}
+  h1 em{font-style:italic;color:var(--acc)}
+  .lede{color:var(--muted);max-width:800px;font-size:16.5px;margin:0}
+  nav.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:30px 0 22px}
+  nav.tabs button{font-family:'Spline Sans Mono',monospace;font-size:13px;background:var(--panel);color:var(--muted);border:1px solid var(--line);padding:10px 16px;border-radius:10px;cursor:pointer;transition:.18s;letter-spacing:.02em}
+  nav.tabs button:hover{color:var(--ink);border-color:#3a4658}
+  nav.tabs button.active{background:linear-gradient(180deg,#243042,#1a2230);color:var(--ink);border-color:var(--acc);box-shadow:0 0 0 1px var(--acc) inset,0 6px 18px -10px var(--acc)}
+  .panel{display:none;animation:fade .35s ease}.panel.show{display:block}
+  @keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  .grid{display:grid;grid-template-columns:1.05fr .95fr;gap:22px;align-items:start}
+  @media(max-width:880px){.grid{grid-template-columns:1fr}}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px 22px}
+  .stack>.card+.card{margin-top:22px}
+  .card h2{font-family:'Fraunces',serif;font-weight:600;font-size:22px;margin:0 0 4px}
+  .card h3{font-size:15px;margin:18px 0 8px;color:var(--acc);font-family:'Spline Sans Mono',monospace;letter-spacing:.03em;text-transform:uppercase;font-weight:500}
+  .card p,.card li{color:#cdd6e2;font-size:15px}
+  .card p{margin:8px 0}
+  .muted{color:var(--muted)}
+  svg{display:block;width:100%;height:auto;border-radius:12px;background:#0a0e14;border:1px solid var(--line)}
+  .controls{display:flex;flex-direction:column;gap:14px;margin-top:14px}
+  .ctrl label{display:flex;justify-content:space-between;font-size:13.5px;font-family:'Spline Sans Mono',monospace;color:var(--muted);margin-bottom:6px}
+  .ctrl label b{color:var(--ink);font-weight:600}
+  input[type=range]{width:100%;-webkit-appearance:none;height:5px;border-radius:5px;background:var(--line);outline:none}
+  input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;background:var(--acc);cursor:pointer;border:3px solid #0d1117;box-shadow:0 0 0 1px var(--acc)}
+  input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:var(--acc);cursor:pointer;border:3px solid #0d1117}
+  .readout{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+  .stat{background:var(--panel-2);border:1px solid var(--line);border-radius:10px;padding:11px 13px}
+  .stat .k{font-size:11.5px;color:var(--muted);font-family:'Spline Sans Mono',monospace}
+  .stat .v{font-size:18px;font-family:'Spline Sans Mono',monospace;margin-top:3px;font-weight:600}
+  .eqline{font-family:'Spline Sans Mono',monospace;background:#10151d;border:1px solid var(--line);border-left:3px solid var(--eq);border-radius:8px;padding:11px 14px;margin:10px 0;font-size:14.2px;color:#dbe5f0;overflow-x:auto;line-height:1.75}
+  .eqline .c{color:var(--muted)}
+  .eqline.res{border-left-color:var(--acc);background:#0f1b1b}
+  .steps{counter-reset:s}
+  .step{counter-increment:s;position:relative;padding-left:34px;margin:16px 0}
+  .step::before{content:counter(s);position:absolute;left:0;top:1px;width:24px;height:24px;border-radius:50%;background:var(--acc);color:#0d1117;font-weight:700;font-size:13px;display:grid;place-items:center;font-family:'Spline Sans Mono',monospace}
+  .step h4{margin:0 0 4px;font-size:15px}
+  .note{background:#16201a;border:1px solid #2a4030;border-left:3px solid var(--acc);border-radius:8px;padding:11px 14px;font-size:13.8px;color:#bfe3da;margin:14px 0}
+  .warn{background:#221b10;border:1px solid #4a3a1c;border-left:3px solid var(--gold);border-radius:8px;padding:11px 14px;font-size:13.8px;color:#f1dcb3;margin:14px 0}
+  .fix{background:#2a1418;border:1px solid #5a2a33;border-left:3px solid #ff5c7c;border-radius:8px;padding:11px 14px;font-size:13.8px;color:#ffd3db;margin:14px 0}
+  .legend{display:flex;gap:16px;flex-wrap:wrap;margin:12px 0 4px;font-size:13px;font-family:'Spline Sans Mono',monospace}
+  .legend span{display:flex;align-items:center;gap:7px;color:var(--muted)}
+  .dot{width:11px;height:11px;border-radius:3px;display:inline-block}
+  table.t{width:100%;border-collapse:collapse;font-size:14px;margin:10px 0}
+  table.t th,table.t td{border-bottom:1px solid var(--line);padding:8px 9px;text-align:left;vertical-align:top}
+  table.t th{font-family:'Spline Sans Mono',monospace;font-size:11.5px;letter-spacing:.06em;color:var(--muted);font-weight:500}
+  table.t td.m{font-family:'Spline Sans Mono',monospace;color:#dbe5f0}
+  .tw{overflow-x:auto}
+  .twists{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;margin-top:6px}
+  .twist{background:linear-gradient(180deg,var(--panel),#13181f);border:1px solid var(--line);border-radius:14px;padding:18px 19px;transition:.2s;position:relative;overflow:hidden}
+  .twist:hover{border-color:#3a4658;transform:translateY(-2px)}
+  .twist .num{font-family:'Spline Sans Mono',monospace;font-size:12px;color:var(--acc);letter-spacing:.1em}
+  .twist h4{font-family:'Fraunces',serif;font-size:18.5px;margin:6px 0 8px;font-weight:600;line-height:1.2}
+  .twist p{font-size:13.8px;color:#bcc7d4;margin:7px 0}
+  .twist .eq{font-family:'Spline Sans Mono',monospace;font-size:12.6px;color:var(--eq);background:#10151d;border-radius:7px;padding:8px 10px;margin-top:10px;border:1px solid var(--line);white-space:normal;word-break:break-word}
+  .twist .from{font-size:11.5px;color:var(--muted);margin-top:9px;font-family:'Spline Sans Mono',monospace}
+  .solbtn{margin-top:11px;font-family:'Spline Sans Mono',monospace;font-size:12px;background:#13201e;color:var(--acc);border:1px solid #2a4a44;padding:7px 13px;border-radius:8px;cursor:pointer;transition:.15s;width:100%;text-align:left}
+  .solbtn:hover{background:#15282e;border-color:var(--acc)}
+  .solbox{display:none;margin-top:10px;padding:12px 14px;background:#0c1418;border:1px solid #243b36;border-left:3px solid var(--acc);border-radius:8px}
+  .solbox.open{display:block;animation:fade .25s ease}
+  .solline{font-family:'Spline Sans Mono',monospace;font-size:12.8px;color:#cfe4dd;margin:5px 0;line-height:1.45}
+  .difficulty{position:absolute;top:14px;right:14px;display:flex;gap:3px}
+  .difficulty i{width:6px;height:6px;border-radius:50%;background:var(--line)}.difficulty i.f{background:var(--acc)}
+  .vec{display:inline-flex;align-items:center;gap:4px;font-family:'Spline Sans Mono',monospace;vertical-align:middle}
+  .vec .col{display:inline-flex;flex-direction:column;text-align:right;line-height:1.35;border-left:2px solid var(--acc);border-right:2px solid var(--acc);border-radius:6px;padding:2px 8px}
+  footer{margin-top:46px;padding-top:20px;border-top:1px solid var(--line);color:var(--muted);font-size:13px;font-family:'Spline Sans Mono',monospace}
+</style>
+<style>.qbox{border-left:4px solid #ffb347;background:#1d1a12;border-radius:10px;padding:12px 14px;margin:0 0 12px}.qbox h3{margin:0 0 6px;color:#ffb347}.qbox p{margin:6px 0}</style>
+</head>
+<body>
+<!-- SLIDE-CHECK:BEGIN -->
+<details open id="slide-check" style="max-width:1100px;margin:14px auto 6px;padding:12px 16px;border:1px solid #2f5f56;border-left:4px solid #5fd0bd;border-radius:12px;background:#0f1f1d;color:#d8efe9;font:14px/1.55 Inter,Segoe UI,system-ui,sans-serif;position:relative;z-index:2"><summary style="cursor:pointer;font-weight:700;color:#5fd0bd">✓ Slide check — the solution on this page uses only the professor’s slides</summary><ul style="margin:8px 0 0;padding-left:20px"><li style="margin:3px 0"><a href="/page/lecture-2#s2-30" target="_top" style="color:#7fd9c8">2.30</a> real field E(z,t) = Re{E e<sup>jωt</sup>}, <a href="/page/lecture-2#s2-20" target="_top" style="color:#7fd9c8">2.20</a> Jones vectors (1, j) left / (1, −j) right circular</li><li style="margin:3px 0"><a href="/page/lecture-2#s2-4" target="_top" style="color:#7fd9c8">2.4</a> H from Faraday, curl E = −jωμH, <a href="/page/lecture-2#s2-15" target="_top" style="color:#7fd9c8">2.15</a> Z = √(μ/ε)</li><li style="margin:3px 0"><a href="/page/lecture-3#s3-3" target="_top" style="color:#7fd9c8">3.3</a> reflected wave e<sup>+jkz</sup>, <a href="/page/lecture-3#s3-4" target="_top" style="color:#7fd9c8">3.4</a> r = (Z₂ − Z₁)/(Z₂ + Z₁), t = 2Z₂/(Z₂ + Z₁), <a href="/page/lecture-3#s3-5" target="_top" style="color:#7fd9c8">3.5</a> PEC limit</li><li style="margin:3px 0"><a href="/page/lecture-3#s3-6" target="_top" style="color:#7fd9c8">3.6</a> Z = √(μ/(ε + σ/jω)) for a conducting medium, <a href="/page/lecture-2#s2-29" target="_top" style="color:#7fd9c8">2.29</a> good conductor σ ≫ ωε</li><li style="margin:3px 0"><a href="/page/lecture-3#s3-17" target="_top" style="color:#7fd9c8">3.17</a> Snell, r<sub>TM</sub>, t<sub>TM</sub>, <a href="/page/lecture-3#s3-18" target="_top" style="color:#7fd9c8">3.18</a> r<sub>TE</sub>, t<sub>TE</sub>, <a href="/page/lecture-3#s3-19" target="_top" style="color:#7fd9c8">3.19</a> checks, <a href="/page/lecture-3#s3-21" target="_top" style="color:#7fd9c8">3.21</a> Brewster angle</li></ul><div style="margin-top:10px;padding:8px 12px;border-radius:9px;background:#2a1d0c;border:1px solid #5a4318;color:#f3dcae"><b>Not on the slides — background only, do not use as the exam method:</b><ul style="margin:6px 0 0;padding-left:20px"><li style="margin:3px 0">Q4: the sheet’s “exam-sheet” formula Z ≈ (1 + j)√(ωμ/2σ) is not written on the slides — the page derives it from slide 3.6.</li><li style="margin:3px 0">Q6: the sheet calls the reflected wave LHCP — its handedness is reversed because it travels towards −z (corrected on the page).</li></ul></div></details>
+<!-- SLIDE-CHECK:END -->
+
+
+
+<div class="wrap">
+  <header class="hero">
+    <p class="kicker">Field Theory &middot; Exercise 2 &middot; Twisted practice questions (6)</p>
+    <h1>Exercise 2, <em>re-posed six ways</em></h1>
+    <p class="lede">Flipped polarization, a dense medium, oblique TE incidence, a metal surface, the Brewster angle and a circularly polarized wave at an interface &mdash; each solved step by step with the slide formulas, plus a slide check of the sheet&rsquo;s own answers.</p>
+  </header>
+  <nav class="tabs">
+    <button data-tab="q1" class="active">Q1 &middot; x &minus; jy</button>
+    <button data-tab="q2">Q2 &middot; &epsilon;<sub>r</sub> = 4 &rarr; air</button>
+    <button data-tab="q3">Q3 &middot; TE at 45&deg;</button>
+    <button data-tab="q4">Q4 &middot; metal</button>
+    <button data-tab="q5">Q5 &middot; Brewster</button>
+    <button data-tab="q6">Q6 &middot; LHCP at glass</button>
+    <button data-tab="chk">&#9888; Slide check</button>
+    <button data-tab="sum">&check; Summary</button>
+  </nav>
+
+  <section class="panel show" id="tab-q1"><div class="grid"><div class="card">
+    <div class="qbox"><h3>Question 1 &mdash; Flipped polarization</h3><p>The original Exercise 2 has E<sub>i</sub> = E<sub>0</sub>(x + jy) e<sup>j(&omega;t &minus; kz)</sup>. Now the sign of j is reversed: <b>E<sub>i</sub> = E<sub>0</sub>(x &minus; jy) e<sup>j(&omega;t &minus; kz)</sup></b>, k = &omega;&radic;(&mu;<sub>0</sub>&epsilon;<sub>0</sub>).</p><p>(a) Express &minus;j as e<sup>&minus;j&pi;/2</sup> and write the real-valued components. (b) Identify the polarization (linear / left / right circular) with the Jones vectors of the lecture. (c) Compare the rotation with the original field.</p></div>
+    <div class="steps">
+      <div class="step"><h4>(a) Real field (slide 2.30: E(z,t) = Re{E e<sup>j&omega;t</sup>})</h4><div class="eqline">&minus;j = e<sup>&minus;j&pi;/2</sup> &rArr; E<sub>y</sub> = Re{E<sub>0</sub>e<sup>j(&omega;t &minus; kz &minus; &pi;/2)</sup>} = E<sub>0</sub>cos(&omega;t &minus; kz &minus; &pi;/2)</div>
+        <div class="eqline res">E<sub>x</sub> = E<sub>0</sub>cos(&omega;t &minus; kz), &nbsp; E<sub>y</sub> = E<sub>0</sub>sin(&omega;t &minus; kz)</div></div>
+      <div class="step"><h4>(b) Polarization (slide 2.20)</h4><div class="eqline">equal amplitudes, 90&deg; phase difference &rArr; circular; Jones vector (1, &minus;j)</div><div class="eqline res">right-hand circular (slide 2.20: (1, &minus;j) = righthand)</div></div>
+      <div class="step"><h4>(c) Compared with the original (1, +j) = left-hand</h4><div class="eqline">changing the sign of j reverses the rotation sense: the two waves turn in opposite directions</div>
+        <p class="muted">Careful with the words &ldquo;clockwise&rdquo;: slide 2.20 writes the time factor e<sup>&minus;j&omega;t</sup>, the exercise uses e<sup>+j&omega;t</sup>. With e<sup>+j&omega;t</sup> the field of (a) turns from +x to +y. Always name the polarization from the Jones vector, as on slide 2.20.</p></div>
+    </div></div>
+    <div class="card"><h3>Tip of E at z = 0</h3><svg id="q1Svg" viewBox="0 0 440 260"></svg></div></div></section>
+
+  <section class="panel" id="tab-q2"><div class="card">
+    <div class="qbox"><h3>Question 2 &mdash; Dense dielectric into vacuum</h3><p>Region I is a lossless dielectric with &epsilon;<sub>r</sub> = 4, &mu;<sub>r</sub> = 1; E<sub>i</sub> = E<sub>0</sub> x e<sup>j(&omega;t &minus; k<sub>1</sub>z)</sup>. (a) Derive H with Faraday&rsquo;s law. (b) Calculate Z<sub>1</sub>. (c) Region II is vacuum: calculate r and t.</p></div>
+    <div class="steps">
+      <div class="step"><h4>(a) Faraday (slide 2.4: curl E = &minus;j&omega;&mu;H)</h4><div class="eqline">curl E = (&part;E<sub>x</sub>/&part;z) e<sub>y</sub> = &minus;jk<sub>1</sub>E<sub>0</sub>e<sup>&minus;jk<sub>1</sub>z</sup> e<sub>y</sub> = &minus;j&omega;&mu;<sub>0</sub>H<sub>y</sub> e<sub>y</sub></div><div class="eqline res">H = (k<sub>1</sub>/&omega;&mu;<sub>0</sub>) E<sub>0</sub>e<sup>&minus;jk<sub>1</sub>z</sup> e<sub>y</sub> = (E<sub>0</sub>/Z<sub>1</sub>) e<sup>&minus;jk<sub>1</sub>z</sup> e<sub>y</sub></div></div>
+      <div class="step"><h4>(b) Impedance (slide 2.15)</h4><div class="eqline res">Z<sub>1</sub> = &radic;(&mu;<sub>0</sub>/(4&epsilon;<sub>0</sub>)) = Z<sub>0</sub>/2 = 188.4 &Omega;</div></div>
+      <div class="step"><h4>(c) r and t (slide 3.4), Z<sub>2</sub> = Z<sub>0</sub></h4><div class="eqline">r = (376.7 &minus; 188.4)/(376.7 + 188.4) = 1/3, &nbsp; t = 2&middot;376.7/565.1 = 4/3</div><div class="eqline res">r = +0.333, t = 1.333 (check: 1 + r = t)</div>
+        <p class="muted">r &gt; 0 from dense to thin (no sign flip). t &gt; 1 is fine: r and t are amplitude coefficients, not power (slide 3.3).</p></div>
+    </div></div></section>
+
+  <section class="panel" id="tab-q3"><div class="card">
+    <div class="qbox"><h3>Question 3 &mdash; TE wave at 45&deg;</h3><p>A TE wave hits the interface at &phi;<sub>i</sub> = 45&deg; from vacuum into a dielectric with &epsilon;<sub>r2</sub> = 4 (n<sub>2</sub> = 2), &mu;<sub>r</sub> = 1. (a) Find &phi;<sub>t</sub>. (b) Calculate r<sub>TE</sub>, t<sub>TE</sub>. (c) Verify 1 + r<sub>TE</sub> = t<sub>TE</sub>.</p></div>
+    <div class="steps">
+      <div class="step"><h4>(a) Snell (slide 3.17)</h4><div class="eqline">sin&phi;<sub>t</sub> = (1/2)&middot;sin45&deg; = 0.3536 &rArr; &phi;<sub>t</sub> = 20.7&deg;, cos&phi;<sub>t</sub> = 0.9354, cos&phi;<sub>i</sub> = 0.7071</div></div>
+      <div class="step"><h4>(b) Fresnel TE (slide 3.18), Z<sub>1</sub> = 376.7 &Omega;, Z<sub>2</sub> = 188.4 &Omega;</h4><div class="eqline">Z<sub>2</sub>cos&phi;<sub>i</sub> = 133.2, &nbsp; Z<sub>1</sub>cos&phi;<sub>t</sub> = 352.4</div><div class="eqline res">r<sub>TE</sub> = (133.2 &minus; 352.4)/485.6 = &minus;0.451, &nbsp; t<sub>TE</sub> = 266.4/485.6 = 0.549</div></div>
+      <div class="step"><h4>(c) Check (slide 3.19)</h4><div class="eqline">1 + (&minus;0.451) = 0.549 = t<sub>TE</sub> &check;</div></div>
+    </div></div></section>
+
+  <section class="panel" id="tab-q4"><div class="card">
+    <div class="qbox"><h3>Question 4 &mdash; Reflection from a metal</h3><p>Region II is a good conductor with &sigma; = 10<sup>6</sup> S/m, &epsilon;<sub>r</sub> = 1, &mu;<sub>r</sub> = 1 at f = 1 GHz; region I is vacuum. (a) Verify &sigma;/(&omega;&epsilon;<sub>0</sub>) &raquo; 1. (b) Calculate the complex wave impedance Z<sub>2</sub>. (c) Calculate r and |r|.</p></div>
+    <div class="steps">
+      <div class="step"><h4>(a) Good conductor? (slide 2.29)</h4><div class="eqline">&omega;&epsilon;<sub>0</sub> = 2&pi;&middot;10<sup>9</sup>&middot;8.854&middot;10<sup>&minus;12</sup> = 0.0556 S/m &rArr; &sigma;/(&omega;&epsilon;<sub>0</sub>) = 1.8&middot;10<sup>7</sup> &raquo; 1 &check;</div></div>
+      <div class="step"><h4>(b) Impedance with the slide formula (slide 3.6)</h4><div class="eqline">Z<sub>2</sub> = &radic;(&mu;/(&epsilon; + &sigma;/j&omega;)) = &radic;(j&omega;&mu;/(&sigma; + j&omega;&epsilon;)) &asymp; &radic;(j&omega;&mu;/&sigma;) &nbsp;(&sigma; &raquo; &omega;&epsilon;)</div>
+        <div class="eqline">&radic;j = e<sup>j&pi;/4</sup> = (1 + j)/&radic;2 &rArr; Z<sub>2</sub> = (1 + j)&radic;(&omega;&mu;/(2&sigma;))</div>
+        <div class="eqline">&omega;&mu;<sub>0</sub>/(2&sigma;) = 7896/(2&middot;10<sup>6</sup>) = 3.948&middot;10<sup>&minus;3</sup> &Omega;&sup2; &rArr; &radic; = 0.0628 &Omega;</div>
+        <div class="eqline res">Z<sub>2</sub> = (0.0628 + j0.0628) &Omega;</div></div>
+      <div class="step"><h4>(c) Reflection (slide 3.4)</h4><div class="eqline">r = (Z<sub>2</sub> &minus; 376.7)/(Z<sub>2</sub> + 376.7) = (&minus;376.67 + j0.063)/(376.79 + j0.063)</div><div class="eqline res">|r| = 0.9997 &asymp; 1</div><p class="muted">Almost total reflection &mdash; the PEC limit (slide 3.5) gives r = &minus;1 exactly.</p></div>
+    </div>
+    <div class="note">The sheet quotes Z &asymp; (1+j)&radic;(&omega;&mu;/2&sigma;) as an &ldquo;exam-sheet&rdquo; formula. It is not written on the slides &mdash; but it is exactly what slide 3.6&rsquo;s Z = &radic;(&mu;/(&epsilon; + &sigma;/j&omega;)) gives for &sigma; &raquo; &omega;&epsilon; (derived above). In the exam, start from slide 3.6.</div>
+  </div></section>
+
+  <section class="panel" id="tab-q5"><div class="card">
+    <div class="qbox"><h3>Question 5 &mdash; Brewster angle for TM</h3><p>A TM wave goes from air (&epsilon;<sub>r1</sub> = 1) onto glass (&epsilon;<sub>r2</sub> = 9, n<sub>2</sub> = 3), &mu;<sub>r</sub> = 1. (a) Find &phi;<sub>B</sub>. (b) Find &phi;<sub>t</sub> at that angle. (c) Calculate t<sub>TM</sub> and verify the TM consistency relation.</p></div>
+    <div class="steps">
+      <div class="step"><h4>(a) Brewster (slide 3.21)</h4><div class="eqline res">&phi;<sub>B</sub> = tan<sup>&minus;1</sup>&radic;(9/1) = tan<sup>&minus;1</sup>3 = 71.57&deg;</div></div>
+      <div class="step"><h4>(b) Snell (slide 3.17)</h4><div class="eqline">sin&phi;<sub>t</sub> = sin71.57&deg;/3 = 0.9487/3 = 0.3162 &rArr; &phi;<sub>t</sub> = 18.43&deg;</div><p class="muted">&phi;<sub>B</sub> + &phi;<sub>t</sub> = 90&deg; (follows from slide 3.21 + Snell; reflected and transmitted directions are perpendicular).</p></div>
+      <div class="step"><h4>(c) t<sub>TM</sub> (slide 3.17), Z<sub>2</sub> = Z<sub>0</sub>/3 = 125.6 &Omega;</h4><div class="eqline">t<sub>TM</sub> = 2&middot;125.6&middot;0.3162/(125.6&middot;0.9487 + 376.7&middot;0.3162) = 79.4/238.3</div><div class="eqline res">t<sub>TM</sub> = 1/3, r<sub>TM</sub> = 0</div><div class="eqline">check (slide 3.19): 1 + 0 = (0.9487/0.3162)&middot;(1/3) = 1 &check;</div></div>
+    </div></div></section>
+
+  <section class="panel" id="tab-q6"><div class="card">
+    <div class="qbox"><h3>Question 6 &mdash; Circular polarization at an interface</h3><p>The left-hand circular wave of Exercise 2, E<sub>i</sub> = E<sub>0</sub>(x + jy)e<sup>&minus;jkz</sup>, falls normally from vacuum onto a dielectric with n<sub>2</sub> = 1.5. (a) Decompose into x and y parts and state which r applies. (b) Calculate r. (c) Write the reflected field and identify its polarization. (d) Explain why it stays circular.</p></div>
+    <div class="steps">
+      <div class="step"><h4>(a) Decomposition</h4><div class="eqline">E<sub>x</sub> = E<sub>0</sub>e<sup>&minus;jkz</sup>, &nbsp; E<sub>y</sub> = jE<sub>0</sub>e<sup>&minus;jkz</sup> &mdash; at normal incidence both see the same Z<sub>1</sub>, Z<sub>2</sub> &rArr; the same r</div></div>
+      <div class="step"><h4>(b) r and t (slide 3.4), Z<sub>2</sub> = Z<sub>0</sub>/1.5 = 251.2 &Omega;</h4><div class="eqline res">r = (251.2 &minus; 376.7)/(251.2 + 376.7) = &minus;0.2, &nbsp; t = 0.8</div></div>
+      <div class="step"><h4>(c) Reflected field (slide 3.3: reflected wave e<sup>+jkz</sup>)</h4><div class="eqline res">E<sub>r</sub> = &minus;0.2 E<sub>0</sub>(x + jy) e<sup>+jkz</sup></div>
+        <div class="eqline">Jones vector still (1, j) &mdash; but the wave now travels towards <b>&minus;z</b>.</div>
+        <div class="eqline res">reflected wave: circular, amplitude 0.2E<sub>0</sub>, handedness <b>reversed</b> (right-hand with respect to its own direction of travel)</div>
+        <p class="muted">At a fixed point the E-vector keeps turning the same way in time, but handedness is defined relative to the direction of travel (slide 2.20 names the Jones vectors for waves going towards +z). Turning the travel direction around reverses the hand.</p></div>
+      <div class="step"><h4>(d) Why it stays circular</h4><div class="eqline">both components are multiplied by the same real r = &minus;0.2 &rArr; equal amplitudes and the 90&deg; phase difference are kept</div><p class="muted">At oblique incidence r<sub>TE</sub> &ne; r<sub>TM</sub> (slides 3.17/3.18), so a circular wave would become elliptical.</p></div>
+    </div>
+    <div class="warn">Correction to the sheet: it says the reflected wave &ldquo;is LHCP&rdquo;. The Jones vector is unchanged, but because the reflected wave travels backwards its handedness is reversed &mdash; it is right-hand circular.</div>
+  </div></section>
+
+  <section class="panel" id="tab-chk"><div class="card">
+    <h2>Slide check of the sheet</h2>
+    <div class="tw"><table class="t"><tr><th>question</th><th>sheet</th><th>check</th></tr>
+      <tr><td>Q1</td><td>(1, &minus;j) = RHCP, rotation &ldquo;clockwise&rdquo;</td><td>&check; name (slide 2.20). &#9888; the word clockwise belongs to the slide&rsquo;s e<sup>&minus;j&omega;t</sup>; with the exercise&rsquo;s e<sup>+j&omega;t</sup> the field turns from +x to +y.</td></tr>
+      <tr><td>Q2</td><td>Z<sub>1</sub> = Z<sub>0</sub>/2, r = 1/3, t = 4/3</td><td>&check; slides 2.4, 2.15, 3.4</td></tr>
+      <tr><td>Q3</td><td>r<sub>TE</sub> = &minus;0.451, t<sub>TE</sub> = 0.549</td><td>&check; slides 3.17&ndash;3.19</td></tr>
+      <tr><td>Q4</td><td>Z = (1+j)&radic;(&omega;&mu;/2&sigma;) &ldquo;from the exam sheet&rdquo;</td><td>&#9888; not on the slides as written &mdash; derive it from slide 3.6 (done in Q4). Numbers &check; (|r| = 0.9997).</td></tr>
+      <tr><td>Q5</td><td>&phi;<sub>B</sub> = 71.6&deg;, t<sub>TM</sub> = 1/3</td><td>&check; slides 3.17, 3.19, 3.21</td></tr>
+      <tr><td>Q6</td><td>r = &minus;0.2, reflected wave &ldquo;still LHCP&rdquo;</td><td>&#9888; r &check;, but the reflected wave travels in &minus;z &rArr; its handedness is reversed (right-hand circular).</td></tr>
+    </table></div></div></section>
+
+  <section class="panel" id="tab-sum"><div class="card"><h2>Summary</h2><div class="tw"><table class="t">
+    <tr><th>Q</th><th>twist</th><th>result</th></tr>
+    <tr><td>1</td><td>x &minus; jy</td><td class="m">E<sub>x</sub> = E<sub>0</sub>cos(&omega;t &minus; kz), E<sub>y</sub> = E<sub>0</sub>sin(&omega;t &minus; kz); right-hand circular</td></tr>
+    <tr><td>2</td><td>&epsilon;<sub>r</sub> = 4 &rarr; vacuum</td><td class="m">Z<sub>1</sub> = 188.4 &Omega;; r = +1/3, t = 4/3</td></tr>
+    <tr><td>3</td><td>TE at 45&deg; into &epsilon;<sub>r</sub> = 4</td><td class="m">&phi;<sub>t</sub> = 20.7&deg;; r<sub>TE</sub> = &minus;0.451, t<sub>TE</sub> = 0.549</td></tr>
+    <tr><td>4</td><td>metal, &sigma; = 10<sup>6</sup> S/m, 1 GHz</td><td class="m">Z<sub>2</sub> = (0.063 + j0.063) &Omega;; |r| = 0.9997</td></tr>
+    <tr><td>5</td><td>Brewster, &epsilon;<sub>r</sub> = 9</td><td class="m">&phi;<sub>B</sub> = 71.6&deg;, &phi;<sub>t</sub> = 18.4&deg;, t<sub>TM</sub> = 1/3</td></tr>
+    <tr><td>6</td><td>circular wave on n = 1.5</td><td class="m">r = &minus;0.2, t = 0.8; reflected wave circular, handedness reversed</td></tr>
+  </table></div></div></section>
+  <footer>Exercise 2 twisted practice sheet &middot; re-solved with the professor&rsquo;s slides 2.4, 2.15, 2.20, 2.29, 2.30, 3.3&ndash;3.6, 3.17&ndash;3.21.</footer>
+</div>
+<script>
+const tabs=document.querySelectorAll('nav.tabs button'),panels=document.querySelectorAll('.panel');
+tabs.forEach(b=>b.addEventListener('click',()=>{tabs.forEach(x=>x.classList.remove('active'));panels.forEach(p=>p.classList.remove('show'));b.classList.add('active');document.getElementById('tab-'+b.dataset.tab).classList.add('show');}));
+const NS='http://www.w3.org/2000/svg';
+function el(t,a,x){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(x!=null)e.textContent=x;return e;}
+function clr(s){while(s.firstChild)s.removeChild(s.firstChild);}
+function arr(s,x1,y1,x2,y2,c,w,op){if(Math.hypot(x2-x1,y2-y1)<1.5)return;s.appendChild(el('line',{x1,y1,x2,y2,stroke:c,'stroke-width':w||2,opacity:op??1,'stroke-linecap':'round'}));const a=Math.atan2(y2-y1,x2-x1),h=7;s.appendChild(el('polygon',{points:`${x2},${y2} ${x2-h*Math.cos(a-.45)},${y2-h*Math.sin(a-.45)} ${x2-h*Math.cos(a+.45)},${y2-h*Math.sin(a+.45)}`,fill:c,opacity:op??1}));}
+function txt(s,x,y,t,c,sz,anc){s.appendChild(el('text',{x,y,fill:c||'#8b97a7','font-size':sz||12,'font-family':'monospace','text-anchor':anc||'start'},t));}
+
+(function(){const s=document.getElementById('q1Svg'),C={e:'#ff5c5c',acc:'#5fd0bd',muted:'#8b97a7',gold:'#ffb347',h:'#5b8cff'};
+  const draw=(cx,sgn,label,col)=>{const R=80,cy=140;s.appendChild(el('circle',{cx,cy,r:R,fill:'none',stroke:'#2a3240'}));arr(s,cx-R-10,cy,cx+R+12,cy,C.muted,1);arr(s,cx,cy+R+10,cx,cy-R-12,C.muted,1);txt(s,cx+R+6,cy+16,'x');txt(s,cx-14,cy-R-6,'y');
+    for(let k=0;k<6;k++){const wt=k*Math.PI/6;const x=Math.cos(wt),y=sgn*Math.sin(wt);arr(s,cx,cy,cx+x*R,cy-y*R,col,1.6,0.25+0.13*k);txt(s,cx+x*(R+13)+(k===3?14:0),cy-y*(R+13)+4+(k===0?-9:0),`${k*30}°`,C.muted,9,'middle');}
+    txt(s,cx,cy+R+30,label,col,12,'middle');};
+  draw(110,-1,'original x + jy (left-hand)',C.h);draw(330,1,'twist x − jy (right-hand)',C.e);
+  txt(s,220,22,'real field at z = 0 for ωt = 0°, 30°, … 150° (time factor e^+jωt)',C.muted,11,'middle');})();
+</script>
+</body>
+</html>

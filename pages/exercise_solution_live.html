@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Exercise solution — interface reflection, with live convention</title>
+<style>
+:root{
+  --bg:#10151b;--panel:#19202a;--panel2:#212b37;--ink:#e9eef3;--muted:#94a1ae;--line:#324050;
+  --inc:#42a5f5;--ref:#f0716a;--tra:#39c08a;--live:#39c08a;--zero:#5b6672;--accent:#7c6cf0;--flip:#f0b13a;
+  --r1:#1f2d3d;--r2:#2c2333;
+}
+*{box-sizing:border-box;}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Georgia","Times New Roman",serif;line-height:1.65;padding:24px 18px 70px;}
+.wrap{max-width:1120px;margin:0 auto;}
+h1{font-size:24px;font-weight:600;margin:0 0 4px;}
+.subt{color:var(--muted);font-size:15px;margin:0 0 20px;font-style:italic;}
+.bar{display:flex;gap:16px;flex-wrap:wrap;align-items:center;background:var(--panel);
+  border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin-bottom:22px;}
+.bar .grp{display:flex;align-items:center;gap:10px;font-family:"Helvetica Neue",Arial,sans-serif;font-size:13.5px;color:var(--muted);}
+.toggle{display:inline-flex;border:1px solid var(--line);border-radius:9px;overflow:hidden;}
+.toggle button{background:var(--panel2);color:var(--muted);border:none;padding:7px 13px;cursor:pointer;
+  transition:.15s;font-size:13px;font-family:"Helvetica Neue",Arial,sans-serif;}
+.toggle button.on{background:var(--accent);color:#fff;}
+.layout{display:grid;grid-template-columns:1fr 1.25fr;gap:22px;align-items:start;}
+@media(max-width:900px){.layout{grid-template-columns:1fr;}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px 20px;}
+.card h2{font-size:13px;font-weight:600;margin:0 0 12px;letter-spacing:.5px;text-transform:uppercase;
+  color:var(--muted);font-family:"Helvetica Neue",Arial,sans-serif;}
+svg{width:100%;height:auto;display:block;}
+.legend{display:flex;gap:14px;flex-wrap:wrap;margin-top:8px;
+  font-family:"Helvetica Neue",Arial,sans-serif;font-size:12px;color:var(--muted);}
+.legend span{display:inline-flex;align-items:center;gap:6px;}
+.sw{width:20px;height:3px;border-radius:2px;display:inline-block;}
+/* solution steps */
+.step{background:var(--panel2);border:1px solid var(--line);border-left:4px solid var(--accent);
+  border-radius:9px;padding:12px 15px;margin-bottom:13px;}
+.step .h{font-family:"Helvetica Neue",Arial,sans-serif;font-size:11px;color:var(--muted);
+  letter-spacing:.5px;text-transform:uppercase;margin-bottom:5px;}
+.step .m{font-family:"Cambria Math","Georgia",serif;font-size:16px;line-height:1.9;}
+.step.flipd{border-left-color:var(--flip);background:#2a2417;}
+.flipd .h{color:var(--flip);}
+.frac{display:inline-block;text-align:center;vertical-align:middle;font-size:13px;margin:0 2px;}
+.frac .n{display:block;border-bottom:1px solid currentColor;padding:0 5px;}
+.frac .d{display:block;padding:0 5px;}
+.sub{vertical-align:sub;font-size:.72em;}
+.sup{vertical-align:super;font-size:.72em;}
+.hl-i{color:var(--inc);} .hl-r{color:var(--ref);} .hl-t{color:var(--tra);} .hl-z{color:var(--zero);}
+.hl-f{color:var(--flip);font-weight:bold;}
+.res{background:#1d2c25;border-color:rgba(57,192,138,.4);border-left-color:var(--live);}
+.res .num{font-family:"Courier New",monospace;font-size:13.5px;color:var(--live);margin-top:6px;}
+.note{font-family:"Helvetica Neue",Arial,sans-serif;font-size:13px;color:var(--muted);
+  background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:10px 13px;margin-top:4px;}
+.note.flip{border-color:rgba(240,177,58,.45);color:var(--flip);}
+.tabs{display:flex;gap:8px;margin-bottom:14px;}
+.tabs button{flex:1;background:var(--panel2);border:1px solid var(--line);color:var(--muted);
+  border-radius:9px;padding:9px;cursor:pointer;font-family:"Helvetica Neue",Arial,sans-serif;font-size:13px;}
+.tabs button.on{background:var(--accent);color:#fff;border-color:var(--accent);}
+.given{font-family:"Helvetica Neue",Arial,sans-serif;font-size:13px;color:var(--muted);margin:0 0 6px;}
+.given b{color:var(--ink);font-family:"Courier New",monospace;}
+</style>
+<!-- NOTATION-CSS:BEGIN -->
+<style>
+.nvec,.nhat{position:relative;display:inline-block;line-height:1;padding-top:.34em;margin-top:-.2em;font-style:inherit}
+.nvec::after,.nhat::after{content:"";position:absolute;top:.02em;background:currentColor;pointer-events:none}
+.nvec::after{left:-.04em;right:-.12em;height:.36em;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 8'%3E%3Cpath d='M1 4H17M13 1L18 4L13 7' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat center/100% 100%;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 8'%3E%3Cpath d='M1 4H17M13 1L18 4L13 7' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat center/100% 100%}
+.nhat::after{left:12%;right:12%;height:.28em;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M1 5L5 1L9 5' fill='none' stroke='black' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat center/100% 100%;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M1 5L5 1L9 5' fill='none' stroke='black' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat center/100% 100%}
+.nul{text-decoration:underline;text-underline-offset:.16em;text-decoration-thickness:.07em}
+</style>
+<!-- NOTATION-CSS:END -->
+</head>
+<body>
+<!-- SLIDE-CHECK:BEGIN -->
+<details open id="slide-check" style="max-width:1100px;margin:14px auto 6px;padding:12px 16px;border:1px solid #2f5f56;border-left:4px solid #5fd0bd;border-radius:12px;background:#0f1f1d;color:#d8efe9;font:14px/1.55 Inter,Segoe UI,system-ui,sans-serif;position:relative;z-index:2"><summary style="cursor:pointer;font-weight:700;color:#5fd0bd">✓ Slide check — the solution on this page uses only the professor’s slides</summary><ul style="margin:8px 0 0;padding-left:20px"><li style="margin:3px 0"><a href="/page/lecture-3#s3-17" target="_top" style="color:#7fd9c8">3.17</a> Snell’s law, r<sub>TM</sub>, t<sub>TM</sub></li><li style="margin:3px 0"><a href="/page/lecture-3#s3-18" target="_top" style="color:#7fd9c8">3.18</a> r<sub>TE</sub>, t<sub>TE</sub></li><li style="margin:3px 0"><a href="/page/lecture-3#s3-19" target="_top" style="color:#7fd9c8">3.19</a> Fresnel summary and checks</li><li style="margin:3px 0"><a href="/page/lecture-3#s3-15" target="_top" style="color:#7fd9c8">3.15</a> wave vectors k = k sinφ (x) + k cosφ (z)</li><li style="margin:3px 0"><a href="/page/lecture-2#s2-17" target="_top" style="color:#7fd9c8">2.17</a> n = √(μ<sub>r</sub>ε<sub>r</sub>), Z = Z₀/n</li></ul></details>
+<!-- SLIDE-CHECK:END -->
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="wrap">
+  <h1>Solution — plane wave at the soil interface (TE / TM, oblique incidence)</h1>
+  <p class="subt">Free space → soil, φ<sub>i</sub>=40°, f=180 MHz, ε<sub>r2</sub>=3, μ<sub>r2</sub>=1. The convention toggles below actually re-run the math.</p>
+
+  <div class="bar">
+    <div class="grp">x-axis:
+      <div class="toggle" id="xTog">
+        <button data-v="in" class="on">⊗ into page</button>
+        <button data-v="out">⊙ out of page</button>
+      </div>
+    </div>
+    <div class="grp">incidence side (z):
+      <div class="toggle" id="zTog">
+        <button data-v="fwd" class="on">free space → soil</button>
+        <button data-v="rev">soil → free space</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="layout">
+
+    <!-- LEFT: geometry -->
+    <div class="card">
+      <h2>Geometry</h2>
+      <svg id="scene" viewBox="0 0 420 340" aria-label="oblique incidence at interface">
+        <rect x="20" y="40" width="380" height="120" fill="var(--r1)" stroke="var(--line)"/>
+        <rect x="20" y="160" width="380" height="150" fill="var(--r2)" stroke="var(--line)"/>
+        <line x1="20" y1="160" x2="400" y2="160" stroke="var(--muted)" stroke-width="1.6"/>
+        <text id="reg1" x="34" y="60" fill="var(--inc)" font-size="12.5" font-family="Helvetica,Arial">region I — free space (Z₁=377Ω)</text>
+        <text id="reg2" x="34" y="300" fill="var(--tra)" font-size="12.5" font-family="Helvetica,Arial">region II — soil (Z₂≈217.7Ω)</text>
+        <!-- normal -->
+        <line x1="210" y1="40" x2="210" y2="310" stroke="var(--muted)" stroke-width="1" stroke-dasharray="4 4"/>
+        <!-- incident ray -->
+        <line id="incR" x1="120" y1="60" x2="210" y2="160" stroke="var(--inc)" stroke-width="3" marker-end="url(#ai)"/>
+        <text id="incL" x="110" y="56" fill="var(--inc)" font-size="13" font-family="Helvetica,Arial">φᵢ</text>
+        <!-- reflected ray -->
+        <line id="refR" x1="210" y1="160" x2="300" y2="60" stroke="var(--ref)" stroke-width="3" marker-end="url(#arf)"/>
+        <text id="refL" x="304" y="56" fill="var(--ref)" font-size="13" font-family="Helvetica,Arial">r</text>
+        <!-- transmitted ray -->
+        <line id="traR" x1="210" y1="160" x2="270" y2="290" stroke="var(--tra)" stroke-width="3" marker-end="url(#at)"/>
+        <text id="traL" x="274" y="295" fill="var(--tra)" font-size="13" font-family="Helvetica,Arial">φₜ, t</text>
+        <!-- x symbol -->
+        <g transform="translate(360,290)" id="xsg"></g>
+        <text x="338" y="295" fill="var(--inc)" font-size="14" font-family="Georgia" font-style="italic">x</text>
+        <defs>
+          <marker id="ai" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M2 1L8 5L2 9" fill="none" stroke="var(--inc)" stroke-width="1.6"/></marker>
+          <marker id="arf" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M2 1L8 5L2 9" fill="none" stroke="var(--ref)" stroke-width="1.6"/></marker>
+          <marker id="at" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M2 1L8 5L2 9" fill="none" stroke="var(--tra)" stroke-width="1.6"/></marker>
+        </defs>
+      </svg>
+      <div class="legend">
+        <span><i class="sw" style="background:var(--inc)"></i> incident</span>
+        <span><i class="sw" style="background:var(--ref)"></i> reflected</span>
+        <span><i class="sw" style="background:var(--tra)"></i> transmitted</span>
+      </div>
+      <div class="note" id="convNote" style="margin-top:12px;"></div>
+    </div>
+
+    <!-- RIGHT: solution -->
+    <div class="card">
+      <div class="tabs" id="tabs">
+        <button data-t="TE" class="on">TE wave</button>
+        <button data-t="TM">TM wave</button>
+      </div>
+      <p class="given" id="given"></p>
+      <div id="sol"></div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+(function(){
+  let xdir="in", zdir="fwd", wave="TE";
+  const $=id=>document.getElementById(id);
+
+  // physical constants for the problem
+  const Z0=377, er2=3, mr2=1;
+  const Z_soil = Z0*Math.sqrt(mr2/er2); // 217.7
+  const phi_i_deg=40;
+  // snell: sin(t)= (n1/n2) sin(i); n1=1, n2=sqrt(er2*mr2)=sqrt3
+  const n2=Math.sqrt(er2*mr2);
+  const phi_t_deg = Math.asin(Math.sin(phi_i_deg*Math.PI/180)/n2)*180/Math.PI;
+
+  function frac(n,d){return `<span class="frac"><span class="n">${n}</span><span class="d">${d}</span></span>`;}
+
+  function drawX(){
+    const r=11;
+    let s=`<circle cx="0" cy="0" r="${r}" fill="#141b22" stroke="var(--inc)" stroke-width="2"/>`;
+    if(xdir==="in"){const d=r*0.6;
+      s+=`<line x1="${-d}" y1="${-d}" x2="${d}" y2="${d}" stroke="var(--inc)" stroke-width="2"/>`;
+      s+=`<line x1="${-d}" y1="${d}" x2="${d}" y2="${-d}" stroke="var(--inc)" stroke-width="2"/>`;
+    }else{s+=`<circle cx="0" cy="0" r="2.8" fill="var(--inc)"/>`;}
+    $('xsg').innerHTML=s;
+  }
+
+  function compute(){
+    // medium order depends on z direction
+    const Z_from = (zdir==="fwd")?Z0:Z_soil;
+    const Z_to   = (zdir==="fwd")?Z_soil:Z0;
+    // angles: when reversed, incidence happens in soil; recompute transmit angle
+    let pi, pt;
+    if(zdir==="fwd"){ pi=phi_i_deg; pt=phi_t_deg; }
+    else { pi=phi_t_deg; pt=phi_i_deg; } // ray reversibility: same ray, swapped roles
+    const ci=Math.cos(pi*Math.PI/180), ct=Math.cos(pt*Math.PI/180);
+    let r,t;
+    if(wave==="TE"){
+      r=(Z_to*ci - Z_from*ct)/(Z_to*ci + Z_from*ct);
+      t=(2*Z_to*ci)/(Z_to*ci + Z_from*ct);
+    }else{
+      r=(Z_to*ct - Z_from*ci)/(Z_to*ct + Z_from*ci);
+      t=(2*Z_to*ci)/(Z_to*ct + Z_from*ci);
+    }
+    return {Z_from,Z_to,pi,pt,ci,ct,r,t};
+  }
+
+  function render(){
+    drawX();
+    const c=compute();
+
+    // update geometry labels for z direction
+    $('reg1').textContent = (zdir==="fwd")?"region I — free space (Z₁=377Ω)":"region I — soil (Z₁≈217.7Ω)";
+    $('reg2').textContent = (zdir==="fwd")?"region II — soil (Z₂≈217.7Ω)":"region II — free space (Z₂=377Ω)";
+
+    // convention note
+    if(zdir==="rev"){
+      $('convNote').className="note flip";
+      $('convNote').innerHTML="<b>z reversed:</b> incidence now starts in the soil. Z₁ and Z₂ swap, so r and t are genuinely different numbers (different physical wave).";
+    }else if(xdir==="out"){
+      $('convNote').className="note flip";
+      $('convNote').innerHTML="<b>x flipped (⊙):</b> the x-component of the field reverses its written sign in every line below — but |r|, |t| and the angles are identical. Pure relabeling.";
+    }else{
+      $('convNote').className="note";
+      $('convNote').innerHTML="Standard convention, exactly as in the exercise sheet.";
+    }
+
+    // sign that x-flip applies to x-labelled field components
+    const xs = (xdir==="out")?'<span class="hl-f">−</span>':'';
+
+    $('given').innerHTML = `given: Z₁=<b>${(zdir==="fwd"?Z0:Z_soil).toFixed(1)}Ω</b>, Z₂=<b>${(zdir==="fwd"?Z_soil:Z0).toFixed(1)}Ω</b>, φᵢ=<b>${c.pi.toFixed(1)}°</b>, φₜ=<b>${c.pt.toFixed(2)}°</b>`;
+
+    let steps="";
+
+    // Step 1 — Snell
+    steps += `<div class="step"><div class="h">Step 1 · Snell's law → transmission angle</div><div class="m">
+      ${frac('sin φ<span class="sub">i</span>','sin φ<span class="sub">t</span>')} = ${frac('n<span class="sub">2</span>','n<span class="sub">1</span>')}
+      &nbsp;⟹&nbsp; sin φ<span class="sub">t</span> = ${frac('n<span class="sub">1</span>','n<span class="sub">2</span>')} sin φ<span class="sub">i</span>
+      = ${frac('1','√3')} sin ${c.pi.toFixed(0)}° &nbsp;⟹&nbsp; φ<span class="sub">t</span> = ${c.pt.toFixed(2)}°
+    </div></div>`;
+
+    // Step 2 — impedances
+    steps += `<div class="step"><div class="h">Step 2 · wave impedances</div><div class="m">
+      Z = √(μμ<span class="sub">r</span> / εε<span class="sub">r</span>)&nbsp;:&nbsp;
+      Z<span class="sub">free</span> = 377 Ω,&nbsp;
+      Z<span class="sub">soil</span> = 377·√(1/3) = 217.7 Ω
+    </div></div>`;
+
+    // Step 3 — the field-component setup (this is where x-flip shows)
+    if(wave==="TE"){
+      steps += `<div class="step ${xdir==='out'?'flipd':''}"><div class="h">Step 3 · TE: E lies along x (the flippable axis)</div><div class="m">
+        E<span class="sub">inc</span> = ${xs}E₀ <b><span class="nhat">x</span></b> e<span class="sup">−jk<span class="sub">z</span>z</span>,&nbsp;
+        E<span class="sub">ref</span> = ${xs}r E₀ <b><span class="nhat">x</span></b> e<span class="sup">+jk<span class="sub">z</span>z</span>,&nbsp;
+        E<span class="sub">tr</span> = ${xs}t E₀ <b><span class="nhat">x</span></b> e<span class="sup">−jk<span class="sub">z2</span>z</span><br>
+        <span style="font-size:13px;color:var(--muted)">For TE the whole E-field is on <span class="nhat">x</span> — so the ⊙ flip changes every sign here, yet r and t (ratios) are unaffected.</span>
+      </div></div>`;
+    }else{
+      steps += `<div class="step ${xdir==='out'?'flipd':''}"><div class="h">Step 3 · TM: H lies along x (the flippable axis)</div><div class="m">
+        H<span class="sub">inc</span> = ${xs}H₀ <b><span class="nhat">x</span></b> e<span class="sup">−jk<span class="sub">z</span>z</span>,&nbsp;
+        E in the plane of incidence (y,z components)<br>
+        <span style="font-size:13px;color:var(--muted)">For TM it is H that sits on <span class="nhat">x</span> — the ⊙ flip changes the sign of H<span class="sub">x</span>; r and t unaffected.</span>
+      </div></div>`;
+    }
+
+    // Step 4 — BCs
+    steps += `<div class="step"><div class="h">Step 4 · boundary conditions at z=0 (tangential E and H continuous)</div><div class="m">
+      ${wave==="TE"
+        ? '1 + r = t&nbsp;&nbsp;(tangential E) &nbsp;·&nbsp; Z₁⁻¹cosφ<span class="sub">i</span>(1−r) = Z₂⁻¹cosφ<span class="sub">t</span> t&nbsp;(tangential H)'
+        : '1 + r<span class="sub">TM</span> = (cosφ<span class="sub">t</span>/cosφ<span class="sub">i</span>) t&nbsp;&nbsp;(from the sheet)'}
+    </div></div>`;
+
+    // Step 5 — result, from the exam sheet formula
+    if(wave==="TE"){
+      steps += `<div class="step res"><div class="h">Step 5 · TE coefficients (exam-sheet formula)</div><div class="m">
+        r<span class="sub">TE</span> = ${frac('Z<span class="sub">2</span>cosφ<span class="sub">i</span> − Z<span class="sub">1</span>cosφ<span class="sub">t</span>','Z<span class="sub">2</span>cosφ<span class="sub">i</span> + Z<span class="sub">1</span>cosφ<span class="sub">t</span>')}
+        &nbsp;,&nbsp;
+        t<span class="sub">TE</span> = ${frac('2Z<span class="sub">2</span>cosφ<span class="sub">i</span>','Z<span class="sub">2</span>cosφ<span class="sub">i</span> + Z<span class="sub">1</span>cosφ<span class="sub">t</span>')}
+      </div>
+      <div class="num">r<sub>TE</sub> = (${c.Z_to.toFixed(1)}·${c.ci.toFixed(3)} − ${c.Z_from.toFixed(1)}·${c.ct.toFixed(3)}) / (…) = <b>${c.r.toFixed(3)}</b></div>
+      <div class="num">t<sub>TE</sub> = (2·${c.Z_to.toFixed(1)}·${c.ci.toFixed(3)}) / (…) = <b>${c.t.toFixed(3)}</b></div>
+      </div>`;
+    }else{
+      steps += `<div class="step res"><div class="h">Step 5 · TM coefficients (exam-sheet formula)</div><div class="m">
+        r<span class="sub">TM</span> = ${frac('Z<span class="sub">2</span>cosφ<span class="sub">t</span> − Z<span class="sub">1</span>cosφ<span class="sub">i</span>','Z<span class="sub">2</span>cosφ<span class="sub">t</span> + Z<span class="sub">1</span>cosφ<span class="sub">i</span>')}
+        &nbsp;,&nbsp;
+        t<span class="sub">TM</span> = ${frac('2Z<span class="sub">2</span>cosφ<span class="sub">i</span>','Z<span class="sub">2</span>cosφ<span class="sub">t</span> + Z<span class="sub">1</span>cosφ<span class="sub">i</span>')}
+      </div>
+      <div class="num">r<sub>TM</sub> = <b>${c.r.toFixed(3)}</b> &nbsp;,&nbsp; t<sub>TM</sub> = <b>${c.t.toFixed(3)}</b></div>
+      </div>`;
+    }
+
+    $('sol').innerHTML=steps;
+  }
+
+  // wire toggles
+  document.querySelectorAll('#xTog button').forEach(b=>b.addEventListener('click',()=>{
+    document.querySelectorAll('#xTog button').forEach(x=>x.classList.remove('on'));b.classList.add('on');xdir=b.dataset.v;render();}));
+  document.querySelectorAll('#zTog button').forEach(b=>b.addEventListener('click',()=>{
+    document.querySelectorAll('#zTog button').forEach(x=>x.classList.remove('on'));b.classList.add('on');zdir=b.dataset.v;render();}));
+  document.querySelectorAll('#tabs button').forEach(b=>b.addEventListener('click',()=>{
+    document.querySelectorAll('#tabs button').forEach(x=>x.classList.remove('on'));b.classList.add('on');wave=b.dataset.t;render();}));
+
+  render();
+})();
+</script>
+</body>
+</html>

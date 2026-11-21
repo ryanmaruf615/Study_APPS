@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lecture 2 — Electromagnetic Waves</title>
+<style>
+:root{--bg:#0d1117;--bg2:#141a23;--bg3:#1b2330;--line:#263042;--ink:#e6ebf3;--ink2:#b5c0cf;--mute:#7c889a;
+  --acc:#f5c451;--acc2:#5fd0bd;--blue:#7aa2ff;--red:#ff7b86;--mono:'JetBrains Mono',Consolas,monospace}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:15.5px/1.65 Inter,"Segoe UI",system-ui,sans-serif}
+.wrap{max-width:1060px;margin:0 auto;padding:0 20px 80px}
+header.hero{padding:40px 0 22px;border-bottom:1px solid var(--line);margin-bottom:22px}
+.kick{font:500 12px/1.3 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--acc)}
+h1{font:700 clamp(28px,4.4vw,44px)/1.1 Georgia,"Times New Roman",serif;margin:12px 0 10px}
+.lede{color:var(--ink2);max-width:820px;margin:0}
+.rule{margin-top:16px;padding:10px 14px;border:1px solid #4a3d18;background:#1f1a0c;border-left:4px solid var(--acc);border-radius:10px;color:#f1dfae;font-size:14px}
+nav.toc{position:sticky;top:0;z-index:5;background:rgba(13,17,23,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);margin:0 -20px 18px;padding:8px 20px;display:flex;gap:6px 14px;flex-wrap:wrap;align-items:center;font:12.5px/1.4 var(--mono)}
+nav.toc a{color:var(--ink2);text-decoration:none}nav.toc a:hover{color:var(--acc)}
+nav.toc button{margin-left:auto;background:var(--bg3);border:1px solid var(--line);color:var(--ink);border-radius:8px;padding:5px 10px;font:12px var(--mono);cursor:pointer}
+nav.toc button:hover{border-color:var(--acc)}
+h2.sec{font:700 22px/1.25 Georgia,serif;margin:34px 0 12px;padding-top:6px;color:var(--acc);scroll-margin-top:60px}
+.sl{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:14px 18px 12px;margin:0 0 12px;scroll-margin-top:60px}
+.sl.ex{border-color:#2f5f56;background:#11201e}
+.sl.ex .sl-n{background:var(--acc2);color:#0d1117}
+.sl-h{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.sl-n{flex:none;font:700 12px/1 var(--mono);background:var(--acc);color:#1b1503;border-radius:6px;padding:5px 7px}
+.sl-h h3{margin:0;font-size:16.5px;font-weight:650;flex:1;min-width:200px}
+.sl-tag{font:600 11px/1 var(--mono);color:var(--acc2);border:1px solid #2f5f56;border-radius:999px;padding:4px 8px;text-transform:uppercase;letter-spacing:.06em}
+.sl-btn{flex:none;background:none;border:1px solid var(--line);color:var(--ink2);border-radius:8px;padding:4px 9px;font:12px var(--mono);cursor:pointer}
+.sl-btn:hover{color:var(--ink);border-color:var(--ink2)}
+.sl p{margin:8px 0 0;color:var(--ink2)}
+.sl ul{margin:8px 0 0;padding-left:20px;color:var(--ink2)}
+.sl li{margin:3px 0}
+.sl b,.sl strong{color:var(--ink)}
+.eq{white-space:pre-wrap;margin:9px 0 0;padding:9px 13px;background:var(--bg3);border:1px solid var(--line);border-left:3px solid var(--acc);border-radius:9px;font:14.5px/1.85 var(--mono);color:#f2f5fa;overflow-x:auto}
+.eq.key{border-left-color:var(--acc2);box-shadow:inset 0 0 0 1px #24423d}
+.eq .c{color:var(--mute);font-size:12.5px}
+.note{margin:9px 0 0;padding:8px 12px;border-radius:9px;background:#13202f;border:1px solid #23395a;color:#c9dbf5;font-size:14px}
+.warn{margin:9px 0 0;padding:8px 12px;border-radius:9px;background:#2a1418;border:1px solid #5a2630;color:#ffd0d5;font-size:14px}
+table.t{border-collapse:collapse;margin:9px 0 0;font-size:14px;min-width:260px}
+table.t th,table.t td{border:1px solid var(--line);padding:5px 10px;text-align:left}
+table.t th{background:var(--bg3);color:var(--ink);font-weight:600}
+table.t td{color:var(--ink2)}
+.tw{overflow-x:auto}
+.shot{display:none;margin:12px 0 4px}
+.shot.on{display:block}
+.shot img{display:block;width:100%;max-width:820px;border-radius:8px;border:1px solid var(--line);background:#fff}
+.shot .cap{font:11.5px var(--mono);color:var(--mute);margin-top:4px}
+.figs{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0 4px}
+.figs figure{margin:0;flex:0 1 auto;max-width:100%;background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden;cursor:zoom-in}
+.sl p a,.sl li a,.sl .note a{color:var(--acc2)}
+.figs img{display:block;width:100%;height:auto;max-height:520px;object-fit:contain;background:#fff}
+.figs figcaption{background:var(--bg3);color:var(--ink2);font:12.5px/1.45 Inter,"Segoe UI",system-ui,sans-serif;padding:6px 10px;border-top:1px solid var(--line)}
+.figs figcaption b{color:var(--acc);font:700 11px var(--mono);margin-right:6px}
+#figzoom{position:fixed;inset:0;z-index:80;background:rgba(5,8,12,.88);display:none;align-items:center;justify-content:center;padding:24px;cursor:zoom-out}
+#figzoom.on{display:flex}
+#figzoom figure{margin:0;max-width:min(1400px,96vw)}
+#figzoom img{display:block;max-width:100%;max-height:84vh;background:#fff;border-radius:10px}
+#figzoom figcaption{color:#d6dee9;font-size:14px;margin-top:8px;text-align:center}
+body.no-figs .figs{display:none}
+.use{margin-top:30px;background:#101a28;border:1px solid #2b4366;border-radius:14px;padding:16px 20px}
+.use h2{margin:0 0 8px;font:700 20px Georgia,serif;color:var(--blue)}
+.use li{margin:5px 0;color:var(--ink2)}
+.use a{color:var(--acc2)}
+sub,sup{font-size:.72em;line-height:0}
+.vec{text-decoration:none;position:relative}
+footer{margin-top:40px;color:var(--mute);font:12px var(--mono);border-top:1px solid var(--line);padding-top:14px}
+@media print{nav.toc,.sl-btn,#figzoom{display:none}.sl{break-inside:avoid}.figs img{max-height:none}}
+</style>
+<!-- LEARN-CSS:BEGIN -->
+<style>
+.easy{margin:12px 0 2px;padding:12px 16px 13px;border-radius:10px;background:#11221e;border:1px solid #275a50;color:#d3efe8;font-size:14.5px;line-height:1.6}
+.easy p{margin:7px 0 0}
+.easy-ex{margin:10px 0 0;padding:9px 12px 10px;border-radius:9px;background:#1b1a10;border:1px solid #5a4d1c;color:#f1e6c2}
+.easy-ex .exl{display:inline-block;font:700 10.5px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:#1b1503;background:#e0b23a;border-radius:5px;padding:4px 6px}
+.easy-ex p{margin:6px 0 0}
+.easy .lbl{display:inline-block;margin-right:7px;font:700 10.5px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:#0d1117;background:var(--acc2);border-radius:5px;padding:4px 6px;vertical-align:1px}
+.term{border-bottom:1px dotted var(--acc2);cursor:help}
+.term:hover,.term:focus{color:#fff;background:rgba(95,208,189,.14);outline:none;border-radius:3px}
+#termtip{position:fixed;z-index:60;max-width:min(360px,calc(100vw - 24px));background:#1b2330;border:1px solid #3a4b66;border-radius:11px;padding:10px 13px;font-size:13.5px;line-height:1.5;color:#e6ebf3;box-shadow:0 10px 30px rgba(0,0,0,.45);display:none}
+#termtip b{color:var(--acc2);display:block;margin-bottom:3px;font-size:14px}
+#termtip a{color:var(--acc);font:12px var(--mono);text-decoration:none}
+.terms-panel{margin:6px 0 18px;background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:2px 16px}
+.terms-panel summary{cursor:pointer;padding:10px 0;font-weight:650;color:var(--acc2)}
+.terms-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px;padding:2px 0 14px}
+.terms-grid div{background:var(--bg3);border:1px solid var(--line);border-radius:10px;padding:8px 11px;font-size:13.5px;color:var(--ink2);line-height:1.5}
+.terms-grid div b{display:block;color:var(--ink);font-size:14px;margin-bottom:2px}
+.terms-grid div a{color:var(--acc);font:11.5px var(--mono);text-decoration:none}
+.learn-tg{display:inline-flex;align-items:center;gap:5px;color:var(--ink2);cursor:pointer;font:12px var(--mono)}
+.viz{background:#0f1622;border:1px solid #2b4366;border-radius:14px;padding:12px 14px;margin:-4px 0 14px}
+.viz-h{display:flex;align-items:center;gap:8px;color:var(--blue);font-size:15px}
+.viz-ic{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:6px;background:var(--blue);color:#0d1117;font-size:11px}
+.viz-c{display:flex;flex-wrap:wrap;gap:6px 18px;margin:10px 0 8px}
+.viz-c label{display:flex;align-items:center;gap:8px;font:12.5px var(--mono);color:var(--ink2)}
+.viz-c input[type=range]{width:150px;accent-color:var(--acc2)}
+.viz-c select{background:var(--bg3);color:var(--ink);border:1px solid var(--line);border-radius:7px;padding:4px 6px;font:12.5px var(--mono)}
+.viz-c b{color:var(--acc);min-width:64px;font-weight:600}
+.viz canvas{display:block;border-radius:10px;max-width:100%}
+.viz-eq{margin-top:10px;padding:9px 12px 10px;border-radius:10px;background:#0b1220;border:1px solid #23314a;font:13px/1.5 var(--mono)}
+.viz-eq .eqt{font:700 11.5px var(--mono);color:var(--acc);text-transform:uppercase;letter-spacing:.05em;margin-bottom:4px}
+.viz-eq .eqt span{text-transform:none;letter-spacing:0;font-weight:400;color:#e0b23a}
+.viz-eq .er{display:grid;grid-template-columns:minmax(170px,38%) 1fr;gap:12px;padding:4px 7px;border-radius:7px;transition:background .5s}
+.viz-eq .er+.er{border-top:1px dashed #1e2a3e}
+.viz-eq .er.chg{background:rgba(245,196,81,.17)}
+.viz-eq .el{color:#9fb0c8}
+.viz-eq .ev{color:#e8eef7}
+.viz-eq .ev b{color:#f5c451}
+.viz-why{margin-top:8px;padding:9px 12px;border-left:3px solid var(--acc2);background:rgba(95,208,189,.07);border-radius:7px;font-size:14px;line-height:1.55;color:#d6efe9}
+@media (max-width:700px){.viz-eq .er{grid-template-columns:1fr;gap:2px}}
+.viz-o{margin-top:8px;font-size:14px;color:#d6dee9}
+.viz-o b{color:var(--acc)}
+.viz-n{margin-top:5px;font-size:12.5px;color:var(--mute)}
+.worked{margin:10px 0 2px;border:1px solid #4a3d18;background:#1c180c;border-radius:10px;padding:2px 13px}
+.worked summary{cursor:pointer;padding:8px 0;color:#f1dfae;font-size:14.5px}
+.worked summary i{color:var(--mute);font-style:normal;font-size:12.5px}
+.worked .lbl{display:inline-block;margin-right:7px;font:700 10.5px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:#1b1503;background:var(--acc);border-radius:5px;padding:4px 6px;vertical-align:1px}
+.worked .wq{margin:2px 0 8px;color:var(--ink2);font-size:14px}
+.worked ol{margin:0 0 6px;padding-left:24px}
+.worked li{margin:0 0 8px;color:var(--mute)}
+.worked .wm{font:14px/1.7 var(--mono);color:#f2f5fa;background:var(--bg3);border-left:3px solid var(--acc);border-radius:7px;padding:4px 10px;overflow-x:auto;white-space:pre-wrap}
+.worked .ww{font-size:13.5px;color:var(--ink2);margin:3px 0 0 2px}
+.worked .wr{margin:4px 0 10px;padding:8px 11px;border-radius:8px;background:#11221e;border:1px solid #275a50;color:#d3efe8;font-size:14px}
+.ex-list{margin:0;padding:0 0 12px 22px;color:var(--ink2);font-size:14px}
+.ex-list li{margin:4px 0}.ex-list a{color:var(--acc);font:12.5px var(--mono);text-decoration:none;margin-right:6px}
+.bookbox{margin:10px 0 2px;border:1px solid #23415f;background:#0d1826;border-radius:10px;padding:2px 13px}
+.bookbox summary{cursor:pointer;padding:8px 0;color:#cfe2ff;font-size:14.5px}
+.bookbox summary i{color:var(--mute);font-style:normal;font-size:12.5px}
+.bookbox .lbl{display:inline-block;margin-right:7px;font:700 10.5px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:#06121f;background:#7aa2ff;border-radius:5px;padding:4px 6px;vertical-align:1px}
+.bookbox ul{margin:0 0 6px;padding-left:20px}
+.bookbox li{margin:5px 0;color:var(--ink2);font-size:14px}
+.bookbox a{color:#9cc0ff;text-decoration:none;font:13px var(--mono)}
+.bookbox a:hover{text-decoration:underline}
+.bookbox .bkn{display:inline-block;min-width:30px;margin-right:6px;font:700 10.5px var(--mono);color:#0b1220;background:#5fd0bd;border-radius:4px;padding:2px 4px;text-align:center}
+.bookbox .bkt{color:var(--ink2)}
+.bookbox .bkx{color:#f3c56b}
+.bookbox .bkh{margin:0 0 8px;font-size:12.5px;color:var(--mute)}
+body.no-easy .easy,body.no-viz .viz,body.no-books .bookbox{display:none}
+@media print{.viz,#termtip{display:none!important}}
+</style>
+<!-- LEARN-CSS:END -->
+<!-- NOTATION-CSS:BEGIN -->
+<style>
+.nvec,.nhat{position:relative;display:inline-block;line-height:1;padding-top:.34em;margin-top:-.2em;font-style:inherit}
+.nvec::after,.nhat::after{content:"";position:absolute;top:.02em;background:currentColor;pointer-events:none}
+.nvec::after{left:-.04em;right:-.12em;height:.36em;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 8'%3E%3Cpath d='M1 4H17M13 1L18 4L13 7' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat center/100% 100%;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 8'%3E%3Cpath d='M1 4H17M13 1L18 4L13 7' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat center/100% 100%}
+.nhat::after{left:12%;right:12%;height:.28em;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M1 5L5 1L9 5' fill='none' stroke='black' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat center/100% 100%;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M1 5L5 1L9 5' fill='none' stroke='black' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat center/100% 100%}
+.nul{text-decoration:underline;text-underline-offset:.16em;text-decoration-thickness:.07em}
+</style>
+<!-- NOTATION-CSS:END -->
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+  <div class="kick">Professor’s slides · Deck 2 · Part 2 Plane Waves · 32 slides · WS 2026/27</div>
+  <h1>Lecture 2 — Electromagnetic Waves</h1>
+  <p class="lede">From Maxwell’s equations to the wave equation, plane (TEM) waves, the Poynting vector and its magnitude, the wave parameters Z, n, λ, v, k, α, β, polarization with the Jones vector, and waves in lossy media with the skin depth. Every figure of the slides is shown inside its card.</p>
+  <div class="rule"><b>Exam rule:</b> only these equations. Underlined symbols on the slides (<span class="nul">E</span>, <span class="nul">H</span>, <span class="nul">k</span>, <span class="nul">ε</span>) are complex quantities — written here as plain letters inside phasor equations.</div>
+</header>
+<nav class="toc"><a href="#weq">1 · Wave equation</a><a href="#tem">2 · TEM wave &amp; Poynting</a><a href="#par">3 · Wave parameters</a><a href="#pol">4 · Polarization</a><a href="#media">5 · Lossy media</a><a href="#use">Used in exercises</a><button type="button" id="allslides">Show all original slides</button></nav>
+
+<h2 class="sec" id="weq">1 · The wave equation</h2>
+
+<section class="sl" data-s="2.1"><div class="sl-h"><span class="sl-n">2.1</span><h3>Electromagnetic waves</h3></div><p>Section title.</p></section>
+
+<section class="sl" data-s="2.2"><div class="sl-h"><span class="sl-n">2.2</span><h3>EM waves in vacuum / free space</h3></div>
+<p>No charges and sources (J = 0, ρ = 0, ε<sub>r</sub> = 1, μ<sub>r</sub> = 1); linear, homogeneous and isotropic (LHI) medium. Maxwell’s equations simplify to:</p>
+<div class="eq key">Gauß (electric):  div <span class="nvec">E</span>(<span class="nvec">r</span>,t) = 0         Gauß (magnetic):  div <span class="nvec">H</span>(<span class="nvec">r</span>,t) = 0<br>Faraday:  curl <span class="nvec">E</span>(<span class="nvec">r</span>,t) = −μ<sub>0</sub> ∂<span class="nvec">H</span>(<span class="nvec">r</span>,t)/∂t         Ampère:  curl <span class="nvec">H</span>(<span class="nvec">r</span>,t) = ε<sub>0</sub> ∂<span class="nvec">E</span>(<span class="nvec">r</span>,t)/∂t</div></section>
+
+<section class="sl" data-s="2.3"><div class="sl-h"><span class="sl-n">2.3</span><h3>The wave equation</h3></div>
+<p>From Ampère’s and Faraday’s law we find the “wave equation” for the electric and magnetic field — a special case of the Helmholtz equation.</p>
+<div class="eq key">Δ<span class="nvec">E</span>(<span class="nvec">r</span>,t) = μ<sub>0</sub>ε<sub>0</sub> ∂²<span class="nvec">E</span>(<span class="nvec">r</span>,t)/∂t²<br>Δ<span class="nvec">H</span>(<span class="nvec">r</span>,t) = μ<sub>0</sub>ε<sub>0</sub> ∂²<span class="nvec">H</span>(<span class="nvec">r</span>,t)/∂t²</div>
+<p>Left side: spatial change. Right side: temporal change.</p></section>
+
+<section class="sl" data-s="2.4"><div class="sl-h"><span class="sl-n">2.4</span><h3>Sinusoidal time dependence (phasors)</h3></div>
+<p>For further analysis we consider a sinusoidal time dependence only (∂/∂t → jω). Maxwell’s equations become:</p>
+<div class="eq key">div E(<span class="nvec">r</span>) = 0         div H(<span class="nvec">r</span>) = 0<br>curl E(<span class="nvec">r</span>) = −jωμ<sub>0</sub>H(<span class="nvec">r</span>)         curl H(<span class="nvec">r</span>) = jωε<sub>0</sub>E(<span class="nvec">r</span>)</div>
+<div class="note">Note on the slide: “the electric and the magnetic field are complex quantities now!” — this is the form used in every exercise (e.g. Faraday H = −(1/jωμ)·curl E in New Exercise 3.2).</div></section>
+
+<section class="sl" data-s="2.5"><div class="sl-h"><span class="sl-n">2.5</span><h3>Three decoupled equations</h3></div>
+<div class="eq">arbitrary time dependence:  Δ<span class="nvec">E</span>(<span class="nvec">r</span>,t) − μ<sub>0</sub>ε<sub>0</sub> ∂²<span class="nvec">E</span>(<span class="nvec">r</span>,t)/∂t² = 0<br>sinusoidal time dependence:  ΔE(<span class="nvec">r</span>) + ω²μ<sub>0</sub>ε<sub>0</sub>E(<span class="nvec">r</span>) = 0</div>
+<div class="eq key">ΔE<sub>x</sub>(<span class="nvec">r</span>) + k²E<sub>x</sub>(<span class="nvec">r</span>) = 0     ΔE<sub>y</sub>(<span class="nvec">r</span>) + k²E<sub>y</sub>(<span class="nvec">r</span>) = 0     ΔE<sub>z</sub>(<span class="nvec">r</span>) + k²E<sub>z</sub>(<span class="nvec">r</span>) = 0      k² = ω²μ<sub>0</sub>ε<sub>0</sub></div></section>
+
+<section class="sl" data-s="2.6"><div class="sl-h"><span class="sl-n">2.6</span><h3>Solution: forward and backward wave</h3></div>
+<div class="eq">E<sub>x</sub>(<span class="nvec">r</span>) = E<sub>x1</sub> e<sup>−j<span class="nvec">k</span>•<span class="nvec">r</span></sup> (forward wave) + E<sub>x2</sub> e<sup>+j<span class="nvec">k</span>•<span class="nvec">r</span></sup> (backward wave)</div>
+<p><span class="nvec">k</span> = wave vector (defines the direction of propagation), <span class="nvec">r</span> = vector pointing to an arbitrary point in space. The forward wave as a single vector:</p>
+<div class="eq key">E(<span class="nvec">r</span>) = E<sub>0</sub> e<sup>−j(<span class="nvec">k</span>•<span class="nvec">r</span>)</sup>      E<sub>0</sub> = (E<sub>x0</sub>, E<sub>y0</sub>, E<sub>z0</sub>)      <span class="nvec">k</span> = (k<sub>x</sub>, k<sub>y</sub>, k<sub>z</sub>)</div>
+<p>This is why a wave going in +z is written e<sup>−jkz</sup> and the reflected wave (−z) e<sup>+jkz</sup>.</p></section>
+
+<section class="sl" data-s="2.7"><div class="sl-h"><span class="sl-n">2.7</span><h3>Conditions from Maxwell’s equations</h3></div>
+<p>The solution must fulfil all Maxwell equations at all times and points. With div E = 0, div H = 0 and E(<span class="nvec">r</span>) = E<sub>0</sub>e<sup>−j(k<sub>x</sub>x + k<sub>y</sub>y + k<sub>z</sub>z)</sup> it follows:</p>
+<div class="eq key">k<sub>x</sub>² + k<sub>y</sub>² + k<sub>z</sub>² = k²   <span class="c">(separation condition)</span><br>E<sub>0</sub> • <span class="nvec">k</span> = 0   <span class="c">E-field ⊥ direction of propagation</span><br>H<sub>0</sub> • <span class="nvec">k</span> = 0   <span class="c">H-field ⊥ direction of propagation</span></div>
+<p>The separation condition is the same relation used later for waveguides (k<sub>x</sub>² + k<sub>z</sub>² = k², Lecture 4).</p></section>
+
+<section class="sl" data-s="2.8"><div class="sl-h"><span class="sl-n">2.8</span><h3>E and H are orthogonal — TEM wave</h3></div>
+<div class="eq key">curl E(<span class="nvec">r</span>) = −jωμ<sub>0</sub>H(<span class="nvec">r</span>)      ∇ × E(<span class="nvec">r</span>) = −jωμ<sub>0</sub>H(<span class="nvec">r</span>)</div>
+<p>The cross product of two vectors is always orthogonal to both vectors ⇒ E ⊥ H. Hence an EM wave in free space has E ⊥ H and both ⊥ the direction of propagation ⇒ <b>plane or transverse electromagnetic (TEM) wave</b>.</p></section>
+
+<h2 class="sec" id="tem">2 · TEM wave and the Poynting vector</h2>
+
+<section class="sl" data-s="2.9"><div class="sl-h"><span class="sl-n">2.9</span><h3>Classification of EM waves: TEM</h3></div>
+<p>Transverse electromagnetic waves: <b>no field component in the direction of propagation (E<sub>z</sub>, H<sub>z</sub> = 0)</b>. Most textbooks draw E along x and H along y — but E and H may have both x- and y-components.</p></section>
+
+<section class="sl" data-s="2.10"><div class="sl-h"><span class="sl-n">2.10</span><h3>TEM wave</h3></div>
+<p>3-dimensional, infinite extent in all directions: planes of constant phase, each carrying the same E arrows.</p></section>
+
+<section class="sl" data-s="2.11"><div class="sl-h"><span class="sl-n">2.11</span><h3>Power flow: Poynting vector</h3></div>
+<p>The Poynting vector <span class="nvec">S</span> describes the energy flux density (the rate of energy transfer through a surface).</p>
+<div class="eq key"><span class="nvec">S</span>(r,t) = <span class="nvec">E</span>(r,t) × <span class="nvec">H</span>(r,t)   <span class="c">unit J/(s·m²) = W/m²</span><br>time-harmonic (complex) Poynting vector:  S(r) = ½ [E(r) × H*(r)]</div>
+<p>For a TEM wave in free space <span class="nvec">S</span> points along <span class="nvec">k</span>, the direction of propagation — use it to check the sign of H (E × H must point in the direction of travel).</p></section>
+
+<section class="sl" data-s="2.12"><div class="sl-h"><span class="sl-n">2.12</span><h3>Poynting vector: magnitude</h3></div>
+<p>Magnitude of the Poynting vector for an EM wave in vacuum, propagating in z-direction:</p>
+<div class="eq">E(z) = E<sub>0</sub>e<sup>−jk<sub>z</sub>z</sup> <span class="nvec">e</span><sub>x</sub>        H(z) = H<sub>0</sub>e<sup>−jk<sub>z</sub>z</sup> <span class="nvec">e</span><sub>y</sub><br>S = ½ [E<sub>0</sub>e<sup>−jk<sub>z</sub>z</sup> <span class="nvec">e</span><sub>x</sub> × H<sub>0</sub>e<sup>+jk<sub>z</sub>z</sup> <span class="nvec">e</span><sub>y</sub>] = ½ [E<sub>0</sub>e<sup>−jk<sub>z</sub>z</sup> H<sub>0</sub>e<sup>+jk<sub>z</sub>z</sup> <span class="nvec">e</span><sub>z</sub>]</div>
+<div class="eq key">|S| = ½ · |E<sub>0</sub>|² / Z<sub>0</sub></div>
+<p>The magnitude of the Poynting vector corresponds to the power density of an EM wave. (H<sub>0</sub> = E<sub>0</sub>/Z<sub>0</sub> from slide 2.15.)</p></section>
+
+<h2 class="sec" id="par">3 · Wave parameters</h2>
+
+<section class="sl" data-s="2.13"><div class="sl-h"><span class="sl-n">2.13</span><h3>Wave parameters — the list</h3></div>
+<p>Impedance Z · refractive index n · wavelength λ · velocity v · wave number k · attenuation constant α · phase constant β.</p></section>
+
+<section class="sl" data-s="2.14"><div class="sl-h"><span class="sl-n">2.14</span><h3>Wave parameters: TEM wave in free space</h3></div>
+<div class="eq key">|<span class="nvec">k</span>| = k = ω√(μ<sub>0</sub>ε<sub>0</sub>)   <span class="c">wave number</span>        k = 2π/λ<br>v<sub>p</sub> = ω/k = λf   <span class="c">phase velocity</span></div>
+<p><span class="nvec">k</span> = wave vector, defines the direction of propagation. The wavelength λ is the spatial distance between two neighbouring planes of equal phase at a fixed time; these planes travel with the phase velocity.</p></section>
+
+<section class="sl" data-s="2.15"><div class="sl-h"><span class="sl-n">2.15</span><h3>Wave parameters: impedance</h3></div>
+<p>The impedance Z of a wave is the ratio of the magnitudes of <span class="nvec">E</span> and <span class="nvec">H</span>. Applying Maxwell’s equations:</p>
+<div class="eq key">Z = E/H        Z = √(μ/ε) = √(μ<sub>0</sub>μ<sub>r</sub> / (ε<sub>0</sub>ε<sub>r</sub>))        Z<sub>0</sub> = √(μ<sub>0</sub>/ε<sub>0</sub>) = 376,73 Ω   <span class="c">vacuum impedance</span></div></section>
+
+<section class="sl ex" data-s="2.16"><div class="sl-h"><span class="sl-n">2.16</span><h3>Wave parameters: (phase) velocity — the speed of light</h3><span class="sl-tag">Example</span></div>
+<p>Compare the EM wave equation Δ<span class="nvec">E</span> = μ<sub>0</sub>ε<sub>0</sub> ∂²<span class="nvec">E</span>/∂t² with the general wave equation ΔΥ = (1/v²)·∂²Υ/∂t² (v = speed of the wave):</p>
+<div class="eq key">v = 1/√(μ<sub>0</sub>ε<sub>0</sub>)</div>
+<div class="eq">μ<sub>0</sub> = 1,2566·10<sup>−6</sup> N/A²,  ε<sub>0</sub> = 8,8541·10<sup>−12</sup> As/Vm  ⇒  v<sub>0</sub> = 299 798 365 m/s  <span class="c">(as printed; ≈ 3·10<sup>8</sup> m/s)</span></div>
+<p>“Surprise: EM waves propagate with the speed of light in vacuum.”</p></section>
+
+<section class="sl" data-s="2.17"><div class="sl-h"><span class="sl-n">2.17</span><h3>Wave parameters: refractive index n</h3></div>
+<p>Lossless, linear material:</p>
+<div class="eq key">v = 1/√(με) = 1/√(μ<sub>0</sub>μ<sub>r</sub>ε<sub>0</sub>ε<sub>r</sub>) = (1/√(μ<sub>0</sub>ε<sub>0</sub>))·(1/n)<br>n = √(μ<sub>r</sub>ε<sub>r</sub>)        v = v<sub>0</sub>/n        λ<sub>1</sub> = λ<sub>0</sub>/n<sub>1</sub>,  λ<sub>2</sub> = λ<sub>0</sub>/n<sub>2</sub></div>
+<div class="warn">“Note: the frequency does never change in a linear material!” — only λ and v change at an interface (figure: shorter waves in n<sub>2</sub> &gt; n<sub>1</sub>).</div></section>
+
+<h2 class="sec" id="pol">4 · Polarization</h2>
+
+<section class="sl" data-s="2.18"><div class="sl-h"><span class="sl-n">2.18</span><h3>Polarization and the Jones vector</h3></div>
+<p>Polarization describes the direction of the time-varying electric field (the plane in which the E-field is oscillating). A TEM wave travelling in +z can be decomposed at all times and for every point into an x- and a y-component:</p>
+<div class="eq key">E(z,t) = E<sub>0</sub> e<sup>−jkz</sup> e<sup>−jωt</sup> = E<sub>0</sub> (<span class="nvec">e</span><sub>x</sub>, <span class="nvec">e</span><sub>y</sub>)<sup>T</sup> e<sup>−jkz</sup> e<sup>−jωt</sup>      <span class="c">(<span class="nvec">e</span><sub>x</sub>, <span class="nvec">e</span><sub>y</sub>) = Jones vector</span></div></section>
+
+<section class="sl" data-s="2.19"><div class="sl-h"><span class="sl-n">2.19</span><h3>Linear polarization</h3></div>
+<div class="eq">x-polarized (oscillation in xz-plane):  E(z,t) = E<sub>0</sub> (1, 0)<sup>T</sup> e<sup>−jkz</sup>e<sup>−jωt</sup><br>y-polarized (oscillation in yz-plane):  E(z,t) = E<sub>0</sub> (0, 1)<sup>T</sup> e<sup>−jkz</sup>e<sup>−jωt</sup><br>tilted by φ:  E(z,t) = E<sub>0</sub> (cos φ, sin φ)<sup>T</sup> e<sup>−jkz</sup>e<sup>−jωt</sup></div></section>
+
+<section class="sl" data-s="2.20"><div class="sl-h"><span class="sl-n">2.20</span><h3>Circular polarization</h3></div>
+<div class="eq key">Righthand circular (clockwise rotation):  E(z,t) = E<sub>0</sub> (1/√2) (1, −j)<sup>T</sup> e<sup>−jkz</sup>e<sup>−jωt</sup><br>Lefthand circular (counterclockwise rotation):  E(z,t) = E<sub>0</sub> (1/√2) (1, j)<sup>T</sup> e<sup>−jkz</sup>e<sup>−jωt</sup></div>
+<div class="note">Name the polarization from the Jones vector exactly like here: (1, j) ⇒ left-hand circular. The slide writes the time factor e<sup>−jωt</sup>; the exercises use e<sup>+jωt</sup> (slide 2.30), so in a real-valued field the sense of “clockwise” reverses — always go by the Jones vector. New Exercise 3.3 / 3.4 use exactly these two Jones vectors.</div></section>
+
+<section class="sl" data-s="2.21"><div class="sl-h"><span class="sl-n">2.21</span><h3>Elliptical polarization</h3></div>
+<p>The most general case of polarization; linear and circular polarization are special cases of elliptical polarization.</p>
+<div class="eq">E(z,t) = (E<sub>x</sub>, E<sub>y</sub>)<sup>T</sup> ∘ (1, −j)<sup>T</sup> e<sup>−jkz</sup>e<sup>−jωt</sup>      E<sub>x</sub> ≠ E<sub>y</sub></div></section>
+
+<h2 class="sec" id="media">5 · Waves in lossy media</h2>
+
+<section class="sl" data-s="2.22"><div class="sl-h"><span class="sl-n">2.22</span><h3>Waves in lossy media</h3></div><p>Section title.</p></section>
+
+<section class="sl" data-s="2.23"><div class="sl-h"><span class="sl-n">2.23</span><h3>Lossy media — complex permittivity (back to Ampère’s law)</h3></div>
+<div class="eq key">curl H(<span class="nvec">r</span>) = J(<span class="nvec">r</span>) + jωεE(<span class="nvec">r</span>) = σE(<span class="nvec">r</span>) + jωεE(<span class="nvec">r</span>) = jω<span class="nul">ε</span>E(<span class="nvec">r</span>)       <span class="nul">ε</span> = ε + σ/(jω) = ε<sub>0</sub>ε<sub>r</sub> + σ/(jω)</div>
+<p>The electric properties of a material can be described by a complex permittivity <span class="nul">ε</span>, or by a real permittivity ε and a real conductivity σ. <b>Both quantities depend on frequency / wavelength!</b></p></section>
+
+<section class="sl ex" data-s="2.24"><div class="sl-h"><span class="sl-n">2.24</span><h3>Lossy media — measured materials at 60 GHz</h3><span class="sl-tag">Example</span></div>
+<p>Table of ε′, ε″ and σ at 60 GHz for building materials (brick, concrete, wood, plasterboard, glass, …) — Pinhasi, Yahalom, Petnev, IEEE COMCAS 2008. Example: concrete (one year) ε′ = 6.4954, ε″ = 0.4284.</p>
+<div class="warn">On the slide: “Don’t use the term ‘dielectric constant’!” — the permittivity is not constant, it depends on frequency.</div></section>
+
+<section class="sl ex" data-s="2.25"><div class="sl-h"><span class="sl-n">2.25</span><h3>Permittivity of α-lactose monohydrate</h3><span class="sl-tag">Example</span></div>
+<p>Measured ε<sub>1</sub> (real) and ε<sub>2</sub> (imaginary) from 0 to 1.8 THz (Roggenbuck et al., New J. Phys. 12, 2010): sharp absorption resonances at ≈ 0.53 THz and ≈ 1.37 THz, where ε<sub>2</sub> peaks and ε<sub>1</sub> jumps.</p></section>
+
+<section class="sl" data-s="2.26"><div class="sl-h"><span class="sl-n">2.26</span><h3>Complex permeability — but μ ≈ μ<sub>0</sub></h3></div>
+<div class="eq"><span class="nul">μ</span> = μ′ + jμ″</div>
+<p>Almost all materials used for microwave and optical transmission systems are dielectrics (e.g. SiO<sub>2</sub>) or non-magnetic metals (gold, copper, aluminium, silver); their permeability is close to the vacuum permeability.</p>
+<div class="eq key"><span class="nul">μ</span> ≈ μ<sub>0</sub>   <span class="c">“we consider μ ≈ μ<sub>0</sub> for this lecture”</span></div></section>
+
+<section class="sl" data-s="2.27"><div class="sl-h"><span class="sl-n">2.27</span><h3>Complex wave number: attenuation α and phase β</h3></div>
+<div class="eq"><span class="nul">k</span> = k′ − jk″:   E(z) = E<sub>0</sub>e<sup>−j<span class="nul">k</span>z</sup> = E<sub>0</sub>e<sup>−j(k′ − jk″)z</sup> = E<sub>0</sub>e<sup>−k″z</sup>e<sup>−jk′z</sup></div>
+<p>Written with the attenuation constant α and the phase constant β (β = k for a TEM wave):</p>
+<div class="eq key">E(z) = E<sub>0</sub> e<sup>−αz</sup> e<sup>−jβz</sup>        <span class="nul">k</span> = β − jα</div>
+<p>The same rule gives the decay of a waveguide mode below cut-off: an imaginary k<sub>z</sub> = −jα (slides 4.19, 5.17) means E ∝ e<sup>−αz</sup> — used in New Exercise 5.2.</p></section>
+
+<section class="sl" data-s="2.28"><div class="sl-h"><span class="sl-n">2.28</span><h3>α and β for a lossy material (general formulas)</h3></div>
+<div class="eq key">α = ω √(με/2) · √( √(1 + (σ/ωε)²) − 1 )   <span class="c">loss information</span><br>β = ω √(με/2) · √( √(1 + (σ/ωε)²) + 1 )   <span class="c">phase information</span></div>
+<p>Valid for <b>every</b> material.</p></section>
+
+<section class="sl" data-s="2.29"><div class="sl-h"><span class="sl-n">2.29</span><h3>Three limiting cases</h3></div>
+<div class="tw"><table class="t"><tr><th>Case</th><th>Condition</th><th>α</th><th>β</th><th>Meaning</th></tr>
+<tr><td>Lossless dielectric</td><td>σ = 0</td><td>0</td><td>ω√(με)</td><td>no attenuation; good approximation for dielectrics</td></tr>
+<tr><td>Good conductor</td><td>σ ≫ ωε</td><td>≈ √(ωμσ/2)</td><td>≈ √(ωμσ/2)</td><td>strong attenuation</td></tr>
+<tr><td>Perfect conductor</td><td>σ = ∞</td><td>∞</td><td>∞</td><td>not physical; good approximation for conductors</td></tr></table></div>
+<div class="warn">These are the only shortcuts on the slides. If σ is not ≫ ωε, use the general formula of slide 2.28 — there is no separate “low-loss” formula in this course.</div></section>
+
+<section class="sl" data-s="2.30"><div class="sl-h"><span class="sl-n">2.30</span><h3>Waves in lossy media — physical picture of α and β</h3></div>
+<p>The field oscillates with e<sup>−jβz</sup> (period λ, β = 2π/λ) inside a decaying envelope e<sup>−αz</sup>; at z = 1/α the amplitude has dropped to E<sub>0</sub>/e. Thus a time-harmonic TEM wave at every point z and for any time t can be written as:</p>
+<div class="eq key">E(z,t) = E<sub>0</sub> e<sup>−αz</sup> e<sup>−jβz</sup> e<sup>jωt</sup>        β = 2π/λ</div></section>
+
+<section class="sl" data-s="2.31"><div class="sl-h"><span class="sl-n">2.31</span><h3>Waves in lossy media — animation</h3></div>
+<p>Animated wave on a lossy transmission line (Z0 = 67 + 30j Ω, open end, 4 wavelengths): a sinusoidal wave propagates down the line and decays. Source: propagation.gatech.edu (animated transmission lines).</p></section>
+
+<section class="sl" data-s="2.32"><div class="sl-h"><span class="sl-n">2.32</span><h3>Skin effect and skin depth</h3></div>
+<div class="eq key">δ = 1/α        δ = √(2/(ωμσ)) = 1/√(πfμσ)   <span class="c">(good conductor)</span></div>
+<p><b>Skin effect:</b> increase of a conductor’s resistance with frequency, since the current is confined close to its surface ⇒ allows for hollow waveguides.</p>
+<div class="note">δ = 1/α holds always; the right-hand form uses the good-conductor α of slide 2.29. New Exercise 3.5 (copper wall, 3δ thick) uses exactly this. The same skin effect gives the sheet resistance R<sub>s</sub> = 1/(σδ) of the waveguide walls (slide 5.26) and of antennas (Lecture 7, slide 7.4).</div></section>
+
+<div class="use" id="use"><h2>Where Lecture 2 is used in the exercises</h2>
+<ul>
+<li><b>Wave number, λ, Z, v<sub>p</sub></b> (2.14–2.17): <a href="/page/new-exercise-3" target="_top">New Exercise 3.1</a> — 20 MHz in ε<sub>r</sub> = 9.</li>
+<li><b>Faraday in phasor form, Z = √(μ/ε)</b> (2.4, 2.8, 2.15): <a href="/page/new-exercise-3" target="_top">New Exercise 3.2</a> (E from a given H), old <a href="/page/exercise-2" target="_top">Exercise 2b</a>, <a href="/page/exercise-3" target="_top">3a</a>, <a href="/page/exercise-7" target="_top">7b</a>.</li>
+<li><b>Jones vector, circular / linear polarization</b> (2.18–2.21): <a href="/page/new-exercise-3" target="_top">New Exercise 3.3, 3.4</a>; old <a href="/page/exercise-2" target="_top">Exercise 2a</a> — (1, j) ⇒ left-hand circular.</li>
+<li><b>Forward / backward wave e<sup>∓jkz</sup></b> (2.6): incident and reflected waves in New Exercise 4 and old Exercises 2, 3, 5.</li>
+<li><b>Skin depth δ = 1/√(πfμσ)</b> (2.29, 2.32): <a href="/page/new-exercise-3" target="_top">New Exercise 3.5</a> — microwave-oven wall; old <a href="/page/exercise-3" target="_top">Exercise 3b(b)</a> with the general α of slide 2.28.</li>
+<li><b>μ ≈ μ<sub>0</sub></b> (2.26): used for every material in the exercises.</li>
+</ul></div>
+
+<footer>Transcribed from the professor’s slides (slides/2.pdf). Every graph and sketch of a slide is shown inside its card (click a figure to enlarge it); “Original slide” shows the whole slide.</footer>
+</div>
+<script src="/assets/slide-figs.js"></script>
+<script type="importmap">{"imports":{"three":"/assets/vendor/three/three.module.min.js"}}</script>
+<script type="module" src="/assets/v3d/index.js"></script>
+<script>
+(() => {
+  // Figures cut from the slides (public/slide-figs.js, built by tools/extract_figures.py): shown inside the card,
+  // after the transcribed text and before the learning boxes. Click = enlarge.
+  const FIGS = window.SLIDE_FIGS || {};
+  const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+  document.querySelectorAll('.sl[data-s]').forEach((card) => {
+    const list = FIGS[card.dataset.s];
+    if (!list || !list.length) return;
+    const box = document.createElement('div');
+    box.className = 'figs';
+    box.innerHTML = list.map((f, i) => `<figure style="width:${f.dw || 480}px">` +
+      `<img src="${f.src}" width="${f.w}" height="${f.h}" loading="lazy" alt="Slide ${card.dataset.s} — ${esc(f.cap)}">` +
+      `<figcaption><b>Fig. ${card.dataset.s}${list.length > 1 ? 'abcdefgh'[i] : ''}</b>${esc(f.cap)}</figcaption></figure>`).join('');
+    card.appendChild(box);
+  });
+  const zoom = document.createElement('div');
+  zoom.id = 'figzoom';
+  zoom.innerHTML = '<figure><img alt=""><figcaption></figcaption></figure>';
+  document.body.appendChild(zoom);
+  document.addEventListener('click', (e) => {
+    const fig = e.target.closest('.figs figure');
+    if (fig) {
+      const img = fig.querySelector('img');
+      zoom.querySelector('img').src = img.src;
+      zoom.querySelector('img').alt = img.alt;
+      zoom.querySelector('figcaption').textContent = fig.querySelector('figcaption').textContent;
+      zoom.classList.add('on');
+    } else if (e.target.closest('#figzoom')) zoom.classList.remove('on');
+  });
+  addEventListener('keydown', (e) => { if (e.key === 'Escape' && zoom.classList.contains('on')) { zoom.classList.remove('on'); e.stopPropagation(); } }, true);
+})();
+(() => {
+  // Each slide card gets an "Original slide" button that loads the slide image lazily.
+  const deck = document.body.dataset.deck = '2';
+  document.querySelectorAll('.sl[data-s]').forEach((card) => {
+    const n = card.dataset.s;
+    card.id = 's' + n.replace('.', '-');
+    const head = card.querySelector('.sl-h');
+    const num = String(n).split('.')[1].padStart(2, '0');
+    const btn = document.createElement('button');
+    btn.className = 'sl-btn'; btn.type = 'button'; btn.textContent = 'Original slide';
+    const box = document.createElement('div');
+    box.className = 'shot';
+    box.innerHTML = `<img alt="Slide ${n}" loading="lazy" data-src="/assets/slides/d${deck}/${deck}-${num}.webp"><div class="cap">Slide ${n} — professor’s original</div>`;
+    head.appendChild(btn);
+    head.after(box);
+    btn.addEventListener('click', () => show(box, !box.classList.contains('on')));
+  });
+  function show(box, on) {
+    const img = box.querySelector('img');
+    if (on && !img.src) img.src = img.dataset.src;
+    box.classList.toggle('on', on);
+    box.previousElementSibling.querySelector('.sl-btn').textContent = on ? 'Hide slide' : 'Original slide';
+  }
+  // Jump to a slide given in the URL (#s2-28) and open its original image.
+  if (location.hash) {
+    const t = document.getElementById(location.hash.slice(1));
+    if (t && t.classList.contains('sl')) {
+      const box = t.querySelector('.shot'); if (box) show(box, true);
+      t.style.outline = '2px solid var(--acc)';
+      // scroll again while figures, visuals and learning aids are still being added above the slide
+      let moved = false;
+      addEventListener('wheel', () => { moved = true; }, { once: true, passive: true });
+      addEventListener('touchmove', () => { moved = true; }, { once: true, passive: true });
+      [50, 400, 1000, 2000].forEach((ms) => setTimeout(() => { if (!moved) t.scrollIntoView(); }, ms));
+      addEventListener('load', () => { if (!moved) t.scrollIntoView(); });
+    }
+  }
+  const all = document.getElementById('allslides');
+  if (all) all.addEventListener('click', () => {
+    const on = all.dataset.on !== '1';
+    all.dataset.on = on ? '1' : '0';
+    all.textContent = on ? 'Hide all original slides' : 'Show all original slides';
+    document.querySelectorAll('.shot').forEach((b) => show(b, on));
+  });
+})();
+</script>
+<script src="/assets/lecture-terms.js"></script>
+<script src="/assets/lecture-easy.js"></script>
+<script src="/assets/lecture-viz.js"></script>
+<script src="/assets/lecture-viz-oblique.js"></script>
+<script src="/assets/lecture-viz-antenna.js"></script>
+<script src="/assets/lecture-examples.js"></script>
+<script src="/assets/lecture-books.js"></script>
+<script src="/assets/lecture-learn.js"></script>
+</body>
+</html>

@@ -1,0 +1,1096 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Field Theory &mdash; Exercise 3 Interactive</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,800&family=Spline+Sans+Mono:wght@400;500;600&family=Spline+Sans:wght@400;500;600;700&display=swap');
+
+  :root{
+    --bg:#0d1117; --panel:#161b22; --panel-2:#1c2330;
+    --ink:#e8edf4; --muted:#8b97a7; --line:#2a3240;
+    --inc:#ffb347; --ref:#ff5c7c; --tra:#4fd1c5; --eq:#7aa2f7; --rod:#6b8cff;
+    --accent:#ffb347; --warn:#f0b13a;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;background:
+      radial-gradient(1200px 600px at 80% -10%, #1a2433 0%, transparent 60%), var(--bg);
+    color:var(--ink);
+    font-family:'Spline Sans',system-ui,sans-serif;line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:1180px;margin:0 auto;padding:34px 22px 80px}
+
+  .vec{position:relative;display:inline-block;padding-top:1px}
+  .nvec::after{content:"";position:absolute;left:-1px;right:-1px;top:-2px;height:1.5px;background:currentColor;border-radius:2px}
+  .vec.arr::before{content:"";position:absolute;right:-3px;top:-4px;width:5px;height:5px;
+    border-top:1.5px solid currentColor;border-right:1.5px solid currentColor;transform:rotate(45deg)}
+
+  header.hero{border-bottom:1px solid var(--line);padding-bottom:24px;margin-bottom:8px}
+  .kicker{font-family:'Spline Sans Mono',monospace;font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+  h1{font-family:'Fraunces',serif;font-weight:800;font-size:clamp(30px,5vw,52px);line-height:1.02;margin:0 0 12px;letter-spacing:-.01em}
+  h1 em{font-style:italic;color:var(--inc)}
+  .lede{color:var(--muted);max-width:800px;font-size:16.5px;margin:0}
+
+  .qgrid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:22px}
+  @media(max-width:880px){.qgrid{grid-template-columns:1fr}}
+  .q{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 20px}
+  .q .lab{font-family:'Spline Sans Mono',monospace;font-size:12px;letter-spacing:.14em;color:var(--accent);text-transform:uppercase}
+  .q p{margin:8px 0 0;color:#cdd6e2;font-size:14.5px}
+  .q ol{margin:8px 0 0;padding-left:20px;color:#cdd6e2;font-size:14.5px}
+
+  nav.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:30px 0 22px}
+  nav.tabs button{font-family:'Spline Sans Mono',monospace;font-size:13px;background:var(--panel);color:var(--muted);border:1px solid var(--line);
+    padding:10px 16px;border-radius:10px;cursor:pointer;transition:.18s;letter-spacing:.02em}
+  nav.tabs button:hover{color:var(--ink);border-color:#3a4658}
+  nav.tabs button.active{background:linear-gradient(180deg,#243042,#1a2230);color:var(--ink);border-color:var(--accent);
+    box-shadow:0 0 0 1px var(--accent) inset, 0 6px 18px -10px var(--accent)}
+
+  .panel{display:none;animation:fade .35s ease}
+  .panel.show{display:block}
+  @keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+  .grid{display:grid;grid-template-columns:1.1fr .9fr;gap:22px;align-items:start}
+  @media(max-width:880px){.grid{grid-template-columns:1fr}}
+
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px 22px;margin-bottom:22px}
+  .grid .card{margin-bottom:0}
+  .card h2{font-family:'Fraunces',serif;font-weight:600;font-size:22px;margin:0 0 4px}
+  .card h3{font-size:15px;margin:18px 0 8px;color:var(--accent);font-family:'Spline Sans Mono',monospace;letter-spacing:.03em;text-transform:uppercase;font-weight:500}
+  .card p,.card li{color:#cdd6e2;font-size:15px}
+  .card p{margin:8px 0}
+  .muted{color:var(--muted)}
+
+  svg{display:block;width:100%;height:auto;border-radius:12px;background:#0a0e14;border:1px solid var(--line)}
+
+  .controls{display:flex;flex-direction:column;gap:14px;margin-top:12px}
+  .ctrl label{display:flex;justify-content:space-between;font-size:13.5px;font-family:'Spline Sans Mono',monospace;color:var(--muted);margin-bottom:6px}
+  .ctrl label b{color:var(--ink);font-weight:600}
+  input[type=range]{width:100%;-webkit-appearance:none;height:5px;border-radius:5px;background:var(--line);outline:none}
+  input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;background:var(--accent);cursor:pointer;border:3px solid #0d1117;box-shadow:0 0 0 1px var(--accent)}
+  input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:var(--accent);cursor:pointer;border:3px solid #0d1117}
+
+  .seg{display:inline-flex;border:1px solid var(--line);border-radius:9px;overflow:hidden}
+  .seg button{background:var(--panel-2);color:var(--muted);border:none;padding:7px 12px;cursor:pointer;font-family:'Spline Sans Mono',monospace;font-size:12.5px}
+  .seg button.on{background:var(--accent);color:#0d1117;font-weight:600}
+  .segrow{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-family:'Spline Sans Mono',monospace;font-size:13px;color:var(--muted)}
+
+  .readout{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+  .readout.r3{grid-template-columns:1fr 1fr 1fr}
+  @media(max-width:520px){.readout.r3{grid-template-columns:1fr 1fr}}
+  .stat{background:var(--panel-2);border:1px solid var(--line);border-radius:10px;padding:11px 13px}
+  .stat .k{font-size:11.5px;letter-spacing:.04em;color:var(--muted);font-family:'Spline Sans Mono',monospace}
+  .stat .v{font-size:19px;font-family:'Spline Sans Mono',monospace;margin-top:3px;font-weight:600}
+
+  .eqline{font-family:'Spline Sans Mono',monospace;background:#10151d;border:1px solid var(--line);border-left:3px solid var(--eq);border-radius:8px;
+    padding:11px 14px;margin:10px 0;font-size:14.2px;color:#dbe5f0;overflow-x:auto;line-height:1.7}
+  .eqline .c{color:var(--muted)}
+  .eqline.res{border-left-color:var(--tra);background:#0f1b1b}
+  .eqline.bad{border-left-color:var(--ref)}
+  .steps{counter-reset:s}
+  .step{counter-increment:s;position:relative;padding-left:34px;margin:16px 0}
+  .step::before{content:counter(s);position:absolute;left:0;top:1px;width:24px;height:24px;border-radius:50%;background:var(--accent);color:#0d1117;
+    font-weight:700;font-size:13px;display:grid;place-items:center;font-family:'Spline Sans Mono',monospace}
+  .step h4{margin:0 0 4px;font-size:15px}
+
+  .legend{display:flex;gap:16px;flex-wrap:wrap;margin:12px 0 4px;font-size:13px;font-family:'Spline Sans Mono',monospace}
+  .legend span{display:flex;align-items:center;gap:7px;color:var(--muted)}
+  .dot{width:11px;height:11px;border-radius:3px;display:inline-block}
+
+  .twists{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;margin-top:6px}
+  .twist{background:linear-gradient(180deg,var(--panel),#13181f);border:1px solid var(--line);border-radius:14px;padding:18px 19px;transition:.2s;position:relative;overflow:hidden}
+  .twist:hover{border-color:#3a4658;transform:translateY(-2px)}
+  .twist .num{font-family:'Spline Sans Mono',monospace;font-size:12px;color:var(--accent);letter-spacing:.1em}
+  .twist h4{font-family:'Fraunces',serif;font-size:18.5px;margin:6px 0 8px;font-weight:600;line-height:1.2}
+  .twist p{font-size:13.8px;color:#bcc7d4;margin:7px 0}
+  .twist .eq{font-family:'Spline Sans Mono',monospace;font-size:12.8px;color:var(--eq);background:#10151d;border-radius:7px;padding:8px 10px;margin-top:10px;
+    border:1px solid var(--line);overflow-x:auto;white-space:normal;word-break:break-word}
+  .twist .from{font-size:11.5px;color:var(--muted);margin-top:9px;font-family:'Spline Sans Mono',monospace}
+  .twist details{margin-top:10px}
+  .twist summary{cursor:pointer;color:var(--tra);font-family:'Spline Sans Mono',monospace;font-size:12.5px}
+  .twist .ans{font-size:13.5px;color:#cfe9e4;margin-top:8px;background:#0f1b1b;border:1px solid #234040;border-radius:8px;padding:9px 11px}
+  .difficulty{position:absolute;top:14px;right:14px;display:flex;gap:3px}
+  .difficulty i{width:6px;height:6px;border-radius:50%;background:var(--line)}
+  .difficulty i.f{background:var(--accent)}
+
+  table.sum{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}
+  table.sum th,table.sum td{border-bottom:1px solid var(--line);padding:9px 10px;text-align:left;vertical-align:top}
+  table.sum th{font-family:'Spline Sans Mono',monospace;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:500}
+  table.sum td.v{font-family:'Spline Sans Mono',monospace;color:var(--tra);white-space:nowrap}
+  .tblwrap{overflow-x:auto}
+
+  footer{margin-top:46px;padding-top:20px;border-top:1px solid var(--line);color:var(--muted);font-size:13px;font-family:'Spline Sans Mono',monospace}
+  .note{background:#16201a;border:1px solid #2a4030;border-left:3px solid #4fd1c5;border-radius:8px;padding:11px 14px;font-size:13.8px;color:#bfe3da;margin:14px 0}
+  .warn{background:#221b10;border:1px solid #4a3a1c;border-left:3px solid var(--warn);border-radius:8px;padding:11px 14px;font-size:13.8px;color:#f1dcb3;margin:14px 0}
+  .pill{display:inline-block;font-family:'Spline Sans Mono',monospace;font-size:11.5px;padding:2px 8px;border-radius:999px;border:1px solid var(--line);color:var(--muted);margin-right:6px}
+</style>
+</head>
+<body>
+<!-- SLIDE-CHECK:BEGIN -->
+<details open id="slide-check" style="max-width:1100px;margin:14px auto 6px;padding:12px 16px;border:1px solid #2f5f56;border-left:4px solid #5fd0bd;border-radius:12px;background:#0f1f1d;color:#d8efe9;font:14px/1.55 Inter,Segoe UI,system-ui,sans-serif;position:relative;z-index:2"><summary style="cursor:pointer;font-weight:700;color:#5fd0bd">✓ Slide check — the solution on this page uses only the professor’s slides</summary><ul style="margin:8px 0 0;padding-left:20px"><li style="margin:3px 0"><a href="/page/lecture-1#s1-52" target="_top" style="color:#7fd9c8">1.52</a> J = σE (σ = ∞ ⇒ E<sub>y</sub> must vanish)</li><li style="margin:3px 0"><a href="/page/lecture-3#s3-5" target="_top" style="color:#7fd9c8">3.5</a> PEC: Z₂ = 0 ⇒ r = −1, t = 0</li><li style="margin:3px 0"><a href="/page/lecture-2#s2-4" target="_top" style="color:#7fd9c8">2.4</a> H from Faraday, curl E = −jωμH</li><li style="margin:3px 0"><a href="/page/lecture-3#s3-17" target="_top" style="color:#7fd9c8">3.17</a> Snell’s law and r<sub>TM</sub>, t<sub>TM</sub></li><li style="margin:3px 0"><a href="/page/lecture-3#s3-18" target="_top" style="color:#7fd9c8">3.18</a> r<sub>TE</sub>, t<sub>TE</sub> (denominator Z₂cosφᵢ + Z₁cosφₜ)</li><li style="margin:3px 0"><a href="/page/lecture-3#s3-19" target="_top" style="color:#7fd9c8">3.19</a> checks 1 + r<sub>TE</sub> = t<sub>TE</sub>, 1 + r<sub>TM</sub> = (cosφₜ/cosφᵢ)t<sub>TM</sub></li><li style="margin:3px 0"><a href="/page/lecture-3#s3-21" target="_top" style="color:#7fd9c8">3.21</a> Brewster angle φ<sub>B</sub> = tan⁻¹√(ε₂/ε₁) = 60°</li><li style="margin:3px 0"><a href="/page/lecture-2#s2-28" target="_top" style="color:#7fd9c8">2.28</a> general α for the lossy soil, <a href="/page/lecture-2#s2-32" target="_top" style="color:#7fd9c8">2.32</a> δ = 1/α = 30.7 m</li><li style="margin:3px 0"><a href="/page/lecture-2#s2-29" target="_top" style="color:#7fd9c8">2.29</a> good-conductor case only for σ ≫ ωε (not the soil at 100 MHz)</li></ul><div style="margin-top:10px;padding:8px 12px;border-radius:9px;background:#2a1d0c;border:1px solid #5a4318;color:#f3dcae"><b>Not on the slides — background only, do not use as the exam method:</b><ul style="margin:6px 0 0;padding-left:20px"><li style="margin:3px 0">Power fractions with (Z₁/Z₂)(cosφₜ/cosφᵢ)|t|² — not on the slides (slide 3.3: amplitude coefficients only).</li><li style="margin:3px 0">Evanescent field above the surface in the “reverse direction” twist — the slides only state total reflection for φ &gt; φ<sub>C</sub> (slide 3.20).</li></ul></div></details>
+<!-- SLIDE-CHECK:END -->
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="wrap">
+
+  <header class="hero">
+    <p class="kicker">Field Theory &middot; Exercise 3 &middot; Anisotropic medium &amp; lossy soil</p>
+    <h1>A wall of metal rods, and <em>a wave into the ground</em></h1>
+    <p class="lede">Exercise 3 has two independent parts. <b>3a</b>: a plane wave hits a half-space full of parallel metal rods &mdash; an <i>anisotropic</i> medium that is a perfect conductor in one direction and empty space in the others (this is a <b>wire-grid polarizer</b>). <b>3b</b>: an oblique TE/TM wave hits soil, and then the soil becomes slightly conductive. Every formula used is on your <b>Winter 25/26 exam equation sheet</b>.</p>
+
+    <div class="qgrid">
+      <div class="q">
+        <div class="lab">Exercise 3a &mdash; original question</div>
+        <p>A plane wave is propagating towards a half-space filled with metallic rods. This artificial medium can be described by &epsilon;<sub>0</sub>, &mu;<sub>0</sub> and an anisotropic conductivity <span class="vec arr">&sigma;</span>(x, y, z) = (0, &infin;, 0). Calculate the electric and magnetic fields in regions I and II.</p>
+        <p class="muted" style="font-size:13.5px">Figure: incident <span class="vec arr">k</span><sub>i</sub> along +z, <span class="vec arr">E</span><sub>x</sub> pointing up, <span class="vec arr">E</span><sub>y</sub> &odot; out of the page. Rods are parallel to y. Region I (z &lt; 0): &epsilon;<sub>0</sub>, &mu;<sub>0</sub>. Region II (z &gt; 0): &epsilon;<sub>0</sub>, &mu;<sub>0</sub>, <span class="vec arr">&sigma;</span>.</p>
+      </div>
+      <div class="q">
+        <div class="lab">Exercise 3b &mdash; original question</div>
+        <p>A plane wave in free space with a frequency of f = 100 MHz is propagating towards a soil surface under an angle of incidence &phi;<sub>i</sub> = 40&deg;, the soil has &epsilon;<sub>r</sub> = 3, &mu;<sub>r</sub> = 1.</p>
+        <ol type="a">
+          <li>Calculate the transmission and reflection coefficients for i) a TE wave and ii) a TM wave.</li>
+          <li>If the soil has a conductivity of &sigma; = 3&middot;10<sup>&minus;4</sup> S/m, what is the corresponding skin depth?</li>
+        </ol>
+      </div>
+    </div>
+  </header>
+
+  <nav class="tabs">
+    <button data-tab="a1" class="active">3a &middot; Idea &amp; setup</button>
+    <button data-tab="a2">3a &middot; Fields in I &amp; II</button>
+    <button data-tab="b1">3b &middot; (a) TE &amp; TM r, t</button>
+    <button data-tab="b2">3b &middot; (b) Skin depth</button>
+    <button data-tab="twist">&#8635; How the prof can twist it</button>
+    <button data-tab="sum">&check; Results &amp; checklist</button>
+  </nav>
+
+  <!-- ============ 3a IDEA ============ -->
+  <section class="panel show" id="tab-a1">
+    <div class="grid">
+      <div class="card">
+        <h2>3a &mdash; what does &sigma; = (0, &infin;, 0) mean?</h2>
+        <p>Ohm&rsquo;s law in an anisotropic medium works <b>component by component</b>:</p>
+        <div class="eqline">J<sub>x</sub> = &sigma;<sub>x</sub>E<sub>x</sub> = 0 &nbsp;&nbsp; J<sub>y</sub> = &sigma;<sub>y</sub>E<sub>y</sub> &nbsp;(&sigma;<sub>y</sub> &rarr; &infin;) &nbsp;&nbsp; J<sub>z</sub> = &sigma;<sub>z</sub>E<sub>z</sub> = 0</div>
+        <p>Electrons can only run <b>along the rods (y)</b>. So region II is:</p>
+        <div class="steps">
+          <div class="step"><h4>a perfect conductor (PEC) for E<sub>y</sub></h4>
+            <p>A finite current J<sub>y</sub> with &sigma;<sub>y</sub> = &infin; is only possible if <b>E<sub>y</sub> = 0</b> inside region II. The y-polarized part of the wave is <b>totally reflected</b>: Z<sub>II,y</sub> = 0.</p>
+            <div class="eqline">r<sub>y</sub> = (Z<sub>2</sub> &minus; Z<sub>1</sub>)/(Z<sub>2</sub> + Z<sub>1</sub>) = (0 &minus; Z<sub>0</sub>)/(0 + Z<sub>0</sub>) = <b>&minus;1</b>, &nbsp; t<sub>y</sub> = 2Z<sub>2</sub>/(Z<sub>1</sub>+Z<sub>2</sub>) = <b>0</b></div>
+          </div>
+          <div class="step"><h4>plain vacuum for E<sub>x</sub></h4>
+            <p>&sigma;<sub>x</sub> = 0, same &epsilon;<sub>0</sub>, &mu;<sub>0</sub> &rArr; the x-polarized part sees <b>no change at all</b>: Z<sub>II,x</sub> = Z<sub>0</sub>.</p>
+            <div class="eqline">r<sub>x</sub> = (Z<sub>0</sub> &minus; Z<sub>0</sub>)/(2Z<sub>0</sub>) = <b>0</b>, &nbsp; t<sub>x</sub> = <b>1</b></div>
+          </div>
+          <div class="step"><h4>split the incident wave and solve each part separately</h4>
+            <p>At normal incidence both components are tangential to the interface and the boundary conditions do not mix them, so superposition is allowed:</p>
+            <div class="eqline"><span class="vec arr">E</span><sub>i</sub> = (E<sub>x0</sub> <span class="vec arr">x</span> + E<sub>y0</sub> <span class="vec arr">y</span>) e<sup>&minus;jk<sub>0</sub>z</sup>, &nbsp; k<sub>0</sub> = &omega;&radic;(&mu;<sub>0</sub>&epsilon;<sub>0</sub>) <span class="c">// e^(j&omega;t) dropped</span></div>
+          </div>
+        </div>
+        <div class="note"><b>Physical picture:</b> the field parallel to the wires drives currents in them &rarr; the wires re-radiate a wave that cancels the field behind them and forms the reflected wave. The field perpendicular to the wires cannot drive any current &rarr; it passes as if nothing were there. This is the <b>wire-grid polarizer</b>: it transmits the polarization &perp; to the rods and reflects the one &parallel; to the rods.</div>
+        <div class="warn"><b>Trap:</b> students often think &ldquo;the wires are along y, so y passes through&rdquo;. It is the opposite: <b>E parallel to the wires is blocked</b>, E perpendicular passes.</div>
+      </div>
+
+      <div class="card">
+        <h3>See the polarizer work</h3>
+        <p class="muted" style="margin-top:0;font-size:13.5px">Left: looking along +z at the incident E-vector (amber) and its x/y parts. Right: what survives behind the rods. Rotate the incident polarization and switch the rod direction.</p>
+        <svg id="svgA1" viewBox="0 0 440 250"></svg>
+        <div class="controls">
+          <div class="ctrl">
+            <label><span>polarization angle &psi; (from x toward y)</span> <b id="psiOut">35&deg;</b></label>
+            <input type="range" id="rngPsi" min="0" max="90" value="35">
+          </div>
+          <div class="segrow">rods along:
+            <div class="seg" id="rodSeg"><button data-v="y" class="on">y &nbsp;(&sigma; = 0,&infin;,0)</button><button data-v="x">x &nbsp;(&sigma; = &infin;,0,0)</button></div>
+          </div>
+        </div>
+        <div class="readout">
+          <div class="stat"><div class="k">transmitted power</div><div class="v" id="pT" style="color:var(--tra)">67%</div></div>
+          <div class="stat"><div class="k">reflected power</div><div class="v" id="pR" style="color:var(--ref)">33%</div></div>
+        </div>
+        <p class="muted" style="font-size:12.8px;margin-top:10px">With E<sub>x0</sub> = E<sub>0</sub>cos&psi;, E<sub>y0</sub> = E<sub>0</sub>sin&psi;: transmitted fraction = cos&sup2;&psi; (rods along y) &mdash; the same law (Malus) an optical polarizer obeys.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 3a FIELDS ============ -->
+  <section class="panel" id="tab-a2">
+    <div class="grid">
+      <div class="card">
+        <h2>3a &mdash; the fields in regions I and II</h2>
+        <h3>x-part (passes)</h3>
+        <div class="eqline">E<sub>x</sub> = E<sub>x0</sub> e<sup>&minus;jk<sub>0</sub>z</sup> &nbsp;in I <b>and</b> II</div>
+        <p>H from <b>Faraday</b>: curl <span class="vec arr">E</span> = &minus;j&omega;&mu;<span class="vec arr">H</span>. Only &part;E<sub>x</sub>/&part;z survives, giving the y-component:</p>
+        <div class="eqline">(curl E)<sub>y</sub> = &part;E<sub>x</sub>/&part;z = &minus;jk<sub>0</sub>E<sub>x</sub> = &minus;j&omega;&mu;<sub>0</sub>H<sub>y</sub> &rArr; H<sub>y</sub> = (k<sub>0</sub>/&omega;&mu;<sub>0</sub>)E<sub>x</sub> = E<sub>x0</sub>/Z<sub>0</sub> &middot; e<sup>&minus;jk<sub>0</sub>z</sup></div>
+
+        <h3>y-part (blocked &rarr; standing wave)</h3>
+        <p>Incident + reflected with r<sub>y</sub> = &minus;1 (the reflected wave runs in &minus;z: e<sup>+jk<sub>0</sub>z</sup>):</p>
+        <div class="eqline">E<sub>y</sub> = E<sub>y0</sub>(e<sup>&minus;jk<sub>0</sub>z</sup> &minus; e<sup>+jk<sub>0</sub>z</sup>) = &minus;2j E<sub>y0</sub> sin(k<sub>0</sub>z) <span class="c">// e^(-ja)-e^(ja) = -2j sin a</span></div>
+        <p>Faraday again, now (curl E)<sub>x</sub> = &minus;&part;E<sub>y</sub>/&part;z &rArr; H<sub>x</sub> = (1/j&omega;&mu;<sub>0</sub>)&middot;&part;E<sub>y</sub>/&part;z:</p>
+        <div class="eqline">H<sub>x</sub> = (1/j&omega;&mu;<sub>0</sub>)(&minus;2jk<sub>0</sub>E<sub>y0</sub>cos k<sub>0</sub>z) = &minus;2(E<sub>y0</sub>/Z<sub>0</sub>) cos(k<sub>0</sub>z)</div>
+        <p class="muted" style="font-size:13.5px">Check per wave: incident y-wave &rarr; H<sub>x</sub> = &minus;E<sub>y</sub>/Z<sub>0</sub> (because <span class="vec arr">k</span> &times; <span class="vec arr">y</span> = <span class="vec arr">z</span> &times; <span class="vec arr">y</span> = &minus;<span class="vec arr">x</span>). Reflected wave: E flips sign and k flips sign &rArr; H<sub>x</sub> keeps its sign &rArr; the two H<sub>x</sub> parts add (cos), the two E<sub>y</sub> parts subtract (sin).</p>
+
+        <h3>Complete answer</h3>
+        <div class="eqline res"><b>Region I (z &lt; 0):</b><br>
+          <span class="vec arr">E</span><sub>I</sub> = E<sub>x0</sub> e<sup>&minus;jk<sub>0</sub>z</sup> <span class="vec arr">x</span> &minus; 2jE<sub>y0</sub> sin(k<sub>0</sub>z) <span class="vec arr">y</span><br>
+          <span class="vec arr">H</span><sub>I</sub> = &minus;(2E<sub>y0</sub>/Z<sub>0</sub>) cos(k<sub>0</sub>z) <span class="vec arr">x</span> + (E<sub>x0</sub>/Z<sub>0</sub>) e<sup>&minus;jk<sub>0</sub>z</sup> <span class="vec arr">y</span></div>
+        <div class="eqline res"><b>Region II (z &gt; 0):</b><br>
+          <span class="vec arr">E</span><sub>II</sub> = E<sub>x0</sub> e<sup>&minus;jk<sub>0</sub>z</sup> <span class="vec arr">x</span> &nbsp;&nbsp;(E<sub>y</sub> = 0)<br>
+          <span class="vec arr">H</span><sub>II</sub> = (E<sub>x0</sub>/Z<sub>0</sub>) e<sup>&minus;jk<sub>0</sub>z</sup> <span class="vec arr">y</span> &nbsp;&nbsp;(H<sub>x</sub> = 0)</div>
+        <p class="muted" style="font-size:13.5px">with k<sub>0</sub> = &omega;/c<sub>0</sub>, Z<sub>0</sub> = &radic;(&mu;<sub>0</sub>/&epsilon;<sub>0</sub>) &asymp; 377 &Omega;. Multiply everything by e<sup>j&omega;t</sup> for the full complex field.</p>
+
+        <h3>Real-valued (instantaneous) fields</h3>
+        <p>Multiply by e<sup>j&omega;t</sup> and take Re{&middot;} (E<sub>x0</sub>, E<sub>y0</sub> real). Use Re{&minus;2j&middot;e<sup>j&omega;t</sup>} = 2 sin &omega;t:</p>
+        <div class="eqline">E<sub>I</sub>(z,t) = E<sub>x0</sub>cos(&omega;t &minus; k<sub>0</sub>z) <span class="vec arr">x</span> + 2E<sub>y0</sub> sin(k<sub>0</sub>z) sin(&omega;t) <span class="vec arr">y</span></div>
+        <div class="eqline">H<sub>I</sub>(z,t) = &minus;(2E<sub>y0</sub>/Z<sub>0</sub>) cos(k<sub>0</sub>z) cos(&omega;t) <span class="vec arr">x</span> + (E<sub>x0</sub>/Z<sub>0</sub>)cos(&omega;t &minus; k<sub>0</sub>z) <span class="vec arr">y</span></div>
+
+        <h3>Checks that earn marks</h3>
+        <div class="steps">
+          <div class="step"><h4>Boundary condition: tangential E continuous at z = 0</h4>
+            <p>E<sub>y,I</sub>(0) = &minus;2jE<sub>y0</sub>sin 0 = 0 = E<sub>y,II</sub> &check; &nbsp; E<sub>x,I</sub>(0) = E<sub>x0</sub> = E<sub>x,II</sub>(0) &check;</p></div>
+          <div class="step"><h4>Tangential H jumps by the surface current in the rods</h4>
+            <div class="eqline"><span class="vec arr">J</span><sub>s</sub> = <span class="vec arr">n</span> &times; (<span class="vec arr">H</span><sub>I</sub> &minus; <span class="vec arr">H</span><sub>II</sub>), <span class="vec arr">n</span> = &minus;<span class="vec arr">z</span> (II &rarr; I) &rArr; <span class="vec arr">J</span><sub>s</sub> = (2E<sub>y0</sub>/Z<sub>0</sub>) <span class="vec arr">y</span></div>
+            <p>The current flows <b>along y &mdash; along the rods</b>, exactly where &sigma; = &infin; allows it. &check;</p></div>
+          <div class="step"><h4>Power</h4>
+            <p>Time-averaged Poynting vector S = &frac12;Re{E &times; H*}: the standing y-part carries <b>no net power</b> (E and H are 90&deg; out of phase in time). Transmitted power density = |E<sub>x0</sub>|&sup2;/(2Z<sub>0</sub>) in both regions.</p></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Fields along z &mdash; animate in time</h3>
+        <p class="muted" style="margin-top:0;font-size:13.5px">Region I left of the rods (z &lt; 0), region II right. Solid = instantaneous value, dashed = envelope. E<sub>y</sub> has fixed nodes at z = &minus;n&lambda;/2 (and at the rods); H<sub>x</sub> has its maxima exactly there.</p>
+        <svg id="svgA2" viewBox="0 0 440 330"></svg>
+        <div class="controls">
+          <div class="ctrl"><label><span>time &omega;t</span> <b id="wtOut">0&deg;</b></label><input type="range" id="rngWt" min="0" max="360" value="30"></div>
+          <div class="ctrl"><label><span>E<sub>y0</sub> / E<sub>x0</sub></span> <b id="ratOut">1.00</b></label><input type="range" id="rngRat" min="0" max="200" value="100"></div>
+          <div class="segrow"><button class="seg" id="playBtn" style="padding:7px 14px;color:var(--ink);cursor:pointer;background:var(--panel-2)">&#9654; play</button>
+            <span>show:</span>
+            <div class="seg" id="fieldSeg"><button data-v="E" class="on">E</button><button data-v="H">H</button></div>
+          </div>
+        </div>
+        <div class="legend">
+          <span><i class="dot" style="background:var(--inc)"></i> x-component</span>
+          <span><i class="dot" style="background:var(--ref)"></i> y-component</span>
+          <span><i class="dot" style="background:var(--rod)"></i> rods (z = 0)</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 3b (a) ============ -->
+  <section class="panel" id="tab-b1">
+    <div class="grid">
+      <div class="card">
+        <h2>3b (a) &mdash; TE and TM coefficients</h2>
+        <p class="muted" style="font-size:13.5px">Given: f = 100 MHz, &phi;<sub>i</sub> = 40&deg;, region 1 = free space, region 2 = soil &epsilon;<sub>r</sub> = 3, &mu;<sub>r</sub> = 1. (The frequency does <b>not</b> enter r and t for lossless media &mdash; it only matters in part b.)</p>
+        <div class="steps">
+          <div class="step"><h4>Impedances &amp; refractive indices</h4>
+            <div class="eqline">Z<sub>1</sub> = Z<sub>0</sub> = 377 &Omega; &nbsp; Z<sub>2</sub> = Z<sub>0</sub>&radic;(&mu;<sub>r</sub>/&epsilon;<sub>r</sub>) = 377/&radic;3 = <b>217.7 &Omega;</b><br>n<sub>1</sub> = 1, &nbsp; n<sub>2</sub> = &radic;(&epsilon;<sub>r</sub>&mu;<sub>r</sub>) = &radic;3 = 1.732</div></div>
+          <div class="step"><h4>Snell&rsquo;s law &rarr; &phi;<sub>t</sub></h4>
+            <div class="eqline">sin&phi;<sub>i</sub>/sin&phi;<sub>t</sub> = n<sub>2</sub>/n<sub>1</sub> &rArr; sin&phi;<sub>t</sub> = sin40&deg;/&radic;3 = 0.6428/1.732 = 0.3711<br>&phi;<sub>t</sub> = <b>21.78&deg;</b> &nbsp; cos&phi;<sub>i</sub> = 0.7660 &nbsp; cos&phi;<sub>t</sub> = 0.9286</div></div>
+          <div class="step"><h4>The four products you need</h4>
+            <div class="eqline">Z<sub>2</sub>cos&phi;<sub>i</sub> = 217.7&middot;0.7660 = 166.7 &Omega; &nbsp;&nbsp; Z<sub>1</sub>cos&phi;<sub>t</sub> = 377&middot;0.9286 = 350.1 &Omega;<br>Z<sub>2</sub>cos&phi;<sub>t</sub> = 217.7&middot;0.9286 = 202.1 &Omega; &nbsp;&nbsp; Z<sub>1</sub>cos&phi;<sub>i</sub> = 377&middot;0.7660 = 288.8 &Omega;</div></div>
+          <div class="step"><h4>i) TE wave (E &perp; plane of incidence)</h4>
+            <div class="eqline">r<sub>TE</sub> = (Z<sub>2</sub>cos&phi;<sub>i</sub> &minus; Z<sub>1</sub>cos&phi;<sub>t</sub>)/(Z<sub>2</sub>cos&phi;<sub>i</sub> + Z<sub>1</sub>cos&phi;<sub>t</sub>) = (166.7 &minus; 350.1)/516.8</div>
+            <div class="eqline res">r<sub>TE</sub> = <b>&minus;0.355</b> &nbsp;&nbsp; t<sub>TE</sub> = 2Z<sub>2</sub>cos&phi;<sub>i</sub>/(&hellip;) = 333.5/516.8 = <b>0.645</b></div>
+            <p class="muted" style="font-size:13.5px">Check: 1 + r<sub>TE</sub> = 0.645 = t<sub>TE</sub> &check;</p></div>
+          <div class="step"><h4>ii) TM wave (E in the plane of incidence)</h4>
+            <div class="eqline">r<sub>TM</sub> = (Z<sub>2</sub>cos&phi;<sub>t</sub> &minus; Z<sub>1</sub>cos&phi;<sub>i</sub>)/(Z<sub>2</sub>cos&phi;<sub>t</sub> + Z<sub>1</sub>cos&phi;<sub>i</sub>) = (202.1 &minus; 288.8)/490.9</div>
+            <div class="eqline res">r<sub>TM</sub> = <b>&minus;0.177</b> &nbsp;&nbsp; t<sub>TM</sub> = 2Z<sub>2</sub>cos&phi;<sub>i</sub>/(Z<sub>2</sub>cos&phi;<sub>t</sub> + Z<sub>1</sub>cos&phi;<sub>i</sub>) = 333.5/490.9 = <b>0.679</b></div>
+            <p class="muted" style="font-size:13.5px">Check (sheet): 1 + r<sub>TM</sub> = (cos&phi;<sub>t</sub>/cos&phi;<sub>i</sub>)&middot;t<sub>TM</sub> &rArr; 0.823 = 1.212&middot;0.679 = 0.823 &check;</p></div>
+        </div>
+        <div class="note"><b>Interpretation:</b> TM reflects much less than TE (|r<sub>TM</sub>| &lt; |r<sub>TE</sub>|) because 40&deg; is already approaching the Brewster angle &phi;<sub>B</sub> = arctan&radic;3 = <b>60&deg;</b>, where r<sub>TM</sub> = 0. Reflected power: |r<sub>TE</sub>|&sup2; = 12.6 %, |r<sub>TM</sub>|&sup2; = 3.1 %.</div>
+        <div class="warn"><b>Don&rsquo;t</b> check power with |t|&sup2;: for oblique incidence the transmitted power fraction is |t|&sup2;&middot;(Z<sub>1</sub>/Z<sub>2</sub>)&middot;(cos&phi;<sub>t</sub>/cos&phi;<sub>i</sub>) = 87.4 % (TE), 96.9 % (TM) &mdash; and R + T = 1 &check;.</div>
+      </div>
+
+      <div class="card">
+        <h3>Geometry &amp; live coefficients</h3>
+        <svg id="svgB1" viewBox="0 0 440 250"></svg>
+        <div class="controls">
+          <div class="ctrl"><label><span>angle of incidence &phi;<sub>i</sub></span> <b id="phiOut">40&deg;</b></label><input type="range" id="rngPhi" min="0" max="89" value="40"></div>
+          <div class="ctrl"><label><span>soil &epsilon;<sub>r</sub></span> <b id="erOut">3.0</b></label><input type="range" id="rngEr" min="10" max="200" value="30"></div>
+        </div>
+        <div class="readout">
+          <div class="stat"><div class="k">r<sub>TE</sub> / t<sub>TE</sub></div><div class="v" id="teOut" style="color:var(--inc)">&minus;0.355 / 0.645</div></div>
+          <div class="stat"><div class="k">r<sub>TM</sub> / t<sub>TM</sub></div><div class="v" id="tmOut" style="color:var(--tra)">&minus;0.177 / 0.679</div></div>
+          <div class="stat"><div class="k">&phi;<sub>t</sub></div><div class="v" id="ptOut">21.78&deg;</div></div>
+          <div class="stat"><div class="k">Brewster &phi;<sub>B</sub></div><div class="v" id="pbOut">60.00&deg;</div></div>
+        </div>
+        <h3>Coefficients vs. angle</h3>
+        <svg id="svgB1c" viewBox="0 0 440 240"></svg>
+        <div class="legend">
+          <span><i class="dot" style="background:var(--inc)"></i> r<sub>TE</sub></span>
+          <span><i class="dot" style="background:var(--tra)"></i> r<sub>TM</sub></span>
+          <span><i class="dot" style="background:#ffd99a"></i> t<sub>TE</sub></span>
+          <span><i class="dot" style="background:#a6ece5"></i> t<sub>TM</sub></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 3b (b) ============ -->
+  <section class="panel" id="tab-b2">
+    <div class="grid">
+      <div class="card">
+        <h2>3b (b) &mdash; skin depth of the soil</h2>
+        <p>The skin depth &delta; is the distance after which the field amplitude has dropped to 1/e (&asymp; 37 %): &delta; = 1/&alpha;. The first thing to do is <b>decide which kind of medium this is</b> &mdash; that decides which formula is allowed.</p>
+        <div class="steps">
+          <div class="step"><h4>Loss tangent &mdash; conductor or dielectric?</h4>
+            <div class="eqline">&omega; = 2&pi;&middot;10<sup>8</sup> = 6.283&middot;10<sup>8</sup> s<sup>&minus;1</sup> &nbsp; &omega;&epsilon; = 6.283&middot;10<sup>8</sup>&middot;3&middot;8.854&middot;10<sup>&minus;12</sup> = 1.669&middot;10<sup>&minus;2</sup> S/m<br>
+            &sigma;/(&omega;&epsilon;) = 3&middot;10<sup>&minus;4</sup> / 1.669&middot;10<sup>&minus;2</sup> = <b>0.018 &laquo; 1</b></div>
+            <p>Conduction current is only 1.8 % of the displacement current &rArr; at 100 MHz the soil is a <b>low-loss dielectric, not a good conductor</b>.</p></div>
+          <div class="step"><h4>Attenuation constant (general formula from the sheet)</h4>
+            <div class="eqline">&alpha; = &omega;&radic;(&mu;&epsilon;/2) &middot; [&radic;(1 + (&sigma;/&omega;&epsilon;)&sup2;) &minus; 1]<sup>&frac12;</sup></div>
+            <div class="eqline">&omega;&radic;(&mu;&epsilon;/2) = 2.567 m<sup>&minus;1</sup>, &nbsp; &radic;(1 + 0.018&sup2;) &minus; 1 = 1.615&middot;10<sup>&minus;4</sup>, &nbsp; [&hellip;]<sup>&frac12;</sup> = 0.01271<br>&alpha; = 2.567 &middot; 0.01271 = <b>0.0326 Np/m</b> &nbsp;(= 0.283 dB/m)</div></div>
+          <div class="step"><h4>Skin depth</h4>
+            <div class="eqline res">&delta; = 1/&alpha; &asymp; <b>30.7 m</b></div>
+            <p class="muted" style="font-size:13.5px">Slides used: &alpha; from slide 2.28 (general formula, valid for any &sigma;), &delta; = 1/&alpha; from slide 2.32. The slides give only one shortcut &mdash; the good-conductor case of slide 2.29 (&sigma; &raquo; &omega;&epsilon;) &mdash; and it does not apply here.</p></div>
+        </div>
+        <div class="warn"><b>The trap:</b> the &ldquo;good conductor&rdquo; formula from the sheet, &delta; = &radic;(2/&omega;&mu;&sigma;), gives
+          <span style="font-family:'Spline Sans Mono',monospace">&radic;(2/(6.283&middot;10<sup>8</sup>&middot;4&pi;&middot;10<sup>&minus;7</sup>&middot;3&middot;10<sup>&minus;4</sup>)) = 2.91 m</span>
+          &mdash; ten times too small. It is <b>only valid when &sigma;/&omega;&epsilon; &raquo; 1</b>. For this soil that happens only below about 1.8 MHz (see the plot). If your professor&rsquo;s reference solution uses 2.91 m, write both numbers and the loss-tangent check &mdash; that shows you know when each formula applies.</div>
+        <div class="note"><b>Also worth knowing:</b> with &sigma; = 3&middot;10<sup>&minus;4</sup> S/m the reflection/transmission coefficients of part (a) hardly change (the complex &epsilon; = &epsilon;<sub>0</sub>&epsilon;<sub>r</sub>(1 &minus; j&middot;0.018) is almost real). Wavelength in the soil: &lambda; = 2&pi;/&beta; = 1.73 m (= &lambda;<sub>0</sub>/&radic;3).</div>
+      </div>
+
+      <div class="card">
+        <h3>Skin-depth explorer</h3>
+        <p class="muted" style="margin-top:0;font-size:13.5px">Exact &delta; = 1/&alpha; (teal) vs. the good-conductor formula (pink, dashed). They only agree left of the line where &sigma;/&omega;&epsilon; = 1.</p>
+        <svg id="svgB2" viewBox="0 0 440 260"></svg>
+        <div class="controls">
+          <div class="ctrl"><label><span>frequency f</span> <b id="fOut">100 MHz</b></label><input type="range" id="rngF" min="0" max="600" value="500"></div>
+          <div class="ctrl"><label><span>conductivity &sigma;</span> <b id="sOut">3.0e-4 S/m</b></label><input type="range" id="rngS" min="0" max="600" step="any" value="247.712"></div>
+          <div class="ctrl"><label><span>&epsilon;<sub>r</sub></span> <b id="er2Out">3</b></label><input type="range" id="rngEr2" min="1" max="81" value="3"></div>
+        </div>
+        <div class="readout r3">
+          <div class="stat"><div class="k">&sigma;/&omega;&epsilon;</div><div class="v" id="ltOut">0.018</div></div>
+          <div class="stat"><div class="k">&delta; exact</div><div class="v" id="dExact" style="color:var(--tra)">30.7 m</div></div>
+          <div class="stat"><div class="k">&delta; good-cond.</div><div class="v" id="dGc" style="color:var(--ref)">2.91 m</div></div>
+        </div>
+        <p id="regime" class="muted" style="font-size:13px;margin-top:10px"></p>
+        <h3>Amplitude decay into the soil</h3>
+        <svg id="svgB2d" viewBox="0 0 440 150"></svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ TWISTS ============ -->
+  <section class="panel" id="tab-twist">
+    <div class="card" style="margin-bottom:18px">
+      <h2>How can the professor twist Exercise 3?</h2>
+      <p>3a has three knobs &mdash; the <b>rod direction</b>, the <b>incident polarization</b>, and the <b>angle / conductivity</b>. 3b has the <b>material</b>, the <b>angle</b> (vs. Brewster / critical angle) and the <b>frequency/conductivity</b> (which formula for &delta;). Click &ldquo;show answer&rdquo; on each card.</p>
+    </div>
+    <div class="twists" id="twistGrid"></div>
+  </section>
+
+  <!-- ============ SUMMARY ============ -->
+  <section class="panel" id="tab-sum">
+    <div class="card">
+      <h2>All results at a glance</h2>
+      <div class="tblwrap"><table class="sum">
+        <tr><th>Part</th><th>Quantity</th><th>Result</th><th>Key idea</th></tr>
+        <tr><td>3a</td><td>E in region I</td><td class="v">E<sub>x0</sub>e<sup>&minus;jk<sub>0</sub>z</sup> x &minus; 2jE<sub>y0</sub>sin(k<sub>0</sub>z) y</td><td>x passes, y: r = &minus;1 standing wave</td></tr>
+        <tr><td>3a</td><td>H in region I</td><td class="v">&minus;2(E<sub>y0</sub>/Z<sub>0</sub>)cos(k<sub>0</sub>z) x + (E<sub>x0</sub>/Z<sub>0</sub>)e<sup>&minus;jk<sub>0</sub>z</sup> y</td><td>Faraday: curl E = &minus;j&omega;&mu;H</td></tr>
+        <tr><td>3a</td><td>E, H in region II</td><td class="v">E<sub>x0</sub>e<sup>&minus;jk<sub>0</sub>z</sup> x, &nbsp;(E<sub>x0</sub>/Z<sub>0</sub>)e<sup>&minus;jk<sub>0</sub>z</sup> y</td><td>E<sub>y</sub> = 0 because &sigma;<sub>y</sub> = &infin;</td></tr>
+        <tr><td>3a</td><td>surface current</td><td class="v">J<sub>s</sub> = (2E<sub>y0</sub>/Z<sub>0</sub>) y</td><td>n &times; (H<sub>I</sub> &minus; H<sub>II</sub>), along the rods</td></tr>
+        <tr><td>3b a</td><td>&phi;<sub>t</sub></td><td class="v">21.78&deg;</td><td>Snell, n<sub>2</sub> = &radic;3</td></tr>
+        <tr><td>3b a</td><td>TE</td><td class="v">r = &minus;0.355, t = 0.645</td><td>1 + r = t</td></tr>
+        <tr><td>3b a</td><td>TM</td><td class="v">r = &minus;0.177, t = 0.679</td><td>1 + r = (cos&phi;<sub>t</sub>/cos&phi;<sub>i</sub>)t; &phi;<sub>B</sub> = 60&deg;</td></tr>
+        <tr><td>3b b</td><td>skin depth</td><td class="v">&delta; = 1/&alpha; &asymp; 30.7 m</td><td>&sigma;/&omega;&epsilon; = 0.018 &laquo; 1 &rArr; not a good conductor: general &alpha; (slide 2.28); the good-conductor formula (slide 2.29/2.32) would give 2.91 m (invalid)</td></tr>
+      </table></div>
+    </div>
+    <div class="card">
+      <h2>Exam checklist for this type of problem</h2>
+      <ol>
+        <li><b>Anisotropic &sigma;:</b> treat each field component separately. &sigma; = &infin; in a direction &rArr; that E-component = 0 there (PEC, r = &minus;1). &sigma; = 0 &rArr; invisible (r = 0, t = 1).</li>
+        <li>Write incident + reflected with the <b>correct exponent signs</b>: +z travel e<sup>&minus;jkz</sup>, &minus;z travel e<sup>+jkz</sup>.</li>
+        <li>Get H from <b>Faraday</b> (curl E = &minus;j&omega;&mu;H) &mdash; or the shortcut <span class="vec arr">H</span> = (1/Z)<span class="vec arr">k</span>&#770; &times; <span class="vec arr">E</span> for each travelling wave.</li>
+        <li>Verify the <b>boundary conditions</b> at z = 0 and name the surface current.</li>
+        <li>Oblique incidence: Snell first, then the four products Z<sub>2</sub>cos&phi;<sub>i</sub>, Z<sub>1</sub>cos&phi;<sub>t</sub>, Z<sub>2</sub>cos&phi;<sub>t</sub>, Z<sub>1</sub>cos&phi;<sub>i</sub>; check 1 + r<sub>TE</sub> = t<sub>TE</sub> and 1 + r<sub>TM</sub> = (cos&phi;<sub>t</sub>/cos&phi;<sub>i</sub>)t<sub>TM</sub>.</li>
+        <li>Lossy medium: <b>compute &sigma;/&omega;&epsilon; first</b>; &raquo; 1 &rArr; good-conductor &delta; = &radic;(2/&omega;&mu;&sigma;); otherwise use the general &alpha;.</li>
+      </ol>
+    </div>
+  </section>
+
+  <footer>
+    Built from Exercise 3 (3a, 3b) of your course and the Winter 25/26 exam equation sheet &middot; conventions identical to your Exercise 2 &amp; soil-interface pages (r<sub>TE</sub>, t<sub>TE</sub>, r<sub>TM</sub>, t<sub>TM</sub> exactly as on the sheet) &middot; time dependence e<sup>j&omega;t</sup> suppressed.
+  </footer>
+</div>
+
+<script>
+const tabs=document.querySelectorAll('nav.tabs button');
+const panels=document.querySelectorAll('.panel');
+tabs.forEach(b=>b.addEventListener('click',()=>{
+  tabs.forEach(x=>x.classList.remove('active'));
+  panels.forEach(p=>p.classList.remove('show'));
+  b.classList.add('active');
+  document.getElementById('tab-'+b.dataset.tab).classList.add('show');
+  redraw();
+}));
+
+const SVGNS='http://www.w3.org/2000/svg';
+function el(t,a,txt){const e=document.createElementNS(SVGNS,t);for(const k in a)e.setAttribute(k,a[k]);if(txt!=null)e.textContent=txt;return e;}
+function clear(s){while(s.firstChild)s.removeChild(s.firstChild);}
+function arrowHead(svg,x1,y1,x2,y2,color,size){
+  const a=Math.atan2(y2-y1,x2-x1), s=size||8;
+  const p=[[x2,y2],[x2-s*Math.cos(a-0.4),y2-s*Math.sin(a-0.4)],[x2-s*Math.cos(a+0.4),y2-s*Math.sin(a+0.4)]];
+  svg.appendChild(el('polygon',{points:p.map(q=>q.join(',')).join(' '),fill:color}));
+}
+function arrow(svg,x1,y1,x2,y2,color,w){
+  if(Math.hypot(x2-x1,y2-y1)<2)return;
+  svg.appendChild(el('line',{x1,y1,x2,y2,stroke:color,'stroke-width':w||3,'stroke-linecap':'round'}));
+  arrowHead(svg,x1,y1,x2,y2,color,(w||3)*2.6);
+}
+const C={inc:'#ffb347',ref:'#ff5c7c',tra:'#4fd1c5',eq:'#7aa2f7',rod:'#6b8cff',muted:'#8b97a7',line:'#2a3240'};
+const deg=Math.PI/180;
+
+/* ---------- 3a: polarizer ---------- */
+let rodDir='y';
+const rngPsi=document.getElementById('rngPsi');
+function drawA1(){
+  const s=document.getElementById('svgA1');clear(s);
+  const psi=+rngPsi.value*deg;
+  document.getElementById('psiOut').textContent=rngPsi.value+'°';
+  const Ex=Math.cos(psi), Ey=Math.sin(psi);
+  const tx= rodDir==='y'? Ex:0, ty= rodDir==='y'?0:Ey;
+  const pT=(tx*tx+ty*ty), pR=1-pT;
+  document.getElementById('pT').textContent=Math.round(pT*100)+'%';
+  document.getElementById('pR').textContent=Math.round(pR*100)+'%';
+  // Front view, looking along +z (z into the page): x up and y to the RIGHT gives x × y = z (right-handed).
+  function frame(cx,title){
+    s.appendChild(el('text',{x:cx+45,y:20,fill:C.muted,'font-size':12,'font-family':'monospace','text-anchor':'middle'},title));
+    s.appendChild(el('line',{x1:cx,y1:130,x2:cx,y2:42,stroke:C.line}));
+    s.appendChild(el('line',{x1:cx,y1:130,x2:cx+90,y2:130,stroke:C.line}));
+    s.appendChild(el('text',{x:cx+5,y:48,fill:C.muted,'font-size':11,'font-family':'monospace'},'x'));
+    s.appendChild(el('text',{x:cx+94,y:134,fill:C.muted,'font-size':11,'font-family':'monospace'},'y'));
+  }
+  const L=80, cxL=60, cxR=270, cy=130;
+  frame(cxL,'incident (view along +z)');
+  frame(cxR,'behind the rods');
+  // incident vector: x up, y to the left
+  arrow(s,cxL,cy,cxL,cy-Ex*L,C.ref,2);
+  arrow(s,cxL,cy,cxL+Ey*L,cy,C.tra,2);
+  arrow(s,cxL,cy,cxL+Ey*L,cy-Ex*L,C.inc,3.5);
+  // rods drawn on the right frame background
+  for(let i=0;i<7;i++){
+    if(rodDir==='y'){const yy=60+i*12; s.appendChild(el('line',{x1:cxR-5,y1:yy,x2:cxR+95,y2:yy,stroke:C.rod,'stroke-width':4,opacity:.35,'stroke-linecap':'round'}));}
+    else{const xx=cxR+6+i*14; s.appendChild(el('line',{x1:xx,y1:45,x2:xx,y2:135,stroke:C.rod,'stroke-width':4,opacity:.35,'stroke-linecap':'round'}));}
+  }
+  frame(cxR,'behind the rods');
+  arrow(s,cxR,cy,cxR+ty*L,cy-tx*L,C.tra,3.5);
+  if(pT<0.005) s.appendChild(el('text',{x:cxR+45,y:110,fill:C.ref,'font-size':12,'font-family':'monospace','text-anchor':'middle'},'nothing passes'));
+  // bars
+  const by=180;
+  s.appendChild(el('text',{x:20,y:by,fill:C.muted,'font-size':11.5,'font-family':'monospace'},'transmitted'));
+  s.appendChild(el('rect',{x:110,y:by-11,width:300,height:12,rx:3,fill:'#1c2330'}));
+  s.appendChild(el('rect',{x:110,y:by-11,width:300*pT,height:12,rx:3,fill:C.tra}));
+  s.appendChild(el('text',{x:20,y:by+26,fill:C.muted,'font-size':11.5,'font-family':'monospace'},'reflected'));
+  s.appendChild(el('rect',{x:110,y:by+15,width:300,height:12,rx:3,fill:'#1c2330'}));
+  s.appendChild(el('rect',{x:110,y:by+15,width:300*pR,height:12,rx:3,fill:C.ref}));
+  s.appendChild(el('text',{x:220,y:by+52,fill:C.muted,'font-size':11,'font-family':'monospace','text-anchor':'middle'},
+    rodDir==='y'?'E parallel to rods (y) is reflected, E_x passes':'E parallel to rods (x) is reflected, E_y passes'));
+}
+rngPsi.addEventListener('input',drawA1);
+document.querySelectorAll('#rodSeg button').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('#rodSeg button').forEach(x=>x.classList.remove('on'));b.classList.add('on');rodDir=b.dataset.v;drawA1();}));
+
+/* ---------- 3a: standing wave along z ---------- */
+let showField='E', playing=false, raf=null;
+const rngWt=document.getElementById('rngWt'), rngRat=document.getElementById('rngRat');
+function drawA2(){
+  const s=document.getElementById('svgA2');clear(s);
+  const wt=+rngWt.value*deg, rat=+rngRat.value/100;
+  document.getElementById('wtOut').textContent=rngWt.value+'°';
+  document.getElementById('ratOut').textContent=rat.toFixed(2);
+  const x0=20,x1=420,zMin=-2,zMax=1,bx=x0+(0-zMin)/(zMax-zMin)*(x1-x0);
+  const zx=z=>x0+(z-zMin)/(zMax-zMin)*(x1-x0);
+  s.appendChild(el('rect',{x:bx,y:8,width:x1-bx+12,height:314,fill:'#121a26'}));
+  for(let i=0;i<14;i++) s.appendChild(el('circle',{cx:bx+2,cy:20+i*22,r:3.2,fill:C.rod}));
+  s.appendChild(el('text',{x:x0+4,y:22,fill:C.muted,'font-size':11,'font-family':'monospace'},'region I (vacuum)'));
+  s.appendChild(el('text',{x:bx+10,y:22,fill:C.muted,'font-size':11,'font-family':'monospace'},'region II (rods)'));
+  const rows=[{y:95,lab:showField==='E'?'E_x':'H_y',col:C.inc,comp:'x'},{y:240,lab:showField==='E'?'E_y':'H_x',col:C.ref,comp:'y'}];
+  const A=55;
+  rows.forEach(r=>{
+    s.appendChild(el('line',{x1:x0,y1:r.y,x2:x1,y2:r.y,stroke:C.line}));
+    s.appendChild(el('text',{x:x0,y:r.y-A-6,fill:r.col,'font-size':12,'font-family':'monospace'},r.lab));
+    let p='',env1='',env2='';
+    for(let i=0;i<=400;i++){
+      const z=zMin+(zMax-zMin)*i/400, k=2*Math.PI; // z in wavelengths
+      let v,e;
+      if(r.comp==='x'){ v=Math.cos(wt-k*z); e=1; }           // E_x and H_y = E_x/Z0 (same shape)
+      else{
+        if(z>=0){v=0;e=0;}
+        else if(showField==='E'){ v=2*rat*Math.sin(k*z)*Math.sin(wt); e=2*rat*Math.abs(Math.sin(k*z)); }
+        else { v=-2*rat*Math.cos(k*z)*Math.cos(wt); e=2*rat*Math.abs(Math.cos(k*z)); }
+      }
+      const X=zx(z), sc=A/2;
+      p+=(i?'L':'M')+X.toFixed(1)+','+(r.y-v*sc).toFixed(1)+' ';
+      env1+=(i?'L':'M')+X.toFixed(1)+','+(r.y-e*sc).toFixed(1)+' ';
+      env2+=(i?'L':'M')+X.toFixed(1)+','+(r.y+e*sc).toFixed(1)+' ';
+    }
+    s.appendChild(el('path',{d:env1,fill:'none',stroke:r.col,'stroke-width':1,'stroke-dasharray':'4 4',opacity:.55}));
+    s.appendChild(el('path',{d:env2,fill:'none',stroke:r.col,'stroke-width':1,'stroke-dasharray':'4 4',opacity:.55}));
+    s.appendChild(el('path',{d:p,fill:'none',stroke:r.col,'stroke-width':2.4}));
+  });
+  for(let n=1;n<=4;n++){const z=-n/2; if(z<zMin)break; const X=zx(z);
+    s.appendChild(el('line',{x1:X,y1:180,x2:X,y2:300,stroke:C.muted,'stroke-dasharray':'2 4',opacity:.5}));
+    s.appendChild(el('text',{x:X,y:316,fill:C.muted,'font-size':10,'font-family':'monospace','text-anchor':'middle'},'-'+(n/2)+'λ'));}
+  s.appendChild(el('text',{x:bx,y:316,fill:C.muted,'font-size':10,'font-family':'monospace','text-anchor':'middle'},'0'));
+}
+rngWt.addEventListener('input',drawA2); rngRat.addEventListener('input',drawA2);
+document.querySelectorAll('#fieldSeg button').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('#fieldSeg button').forEach(x=>x.classList.remove('on'));b.classList.add('on');showField=b.dataset.v;drawA2();}));
+document.getElementById('playBtn').addEventListener('click',e=>{
+  playing=!playing; e.currentTarget.innerHTML=playing?'&#10074;&#10074; pause':'&#9654; play';
+  const step=()=>{ if(!playing)return; rngWt.value=(+rngWt.value+2)%360; drawA2(); raf=requestAnimationFrame(step); };
+  if(playing) step(); else cancelAnimationFrame(raf);
+});
+
+/* ---------- 3b: Fresnel ---------- */
+const rngPhi=document.getElementById('rngPhi'), rngEr=document.getElementById('rngEr');
+function fresnel(phiDeg,er){
+  const Z1=377, Z2=377/Math.sqrt(er), n2=Math.sqrt(er);
+  const pi=phiDeg*deg, st=Math.sin(pi)/n2, pt=Math.asin(st), ci=Math.cos(pi), ct=Math.cos(pt);
+  return {pt:pt/deg, rte:(Z2*ci-Z1*ct)/(Z2*ci+Z1*ct), tte:2*Z2*ci/(Z2*ci+Z1*ct),
+          rtm:(Z2*ct-Z1*ci)/(Z2*ct+Z1*ci), ttm:2*Z2*ci/(Z2*ct+Z1*ci)};
+}
+function fmt(v){return (v<0?'−':'')+Math.abs(v).toFixed(3);}
+function drawB1(){
+  const phi=+rngPhi.value, er=+rngEr.value/10;
+  document.getElementById('phiOut').textContent=phi+'°';
+  document.getElementById('erOut').textContent=er.toFixed(1);
+  const F=fresnel(phi,er);
+  document.getElementById('teOut').textContent=fmt(F.rte)+' / '+fmt(F.tte);
+  document.getElementById('tmOut').textContent=fmt(F.rtm)+' / '+fmt(F.ttm);
+  document.getElementById('ptOut').textContent=F.pt.toFixed(2)+'°';
+  document.getElementById('pbOut').textContent=(Math.atan(Math.sqrt(er))/deg).toFixed(2)+'°';
+  // geometry
+  const s=document.getElementById('svgB1');clear(s);
+  const W=440,H=250,cy=125,cx=220,R=105;
+  s.appendChild(el('rect',{x:0,y:0,width:W,height:cy,fill:'#13202c'}));
+  s.appendChild(el('rect',{x:0,y:cy,width:W,height:H-cy,fill:'#2a2418'}));
+  s.appendChild(el('line',{x1:0,y1:cy,x2:W,y2:cy,stroke:C.muted,'stroke-width':1.5}));
+  s.appendChild(el('line',{x1:cx,y1:12,x2:cx,y2:H-12,stroke:C.muted,'stroke-dasharray':'4 4',opacity:.6}));
+  s.appendChild(el('text',{x:10,y:20,fill:C.muted,'font-size':11.5,'font-family':'monospace'},'free space  Z1 = 377 Ω'));
+  s.appendChild(el('text',{x:10,y:H-10,fill:C.muted,'font-size':11.5,'font-family':'monospace'},'soil  εr = '+er.toFixed(1)+'  Z2 = '+(377/Math.sqrt(er)).toFixed(1)+' Ω'));
+  const pi=phi*deg, pt=F.pt*deg;
+  arrow(s,cx-R*Math.sin(pi),cy-R*Math.cos(pi),cx,cy,C.inc,3);
+  const rm=Math.max(Math.abs(F.rte),Math.abs(F.rtm));
+  arrow(s,cx,cy,cx+R*Math.sin(pi)*(0.35+0.65*rm),cy-R*Math.cos(pi)*(0.35+0.65*rm),C.ref,2.5);
+  arrow(s,cx,cy,cx+R*Math.sin(pt),cy+R*Math.cos(pt),C.tra,3);
+  s.appendChild(el('path',{d:`M ${cx} ${cy-40} A 40 40 0 0 0 ${cx-40*Math.sin(pi)} ${cy-40*Math.cos(pi)}`,fill:'none',stroke:C.inc}));
+  s.appendChild(el('text',{x:cx-30,y:cy-48,fill:C.inc,'font-size':12,'font-family':'monospace'},'φi'));
+  s.appendChild(el('path',{d:`M ${cx} ${cy+40} A 40 40 0 0 0 ${cx+40*Math.sin(pt)} ${cy+40*Math.cos(pt)}`,fill:'none',stroke:C.tra}));
+  s.appendChild(el('text',{x:cx+8,y:cy+58,fill:C.tra,'font-size':12,'font-family':'monospace'},'φt'));
+  // chart
+  const c=document.getElementById('svgB1c');clear(c);
+  const X0=40,X1=425,Y0=15,Y1=205, vmin=-1, vmax=1.5;
+  const xs=a=>X0+a/90*(X1-X0), ys=v=>Y1-(v-vmin)/(vmax-vmin)*(Y1-Y0);
+  for(const v of [-1,-0.5,0,0.5,1,1.5]){c.appendChild(el('line',{x1:X0,y1:ys(v),x2:X1,y2:ys(v),stroke:v===0?'#3a4658':C.line,'stroke-width':v===0?1.3:.7}));
+    c.appendChild(el('text',{x:X0-6,y:ys(v)+4,fill:C.muted,'font-size':10,'font-family':'monospace','text-anchor':'end'},v));}
+  for(let a=0;a<=90;a+=15){c.appendChild(el('text',{x:xs(a),y:Y1+16,fill:C.muted,'font-size':10,'font-family':'monospace','text-anchor':'middle'},a+'°'));}
+  const series=[['rte',C.inc],['rtm',C.tra],['tte','#ffd99a'],['ttm','#a6ece5']];
+  series.forEach(([k,col])=>{let d='';for(let a=0;a<=89.5;a+=0.5){const v=fresnel(a,er)[k];d+=(a?'L':'M')+xs(a).toFixed(1)+','+ys(v).toFixed(1)+' ';}
+    c.appendChild(el('path',{d,fill:'none',stroke:col,'stroke-width':k[0]==='r'?2.2:1.5,'stroke-dasharray':k[0]==='t'?'5 3':''}));});
+  const pb=Math.atan(Math.sqrt(er))/deg;
+  c.appendChild(el('line',{x1:xs(pb),y1:Y0,x2:xs(pb),y2:Y1,stroke:C.tra,'stroke-dasharray':'2 3',opacity:.6}));
+  c.appendChild(el('text',{x:xs(pb)+4,y:Y0+10,fill:C.tra,'font-size':10,'font-family':'monospace'},'Brewster'));
+  c.appendChild(el('line',{x1:xs(phi),y1:Y0,x2:xs(phi),y2:Y1,stroke:C.inc,'stroke-width':1.2}));
+  series.forEach(([k,col])=>c.appendChild(el('circle',{cx:xs(phi),cy:ys(F[k]),r:4,fill:col})));
+}
+rngPhi.addEventListener('input',drawB1); rngEr.addEventListener('input',drawB1);
+
+/* ---------- 3b: skin depth ---------- */
+const rngF=document.getElementById('rngF'), rngS=document.getElementById('rngS'), rngEr2=document.getElementById('rngEr2');
+const mu0=4e-7*Math.PI, e0=8.854e-12;
+const fFromSlider=v=>Math.pow(10,3+v/100);            // 1 kHz .. 1 GHz (0..600)
+const sFromSlider=v=>Math.pow(10,-6+v/100);           // 1e-6 .. 1 S/m
+function skin(f,s,er){const w=2*Math.PI*f, eps=er*e0, lt=s/(w*eps);
+  const a=w*Math.sqrt(mu0*eps/2)*Math.sqrt(Math.sqrt(1+lt*lt)-1);
+  return {lt, exact:1/a, gc:Math.sqrt(2/(w*mu0*s))};}
+function fmtLen(m){ if(m>=1000)return (m/1000).toPrecision(3)+' km'; if(m>=1)return m.toPrecision(3)+' m'; if(m>=0.01)return (m*100).toPrecision(3)+' cm'; return (m*1000).toPrecision(3)+' mm';}
+function fmtF(f){ if(f>=1e9)return (f/1e9).toPrecision(3)+' GHz'; if(f>=1e6)return (f/1e6).toPrecision(3)+' MHz'; return (f/1e3).toPrecision(3)+' kHz';}
+function drawB2(){
+  const f=fFromSlider(+rngF.value), s=sFromSlider(+rngS.value), er=+rngEr2.value;
+  document.getElementById('fOut').textContent=fmtF(f);
+  document.getElementById('sOut').textContent=s.toExponential(1)+' S/m';
+  document.getElementById('er2Out').textContent=er;
+  const K=skin(f,s,er);
+  document.getElementById('ltOut').textContent=K.lt<0.01?K.lt.toExponential(1):K.lt.toPrecision(3);
+  document.getElementById('dExact').textContent=fmtLen(K.exact);
+  document.getElementById('dGc').textContent=fmtLen(K.gc);
+  const reg=K.lt>10?'good conductor (σ/ωε » 1): both formulas agree':K.lt<0.1?'low-loss dielectric (σ/ωε « 1): good-conductor formula is WRONG here':'quasi-conductor (σ/ωε ≈ 1): only the general α formula is valid';
+  const r=document.getElementById('regime'); r.textContent='Regime: '+reg; r.style.color=K.lt<0.1?'#ff9db0':K.lt>10?'#a6ece5':'#f1dcb3';
+  // log-log plot over 1 kHz .. 1 GHz
+  const g=document.getElementById('svgB2');clear(g);
+  const X0=48,X1=428,Y0=12,Y1=222, fmin=3,fmax=9;
+  const pts=[];for(let i=0;i<=120;i++){const lf=fmin+(fmax-fmin)*i/120; const k=skin(Math.pow(10,lf),s,er); pts.push([lf,Math.log10(k.exact),Math.log10(k.gc)]);}
+  let ymin=Math.floor(Math.min(...pts.map(p=>Math.min(p[1],p[2])))), ymax=Math.ceil(Math.max(...pts.map(p=>Math.max(p[1],p[2]))));
+  if(ymax-ymin<2)ymax=ymin+2;
+  const xs=lf=>X0+(lf-fmin)/(fmax-fmin)*(X1-X0), ys=ly=>Y1-(ly-ymin)/(ymax-ymin)*(Y1-Y0);
+  for(let lf=fmin;lf<=fmax;lf++){g.appendChild(el('line',{x1:xs(lf),y1:Y0,x2:xs(lf),y2:Y1,stroke:C.line,'stroke-width':.6}));
+    g.appendChild(el('text',{x:xs(lf),y:Y1+15,fill:C.muted,'font-size':9.5,'font-family':'monospace','text-anchor':'middle'},fmtF(Math.pow(10,lf)).replace('.00','')));}
+  for(let ly=ymin;ly<=ymax;ly++){g.appendChild(el('line',{x1:X0,y1:ys(ly),x2:X1,y2:ys(ly),stroke:C.line,'stroke-width':.6}));
+    g.appendChild(el('text',{x:X0-5,y:ys(ly)+3,fill:C.muted,'font-size':9.5,'font-family':'monospace','text-anchor':'end'},fmtLen(Math.pow(10,ly))));}
+  const ft=s/(2*Math.PI*er*e0); const lft=Math.log10(ft);
+  if(lft>fmin&&lft<fmax){g.appendChild(el('line',{x1:xs(lft),y1:Y0,x2:xs(lft),y2:Y1,stroke:'#f0b13a','stroke-dasharray':'3 3'}));
+    g.appendChild(el('text',{x:xs(lft)+4,y:Y0+11,fill:'#f0b13a','font-size':10,'font-family':'monospace'},'σ/ωε = 1'));}
+  let d1='',d2='';pts.forEach((p,i)=>{d1+=(i?'L':'M')+xs(p[0]).toFixed(1)+','+ys(p[1]).toFixed(1)+' ';d2+=(i?'L':'M')+xs(p[0]).toFixed(1)+','+ys(p[2]).toFixed(1)+' ';});
+  g.appendChild(el('path',{d:d2,fill:'none',stroke:C.ref,'stroke-width':1.8,'stroke-dasharray':'6 4'}));
+  g.appendChild(el('path',{d:d1,fill:'none',stroke:C.tra,'stroke-width':2.4}));
+  const lf=Math.log10(f);
+  g.appendChild(el('circle',{cx:xs(lf),cy:ys(Math.log10(K.exact)),r:5,fill:C.tra}));
+  g.appendChild(el('circle',{cx:xs(lf),cy:ys(Math.log10(K.gc)),r:4,fill:C.ref}));
+  // decay plot
+  const h=document.getElementById('svgB2d');clear(h);
+  const L=Math.max(3*K.exact,1e-9);
+  h.appendChild(el('line',{x1:30,y1:120,x2:430,y2:120,stroke:C.line}));
+  let d='';for(let i=0;i<=200;i++){const z=L*i/200;const v=Math.exp(-z/K.exact);d+=(i?'L':'M')+(30+400*i/200).toFixed(1)+','+(120-95*v).toFixed(1)+' ';}
+  h.appendChild(el('path',{d,fill:'none',stroke:C.tra,'stroke-width':2.4}));
+  const xd=30+400/3;
+  h.appendChild(el('line',{x1:xd,y1:20,x2:xd,y2:120,stroke:C.inc,'stroke-dasharray':'3 3'}));
+  h.appendChild(el('text',{x:xd+5,y:36,fill:C.inc,'font-size':11,'font-family':'monospace'},'z = δ = '+fmtLen(K.exact)+'  (37 %)'));
+  h.appendChild(el('text',{x:30,y:140,fill:C.muted,'font-size':10.5,'font-family':'monospace'},'depth into soil  0 → '+fmtLen(L)+'   |E| / |E(0)| = e^(−z/δ)'));
+}
+[rngF,rngS,rngEr2].forEach(r=>r.addEventListener('input',drawB2));
+
+/* ---------- twists ---------- */
+const twists=[
+ {n:'T1',d:1,knob:'3a · rod direction',title:'Rods along x: σ = (∞, 0, 0)',
+  p:'Same wave, but the rods are rotated by 90°. Which component is now reflected?',
+  eq:'E_I = −2jE_x0 sin(k0 z) x + E_y0 e^(−jk0z) y',
+  ans:'Now E<sub>x</sub> is the blocked one (r<sub>x</sub> = −1) and E<sub>y</sub> passes. H<sub>I</sub> = (2E<sub>x0</sub>/Z<sub>0</sub>)cos(k<sub>0</sub>z) y − (E<sub>y0</sub>/Z<sub>0</sub>)e<sup>−jk<sub>0</sub>z</sup> x. Region II: E = E<sub>y0</sub>e<sup>−jk<sub>0</sub>z</sup> y, H = −(E<sub>y0</sub>/Z<sub>0</sub>)e<sup>−jk<sub>0</sub>z</sup> x. Surface current J<sub>s</sub> = (2E<sub>x0</sub>/Z<sub>0</sub>) x (along the rods).',
+  from:'uses: same logic, PEC for the component along the rods'},
+ {n:'T2',d:1,knob:'3a · polarization',title:'Incident wave linearly polarized at 45°',
+  p:'E<sub>i</sub> = E<sub>0</sub>(x + y)/√2 · e<sup>−jk<sub>0</sub>z</sup>. What fraction of the power is transmitted?',
+  eq:'P_t / P_i = cos²(45°) = 50 %',
+  ans:'Only the x-part (E<sub>0</sub>/√2) passes ⇒ half the power. Region II is linearly x-polarized with amplitude E<sub>0</sub>/√2. For a general angle ψ between E and the x-axis: P<sub>t</sub>/P<sub>i</sub> = cos²ψ (Malus’ law).',
+  from:'uses: decomposition + |E|²/(2Z0)'},
+ {n:'T3',d:2,knob:'3a · polarization',title:'Circularly polarized wave on the rods',
+  p:'E<sub>i</sub> = E<sub>0</sub>(x + jy)e<sup>−jk<sub>0</sub>z</sup> (the Exercise 2 wave!). What polarization do the transmitted and reflected waves have?',
+  eq:'E_t = E0 e^(−jk0z) x ,   E_r = −jE0 e^(+jk0z) y',
+  ans:'Transmitted: linear along x, amplitude E<sub>0</sub>, 50 % of the power. Reflected: only the y-part with r = −1 ⇒ E<sub>r</sub> = −jE<sub>0</sub> y e<sup>+jk<sub>0</sub>z</sup>, linearly y-polarized. A wire grid turns circular into linear.',
+  from:'uses: Ex 2 polarization + r_y = −1, t_x = 1'},
+ {n:'T4',d:2,knob:'3a · geometry',title:'Two grids, crossed',
+  p:'Region II has rods along y, and further back a second grid with rods along x. What gets through?',
+  eq:'t_total = t_x(grid 1) · t_y(grid 2) = 1 · 0 = 0',
+  ans:'Nothing. The first grid removes E<sub>y</sub>, the second removes E<sub>x</sub>. (Insert a third grid at 45° in between and cos²(45°)·cos²(45°) = 25 % of the x-part gets through again.)',
+  from:'uses: Malus cos² per grid'},
+ {n:'T5',d:2,knob:'3a · grid rotated',title:'Rods rotated by an angle α in the x–y plane',
+  p:'The rods point along u = cosα x + sinα y. Find the transmitted field for an x-polarized wave.',
+  eq:'E_t = E0 sinα · (−sinα x + cosα y) e^(−jk0z)',
+  ans:'Project E onto the rod direction u (blocked) and onto v = −sinα x + cosα y (passes). E<sub>0</sub>x = E<sub>0</sub>cosα u − E<sub>0</sub>sinα v. Only the v-part passes: E<sub>t</sub> = −E<sub>0</sub>sinα v e<sup>−jk<sub>0</sub>z</sup>. Power fraction = sin²α. Reflected: −E<sub>0</sub>cosα u e<sup>+jk<sub>0</sub>z</sup>.',
+  from:'uses: rotate the coordinate system to the rods'},
+ {n:'T6',d:2,knob:'3a · fields',title:'Where is |E| maximum in region I?',
+  p:'For a purely y-polarized incident wave, give the positions of maxima/minima of |E<sub>y</sub>| and |H<sub>x</sub>|.',
+  eq:'|E_y| = 2E0|sin k0z| ,  |H_x| = (2E0/Z0)|cos k0z|',
+  ans:'E<sub>y</sub> nodes at z = −nλ/2 (including the rods at z = 0), maxima at z = −λ/4, −3λ/4, … H<sub>x</sub> is the opposite: maxima at the rods (= surface current) and at z = −nλ/2. Standing wave ratio is infinite (|r| = 1).',
+  from:'uses: e^(−ja) − e^(ja) = −2j sin a'},
+ {n:'T7',d:3,knob:'3a · conductivity',title:'Finite conductivity along the rods',
+  p:'σ = (0, σ<sub>y</sub>, 0) with a finite but large σ<sub>y</sub>. What changes for the y-part?',
+  eq:'Z_y = (1+j)√(ωμ/2σ_y) ,  r_y = (Z_y − Z0)/(Z_y + Z0)',
+  ans:'For E<sub>y</sub> region II is now a good conductor: complex Z<sub>y</sub> (good-conductor formula), |r<sub>y</sub>| slightly below 1, and E<sub>y</sub> penetrates with skin depth δ = √(2/ωμσ<sub>y</sub>). The x-part is unchanged (r<sub>x</sub> = 0).',
+  from:'uses: good-conductor Z and δ (sheet)'},
+ {n:'T8',d:2,knob:'3b · material',title:'Different soil: εr = 9 (wet soil)',
+  p:'Repeat 3b(a) for ε<sub>r</sub> = 9 at φ<sub>i</sub> = 40°.',
+  eq:'sinφt = sin40°/3 ⇒ φt = 12.37°',
+  ans:'Z<sub>2</sub> = 125.7 Ω, cosφ<sub>t</sub> = 0.9768. r<sub>TE</sub> = (96.3 − 368.3)/(464.6) = −0.585, t<sub>TE</sub> = 0.415. r<sub>TM</sub> = (122.8 − 288.8)/411.6 = −0.403, t<sub>TM</sub> = 0.468. Brewster now 71.6°. Use the slider in tab 3b(a) to check.',
+  from:'uses: Snell + sheet Fresnel formulas'},
+ {n:'T9',d:2,knob:'3b · angle',title:'Angle beyond Brewster: φi = 70°',
+  p:'What happens to the sign of r<sub>TM</sub>?',
+  eq:'φt = 32.85° ,  r_TM = +0.173 ,  r_TE = −0.619',
+  ans:'Below φ<sub>B</sub> = 60° r<sub>TM</sub> is negative, exactly at 60° it is 0, above 60° it becomes positive (phase jump of 180° at Brewster). r<sub>TE</sub> never changes sign and grows towards −1 at grazing incidence.',
+  from:'uses: φB = arctan√(ε2/ε1)'},
+ {n:'T10',d:3,knob:'3b · direction',title:'Wave from inside the soil into air',
+  p:'Reverse the direction: incidence in the soil at 40°. What happens?',
+  eq:'φc = arcsin(1/√3) = 35.26° < 40°  ⇒ total reflection',
+  ans:'From the denser medium, Snell gives sinφ<sub>t</sub> = √3·sin40° = 1.11 > 1 ⇒ no real φ<sub>t</sub>: total internal reflection, |r| = 1 for TE and TM, an evanescent field decays into the air. At 30° (< φ<sub>c</sub>) you would compute normally with Z<sub>1</sub> = 217.7 Ω, Z<sub>2</sub> = 377 Ω.',
+  from:'uses: critical angle, oblique incidence guide'},
+ {n:'T11',d:2,knob:'3b · frequency',title:'Same soil at 100 kHz',
+  p:'What is the skin depth at f = 100 kHz? Which formula is valid now?',
+  eq:'σ/ωε = 18 » 1  ⇒ δ ≈ √(2/ωμσ) = 91.9 m',
+  ans:'At 100 kHz the loss tangent is 18, so the good-conductor formula is (nearly) valid: δ ≈ 91.9 m (exact general formula: 94.5 m). Lower frequency ⇒ deeper penetration — this is why long-wave radio and ground-penetrating radar use low frequencies.',
+  from:'uses: δ = √(2/ωμσ), loss tangent check'},
+ {n:'T12',d:2,knob:'3b · material',title:'Sea water instead of soil',
+  p:'σ = 4 S/m, ε<sub>r</sub> = 81, f = 1 MHz. Skin depth?',
+  eq:'σ/ωε = 888 » 1  ⇒ δ = √(2/ωμσ) = 0.25 m',
+  ans:'Clearly a good conductor at 1 MHz: δ = √(2/(2π·10<sup>6</sup>·4π·10<sup>−7</sup>·4)) ≈ 0.25 m. That is why submarines communicate with VLF (kHz) signals.',
+  from:'uses: good-conductor δ (sheet)'},
+];
+const grid=document.getElementById('twistGrid');
+twists.forEach(t=>{
+  const c=document.createElement('div');c.className='twist';
+  let dots='';for(let i=0;i<3;i++)dots+='<i class="'+(i<t.d?'f':'')+'"></i>';
+  c.innerHTML='<div class="difficulty">'+dots+'</div><div class="num">'+t.n+' &middot; '+t.knob+'</div><h4>'+t.title+'</h4><p>'+t.p+'</p>'+
+    '<div class="eq">'+t.eq+'</div><details><summary>show answer</summary><div class="ans">'+t.ans+'</div></details><div class="from">'+t.from+'</div>';
+  grid.appendChild(c);
+});
+
+function redraw(){drawA1();drawA2();drawB1();drawB2();}
+redraw();
+</script>
+
+
+
+
+
+
+
+
+
+
+
+<!-- TWIST-MODAL:BEGIN (generated by tools/inject_twists.py — edit tools/twist_solutions/*.js and re-run) -->
+<style>
+.twm-btn{display:inline-flex;align-items:center;gap:6px;margin-top:10px;padding:6px 12px;border-radius:999px;border:1px solid #2f6f66;
+  background:#0f2421;color:#7fe3d3;font:600 12.5px/1.2 system-ui,-apple-system,"Segoe UI",sans-serif;cursor:pointer;letter-spacing:.01em}
+.twm-btn:hover{background:#143430;border-color:#4fd1c5;color:#c9fff6}
+.twm-ov{position:fixed;inset:0;z-index:2147483000;background:rgba(4,7,11,.74);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);
+  display:none;align-items:center;justify-content:center;padding:2.5vh 2vw}
+.twm-ov.open{display:flex}
+.twm-box{width:min(1020px,96vw);max-height:95vh;display:flex;flex-direction:column;background:#11161e;color:#e3e9f1;border:1px solid #2c3644;
+  border-radius:16px;box-shadow:0 30px 80px rgba(0,0,0,.55);overflow:hidden;font:15px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+.twm-head{display:flex;align-items:flex-start;gap:12px;padding:16px 20px 14px;border-bottom:1px solid #2c3644;background:#141b25}
+.twm-head .twm-meta{flex:1;min-width:0}
+.twm-tag{font:600 11px/1.2 ui-monospace,"Cascadia Code",Consolas,monospace;letter-spacing:.1em;text-transform:uppercase;color:#ffb347}
+.twm-q{margin:6px 0 0;font-size:17px;font-weight:650;line-height:1.35;color:#f3f6fa}
+.twm-x{flex:none;width:36px;height:36px;border-radius:10px;border:1px solid #2c3644;background:#1a2230;color:#c3cdd9;font-size:20px;cursor:pointer;line-height:1}
+.twm-x:hover{background:#243042;color:#fff}
+.twm-body{padding:18px 22px 24px;overflow-y:auto;overscroll-behavior:contain}
+.twm-body h4{margin:18px 0 6px;font-size:14.5px;color:#ffcf8a;display:flex;gap:9px;align-items:baseline}
+.twm-body h4 .twm-n{flex:none;width:22px;height:22px;border-radius:50%;background:#ffb347;color:#11161e;font:700 12px/22px ui-monospace,monospace;text-align:center}
+.twm-body p{margin:6px 0;color:#d2dae4}
+.twm-given{background:#151d29;border:1px solid #2c3a4f;border-radius:10px;padding:10px 14px;margin:0 0 6px;color:#cfd9e6}
+.twm-given b:first-child{color:#8fb4ff}
+.twm-eq{font:14px/1.75 ui-monospace,"Cascadia Code",Consolas,monospace;background:#0c1118;border:1px solid #263142;border-left:3px solid #7aa2f7;
+  border-radius:8px;padding:9px 13px;margin:7px 0;overflow-x:auto;color:#dfe8f3;white-space:normal}
+.twm-res{font:600 15px/1.7 ui-monospace,"Cascadia Code",Consolas,monospace;background:#0e1d1c;border:1px solid #23504a;border-left:4px solid #4fd1c5;
+  border-radius:10px;padding:11px 14px;margin:16px 0 8px;color:#bff5ec}
+.twm-res::before{content:"RESULT";display:block;font:700 10.5px/1 system-ui,sans-serif;letter-spacing:.14em;color:#4fd1c5;margin-bottom:6px}
+.twm-note{background:#16201a;border:1px solid #2a4030;border-left:3px solid #8bd17c;border-radius:8px;padding:10px 13px;margin:12px 0 0;color:#cfe8c9;font-size:14px}
+.twm-note::before{content:"WHY / EXAM TIP";display:block;font:700 10.5px/1 system-ui,sans-serif;letter-spacing:.14em;color:#8bd17c;margin-bottom:6px}
+.twm-warn{background:#231b0f;border:1px solid #4a3a1c;border-left:3px solid #f0b13a;border-radius:8px;padding:10px 13px;margin:10px 0;color:#f1dcb3;font-size:14px}
+.twm-fix{background:#2a1418;border:1px solid #5a2a33;border-left:3px solid #ff5c7c;border-radius:8px;padding:10px 13px;margin:0 0 12px;color:#ffd3db;font-size:14px}
+.twm-fix::before{content:"CORRECTION TO THE SHORT ANSWER";display:block;font:700 10.5px/1 system-ui,sans-serif;letter-spacing:.14em;color:#ff8da1;margin-bottom:6px}
+.twm-fq{background:#101b2e;border:1px solid #2f4a78;border-left:4px solid #7aa2f7;border-radius:10px;padding:12px 15px;margin:0 0 6px;color:#dbe6f7;font-size:15px;line-height:1.65}
+.twm-fq::before{content:"FULL QUESTION (WITH THE TWIST)";display:block;font:700 10.5px/1 system-ui,sans-serif;letter-spacing:.14em;color:#7aa2f7;margin-bottom:8px}
+.twm-fq ol,.twm-fq ul{margin:6px 0 0;padding-left:22px}
+.twm-solhead{display:flex;align-items:center;gap:10px;margin:18px 0 4px;font:700 11px/1 system-ui,sans-serif;letter-spacing:.16em;color:#ffb347}
+.twm-solhead::after{content:"";flex:1;height:1px;background:#2c3644}
+.twm-clone{margin-top:4px}
+.twm-clone *{max-height:none!important}
+.twm-foot{display:flex;align-items:center;gap:10px;padding:10px 16px;border-top:1px solid #2c3644;background:#141b25;font:13px system-ui,sans-serif;color:#8b97a7}
+.twm-foot button{border:1px solid #2c3644;background:#1a2230;color:#d4dce7;border-radius:9px;padding:7px 13px;cursor:pointer;font:600 13px system-ui,sans-serif}
+.twm-foot button:hover:not(:disabled){background:#243042}
+.twm-foot button:disabled{opacity:.35;cursor:default}
+.twm-foot .twm-sp{flex:1}
+@media (max-width:640px){.twm-ov{padding:0}.twm-box{width:100vw;max-height:100vh;height:100vh;border-radius:0}.twm-body{padding:14px 14px 20px}}
+@media print{.twm-ov,.twm-btn{display:none!important}}
+</style>
+<script>
+(function(){
+  var CFG = {"card": "#twistGrid .twist", "title": "h4", "tag": ".num"};
+  var SOL = [
+{ g:'Same incident wave E<sub>i</sub> = (E<sub>x0</sub><b>x</b> + E<sub>y0</sub><b>y</b>)e<sup>&minus;jk<sub>0</sub>z</sup>, but the rods now lie along x: &sigma; = (&infin;, 0, 0).',
+  s:['§Which component is blocked?',
+     'J<sub>x</sub> = &sigma;<sub>x</sub>E<sub>x</sub> with &sigma;<sub>x</sub> = &infin; &rArr; E<sub>x</sub> = 0 in region II &rArr; region II is a PEC for E<sub>x</sub>: Z<sub>II,x</sub> = 0, r<sub>x</sub> = &minus;1, t<sub>x</sub> = 0.',
+     'E<sub>y</sub> drives no current (&sigma;<sub>y</sub> = 0) &rArr; r<sub>y</sub> = 0, t<sub>y</sub> = 1.',
+     '§E in region I',
+     '=E<sub>x</sub> = E<sub>x0</sub>(e<sup>&minus;jk<sub>0</sub>z</sup> &minus; e<sup>+jk<sub>0</sub>z</sup>) = &minus;2jE<sub>x0</sub>sin(k<sub>0</sub>z) &nbsp;&nbsp; E<sub>y</sub> = E<sub>y0</sub>e<sup>&minus;jk<sub>0</sub>z</sup>',
+     '§H in region I by Faraday, H = (j/&omega;&mu;<sub>0</sub>)&nabla; &times; E',
+     '=(&nabla;&times;E)<sub>y</sub> = &part;E<sub>x</sub>/&part;z = &minus;2jk<sub>0</sub>E<sub>x0</sub>cos(k<sub>0</sub>z) &nbsp;&rArr;&nbsp; H<sub>y</sub> = (j/&omega;&mu;<sub>0</sub>)(&minus;2jk<sub>0</sub>E<sub>x0</sub>cos k<sub>0</sub>z) = +2(E<sub>x0</sub>/Z<sub>0</sub>)cos(k<sub>0</sub>z)',
+     '=(&nabla;&times;E)<sub>x</sub> = &minus;&part;E<sub>y</sub>/&part;z = jk<sub>0</sub>E<sub>y0</sub>e<sup>&minus;jk<sub>0</sub>z</sup> &nbsp;&rArr;&nbsp; H<sub>x</sub> = &minus;(E<sub>y0</sub>/Z<sub>0</sub>)e<sup>&minus;jk<sub>0</sub>z</sup>',
+     '§Region II',
+     '=E<sub>II</sub> = E<sub>y0</sub>e<sup>&minus;jk<sub>0</sub>z</sup> <b>y</b> &nbsp;&nbsp; H<sub>II</sub> = &minus;(E<sub>y0</sub>/Z<sub>0</sub>)e<sup>&minus;jk<sub>0</sub>z</sup> <b>x</b>',
+     '§Surface current at z = 0 (n = &minus;z points from II into I)',
+     '=J<sub>s</sub> = n &times; (H<sub>I</sub> &minus; H<sub>II</sub>) = &minus;<b>z</b> &times; (2E<sub>x0</sub>/Z<sub>0</sub>)<b>y</b> = (2E<sub>x0</sub>/Z<sub>0</sub>) <b>x</b> &nbsp;&rarr; along the rods &check;'],
+  r:'Region I: E = &minus;2jE<sub>x0</sub>sin(k<sub>0</sub>z) x + E<sub>y0</sub>e<sup>&minus;jk<sub>0</sub>z</sup> y, &nbsp;H = &minus;(E<sub>y0</sub>/Z<sub>0</sub>)e<sup>&minus;jk<sub>0</sub>z</sup> x + 2(E<sub>x0</sub>/Z<sub>0</sub>)cos(k<sub>0</sub>z) y.<br>Region II: E = E<sub>y0</sub>e<sup>&minus;jk<sub>0</sub>z</sup> y, H = &minus;(E<sub>y0</sub>/Z<sub>0</sub>)e<sup>&minus;jk<sub>0</sub>z</sup> x.',
+  n:'Rotating the rods by 90&deg; simply swaps the roles of x and y. Watch the signs: H<sub>y</sub> from an E<sub>x</sub> standing wave is +2E<sub>x0</sub>/Z<sub>0</sub>&middot;cos, while H<sub>x</sub> from E<sub>y</sub> carries a minus sign (z &times; y = &minus;x).'},
+
+{ g:'E<sub>i</sub> = (E<sub>0</sub>/&radic;2)(<b>x</b> + <b>y</b>)e<sup>&minus;jk<sub>0</sub>z</sup>, rods along y.',
+  s:['§Decompose',
+     '=E<sub>x0</sub> = E<sub>y0</sub> = E<sub>0</sub>/&radic;2',
+     '§Apply r and t per component',
+     '=x: t<sub>x</sub> = 1 &rArr; E<sub>x</sub> in II = (E<sub>0</sub>/&radic;2)e<sup>&minus;jk<sub>0</sub>z</sup> &nbsp;&nbsp; y: t<sub>y</sub> = 0, r<sub>y</sub> = &minus;1',
+     '§Incident and transmitted power densities',
+     '=S<sub>i</sub> = |E<sub>0</sub>|&sup2;/(2Z<sub>0</sub>) &nbsp;&nbsp; S<sub>t</sub> = |E<sub>0</sub>/&radic;2|&sup2;/(2Z<sub>0</sub>) = &frac12;S<sub>i</sub>',
+     '=P<sub>t</sub>/P<sub>i</sub> = cos&sup2;(45&deg;) = 0.5 = 50 % &nbsp;&nbsp; P<sub>r</sub>/P<sub>i</sub> = sin&sup2;(45&deg;) = 50 %',
+     '§General angle (Malus&rsquo; law)',
+     '=E at angle &psi; from x: E<sub>x0</sub> = E<sub>0</sub>cos&psi; &rArr; P<sub>t</sub>/P<sub>i</sub> = cos&sup2;&psi;'],
+  r:'50 % transmitted (linearly x-polarized, amplitude E<sub>0</sub>/&radic;2), 50 % reflected (y-polarized, standing wave in region I).',
+  n:'In region II the polarization is no longer at 45&deg; but along x &mdash; the grid acts as a polarizer. Fields in region I: E = (E<sub>0</sub>/&radic;2)[e<sup>&minus;jk<sub>0</sub>z</sup> x &minus; 2j sin(k<sub>0</sub>z) y].'},
+
+{ g:'The circular wave of Exercise 2: E<sub>i</sub> = E<sub>0</sub>(<b>x</b> + j<b>y</b>)e<sup>&minus;jk<sub>0</sub>z</sup>, rods along y.',
+  s:['§Components',
+     '=E<sub>x0</sub> = E<sub>0</sub> &nbsp;&nbsp; E<sub>y0</sub> = jE<sub>0</sub>',
+     '§Transmitted wave (x passes, t<sub>x</sub> = 1)',
+     '=E<sub>t</sub> = E<sub>0</sub>e<sup>&minus;jk<sub>0</sub>z</sup> <b>x</b> &nbsp;&nbsp; H<sub>t</sub> = (E<sub>0</sub>/Z<sub>0</sub>)e<sup>&minus;jk<sub>0</sub>z</sup> <b>y</b> &rarr; linear (x)',
+     '§Reflected wave (y blocked, r<sub>y</sub> = &minus;1)',
+     '=E<sub>r</sub> = r<sub>y</sub>&middot;jE<sub>0</sub>e<sup>+jk<sub>0</sub>z</sup> <b>y</b> = &minus;jE<sub>0</sub>e<sup>+jk<sub>0</sub>z</sup> <b>y</b> &rarr; linear (y)',
+     '§Total field in region I',
+     '=E<sub>I</sub> = E<sub>0</sub>e<sup>&minus;jk<sub>0</sub>z</sup> <b>x</b> + jE<sub>0</sub>(e<sup>&minus;jk<sub>0</sub>z</sup> &minus; e<sup>+jk<sub>0</sub>z</sup>) <b>y</b> = E<sub>0</sub>e<sup>&minus;jk<sub>0</sub>z</sup> <b>x</b> + 2E<sub>0</sub>sin(k<sub>0</sub>z) <b>y</b>',
+     '§Power',
+     '=S<sub>i</sub> = (|E<sub>x0</sub>|&sup2; + |E<sub>y0</sub>|&sup2;)/(2Z<sub>0</sub>) = E<sub>0</sub>&sup2;/Z<sub>0</sub> &nbsp;&nbsp; S<sub>t</sub> = E<sub>0</sub>&sup2;/(2Z<sub>0</sub>) = 50 %'],
+  r:'Transmitted: linear x, E<sub>0</sub>e<sup>&minus;jk<sub>0</sub>z</sup>, 50 % of the power. Reflected: linear y, &minus;jE<sub>0</sub>e<sup>+jk<sub>0</sub>z</sup>, 50 %.',
+  n:'A wire grid converts circular polarization into linear. Any circular wave loses exactly half its power through an ideal grid, independent of how the grid is rotated.'},
+
+{ g:'Grid 1: rods along y at z = 0. Grid 2: rods along x, further back at z = L. Incident: (E<sub>x0</sub>x + E<sub>y0</sub>y)e<sup>&minus;jk<sub>0</sub>z</sup>.',
+  s:['§After grid 1',
+     'Only E<sub>x</sub> survives: E = E<sub>x0</sub>e<sup>&minus;jk<sub>0</sub>z</sup> <b>x</b> for 0 &lt; z &lt; L.',
+     '§At grid 2',
+     'Now the x-component is parallel to the rods &rArr; r<sub>x</sub> = &minus;1, t<sub>x</sub> = 0. There is no y-component left to pass.',
+     '=t<sub>total</sub> = t<sub>x</sub>(grid 1)&middot;t<sub>x</sub>(grid 2) = 1&middot;0 = 0 &nbsp;&nbsp; and for y: 0&middot;1 = 0',
+     '§Behind both grids',
+     '=E = 0, &nbsp; H = 0 &nbsp;(no power gets through)',
+     '§Variation: a third grid at 45&deg; in between',
+     '=amplitude after grid 1: E<sub>x0</sub>; after the 45&deg; grid: E<sub>x0</sub>cos45&deg;; after grid 2 (passes y): E<sub>x0</sub>cos45&deg;&middot;cos45&deg; = E<sub>x0</sub>/2',
+     '=power: (1/2)&sup2; = 25 % of the x-part'],
+  r:'Crossed grids: nothing is transmitted. With a 45&deg; grid in between: 25 % of the x-polarized power passes.',
+  n:'Each ideal grid multiplies the passing amplitude by cos(angle between E and the pass direction). Between the grids (0 &lt; z &lt; L) the x-wave bounces back and forth &mdash; a cavity, but no transmission.'},
+
+{ g:'Rods along u = cos&alpha; <b>x</b> + sin&alpha; <b>y</b>. Incident: E<sub>0</sub><b>x</b>e<sup>&minus;jk<sub>0</sub>z</sup>.',
+  s:['§Rotate the coordinate system to the rods',
+     'u = along the rods (blocked), v = &minus;sin&alpha; <b>x</b> + cos&alpha; <b>y</b> = perpendicular to the rods (passes). Both are unit vectors in the x&ndash;y plane.',
+     '§Decompose the incident E onto u and v',
+     '=E<sub>u</sub> = E&middot;u = E<sub>0</sub>cos&alpha; &nbsp;&nbsp; E<sub>v</sub> = E&middot;v = &minus;E<sub>0</sub>sin&alpha;',
+     '=check: E<sub>u</sub>u + E<sub>v</sub>v = E<sub>0</sub>[cos&alpha;(cos&alpha;, sin&alpha;) &minus; sin&alpha;(&minus;sin&alpha;, cos&alpha;)] = E<sub>0</sub>(1, 0) &check;',
+     '§Transmitted (v-part, t = 1)',
+     '=E<sub>t</sub> = &minus;E<sub>0</sub>sin&alpha;&middot;(&minus;sin&alpha; <b>x</b> + cos&alpha; <b>y</b>)e<sup>&minus;jk<sub>0</sub>z</sup> = E<sub>0</sub>sin&alpha;(sin&alpha; <b>x</b> &minus; cos&alpha; <b>y</b>)e<sup>&minus;jk<sub>0</sub>z</sup>',
+     '§Reflected (u-part, r = &minus;1)',
+     '=E<sub>r</sub> = &minus;E<sub>0</sub>cos&alpha;&middot;(cos&alpha; <b>x</b> + sin&alpha; <b>y</b>)e<sup>+jk<sub>0</sub>z</sup>',
+     '§Power fractions',
+     '=P<sub>t</sub>/P<sub>i</sub> = sin&sup2;&alpha; &nbsp;&nbsp; P<sub>r</sub>/P<sub>i</sub> = cos&sup2;&alpha;'],
+  r:'E<sub>t</sub> = E<sub>0</sub>sin&alpha;(sin&alpha; x &minus; cos&alpha; y)e<sup>&minus;jk<sub>0</sub>z</sup>, transmitted power sin&sup2;&alpha;. &alpha; = 90&deg; (rods along y) gives back the original result: everything passes.',
+  n:'Exam trick for any rotated anisotropic medium: project onto the material axes, solve each axis like a normal-incidence problem, then project back to x/y.'},
+
+{ g:'Purely y-polarized incident wave E<sub>0</sub>e<sup>&minus;jk<sub>0</sub>z</sup><b>y</b> on rods along y (r<sub>y</sub> = &minus;1).',
+  s:['§Total field in region I (z &lt; 0)',
+     '=E<sub>y</sub> = &minus;2jE<sub>0</sub>sin(k<sub>0</sub>z) &nbsp;&nbsp; H<sub>x</sub> = &minus;2(E<sub>0</sub>/Z<sub>0</sub>)cos(k<sub>0</sub>z)',
+     '§Magnitudes',
+     '=|E<sub>y</sub>| = 2E<sub>0</sub>|sin(k<sub>0</sub>z)| &nbsp;&nbsp; |H<sub>x</sub>| = (2E<sub>0</sub>/Z<sub>0</sub>)|cos(k<sub>0</sub>z)|',
+     '§Zeros and maxima of E',
+     '=sin(k<sub>0</sub>z) = 0 &hArr; k<sub>0</sub>z = &minus;n&pi; &hArr; z = &minus;n&lambda;/2 (n = 0, 1, 2, &hellip;): E-nodes, including the rods (z = 0)',
+     '=|sin| = 1 &hArr; z = &minus;&lambda;/4, &minus;3&lambda;/4, &hellip;: |E|<sub>max</sub> = 2E<sub>0</sub>',
+     '§H is shifted by &lambda;/4',
+     '=|H<sub>x</sub>|<sub>max</sub> = 2E<sub>0</sub>/Z<sub>0</sub> at z = 0, &minus;&lambda;/2, &minus;&lambda;, &hellip; &nbsp;&nbsp; H-nodes at z = &minus;&lambda;/4, &minus;3&lambda;/4, &hellip;',
+     '§Standing wave ratio',
+     '=SWR = (1 + |r|)/(1 &minus; |r|) = 2/0 = &infin;'],
+  r:'E-nodes at z = &minus;n&lambda;/2, E-maxima (2E<sub>0</sub>) at z = &minus;(2n+1)&lambda;/4; H-maxima (2E<sub>0</sub>/Z<sub>0</sub>) at the E-nodes, including the surface of the rods.',
+  n:'Exactly the same as in front of a metal plate (PEC). Example f = 1 GHz: &lambda; = 30 cm, so E-nodes every 15 cm and the first E-maximum 7.5 cm in front of the rods.'},
+
+{ g:'&sigma; = (0, &sigma;<sub>y</sub>, 0) with &sigma;<sub>y</sub> finite but large (&sigma;<sub>y</sub>/&omega;&epsilon;<sub>0</sub> &raquo; 1). Example: &sigma;<sub>y</sub> = 10<sup>5</sup> S/m, f = 1 GHz.',
+  s:['§x-part: unchanged',
+     '=&sigma;<sub>x</sub> = 0 &rArr; r<sub>x</sub> = 0, t<sub>x</sub> = 1',
+     '§y-part: region II is a good conductor for E<sub>y</sub>',
+     '=Z<sub>y</sub> = (1 + j)&radic;(&omega;&mu;<sub>0</sub>/2&sigma;<sub>y</sub>) = (1 + j)&radic;(2&pi;&middot;10<sup>9</sup>&middot;4&pi;&middot;10<sup>&minus;7</sup>/(2&middot;10<sup>5</sup>)) = (1 + j)&middot;0.199 &Omega;',
+     '§Reflection coefficient for y',
+     '=r<sub>y</sub> = (Z<sub>y</sub> &minus; Z<sub>0</sub>)/(Z<sub>y</sub> + Z<sub>0</sub>) &asymp; &minus;1 + 2Z<sub>y</sub>/Z<sub>0</sub> = &minus;0.9989 + j0.0011 &nbsp;&rArr;&nbsp; |r<sub>y</sub>| &asymp; 0.9989',
+     '=t<sub>y</sub> = 1 + r<sub>y</sub> &asymp; 2Z<sub>y</sub>/Z<sub>0</sub> = (1 + j)&middot;1.06&middot;10<sup>&minus;3</sup>',
+     '§Penetration into region II',
+     '=E<sub>y</sub> = t<sub>y</sub>E<sub>y0</sub>e<sup>&minus;z/&delta;</sup>e<sup>&minus;jz/&delta;</sup>, &nbsp; &delta; = &radic;(2/&omega;&mu;<sub>0</sub>&sigma;<sub>y</sub>) = &radic;(2/(7896&middot;10<sup>5</sup>)) = 50.3 &mu;m',
+     '§Absorbed power fraction (y-part)',
+     '=1 &minus; |r<sub>y</sub>|&sup2; &asymp; 4Re{Z<sub>y</sub>}/Z<sub>0</sub> = 4&middot;0.199/377 = 0.21 %'],
+  r:'x passes unchanged; y is reflected with |r<sub>y</sub>| &asymp; 0.999 and penetrates only a skin depth &delta; = 50 &mu;m into the rods; 0.2 % of the y-power is absorbed.',
+  n:'&sigma; = &infin; is the limit &delta; &rarr; 0, Z<sub>y</sub> &rarr; 0, r<sub>y</sub> &rarr; &minus;1. Finite &sigma; only adds a tiny loss and a tiny phase deviation.'},
+
+{ g:'Soil with &epsilon;<sub>r</sub> = 9 (wet), &mu;<sub>r</sub> = 1, &phi;<sub>i</sub> = 40&deg;, from free space.',
+  s:['§Impedances and index',
+     '=Z<sub>1</sub> = 377 &Omega; &nbsp;&nbsp; Z<sub>2</sub> = 377/3 = 125.7 &Omega; &nbsp;&nbsp; n<sub>2</sub> = 3',
+     '§Snell',
+     '=sin&phi;<sub>t</sub> = sin40&deg;/3 = 0.6428/3 = 0.2143 &rArr; &phi;<sub>t</sub> = 12.37&deg;, &nbsp; cos&phi;<sub>t</sub> = 0.9768, &nbsp; cos&phi;<sub>i</sub> = 0.7660',
+     '§Products',
+     '=Z<sub>2</sub>cos&phi;<sub>i</sub> = 96.3 &Omega; &nbsp; Z<sub>1</sub>cos&phi;<sub>t</sub> = 368.3 &Omega; &nbsp; Z<sub>2</sub>cos&phi;<sub>t</sub> = 122.8 &Omega; &nbsp; Z<sub>1</sub>cos&phi;<sub>i</sub> = 288.8 &Omega;',
+     '§TE',
+     '=r<sub>TE</sub> = (96.3 &minus; 368.3)/(464.6) = &minus;0.585 &nbsp;&nbsp; t<sub>TE</sub> = 192.6/464.6 = 0.415 &nbsp;(1 + r = t &check;)',
+     '§TM',
+     '=r<sub>TM</sub> = (122.8 &minus; 288.8)/(411.6) = &minus;0.403 &nbsp;&nbsp; t<sub>TM</sub> = 192.6/411.6 = 0.468',
+     '=check: (cos&phi;<sub>t</sub>/cos&phi;<sub>i</sub>)t<sub>TM</sub> = 1.275&middot;0.468 = 0.597 = 1 + r<sub>TM</sub> &check;',
+     '§Brewster angle',
+     '=&phi;<sub>B</sub> = arctan&radic;9 = 71.6&deg;'],
+  r:'&phi;<sub>t</sub> = 12.37&deg;; TE: r = &minus;0.585, t = 0.415; TM: r = &minus;0.403, t = 0.468; &phi;<sub>B</sub> = 71.6&deg;.',
+  n:'Wetter (denser) soil &rArr; larger impedance jump &rArr; stronger reflection for both polarizations. Compare with &epsilon;<sub>r</sub> = 3: r<sub>TE</sub> = &minus;0.355, r<sub>TM</sub> = &minus;0.177.'},
+
+{ g:'Same soil (&epsilon;<sub>r</sub> = 3) but &phi;<sub>i</sub> = 70&deg; (above the Brewster angle 60&deg;).',
+  s:['§Snell',
+     '=sin&phi;<sub>t</sub> = sin70&deg;/&radic;3 = 0.9397/1.732 = 0.5425 &rArr; &phi;<sub>t</sub> = 32.85&deg;, cos&phi;<sub>t</sub> = 0.8400, cos&phi;<sub>i</sub> = 0.3420',
+     '§Products (Z<sub>2</sub> = 217.7 &Omega;)',
+     '=Z<sub>2</sub>cos&phi;<sub>i</sub> = 74.4 &Omega; &nbsp; Z<sub>1</sub>cos&phi;<sub>t</sub> = 316.7 &Omega; &nbsp; Z<sub>2</sub>cos&phi;<sub>t</sub> = 182.8 &Omega; &nbsp; Z<sub>1</sub>cos&phi;<sub>i</sub> = 128.9 &Omega;',
+     '§TM',
+     '=r<sub>TM</sub> = (182.8 &minus; 128.9)/(311.7) = <b>+0.173</b> &nbsp;&nbsp; t<sub>TM</sub> = 2&middot;74.4/311.7 = 0.477',
+     '§TE',
+     '=r<sub>TE</sub> = (74.4 &minus; 316.7)/(391.1) = &minus;0.619 &nbsp;&nbsp; t<sub>TE</sub> = 0.381',
+     '§Sign of r<sub>TM</sub> vs angle',
+     '=&phi;<sub>i</sub> &lt; 60&deg;: Z<sub>2</sub>cos&phi;<sub>t</sub> &lt; Z<sub>1</sub>cos&phi;<sub>i</sub> &rArr; r<sub>TM</sub> &lt; 0 &nbsp;|&nbsp; &phi;<sub>i</sub> = 60&deg;: equal &rArr; r<sub>TM</sub> = 0 &nbsp;|&nbsp; &phi;<sub>i</sub> &gt; 60&deg;: r<sub>TM</sub> &gt; 0'],
+  r:'At 70&deg;: r<sub>TM</sub> = +0.173 (sign has flipped), r<sub>TE</sub> = &minus;0.619.',
+  n:'Passing through the Brewster angle, r<sub>TM</sub> goes through zero and changes sign (a 180&deg; phase jump of the reflected TM wave). r<sub>TE</sub> never changes sign and tends to &minus;1 at grazing incidence.'},
+
+{ g:'The wave now starts inside the soil (n<sub>1</sub> = &radic;3) and hits the soil/air surface at 40&deg; (n<sub>2</sub> = 1).',
+  s:['§Critical angle (only exists from denser to rarer)',
+     '=&phi;<sub>c</sub> = arcsin(n<sub>2</sub>/n<sub>1</sub>) = arcsin(1/&radic;3) = 35.26&deg;',
+     '§Compare',
+     '=&phi;<sub>i</sub> = 40&deg; &gt; &phi;<sub>c</sub> &rArr; Snell would need sin&phi;<sub>t</sub> = &radic;3&middot;sin40&deg; = 1.113 &gt; 1 &rArr; no real &phi;<sub>t</sub>',
+     '§Consequence: total internal reflection',
+     '=|r<sub>TE</sub>| = |r<sub>TM</sub>| = 1 &nbsp;(complex r: only the phase changes)',
+     '§The field in the air is evanescent',
+     '=k<sub>x</sub> = k<sub>1</sub>sin&phi;<sub>i</sub> = k<sub>0</sub>&middot;1.113 &gt; k<sub>0</sub> &rArr; k<sub>z2</sub> = &radic;(k<sub>0</sub>&sup2; &minus; k<sub>x</sub>&sup2;) = &minus;j&alpha;, &nbsp; &alpha; = k<sub>0</sub>&radic;(1.113&sup2; &minus; 1) = 0.489k<sub>0</sub>',
+     '=at 100 MHz: k<sub>0</sub> = 2.094 m<sup>&minus;1</sup> &rArr; &alpha; = 1.02 m<sup>&minus;1</sup>: field drops to 1/e within about 1 m above the ground',
+     '§What if the angle were 30&deg; (&lt; &phi;<sub>c</sub>)?',
+     '=sin&phi;<sub>t</sub> = &radic;3&middot;0.5 = 0.866 &rArr; &phi;<sub>t</sub> = 60&deg;; compute normally with Z<sub>1</sub> = 217.7 &Omega;, Z<sub>2</sub> = 377 &Omega;: r<sub>TE</sub> = (377&middot;0.866 &minus; 217.7&middot;0.5)/(326.5 + 108.9) = +0.50'],
+  r:'At 40&deg; from inside the soil: total internal reflection (|r| = 1), only an evanescent field above the surface.',
+  n:'Always check &phi;<sub>c</sub> first when going from a denser to a rarer medium. Note that r is positive when going dense &rarr; rare (Z<sub>2</sub> &gt; Z<sub>1</sub>).'},
+
+{ g:'Soil &sigma; = 3&middot;10<sup>&minus;4</sup> S/m, &epsilon;<sub>r</sub> = 3, but now f = 100 kHz.',
+  s:['§Loss tangent',
+     '=&omega; = 2&pi;&middot;10<sup>5</sup> = 6.283&middot;10<sup>5</sup> s<sup>&minus;1</sup> &nbsp;&nbsp; &omega;&epsilon; = 6.283&middot;10<sup>5</sup>&middot;3&middot;8.854&middot;10<sup>&minus;12</sup> = 1.669&middot;10<sup>&minus;5</sup> S/m',
+     '=&sigma;/&omega;&epsilon; = 3&middot;10<sup>&minus;4</sup>/1.669&middot;10<sup>&minus;5</sup> = 18.0 &raquo; 1 &rArr; (approximately) good conductor',
+     '§Good-conductor skin depth (sheet)',
+     '=&delta; = &radic;(2/&omega;&mu;&sigma;) = &radic;(2/(6.283&middot;10<sup>5</sup>&middot;4&pi;&middot;10<sup>&minus;7</sup>&middot;3&middot;10<sup>&minus;4</sup>)) = &radic;(2/2.369&middot;10<sup>&minus;7</sup>) = 91.9 m',
+     '§Exact general formula (to check the approximation)',
+     '=&alpha; = &omega;&radic;(&mu;&epsilon;/2)[&radic;(1 + 18&sup2;) &minus; 1]<sup>&frac12;</sup> = 2.567&middot;10<sup>&minus;3</sup>&middot;&radic;17.03 = 0.01058 m<sup>&minus;1</sup> &rArr; &delta; = 94.5 m',
+     '§Compare with 100 MHz',
+     '=100 MHz: &delta; = 30.7 m (low-loss dielectric) &nbsp;&nbsp; 100 kHz: &delta; = 94.5 m'],
+  r:'At 100 kHz: &sigma;/&omega;&epsilon; = 18, &delta; &asymp; 92 m (good-conductor formula), 94.5 m exact.',
+  n:'Lower frequency &rArr; deeper penetration. The good-conductor formula is within 3 % here because &sigma;/&omega;&epsilon; = 18; at 100 MHz (0.018) it was off by a factor 10.'},
+
+{ g:'Sea water: &sigma; = 4 S/m, &epsilon;<sub>r</sub> = 81, &mu;<sub>r</sub> = 1, f = 1 MHz.',
+  s:['§Loss tangent',
+     '=&omega;&epsilon; = 2&pi;&middot;10<sup>6</sup>&middot;81&middot;8.854&middot;10<sup>&minus;12</sup> = 4.506&middot;10<sup>&minus;3</sup> S/m &nbsp;&rArr;&nbsp; &sigma;/&omega;&epsilon; = 888 &raquo; 1',
+     '§Skin depth (good conductor)',
+     '=&delta; = &radic;(2/&omega;&mu;&sigma;) = &radic;(2/(6.283&middot;10<sup>6</sup>&middot;1.257&middot;10<sup>&minus;6</sup>&middot;4)) = &radic;(2/31.58) = 0.252 m',
+     '§Attenuation in dB',
+     '=&alpha; = 1/&delta; = 3.97 Np/m = 8.686&middot;3.97 = 34.5 dB/m',
+     '§Wave impedance',
+     '=Z = (1 + j)/(&sigma;&delta;) = (1 + j)/(4&middot;0.252) = (1 + j)&middot;0.99 &Omega;',
+     '§Reflection at the sea surface (normal incidence from air)',
+     '=r = (Z &minus; 377)/(Z + 377) &asymp; &minus;0.995 &rArr; 99 % of the power is reflected'],
+  r:'&delta; = 0.25 m, attenuation 34.5 dB per metre; the sea is nearly a perfect mirror for a 1 MHz wave.',
+  n:'Submarines use VLF (3&ndash;30 kHz) because &delta; &prop; 1/&radic;f: at 10 kHz, &delta; = 2.5 m.'}
+];
+  var QST = [
+"A plane wave E<sub>i</sub> = (E<sub>x0</sub><b>x</b> + E<sub>y0</sub><b>y</b>) e<sup>&minus;jk<sub>0</sub>z</sup> propagates in region I (z &lt; 0, &epsilon;<sub>0</sub>, &mu;<sub>0</sub>) towards a half-space (z &gt; 0) filled with metallic rods that are now oriented along <b>x</b>. The artificial medium is described by &epsilon;<sub>0</sub>, &mu;<sub>0</sub> and the anisotropic conductivity <b>&sigma; = (&infin;, 0, 0)</b>. Calculate the electric and magnetic fields in regions I and II and the surface current at z = 0.",
+"A plane wave that is linearly polarized at 45&deg;, E<sub>i</sub> = (E<sub>0</sub>/&radic;2)(<b>x</b> + <b>y</b>) e<sup>&minus;jk<sub>0</sub>z</sup>, propagates in free space towards a half-space filled with metallic rods parallel to y (&sigma; = (0, &infin;, 0), &epsilon;<sub>0</sub>, &mu;<sub>0</sub>). Which fraction of the incident power is transmitted into region II and which is reflected? Generalize to a polarization angle &psi; measured from the x-axis.",
+"The circularly polarized wave E<sub>i</sub> = E<sub>0</sub>(<b>x</b> + j<b>y</b>) e<sup>&minus;jk<sub>0</sub>z</sup> propagates in free space towards a half-space of metallic rods parallel to y (&sigma; = (0, &infin;, 0)). Determine the transmitted and the reflected fields, the total field in region I, and the polarization and power of the transmitted and reflected waves.",
+"A plane wave E<sub>i</sub> = (E<sub>x0</sub><b>x</b> + E<sub>y0</sub><b>y</b>) e<sup>&minus;jk<sub>0</sub>z</sup> in free space meets two rod grids: grid 1 at z = 0 with rods along y (&sigma; = (0, &infin;, 0)) and, further back at z = L, grid 2 with rods along x (&sigma; = (&infin;, 0, 0)). What is transmitted behind both grids? What changes if a third grid with rods at 45&deg; is placed between them?",
+"An x-polarized plane wave E<sub>i</sub> = E<sub>0</sub><b>x</b> e<sup>&minus;jk<sub>0</sub>z</sup> propagates in free space towards a half-space of metallic rods whose axis is rotated by the angle &alpha; in the x&ndash;y plane, i.e. the rods point along <b>u</b> = cos&alpha; <b>x</b> + sin&alpha; <b>y</b> (infinite conductivity along u, zero perpendicular to it). Find the transmitted and reflected fields and the transmitted power fraction.",
+"A purely y-polarized plane wave E<sub>i</sub> = E<sub>0</sub><b>y</b> e<sup>&minus;jk<sub>0</sub>z</sup> propagates in free space (z &lt; 0) towards the rod half-space with &sigma; = (0, &infin;, 0). Give the total E- and H-field in region I and determine the positions of the maxima and minima of |E<sub>y</sub>| and |H<sub>x</sub>|. What is the standing wave ratio?",
+"Same set-up as Exercise 3a, but the conductivity along the rods is finite: <b>&sigma; = (0, &sigma;<sub>y</sub>, 0)</b> with &sigma;<sub>y</sub> = 10<sup>5</sup> S/m, at f = 1 GHz. Calculate the reflection coefficient of the y-component, the penetration depth of E<sub>y</sub> into region II, and the fraction of the y-power that is absorbed. What happens to the x-component?",
+"A plane wave in free space with f = 100 MHz propagates towards a <b>wet</b> soil surface under the angle of incidence &phi;<sub>i</sub> = 40&deg;; the soil now has <b>&epsilon;<sub>r</sub> = 9</b>, &mu;<sub>r</sub> = 1. Calculate the transmission and reflection coefficients for i) a TE wave and ii) a TM wave, and give the Brewster angle.",
+"A plane wave in free space with f = 100 MHz propagates towards a soil surface (&epsilon;<sub>r</sub> = 3, &mu;<sub>r</sub> = 1) under the angle of incidence <b>&phi;<sub>i</sub> = 70&deg;</b>. Calculate r<sub>TE</sub> and r<sub>TM</sub> and explain the sign of r<sub>TM</sub> compared with the 40&deg; case.",
+"A plane wave with f = 100 MHz travels <b>inside the soil</b> (&epsilon;<sub>r</sub> = 3, &mu;<sub>r</sub> = 1) and hits the soil/air surface from below under the angle of incidence &phi;<sub>i</sub> = 40&deg;. What happens to the wave? Describe the field in the air. What would change for &phi;<sub>i</sub> = 30&deg;?",
+"A plane wave in free space propagates towards a soil surface with &epsilon;<sub>r</sub> = 3, &mu;<sub>r</sub> = 1 and conductivity &sigma; = 3&middot;10<sup>&minus;4</sup> S/m, but now at <b>f = 100 kHz</b>. What is the corresponding skin depth? Which formula is valid and why?",
+"A plane wave in air hits the sea surface (sea water: &sigma; = 4 S/m, &epsilon;<sub>r</sub> = 81, &mu;<sub>r</sub> = 1) at <b>f = 1 MHz</b>. Calculate the skin depth, the attenuation in dB per metre, the wave impedance of the sea water and the reflection coefficient at normal incidence."
+];
+  function ready(fn){ if(document.readyState!=='loading') setTimeout(fn,0); else document.addEventListener('DOMContentLoaded',function(){setTimeout(fn,0);}); }
+  function txt(el){ return el ? el.textContent.replace(/\s+/g,' ').trim() : ''; }
+
+  function render(sol){
+    if(!sol) return '';
+    var h='', n=0;
+    if(sol.fix) h+='<div class="twm-fix">'+sol.fix+'</div>';
+    if(sol.g) h+='<div class="twm-given"><b>Given:</b> '+sol.g+'</div>';
+    (sol.s||[]).forEach(function(line){
+      var c=line.charAt(0), rest=line.slice(1);
+      if(c==='§'){ n++; h+='<h4><span class="twm-n">'+n+'</span><span>'+rest+'</span></h4>'; }
+      else if(c==='='){ h+='<div class="twm-eq">'+rest+'</div>'; }
+      else if(c==='!'){ h+='<div class="twm-warn">'+rest+'</div>'; }
+      else { h+='<p>'+line+'</p>'; }
+    });
+    if(sol.r) h+='<div class="twm-res">'+sol.r+'</div>';
+    if(sol.n) h+='<div class="twm-note">'+sol.n+'</div>';
+    return h;
+  }
+
+  ready(function(){
+    var items=[];
+    if(CFG.mode==='pairs'){
+      // heading + answer block pairs inside a section (e.g. "Q1." h3 followed by a .note)
+      var start=document.querySelector(CFG.start);
+      for(var el=start?start.nextElementSibling:null; el && !el.matches(CFG.stop); el=el.nextElementSibling){
+        if(el.matches(CFG.q)){
+          var ans=el.nextElementSibling;
+          while(ans && !ans.matches(CFG.a) && !ans.matches(CFG.q) && !ans.matches(CFG.stop)) ans=ans.nextElementSibling;
+          if(ans && ans.matches(CFG.a)) items.push({card:ans, q:txt(el), clone:ans, tag:CFG.tagText||''});
+        }
+      }
+    } else {
+      document.querySelectorAll(CFG.card).forEach(function(c){
+        items.push({card:c, q:txt(c.querySelector(CFG.title)), tag:CFG.tag?txt(c.querySelector(CFG.tag)):'', clone:CFG.clone?c.querySelector(CFG.clone):null});
+      });
+    }
+    if(!items.length) return;
+
+    var ov=document.createElement('div'); ov.className='twm-ov'; ov.setAttribute('role','dialog'); ov.setAttribute('aria-modal','true');
+    ov.innerHTML='<div class="twm-box"><div class="twm-head"><div class="twm-meta"><div class="twm-tag"></div><div class="twm-q"></div></div>'+
+      '<button class="twm-x" type="button" aria-label="Close">&times;</button></div><div class="twm-body"></div>'+
+      '<div class="twm-foot"><button type="button" data-d="-1">&larr; Previous twist</button><span class="twm-pos"></span><span class="twm-sp"></span>'+
+      '<span>Esc to close</span><button type="button" data-d="1">Next twist &rarr;</button></div></div>';
+    document.body.appendChild(ov);
+    var cur=-1, tagEl=ov.querySelector('.twm-tag'), qEl=ov.querySelector('.twm-q'), body=ov.querySelector('.twm-body'), pos=ov.querySelector('.twm-pos');
+    var prevB=ov.querySelector('[data-d="-1"]'), nextB=ov.querySelector('[data-d="1"]'), lastFocus=null;
+
+    function show(i){
+      cur=i; var it=items[i], sol=SOL[i]||null;
+      tagEl.textContent=(CFG.label||'Twist')+' '+(i+1)+(it.tag?' · '+it.tag:'');
+      qEl.textContent=it.q;
+      var h='';
+      var fq=(QST[i]||'');
+      if(fq) h+='<div class="twm-fq">'+fq+'</div><div class="twm-solhead">SOLUTION</div>';
+      if(sol && sol.fix) h+='<div class="twm-fix">'+sol.fix+'</div>';
+      if(it.clone){
+        var cl=it.clone.cloneNode(true); cl.removeAttribute('id'); cl.style.display='block'; cl.classList.add('open');
+        cl.querySelectorAll('.twm-btn').forEach(function(b){b.remove();});
+        cl.querySelectorAll('[style*="display:none"],[style*="display: none"]').forEach(function(e){e.style.display='';});
+        h+='<div class="twm-clone">'+cl.outerHTML+'</div>';
+        if(sol){ var extra=Object.assign({},sol); delete extra.fix; h+=render(extra); }
+      } else {
+        h+= sol ? render(Object.assign({},sol,{fix:null})) : '<p>No extended solution yet.</p>';
+      }
+      body.innerHTML=h; body.scrollTop=0;
+      pos.textContent=(i+1)+' / '+items.length;
+      prevB.disabled=i===0; nextB.disabled=i===items.length-1;
+    }
+    function open(i){ lastFocus=document.activeElement; show(i); ov.classList.add('open'); document.documentElement.style.overflow='hidden'; ov.querySelector('.twm-x').focus(); }
+    function close(){ ov.classList.remove('open'); document.documentElement.style.overflow=''; if(lastFocus&&lastFocus.focus) lastFocus.focus(); }
+
+    items.forEach(function(it,i){
+      var b=document.createElement('button'); b.type='button'; b.className='twm-btn'; b.innerHTML='Full solution &#10530;';
+      b.addEventListener('click',function(e){ e.stopPropagation(); e.preventDefault(); open(i); });
+      if(CFG.mode==='pairs') it.card.appendChild(b);
+      else (CFG.btnIn ? (it.card.querySelector(CFG.btnIn)||it.card) : it.card).appendChild(b);
+    });
+    ov.addEventListener('click',function(e){ if(e.target===ov) close(); });
+    ov.querySelector('.twm-x').addEventListener('click',close);
+    prevB.addEventListener('click',function(){ if(cur>0) show(cur-1); });
+    nextB.addEventListener('click',function(){ if(cur<items.length-1) show(cur+1); });
+    document.addEventListener('keydown',function(e){
+      if(!ov.classList.contains('open')) return;
+      if(e.key==='Escape'){ e.preventDefault(); e.stopPropagation(); close(); }
+      else if(e.key==='ArrowRight' && cur<items.length-1){ e.stopPropagation(); show(cur+1); }
+      else if(e.key==='ArrowLeft' && cur>0){ e.stopPropagation(); show(cur-1); }
+      else e.stopPropagation();
+    },true);
+  });
+})();
+</script>
+<!-- TWIST-MODAL:END -->
+
+</body>
+</html>

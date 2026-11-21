@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Field Theory Study Hub</title>
+<meta name="description" content="All Field Theory study pages — lecture slides, exercises, guides, explorers and formula references — in one place.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='9' fill='%23a46bff'/%3E%3Cpath d='M5 20c3-9 6-9 9 0s6 9 9 0 6-9 9 0' fill='none' stroke='%23ffffff' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/assets/app.css">
+<script src="/assets/common.js"></script>
+<script src="/assets/shell.js"></script>
+<script src="/assets/chat.js" defer></script>
+</head>
+<body class="app home">
+
+<aside class="side" id="side" aria-label="Menu"></aside>
+<div class="side-scrim" id="side-scrim"></div>
+
+<main class="view">
+  <header class="view-top">
+    <button class="icon-btn side-btn-m" id="side-toggle" type="button" aria-label="Menu"></button>
+    <div class="view-title">
+      <h1 id="site-title">Field Theory Study Hub</h1>
+      <p class="sub" id="site-sub"></p>
+    </div>
+    <label class="search" id="search-wrap">
+      <span id="search-icon"></span>
+      <input id="q" type="search" placeholder="Search every page — e.g. Brewster, HPBW, cut-off…" autocomplete="off" spellcheck="false" aria-label="Search">
+      <kbd>/</kbd>
+      <button class="icon-btn clear" id="clear" type="button" aria-label="Clear search"></button>
+    </label>
+  </header>
+
+  <section class="kpis" id="kpis"></section>
+
+  <section class="widgets">
+    <div class="panel" id="recent">
+      <div class="panel-h"><h2>Continue where you left off</h2><span class="hint">recently opened pages</span></div>
+      <div class="recent-list" id="recent-list"></div>
+    </div>
+    <div class="panel">
+      <div class="panel-h"><h2>Your progress</h2><span class="hint">pages opened per section</span></div>
+      <div class="prog" id="prog"></div>
+    </div>
+  </section>
+
+  <section class="panel" id="pages-panel">
+    <div class="panel-h"><h2 id="pages-h">All pages</h2><div class="chips" id="chips" role="group" aria-label="Filter by section"></div></div>
+    <div id="content"><div class="empty">Loading pages…</div></div>
+  </section>
+
+  <footer class="foot" id="foot"></footer>
+</main>
+
+<script>
+(() => {
+  const { esc, badge, ICONS, store } = Hub;
+  const $ = (id) => document.getElementById(id);
+  const params = new URLSearchParams(location.search);
+  const state = { q: params.get('q') || '', cat: params.get('cat') || 'all', data: null, results: null };
+  let searchTimer = null;
+  let searchSeq = 0;
+
+  Shell.mount({ active: null });
+  $('search-icon').outerHTML = ICONS.search;
+  $('clear').innerHTML = ICONS.close;
+  $('side-toggle').innerHTML = ICONS.menu;
+  $('side-toggle').addEventListener('click', () => Shell.toggle());
+  $('q').value = state.q;
+
+  const SHORT = { lectures: 'Lecture slides', newexercises: 'New exercises', exercises: 'Exercises', books: 'Book', guides: 'Exam guides', concepts: 'Concepts', reference: 'Reference', other: 'Other' };
+  const IC = {
+    eye: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>',
+    path: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="18" r="2"/><circle cx="19" cy="6" r="2"/><path d="M7 18h6a4 4 0 0 0 0-8h-2a4 4 0 0 1 0-8h6"/></svg>',
+  };
+
+  function syncUrl() {
+    const p = new URLSearchParams();
+    if (state.q) p.set('q', state.q);
+    if (state.cat !== 'all') p.set('cat', state.cat);
+    const qs = p.toString();
+    history.replaceState(null, '', qs ? `/?${qs}` : '/');
+    $('search-wrap').classList.toggle('has-q', !!state.q);
+    document.body.classList.toggle('searching', !!state.q);
+  }
+
+  function renderHeader() {
+    const { site, pages, categories } = state.data;
+    $('site-title').textContent = site.title;
+    $('site-sub').textContent = site.subtitle;
+    const count = (id) => pages.filter((p) => p.category === id).length;
+    const chip = (id, name, n) =>
+      `<button type="button" class="chip cat-${esc(id)}" data-cat="${esc(id)}" aria-pressed="${state.cat === id}">` +
+      `${id === 'all' ? '' : '<span class="dot"></span>'}${esc(name)} <span class="n">${n}</span></button>`;
+    $('chips').innerHTML = chip('all', 'All', pages.length) + categories.filter((c) => count(c.id)).map((c) => chip(c.id, SHORT[c.id] || c.name, count(c.id))).join('');
+    $('foot').innerHTML = `Pages are served unmodified from the <code>pages/</code> folder — drop a new <code>.html</code> file there and it appears automatically. ` +
+      `Keyboard: <code>/</code> search · <code>Esc</code> clear · <code>M</code> menu.`;
+  }
+
+  // ---- KPI tiles, recent list and progress ring
+  function renderKpis() {
+    const { pages } = state.data;
+    const seen = store.get('hub.seen', {});
+    const of = (cat) => pages.filter((p) => p.category === cat);
+    const viewed = pages.filter((p) => seen[p.slug]).length;
+    const steps = of('concepts');
+    const stepsSeen = steps.filter((p) => seen[p.slug]).length;
+    const exNums = new Set(of('exercises').map((p) => p.number).filter((n) => /^\d+$/.test(n)));
+    const pct = (a, b) => (b ? Math.round((100 * a) / b) : 0);
+    $('kpis').innerHTML = `
+      <button class="kpi g1" type="button" data-cat="lectures">
+        <div class="k">Professor’s lecture slides</div>
+        <div class="v">${of('lectures').length}<small>decks</small></div>
+        <div class="d">Read first — every slide, equation and example</div>
+      </button>
+      <button class="kpi g2" type="button" data-cat="exercises">
+        <div class="k">Exercises</div>
+        <div class="v">${exNums.size}<small>exercises</small>${of('exercises').length}<small>pages</small></div>
+        <div class="d">${of('newexercises').length ? `+ ${of('newexercises').length} new exercises (WS 26/27) · ` : ''}Worked solutions, simulations, twists and practice sheets</div>
+      </button>
+      <div class="minis">
+        <div class="mini"><span class="ic p">${IC.eye}</span><div class="tx"><b>${viewed} / ${pages.length}</b><span>pages opened</span></div><span class="pill p">${pct(viewed, pages.length)}%</span></div>
+        <div class="mini"><span class="ic c">${IC.path}</span><div class="tx"><b>${stepsSeen} / ${steps.length}</b><span>concept steps read</span></div><span class="pill c">${pct(stepsSeen, steps.length)}%</span></div>
+      </div>`;
+  }
+
+  function ago(t) {
+    if (!t) return '';
+    const s = (Date.now() - t) / 1000;
+    if (s < 60) return 'just now';
+    if (s < 3600) return `${Math.floor(s / 60)} min ago`;
+    if (s < 86400) return `${Math.floor(s / 3600)} h ago`;
+    return `${Math.floor(s / 86400)} d ago`;
+  }
+
+  function renderRecent() {
+    const seen = store.get('hub.seen', {});
+    const recent = store.get('hub.recent', []).map((s) => state.data.pages.find((p) => p.slug === s)).filter(Boolean).slice(0, 6);
+    const first = state.data.pages[0];
+    $('recent-list').innerHTML = recent.length ? recent.map((p) => {
+      const { cat, prefix } = Hub.label(p, state.data.categories);
+      return `<a class="recent-item cat-${esc(p.category)}" href="/page/${esc(p.slug)}">${badge(p)}` +
+        `<span style="min-width:0"><span class="t" style="display:block">${esc(prefix + p.title)}</span><span class="c">${esc(cat)}</span></span>` +
+        `<span class="when">${esc(ago(seen[p.slug]))}</span></a>`;
+    }).join('') : `<div class="recent-empty">Nothing opened yet — start with ${first ? `<a href="/page/${esc(first.slug)}">${esc(first.title)}</a>` : 'Lecture 1'}.</div>`;
+  }
+
+  function renderProgress() {
+    const { pages, categories } = state.data;
+    const seen = store.get('hub.seen', {});
+    const cats = categories.map((c) => {
+      const list = pages.filter((p) => p.category === c.id);
+      return { id: c.id, name: SHORT[c.id] || c.name, n: list.length, v: list.filter((p) => seen[p.slug]).length };
+    }).filter((c) => c.n);
+    const N = cats.reduce((a, c) => a + c.n, 0) || 1;
+    const V = cats.reduce((a, c) => a + c.v, 0);
+    const r = 58, C = 2 * Math.PI * r, gap = 4;
+    let off = 0;
+    const arcs = cats.map((c) => {
+      const L = Math.max(C * c.n / N - gap, 1);
+      const s = `<g class="cat-${c.id}" transform="rotate(-90 75 75)">` +
+        `<circle cx="75" cy="75" r="${r}" fill="none" stroke="var(--cat)" stroke-opacity=".2" stroke-width="14" stroke-dasharray="${L} ${C}" stroke-dashoffset="${-off}"/>` +
+        (c.v ? `<circle cx="75" cy="75" r="${r}" fill="none" stroke="var(--cat)" stroke-width="14" stroke-dasharray="${L * c.v / c.n} ${C}" stroke-dashoffset="${-off}"/>` : '') + '</g>';
+      off += C * c.n / N;
+      return s;
+    }).join('');
+    $('prog').innerHTML = `<svg viewBox="0 0 150 150" role="img" aria-label="${V} of ${N} pages opened">${arcs}` +
+      `<text x="75" y="76" text-anchor="middle" class="center-v">${Math.round(100 * V / N)}%</text><text x="75" y="96" text-anchor="middle" class="center-k">${V} of ${N} opened</text></svg>` +
+      `<div class="prog-legend">${cats.map((c) => `<div class="prog-row cat-${c.id}"><div class="lab"><span>${esc(c.name)}</span><b>${c.v}/${c.n}</b></div><div class="bar"><i style="width:${(100 * c.v) / c.n}%"></i></div></div>`).join('')}</div>`;
+  }
+
+  function highlight(text, q) {
+    let html = esc(text);
+    const terms = q.split(/\s+/).filter((t) => t.length > 1).map((t) => esc(t).replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
+    if (!terms.length) return html;
+    return html.replace(new RegExp(`(${terms.join('|')})`, 'gi'), '<mark>$1</mark>');
+  }
+
+  function rowHtml(p, snippet) {
+    const seen = store.get('hub.seen', {});
+    const tags = (p.tags || []).map((t) => `<span class="tag">${esc(t)}</span>`).join('');
+    return `<li><a class="row cat-${esc(p.category)}" href="/page/${esc(p.slug)}">
+      ${badge(p)}
+      <div class="row-main">
+        <div class="row-title">${state.q ? highlight(p.title, state.q) : esc(p.title)}${seen[p.slug] ? '<span class="seen-dot" title="Viewed before"></span>' : ''}</div>
+        ${p.description ? `<div class="row-desc">${state.q ? highlight(p.description, state.q) : esc(p.description)}</div>` : ''}
+        ${snippet ? `<div class="snippet">${highlight(snippet, state.q)}</div>` : ''}
+        <div class="row-meta">${tags}<span class="tag file">${esc(p.file)}</span></div>
+      </div>
+      <span class="go">${ICONS.arrowRight}</span>
+    </a></li>`;
+  }
+
+  function renderContent() {
+    const { pages, categories } = state.data;
+    const inCat = (p) => state.cat === 'all' || p.category === state.cat;
+    const catName = state.cat === 'all' ? '' : (categories.find((c) => c.id === state.cat) || {}).name || '';
+
+    if (state.q) {
+      $('pages-h').textContent = 'Search results';
+      if (!state.results) { $('content').innerHTML = '<div class="empty">Searching…</div>'; return; }
+      const bySlug = new Map(pages.map((p) => [p.slug, p]));
+      const hits = state.results.filter((r) => bySlug.has(r.slug) && inCat(bySlug.get(r.slug)));
+      $('content').innerHTML = hits.length
+        ? `<p class="results-head">${hits.length} page${hits.length === 1 ? '' : 's'} mention “${esc(state.q)}”</p>
+           <ul class="list">${hits.map((r) => rowHtml(bySlug.get(r.slug), r.snippet)).join('')}</ul>`
+        : `<div class="empty">Nothing matches “${esc(state.q)}”${state.cat !== 'all' ? ' in this section' : ''}.</div>`;
+      return;
+    }
+
+    $('pages-h').textContent = catName || 'All pages';
+    $('content').innerHTML = categories.filter((c) => state.cat === 'all' || c.id === state.cat).map((c) => {
+      const list = pages.filter((p) => p.category === c.id);
+      if (!list.length) return '';
+      return `<section class="section cat-${esc(c.id)}" id="sec-${esc(c.id)}">
+        <div class="section-head"><h2>${esc(c.name)}</h2><p>${esc(c.blurb || '')}</p></div>
+        <ul class="list">${list.map((p) => rowHtml(p)).join('')}</ul>
+      </section>`;
+    }).join('');
+  }
+
+  function render() {
+    syncUrl();
+    renderKpis();
+    renderRecent();
+    renderProgress();
+    $('chips').querySelectorAll('.chip').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.cat === state.cat)));
+    renderContent();
+  }
+
+  async function runSearch() {
+    const q = state.q;
+    const seq = ++searchSeq;
+    if (!q) { state.results = null; render(); return; }
+    try {
+      const res = await fetch(`/api/search?q=${encodeURIComponent(q)}`, { cache: 'no-store' });
+      const json = await res.json();
+      if (seq !== searchSeq) return;
+      state.results = json.results;
+    } catch {
+      state.results = [];
+    }
+    render();
+  }
+
+  $('q').addEventListener('input', (e) => {
+    state.q = e.target.value.trim();
+    state.results = null;
+    clearTimeout(searchTimer);
+    searchTimer = setTimeout(runSearch, 160);
+    if (!state.q) runSearch();
+    else { syncUrl(); }
+  });
+  $('clear').addEventListener('click', (e) => {
+    e.preventDefault();
+    $('q').value = ''; state.q = ''; runSearch(); $('q').focus();
+  });
+  $('chips').addEventListener('click', (e) => {
+    const b = e.target.closest('.chip');
+    if (!b) return;
+    state.cat = b.dataset.cat;
+    render();
+  });
+  // KPI tiles: show that section of the list
+  $('kpis').addEventListener('click', (e) => {
+    const b = e.target.closest('.kpi[data-cat]');
+    if (!b) return;
+    state.cat = b.dataset.cat;
+    render();
+    $('pages-panel').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+  document.addEventListener('keydown', (e) => {
+    const typing = /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName);
+    if (e.key === '/' && document.activeElement !== $('q')) { e.preventDefault(); $('q').focus(); $('q').select(); }
+    else if (e.key === 'Escape' && document.activeElement === $('q')) { $('q').value = ''; state.q = ''; runSearch(); }
+    else if (e.key === 'Escape') Shell.close();
+    else if (!typing && !e.ctrlKey && !e.metaKey && !e.altKey && (e.key === 'm' || e.key === 'M')) Shell.toggle();
+  });
+
+  // ---- Keep your place: Back / Dashboard returns to the same spot instead of the top.
+  // The list is built after loading, so the browser cannot restore the position itself — we do it.
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  const SS = (k, v) => { try { if (v === undefined) return sessionStorage.getItem(k); sessionStorage.setItem(k, v); } catch { return null; } };
+  const posKey = () => 'hub.dash.pos' + location.search;
+  let posTimer = null;
+  window.addEventListener('scroll', () => { clearTimeout(posTimer); posTimer = setTimeout(() => SS(posKey(), String(Math.round(scrollY))), 120); }, { passive: true });
+  window.addEventListener('pagehide', () => SS(posKey(), String(Math.round(scrollY))));
+  document.addEventListener('click', (e) => { const a = e.target.closest('a[href^="/page/"]'); if (a) { SS(posKey(), String(Math.round(scrollY))); SS('hub.dash.last', a.getAttribute('href')); } });
+  let restored = false;
+  function restorePosition() {
+    if (restored) return; restored = true;
+    const nav = (performance.getEntriesByType && performance.getEntriesByType('navigation')[0]) || {};
+    const back = nav.type === 'back_forward' || SS('hub.dash.return') === '1';
+    SS('hub.dash.return', '0');
+    const y = +SS(posKey());
+    const last = SS('hub.dash.last');
+    if (back && y) requestAnimationFrame(() => window.scrollTo(0, y));
+    if (back && last) {
+      const row = document.querySelector(`#content a[href="${last}"]`);
+      if (row) { row.classList.add('just-visited'); setTimeout(() => row.classList.remove('just-visited'), 2200);
+        if (!y) row.scrollIntoView({ block: 'center' }); }
+    }
+  }
+  function flashLast() {
+    const last = SS('hub.dash.last');
+    const row = last && document.querySelector(`#content a[href="${last}"]`);
+    if (row) { row.classList.add('just-visited'); setTimeout(() => row.classList.remove('just-visited'), 2200); }
+  }
+  // Page restored from the browser cache (Back): keep the exact scroll, refresh the lists, flash the row.
+  window.addEventListener('pageshow', (e) => { if (e.persisted && state.data) { const y = scrollY; render(); Shell.refresh(); window.scrollTo(0, y); flashLast(); } });
+
+  Hub.loadPages().then((data) => {
+    state.data = data;
+    if (state.cat !== 'all' && !data.categories.some((c) => c.id === state.cat)) state.cat = 'all';
+    Shell.setData(data, null);
+    renderHeader();
+    if (state.q) runSearch(); else render();
+    restorePosition();
+  }).catch((err) => {
+    $('content').innerHTML = `<div class="empty">Could not load the page list (${esc(err.message)}). Is the server running?</div>`;
+  });
+})();
+</script>
+</body>
+</html>

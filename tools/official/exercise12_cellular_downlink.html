@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Field Theory &mdash; Exercise 12 Interactive</title>
+@@CSS@@
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <p class="kicker">Field Theory &middot; Exercise 12 &middot; Line-of-sight cellular downlink</p>
+    <h1>One base station, <em>eight mobiles</em></h1>
+    <p class="lede">P<sub>BS</sub> = 42 dBm shared by 8 users, G<sub>BS</sub> = 10 dB, short lossless dipoles in the mobiles, 1 GHz, free space. Find the dipole gain, the power per channel, the maximum range for &minus;80 dBm, the extra gain needed to double the range, and what 2 GHz does to it.</p>
+  </header>
+  <nav class="tabs">
+    <button data-tab="q" class="active">Question</button>
+    <button data-tab="a">a &middot; Dipole gain</button>
+    <button data-tab="b">b &middot; Power per channel</button>
+    <button data-tab="c">c &middot; Maximum distance</button>
+    <button data-tab="de">d, e &middot; Double range / 2 GHz</button>
+    <button data-tab="calc">Link calculator</button>
+    <button data-tab="twist">&#8635; Twisted questions</button>
+    <button data-tab="sum">&check; Summary</button>
+  </nav>
+
+  <section class="panel show" id="tab-q">
+    <div class="grid">
+      <div class="card">
+        <h2>The original question (Exercise 12)</h2>
+        <p>Consider a line-of-sight downlink of a cellular network. The transmitted power of the base station is <b>P<sub>BS</sub> = 42 dBm for 8 mobile systems</b>. The used carrier frequency is <b>1 GHz</b>. The antenna array of the base station has a gain of <b>G<sub>BS</sub> = 10 dB</b>, whereas a <b>short lossless dipole</b> is assumed as antenna for the mobile stations.</p>
+        <ol type="a">
+          <li>What is the gain of a lossless short/ideal dipole?</li>
+          <li>Calculate the maximum power for each of the 8 user channels in dBm. Assume only free-space losses between the base station (BS) and the mobile systems (MS).</li>
+          <li>Determine the maximum distance between the BS and the MS if the minimum received power is &minus;80 dBm.</li>
+          <li>How much (in dB) has the antenna gain of the MS to be increased to double the maximum distance between the BS and the MS?</li>
+          <li>Now we consider a carrier frequency of 2 GHz. How much is the maximum distance between the BS and the MS reduced, if all other parameters remain identical?</li>
+        </ol>
+      </div>
+      <div class="card">
+        <h3>The link (dB form of Friis)</h3>
+        <div class="eqline res">P<sub>MS</sub>[dBm] = P<sub>ch</sub>[dBm] + G<sub>BS</sub>[dB] + G<sub>MS</sub>[dBi] &minus; L<sub>fs</sub>[dB], &nbsp; L<sub>fs</sub> = 20log(4&pi;R/&lambda;)</div>
+        <svg id="linkSvg" viewBox="0 0 440 200"></svg>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel" id="tab-a">
+    <div class="grid">
+      <div class="card">
+        <h2>Part (a) &mdash; gain of a lossless short dipole</h2>
+        <div class="steps">
+          <div class="step"><h4>Pattern</h4><div class="eqline">F(&theta;) = sin&theta; (same for ideal and short dipole)</div></div>
+          <div class="step"><h4>Directivity</h4><div class="eqline">&Omega;<sub>A</sub> = 2&pi;&int;<sub>0</sub><sup>&pi;</sup>sin&sup3;&theta; d&theta; = 2&pi;&middot;4/3 = 8&pi;/3 &nbsp;&rArr;&nbsp; D<sub>0</sub> = 4&pi;/(8&pi;/3) = 1.5</div></div>
+          <div class="step"><h4>Lossless &rArr; G = D</h4><div class="eqline res">G<sub>MS</sub> = 1.5 &nbsp;&rArr;&nbsp; 10log(1.5) = <b>1.76 dBi</b></div></div>
+        </div>
+      </div>
+      <div class="card"><h3>sin&theta; pattern of the mobile antenna</h3><svg id="dipSvg" viewBox="0 0 440 240"></svg></div>
+    </div>
+  </section>
+
+  <section class="panel" id="tab-b">
+    <div class="grid">
+      <div class="card">
+        <h2>Part (b) &mdash; power per user channel</h2>
+        <div class="steps">
+          <div class="step"><h4>Total power in watts</h4><div class="eqline">P<sub>BS</sub> = 42 dBm = 10<sup>4.2</sup> mW = 15.85 W</div></div>
+          <div class="step"><h4>Split equally into 8 channels</h4><div class="eqline">P<sub>ch</sub> = P<sub>BS</sub>/8 &nbsp;&rArr;&nbsp; in dB: P<sub>ch</sub> = 42 dBm &minus; 10log(8) = 42 &minus; 9.03</div></div>
+          <div class="step"><h4>Result</h4><div class="eqline res">P<sub>ch</sub> = <b>32.97 dBm</b> &nbsp;(= 1.98 W)</div></div>
+        </div>
+        <div class="note">Dividing a power by N subtracts 10log(N) dB: halving = &minus;3 dB, &divide;8 = &minus;9 dB. (With the antenna gain the radiated EIRP per channel is 32.97 + 10 = 42.97 dBm.)</div>
+      </div>
+      <div class="card"><h3>8 channels sharing 15.85 W</h3><svg id="chSvg" viewBox="0 0 440 220"></svg></div>
+    </div>
+  </section>
+
+  <section class="panel" id="tab-c">
+    <div class="grid">
+      <div class="card">
+        <h2>Part (c) &mdash; maximum distance</h2>
+        <div class="steps">
+          <div class="step"><h4>Largest tolerable path loss</h4><div class="eqline">L<sub>fs,max</sub> = P<sub>ch</sub> + G<sub>BS</sub> + G<sub>MS</sub> &minus; P<sub>min</sub> = 32.97 + 10 + 1.76 &minus; (&minus;80) = 124.73 dB</div></div>
+          <div class="step"><h4>Wavelength</h4><div class="eqline">&lambda; = c/f = 3&middot;10<sup>8</sup>/10<sup>9</sup> = 0.3 m</div></div>
+          <div class="step"><h4>Solve L<sub>fs</sub> = 20log(4&pi;R/&lambda;) for R</h4><div class="eqline">4&pi;R/&lambda; = 10<sup>124.73/20</sup> = 10<sup>6.2365</sup> = 1.724&middot;10<sup>6</sup> &nbsp;&rArr;&nbsp; R = 1.724&middot;10<sup>6</sup>&middot;0.3/(4&pi;)</div></div>
+          <div class="step"><h4>Result</h4><div class="eqline res">R<sub>max</sub> &asymp; <b>41.2 km</b></div></div>
+        </div>
+        <div class="note">Linear check: P<sub>MS</sub> = P<sub>ch</sub>G<sub>BS</sub>G<sub>MS</sub>(&lambda;/4&pi;R)&sup2; = 1.98&middot;10&middot;1.5&middot;(0.3/(4&pi;&middot;41154))&sup2; = 1.0&middot;10<sup>&minus;11</sup> W = &minus;80 dBm &check;</div>
+      </div>
+      <div class="card"><h3>Received power vs distance</h3><svg id="prSvg" viewBox="0 0 440 260"></svg></div>
+    </div>
+  </section>
+
+  <section class="panel" id="tab-de">
+    <div class="grid">
+      <div class="card">
+        <h2>Part (d) &mdash; double the distance</h2>
+        <div class="eqline">L<sub>fs</sub> &prop; 20log(R) &nbsp;&rArr;&nbsp; R &rarr; 2R costs 20log(2) = 6.02 dB more path loss</div>
+        <div class="eqline res">G<sub>MS</sub> must increase by <b>6.02 dB</b> (from 1.76 dBi to 7.78 dBi, i.e. linear &times;4)</div>
+        <h2 style="margin-top:22px">Part (e) &mdash; 2 GHz</h2>
+        <div class="eqline">&lambda; halves (0.15 m) &nbsp;&rArr;&nbsp; L<sub>fs</sub> = 20log(4&pi;R/&lambda;) grows by 20log(2) = 6.02 dB at every distance</div>
+        <div class="eqline">same budget (124.73 dB) &rArr; R<sub>max</sub> &prop; &lambda; &rArr; R<sub>max</sub>(2 GHz) = 41.2/2 = 20.6 km</div>
+        <div class="eqline res">The maximum distance is <b>halved</b>: reduced by 20.6 km (from 41.2 km to 20.6 km)</div>
+        <div class="note">Why does 2 GHz lose? With the same <b>gains</b>, the effective area of the receive dipole a<sub>e</sub> = &lambda;&sup2;G/(4&pi;) shrinks by 4 when &lambda; halves.</div>
+      </div>
+      <div class="card"><h3>Range comparison</h3><svg id="rgSvg" viewBox="0 0 440 220"></svg></div>
+    </div>
+  </section>
+
+  <section class="panel" id="tab-calc">
+    <div class="grid">
+      <div class="card">
+        <h2>Link calculator</h2>
+        <div class="controls">
+          <div class="ctrl"><label><span>P<sub>BS</sub> total</span> <b id="pO">42 dBm</b></label><input type="range" id="pR" min="20" max="50" step="0.5" value="42"></div>
+          <div class="ctrl"><label><span>number of users</span> <b id="nO">8</b></label><input type="range" id="nR" min="1" max="64" step="1" value="8"></div>
+          <div class="ctrl"><label><span>G<sub>BS</sub></span> <b id="gbO">10 dB</b></label><input type="range" id="gbR" min="0" max="25" step="0.5" value="10"></div>
+          <div class="ctrl"><label><span>G<sub>MS</sub></span> <b id="gmO">1.76 dBi</b></label><input type="range" id="gmR" min="-5" max="15" step="0.01" value="1.76"></div>
+          <div class="ctrl"><label><span>frequency</span> <b id="fO">1.0 GHz</b></label><input type="range" id="fR" min="0.4" max="6" step="0.1" value="1"></div>
+          <div class="ctrl"><label><span>P<sub>min</sub></span> <b id="mO">-80 dBm</b></label><input type="range" id="mR" min="-120" max="-50" step="1" value="-80"></div>
+        </div>
+      </div>
+      <div class="card"><div class="readout" id="calcOut"></div></div>
+    </div>
+  </section>
+
+  <section class="panel" id="tab-twist">
+    <div class="card" style="margin-bottom:18px"><h2>Twisted questions &mdash; how the professor can re-pose Exercise 12</h2><p>Knobs: number of users, frequency, antenna gains, sensitivity, distance asked the other way round, extra losses.</p></div>
+    <div class="twists" id="twistGrid"></div>
+  </section>
+
+  <section class="panel" id="tab-sum">
+    <div class="card"><h2>Summary</h2><div class="tw"><table class="t">
+      <tr><th>part</th><th>result</th></tr>
+      <tr><td>a</td><td class="m">G<sub>MS</sub> = D<sub>0</sub> = 1.5 = 1.76 dBi</td></tr>
+      <tr><td>b</td><td class="m">P<sub>ch</sub> = 42 &minus; 10log8 = 32.97 dBm (1.98 W)</td></tr>
+      <tr><td>c</td><td class="m">L<sub>fs,max</sub> = 124.73 dB &rArr; R<sub>max</sub> = 41.2 km</td></tr>
+      <tr><td>d</td><td class="m">+6.02 dB of MS antenna gain</td></tr>
+      <tr><td>e</td><td class="m">R<sub>max</sub> halves: 41.2 km &rarr; 20.6 km</td></tr>
+    </table></div></div>
+  </section>
+  <footer>Exercise 12 as given on the professor&rsquo;s sheet &middot; Friis equation and dipole directivity from the Winter 25/26 exam sheet &middot; the general link-budget guide is kept as a topic guide.</footer>
+</div>
+<script>
+@@JS@@
+const C={e:'#5b8cff',h:'#ff5c5c',acc:'#5fd0bd',muted:'#8b97a7',line:'#2a3240',gold:'#ffb347'};
+function Rmax(Pch,Gb,Gm,f,Pmin){const L=Pch+Gb+Gm-Pmin,lam=3e8/f;return lam/(4*Math.PI)*Math.pow(10,L/20);}
+(function(){const s=document.getElementById('linkSvg');
+  s.appendChild(el('rect',{x:20,y:60,width:70,height:80,rx:8,fill:'#1c2330',stroke:C.e}));txt(s,55,100,'BS',C.e,14,'middle');txt(s,55,120,'G = 10 dB',C.muted,10,'middle');
+  s.appendChild(el('rect',{x:350,y:70,width:70,height:60,rx:8,fill:'#1c2330',stroke:C.acc}));txt(s,385,98,'MS',C.acc,14,'middle');txt(s,385,116,'dipole',C.muted,10,'middle');
+  for(let i=0;i<5;i++)s.appendChild(el('path',{d:`M ${110+i*45} 70 Q ${125+i*45} 100 ${110+i*45} 130`,fill:'none',stroke:C.gold,opacity:1-i*0.15}));
+  txt(s,220,165,'free space, distance R',C.muted,12,'middle');txt(s,220,40,'42 dBm / 8 users = 32.97 dBm per channel',C.gold,12,'middle');})();
+(function(){const s=document.getElementById('dipSvg');const cx=220,cy=120,R=95;let d='';for(let i=0;i<=360;i++){const t=i*Math.PI/180,r=R*Math.abs(Math.sin(t));d+=(i?'L':'M')+(cx+r*Math.sin(t)).toFixed(1)+','+(cy-r*Math.cos(t)).toFixed(1)+' ';}
+  s.appendChild(el('path',{d,fill:'rgba(95,208,189,.25)',stroke:C.acc,'stroke-width':2}));s.appendChild(el('line',{x1:cx,y1:cy-110,x2:cx,y2:cy+110,stroke:C.gold,'stroke-width':3}));txt(s,cx+8,cy-100,'dipole axis',C.gold);txt(s,cx+100,cy+4,'max (θ = 90°)',C.muted);})();
+(function(){const s=document.getElementById('chSvg');const tot=15.85;for(let i=0;i<8;i++){s.appendChild(el('rect',{x:30+i*48,y:60,width:40,height:110,rx:5,fill:'rgba(91,140,255,.35)',stroke:C.e}));txt(s,50+i*48,190,'#'+(i+1),C.muted,11,'middle');}
+  txt(s,220,40,'15.85 W total → 1.98 W each = 32.97 dBm',C.e,13,'middle');})();
+(function(){const s=document.getElementById('prSvg');const X0=50,X1=428,Y0=14,Y1=230,Pch=42-10*Math.log10(8);const pr=R=>Pch+10+1.76-20*Math.log10(4*Math.PI*R/0.3);
+  const xs=lr=>X0+(lr-2)/(3)*(X1-X0),ys=p=>Y1-(p+110)/70*(Y1-Y0);
+  for(let p=-110;p<=-40;p+=10){s.appendChild(el('line',{x1:X0,y1:ys(p),x2:X1,y2:ys(p),stroke:C.line,'stroke-width':.6}));txt(s,X0-5,ys(p)+4,p,C.muted,10,'end');}
+  [[2,'100 m'],[3,'1 km'],[4,'10 km'],[5,'100 km']].forEach(([l,t])=>txt(s,xs(l),Y1+16,t,C.muted,10,'middle'));
+  let d='';for(let i=0;i<=200;i++){const lr=2+3*i/200;d+=(i?'L':'M')+xs(lr).toFixed(1)+','+ys(pr(Math.pow(10,lr))).toFixed(1)+' ';}s.appendChild(el('path',{d,fill:'none',stroke:C.acc,'stroke-width':2.4}));
+  s.appendChild(el('line',{x1:X0,y1:ys(-80),x2:X1,y2:ys(-80),stroke:C.h,'stroke-dasharray':'5 4'}));txt(s,X0+6,ys(-80)-6,'P_min = -80 dBm',C.h,11);
+  const lr=Math.log10(41154);s.appendChild(el('line',{x1:xs(lr),y1:Y0,x2:xs(lr),y2:Y1,stroke:C.gold,'stroke-dasharray':'3 3'}));txt(s,xs(lr)+4,Y0+12,'41.2 km',C.gold,11);})();
+(function(){const s=document.getElementById('rgSvg');const bars=[['1 GHz, G_MS = 1.76 dBi',41.2,C.acc],['1 GHz, G_MS = 7.78 dBi (d)',82.3,C.e],['2 GHz, G_MS = 1.76 dBi (e)',20.6,C.h]];
+  bars.forEach(([t,v,c],i)=>{s.appendChild(el('rect',{x:20,y:30+i*60,width:v/90*400,height:28,rx:5,fill:c,opacity:.7}));txt(s,24,24+i*60,t,'#e8edf4',12);txt(s,26+v/90*400,49+i*60,v.toFixed(1)+' km',C.muted,12);});})();
+function calc(){const P=+pR.value,n=+nR.value,gb=+gbR.value,gm=+gmR.value,f=+fR.value*1e9,pm=+mR.value;
+  document.getElementById('pO').textContent=P+' dBm';document.getElementById('nO').textContent=n;document.getElementById('gbO').textContent=gb+' dB';document.getElementById('gmO').textContent=gm.toFixed(2)+' dBi';document.getElementById('fO').textContent=(f/1e9).toFixed(1)+' GHz';document.getElementById('mO').textContent=pm+' dBm';
+  const pch=P-10*Math.log10(n),R=Rmax(pch,gb,gm,f,pm);
+  document.getElementById('calcOut').innerHTML=[['P per channel',pch.toFixed(2)+' dBm'],['allowed L_fs',(pch+gb+gm-pm).toFixed(2)+' dB'],['λ',(0.3e9/f*1).toFixed(3)+' m'],['R_max',(R/1000).toFixed(2)+' km']].map(([k,v])=>`<div class="stat"><div class="k">${k}</div><div class="v">${v}</div></div>`).join('');}
+const pR=document.getElementById('pR'),nR=document.getElementById('nR'),gbR=document.getElementById('gbR'),gmR=document.getElementById('gmR'),fR=document.getElementById('fR'),mR=document.getElementById('mR');
+[pR,nR,gbR,gmR,fR,mR].forEach(r=>r.addEventListener('input',calc));calc();
+const twists=[
+ {n:'V1',d:1,k:'users',t:'16 users instead of 8',p:'Same base station, 16 mobile systems.',eq:'P<sub>ch</sub> = 42 &minus; 10log16',sol:['P<sub>ch</sub> = 42 &minus; 12.04 = 29.96 dBm','3.01 dB less &rArr; R<sub>max</sub> &times;10<sup>&minus;3.01/20</sup> = &times;0.707','R<sub>max</sub> = 29.1 km']},
+ {n:'V2',d:1,k:'antenna',t:'Half-wave dipole in the mobile',p:'Replace the short dipole by a lossless &lambda;/2 dipole.',eq:'G = 1.64 = 2.15 dBi',sol:['+0.39 dB compared with 1.76 dBi','R<sub>max</sub> &times;10<sup>0.39/20</sup> = &times;1.046','R<sub>max</sub> = 43.0 km']},
+ {n:'V3',d:2,k:'sensitivity',t:'Better receiver: &minus;90 dBm',p:'Minimum received power &minus;90 dBm at 1 GHz.',eq:'+10 dB budget &rArr; R &times;10<sup>0.5</sup>',sol:['L<sub>fs,max</sub> = 134.73 dB','R<sub>max</sub> = 41.2&middot;3.162 = 130 km','every 20 dB of budget = &times;10 range']},
+ {n:'V4',d:2,k:'distance given',t:'Received power at 10 km',p:'What does a mobile 10 km away receive (1 GHz)?',eq:'P = P<sub>ch</sub> + G<sub>BS</sub> + G<sub>MS</sub> &minus; L<sub>fs</sub>',sol:['L<sub>fs</sub> = 20log(4&pi;&middot;10<sup>4</sup>/0.3) = 112.44 dB','P = 32.97 + 10 + 1.76 &minus; 112.44 = &minus;67.7 dBm','12.3 dB of margin above &minus;80 dBm']},
+ {n:'V5',d:2,k:'frequency',t:'Keep 41 km at 2 GHz',p:'How much more MS gain is needed at 2 GHz to keep R<sub>max</sub> = 41.2 km?',eq:'&Delta;L = 20log(2)',sol:['2 GHz adds 6.02 dB of path loss','G<sub>MS</sub> +6.02 dB = 7.78 dBi','or G<sub>BS</sub> +6.02 dB = 16 dB']},
+ {n:'V6',d:3,k:'extra loss',t:'10 dB building penetration loss',p:'The mobiles are indoors: an extra 10 dB loss at 1 GHz.',eq:'L<sub>fs,max</sub> = 124.73 &minus; 10',sol:['L<sub>fs,max</sub> = 114.73 dB','R<sub>max</sub> = 41.2&middot;10<sup>&minus;0.5</sup> = 13.0 km','10 dB of loss &rArr; range &divide;3.16']},
+];
+const grid=document.getElementById('twistGrid');
+twists.forEach((t,idx)=>{const c=document.createElement('div');c.className='twist';let d='';for(let i=0;i<3;i++)d+='<i class="'+(i<t.d?'f':'')+'"></i>';
+  c.innerHTML='<div class="difficulty">'+d+'</div><div class="num">'+t.n+' &middot; '+t.k+'</div><h4>'+t.t+'</h4><p>'+t.p+'</p><div class="eq">'+t.eq+'</div><button class="solbtn" data-i="'+idx+'">Show solution &#9662;</button><div class="solbox" id="sol'+idx+'">'+t.sol.map(l=>'<div class="solline">'+l+'</div>').join('')+'</div>';grid.appendChild(c);});
+document.querySelectorAll('.solbtn').forEach(b=>b.addEventListener('click',function(){const box=document.getElementById('sol'+this.dataset.i);const o=box.classList.toggle('open');this.innerHTML=o?'Hide solution &#9652;':'Show solution &#9662;';}));
+</script>
+</body>
+</html>

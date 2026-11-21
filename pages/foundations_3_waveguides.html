@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Foundations 3 — Waveguides from Scratch</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,800&family=Spline+Sans+Mono:wght@400;500;600&family=Spline+Sans:wght@400;500;600;700&display=swap');
+  :root{--bg:#0d1117;--panel:#161b22;--panel-2:#1c2330;--ink:#e8edf4;--muted:#8b97a7;--line:#2a3240;
+    --a:#ffb347;--b:#4fd1c5;--c:#ff5c7c;--eq:#7aa2f7;--warn:#f0b13a;--accent:#7aa2f7}
+  *{box-sizing:border-box}
+  body{margin:0;background:radial-gradient(1200px 600px at 85% -10%,#18233a 0%,transparent 60%),var(--bg);color:var(--ink);
+    font-family:'Spline Sans',system-ui,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
+  .layout{max-width:1260px;margin:0 auto;padding:30px 22px 90px;display:grid;grid-template-columns:230px 1fr;gap:30px}
+  @media(max-width:980px){.layout{grid-template-columns:1fr}.toc{position:static!important;max-height:none!important}}
+  .toc{position:sticky;top:18px;align-self:start;max-height:calc(100vh - 36px);overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 12px}
+  .toc b{display:block;font-family:'Spline Sans Mono',monospace;font-size:11px;letter-spacing:.16em;color:var(--accent);text-transform:uppercase;margin:0 6px 8px}
+  .toc a{display:block;color:var(--muted);text-decoration:none;font-size:13.5px;padding:5px 8px;border-radius:7px}
+  .toc a:hover{background:var(--panel-2);color:var(--ink)}
+  .toc .sep{height:1px;background:var(--line);margin:8px 4px}
+  header.hero{grid-column:1/-1;border-bottom:1px solid var(--line);padding-bottom:22px}
+  .kicker{font-family:'Spline Sans Mono',monospace;font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+  h1{font-family:'Fraunces',serif;font-weight:800;font-size:clamp(30px,4.6vw,48px);line-height:1.04;margin:0 0 12px}
+  h1 em{font-style:italic;color:var(--a)}
+  .lede{color:var(--muted);max-width:860px;font-size:16px;margin:0}
+  main{min-width:0}
+  section.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px 24px;margin-bottom:24px;scroll-margin-top:16px}
+  .card h2{font-family:'Fraunces',serif;font-weight:600;font-size:25px;margin:0 0 6px}
+  .card h2 .n{font-family:'Spline Sans Mono',monospace;font-size:13px;color:var(--accent);margin-right:10px;vertical-align:middle}
+  .card h3{font-size:14px;margin:20px 0 8px;color:var(--a);font-family:'Spline Sans Mono',monospace;letter-spacing:.04em;text-transform:uppercase;font-weight:500}
+  .card p,.card li{color:#cdd6e2;font-size:15px}
+  .card ul,.card ol{padding-left:22px}
+  .muted{color:var(--muted)}
+  .eqline{font-family:'Spline Sans Mono',monospace;background:#10151d;border:1px solid var(--line);border-left:3px solid var(--eq);border-radius:8px;padding:11px 14px;margin:10px 0;font-size:14.2px;color:#dbe5f0;overflow-x:auto;line-height:1.75}
+  .eqline .c{color:var(--muted)}
+  .eqline.key{border-left-color:var(--a);background:#17140d}
+  .eqline.res{border-left-color:var(--b);background:#0f1b1b}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  @media(max-width:760px){.two{grid-template-columns:1fr}}
+  .recipe{background:#111a2a;border:1px solid #2b3d5c;border-radius:12px;padding:12px 16px;margin:14px 0}
+  .recipe .t{font-family:'Spline Sans Mono',monospace;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--eq);margin-bottom:4px}
+  .recipe ol{margin:6px 0;padding-left:20px}
+  .recipe li{font-size:14.5px;margin:3px 0}
+  .note{background:#16201a;border:1px solid #2a4030;border-left:3px solid var(--b);border-radius:8px;padding:11px 14px;font-size:14px;color:#bfe3da;margin:14px 0}
+  .warn{background:#221b10;border:1px solid #4a3a1c;border-left:3px solid var(--warn);border-radius:8px;padding:11px 14px;font-size:14px;color:#f1dcb3;margin:14px 0}
+  .change{background:#1d1626;border:1px solid #3c2d52;border-left:3px solid #b48cff;border-radius:10px;padding:12px 16px;margin:16px 0}
+  .change .t{font-family:'Spline Sans Mono',monospace;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#c9a8ff;margin-bottom:4px}
+  .change li{font-size:14.3px;color:#ddd0f2;margin:4px 0}
+  details.ex{background:#121821;border:1px solid var(--line);border-radius:12px;margin:14px 0;overflow:hidden}
+  details.ex summary{cursor:pointer;padding:12px 16px;font-weight:600;color:var(--ink);list-style:none;display:flex;gap:10px;align-items:center}
+  details.ex summary::before{content:"\25B6";font-size:11px;color:var(--b);transition:.2s}
+  details.ex[open] summary::before{transform:rotate(90deg)}
+  details.ex summary .tag{font-family:'Spline Sans Mono',monospace;font-size:11px;color:var(--b);border:1px solid #234040;border-radius:999px;padding:1px 8px;font-weight:500}
+  details.ex .body{padding:0 18px 14px}
+  table.t{width:100%;border-collapse:collapse;font-size:14px;margin:10px 0}
+  table.t th,table.t td{border-bottom:1px solid var(--line);padding:8px 9px;text-align:left;vertical-align:top}
+  table.t th{font-family:'Spline Sans Mono',monospace;font-size:11.5px;letter-spacing:.06em;color:var(--muted);font-weight:500}
+  table.t td.m{font-family:'Spline Sans Mono',monospace;color:#dbe5f0;white-space:nowrap}
+  .tw{overflow-x:auto}
+  .widget{background:#0f141c;border:1px solid var(--line);border-radius:14px;padding:16px;margin:16px 0}
+  .widget .wt{font-family:'Spline Sans Mono',monospace;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--a);margin-bottom:8px}
+  svg{display:block;width:100%;height:auto;border-radius:10px;background:#0a0e14;border:1px solid var(--line)}
+  .ctrls{display:flex;flex-direction:column;gap:12px;margin-top:10px}
+  .ctrl label{display:flex;justify-content:space-between;font-size:13.5px;font-family:'Spline Sans Mono',monospace;color:var(--muted);margin-bottom:5px}
+  .ctrl label b{color:var(--ink)}
+  input[type=range]{width:100%;-webkit-appearance:none;height:5px;border-radius:5px;background:var(--line);outline:none}
+  input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:17px;height:17px;border-radius:50%;background:var(--a);cursor:pointer;border:3px solid #0d1117;box-shadow:0 0 0 1px var(--a)}
+  input[type=range]::-moz-range-thumb{width:17px;height:17px;border-radius:50%;background:var(--a);cursor:pointer;border:3px solid #0d1117}
+  select,input[type=number]{background:var(--panel-2);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:7px 9px;font-family:'Spline Sans Mono',monospace;font-size:13.5px}
+  .row{display:flex;gap:12px;flex-wrap:wrap;align-items:center;font-family:'Spline Sans Mono',monospace;font-size:13.5px;color:var(--muted)}
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-top:12px}
+  .stat{background:var(--panel-2);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+  .stat .k{font-size:11.5px;color:var(--muted);font-family:'Spline Sans Mono',monospace}
+  .stat .v{font-size:18px;font-family:'Spline Sans Mono',monospace;font-weight:600;margin-top:2px}
+  .big{font-family:'Spline Sans Mono',monospace;font-size:16px;color:var(--ink);background:var(--panel-2);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-top:10px;line-height:1.7}
+  a.x{color:var(--b);text-decoration:none;border-bottom:1px dotted var(--b)}
+  .map td:first-child{white-space:nowrap;font-family:'Spline Sans Mono',monospace;color:var(--a)}
+  footer{grid-column:1/-1;margin-top:10px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:13px;font-family:'Spline Sans Mono',monospace}
+</style>
+</head>
+<body>
+<!-- SLIDE-CHECK:BEGIN -->
+<details open id="slide-check" style="max-width:1100px;margin:14px auto 6px;padding:12px 16px;border:1px solid #2f5f56;border-left:4px solid #5fd0bd;border-radius:12px;background:#0f1f1d;color:#d8efe9;font:14px/1.55 Inter,Segoe UI,system-ui,sans-serif;position:relative;z-index:2"><summary style="cursor:pointer;font-weight:700;color:#5fd0bd">✓ Slide check — which professor’s slides this page explains</summary><ul style="margin:8px 0 0;padding-left:20px"><li style="margin:3px 0"><a href="/page/lecture-4#s4-11" target="_top" style="color:#7fd9c8">4.11</a> standing wave, k<sub>x</sub> = mπ/b, <a href="/page/lecture-4#s4-19" target="_top" style="color:#7fd9c8">4.19</a> parallel-plate cut-off, <a href="/page/lecture-4#s4-16" target="_top" style="color:#7fd9c8">4.16</a> TE field components</li><li style="margin:3px 0"><a href="/page/lecture-5#s5-12" target="_top" style="color:#7fd9c8">5.12</a> rectangular TE<sub>mn</sub> fields, <a href="/page/lecture-5#s5-13" target="_top" style="color:#7fd9c8">5.13</a> mode indices, <a href="/page/lecture-5#s5-18" target="_top" style="color:#7fd9c8">5.18</a> k<sub>z</sub>, propagating / attenuated</li><li style="margin:3px 0"><a href="/page/lecture-5#s5-23" target="_top" style="color:#7fd9c8">5.23</a> TM modes, <a href="/page/lecture-5#s5-24" target="_top" style="color:#7fd9c8">5.24</a> TM needs m, n ≥ 1</li></ul><div style="margin-top:10px;padding:8px 12px;border-radius:9px;background:#2a1d0c;border:1px solid #5a4318;color:#f3dcae"><b>Not on the slides — background only, do not use as the exam method:</b><ul style="margin:6px 0 0;padding-left:20px"><li style="margin:3px 0">Wave impedance Z<sub>TE</sub>, guide wavelength λ<sub>g</sub>, phase and group velocity in a guide, and the attenuation constant below cut-off — not on the slides (slide 5.18 only says “attenuated wave”). Background only.</li></ul></div></details>
+<!-- SLIDE-CHECK:END -->
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="layout">
+  <header class="hero">
+    <p class="kicker">Field Theory &middot; Foundations 3 of 3 &middot; guided waves</p>
+    <h1>Waveguides <em>from scratch</em></h1>
+    <p class="lede">Why modes exist, the full field expressions for parallel-plate and rectangular guides, cut-off, guide wavelength and wave impedance, what happens <b>below</b> cut-off (evanescent attenuation), and &mdash; most important for the exam &mdash; how to <b>read a field picture</b>: E or H? which mode? Worked: <b>Ex 4</b>, <b>Ex 7</b>, <b>Supp e</b>, <b>Supp f</b>. Coordinates as in your Exercise 4 page: plates at x = 0 and x = b, propagation along z.</p>
+  </header>
+
+  <nav class="toc">
+    <b>On this page</b>
+    <a href="#map">0 &middot; Which exercises need what</a>
+    <a href="#idea">1 &middot; Why modes exist</a>
+    <a href="#pp">2 &middot; Parallel-plate TE / TM / TEM</a>
+    <a href="#cut">3 &middot; Cut-off &amp; evanescent waves</a>
+    <a href="#rect">4 &middot; Rectangular waveguide</a>
+    <a href="#read">5 &middot; Reading a field picture</a>
+    <a href="#fill">6 &middot; Dielectric &amp; two materials</a>
+    <a href="#changes">7 &middot; Master &ldquo;what if&rdquo; list</a>
+    <div class="sep"></div>
+    <a href="/page/foundations-1-maxwell-plane-waves" target="_top">&larr; Foundations 1</a>
+    <a href="/page/foundations-2-interfaces-media" target="_top">&larr; Foundations 2</a>
+    <a href="/page/study-roadmap" target="_top">Study roadmap</a>
+  </nav>
+
+  <main>
+    <section class="card" id="map">
+      <h2><span class="n">00</span>Which exercises need this page</h2>
+      <div class="tw"><table class="t map">
+        <tr><th>Exercise</th><th>What it asks</th><th>Sections here</th></tr>
+        <tr><td>Ex 4</td><td>parallel plates: cut-off, number of modes, field sketch, dielectric fill</td><td>2, 3, 6</td></tr>
+        <tr><td>Ex 6</td><td>rectangular guide: assign TE mode numbers to patterns, cut-off frequencies</td><td>4, 5</td></tr>
+        <tr><td>Ex 7</td><td>E or H? E<sub>y</sub> with propagation direction, H by Faraday, which mode</td><td>4, 5 (worked)</td></tr>
+        <tr><td>Supp e</td><td>attenuation of TE<sub>1</sub> below cut-off over 1 cm</td><td>3 (worked)</td></tr>
+        <tr><td>Supp f</td><td>H components of a depicted mode, mode name, cut-off</td><td>4, 5 (worked)</td></tr>
+        <tr><td>Supp g / &ldquo;Exercise G&rdquo;</td><td>two-material rectangular guide</td><td>6 + the Coordinate Systems guide</td></tr>
+      </table></div>
+    </section>
+
+    <!-- 1 -->
+    <section class="card" id="idea">
+      <h2><span class="n">01</span>Why modes exist</h2>
+      <p>A guided mode is two plane waves bouncing between the walls. Each has the same |<b>k</b>| = k = &omega;&radic;(&mu;&epsilon;); only its tilt changes. Split <b>k</b> into a transverse part (across the guide) and a longitudinal part (along it):</p>
+      <div class="eqline key">k&sup2; = k<sub>c</sub>&sup2; + k<sub>z</sub>&sup2; &nbsp;&nbsp;&rArr;&nbsp;&nbsp; k<sub>z</sub> = &beta; = &radic;(k&sup2; &minus; k<sub>c</sub>&sup2;)</div>
+      <p>The walls force the transverse field to be a standing wave that fits exactly between them (E<sub>tan</sub> = 0 on both walls). That fixes <b>k<sub>c</sub> = m&pi;/b</b> (parallel plates) or <b>k<sub>c</sub>&sup2; = (m&pi;/a)&sup2; + (n&pi;/b)&sup2;</b> (rectangular). Everything else follows:</p>
+      <ul>
+        <li>k &gt; k<sub>c</sub>: k<sub>z</sub> real &rArr; the mode <b>propagates</b>.</li>
+        <li>k = k<sub>c</sub>: k<sub>z</sub> = 0 &rArr; <b>cut-off</b> (the plane waves bounce straight up and down, no progress along z).</li>
+        <li>k &lt; k<sub>c</sub>: k<sub>z</sub> = &minus;j&alpha; imaginary &rArr; the field <b>decays</b> as e<sup>&minus;&alpha;z</sup> (evanescent), no power transport.</li>
+      </ul>
+      <p>The interactive 3-D zig-zag picture is in <a class="x" href="/page/exercise-4" target="_top">Exercise 4</a>.</p>
+    </section>
+
+    <!-- 2 -->
+    <section class="card" id="pp">
+      <h2><span class="n">02</span>Parallel-plate waveguide: TE<sub>m</sub>, TM<sub>m</sub>, TEM</h2>
+      <p>PEC plates at x = 0 and x = b, infinite in y, wave along +z (e<sup>&minus;jk<sub>z</sub>z</sup>). k<sub>c</sub> = m&pi;/b.</p>
+      <div class="two">
+        <div>
+          <h3>TE<sub>m</sub> (E only along y)</h3>
+          <div class="eqline">E<sub>y</sub> = E<sub>0</sub> sin(m&pi;x/b) e<sup>&minus;jk<sub>z</sub>z</sup><br>
+            H<sub>x</sub> = &minus;(k<sub>z</sub>/&omega;&mu;) E<sub>0</sub> sin(m&pi;x/b) e<sup>&minus;jk<sub>z</sub>z</sup><br>
+            H<sub>z</sub> = j(m&pi;/(&omega;&mu;b)) E<sub>0</sub> cos(m&pi;x/b) e<sup>&minus;jk<sub>z</sub>z</sup><br>
+            m = 1, 2, 3, &hellip; &nbsp;&nbsp; Z<sub>TE</sub> = &minus;E<sub>y</sub>/H<sub>x</sub> = &omega;&mu;/k<sub>z</sub></div>
+          <p class="muted" style="font-size:13.5px">Derived with Faraday: H = (j/&omega;&mu;)&nabla;&times;E, (&nabla;&times;E)<sub>x</sub> = &minus;&part;E<sub>y</sub>/&part;z, (&nabla;&times;E)<sub>z</sub> = &part;E<sub>y</sub>/&part;x. E<sub>y</sub> is tangential to the plates &rArr; must vanish at x = 0, b &rArr; sine.</p>
+        </div>
+        <div>
+          <h3>TM<sub>m</sub> (H only along y)</h3>
+          <div class="eqline">H<sub>y</sub> = H<sub>0</sub> cos(m&pi;x/b) e<sup>&minus;jk<sub>z</sub>z</sup><br>
+            E<sub>x</sub> = (k<sub>z</sub>/&omega;&epsilon;) H<sub>0</sub> cos(m&pi;x/b) e<sup>&minus;jk<sub>z</sub>z</sup><br>
+            E<sub>z</sub> = j(m&pi;/(&omega;&epsilon;b)) H<sub>0</sub> sin(m&pi;x/b) e<sup>&minus;jk<sub>z</sub>z</sup><br>
+            m = 0, 1, 2, &hellip; &nbsp;&nbsp; Z<sub>TM</sub> = E<sub>x</sub>/H<sub>y</sub> = k<sub>z</sub>/&omega;&epsilon;</div>
+          <p class="muted" style="font-size:13.5px">From E = (1/j&omega;&epsilon;)&nabla;&times;H. E<sub>z</sub> is tangential &rArr; sine; E<sub>x</sub> is normal to the plates &rArr; allowed to be non-zero there &rArr; cosine.</p>
+        </div>
+      </div>
+      <div class="note"><b>TEM = TM<sub>0</sub>:</b> m = 0 gives a uniform E<sub>x</sub>, H<sub>y</sub>, k<sub>z</sub> = k, no cut-off. It exists between two separate conductors (parallel plates, coax), but <b>never inside a hollow rectangular guide</b>. Your Exercise 4 counts TE modes from m = 1, which is correct for TE.</div>
+      <div class="warn"><b>Mode number = number of half-sine humps</b> of the tangential E across the gap. TE<sub>1</sub>: one hump (max in the middle); TE<sub>2</sub>: two humps with opposite sign; and so on.</div>
+    </section>
+
+    <!-- 3 -->
+    <section class="card" id="cut">
+      <h2><span class="n">03</span>Cut-off, guide quantities &amp; evanescent waves</h2>
+      <div class="two">
+        <div class="eqline key">f<sub>c,m</sub> = m / (2b&radic;(&mu;&epsilon;)) = m&middot;c<sub>0</sub> / (2b&radic;(&epsilon;<sub>r</sub>&mu;<sub>r</sub>))<br>rectangular: f<sub>c,mn</sub> = (c<sub>0</sub>/(2&radic;(&epsilon;<sub>r</sub>&mu;<sub>r</sub>)))&radic;((m/a)&sup2; + (n/b)&sup2;)</div>
+        <div class="eqline key">&beta; = k&radic;(1 &minus; (f<sub>c</sub>/f)&sup2;) &nbsp; &lambda;<sub>g</sub> = &lambda;/&radic;(1 &minus; (f<sub>c</sub>/f)&sup2;)<br>v<sub>p</sub> = v/&radic;(&hellip;) &gt; v &nbsp;&nbsp; v<sub>g</sub> = v&radic;(&hellip;) &lt; v &nbsp;&nbsp; v<sub>p</sub>v<sub>g</sub> = v&sup2;</div>
+      </div>
+      <div class="eqline">Z<sub>TE</sub> = Z/&radic;(1 &minus; (f<sub>c</sub>/f)&sup2;) &nbsp;&nbsp; Z<sub>TM</sub> = Z&middot;&radic;(1 &minus; (f<sub>c</sub>/f)&sup2;) &nbsp;&nbsp; (Z = &radic;(&mu;/&epsilon;) of the filling)</div>
+      <div class="eqline key">below cut-off (f &lt; f<sub>c</sub>): &nbsp; k<sub>z</sub> = &minus;j&alpha;, &nbsp; &alpha; = &radic;(k<sub>c</sub>&sup2; &minus; k&sup2;) = k<sub>c</sub>&radic;(1 &minus; (f/f<sub>c</sub>)&sup2;), &nbsp; field &prop; e<sup>&minus;&alpha;z</sup>, &nbsp; attenuation = 8.686&middot;&alpha;&middot;L dB</div>
+      <div class="eqline">number of propagating modes: all m with f<sub>c,m</sub> &lt; f &nbsp;&rArr;&nbsp; m &lt; 2bf&radic;(&epsilon;<sub>r</sub>&mu;<sub>r</sub>)/c<sub>0</sub> (take the integer part; for TM add m = 0)</div>
+      <div class="widget">
+        <div class="wt">Calculator: parallel-plate mode at any frequency</div>
+        <div class="row">b <input type="number" id="gb" value="3" step="any" style="width:70px"> cm &nbsp; &epsilon;<sub>r</sub> <input type="number" id="ger" value="1" step="any" style="width:60px"> &nbsp; f <input type="number" id="gf" value="2.5" step="any" style="width:80px"> GHz &nbsp; mode m <input type="number" id="gm" value="1" min="0" step="1" style="width:60px"> &nbsp; length L <input type="number" id="gL" value="1" step="any" style="width:70px"> cm</div>
+        <div class="stats" id="gOut"></div>
+        <p id="gMsg" style="font-size:13.5px;margin:10px 0 0"></p>
+      </div>
+      <details class="ex" open><summary>Worked: Supp e &mdash; TE<sub>1</sub> below cut-off <span class="tag">Supplementary e</span></summary><div class="body">
+        <p>Air-filled parallel plates, b = 3 cm, TE<sub>1</sub>, f = 2.5 GHz, length 1 cm.</p>
+        <div class="eqline">f<sub>c,1</sub> = c<sub>0</sub>/(2b) = 3&middot;10<sup>8</sup>/0.06 = 5 GHz &gt; 2.5 GHz &rArr; <b>evanescent</b></div>
+        <div class="eqline">k<sub>c</sub> = &pi;/b = 104.7 m<sup>&minus;1</sup>, &nbsp; k = 2&pi;f/c<sub>0</sub> = 52.4 m<sup>&minus;1</sup> &nbsp;&rArr;&nbsp; &alpha; = &radic;(104.7&sup2; &minus; 52.4&sup2;) = 90.7 Np/m</div>
+        <div class="eqline res">field after 1 cm: e<sup>&minus;0.907</sup> = 0.404 &nbsp;&rArr;&nbsp; attenuation = 8.686&middot;90.7&middot;0.01 = <b>7.88 dB</b> (power: 16.3 % left)</div>
+      </div></details>
+      <details class="ex"><summary>Worked: Ex 4 in four lines <span class="tag">Exercise 4</span></summary><div class="body">
+        <div class="eqline">a) f<sub>c,1</sub> = c<sub>0</sub>/(2&middot;0.05) = 3 GHz &nbsp; b) m &lt; 2&middot;0.05&middot;10<sup>10</sup>/3&middot;10<sup>8</sup> = 3.33 &rArr; TE<sub>1</sub>, TE<sub>2</sub>, TE<sub>3</sub> &nbsp; c) E<sub>y</sub> = E<sub>0</sub>sin(m&pi;x/b), 1/2/3 humps &nbsp; d) &epsilon;<sub>r</sub> = 4: f<sub>c,1</sub> = 1.5 GHz, m &lt; 6.67 &rArr; 6 modes</div>
+      </div></details>
+    </section>
+
+    <!-- 4 -->
+    <section class="card" id="rect">
+      <h2><span class="n">04</span>Rectangular waveguide: TE<sub>mn</sub> and TM<sub>mn</sub></h2>
+      <p>Walls at x = 0, a and y = 0, b (a = wide side), wave e<sup>&minus;j&beta;z</sup>, k<sub>c</sub>&sup2; = (m&pi;/a)&sup2; + (n&pi;/b)&sup2;. m counts half-waves along x (a), n along y (b).</p>
+      <div class="tw"><table class="t">
+        <tr><th></th><th>TE<sub>mn</sub> (E<sub>z</sub> = 0)</th><th>TM<sub>mn</sub> (H<sub>z</sub> = 0)</th></tr>
+        <tr><td>generating field</td><td class="m">H<sub>z</sub> = A cos(m&pi;x/a) cos(n&pi;y/b)</td><td class="m">E<sub>z</sub> = B sin(m&pi;x/a) sin(n&pi;y/b)</td></tr>
+        <tr><td>E<sub>x</sub></td><td class="m">(j&omega;&mu;n&pi;/(k<sub>c</sub>&sup2;b)) A cos(m&pi;x/a) sin(n&pi;y/b)</td><td class="m">(&minus;j&beta;m&pi;/(k<sub>c</sub>&sup2;a)) B cos(m&pi;x/a) sin(n&pi;y/b)</td></tr>
+        <tr><td>E<sub>y</sub></td><td class="m">(&minus;j&omega;&mu;m&pi;/(k<sub>c</sub>&sup2;a)) A sin(m&pi;x/a) cos(n&pi;y/b)</td><td class="m">(&minus;j&beta;n&pi;/(k<sub>c</sub>&sup2;b)) B sin(m&pi;x/a) cos(n&pi;y/b)</td></tr>
+        <tr><td>H<sub>x</sub></td><td class="m">(j&beta;m&pi;/(k<sub>c</sub>&sup2;a)) A sin(m&pi;x/a) cos(n&pi;y/b)</td><td class="m">(j&omega;&epsilon;n&pi;/(k<sub>c</sub>&sup2;b)) B sin(m&pi;x/a) cos(n&pi;y/b)</td></tr>
+        <tr><td>H<sub>y</sub></td><td class="m">(j&beta;n&pi;/(k<sub>c</sub>&sup2;b)) A cos(m&pi;x/a) sin(n&pi;y/b)</td><td class="m">(&minus;j&omega;&epsilon;m&pi;/(k<sub>c</sub>&sup2;a)) B cos(m&pi;x/a) sin(n&pi;y/b)</td></tr>
+        <tr><td>allowed</td><td>m, n = 0, 1, 2 &hellip; (not both 0)</td><td>m, n &ge; 1 (TM<sub>10</sub>, TM<sub>01</sub> do not exist)</td></tr>
+      </table></div>
+      <p class="muted" style="font-size:13.5px">All transverse components carry the common factor e<sup>&minus;j&beta;z</sup>. For a wave in &minus;z replace &beta; by &minus;&beta; (e<sup>+j&beta;z</sup>); this flips the sign of the components that contain &beta;.</p>
+      <h3>The fundamental mode TE<sub>10</sub> (a &gt; b)</h3>
+      <div class="eqline res">E<sub>y</sub> = E<sub>0</sub> sin(&pi;x/a) e<sup>&minus;j&beta;z</sup> &nbsp; H<sub>x</sub> = &minus;(&beta;/&omega;&mu;) E<sub>0</sub> sin(&pi;x/a) e<sup>&minus;j&beta;z</sup> &nbsp; H<sub>z</sub> = j(&pi;/(&omega;&mu;a)) E<sub>0</sub> cos(&pi;x/a) e<sup>&minus;j&beta;z</sup> &nbsp; f<sub>c,10</sub> = c/(2a)</div>
+      <div class="widget">
+        <div class="wt">Calculator: which modes propagate?</div>
+        <div class="row">a <input type="number" id="ra" value="10" step="any" style="width:70px"> cm &nbsp; b <input type="number" id="rb" value="5" step="any" style="width:70px"> cm &nbsp; &epsilon;<sub>r</sub> <input type="number" id="rer" value="1" step="any" style="width:60px"> &nbsp; f <input type="number" id="rf" value="5" step="any" style="width:70px"> GHz</div>
+        <div class="tw"><table class="t" id="rTable"></table></div>
+      </div>
+    </section>
+
+    <!-- 5 -->
+    <section class="card" id="read">
+      <h2><span class="n">05</span>Reading a field picture &mdash; E or H, and which mode?</h2>
+      <div class="recipe"><div class="t">5 rules, in order</div><ol>
+        <li><b>Look at the walls.</b> Lines that hit a wall <b>perpendicularly</b> (and vanish where they would be tangential) are <b>E</b>. Lines that run <b>parallel</b> to the walls are <b>H</b>.</li>
+        <li><b>Closed loops</b> inside the cross-section are <b>H of a TM mode</b> (they circle around the E<sub>z</sub> maxima). Number of loop cells = m &times; n.</li>
+        <li><b>Count half-waves.</b> m = number of field maxima (humps) along x, n = along y. A field that is constant along a direction has index 0 there.</li>
+        <li><b>Check the labels!</b> The professor may call the horizontal side b and the vertical one a (Ex 7). Count along the axis, then translate to the names in the question, and say which side you mean.</li>
+        <li><b>TE or TM?</b> A transverse E-field that goes straight across the guide (e.g. only E<sub>y</sub>) with nothing along z is TE. If only H loops are shown and the question asks for the cut-off, remember TM needs m, n &ge; 1.</li>
+      </ol></div>
+      <div class="widget">
+        <div class="wt">Interactive: transverse field pattern of any mode</div>
+        <div class="row">
+          <select id="mType"><option value="TE">TE</option><option value="TM">TM</option></select>
+          m <input type="number" id="mm" value="1" min="0" max="4" step="1" style="width:56px">
+          n <input type="number" id="mn" value="0" min="0" max="4" step="1" style="width:56px">
+          show <select id="mField"><option value="E">E (transverse)</option><option value="H">H (transverse)</option></select>
+          a/b <input type="number" id="mab" value="2" min="0.5" max="4" step="0.1" style="width:60px">
+        </div>
+        <svg id="modeSvg" viewBox="0 0 560 300" style="margin-top:10px"></svg>
+        <p id="modeMsg" class="muted" style="font-size:13.5px;margin:8px 0 0"></p>
+      </div>
+      <details class="ex" open><summary>Worked: Exercise 7 &mdash; E or H? E<sub>y</sub>, H by Faraday, which mode <span class="tag">Exercise 7</span></summary><div class="body">
+        <p>The figure: horizontal side labelled <b>b</b> (along x), vertical side labelled <b>a</b> (along y). All arrows point along &minus;y, they are longest in the middle of the x-range, vanish at the left and right walls, and do not change along y.</p>
+        <div class="eqline"><b>a)</b> The arrows end perpendicularly on the top and bottom walls and vanish where they would be tangential (left/right walls) &rArr; this is the <b>electric field</b>. (An H-field would have to run parallel to the walls.)</div>
+        <div class="eqline"><b>b)</b> One half-sine along x (width b), constant along y &rArr; E<sub>y</sub>(x, z) = E<sub>0</sub> sin(&pi;x/b) e<sup>&mp;j&beta;z</sup> &nbsp;(&minus; for +z travel, + for &minus;z; E<sub>0</sub> &lt; 0 matches the downward arrows)<br>
+          with &beta; = &radic;(k<sub>0</sub>&sup2; &minus; (&pi;/b)&sup2;)</div>
+        <div class="eqline">Faraday: H = (j/&omega;&mu;)&nabla;&times;E, &nbsp;&nabla;&times;(E<sub>y</sub><b>y</b>) = &minus;(&part;E<sub>y</sub>/&part;z)<b>x</b> + (&part;E<sub>y</sub>/&part;x)<b>z</b></div>
+        <div class="eqline res">+z: &nbsp;H<sub>x</sub> = &minus;(&beta;/&omega;&mu;)E<sub>0</sub> sin(&pi;x/b) e<sup>&minus;j&beta;z</sup>, &nbsp; H<sub>z</sub> = j(&pi;/(&omega;&mu;b))E<sub>0</sub> cos(&pi;x/b) e<sup>&minus;j&beta;z</sup>, &nbsp; H<sub>y</sub> = 0<br>
+          &minus;z: &nbsp;H<sub>x</sub> = +(&beta;/&omega;&mu;)E<sub>0</sub> sin(&pi;x/b) e<sup>+j&beta;z</sup>, &nbsp; H<sub>z</sub> = j(&pi;/(&omega;&mu;b))E<sub>0</sub> cos(&pi;x/b) e<sup>+j&beta;z</sup></div>
+        <div class="eqline"><b>c)</b> No E<sub>z</sub>, one half-wave along x, none along y &rArr; <b>TE<sub>10</sub></b> (counting m along x, n along y). With the professor&rsquo;s labels its cut-off is f<sub>c</sub> = c<sub>0</sub>/(2b), because here b is the side along x. Say this explicitly in the exam.</div>
+      </div></details>
+      <details class="ex" open><summary>Worked: Supp f &mdash; the loop pattern <span class="tag">Supplementary f</span></summary><div class="body">
+        <p>Hollow guide a = 10 cm (x), b = 5 cm (y). The picture shows arrows that run <b>parallel</b> to all four walls and form <b>two closed vortices side by side</b> (one cell across b, two across a).</p>
+        <div class="eqline">parallel to the walls + closed loops &rArr; <b>magnetic field of a TM mode</b>; 2 cells along a, 1 along b &rArr; <b>TM<sub>21</sub></b> (set the viewer above to TM, m = 2, n = 1, H to compare).</div>
+        <div class="eqline">k<sub>c</sub>&sup2; = (2&pi;/a)&sup2; + (&pi;/b)&sup2; = (62.83)&sup2; + (62.83)&sup2; &rArr; k<sub>c</sub> = 88.9 m<sup>&minus;1</sup></div>
+        <div class="eqline res">H<sub>x</sub> = (j&omega;&epsilon;<sub>0</sub>&pi;/(k<sub>c</sub>&sup2;b)) B sin(2&pi;x/a) cos(&pi;y/b) e<sup>&minus;j&beta;z</sup><br>
+          H<sub>y</sub> = &minus;(j&omega;&epsilon;<sub>0</sub>2&pi;/(k<sub>c</sub>&sup2;a)) B cos(2&pi;x/a) sin(&pi;y/b) e<sup>&minus;j&beta;z</sup>, &nbsp; H<sub>z</sub> = 0<br>
+          f<sub>c,21</sub> = (c<sub>0</sub>/2)&radic;((2/0.1)&sup2; + (1/0.05)&sup2;) = 1.5&middot;10<sup>8</sup>&middot;28.28 = <b>4.24 GHz</b></div>
+        <p class="muted" style="font-size:13.5px">Check: H<sub>x</sub> &prop; cos(&pi;y/b) is non-zero along the bottom/top walls (tangential, allowed); H<sub>y</sub> &prop; sin(&pi;y/b) vanishes there (normal component, must vanish) &check;.</p>
+      </div></details>
+      <p>More pattern practice with an m/n simulator: <a class="x" href="/page/exercise-6" target="_top">Exercise 6</a> and the <a class="x" href="/page/axis-convention-explorer" target="_top">axis convention explorer</a> (what happens when a and b swap axes).</p>
+    </section>
+
+    <!-- 6 -->
+    <section class="card" id="fill">
+      <h2><span class="n">06</span>Dielectric filling &amp; two materials</h2>
+      <div class="eqline key">completely filled with &epsilon;<sub>r</sub>, &mu;<sub>r</sub>: every f<sub>c</sub> is divided by &radic;(&epsilon;<sub>r</sub>&mu;<sub>r</sub>) &rArr; more modes at the same f; Z of the filling = Z<sub>0</sub>&radic;(&mu;<sub>r</sub>/&epsilon;<sub>r</sub>)</div>
+      <p><b>Two different materials</b> side by side (Supp g): in each region the transverse wave number is different, but &beta; (along z) must be <b>the same</b> in both (phase matching, like Snell). Write a sine/cosine in each region that satisfies the outer wall, then require E<sub>tan</sub> and H<sub>tan</sub> continuous at the material boundary. For the lowest mode with a &gt; b this gives a TE<sub>10</sub>-like field with only E<sub>y</sub>. The full worked version with the field profile is in the <a class="x" href="/page/coordinate-systems-em-waves" target="_top">Coordinate Systems &amp; EM Waves guide, &ldquo;Exercise G&rdquo;</a>.</p>
+      <div class="eqline">region 1: k<sub>x1</sub>&sup2; + &beta;&sup2; = &omega;&sup2;&mu;&epsilon;<sub>1</sub>, &nbsp; region 2: k<sub>x2</sub>&sup2; + &beta;&sup2; = &omega;&sup2;&mu;&epsilon;<sub>2</sub> &nbsp;&rArr;&nbsp; k<sub>x1</sub>&sup2; &minus; k<sub>x2</sub>&sup2; = &omega;&sup2;&mu;(&epsilon;<sub>1</sub> &minus; &epsilon;<sub>2</sub>)</div>
+    </section>
+
+    <!-- 7 -->
+    <section class="card" id="changes">
+      <h2><span class="n">07</span>Master &ldquo;what if the professor changes&hellip;&rdquo; list</h2>
+      <div class="tw"><table class="t">
+        <tr><th>Change</th><th>What to do</th></tr>
+        <tr><td>Frequency below cut-off</td><td>&alpha; = &radic;(k<sub>c</sub>&sup2; &minus; k&sup2;), give dB over the length (Supp e).</td></tr>
+        <tr><td>Count modes in a band</td><td>list f<sub>c</sub> for all (m, n), count those below f (calculator in &sect;4). Single-mode band: f<sub>c,10</sub> &lt; f &lt; next f<sub>c</sub>.</td></tr>
+        <tr><td>Guide filled / partly filled</td><td>divide f<sub>c</sub> by &radic;&epsilon;<sub>r</sub>; partial fill &rarr; &sect;6.</td></tr>
+        <tr><td>Wave travels in &minus;z</td><td>e<sup>+j&beta;z</sup>; sign of every component with &beta; flips (H<sub>x</sub> in TE<sub>10</sub>), H<sub>z</sub> does not.</td></tr>
+        <tr><td>Picture of E instead of H (or vice versa)</td><td>wall rule (&sect;5), then use the other half of the field table.</td></tr>
+        <tr><td>a and b swapped / axes rotated</td><td>count humps along the actual x and y; translate names; f<sub>c</sub> uses the side along which the field varies.</td></tr>
+        <tr><td>Ask for Z<sub>TE</sub>, &lambda;<sub>g</sub>, v<sub>g</sub></td><td>&sect;3 formulas with the factor &radic;(1 &minus; (f<sub>c</sub>/f)&sup2;).</td></tr>
+        <tr><td>TM<sub>10</sub> asked</td><td>does not exist in a rectangular guide (E<sub>z</sub> &prop; sin(0) = 0).</td></tr>
+      </table></div>
+    </section>
+  </main>
+
+  <footer>Foundations 3 &middot; field table in the standard (Pozar) form with e<sup>j&omega;t</sup>, e<sup>&minus;j&beta;z</sup> &middot; coordinates consistent with your Exercise 4, 6 pages &middot; worked: Ex 4, Ex 7, Supp e, Supp f.</footer>
+</div>
+
+<script>
+const SVGNS='http://www.w3.org/2000/svg';
+function el(t,a,txt){const e=document.createElementNS(SVGNS,t);for(const k in a)e.setAttribute(k,a[k]);if(txt!=null)e.textContent=txt;return e;}
+const c0=3e8;
+const fmt=v=>(Math.abs(v)>=1e4||(Math.abs(v)<1e-3&&v!==0))?v.toExponential(3):v.toPrecision(4);
+
+/* ---- parallel plate calculator ---- */
+function updG(){
+  const b=+document.getElementById('gb').value/100, er=+document.getElementById('ger').value, f=+document.getElementById('gf').value*1e9, m=Math.max(0,Math.round(+document.getElementById('gm').value)), L=+document.getElementById('gL').value/100;
+  const v=c0/Math.sqrt(er), k=2*Math.PI*f/v, kc=m*Math.PI/b, fc=m*v/(2*b), Z=376.73/Math.sqrt(er);
+  const nTE=Math.floor(2*b*f/v - 1e-12);
+  let items=[['f_c,'+m,fmt(fc/1e9)+' GHz'],['k',fmt(k)+' 1/m'],['k_c',fmt(kc)+' 1/m'],['TE modes open',Math.max(0,nTE)]];
+  const msg=document.getElementById('gMsg');
+  if(f>fc){const s=Math.sqrt(1-(fc/f)**2), beta=k*s;
+    items=items.concat([['β',fmt(beta)+' 1/m'],['λg',fmt(2*Math.PI/beta*100)+' cm'],['Z_TE',fmt(Z/s)+' Ω'],['Z_TM',fmt(Z*s)+' Ω'],['v_g / v',fmt(s)]]);
+    msg.textContent='Mode m = '+m+' propagates (f > f_c).'; msg.style.color='#a6ece5';}
+  else {const a=Math.sqrt(kc*kc-k*k);
+    items=items.concat([['α',fmt(a)+' Np/m'],['field after L',fmt(Math.exp(-a*L))],['attenuation',fmt(8.686*a*L)+' dB']]);
+    msg.textContent='Mode m = '+m+' is below cut-off: evanescent, decays as e^(−αz).'; msg.style.color='#ff9db0';}
+  document.getElementById('gOut').innerHTML=items.map(([x,y])=>`<div class="stat"><div class="k">${x}</div><div class="v">${y}</div></div>`).join('');
+}
+['gb','ger','gf','gm','gL'].forEach(i=>document.getElementById(i).addEventListener('input',updG));
+updG();
+
+/* ---- rectangular mode table ---- */
+function updR(){
+  const a=+document.getElementById('ra').value/100, b=+document.getElementById('rb').value/100, er=+document.getElementById('rer').value, f=+document.getElementById('rf').value*1e9;
+  const v=c0/Math.sqrt(er); const list=[];
+  for(let m=0;m<=5;m++)for(let n=0;n<=5;n++){ if(m===0&&n===0)continue;
+    const fc=v/2*Math.sqrt((m/a)**2+(n/b)**2);
+    list.push({name:'TE'+m+n,fc}); if(m>0&&n>0) list.push({name:'TM'+m+n,fc}); }
+  list.sort((p,q)=>p.fc-q.fc);
+  const rows=list.slice(0,12).map(o=>`<tr><td class="m">${o.name.slice(0,2)}<sub>${o.name.slice(2)}</sub></td><td class="m">${(o.fc/1e9).toFixed(3)} GHz</td><td style="color:${o.fc<f?'#4fd1c5':'#8b97a7'}">${o.fc<f?'propagates':'cut off'}</td></tr>`).join('');
+  document.getElementById('rTable').innerHTML='<tr><th>mode</th><th>f<sub>c</sub></th><th>at f = '+(f/1e9)+' GHz</th></tr>'+rows;
+}
+['ra','rb','rer','rf'].forEach(i=>document.getElementById(i).addEventListener('input',updR));
+updR();
+
+/* ---- mode pattern viewer ---- */
+function updM(){
+  const type=document.getElementById('mType').value, field=document.getElementById('mField').value;
+  let m=Math.max(0,Math.min(4,Math.round(+document.getElementById('mm').value))), n=Math.max(0,Math.min(4,Math.round(+document.getElementById('mn').value)));
+  const ab=Math.max(0.5,Math.min(4,+document.getElementById('mab').value||2));
+  const s=document.getElementById('modeSvg');while(s.firstChild)s.removeChild(s.firstChild);
+  const msg=document.getElementById('modeMsg');
+  const W=Math.min(500,260*ab), H=W/ab, X0=(560-W)/2, Y0=(300-H)/2;
+  s.appendChild(el('rect',{x:X0,y:Y0,width:W,height:H,fill:'#121a26',stroke:'#c9d2de','stroke-width':3}));
+  s.appendChild(el('text',{x:X0+W/2,y:Y0+H+18,fill:'#8b97a7','font-size':12,'font-family':'monospace','text-anchor':'middle'},'a  (x →)'));
+  s.appendChild(el('text',{x:X0,y:Y0-7,fill:'#8b97a7','font-size':12,'font-family':'monospace'},'b (y ↑)  height'));
+  if(type==='TE'&&m===0&&n===0){msg.textContent='TE00 does not exist.';return;}
+  if(type==='TM'&&(m===0||n===0)){msg.textContent='TM'+m+n+' does not exist: TM needs m ≥ 1 and n ≥ 1 (E_z = B sin·sin would be zero).';msg.style.color='#ff9db0';return;}
+  msg.style.color='';
+  const a=ab, b=1, P=Math.PI;
+  function F(x,y){ // x in [0,a], y in [0,b]; common prefactors dropped
+    const cx=Math.cos(m*P*x/a), sx=Math.sin(m*P*x/a), cy=Math.cos(n*P*y/b), sy=Math.sin(n*P*y/b);
+    if(type==='TE'){ if(field==='E') return [ (n/b)*cx*sy, -(m/a)*sx*cy ]; else return [ (m/a)*sx*cy, (n/b)*cx*sy ]; }
+    else { if(field==='E') return [ -(m/a)*cx*sy, -(n/b)*sx*cy ]; else return [ (n/b)*sx*cy, -(m/a)*cx*sy ]; }
+  }
+  const NX=Math.round(16*Math.min(ab,2.2)), NY=Math.max(6,Math.round(NX/ab));
+  let maxv=1e-9; const pts=[];
+  for(let i=0;i<NX;i++)for(let j=0;j<NY;j++){const x=(i+0.5)/NX*a, y=(j+0.5)/NY*b; const v=F(x,y); const mag=Math.hypot(v[0],v[1]); maxv=Math.max(maxv,mag); pts.push([x,y,v,mag]);}
+  const cell=Math.min(W/NX,H/NY)*0.85, col=field==='E'?'#ffb347':'#4fd1c5';
+  pts.forEach(([x,y,v,mag])=>{ if(mag<maxv*0.04)return;
+    const L=cell*(0.35+0.65*mag/maxv), ux=v[0]/mag, uy=v[1]/mag;
+    const cxp=X0+x/a*W, cyp=Y0+H-y/b*H;
+    const x1=cxp-ux*L/2, y1=cyp+uy*L/2, x2=cxp+ux*L/2, y2=cyp-uy*L/2;
+    const op=(0.3+0.7*mag/maxv).toFixed(2);
+    s.appendChild(el('line',{x1,y1,x2,y2,stroke:col,'stroke-width':1.8,opacity:op}));
+    const ang=Math.atan2(y2-y1,x2-x1), hs=4.5;
+    s.appendChild(el('polygon',{points:`${x2},${y2} ${x2-hs*Math.cos(ang-0.5)},${y2-hs*Math.sin(ang-0.5)} ${x2-hs*Math.cos(ang+0.5)},${y2-hs*Math.sin(ang+0.5)}`,fill:col,opacity:op}));
+  });
+  const fcRel=Math.sqrt((m/a)**2+(n/b)**2);
+  msg.innerHTML=`${type}<sub>${m}${n}</sub>, transverse <b>${field}</b>: ${field==='E'?'lines meet the walls perpendicularly':'lines run parallel to the walls'}. `+
+    `f<sub>c</sub> = (c/2)·√((m/a)² + (n/b)²) = ${fcRel.toFixed(3)}·c/(2b) for this a/b.`;
+}
+['mType','mm','mn','mField','mab'].forEach(i=>document.getElementById(i).addEventListener('input',updM));
+updM();
+</script>
+</body>
+</html>

@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Field Theory — Complete Interactive Exam Guide (Ex 2–7)</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Syne:wght@400;500;700;800&display=swap');
+:root{--bg:#0b0e14;--bg2:#121722;--bg3:#182030;--border:#253045;--text:#e6ebf3;--text2:#b9c3d2;--muted:#7d8899;
+  --blue:#5b8df6;--teal:#3ecfaa;--orange:#f0854a;--gold:#f5c842;--purple:#c97cf4;--red:#ff6b7a;--green:#7ad97a;--mono:'JetBrains Mono',monospace}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Syne',system-ui,sans-serif;line-height:1.6}
+.nav{position:sticky;top:0;z-index:20;background:rgba(11,14,20,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--border)}
+.nav-inner{max-width:1180px;margin:0 auto;display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center;padding:10px 20px;font-family:var(--mono);font-size:12.5px}
+.nav-brand{font-weight:700;color:var(--teal);letter-spacing:.14em;margin-right:8px}
+.nav a{color:var(--text2);text-decoration:none}.nav a:hover{color:var(--teal)}
+.container{max-width:1180px;margin:0 auto;padding:0 20px}
+.hero{padding:48px 0 30px;border-bottom:1px solid var(--border);background:radial-gradient(900px 400px at 85% -20%,#1b2a44 0%,transparent 60%)}
+.tag{display:inline-block;font-family:var(--mono);font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--teal);border:1px solid #2a5c52;border-radius:999px;padding:4px 12px}
+.hero h1{font-size:clamp(30px,5vw,50px);font-weight:800;margin:14px 0 8px;line-height:1.05;background:linear-gradient(90deg,#3ecfaa,#5b8df6);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--text2);max-width:820px;margin:0}
+.pill-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.pill{font-family:var(--mono);font-size:12px;color:var(--text2);border:1px solid var(--border);background:var(--bg2);border-radius:999px;padding:6px 13px;text-decoration:none}
+.pill:hover{border-color:var(--teal);color:var(--teal)}
+section{padding:40px 0 10px;scroll-margin-top:50px}
+.exlabel{font-family:var(--mono);font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.sec-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:6px 0 14px}
+.sec-head .bar{width:5px;height:30px;border-radius:3px}
+.sec-head h2{font-size:24px;margin:0;font-weight:700}
+.sec-sub{font-family:var(--mono);font-size:12px;color:var(--muted)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:900px){.grid2{grid-template-columns:1fr}}
+.card{background:var(--bg2);border:1px solid var(--border);border-radius:14px;padding:16px 18px;margin-bottom:14px}
+.card h3{font-size:15px;margin:0 0 8px;color:var(--gold);font-family:var(--mono);font-weight:500;letter-spacing:.04em;text-transform:uppercase}
+.q{color:var(--text2);font-size:14.5px}
+.formula{font-family:var(--mono);font-size:13.5px;background:var(--bg3);border:1px solid var(--border);border-left:3px solid var(--blue);border-radius:8px;padding:9px 12px;margin:8px 0;color:#dbe5f0;overflow-x:auto;line-height:1.75}
+.formula.key{border-left-color:var(--teal)}
+.calc-panel{background:var(--bg2);border:1px solid var(--border);border-radius:14px;padding:16px 18px;margin-bottom:14px}
+.calc-panel h3{font-size:15px;margin:0 0 10px;color:var(--teal);font-family:var(--mono);font-weight:500;letter-spacing:.04em;text-transform:uppercase}
+.crow{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:7px 0;font-family:var(--mono);font-size:13px;color:var(--text2)}
+.crow input[type=number],.crow select{width:110px;background:var(--bg3);border:1px solid var(--border);color:var(--text);border-radius:7px;padding:5px 8px;font-family:var(--mono)}
+.crow select{width:auto;max-width:60%}
+.crow input[type=range]{flex:1;accent-color:var(--teal)}
+.out{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:10px}
+.o{background:var(--bg3);border:1px solid var(--border);border-radius:9px;padding:8px 10px}
+.o .k{font-family:var(--mono);font-size:11px;color:var(--muted)}
+.o .v{font-family:var(--mono);font-size:15.5px;font-weight:700;margin-top:2px}
+svg{display:block;width:100%;height:auto;background:#080b11;border:1px solid var(--border);border-radius:10px}
+.result-box{background:#0f1d1a;border:1px solid #23504a;border-left:4px solid var(--teal);border-radius:10px;padding:11px 14px;font-family:var(--mono);font-size:13.5px;color:#bff5ec;margin:10px 0}
+.trap{background:#231b0f;border:1px solid #4a3a1c;border-left:3px solid var(--gold);border-radius:8px;padding:9px 12px;font-size:13.5px;color:#f1dcb3;margin:10px 0}
+.go{display:inline-block;margin-top:6px;font-family:var(--mono);font-size:12.5px;color:var(--teal);text-decoration:none;border-bottom:1px dotted var(--teal)}
+table.ft{width:100%;border-collapse:collapse;font-size:13.5px}
+table.ft th,table.ft td{border-bottom:1px solid var(--border);padding:7px 8px;text-align:left;vertical-align:top}
+table.ft th{font-family:var(--mono);font-size:11px;letter-spacing:.08em;color:var(--muted);font-weight:500;text-transform:uppercase}
+table.ft td.m{font-family:var(--mono);color:#dbe5f0}
+.tw{overflow-x:auto}
+footer{border-top:1px solid var(--border);margin-top:40px;padding:20px 0 50px;color:var(--muted);font-family:var(--mono);font-size:12.5px}
+</style>
+</head>
+<body>
+<!-- SLIDE-CHECK:BEGIN -->
+<details open id="slide-check" style="max-width:1100px;margin:14px auto 6px;padding:12px 16px;border:1px solid #2f5f56;border-left:4px solid #5fd0bd;border-radius:12px;background:#0f1f1d;color:#d8efe9;font:14px/1.55 Inter,Segoe UI,system-ui,sans-serif;position:relative;z-index:2"><summary style="cursor:pointer;font-weight:700;color:#5fd0bd">✓ Slide check — which professor’s slides this page explains</summary><ul style="margin:8px 0 0;padding-left:20px"><li style="margin:3px 0">Ex 2: <a href="/page/lecture-2#s2-20" target="_top" style="color:#7fd9c8">2.20</a> Jones vector, (1, j) = left-hand circular, <a href="/page/lecture-3#s3-4" target="_top" style="color:#7fd9c8">3.4</a> r, t · Ex 3: <a href="/page/lecture-3#s3-5" target="_top" style="color:#7fd9c8">3.5</a> PEC, <a href="/page/lecture-3#s3-19" target="_top" style="color:#7fd9c8">3.19</a> Fresnel, <a href="/page/lecture-2#s2-28" target="_top" style="color:#7fd9c8">2.28</a> general α</li><li style="margin:3px 0">Ex 4: <a href="/page/lecture-4#s4-19" target="_top" style="color:#7fd9c8">4.19</a> cut-off, k<sub>z</sub> · Ex 5: <a href="/page/lecture-3#s3-16" target="_top" style="color:#7fd9c8">3.16</a> TM components, <a href="/page/lecture-3#s3-20" target="_top" style="color:#7fd9c8">3.20</a> critical angle, <a href="/page/lecture-3#s3-21" target="_top" style="color:#7fd9c8">3.21</a> Brewster</li><li style="margin:3px 0">Ex 6/7: <a href="/page/lecture-5#s5-18" target="_top" style="color:#7fd9c8">5.18</a> k<sub>z</sub>, cut-off, <a href="/page/lecture-5#s5-12" target="_top" style="color:#7fd9c8">5.12</a> TE<sub>mn</sub> fields, <a href="/page/lecture-4#s4-16" target="_top" style="color:#7fd9c8">4.16</a> H from E</li></ul></details>
+<!-- SLIDE-CHECK:END -->
+
+
+
+
+
+
+
+
+
+
+<nav class="nav"><div class="nav-inner">
+  <span class="nav-brand">FIELD THEORY GUIDE</span>
+  <a href="#ex2">Ex2 Polarization</a><a href="#ex3">Ex3 Rods &amp; Soil</a><a href="#ex4">Ex4 Parallel Plate</a>
+  <a href="#ex5">Ex5 Interface</a><a href="#ex6">Ex6 Modes</a><a href="#ex7">Ex7 Field Picture</a>
+  <a href="#formulas">Formulas</a><a href="#traps">Exam Traps</a>
+</div></nav>
+
+<div class="hero"><div class="container">
+  <div class="tag">Field Theory &middot; Winter 25/26 &middot; Plane Waves &amp; Waveguides</div>
+  <h1>Complete Interactive Exam Guide</h1>
+  <p>Exercises 2&ndash;7 in one page: polarization and normal incidence, the rod medium and lossy soil, parallel-plate and rectangular waveguides, oblique incidence with fields in both media, and reading a waveguide field picture &mdash; every section with the official question, the key formulas, a live calculator and a link to the full worked page. All formulas from the Winter 25/26 exam equation sheet.</p>
+  <div class="pill-row">
+    <a class="pill" href="#ex2">Polarization &amp; r, t</a><a class="pill" href="#ex3">Wire grid &amp; skin depth</a><a class="pill" href="#ex4">Cut-off &amp; mode count</a>
+    <a class="pill" href="#ex5">TE/TM fields</a><a class="pill" href="#ex6">Mode ladder</a><a class="pill" href="#ex7">TE10 &amp; Faraday</a><a class="pill" href="#formulas">Master Formula Sheet</a>
+  </div>
+</div></div>
+
+<!-- EX2 -->
+<section id="ex2"><div class="container">
+  <div class="exlabel">Exercise 2</div>
+  <div class="sec-head"><span class="bar" style="background:linear-gradient(#5b8df6,#3ecfaa)"></span><h2>Circularly Polarized Wave at an Interface</h2><span class="sec-sub">E&#770;<sub>i</sub> = E<sub>0</sub>(x + jy)e<sup>j(&omega;t &minus; k<sub>z</sub>z)</sup></span></div>
+  <div class="grid2">
+    <div>
+      <div class="card"><h3>Question</h3><div class="q">a) Real-valued incident field (express j as an exponential). b) With E<sub>y</sub> = 0: derive H from Maxwell and the wave impedance. c) Derive r and t.</div></div>
+      <div class="card"><h3>Key steps</h3>
+        <div class="formula">a) j = e<sup>j&pi;/2</sup> &rArr; E(z,t) = E<sub>0</sub>cos(&omega;t &minus; k<sub>z</sub>z) x &minus; E<sub>0</sub>sin(&omega;t &minus; k<sub>z</sub>z) y &nbsp; (t = 0: E<sub>0</sub>cos(k<sub>z</sub>z) x + E<sub>0</sub>sin(k<sub>z</sub>z) y)</div>
+        <div class="formula">b) &nabla;&times;E = &minus;j&omega;&mu;H &rArr; H<sub>y</sub> = (k<sub>z</sub>/&omega;&mu;)E<sub>0</sub>e<sup>&minus;jk<sub>z</sub>z</sup>, &nbsp; Z = &omega;&mu;/k = &radic;(&mu;/&epsilon;)</div>
+        <div class="formula key">c) 1 + r = t, (1 &minus; r)/Z<sub>1</sub> = t/Z<sub>2</sub> &rArr; r = (Z<sub>2</sub> &minus; Z<sub>1</sub>)/(Z<sub>2</sub> + Z<sub>1</sub>), t = 2Z<sub>2</sub>/(Z<sub>2</sub> + Z<sub>1</sub>)</div>
+        <a class="go" href="/page/exercise-2" target="_top">&rarr; full Exercise 2 page</a></div>
+    </div>
+    <div>
+      <div class="calc-panel"><h3>Polarization explorer</h3>
+        <svg id="polSvg" viewBox="0 0 420 220"></svg>
+        <div class="crow"><span>Jones vector y-part</span> <select id="polSel"><option value="1">+j (Ex 2)</option><option value="-1">&minus;j</option><option value="0">real 1</option></select></div>
+        <div class="crow"><span>&omega;t</span> <input type="range" id="polT" min="0" max="360" value="0"><span id="polTO">0&deg;</span></div>
+        <div class="result-box" id="polOut"></div></div>
+      <div class="calc-panel"><h3>Normal incidence r, t</h3>
+        <div class="crow"><span>&epsilon;<sub>r1</sub></span> <input type="number" id="n1e" value="1" step="any"></div>
+        <div class="crow"><span>&epsilon;<sub>r2</sub></span> <input type="number" id="n2e" value="4" step="any"></div>
+        <div class="out" id="nOut"></div></div>
+    </div>
+  </div>
+</div></section>
+
+<!-- EX3 -->
+<section id="ex3"><div class="container">
+  <div class="exlabel">Exercise 3</div>
+  <div class="sec-head"><span class="bar" style="background:linear-gradient(#f0854a,#f5c842)"></span><h2>Metal-Rod Medium &amp; Lossy Soil</h2><span class="sec-sub">3a: &sigma; = (0, &infin;, 0) &nbsp;&middot;&nbsp; 3b: 100 MHz, 40&deg;, &epsilon;<sub>r</sub> = 3, &sigma; = 3&middot;10<sup>&minus;4</sup></span></div>
+  <div class="grid2">
+    <div>
+      <div class="card"><h3>3a &mdash; key idea</h3>
+        <div class="q">&sigma;<sub>y</sub> = &infin; &rArr; region II is a PEC for E<sub>y</sub> (r<sub>y</sub> = &minus;1, t<sub>y</sub> = 0); &sigma;<sub>x</sub> = 0 &rArr; E<sub>x</sub> passes (r<sub>x</sub> = 0, t<sub>x</sub> = 1).</div>
+        <div class="formula key">Region I: E = E<sub>x0</sub>e<sup>&minus;jk<sub>0</sub>z</sup> x &minus; 2jE<sub>y0</sub>sin(k<sub>0</sub>z) y, &nbsp; H = &minus;(2E<sub>y0</sub>/Z<sub>0</sub>)cos(k<sub>0</sub>z) x + (E<sub>x0</sub>/Z<sub>0</sub>)e<sup>&minus;jk<sub>0</sub>z</sup> y<br>Region II: E = E<sub>x0</sub>e<sup>&minus;jk<sub>0</sub>z</sup> x, &nbsp; H = (E<sub>x0</sub>/Z<sub>0</sub>)e<sup>&minus;jk<sub>0</sub>z</sup> y &nbsp;&nbsp; J<sub>s</sub> = (2E<sub>y0</sub>/Z<sub>0</sub>) y</div></div>
+      <div class="card"><h3>3b &mdash; results</h3>
+        <div class="formula">&phi;<sub>t</sub> = 21.78&deg; &nbsp; r<sub>TE</sub> = &minus;0.355, t<sub>TE</sub> = 0.645 &nbsp; r<sub>TM</sub> = &minus;0.177, t<sub>TM</sub> = 0.679</div>
+        <div class="formula key">&sigma;/&omega;&epsilon; = 0.018 &laquo; 1 &rArr; not a good conductor &rArr; general &alpha; (slide 2.28), &delta; = 1/&alpha; &asymp; 30.7 m (good-conductor formula of slide 2.29 would give 2.9 m &mdash; not valid here)</div>
+        <a class="go" href="/page/exercise-3" target="_top">&rarr; full Exercise 3 page</a></div>
+    </div>
+    <div>
+      <div class="calc-panel"><h3>Wire-grid polarizer</h3>
+        <div class="crow"><span>E angle &psi; from x</span> <input type="range" id="gPsi" min="0" max="90" value="35"><span id="gPsiO">35&deg;</span></div>
+        <div class="crow"><span>rods along</span> <select id="gRod"><option value="y">y (&sigma; = 0, &infin;, 0)</option><option value="x">x (&sigma; = &infin;, 0, 0)</option></select></div>
+        <div class="out" id="gOut"></div></div>
+      <div class="calc-panel"><h3>Oblique TE/TM + skin depth</h3>
+        <div class="crow"><span>&phi;<sub>i</sub> (deg)</span> <input type="number" id="sPhi" value="40" step="any"></div>
+        <div class="crow"><span>&epsilon;<sub>r</sub> soil</span> <input type="number" id="sEr" value="3" step="any"></div>
+        <div class="crow"><span>f (MHz)</span> <input type="number" id="sF" value="100" step="any"></div>
+        <div class="crow"><span>&sigma; (S/m)</span> <input type="number" id="sS" value="0.0003" step="any"></div>
+        <div class="out" id="sOut"></div></div>
+    </div>
+  </div>
+</div></section>
+
+<!-- EX4 -->
+<section id="ex4"><div class="container">
+  <div class="exlabel">Exercise 4</div>
+  <div class="sec-head"><span class="bar" style="background:linear-gradient(#3ecfaa,#7ad97a)"></span><h2>TE Wave in a Parallel-Plate Waveguide</h2><span class="sec-sub">PEC plates, b = 5 cm, 10 GHz, then &epsilon;<sub>r</sub> = 4</span></div>
+  <div class="grid2">
+    <div>
+      <div class="card"><h3>Question</h3><div class="q">a) Cut-off of the fundamental mode. b) Number of modes at 10 GHz. c) Sketch the transverse E-field of all propagating modes. d) Repeat a), b) for &epsilon;<sub>r</sub> = 4.</div></div>
+      <div class="card"><h3>Key steps</h3>
+        <div class="formula key">f<sub>c,m</sub> = m&middot;c/(2b&radic;&epsilon;<sub>r</sub>) &nbsp;&rArr;&nbsp; air: 3 GHz, 6 GHz, 9 GHz, &hellip;</div>
+        <div class="formula">b) m&middot;3 GHz &lt; 10 GHz &rArr; m &le; 3 &rArr; TE<sub>1</sub>, TE<sub>2</sub>, TE<sub>3</sub> &nbsp;&nbsp; c) E<sub>y</sub> = E<sub>0</sub>sin(m&pi;x/b): m humps</div>
+        <div class="formula">d) &epsilon;<sub>r</sub> = 4: f<sub>c,1</sub> = 1.5 GHz, m &lt; 6.67 &rArr; 6 modes</div>
+        <a class="go" href="/page/exercise-4" target="_top">&rarr; full Exercise 4 page</a></div>
+    </div>
+    <div class="calc-panel"><h3>Parallel-plate calculator</h3>
+      <div class="crow"><span>b (cm)</span> <input type="number" id="pB" value="5" step="any"></div>
+      <div class="crow"><span>&epsilon;<sub>r</sub></span> <input type="number" id="pEr" value="1" step="any"></div>
+      <div class="crow"><span>f (GHz)</span> <input type="number" id="pF" value="10" step="any"></div>
+      <div class="crow"><span>show mode m</span> <input type="range" id="pM" min="1" max="8" value="1"><span id="pMO">1</span></div>
+      <svg id="ppSvg" viewBox="0 0 420 170"></svg>
+      <div class="out" id="pOut"></div></div>
+  </div>
+</div></section>
+
+<!-- EX5 -->
+<section id="ex5"><div class="container">
+  <div class="exlabel">Exercise 5</div>
+  <div class="sec-head"><span class="bar" style="background:linear-gradient(#c97cf4,#5b8df6)"></span><h2>Mixed TE/TM Wave at a Dielectric Interface</h2><span class="sec-sub">a) glass/air &theta;<sub>c</sub> &middot; b) n<sub>1</sub> = 2 &rarr; n<sub>2</sub> = 1.7, 53.13&deg;, E<sub>i</sub> = (0.8, 1, 0.6)E<sub>0</sub></span></div>
+  <div class="grid2">
+    <div>
+      <div class="card"><h3>Key results</h3>
+        <div class="formula">a) &theta;<sub>c</sub> = arcsin(1/1.5) = 41.81&deg; &mdash; above it: total internal reflection</div>
+        <div class="formula">b) TE amplitude 1 (E<sub>y</sub>), TM amplitude &radic;(0.8&sup2; + 0.6&sup2;) = 1, placed &perp; k (slide 2.7): (0.6, 0, &minus;0.8); TM components as on slide 3.16</div>
+        <div class="formula">&theta;<sub>t</sub> = 70.25&deg;; r<sub>TE</sub> = +0.3525, t<sub>TE</sub> = 1.3525; r<sub>TM</sub> = &minus;0.2029, t<sub>TM</sub> = 1.4152</div>
+        <div class="formula key">E<sub>r</sub> = (&minus;0.122, +0.353, &minus;0.162)E<sub>0</sub> &nbsp;&nbsp; E<sub>t</sub> = (+0.478, +1.353, &minus;1.332)E<sub>0</sub></div>
+        <div class="formula">n<sub>2</sub> = 1.5: sin&theta;<sub>t</sub> = 1.067 &gt; 1 &rArr; above &phi;<sub>C</sub> = 48.59&deg; (slide 3.20) &rArr; total reflection, nothing is transmitted</div>
+        <a class="go" href="/page/exercise-5" target="_top">&rarr; full Exercise 5 page</a></div>
+    </div>
+    <div class="calc-panel"><h3>Interface calculator (fields for the given vector)</h3>
+      <div class="crow"><span>n<sub>1</sub></span> <input type="number" id="iN1" value="2" step="any"></div>
+      <div class="crow"><span>n<sub>2</sub></span> <input type="number" id="iN2" value="1.7" step="any"></div>
+      <div class="crow"><span>&theta;<sub>i</sub> (deg)</span> <input type="number" id="iTh" value="53.13" step="any"></div>
+      <svg id="ifSvg" viewBox="0 0 420 200"></svg>
+      <div class="out" id="iOut"></div></div>
+  </div>
+</div></section>
+
+<!-- EX6 -->
+<section id="ex6"><div class="container">
+  <div class="exlabel">Exercise 6</div>
+  <div class="sec-head"><span class="bar" style="background:linear-gradient(#f5c842,#f0854a)"></span><h2>Rectangular Waveguide Modes</h2><span class="sec-sub">a = 1.07 cm, b = 0.43 cm &middot; first three TE modes</span></div>
+  <div class="grid2">
+    <div>
+      <div class="card"><h3>Key results</h3>
+        <div class="formula key">f<sub>c,mn</sub> = (c/2)&radic;((m/a)&sup2; + (n/b)&sup2;) &nbsp; m = humps along a (x), n = humps along b (y)</div>
+        <div class="formula">TE<sub>10</sub> 14.02 GHz (top-left) &nbsp; TE<sub>20</sub> 28.04 GHz (top-right) &nbsp; TE<sub>01</sub> 34.88 GHz (bottom-left)</div>
+        <div class="formula">TM needs m, n &ge; 1: lowest TM<sub>11</sub> = 37.60 GHz (degenerate with TE<sub>11</sub>)</div>
+        <a class="go" href="/page/exercise-6" target="_top">&rarr; full Exercise 6 page</a></div>
+    </div>
+    <div class="calc-panel"><h3>Mode ladder</h3>
+      <div class="crow"><span>a (cm)</span> <input type="number" id="rA" value="1.07" step="any"></div>
+      <div class="crow"><span>b (cm)</span> <input type="number" id="rB" value="0.43" step="any"></div>
+      <div class="crow"><span>&epsilon;<sub>r</sub></span> <input type="number" id="rEr" value="1" step="any"></div>
+      <div class="crow"><span>f (GHz)</span> <input type="number" id="rF" value="20" step="any"></div>
+      <div class="tw"><table class="ft" id="rTab"></table></div></div>
+  </div>
+</div></section>
+
+<!-- EX7 -->
+<section id="ex7"><div class="container">
+  <div class="exlabel">Exercise 7</div>
+  <div class="sec-head"><span class="bar" style="background:linear-gradient(#ff6b7a,#c97cf4)"></span><h2>Read the Field Picture &mdash; TE<sub>10</sub></h2><span class="sec-sub">width along x labelled b, height along y labelled a</span></div>
+  <div class="grid2">
+    <div>
+      <div class="card"><h3>Key results</h3>
+        <div class="formula">a) arrows end &perp; on the top/bottom walls, vanish at the side walls &rArr; <b>electric</b> field</div>
+        <div class="formula key">b) E<sub>y</sub> = E<sub>0</sub>sin(&pi;x/b)e<sup>&mp;j&beta;z</sup>; Faraday H = (j/&omega;&mu;)&nabla;&times;E:<br>H<sub>x</sub> = &mp;(&beta;/&omega;&mu;)E<sub>0</sub>sin(&pi;x/b)e<sup>&mp;j&beta;z</sup>, &nbsp; H<sub>z</sub> = j(&pi;/(&omega;&mu;b))E<sub>0</sub>cos(&pi;x/b)e<sup>&mp;j&beta;z</sup></div>
+        <div class="formula">c) TE<sub>10</sub> (m = 1 along x = side b), f<sub>c</sub> = c/(2b)</div>
+        <a class="go" href="/page/exercise-7" target="_top">&rarr; full Exercise 7 page</a></div>
+    </div>
+    <div class="calc-panel"><h3>TE<sub>10</sub> calculator (sides as in the figure)</h3>
+      <div class="crow"><span>b = side along x (cm)</span> <input type="number" id="tB" value="2.286" step="any"></div>
+      <div class="crow"><span>f (GHz)</span> <input type="number" id="tF" value="10" step="any"></div>
+      <div class="crow"><span>&epsilon;<sub>r</sub></span> <input type="number" id="tEr" value="1" step="any"></div>
+      <svg id="teSvg" viewBox="0 0 420 150"></svg>
+      <div class="out" id="tOut"></div></div>
+  </div>
+</div></section>
+
+<!-- FORMULAS -->
+<section id="formulas"><div class="container">
+  <div class="exlabel">Reference</div>
+  <div class="sec-head"><span class="bar" style="background:linear-gradient(#3ecfaa,#5b8df6)"></span><h2>Master Formula Sheet &mdash; Waves &amp; Waveguides</h2></div>
+  <div class="card tw"><table class="ft">
+    <tr><th>Topic</th><th>Formula</th><th>Used in</th></tr>
+    <tr><td>Phasor &rarr; real</td><td class="m">E(t) = Re{E&#770;e<sup>j&omega;t</sup>}, j = e<sup>j&pi;/2</sup></td><td>Ex 2a, 7</td></tr>
+    <tr><td>Faraday / Amp&egrave;re</td><td class="m">&nabla;&times;E = &minus;j&omega;&mu;H &nbsp; &nabla;&times;H = J + j&omega;&epsilon;E</td><td>Ex 2b, 3a, 7b</td></tr>
+    <tr><td>Plane wave</td><td class="m">k = &omega;&radic;(&mu;&epsilon;), Z = &radic;(&mu;/&epsilon;) = Z<sub>0</sub>/n, H = (1/Z)k&#770;&times;E</td><td>all</td></tr>
+    <tr><td>Normal incidence</td><td class="m">r = (Z<sub>2</sub> &minus; Z<sub>1</sub>)/(Z<sub>2</sub> + Z<sub>1</sub>), t = 2Z<sub>2</sub>/(Z<sub>2</sub> + Z<sub>1</sub>)</td><td>Ex 2c, 3a</td></tr>
+    <tr><td>Snell</td><td class="m">sin&theta;<sub>i</sub>/sin&theta;<sub>t</sub> = n<sub>2</sub>/n<sub>1</sub></td><td>Ex 3b, 5</td></tr>
+    <tr><td>TE</td><td class="m">r = (Z<sub>2</sub>cos&theta;<sub>i</sub> &minus; Z<sub>1</sub>cos&theta;<sub>t</sub>)/(Z<sub>2</sub>cos&theta;<sub>i</sub> + Z<sub>1</sub>cos&theta;<sub>t</sub>), t = 2Z<sub>2</sub>cos&theta;<sub>i</sub>/(&hellip;)</td><td>Ex 3b, 5</td></tr>
+    <tr><td>TM</td><td class="m">r = (Z<sub>2</sub>cos&theta;<sub>t</sub> &minus; Z<sub>1</sub>cos&theta;<sub>i</sub>)/(Z<sub>2</sub>cos&theta;<sub>t</sub> + Z<sub>1</sub>cos&theta;<sub>i</sub>), t = 2Z<sub>2</sub>cos&theta;<sub>i</sub>/(&hellip;)</td><td>Ex 3b, 5</td></tr>
+    <tr><td>Special angles</td><td class="m">&theta;<sub>B</sub> = arctan&radic;(&epsilon;<sub>2</sub>/&epsilon;<sub>1</sub>) (TM only) &nbsp; &theta;<sub>c</sub> = arcsin(n<sub>2</sub>/n<sub>1</sub>)</td><td>Ex 3b, 5</td></tr>
+    <tr><td>Lossy medium</td><td class="m">&alpha; = &omega;&radic;(&mu;&epsilon;/2)[&radic;(1 + (&sigma;/&omega;&epsilon;)&sup2;) &minus; 1]<sup>&frac12;</sup>, &delta; = 1/&alpha;; good conductor &delta; = &radic;(2/&omega;&mu;&sigma;)</td><td>Ex 3b</td></tr>
+    <tr><td>Parallel plate</td><td class="m">f<sub>c,m</sub> = m/(2b&radic;(&mu;&epsilon;)), E<sub>y</sub> = E<sub>0</sub>sin(m&pi;x/b)e<sup>&minus;jk<sub>z</sub>z</sup></td><td>Ex 4</td></tr>
+    <tr><td>Rectangular guide</td><td class="m">f<sub>c,mn</sub> = (1/(2&radic;(&mu;&epsilon;)))&radic;((m/a)&sup2; + (n/b)&sup2;)</td><td>Ex 6, 7</td></tr>
+    <tr><td>Propagation in a guide</td><td class="m">k<sub>z</sub> = &radic;(&omega;&sup2;&mu;&epsilon; &minus; (m&pi;/a)&sup2; &minus; (n&pi;/b)&sup2;) (slide 5.18; parallel plate 4.19): real &rArr; propagating, imaginary &rArr; attenuated</td><td>Ex 4, 6, 7</td></tr>
+  </table></div>
+</div></section>
+
+<!-- TRAPS -->
+<section id="traps"><div class="container">
+  <div class="exlabel">Exam</div>
+  <div class="sec-head"><span class="bar" style="background:linear-gradient(#f5c842,#ff6b7a)"></span><h2>Exam Traps (Ex 2&ndash;7)</h2></div>
+  <div class="grid2">
+    <div class="card"><h3>Waves &amp; interfaces</h3>
+      <div class="trap">Reflected waves: e<sup>+jkz</sup> and H flips sign &rArr; the H condition is (1 &minus; r)/Z<sub>1</sub>.</div>
+      <div class="trap">x + jy vs x &minus; jy: opposite rotation sense (left- vs right-hand circular, slide 2.20).</div>
+      <div class="trap">Angle of incidence is measured from the normal &mdash; check rotated drawings.</div>
+      <div class="trap">Wire grid: E <b>parallel</b> to the rods is blocked, perpendicular passes.</div>
+      <div class="trap">Compute &sigma;/&omega;&epsilon; before using &delta; = &radic;(2/&omega;&mu;&sigma;).</div>
+      <div class="trap">The TM field must be &perp; k: (cos&theta;, 0, &minus;sin&theta;), not (cos&theta;, 0, sin&theta;).</div></div>
+    <div class="card"><h3>Waveguides</h3>
+      <div class="trap">TE counts from m = 1 (parallel plate); TEM = TM<sub>0</sub>.</div>
+      <div class="trap">TM in a rectangular guide needs m, n &ge; 1 (no TM<sub>10</sub>).</div>
+      <div class="trap">E-lines end &perp; on walls, H-lines run parallel &mdash; decides E vs H pictures.</div>
+      <div class="trap">Check which side the professor calls a and b (Ex 7 calls the width b).</div>
+      <div class="trap">Do not forget the propagation factor e<sup>&mp;j&beta;z</sup> and its sign.</div>
+      <div class="trap">Filling with &epsilon;<sub>r</sub> lowers every cut-off by &radic;&epsilon;<sub>r</sub> &rArr; more modes.</div></div>
+  </div>
+</div></section>
+
+<footer><div class="container">Complete Interactive Exam Guide (Ex 2&ndash;7) &middot; companion to the Ex 8&ndash;15 guide &middot; all values cross-checked against the professor&rsquo;s exercise sheets and the full exercise pages.</div></footer>
+
+<script>
+const NS='http://www.w3.org/2000/svg';
+function el(t,a,x){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(x!=null)e.textContent=x;return e;}
+function clr(s){while(s.firstChild)s.removeChild(s.firstChild);}
+function txt(s,x,y,t,c,sz,anc){s.appendChild(el('text',{x,y,fill:c||'#7d8899','font-size':sz||12,'font-family':'monospace','text-anchor':anc||'start'},t));}
+function arr(s,x1,y1,x2,y2,c,w){if(Math.hypot(x2-x1,y2-y1)<1.5)return;s.appendChild(el('line',{x1,y1,x2,y2,stroke:c,'stroke-width':w||2,'stroke-linecap':'round'}));const a=Math.atan2(y2-y1,x2-x1),h=6;s.appendChild(el('polygon',{points:`${x2},${y2} ${x2-h*Math.cos(a-.45)},${y2-h*Math.sin(a-.45)} ${x2-h*Math.cos(a+.45)},${y2-h*Math.sin(a+.45)}`,fill:c}));}
+function outs(id,items){document.getElementById(id).innerHTML=items.map(([k,v,c])=>`<div class="o"><div class="k">${k}</div><div class="v" style="color:${c||'#e6ebf3'}">${v}</div></div>`).join('');}
+const $=id=>document.getElementById(id), D=Math.PI/180, Z0=376.73, c0=3e8;
+const val=id=>parseFloat($(id).value);
+
+/* Ex2 polarization */
+function pol(){const sgn=+$('polSel').value,wt=val('polT')*D;$('polTO').textContent=$('polT').value+'°';const s=$('polSvg');clr(s);
+  const cx=110,cy=110,R=80;s.appendChild(el('circle',{cx,cy,r:R,fill:'none',stroke:'#253045'}));arr(s,cx-95,cy,cx+95,cy,'#3a4658',1);arr(s,cx,cy+95,cx,cy-95,'#3a4658',1);txt(s,cx+98,cy+4,'x');txt(s,cx+4,cy-98,'y');
+  const ex=Math.cos(wt),ey=sgn===0?Math.cos(wt):-sgn*Math.sin(wt);
+  let d='';for(let i=0;i<=120;i++){const t=i/120*2*Math.PI,x=Math.cos(t),y=sgn===0?Math.cos(t):-sgn*Math.sin(t);d+=(i?'L':'M')+(cx+x*R*(sgn===0?0.707:1)).toFixed(1)+','+(cy-y*R*(sgn===0?0.707:1)).toFixed(1)+' ';}
+  s.appendChild(el('path',{d,fill:'none',stroke:'#3ecfaa','stroke-dasharray':'4 3'}));const k=sgn===0?0.707:1;arr(s,cx,cy,cx+ex*R*k,cy-ey*R*k,'#f5c842',3);
+  const kind=sgn===0?'LINEAR at 45°':(sgn>0?'circular, left-hand (slide 2.20)':'circular, RHCP');
+  txt(s,230,60,'real field at z = 0:','#b9c3d2',12);txt(s,230,82,'Ex = E0 cos(ωt)','#b9c3d2',12);txt(s,230,104,sgn===0?'Ey = E0 cos(ωt)':(sgn>0?'Ey = -E0 sin(ωt)':'Ey = +E0 sin(ωt)'),'#b9c3d2',12);txt(s,230,140,sgn===0?'linear (45°)':'circular','#3ecfaa',12);txt(s,230,160,sgn===0?'':(sgn>0?'left-hand (slide 2.20)':'right-hand (slide 2.20)'),'#3ecfaa',12);
+  $('polOut').textContent='Jones vector [1, '+(sgn===0?'1':(sgn>0?'+j':'-j'))+'] → '+kind;}
+['polSel','polT'].forEach(i=>$(i).addEventListener('input',pol));
+function nInc(){const e1=val('n1e'),e2=val('n2e'),Z1=Z0/Math.sqrt(e1),Z2=Z0/Math.sqrt(e2),r=(Z2-Z1)/(Z2+Z1),t=2*Z2/(Z2+Z1);
+  outs('nOut',[['Z1',Z1.toFixed(1)+' Ω'],['Z2',Z2.toFixed(1)+' Ω'],['r',r.toFixed(4),'#ff6b7a'],['t',t.toFixed(4),'#3ecfaa'],['check 1 + r = t',(1+r).toFixed(4)+' = '+t.toFixed(4)]]);}
+['n1e','n2e'].forEach(i=>$(i).addEventListener('input',nInc));
+
+/* Ex3 */
+function grid(){const p=val('gPsi')*D,rod=$('gRod').value;$('gPsiO').textContent=$('gPsi').value+'°';const T=rod==='y'?Math.cos(p)**2:Math.sin(p)**2;
+  outs('gOut',[['transmitted power',(T*100).toFixed(1)+' %','#3ecfaa'],['reflected power',((1-T)*100).toFixed(1)+' %','#ff6b7a'],['passes',rod==='y'?'E_x':'E_y'],['blocked (r = -1)',rod==='y'?'E_y':'E_x']]);}
+['gPsi','gRod'].forEach(i=>$(i).addEventListener('input',grid));
+function soil(){const ph=val('sPhi')*D,er=val('sEr'),f=val('sF')*1e6,s=val('sS');const n2=Math.sqrt(er),st=Math.sin(ph)/n2,ct=Math.sqrt(1-st*st),ci=Math.cos(ph),Z1=Z0,Z2=Z0/n2;
+  const rte=(Z2*ci-Z1*ct)/(Z2*ci+Z1*ct),tte=2*Z2*ci/(Z2*ci+Z1*ct),rtm=(Z2*ct-Z1*ci)/(Z2*ct+Z1*ci),ttm=2*Z2*ci/(Z2*ct+Z1*ci);
+  const w=2*Math.PI*f,eps=er*8.854e-12,mu=4e-7*Math.PI,lt=s/(w*eps),a=w*Math.sqrt(mu*eps/2)*Math.sqrt(Math.sqrt(1+lt*lt)-1),gc=Math.sqrt(2/(w*mu*s));
+  outs('sOut',[['φt',(Math.asin(st)/D).toFixed(2)+'°'],['r_TE / t_TE',rte.toFixed(3)+' / '+tte.toFixed(3)],['r_TM / t_TM',rtm.toFixed(3)+' / '+ttm.toFixed(3)],['θ_B',(Math.atan(n2)/D).toFixed(2)+'°'],['σ/ωε',lt.toPrecision(3),lt>10?'#3ecfaa':lt<0.1?'#f5c842':'#e6ebf3'],['δ exact',(1/a).toPrecision(3)+' m','#3ecfaa'],['δ good-cond.',gc.toPrecision(3)+' m',lt>10?'#e6ebf3':'#ff6b7a']]);}
+['sPhi','sEr','sF','sS'].forEach(i=>$(i).addEventListener('input',soil));
+
+/* Ex4 */
+function pp(){const b=val('pB')/100,er=val('pEr'),f=val('pF')*1e9,m=+$('pM').value;$('pMO').textContent=m;const v=c0/Math.sqrt(er),fc1=v/(2*b),N=Math.floor(f/fc1-1e-12);
+  const s=$('ppSvg');clr(s);s.appendChild(el('rect',{x:20,y:20,width:380,height:8,fill:'#c9d2de'}));s.appendChild(el('rect',{x:20,y:142,width:380,height:8,fill:'#c9d2de'}));
+  for(let i=0;i<22;i++){const xx=30+i*17;for(let j=0;j<7;j++){const xn=(j+0.5)/7,e=Math.sin(m*Math.PI*xn);const y=138-xn*110;s.appendChild(el('circle',{cx:xx,cy:y,r:Math.abs(e)*5+0.6,fill:e>=0?'#f5c842':'#5b8df6',opacity:.85}));}}
+  txt(s,24,14,`TE${m}: E_y = E0 sin(${m}πx/b)  (gold +y, blue -y)`,'#b9c3d2',11);
+  const fcm=m*fc1;outs('pOut',[['f_c,1',(fc1/1e9).toFixed(3)+' GHz'],['propagating TE modes',N>0?N:0,'#3ecfaa'],['f_c,'+m,(fcm/1e9).toFixed(3)+' GHz'],['TE'+m+' at f',f>fcm?'propagates':'cut off',f>fcm?'#3ecfaa':'#ff6b7a'],['k_z (TE'+m+', slide 4.19)',f>fcm?Math.sqrt((2*Math.PI*f/v)**2-(m*Math.PI/b)**2).toFixed(1)+' 1/m':'imaginary']]);}
+['pB','pEr','pF','pM'].forEach(i=>$(i).addEventListener('input',pp));
+
+/* Ex5 */
+function intf(){const n1=val('iN1'),n2=val('iN2'),th=val('iTh')*D,st=n1/n2*Math.sin(th),ci=Math.cos(th),Z1=Z0/n1,Z2=Z0/n2;const s=$('ifSvg');clr(s);
+  const cx=210,cy=100,R=90;s.appendChild(el('rect',{x:0,y:0,width:420,height:cy,fill:'#101826'}));s.appendChild(el('rect',{x:0,y:cy,width:420,height:100,fill:'#18202e'}));s.appendChild(el('line',{x1:0,y1:cy,x2:420,y2:cy,stroke:'#c9d2de'}));
+  arr(s,cx-R*Math.sin(th),cy-R*Math.cos(th),cx,cy,'#5b8df6',2.6);arr(s,cx,cy,cx+R*Math.sin(th),cy-R*Math.cos(th),'#f0854a',2.2);
+  const tc=n2<n1?Math.asin(n2/n1)/D:null, tb=Math.atan(n2/n1)/D;
+  if(st>1){txt(s,cx+10,cy+40,'total reflection (slide 3.20)',"#3ecfaa");
+    outs('iOut',[['regime','total reflection','#f5c842'],['φC (slide 3.20)',tc.toFixed(2)+'°'],['|r_TE| = |r_TM|','1'],['transmitted','nothing']]);return;}
+  const tt=Math.asin(st),ct=Math.cos(tt);arr(s,cx,cy,cx+R*Math.sin(tt),cy+R*Math.cos(tt),'#3ecfaa',2.6);
+  const rte=(Z2*ci-Z1*ct)/(Z2*ci+Z1*ct),tte=2*Z2*ci/(Z2*ci+Z1*ct),rtm=(Z2*ct-Z1*ci)/(Z2*ct+Z1*ci),ttm=2*Z2*ci/(Z2*ct+Z1*ci);
+  const Er=[rtm*ci,rte,rtm*Math.sin(th)],Et=[ttm*ct,tte,-ttm*Math.sin(tt)];const f3=v=>'('+v.map(x=>(x>=0?'+':'')+x.toFixed(3)).join(', ')+')';
+  outs('iOut',[['θt',(tt/D).toFixed(2)+'°'],['r_TE / t_TE',rte.toFixed(4)+' / '+tte.toFixed(4)],['r_TM / t_TM',rtm.toFixed(4)+' / '+ttm.toFixed(4)],['θB / φC',tb.toFixed(2)+'° / '+(tc?tc.toFixed(2)+'°':'—')],['E_r / E0',f3(Er),'#f0854a'],['E_t / E0',f3(Et),'#3ecfaa']]);}
+['iN1','iN2','iTh'].forEach(i=>$(i).addEventListener('input',intf));
+
+/* Ex6 */
+function ladder(){const a=val('rA')/100,b=val('rB')/100,er=val('rEr'),f=val('rF')*1e9,v=c0/Math.sqrt(er);const L=[];
+  for(let m=0;m<=3;m++)for(let n=0;n<=3;n++){if(!m&&!n)continue;const fc=v/2*Math.sqrt((m/a)**2+(n/b)**2);L.push(['TE',m,n,fc]);if(m&&n)L.push(['TM',m,n,fc]);}
+  L.sort((p,q)=>p[3]-q[3]);
+  $('rTab').innerHTML='<tr><th>mode</th><th>f<sub>c</sub></th><th>at f</th></tr>'+L.slice(0,9).map(([t,m,n,fc])=>`<tr><td class="m">${t}<sub>${m}${n}</sub></td><td class="m">${(fc/1e9).toFixed(2)} GHz</td><td style="color:${fc<f?'#3ecfaa':'#7d8899'}">${fc<f?'propagates':'cut off'}</td></tr>`).join('');}
+['rA','rB','rEr','rF'].forEach(i=>$(i).addEventListener('input',ladder));
+
+/* Ex7 */
+function te10(){const b=val('tB')/100,f=val('tF')*1e9,er=val('tEr'),v=c0/Math.sqrt(er),Z=Z0/Math.sqrt(er),k=2*Math.PI*f/v,kc=Math.PI/b,fc=v/(2*b);const s=$('teSvg');clr(s);
+  s.appendChild(el('rect',{x:30,y:20,width:360,height:110,fill:'#101826',stroke:'#c9d2de','stroke-width':2.5}));
+  for(let i=0;i<18;i++)for(let j=0;j<5;j++){const xn=(i+.5)/18,e=Math.sin(Math.PI*xn),cx=30+xn*360,cy=20+(j+.5)*22;if(e<0.05)continue;arr(s,cx,cy-8*e,cx,cy+8*e,'#f5c842',1.4);}
+  txt(s,210,146,'side b (x) → one half-wave: TE10, E points along -y','#b9c3d2',11,'middle');
+  if(f>fc){const be=Math.sqrt(k*k-kc*kc);outs('tOut',[['f_c = c/(2b)',(fc/1e9).toFixed(3)+' GHz'],['β = k_z (slide 5.18)',be.toFixed(1)+' 1/m','#3ecfaa'],['status','propagates','#3ecfaa']]);}
+  else{outs('tOut',[['f_c = c/(2b)',(fc/1e9).toFixed(3)+' GHz'],['status','below cut-off: attenuated wave (slide 5.18)','#ff6b7a']]);}}
+['tB','tF','tEr'].forEach(i=>$(i).addEventListener('input',te10));
+
+pol();nInc();grid();soil();pp();intf();ladder();te10();
+</script>
+</body>
+</html>

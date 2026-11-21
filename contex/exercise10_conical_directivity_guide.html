@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Exercise 10 — Conical Pattern Directivity</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Syne:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a0c10;--bg2:#111318;--bg3:#181c24;--bg4:#1e2330;
+--border:rgba(255,255,255,0.07);--border2:rgba(255,255,255,0.14);
+--text:#e8eaf0;--text2:#c2c6d6;--text3:#9096ac;--muted:#7a8099;--dim:#3d4460;
+--blue:#5b8df6;--blue2:#8fb2ff;--green:#3ecfaa;--teal2:#5fe3c0;--orange:#f0854a;
+--purple:#c97cf4;--yellow:#f5c842;--red:#f0554a;--amber:#f0a83a;
+--acc:#5b8df6;--acc2:#c97cf4;
+--mono:'JetBrains Mono',monospace;--sans:'Syne',sans-serif;}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);font-size:14px;line-height:1.65}
+.container{max-width:1100px;margin:0 auto;padding:0 24px}
+.nav{background:rgba(10,12,16,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--border2);position:sticky;top:0;z-index:300}
+.nav-inner{max-width:1100px;margin:0 auto;padding:0 24px;display:flex;align-items:center;gap:4px;height:52px;overflow-x:auto;scrollbar-width:none}
+.nav-inner::-webkit-scrollbar{display:none}
+.nav-brand{font-family:var(--mono);font-weight:700;font-size:12px;color:var(--acc);letter-spacing:.04em;padding-right:16px;border-right:1px solid var(--border2);margin-right:8px;flex-shrink:0}
+.nav a{color:var(--muted);text-decoration:none;font-size:11.5px;font-weight:500;padding:6px 10px;border-radius:6px;white-space:nowrap;font-family:var(--mono);transition:all .15s;flex-shrink:0}
+.nav a:hover{color:var(--text);background:var(--bg3)}
+.hero{padding:52px 0 36px;border-bottom:1px solid var(--border)}
+.tag{display:inline-block;font-family:var(--mono);font-size:11px;color:var(--acc);background:rgba(91,141,246,.1);border:1px solid rgba(91,141,246,.3);padding:4px 12px;border-radius:20px;margin-bottom:18px}
+h1{font-size:2.1rem;font-weight:800;letter-spacing:-.02em;margin-bottom:12px}
+.hero p{color:var(--text3);font-size:14.5px;max-width:700px}
+section{padding:40px 0;border-bottom:1px solid var(--border)}
+.sec-head{display:flex;align-items:baseline;gap:12px;margin-bottom:20px;flex-wrap:wrap}
+.bar{width:4px;height:22px;background:linear-gradient(var(--acc),var(--acc2));border-radius:2px;display:inline-block}
+h2{font-size:1.4rem;font-weight:700;letter-spacing:-.01em}
+.sec-sub{color:var(--muted);font-size:12px;font-family:var(--mono)}
+.card{background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:18px 20px;margin-bottom:14px}
+.card .name{font-weight:700;font-size:14.5px;margin-bottom:8px;color:var(--text)}
+.formula{font-family:var(--mono);background:var(--bg4);border-radius:7px;padding:12px 14px;margin:10px 0;font-size:13.5px;color:var(--blue2);overflow-x:auto}
+.desc{color:var(--text3);font-size:13px;line-height:1.6}
+.note{color:var(--amber);font-size:12px;margin-top:8px;font-family:var(--mono)}
+.tip{color:var(--teal2);font-size:12.5px;margin-top:8px;font-family:var(--mono)}
+.step{display:flex;gap:14px;margin-bottom:18px}
+.step-num{flex-shrink:0;width:30px;height:30px;border-radius:8px;background:var(--bg4);border:1px solid var(--border2);display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-weight:700;color:var(--acc);font-size:13px}
+.step-content{flex:1}
+.step-content .stitle{font-weight:700;margin-bottom:4px;font-size:13.5px}
+.result-box{background:rgba(62,207,170,.08);border:1px solid rgba(62,207,170,.3);border-radius:10px;padding:14px 18px;margin-top:10px}
+.result-box .rlabel{font-family:var(--mono);font-size:10.5px;color:var(--teal2);text-transform:uppercase;letter-spacing:.05em;margin-bottom:4px}
+.result-box .rval{font-family:var(--mono);font-size:15px;color:var(--text);font-weight:700}
+canvas{width:100%;background:var(--bg2);border:1px solid var(--border2);border-radius:12px;display:block}
+.calc-panel{background:var(--bg2);border:1px solid var(--border2);border-radius:14px;padding:22px;margin-top:16px}
+.calc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+.calc-row{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.calc-row label{font-size:11.5px;color:var(--text3);width:120px;flex-shrink:0;font-family:var(--mono)}
+.calc-row input,.calc-row select{flex:1;background:var(--bg4);border:1px solid var(--border2);border-radius:6px;padding:7px 10px;color:var(--text);font-family:var(--mono);font-size:12.5px}
+.calc-out-row{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--border);font-family:var(--mono);font-size:12.5px}
+.calc-out-row span:first-child{color:var(--muted)}
+.calc-out-row span:last-child{color:var(--teal2);font-weight:700;text-align:right}
+.twist-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.twist-card{background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:16px;cursor:pointer;transition:border .15s}
+.twist-card:hover{border-color:var(--acc)}
+.twist-card .tcat{font-family:var(--mono);font-size:10px;color:var(--acc);text-transform:uppercase;margin-bottom:6px}
+.twist-card .tq{font-size:13px;font-weight:600;margin-bottom:8px}
+.twist-card .tans{font-size:12px;color:var(--text3);max-height:0;overflow:hidden;transition:max-height .3s}
+.twist-card.open .tans{max-height:600px;margin-top:8px}
+.twist-card .thint{font-family:var(--mono);font-size:10.5px;color:var(--dim)}
+.tbl-wrap{background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:6px 12px;overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+th{text-align:left;color:var(--muted);font-family:var(--mono);font-weight:500;font-size:11px;text-transform:uppercase;padding:8px 12px;border-bottom:1px solid var(--border2)}
+td{padding:9px 12px;border-bottom:1px solid var(--border);color:var(--text2)}
+td.mono{font-family:var(--mono)}
+.controls-row{display:flex;gap:16px;flex-wrap:wrap;margin-top:14px;align-items:center}
+.controls-row label{font-family:var(--mono);font-size:11.5px;color:var(--text3);display:flex;align-items:center;gap:6px}
+.controls-row input[type=range]{width:130px}
+.catcount{display:inline-block;background:var(--bg4);color:var(--acc);font-family:var(--mono);font-size:11px;padding:3px 10px;border-radius:12px;margin-left:8px}
+ul.tips{padding-left:20px;color:var(--text2);font-size:13px;line-height:2}
+footer{padding:30px 0;text-align:center;color:var(--dim);font-family:var(--mono);font-size:11px}
+</style></head><body>
+
+<nav class="nav"><div class="nav-inner">
+<span class="nav-brand">EXERCISE 10</span>
+<a href="#problem">Problem</a><a href="#theory">Theory</a><a href="#derivation">Derivation</a>
+<a href="#viz">3D Cone</a><a href="#worked">Worked Example</a><a href="#patterns">Other Patterns</a>
+<a href="#tips">Tips</a><a href="#calc">Calculator</a><a href="#twists">Twists</a>
+</div></nav>
+
+<div class="hero"><div class="container">
+<div class="tag">Field Theory &middot; Exercise 10 &middot; Conical Radiation Pattern</div>
+<h1>Exercise 10 &mdash; Conical Pattern Directivity</h1>
+<p>An antenna radiates uniformly inside a cone of half-angle &theta;&#8320; and nothing outside it. Find its directivity. This is the cleanest possible use of the master directivity integral &mdash; and the exact same result that powers the cone approximation in Exercise 8.</p>
+</div></div>
+
+<section id="problem"><div class="container">
+<div class="sec-head"><span class="bar"></span><h2>The Problem</h2></div>
+<div class="card">
+<div class="name">Given</div>
+<div class="desc">An antenna has an idealized "conical" (pencil-beam) radiation pattern: the normalized pattern F(&theta;,&phi;) equals 1 for all directions inside a cone of half-angle &theta;&#8320; measured from the main-beam axis, and 0 everywhere outside that cone. The pattern has no &phi; dependence (rotationally symmetric about the axis).</div>
+<div class="formula">|F(&theta;,&phi;)| = 1 &nbsp;for&nbsp; 0 &le; &theta; &le; &theta;&#8320; &nbsp;&nbsp;|&nbsp;&nbsp; |F(&theta;,&phi;)| = 0 &nbsp;for&nbsp; &theta; &gt; &theta;&#8320;</div>
+<div class="name" style="margin-top:14px">Find</div>
+<div class="desc">The maximum directivity D&#8320; as a function of &theta;&#8320;, and evaluate it for specific cone angles.</div>
+</div>
+</div></section>
+
+<section id="theory"><div class="container">
+<div class="sec-head"><span class="bar"></span><h2>Theory &mdash; The Master Directivity Integral</h2></div>
+<div class="card">
+<div class="name">The one formula everything comes from</div>
+<div class="formula">D&#8320;(&theta;&#8320;,&phi;&#8320;) = 4&pi; / &int;&#8320;<sup>2&pi;</sup>&int;&#8320;<sup>&pi;</sup> |F(&theta;,&phi;)|&sup2; sin&theta; d&theta; d&phi;</div>
+<div class="desc">Straight from the exam equation sheet. The denominator is the <b>beam solid angle</b> &Omega;_A &mdash; the effective solid angle (in steradians) into which all the power would flow if it flowed at peak intensity uniformly. Directivity is simply the whole sphere (4&pi; sr) divided by that beam solid angle.</div>
+<div class="formula">D&#8320; = 4&pi; / &Omega;_A &nbsp;&nbsp;where&nbsp;&nbsp; &Omega;_A = &int;&int; |F|&sup2; sin&theta; d&theta; d&phi;</div>
+<div class="tip">Intuition: a narrow beam squeezes power into a small solid angle &rarr; small &Omega;_A &rarr; large D&#8320;. An isotropic radiator spreads over the full 4&pi; &rarr; &Omega;_A=4&pi; &rarr; D&#8320;=1 exactly.</div>
+</div>
+<div class="card">
+<div class="name">Why sin&theta; appears in the integral</div>
+<div class="desc">sin&theta; d&theta; d&phi; is the differential solid angle element d&Omega; in spherical coordinates. It's not part of the antenna's pattern &mdash; it's pure geometry, accounting for the fact that a ring of constant &theta; on a sphere has circumference proportional to sin&theta;. Near the poles (&theta;&rarr;0 or &pi;) those rings shrink to nothing, so they contribute almost no solid angle.</div>
+</div>
+</div></section>
+
+<section id="derivation"><div class="container">
+<div class="sec-head"><span class="bar"></span><h2>Full Derivation</h2></div>
+<div class="step"><div class="step-num">1</div><div class="step-content">
+<div class="stitle">Substitute the conical pattern into the integral</div>
+<div class="desc">Since |F|&sup2;=1 inside the cone and 0 outside, the &theta; integral's upper limit collapses from &pi; down to &theta;&#8320;, and the integrand becomes just sin&theta;.</div>
+<div class="formula">&Omega;_A = &int;&#8320;<sup>2&pi;</sup>&int;&#8320;<sup>&theta;&#8320;</sup> (1)&sup2; sin&theta; d&theta; d&phi;</div>
+</div></div>
+<div class="step"><div class="step-num">2</div><div class="step-content">
+<div class="stitle">Do the &phi; integral (trivial &mdash; no &phi; dependence)</div>
+<div class="formula">&int;&#8320;<sup>2&pi;</sup> d&phi; = 2&pi;</div>
+</div></div>
+<div class="step"><div class="step-num">3</div><div class="step-content">
+<div class="stitle">Do the &theta; integral</div>
+<div class="desc">The antiderivative of sin&theta; is &minus;cos&theta;.</div>
+<div class="formula">&int;&#8320;<sup>&theta;&#8320;</sup> sin&theta; d&theta; = [&minus;cos&theta;]&#8320;<sup>&theta;&#8320;</sup> = &minus;cos&theta;&#8320; &minus; (&minus;cos0) = 1 &minus; cos&theta;&#8320;</div>
+</div></div>
+<div class="step"><div class="step-num">4</div><div class="step-content">
+<div class="stitle">Combine into the beam solid angle</div>
+<div class="formula">&Omega;_A = 2&pi;(1 &minus; cos&theta;&#8320;) &nbsp;steradians</div>
+</div></div>
+<div class="step"><div class="step-num">5</div><div class="step-content">
+<div class="stitle">Divide into 4&pi;</div>
+<div class="formula">D&#8320; = 4&pi; / [2&pi;(1 &minus; cos&theta;&#8320;)] = <b>2 / (1 &minus; cos&theta;&#8320;)</b></div>
+</div></div>
+<div class="result-box"><div class="rlabel">Master result</div><div class="rval">D&#8320; = 2 / (1 &minus; cos&theta;&#8320;)&nbsp;&nbsp;&nbsp;(&theta;&#8320; = cone HALF-angle, in radians for the cosine)</div></div>
+<div class="note">This is exactly the formula used in Exercise 8 for the parabolic reflector &mdash; there, &theta;&#8320; was taken as half the measured HPBW. Same formula, different way of getting &theta;&#8320;.</div>
+</div></section>
+
+<section id="viz"><div class="container">
+<div class="sec-head"><span class="bar"></span><h2>Visualizing the Cone</h2><span class="sec-sub">Drag to see how D&#8320; explodes as the cone narrows</span></div>
+<canvas id="coneCanvas" width="900" height="400"></canvas>
+<div class="controls-row">
+<label>Cone half-angle &theta;&#8320; (&deg;) <input type="range" id="v-theta" min="1" max="90" step="0.5" value="20"><span id="v-theta-val">20</span></label>
+</div>
+<div class="result-box"><div class="rlabel">Live</div><div class="rval" id="viz-result">&theta;&#8320;=20&deg; &rarr; &Omega;_A=0.379 sr, D&#8320;=33.2 (15.2 dBi)</div></div>
+</div></section>
+
+<section id="worked"><div class="container">
+<div class="sec-head"><span class="bar"></span><h2>Worked Examples</h2></div>
+<div class="tbl-wrap"><table>
+<tr><th>&theta;&#8320; (half-angle)</th><th>1 &minus; cos&theta;&#8320;</th><th>&Omega;_A (sr)</th><th>D&#8320; (linear)</th><th>D&#8320; (dBi)</th></tr>
+<tr><td class="mono">180&deg; (full sphere)</td><td class="mono">2.000</td><td class="mono">12.566</td><td class="mono">1.00</td><td class="mono">0.00</td></tr>
+<tr><td class="mono">90&deg; (hemisphere)</td><td class="mono">1.000</td><td class="mono">6.283</td><td class="mono">2.00</td><td class="mono">3.01</td></tr>
+<tr><td class="mono">45&deg;</td><td class="mono">0.2929</td><td class="mono">1.840</td><td class="mono">6.83</td><td class="mono">8.34</td></tr>
+<tr><td class="mono">30&deg;</td><td class="mono">0.1340</td><td class="mono">0.842</td><td class="mono">14.93</td><td class="mono">11.74</td></tr>
+<tr><td class="mono">20&deg;</td><td class="mono">0.0603</td><td class="mono">0.379</td><td class="mono">33.2</td><td class="mono">15.21</td></tr>
+<tr><td class="mono">10&deg;</td><td class="mono">0.01519</td><td class="mono">0.0954</td><td class="mono">131.6</td><td class="mono">21.19</td></tr>
+<tr><td class="mono">5&deg;</td><td class="mono">0.003805</td><td class="mono">0.02391</td><td class="mono">525.6</td><td class="mono">27.21</td></tr>
+<tr><td class="mono">1&deg;</td><td class="mono">0.0001523</td><td class="mono">0.000957</td><td class="mono">13131</td><td class="mono">41.18</td></tr>
+</table></div>
+<div class="tip">Sanity anchors worth memorizing: hemisphere (&theta;&#8320;=90&deg;) gives exactly D&#8320;=2 (3.01 dBi); full sphere gives exactly D&#8320;=1 (0 dBi, isotropic). If your answer doesn't reduce to these at those limits, you made an algebra error.</div>
+<div class="card" style="margin-top:14px">
+<div class="name">Small-angle shortcut (very useful under exam pressure)</div>
+<div class="desc">For small &theta;&#8320;, use the Taylor expansion cos&theta;&#8320; &asymp; 1 &minus; &theta;&#8320;&sup2;/2, so 1&minus;cos&theta;&#8320; &asymp; &theta;&#8320;&sup2;/2.</div>
+<div class="formula">D&#8320; &asymp; 2/(&theta;&#8320;&sup2;/2) = 4/&theta;&#8320;&sup2; &nbsp;&nbsp;(&theta;&#8320; in RADIANS)</div>
+<div class="desc">Check at &theta;&#8320;=5&deg;=0.08727 rad: 4/(0.08727)&sup2; = 525.2 vs. exact 525.6 &mdash; under 0.1% error. Excellent for narrow beams, and a fast way to double-check a calculator result.</div>
+</div>
+</div></section>
+
+<section id="patterns"><div class="container">
+<div class="sec-head"><span class="bar"></span><h2>Same Integral, Other Patterns</h2><span class="sec-sub">The professor loves swapping F(&theta;)</span></div>
+<div class="desc" style="margin-bottom:14px">Exercise 10's real lesson is the <i>method</i>, not the cone. Any pattern the professor gives you goes through the exact same three steps: square it, integrate against sin&theta; d&theta; d&phi;, divide into 4&pi;. Here are the standard results from the slides:</div>
+<div class="tbl-wrap"><table>
+<tr><th>Pattern F(&theta;)</th><th>&Omega;_A</th><th>D&#8320;</th><th>dBi</th><th>Source</th></tr>
+<tr><td class="mono">1 (isotropic)</td><td class="mono">4&pi;</td><td class="mono">1</td><td class="mono">0</td><td>Definition</td></tr>
+<tr><td class="mono">1 inside cone &theta;&#8320;, 0 outside</td><td class="mono">2&pi;(1&minus;cos&theta;&#8320;)</td><td class="mono">2/(1&minus;cos&theta;&#8320;)</td><td class="mono">varies</td><td>This exercise</td></tr>
+<tr><td class="mono">sin&theta; (ideal dipole)</td><td class="mono">8&pi;/3</td><td class="mono">3/2</td><td class="mono">1.76</td><td>Part 6 sl.46</td></tr>
+<tr><td class="mono">cos(&pi;/2&middot;cos&theta;)/sin&theta;</td><td class="mono">numeric</td><td class="mono">3.28</td><td class="mono">5.16</td><td>&lambda;/4 monopole, Part 8 sl.24</td></tr>
+<tr><td class="mono">cos&theta; (&theta;&le;90&deg;)</td><td class="mono">2&pi;/3</td><td class="mono">6</td><td class="mono">7.78</td><td>Hemispherical cosine taper</td></tr>
+<tr><td class="mono">cos&sup2;&theta; (&theta;&le;90&deg;)</td><td class="mono">2&pi;/5</td><td class="mono">10</td><td class="mono">10.0</td><td>Narrower cosine taper</td></tr>
+</table></div>
+<div class="card" style="margin-top:14px">
+<div class="name">How to integrate cos<sup>n</sup>&theta; patterns fast</div>
+<div class="desc">For F=cos<sup>n</sup>&theta; over the upper hemisphere only (&theta; from 0 to &pi;/2), substitute u=cos&theta;, du=&minus;sin&theta;d&theta;:</div>
+<div class="formula">&Omega;_A = 2&pi;&int;&#8320;<sup>&pi;/2</sup>cos<sup>2n</sup>&theta; sin&theta; d&theta; = 2&pi;&int;&#8320;<sup>1</sup>u<sup>2n</sup>du = 2&pi;/(2n+1)</div>
+<div class="formula">&rArr; D&#8320; = 4&pi;/[2&pi;/(2n+1)] = 2(2n+1)</div>
+<div class="desc">Check: n=1 (cos&theta;) &rarr; D&#8320;=6 &check;. n=2 (cos&sup2;&theta;) &rarr; D&#8320;=10 &check;. This u-substitution is the single most useful integration trick for this exercise family.</div>
+</div>
+</div></section>
+
+<section id="tips"><div class="container">
+<div class="sec-head"><span class="bar"></span><h2>Tips &amp; Tricks</h2></div>
+<div class="card"><ul class="tips">
+<li><b>Always square the pattern first.</b> The integral uses |F|&sup2;, not F. Forgetting the square is the single most common error &mdash; it silently doubles your exponent everywhere.</li>
+<li><b>&theta;&#8320; is a HALF-angle.</b> If a question gives you a "beamwidth" or "total cone angle", halve it before using the formula. If it gives HPBW, &theta;&#8320;=HPBW/2 (this is the Ex.8 link).</li>
+<li><b>Convert to radians before taking the cosine</b> &mdash; or make sure your calculator is in degree mode. cos(5) in radian mode is 0.284, not 0.996; that error produces a wildly wrong D&#8320;.</li>
+<li><b>Use u=cos&theta; substitution</b> for any pattern that is a power of cos&theta; or sin&theta;. It turns messy trig integrals into simple polynomial integrals.</li>
+<li><b>Check limits.</b> Your D&#8320; formula must give 1 for the full sphere and 2 for a hemisphere. Any formula failing those two checks is wrong.</li>
+<li><b>Small-angle shortcut D&#8320;&asymp;4/&theta;&#8320;&sup2;</b> (radians) for narrow beams &mdash; fast and accurate under ~15&deg;.</li>
+<li><b>D&#8320; is unitless</b>; &Omega;_A is in steradians. If you're asked for "beam solid angle" the answer is &Omega;_A=4&pi;/D&#8320;, not D&#8320; itself.</li>
+<li><b>Gain vs. directivity:</b> if the question mentions efficiency or losses at all, the final answer they want is probably G=&epsilon;_rad&middot;D&#8320;, not D&#8320;.</li>
+</ul></div>
+</div></section>
+
+<section id="calc"><div class="container">
+<div class="sec-head"><span class="bar"></span><h2>Live Calculator</h2></div>
+<div class="calc-panel"><div class="calc-grid">
+<div>
+<div class="calc-row"><label>&theta;&#8320; (deg)</label><input type="number" id="c-theta" value="20" step="0.5"></div>
+<div class="calc-row"><label>&epsilon;_rad (%)</label><input type="number" id="c-eff" value="100"></div>
+<div class="calc-row"><label>Or give HPBW</label><input type="number" id="c-hpbw" value="40" step="0.5"></div>
+</div>
+<div>
+<div class="calc-out-row"><span>&theta;&#8320; in radians</span><span id="o-rad">0.3491</span></div>
+<div class="calc-out-row"><span>1 &minus; cos&theta;&#8320;</span><span id="o-1mc">0.06031</span></div>
+<div class="calc-out-row"><span>&Omega;_A (sr)</span><span id="o-omega">0.3789</span></div>
+<div class="calc-out-row"><span>D&#8320; (linear)</span><span id="o-d0">33.17</span></div>
+<div class="calc-out-row"><span>D&#8320; (dBi)</span><span id="o-d0db">15.21 dBi</span></div>
+<div class="calc-out-row"><span>Gain</span><span id="o-gain">33.17 = 15.21 dBi</span></div>
+<div class="calc-out-row"><span>Small-angle approx 4/&theta;&sup2;</span><span id="o-approx">32.83 (1.0% err)</span></div>
+<div class="calc-out-row"><span>If HPBW given &rarr; &theta;&#8320;=HPBW/2</span><span id="o-fromhpbw">HPBW 40&deg; &rarr; D&#8320;=33.17</span></div>
+</div>
+</div></div>
+</div></section>
+
+<section id="twists"><div class="container">
+<div class="sec-head"><span class="bar"></span><h2>Exam Twist Variants<span class="catcount" id="twistcount"></span></h2><span class="sec-sub">Click any card to reveal</span></div>
+<div class="twist-grid">
+
+<div class="twist-card"><div class="tcat">A &middot; Direct numbers</div><div class="tq">"An antenna radiates uniformly within a cone of half-angle 15&deg;. Find D&#8320; in dBi."</div>
+<div class="tans">cos15&deg;=0.96593, 1&minus;cos=0.034074. D&#8320;=2/0.034074=58.7. In dB: 10log(58.7)=17.7 dBi.</div>
+<div class="thint">Plug straight into D&#8320;=2/(1&minus;cos&theta;&#8320;).</div></div>
+
+<div class="twist-card"><div class="tcat">A &middot; Direct numbers</div><div class="tq">"Total cone angle is 60&deg; (not half-angle). Find D&#8320;."</div>
+<div class="tans">Half-angle &theta;&#8320;=30&deg;. cos30&deg;=0.86603, 1&minus;cos=0.13397. D&#8320;=2/0.13397=14.93 (11.7 dBi). Using 60&deg; directly would give 4.0 &mdash; wrong by nearly 6 dB.</div>
+<div class="thint">"Total cone angle" vs "half-angle" is the classic trap. Halve it.</div></div>
+
+<div class="twist-card"><div class="tcat">B &middot; Reversed</div><div class="tq">"An antenna has D&#8320;=100. What cone half-angle does this correspond to?"</div>
+<div class="tans">100=2/(1&minus;cos&theta;&#8320;) &rArr; 1&minus;cos&theta;&#8320;=0.02 &rArr; cos&theta;&#8320;=0.98 &rArr; &theta;&#8320;=11.48&deg;. Full cone angle = 22.96&deg;.</div>
+<div class="thint">Invert algebraically, then decide whether they want half- or full-angle.</div></div>
+
+<div class="twist-card"><div class="tcat">B &middot; Reversed</div><div class="tq">"What half-angle gives exactly 20 dBi?"</div>
+<div class="tans">20 dBi &rarr; D&#8320;=10^(20/10)=100. Same as above: &theta;&#8320;=11.48&deg;.</div>
+<div class="thint">Convert dBi&rarr;linear FIRST, then invert. Never plug dB into the formula.</div></div>
+
+<div class="twist-card"><div class="tcat">B &middot; Reversed</div><div class="tq">"Find the beam solid angle of an antenna with D&#8320;=50."</div>
+<div class="tans">&Omega;_A=4&pi;/D&#8320;=12.566/50=0.2513 sr. (Corresponding half-angle: 1&minus;cos&theta;&#8320;=2/50=0.04, &theta;&#8320;=16.26&deg;.)</div>
+<div class="thint">&Omega;_A=4&pi;/D&#8320; is the definition rearranged &mdash; no cone assumption needed.</div></div>
+
+<div class="twist-card"><div class="tcat">C &middot; Different pattern</div><div class="tq">"F(&theta;)=cos&theta; for 0&le;&theta;&le;90&deg;, zero below the horizon. Find D&#8320;."</div>
+<div class="tans">&Omega;_A=2&pi;&int;&#8320;<sup>&pi;/2</sup>cos&sup2;&theta;sin&theta;d&theta;. Sub u=cos&theta;: =2&pi;&int;&#8320;<sup>1</sup>u&sup2;du=2&pi;/3. D&#8320;=4&pi;/(2&pi;/3)=6 (7.78 dBi).</div>
+<div class="thint">Remember to SQUARE cos&theta; before integrating. u-substitution makes it one line.</div></div>
+
+<div class="twist-card"><div class="tcat">C &middot; Different pattern</div><div class="tq">"F(&theta;)=cos&sup3;&theta; over the upper hemisphere. Find D&#8320;."</div>
+<div class="tans">Using D&#8320;=2(2n+1) with n=3: D&#8320;=2(7)=14 (11.46 dBi). Check via integral: &Omega;_A=2&pi;/(2&middot;3+1)=2&pi;/7, D&#8320;=4&pi;/(2&pi;/7)=14 &check;.</div>
+<div class="thint">The general result D&#8320;=2(2n+1) for cos&#8319;&theta; hemispherical patterns saves the whole derivation.</div></div>
+
+<div class="twist-card"><div class="tcat">C &middot; Different pattern</div><div class="tq">"F(&theta;)=sin&theta;. Derive D&#8320; from the integral and confirm the slide value."</div>
+<div class="tans">&Omega;_A=2&pi;&int;&#8320;<sup>&pi;</sup>sin&sup2;&theta;&middot;sin&theta;d&theta;=2&pi;&int;&#8320;<sup>&pi;</sup>sin&sup3;&theta;d&theta;=2&pi;&middot;(4/3)=8&pi;/3. D&#8320;=4&pi;/(8&pi;/3)=3/2=1.76 dBi &mdash; matches Part 6 slide 46 exactly.</div>
+<div class="thint">&int;&#8320;<sup>&pi;</sup>sin&sup3;&theta;d&theta;=4/3 is worth memorizing; it's the ideal-dipole standard.</div></div>
+
+<div class="twist-card"><div class="tcat">C &middot; Asymmetric pattern</div><div class="tq">"The cone is not rotationally symmetric: it spans &theta;&#8320;=10&deg; in one plane but only over half the azimuth (&phi; from 0 to &pi;). Find D&#8320;."</div>
+<div class="tans">The &phi; integral now gives &pi; instead of 2&pi;: &Omega;_A=&pi;(1&minus;cos10&deg;)=&pi;(0.01519)=0.04773 sr. D&#8320;=4&pi;/0.04773=263.2 &mdash; exactly double the symmetric case (131.6), because half the solid angle means twice the directivity.</div>
+<div class="thint">Restricting &phi; scales &Omega;_A linearly. Halving &Omega;_A always doubles D&#8320;.</div></div>
+
+<div class="twist-card"><div class="tcat">D &middot; Elliptical beam</div><div class="tq">"A beam has different beamwidths in two planes: HPBW_x=6&deg;, HPBW_y=14&deg;. Estimate D&#8320;."</div>
+<div class="tans">Use the measured-beamwidth formula from Part 8: D&#8320;&asymp;38571/(HPBW_x&middot;HPBW_y)=38571/(6&times;14)=38571/84=459 (26.6 dBi).</div>
+<div class="thint">Two different beamwidths &rArr; NOT a symmetric cone. Switch to the 38571/(deg&times;deg) formula.</div></div>
+
+<div class="twist-card"><div class="tcat">D &middot; Elliptical beam</div><div class="tq">"Compare the cone formula vs. the 38571 formula for a symmetric 10&deg; HPBW beam. Do they agree?"</div>
+<div class="tans">Cone: &theta;&#8320;=5&deg;, D&#8320;=525.6. 38571 formula: 38571/(10&times;10)=385.7. They differ by ~1.3 dB because they're different idealizations (perfect cone vs. empirical fit to real patterns). Use whichever the question's wording points to &mdash; "assume F=1 inside the cone" &rarr; cone formula; "from measured beamwidths" &rarr; 38571.</div>
+<div class="thint">Knowing WHY they differ (and that both are on the slides) is often the real question.</div></div>
+
+<div class="twist-card"><div class="tcat">E &middot; With efficiency</div><div class="tq">"A conical-beam antenna with &theta;&#8320;=8&deg; has 75% radiation efficiency. Find its gain in dBi."</div>
+<div class="tans">cos8&deg;=0.99027, 1&minus;cos=0.009732. D&#8320;=2/0.009732=205.5 (23.13 dBi). G=0.75&times;205.5=154.1, or in dB: 23.13+10log(0.75)=23.13&minus;1.25=21.88 dBi.</div>
+<div class="thint">Directivity first, efficiency second. In dB, efficiency is just an additive (negative) term.</div></div>
+
+<div class="twist-card"><div class="tcat">E &middot; With efficiency</div><div class="tq">"An antenna must deliver G=30 dBi with 60% efficiency. What cone half-angle is required?"</div>
+<div class="tans">G=30dBi=1000 linear. D&#8320;=G/&epsilon;=1000/0.6=1666.7. Then 1&minus;cos&theta;&#8320;=2/1666.7=0.0012 &rArr; cos&theta;&#8320;=0.9988 &rArr; &theta;&#8320;=2.81&deg;.</div>
+<div class="thint">Work backwards: dB&rarr;linear, divide out efficiency, then invert the cone formula.</div></div>
+
+<div class="twist-card"><div class="tcat">F &middot; Mixed with Ex.8</div><div class="tq">"A reflector's measured HPBW is 12&deg;. Using the cone approximation, find D&#8320;, then its far-field distance if D=0.4m at 12 GHz."</div>
+<div class="tans">&theta;&#8320;=6&deg;, cos6&deg;=0.99452, D&#8320;=2/0.005478=365.1 (25.6 dBi). &lambda;=c/f=0.025m. r&gt;2D&sup2;/&lambda;=2(0.16)/0.025=12.8m.</div>
+<div class="thint">Two-part combos like this are extremely likely &mdash; cone directivity feeding into a far-field or link-budget calculation.</div></div>
+
+<div class="twist-card"><div class="tcat">F &middot; Mixed with Ex.12</div><div class="tq">"A conical-beam antenna (&theta;&#8320;=5&deg;, &epsilon;=80%) transmits 30 dBm at 8 GHz to a receiver 20 km away with G_r=25 dBi. Find P_r."</div>
+<div class="tans">D&#8320;=525.6&rarr;27.21 dBi. G_t=27.21+10log(0.8)=27.21&minus;0.97=26.24 dBi. &lambda;=0.0375m. L_fs=20log(4&pi;&times;20000/0.0375)=20log(6.702e6)=136.5 dB. P_r=30+26.24+25&minus;136.5=&minus;55.3 dBm.</div>
+<div class="thint">The full pipeline: cone&rarr;D&#8320;&rarr;G&rarr;Friis. Practice this chain, it's a favorite.</div></div>
+
+<div class="twist-card"><div class="tcat">F &middot; Mixed with Ex.15</div><div class="tq">"A square uniform aperture gives D&#8320;=201. What equivalent cone half-angle would produce the same directivity?"</div>
+<div class="tans">201=2/(1&minus;cos&theta;&#8320;) &rArr; 1&minus;cos&theta;&#8320;=0.009950 &rArr; cos&theta;&#8320;=0.99005 &rArr; &theta;&#8320;=8.09&deg;. So the aperture's beam is roughly equivalent to a 16.2&deg; full cone.</div>
+<div class="thint">Any D&#8320; from any exercise can be translated into an "equivalent cone angle" &mdash; a neat way the professor links Ex.10 to Ex.15.</div></div>
+
+<div class="twist-card"><div class="tcat">G &middot; Conceptual</div><div class="tq">"Why can't directivity be less than 1 for any real antenna?"</div>
+<div class="tans">D&#8320;=4&pi;/&Omega;_A and &Omega;_A can never exceed 4&pi; (the total solid angle of a sphere), which happens only when the pattern is uniform in every direction (isotropic). So D&#8320;&ge;1 always, with equality only for the (physically unrealizable) isotropic radiator.</div>
+<div class="thint">Ties the formula back to its geometric meaning &mdash; likely as a short-answer conceptual question.</div></div>
+
+<div class="twist-card"><div class="tcat">G &middot; Conceptual</div><div class="tq">"Sketch/describe how D&#8320; behaves as &theta;&#8320;&rarr;0 and as &theta;&#8320;&rarr;180&deg;."</div>
+<div class="tans">As &theta;&#8320;&rarr;0: 1&minus;cos&theta;&#8320;&rarr;0 so D&#8320;&rarr;&infin; (infinitely narrow pencil beam, infinite directivity &mdash; physically limited by aperture size in reality). As &theta;&#8320;&rarr;180&deg;: 1&minus;cos(180&deg;)=2, D&#8320;&rarr;2/2=1, the isotropic limit.</div>
+<div class="thint">Knowing both asymptotic limits lets you sanity-check any numeric answer instantly.</div></div>
+
+<div class="twist-card"><div class="tcat">G &middot; Conceptual</div><div class="tq">"Two antennas have cone half-angles 10&deg; and 20&deg;. By how many dB do their directivities differ?"</div>
+<div class="tans">D&#8320;(10&deg;)=131.6 (21.19 dBi), D&#8320;(20&deg;)=33.17 (15.21 dBi). Difference = 5.98 dB &asymp; 6 dB. Halving the cone angle roughly quadruples directivity (+6 dB) &mdash; because in the small-angle regime D&#8320;&prop;1/&theta;&#8320;&sup2;.</div>
+<div class="thint">The &prop;1/&theta;&sup2; scaling gives the handy "halve the beamwidth &rarr; +6 dB" rule.</div></div>
+
+<div class="twist-card"><div class="tcat">H &middot; Solid angle framing</div><div class="tq">"An antenna concentrates all its power into 0.05 steradians. Find D&#8320; and the equivalent cone half-angle."</div>
+<div class="tans">D&#8320;=4&pi;/0.05=251.3 (24.0 dBi). Cone: 0.05=2&pi;(1&minus;cos&theta;&#8320;) &rArr; 1&minus;cos&theta;&#8320;=0.007958 &rArr; &theta;&#8320;=7.23&deg;.</div>
+<div class="thint">If the question hands you &Omega;_A directly, skip the cone step entirely &mdash; D&#8320;=4&pi;/&Omega;_A.</div></div>
+
+<div class="twist-card"><div class="tcat">H &middot; Solid angle framing</div><div class="tq">"Express the beam solid angle of a 10&deg; half-angle cone in both steradians and square degrees."</div>
+<div class="tans">&Omega;_A=2&pi;(1&minus;cos10&deg;)=2&pi;(0.015192)=0.09545 sr. Since 1 sr=(180/&pi;)&sup2;=3282.8 deg&sup2;: &Omega;_A=0.09545&times;3282.8=313.4 deg&sup2;. (Cross-check: 41253/D&#8320;=41253/131.6=313.5 deg&sup2; &check;)</div>
+<div class="thint">1 sr = 3282.8 deg&sup2;, and the full sphere = 41253 deg&sup2; &mdash; that's where the 38571 constant's cousin comes from.</div></div>
+
+<div class="twist-card"><div class="tcat">I &middot; Two-lobe / trap</div><div class="tq">"An antenna radiates uniformly into TWO opposite cones (both directions along the axis), each of half-angle 10&deg;. Find D&#8320;."</div>
+<div class="tans">Two identical cones double the solid angle: &Omega;_A=2&times;2&pi;(1&minus;cos10&deg;)=0.19089 sr. D&#8320;=4&pi;/0.19089=65.8 (18.2 dBi) &mdash; exactly half the single-cone value of 131.6.</div>
+<div class="thint">Power split between two beams halves the directivity. Always count ALL the regions where F&ne;0.</div></div>
+
+<div class="twist-card"><div class="tcat">I &middot; Partial power / trap</div><div class="tq">"Inside the 10&deg; cone F=1, but outside it F=0.1 (not zero) over the rest of the sphere. How does D&#8320; change?"</div>
+<div class="tans">&Omega;_A=2&pi;(1&minus;cos10&deg;) + (0.1)&sup2;&times;[4&pi;&minus;2&pi;(1&minus;cos10&deg;)] = 0.09545 + 0.01&times;(12.566&minus;0.09545)=0.09545+0.12471=0.22016 sr. D&#8320;=4&pi;/0.22016=57.1 (17.6 dBi) &mdash; a big drop from 131.6, because even a weak 0.1 sidelobe covers an enormous solid angle.</div>
+<div class="thint">Squaring 0.1 gives 0.01, but it multiplies nearly 4&pi; sr. Small residual radiation over a huge area matters a lot.</div></div>
+
+</div></div></section>
+
+<footer>Field Theory &middot; Exercise 10 &middot; Conical Pattern Directivity &middot; all formulas from Part 6/8 slides and the exam equation sheet</footer>
+
+<script>
+var tc=document.getElementById('twistcount');
+if(tc) tc.textContent = document.querySelectorAll('.twist-card').length + ' variants';
+document.querySelectorAll('.twist-card').forEach(function(c){
+  c.addEventListener('click',function(){c.classList.toggle('open');});
+});
+
+var cv=document.getElementById('coneCanvas'), cx2=cv.getContext('2d');
+function drawCone(thetaDeg){
+  var W=cv.width,H=cv.height; cx2.clearRect(0,0,W,H);
+  var ox=W*0.30, oy=H/2, R=150;
+  // sphere reference circle
+  cx2.strokeStyle='rgba(255,255,255,0.10)'; cx2.lineWidth=1;
+  cx2.beginPath(); cx2.arc(ox,oy,R,0,2*Math.PI); cx2.stroke();
+  // axis
+  cx2.strokeStyle='rgba(255,255,255,0.18)'; cx2.setLineDash([4,4]);
+  cx2.beginPath(); cx2.moveTo(ox,oy); cx2.lineTo(ox+R+40,oy); cx2.stroke(); cx2.setLineDash([]);
+  cx2.fillStyle='#7a8099'; cx2.font='11px JetBrains Mono, monospace';
+  cx2.fillText('main-beam axis', ox+R-40, oy-10);
+  // cone wedge
+  var t=thetaDeg*Math.PI/180;
+  cx2.fillStyle='rgba(91,141,246,0.28)';
+  cx2.beginPath(); cx2.moveTo(ox,oy); cx2.arc(ox,oy,R,-t,t); cx2.closePath(); cx2.fill();
+  cx2.strokeStyle='#5b8df6'; cx2.lineWidth=2;
+  cx2.beginPath(); cx2.moveTo(ox,oy); cx2.arc(ox,oy,R,-t,t); cx2.closePath(); cx2.stroke();
+  // angle arc label
+  cx2.strokeStyle='#f0a83a'; cx2.lineWidth=1.5;
+  cx2.beginPath(); cx2.arc(ox,oy,46,-t,0); cx2.stroke();
+  cx2.fillStyle='#f0a83a';
+  cx2.fillText('θ₀='+thetaDeg.toFixed(1)+'°', ox+52, oy-14);
+  // right panel: D0 vs theta curve
+  var px=W*0.58, py=40, pw=W*0.36, ph=H-100;
+  cx2.strokeStyle='rgba(255,255,255,0.08)';
+  cx2.strokeRect(px,py,pw,ph);
+  cx2.fillStyle='#7a8099';
+  cx2.fillText('D₀ (dBi) vs θ₀', px, py-10);
+  cx2.strokeStyle='#5fe3c0'; cx2.lineWidth=2; cx2.beginPath();
+  for(var a=1;a<=90;a+=0.5){
+    var d0=2/(1-Math.cos(a*Math.PI/180));
+    var db=10*Math.log10(d0);
+    var X=px+(a/90)*pw;
+    var Y=py+ph-(db/45)*ph;
+    if(a===1) cx2.moveTo(X,Y); else cx2.lineTo(X,Y);
+  }
+  cx2.stroke();
+  var d0c=2/(1-Math.cos(t)), dbc=10*Math.log10(d0c);
+  var mX=px+(thetaDeg/90)*pw, mY=py+ph-(dbc/45)*ph;
+  cx2.fillStyle='#f0854a'; cx2.beginPath(); cx2.arc(mX,mY,5,0,7); cx2.fill();
+  cx2.fillStyle='#f0854a'; cx2.fillText(dbc.toFixed(1)+' dBi', mX+8, mY-6);
+  cx2.fillStyle='#7a8099';
+  cx2.fillText('1°', px, py+ph+16); cx2.fillText('90°', px+pw-18, py+ph+16);
+}
+function vizUpdate(){
+  var t=parseFloat(document.getElementById('v-theta').value);
+  document.getElementById('v-theta-val').textContent=t;
+  drawCone(t);
+  var rad=t*Math.PI/180, om=2*Math.PI*(1-Math.cos(rad)), d0=2/(1-Math.cos(rad));
+  document.getElementById('viz-result').textContent='θ₀='+t+'° → Ω_A='+om.toFixed(4)+' sr, D₀='+d0.toFixed(1)+' ('+(10*Math.log10(d0)).toFixed(1)+' dBi)';
+}
+document.getElementById('v-theta').addEventListener('input',vizUpdate);
+vizUpdate();
+
+function calcUpdate(){
+  var t=parseFloat(document.getElementById('c-theta').value)||20;
+  var eff=(parseFloat(document.getElementById('c-eff').value)||100)/100;
+  var hp=parseFloat(document.getElementById('c-hpbw').value)||40;
+  var rad=t*Math.PI/180;
+  var omc=1-Math.cos(rad);
+  var om=2*Math.PI*omc;
+  var d0=2/omc;
+  var g=eff*d0;
+  var ap=4/(rad*rad);
+  document.getElementById('o-rad').textContent=rad.toFixed(4);
+  document.getElementById('o-1mc').textContent=omc.toFixed(6);
+  document.getElementById('o-omega').textContent=om.toFixed(4)+' sr';
+  document.getElementById('o-d0').textContent=d0.toFixed(2);
+  document.getElementById('o-d0db').textContent=(10*Math.log10(d0)).toFixed(2)+' dBi';
+  document.getElementById('o-gain').textContent=g.toFixed(2)+' = '+(10*Math.log10(g)).toFixed(2)+' dBi';
+  var err=Math.abs(ap-d0)/d0*100;
+  document.getElementById('o-approx').textContent=ap.toFixed(2)+' ('+err.toFixed(1)+'% err)';
+  var th2=(hp/2)*Math.PI/180;
+  var d0h=2/(1-Math.cos(th2));
+  document.getElementById('o-fromhpbw').textContent='HPBW '+hp+'° → θ₀='+(hp/2)+'° → D₀='+d0h.toFixed(2)+' ('+(10*Math.log10(d0h)).toFixed(2)+' dBi)';
+}
+document.querySelectorAll('.calc-panel input').forEach(function(e){e.addEventListener('input',calcUpdate);});
+calcUpdate();
+</script></body></html>

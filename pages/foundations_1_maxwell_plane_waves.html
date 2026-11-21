@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Foundations 1 — Maxwell, Plane Waves, Polarization & Power</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,800&family=Spline+Sans+Mono:wght@400;500;600&family=Spline+Sans:wght@400;500;600;700&display=swap');
+  :root{--bg:#0d1117;--panel:#161b22;--panel-2:#1c2330;--ink:#e8edf4;--muted:#8b97a7;--line:#2a3240;
+    --a:#ffb347;--b:#4fd1c5;--c:#ff5c7c;--eq:#7aa2f7;--warn:#f0b13a;--accent:#7aa2f7}
+  *{box-sizing:border-box}
+  body{margin:0;background:radial-gradient(1200px 600px at 85% -10%,#18233a 0%,transparent 60%),var(--bg);color:var(--ink);
+    font-family:'Spline Sans',system-ui,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
+  .layout{max-width:1260px;margin:0 auto;padding:30px 22px 90px;display:grid;grid-template-columns:230px 1fr;gap:30px}
+  @media(max-width:980px){.layout{grid-template-columns:1fr}.toc{position:static!important;max-height:none!important}}
+  .toc{position:sticky;top:18px;align-self:start;max-height:calc(100vh - 36px);overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 12px}
+  .toc b{display:block;font-family:'Spline Sans Mono',monospace;font-size:11px;letter-spacing:.16em;color:var(--accent);text-transform:uppercase;margin:0 6px 8px}
+  .toc a{display:block;color:var(--muted);text-decoration:none;font-size:13.5px;padding:5px 8px;border-radius:7px}
+  .toc a:hover{background:var(--panel-2);color:var(--ink)}
+  .toc .sep{height:1px;background:var(--line);margin:8px 4px}
+  header.hero{grid-column:1/-1;border-bottom:1px solid var(--line);padding-bottom:22px}
+  .kicker{font-family:'Spline Sans Mono',monospace;font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+  h1{font-family:'Fraunces',serif;font-weight:800;font-size:clamp(30px,4.6vw,48px);line-height:1.04;margin:0 0 12px}
+  h1 em{font-style:italic;color:var(--a)}
+  .lede{color:var(--muted);max-width:860px;font-size:16px;margin:0}
+  main{min-width:0}
+  section.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px 24px;margin-bottom:24px;scroll-margin-top:16px}
+  .card h2{font-family:'Fraunces',serif;font-weight:600;font-size:25px;margin:0 0 6px}
+  .card h2 .n{font-family:'Spline Sans Mono',monospace;font-size:13px;color:var(--accent);margin-right:10px;vertical-align:middle}
+  .card h3{font-size:14px;margin:20px 0 8px;color:var(--a);font-family:'Spline Sans Mono',monospace;letter-spacing:.04em;text-transform:uppercase;font-weight:500}
+  .card p,.card li{color:#cdd6e2;font-size:15px}
+  .card ul,.card ol{padding-left:22px}
+  .muted{color:var(--muted)}
+  .eqline{font-family:'Spline Sans Mono',monospace;background:#10151d;border:1px solid var(--line);border-left:3px solid var(--eq);border-radius:8px;padding:11px 14px;margin:10px 0;font-size:14.2px;color:#dbe5f0;overflow-x:auto;line-height:1.75}
+  .eqline .c{color:var(--muted)}
+  .eqline.key{border-left-color:var(--a);background:#17140d}
+  .eqline.res{border-left-color:var(--b);background:#0f1b1b}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  @media(max-width:760px){.two{grid-template-columns:1fr}}
+  .recipe{background:#111a2a;border:1px solid #2b3d5c;border-radius:12px;padding:12px 16px;margin:14px 0}
+  .recipe .t{font-family:'Spline Sans Mono',monospace;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--eq);margin-bottom:4px}
+  .recipe ol{margin:6px 0;padding-left:20px}
+  .recipe li{font-size:14.5px;margin:3px 0}
+  .note{background:#16201a;border:1px solid #2a4030;border-left:3px solid var(--b);border-radius:8px;padding:11px 14px;font-size:14px;color:#bfe3da;margin:14px 0}
+  .warn{background:#221b10;border:1px solid #4a3a1c;border-left:3px solid var(--warn);border-radius:8px;padding:11px 14px;font-size:14px;color:#f1dcb3;margin:14px 0}
+  .change{background:#1d1626;border:1px solid #3c2d52;border-left:3px solid #b48cff;border-radius:10px;padding:12px 16px;margin:16px 0}
+  .change .t{font-family:'Spline Sans Mono',monospace;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#c9a8ff;margin-bottom:4px}
+  .change li{font-size:14.3px;color:#ddd0f2;margin:4px 0}
+  details.ex{background:#121821;border:1px solid var(--line);border-radius:12px;margin:14px 0;overflow:hidden}
+  details.ex summary{cursor:pointer;padding:12px 16px;font-weight:600;color:var(--ink);list-style:none;display:flex;gap:10px;align-items:center}
+  details.ex summary::before{content:"\25B6";font-size:11px;color:var(--b);transition:.2s}
+  details.ex[open] summary::before{transform:rotate(90deg)}
+  details.ex summary .tag{font-family:'Spline Sans Mono',monospace;font-size:11px;color:var(--b);border:1px solid #234040;border-radius:999px;padding:1px 8px;font-weight:500}
+  details.ex .body{padding:0 18px 14px}
+  table.t{width:100%;border-collapse:collapse;font-size:14px;margin:10px 0}
+  table.t th,table.t td{border-bottom:1px solid var(--line);padding:8px 9px;text-align:left;vertical-align:top}
+  table.t th{font-family:'Spline Sans Mono',monospace;font-size:11.5px;letter-spacing:.06em;color:var(--muted);font-weight:500}
+  table.t td.m{font-family:'Spline Sans Mono',monospace;color:#dbe5f0;white-space:nowrap}
+  .tw{overflow-x:auto}
+  .widget{background:#0f141c;border:1px solid var(--line);border-radius:14px;padding:16px;margin:16px 0}
+  .widget .wt{font-family:'Spline Sans Mono',monospace;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--a);margin-bottom:8px}
+  svg{display:block;width:100%;height:auto;border-radius:10px;background:#0a0e14;border:1px solid var(--line)}
+  .ctrls{display:flex;flex-direction:column;gap:12px;margin-top:10px}
+  .ctrl label{display:flex;justify-content:space-between;font-size:13.5px;font-family:'Spline Sans Mono',monospace;color:var(--muted);margin-bottom:5px}
+  .ctrl label b{color:var(--ink)}
+  input[type=range]{width:100%;-webkit-appearance:none;height:5px;border-radius:5px;background:var(--line);outline:none}
+  input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:17px;height:17px;border-radius:50%;background:var(--a);cursor:pointer;border:3px solid #0d1117;box-shadow:0 0 0 1px var(--a)}
+  input[type=range]::-moz-range-thumb{width:17px;height:17px;border-radius:50%;background:var(--a);cursor:pointer;border:3px solid #0d1117}
+  select,input[type=number]{background:var(--panel-2);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:7px 9px;font-family:'Spline Sans Mono',monospace;font-size:13.5px}
+  .row{display:flex;gap:12px;flex-wrap:wrap;align-items:center;font-family:'Spline Sans Mono',monospace;font-size:13.5px;color:var(--muted)}
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-top:12px}
+  .stat{background:var(--panel-2);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+  .stat .k{font-size:11.5px;color:var(--muted);font-family:'Spline Sans Mono',monospace}
+  .stat .v{font-size:18px;font-family:'Spline Sans Mono',monospace;font-weight:600;margin-top:2px}
+  .big{font-family:'Spline Sans Mono',monospace;font-size:16px;color:var(--ink);background:var(--panel-2);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-top:10px;line-height:1.7}
+  a.x{color:var(--b);text-decoration:none;border-bottom:1px dotted var(--b)}
+  .map td:first-child{white-space:nowrap;font-family:'Spline Sans Mono',monospace;color:var(--a)}
+  footer{grid-column:1/-1;margin-top:10px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:13px;font-family:'Spline Sans Mono',monospace}
+</style>
+<!-- NOTATION-CSS:BEGIN -->
+<style>
+.nvec,.nhat{position:relative;display:inline-block;line-height:1;padding-top:.34em;margin-top:-.2em;font-style:inherit}
+.nvec::after,.nhat::after{content:"";position:absolute;top:.02em;background:currentColor;pointer-events:none}
+.nvec::after{left:-.04em;right:-.12em;height:.36em;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 8'%3E%3Cpath d='M1 4H17M13 1L18 4L13 7' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat center/100% 100%;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 8'%3E%3Cpath d='M1 4H17M13 1L18 4L13 7' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat center/100% 100%}
+.nhat::after{left:12%;right:12%;height:.28em;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M1 5L5 1L9 5' fill='none' stroke='black' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat center/100% 100%;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M1 5L5 1L9 5' fill='none' stroke='black' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat center/100% 100%}
+.nul{text-decoration:underline;text-underline-offset:.16em;text-decoration-thickness:.07em}
+</style>
+<!-- NOTATION-CSS:END -->
+</head>
+<body>
+<!-- SLIDE-CHECK:BEGIN -->
+<details open id="slide-check" style="max-width:1100px;margin:14px auto 6px;padding:12px 16px;border:1px solid #2f5f56;border-left:4px solid #5fd0bd;border-radius:12px;background:#0f1f1d;color:#d8efe9;font:14px/1.55 Inter,Segoe UI,system-ui,sans-serif;position:relative;z-index:2"><summary style="cursor:pointer;font-weight:700;color:#5fd0bd">✓ Slide check — which professor’s slides this page explains</summary><ul style="margin:8px 0 0;padding-left:20px"><li style="margin:3px 0"><a href="/page/lecture-1#s1-21" target="_top" style="color:#7fd9c8">1.21</a> Maxwell’s equations, <a href="/page/lecture-1#s1-55" target="_top" style="color:#7fd9c8">1.55</a> nabla form, <a href="/page/lecture-2#s2-4" target="_top" style="color:#7fd9c8">2.4</a> phasor form</li><li style="margin:3px 0"><a href="/page/lecture-2#s2-6" target="_top" style="color:#7fd9c8">2.6</a> forward / backward wave, <a href="/page/lecture-2#s2-7" target="_top" style="color:#7fd9c8">2.7</a> E ⊥ k, H ⊥ k, <a href="/page/lecture-2#s2-15" target="_top" style="color:#7fd9c8">2.15</a> Z = √(μ/ε)</li><li style="margin:3px 0"><a href="/page/lecture-2#s2-11" target="_top" style="color:#7fd9c8">2.11</a> Poynting vector, <a href="/page/lecture-2#s2-17" target="_top" style="color:#7fd9c8">2.17</a> refractive index, <a href="/page/lecture-2#s2-18" target="_top" style="color:#7fd9c8">2.18</a> polarization, Jones vector</li></ul><div style="margin-top:10px;padding:8px 12px;border-radius:9px;background:#2a1d0c;border:1px solid #5a4318;color:#f3dcae"><b>Not on the slides — background only, do not use as the exam method:</b><ul style="margin:6px 0 0;padding-left:20px"><li style="margin:3px 0">The word “evanescent” for a decaying field — the slides use it only for the reactive near field (slide 6.22).</li></ul></div></details>
+<!-- SLIDE-CHECK:END -->
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="layout">
+  <header class="hero">
+    <p class="kicker">Field Theory &middot; Foundations 1 of 3 &middot; the language of every exercise</p>
+    <h1>Maxwell, plane waves, <em>polarization &amp; power</em></h1>
+    <p class="lede">Everything you need <b>before</b> touching an interface or a waveguide: how to switch between phasors and real fields, how to get H from E (and back) with the curl, every plane-wave parameter, waves in arbitrary directions, polarization and its handedness, and power. Each block ends with an <b>exam recipe</b>, a <b>worked example from your exercise sheets</b>, and a list of <b>ways the professor can change the question</b>. Same conventions as your exercise pages: time factor e<sup>j&omega;t</sup>, travelling wave e<sup>&minus;jkz</sup>.</p>
+  </header>
+
+  <nav class="toc">
+    <b>On this page</b>
+    <a href="#map">0 &middot; Which exercises need what</a>
+    <a href="#phasor">1 &middot; Phasors &harr; real fields</a>
+    <a href="#maxwell">2 &middot; Maxwell &amp; the curl recipe</a>
+    <a href="#params">3 &middot; Plane-wave parameters</a>
+    <a href="#dir">4 &middot; Waves in any direction</a>
+    <a href="#pol">5 &middot; Polarization</a>
+    <a href="#power">6 &middot; Power &amp; Poynting</a>
+    <a href="#changes">7 &middot; Master &ldquo;what if&rdquo; list</a>
+    <div class="sep"></div>
+    <a href="/page/foundations-2-interfaces-media" target="_top">Foundations 2 &rarr;</a>
+    <a href="/page/foundations-3-waveguides" target="_top">Foundations 3 &rarr;</a>
+    <a href="/page/study-roadmap" target="_top">Study roadmap</a>
+  </nav>
+
+  <main>
+    <!-- 0 -->
+    <section class="card" id="map">
+      <h2><span class="n">00</span>Which exercises need this page</h2>
+      <div class="tw"><table class="t map">
+        <tr><th>Exercise</th><th>What it asks</th><th>Sections here</th></tr>
+        <tr><td>Ex 2 a, b</td><td>real-valued field of a circular wave; H via Maxwell; wave impedance</td><td>1, 2, 3, 5</td></tr>
+        <tr><td>Ex 3a</td><td>fields in two regions (needs H from E)</td><td>1, 2, 6 + Foundations 2</td></tr>
+        <tr><td>Ex 5</td><td>fields of reflected / transmitted waves, H in both media</td><td>2, 4 + Foundations 2</td></tr>
+        <tr><td>Ex 7 b</td><td>&ldquo;calculate the magnetic field via Faraday&rsquo;s law&rdquo;</td><td>2 + Foundations 3</td></tr>
+        <tr><td>Supp a</td><td>H from E, frequency from Z and k, instantaneous E(z,t)</td><td>1, 2, 3 (worked below)</td></tr>
+        <tr><td>Supp b</td><td>TEM wave in direction (x+z)/&radic;2, E(r) and E(r,t)</td><td>1, 4 (worked below)</td></tr>
+        <tr><td>Supp c, d</td><td>E and H at given points; tangential fields</td><td>1, 2 + Foundations 2</td></tr>
+      </table></div>
+    </section>
+
+    <!-- 1 -->
+    <section class="card" id="phasor">
+      <h2><span class="n">01</span>Phasors &harr; real (instantaneous) fields</h2>
+      <p>Every field in this course is time-harmonic. We write it as a complex <b>phasor</b> and leave out the common factor e<sup>j&omega;t</sup>. The real, measurable field is recovered with one rule:</p>
+      <div class="eqline key">E(r, t) = Re{ E&#770;(r) &middot; e<sup>j&omega;t</sup> } &nbsp;&nbsp;<span class="c">// the only conversion rule you need</span></div>
+      <div class="two">
+        <div>
+          <h3>Phasor &rarr; real</h3>
+          <div class="eqline">E&#770; = E<sub>0</sub> e<sup>j&phi;</sup> e<sup>&minus;jkz</sup> &nbsp;&rArr;&nbsp; E(z,t) = E<sub>0</sub> cos(&omega;t &minus; kz + &phi;)</div>
+          <div class="eqline">j = e<sup>+j&pi;/2</sup> &nbsp;&rArr;&nbsp; j&middot;E<sub>0</sub>e<sup>&minus;jkz</sup> &rarr; E<sub>0</sub>cos(&omega;t &minus; kz + &pi;/2) = &minus;E<sub>0</sub>sin(&omega;t &minus; kz)</div>
+          <div class="eqline">&minus;j = e<sup>&minus;j&pi;/2</sup> &rArr; +E<sub>0</sub>sin(&omega;t &minus; kz) &nbsp;&nbsp; &minus;1 = e<sup>j&pi;</sup> &rArr; &minus;E<sub>0</sub>cos(&hellip;)</div>
+        </div>
+        <div>
+          <h3>Real &rarr; phasor</h3>
+          <div class="eqline">E<sub>0</sub>cos(&omega;t &minus; kz + &phi;) &rarr; E<sub>0</sub>e<sup>j&phi;</sup>e<sup>&minus;jkz</sup></div>
+          <div class="eqline">E<sub>0</sub>sin(&omega;t &minus; kz) = E<sub>0</sub>cos(&omega;t &minus; kz &minus; &pi;/2) &rarr; &minus;jE<sub>0</sub>e<sup>&minus;jkz</sup></div>
+          <p class="muted" style="font-size:13.5px">Always convert sin to cos first, then read off the phase.</p>
+        </div>
+      </div>
+      <h3>Reading the exponent (direction of travel)</h3>
+      <div class="tw"><table class="t">
+        <tr><th>Phasor factor</th><th>Real form</th><th>Travels toward</th></tr>
+        <tr><td class="m">e<sup>&minus;jkz</sup></td><td class="m">cos(&omega;t &minus; kz)</td><td>+z (phase constant: z increases with t)</td></tr>
+        <tr><td class="m">e<sup>+jkz</sup></td><td class="m">cos(&omega;t + kz)</td><td>&minus;z (reflected waves)</td></tr>
+        <tr><td class="m">e<sup>&minus;j(k<sub>x</sub>x + k<sub>z</sub>z)</sup></td><td class="m">cos(&omega;t &minus; k<sub>x</sub>x &minus; k<sub>z</sub>z)</td><td>direction of (k<sub>x</sub>, 0, k<sub>z</sub>)</td></tr>
+        <tr><td class="m">e<sup>&minus;&alpha;z</sup>e<sup>&minus;j&beta;z</sup></td><td class="m">e<sup>&minus;&alpha;z</sup>cos(&omega;t &minus; &beta;z)</td><td>+z while decaying (lossy medium / evanescent)</td></tr>
+        <tr><td class="m">sin(kz) (no e<sup>&plusmn;jkz</sup>)</td><td class="m">sin(kz)&middot;cos(&omega;t + &phi;)</td><td>nowhere &mdash; standing wave</td></tr>
+      </table></div>
+      <div class="recipe"><div class="t">Exam recipe</div><ol>
+        <li>Write every constant factor as magnitude &middot; e<sup>j(phase)</sup> (j = e<sup>j&pi;/2</sup>, &minus;1 = e<sup>j&pi;</sup>, (1+j) = &radic;2 e<sup>j&pi;/4</sup>).</li>
+        <li>Multiply by e<sup>j&omega;t</sup>, collect all exponents into one.</li>
+        <li>Re{e<sup>j&theta;</sup>} = cos &theta;. Do it per vector component &mdash; components can have different phases (that is polarization!).</li>
+      </ol></div>
+      <details class="ex"><summary>Worked: Supp a iii &mdash; instantaneous field <span class="tag">Supplementary a</span></summary><div class="body">
+        <div class="eqline">E&#770; = 10 e<sup>&minus;j4&pi;z</sup> <b>e</b><sub>x</sub> V/m, &omega; = 1.5&middot;10<sup>9</sup> s<sup>&minus;1</sup> (found in section 3)</div>
+        <div class="eqline res">E(z, t) = Re{10 e<sup>j(&omega;t &minus; 4&pi;z)</sup>} <b>e</b><sub>x</sub> = 10 cos(1.5&middot;10<sup>9</sup>t &minus; 4&pi;z) <b>e</b><sub>x</sub> V/m</div>
+      </div></details>
+      <details class="ex"><summary>Worked: Ex 2a &mdash; the circular wave <span class="tag">Exercise 2</span></summary><div class="body">
+        <div class="eqline">E&#770; = E<sub>0</sub>(<b>x</b> + j<b>y</b>)e<sup>j(&omega;t &minus; k<sub>z</sub>z)</sup> = E<sub>0</sub><b>x</b>e<sup>j(&omega;t &minus; k<sub>z</sub>z)</sup> + E<sub>0</sub><b>y</b>e<sup>j(&omega;t &minus; k<sub>z</sub>z + &pi;/2)</sup></div>
+        <div class="eqline res">E(z,t) = E<sub>0</sub>cos(&omega;t &minus; k<sub>z</sub>z) <b>x</b> &minus; E<sub>0</sub>sin(&omega;t &minus; k<sub>z</sub>z) <b>y</b></div>
+        <p class="muted" style="font-size:13.5px">(If the problem says &ldquo;time dependence can be neglected&rdquo;, set t = 0: E = E<sub>0</sub>cos(k<sub>z</sub>z) x + E<sub>0</sub>sin(k<sub>z</sub>z) y &mdash; exactly what your Exercise 2 page shows.)</p>
+      </div></details>
+    </section>
+
+    <!-- 2 -->
+    <section class="card" id="maxwell">
+      <h2><span class="n">02</span>Maxwell&rsquo;s equations &amp; the curl recipe</h2>
+      <p>In phasor form &part;/&part;t becomes j&omega;. These four plus the material laws are the whole theory:</p>
+      <div class="two">
+        <div class="eqline key">&nabla; &times; E = &minus;j&omega;&mu;H &nbsp;<span class="c">// Faraday</span><br>&nabla; &times; H = J + j&omega;&epsilon;E &nbsp;<span class="c">// Amp&egrave;re (J = &sigma;E)</span><br>&nabla; &middot; D = &rho; &nbsp;&nbsp; &nabla; &middot; B = 0</div>
+        <div class="eqline">D = &epsilon;E = &epsilon;<sub>0</sub>&epsilon;<sub>r</sub>E<br>B = &mu;H = &mu;<sub>0</sub>&mu;<sub>r</sub>H<br>J = &sigma;E &nbsp;<span class="c">// &sigma; can be a tensor (Ex 3a)</span></div>
+      </div>
+      <h3>The curl in Cartesian coordinates</h3>
+      <div class="eqline key">&nabla; &times; E = ( &part;E<sub>z</sub>/&part;y &minus; &part;E<sub>y</sub>/&part;z ) <b>x</b> + ( &part;E<sub>x</sub>/&part;z &minus; &part;E<sub>z</sub>/&part;x ) <b>y</b> + ( &part;E<sub>y</sub>/&part;x &minus; &part;E<sub>x</sub>/&part;y ) <b>z</b></div>
+      <p class="muted" style="font-size:13.5px">Memory aid: cyclic order x &rarr; y &rarr; z &rarr; x. The x-component uses y and z: &ldquo;&part;<sub>y</sub>E<sub>z</sub> minus &part;<sub>z</sub>E<sub>y</sub>&rdquo;, then shift every index by one.</p>
+      <div class="recipe"><div class="t">Exam recipe &mdash; &ldquo;derive H from E using Maxwell / Faraday&rdquo;</div><ol>
+        <li>Write E with all its components and their dependence on x, y, z.</li>
+        <li>Compute each curl component; most derivatives are zero. For e<sup>&minus;jkz</sup>: &part;/&part;z &rarr; &minus;jk. For e<sup>+jkz</sup>: &part;/&part;z &rarr; +jk.</li>
+        <li><b>H = &minus;(1/j&omega;&mu;) &nabla; &times; E = (j/&omega;&mu;) &nabla; &times; E.</b> (For E from H: E = (1/j&omega;&epsilon;) &nabla; &times; H in a source-free region.)</li>
+        <li>Simplify with k/(&omega;&mu;) = 1/Z. State which components are non-zero.</li>
+      </ol></div>
+      <h3>Plane-wave shortcut (use it to check yourself)</h3>
+      <p>For any plane wave e<sup>&minus;j<b>k</b>&middot;<b>r</b></sup> every &nabla; turns into &minus;j<b>k</b>, so Faraday collapses to a cross product:</p>
+      <div class="eqline res">H = (1/Z) &middot; <b>k&#770;</b> &times; E &nbsp;&nbsp;&nbsp; E = Z &middot; H &times; <b>k&#770;</b> &nbsp;&nbsp;&nbsp; Z = &radic;(&mu;/&epsilon;) = &omega;&mu;/k</div>
+      <div class="widget">
+        <div class="wt">Interactive: H from E for any plane wave</div>
+        <div class="row">E along
+          <select id="eDir"><option value="x">+x</option><option value="-x">&minus;x</option><option value="y" selected>+y</option><option value="-y">&minus;y</option><option value="z">+z</option><option value="-z">&minus;z</option></select>
+          travelling toward
+          <select id="kDir"><option value="z" selected>+z</option><option value="-z">&minus;z</option><option value="x">+x</option><option value="-x">&minus;x</option><option value="y">+y</option><option value="-y">&minus;y</option></select>
+        </div>
+        <div class="big" id="hOut"></div>
+        <p class="muted" style="font-size:13px;margin:8px 0 0">The same result follows from Faraday step by step &mdash; the tool also prints the one curl component that survives.</p>
+      </div>
+      <h3>All the common cases at a glance</h3>
+      <div class="tw"><table class="t">
+        <tr><th>E phasor</th><th>travels</th><th>H phasor</th><th>surviving curl term</th></tr>
+        <tr><td class="m">E<sub>0</sub>e<sup>&minus;jkz</sup> x</td><td>+z</td><td class="m">+(E<sub>0</sub>/Z)e<sup>&minus;jkz</sup> y</td><td class="m">(&nabla;&times;E)<sub>y</sub> = &part;E<sub>x</sub>/&part;z</td></tr>
+        <tr><td class="m">E<sub>0</sub>e<sup>+jkz</sup> x</td><td>&minus;z</td><td class="m">&minus;(E<sub>0</sub>/Z)e<sup>+jkz</sup> y</td><td class="m">(&nabla;&times;E)<sub>y</sub> = &part;E<sub>x</sub>/&part;z</td></tr>
+        <tr><td class="m">E<sub>0</sub>e<sup>&minus;jkz</sup> y</td><td>+z</td><td class="m">&minus;(E<sub>0</sub>/Z)e<sup>&minus;jkz</sup> x</td><td class="m">(&nabla;&times;E)<sub>x</sub> = &minus;&part;E<sub>y</sub>/&part;z</td></tr>
+        <tr><td class="m">E<sub>0</sub>e<sup>+jkz</sup> y</td><td>&minus;z</td><td class="m">+(E<sub>0</sub>/Z)e<sup>+jkz</sup> x</td><td class="m">(&nabla;&times;E)<sub>x</sub> = &minus;&part;E<sub>y</sub>/&part;z</td></tr>
+      </table></div>
+      <div class="warn"><b>Sign trap:</b> a reflected wave (e<sup>+jkz</sup>) has its H flipped relative to E. That is exactly why the H boundary condition reads (1/Z<sub>1</sub>)(1 &minus; r) and not (1 + r).</div>
+      <details class="ex"><summary>Worked: Ex 2b &mdash; H and Z by Faraday <span class="tag">Exercise 2</span></summary><div class="body">
+        <div class="eqline">E = E<sub>0</sub>e<sup>&minus;jk<sub>z</sub>z</sup> <b>x</b> &rArr; &nabla;&times;E = (&part;E<sub>x</sub>/&part;z) <b>y</b> = &minus;jk<sub>z</sub>E<sub>0</sub>e<sup>&minus;jk<sub>z</sub>z</sup> <b>y</b></div>
+        <div class="eqline">H = (j/&omega;&mu;)(&minus;jk<sub>z</sub>)E<sub>0</sub>e<sup>&minus;jk<sub>z</sub>z</sup> <b>y</b> = (k<sub>z</sub>/&omega;&mu;)E<sub>0</sub>e<sup>&minus;jk<sub>z</sub>z</sup> <b>y</b></div>
+        <div class="eqline res">Z = E<sub>x</sub>/H<sub>y</sub> = &omega;&mu;/k<sub>z</sub> = &omega;&mu;/(&omega;&radic;(&mu;&epsilon;)) = &radic;(&mu;/&epsilon;) &asymp; 377 &Omega; in free space</div>
+      </div></details>
+    </section>
+
+    <!-- 3 -->
+    <section class="card" id="params">
+      <h2><span class="n">03</span>Plane-wave parameters</h2>
+      <div class="two">
+        <div class="eqline key">k = &omega;&radic;(&mu;&epsilon;) = 2&pi;/&lambda; = n&middot;k<sub>0</sub><br>&lambda; = &lambda;<sub>0</sub>/n, &nbsp;&lambda;<sub>0</sub> = c<sub>0</sub>/f<br>v<sub>p</sub> = &omega;/k = c<sub>0</sub>/n</div>
+        <div class="eqline key">n = &radic;(&epsilon;<sub>r</sub>&mu;<sub>r</sub>)<br>Z = &radic;(&mu;/&epsilon;) = Z<sub>0</sub>&radic;(&mu;<sub>r</sub>/&epsilon;<sub>r</sub>), Z<sub>0</sub> &asymp; 377 &Omega;<br>Z = &omega;&mu;/k &nbsp;<span class="c">// handy when k and Z are given</span></div>
+      </div>
+      <div class="widget">
+        <div class="wt">Calculator: one medium, all parameters</div>
+        <div class="row">f <input type="number" id="pf" value="100" step="any" style="width:90px"> MHz &nbsp; &epsilon;<sub>r</sub> <input type="number" id="per" value="1" step="any" style="width:70px"> &nbsp; &mu;<sub>r</sub> <input type="number" id="pmr" value="1" step="any" style="width:70px"></div>
+        <div class="stats" id="pOut"></div>
+      </div>
+      <details class="ex" open><summary>Worked: Supp a i, ii &mdash; H, and the frequency from Z and k <span class="tag">Supplementary a</span></summary><div class="body">
+        <p>Given: lossless medium, Z = 150 &Omega;, E = 10e<sup>&minus;j4&pi;z</sup> <b>e</b><sub>x</sub> V/m, &mu; = &mu;<sub>0</sub>.</p>
+        <div class="eqline">i) H = (1/Z) <b>z</b> &times; E = (10/150) e<sup>&minus;j4&pi;z</sup> (<b>z</b> &times; <b>x</b>) &nbsp;&rArr;&nbsp; <b>H = 0.0667 e<sup>&minus;j4&pi;z</sup> e<sub>y</sub> A/m</b></div>
+        <div class="eqline">ii) k = 4&pi; m<sup>&minus;1</sup> (read from the exponent) and Z = &omega;&mu;/k &rArr; &omega; = kZ/&mu;<sub>0</sub> = 4&pi;&middot;150/(4&pi;&middot;10<sup>&minus;7</sup>) = 1.5&middot;10<sup>9</sup> s<sup>&minus;1</sup></div>
+        <div class="eqline res">f = &omega;/2&pi; = <b>238.7 MHz</b> &nbsp; (check: &epsilon;<sub>r</sub> = (377/150)&sup2; = 6.32, n = 2.51, k = &omega;n/c<sub>0</sub> = 12.57 = 4&pi; &check;, &lambda; = 0.5 m)</div>
+        <p class="muted" style="font-size:13.5px">iii) is in section 1: E(z,t) = 10cos(1.5&middot;10<sup>9</sup>t &minus; 4&pi;z) <b>e</b><sub>x</sub> V/m.</p>
+      </div></details>
+    </section>
+
+    <!-- 4 -->
+    <section class="card" id="dir">
+      <h2><span class="n">04</span>Plane waves travelling in any direction</h2>
+      <p>The wave vector <b>k</b> = k&middot;<b>k&#770;</b> points in the direction of travel. The phase factor becomes e<sup>&minus;j<b>k</b>&middot;<b>r</b></sup> with <b>r</b> = (x, y, z):</p>
+      <div class="eqline key">E(r) = E<sub>0</sub> e<sup>&minus;j<b>k</b>&middot;<b>r</b></sup> = E<sub>0</sub> e<sup>&minus;j(k<sub>x</sub>x + k<sub>y</sub>y + k<sub>z</sub>z)</sup>, &nbsp; k<sub>x</sub>&sup2; + k<sub>y</sub>&sup2; + k<sub>z</sub>&sup2; = k&sup2; = &omega;&sup2;&mu;&epsilon;</div>
+      <div class="eqline">TEM conditions: <b>k</b> &middot; E<sub>0</sub> = 0 &nbsp; (E &perp; k), &nbsp; H = (1/Z) <b>k&#770;</b> &times; E, &nbsp; E &times; H points along <b>k</b></div>
+      <div class="eqline">In the x&ndash;z plane at angle &phi; from the z-axis: <b>k</b> = k(sin&phi; <b>x</b> + cos&phi; <b>z</b>) &rArr; k<sub>x</sub> = k sin&phi;, k<sub>z</sub> = k cos&phi;</div>
+      <div class="recipe"><div class="t">Exam recipe</div><ol>
+        <li>Normalize the direction: <b>k&#770;</b> = (given vector)/|given vector|.</li>
+        <li>k = &omega;/c<sub>0</sub>&middot;n. Multiply out <b>k</b>&middot;<b>r</b>.</li>
+        <li>Check E<sub>0</sub> &perp; <b>k</b> (a TEM wave). If the given E<sub>0</sub> is not perpendicular, the question is wrong or it is not a plane wave.</li>
+        <li>Instantaneous: E(r,t) = |E<sub>0</sub>| cos(&omega;t &minus; <b>k</b>&middot;<b>r</b> + &phi;<sub>0</sub>).</li>
+      </ol></div>
+      <details class="ex" open><summary>Worked: Supp b &mdash; TEM wave towards (x + z)/&radic;2 <span class="tag">Supplementary b</span></summary><div class="body">
+        <p>Given: free space, E(r = 0) = 3 <b>e</b><sub>y</sub> V/m, <b>k&#770;</b> = (<b>x</b> + <b>z</b>)/&radic;2, &omega; = 2&pi;&middot;10<sup>8</sup> s<sup>&minus;1</sup>.</p>
+        <div class="eqline">k = &omega;/c<sub>0</sub> = 2&pi;&middot;10<sup>8</sup>/3&middot;10<sup>8</sup> = 2&pi;/3 = 2.094 m<sup>&minus;1</sup> (&lambda; = 3 m) &nbsp;&rArr;&nbsp; <b>k</b>&middot;<b>r</b> = (k/&radic;2)(x + z) = 1.481(x + z)</div>
+        <div class="eqline">TEM check: <b>e</b><sub>y</sub> &middot; (<b>x</b> + <b>z</b>) = 0 &check;</div>
+        <div class="eqline res">i) E(r) = 3 e<sup>&minus;j1.481(x + z)</sup> <b>e</b><sub>y</sub> V/m<br>ii) E(r,t) = 3 cos(2&pi;&middot;10<sup>8</sup>t &minus; 1.481(x + z)) <b>e</b><sub>y</sub> V/m</div>
+        <div class="eqline">bonus: H = (1/Z<sub>0</sub>)<b>k&#770;</b> &times; E = (3/(377&radic;2))(<b>z</b> &minus; <b>x</b>) e<sup>&minus;j1.481(x+z)</sup> = 5.63 mA/m &middot; (&minus;<b>x</b> + <b>z</b>) e<sup>&minus;j1.481(x+z)</sup></div>
+      </div></details>
+      <div class="note">This is exactly how the oblique-incidence waves are built: incident (k<sub>x</sub>, +k<sub>z</sub>), reflected (k<sub>x</sub>, &minus;k<sub>z</sub>), transmitted (k<sub>x</sub>, k<sub>z2</sub>). k<sub>x</sub> is the same in all three &mdash; that equality <b>is</b> Snell&rsquo;s law. See the <a class="x" href="/page/oblique-incidence-extended" target="_top">Oblique Incidence guide</a> for every phase-factor case.</div>
+    </section>
+
+    <!-- 5 -->
+    <section class="card" id="pol">
+      <h2><span class="n">05</span>Polarization &mdash; linear, circular, elliptical</h2>
+      <p>Write the transverse field as a <b>Jones vector</b>: E&#770; = E<sub>0</sub>(a<b>x</b> + b e<sup>j&delta;</sup><b>y</b>) e<sup>&minus;jkz</sup>. The polarization only depends on the amplitude ratio b/a and the phase difference &delta;:</p>
+      <div class="tw"><table class="t">
+        <tr><th>Condition</th><th>Polarization</th><th>Example</th></tr>
+        <tr><td>&delta; = 0 or &pi; (or one component zero)</td><td><b>linear</b> (tilted at arctan(&plusmn;b/a))</td><td class="m">x + y, &nbsp; x &minus; 2y</td></tr>
+        <tr><td>a = b and &delta; = &plusmn;90&deg;</td><td><b>circular</b></td><td class="m">x + jy, &nbsp; x &minus; jy</td></tr>
+        <tr><td>anything else</td><td><b>elliptical</b></td><td class="m">x + 2jy, &nbsp; x + e<sup>j&pi;/4</sup>y</td></tr>
+      </table></div>
+      <h3>Handedness &mdash; the rule your course uses</h3>
+      <div class="eqline key">wave along +z, time factor e<sup>j&omega;t</sup>: &nbsp;(<b>x</b> &minus; j<b>y</b>) = RHCP (Jones [1, &minus;j]) &nbsp;&nbsp; (<b>x</b> + j<b>y</b>) = LHCP (Jones [1, +j])</div>
+      <div class="recipe"><div class="t">How to decide handedness yourself (works for any case)</div><ol>
+        <li>Take the real field at z = 0 at &omega;t = 0 and at &omega;t = 90&deg;. See which way the tip moves (e.g. +x &rarr; &minus;y).</li>
+        <li>Point your <b>right thumb along the direction of propagation</b>. If your fingers curl the same way the tip rotates &rArr; <b>right-handed</b>; otherwise left-handed.</li>
+        <li>Reversing the propagation direction (e<sup>+jkz</sup>) with the same Jones vector reverses the handedness. This is why a circular wave reflected at normal incidence changes its handedness relative to its new direction.</li>
+      </ol></div>
+      <div class="widget">
+        <div class="wt">Interactive: polarization explorer</div>
+        <div class="two">
+          <div>
+            <svg id="polSvg" viewBox="0 0 300 300"></svg>
+            <p class="muted" style="font-size:12.5px;margin:6px 0 0">View: x to the right, y up, so +z points out of the screen (towards you).</p>
+          </div>
+          <div>
+            <div class="ctrls">
+              <div class="ctrl"><label><span>amplitude ratio b/a (E<sub>y</sub>/E<sub>x</sub>)</span> <b id="pbO">1.00</b></label><input type="range" id="pb" min="0" max="200" value="100"></div>
+              <div class="ctrl"><label><span>phase difference &delta; (y relative to x)</span> <b id="pdO">90&deg;</b></label><input type="range" id="pd" min="-180" max="180" value="90"></div>
+              <div class="row">travels toward <select id="pk"><option value="1">+z (e^&minus;jkz)</option><option value="-1">&minus;z (e^+jkz)</option></select></div>
+            </div>
+            <div class="big" id="polOut"></div>
+          </div>
+        </div>
+      </div>
+      <div class="change"><div class="t">If the professor changes it</div><ul>
+        <li>(x &minus; jy) instead of (x + jy) &rArr; opposite handedness, E<sub>y</sub> = +E<sub>0</sub>sin(&omega;t &minus; kz).</li>
+        <li>(x + 2jy) &rArr; elliptical, major axis along y.</li>
+        <li>(x + y)/&radic;2 &rArr; linear at 45&deg;; (x &minus; y) &rArr; linear at &minus;45&deg;.</li>
+        <li>&ldquo;Is the polarization preserved after reflection?&rdquo; At normal incidence both components get the same r &rArr; the reflected wave keeps the <b>same Jones vector</b> [1, j] and stays <b>circular</b>. But it now travels in &minus;z, so measured against its own direction of travel it rotates the <b>other way</b> (LHCP becomes RHCP in the standard IEEE sense). Your Ex 2 twisted-questions sheet (Q6) says &ldquo;still LHCP&rdquo;: that is true only if you compare Jones vectors. In the exam write both: &ldquo;same Jones vector, still circular; handedness relative to the new direction is reversed.&rdquo; At oblique incidence r<sub>TE</sub> &ne; r<sub>TM</sub>, so circular becomes elliptical.</li>
+      </ul></div>
+    </section>
+
+    <!-- 6 -->
+    <section class="card" id="power">
+      <h2><span class="n">06</span>Power &mdash; the Poynting vector</h2>
+      <div class="eqline key">S(t) = E(t) &times; H(t) &nbsp;&nbsp;&nbsp; time average: &lang;S&rang; = &frac12; Re{ E&#770; &times; H&#770;* } &nbsp;[W/m&sup2;]</div>
+      <div class="eqline">single plane wave: &lang;S&rang; = |E<sub>0</sub>|&sup2;/(2Z) &middot; <b>k&#770;</b> = &frac12;Z|H<sub>0</sub>|&sup2; &middot; <b>k&#770;</b> &nbsp;&nbsp; lossy medium: &times; e<sup>&minus;2&alpha;z</sup></div>
+      <div class="tw"><table class="t">
+        <tr><th>Situation</th><th>Reflected power R</th><th>Transmitted power T</th></tr>
+        <tr><td>normal incidence, lossless</td><td class="m">|r|&sup2;</td><td class="m">|t|&sup2;&middot;Z<sub>1</sub>/Z<sub>2</sub> = 1 &minus; |r|&sup2;</td></tr>
+        <tr><td>oblique, TE or TM (sheet convention)</td><td class="m">|r|&sup2;</td><td class="m">|t|&sup2;&middot;(Z<sub>1</sub>/Z<sub>2</sub>)&middot;(cos&phi;<sub>t</sub>/cos&phi;<sub>i</sub>)</td></tr>
+        <tr><td>standing wave (|r| = 1)</td><td class="m">100 %</td><td class="m">0 &mdash; E and H 90&deg; out of phase, &lang;S&rang; = 0</td></tr>
+      </table></div>
+      <div class="warn"><b>t &gt; 1 is allowed!</b> Going from dense to rare (Z<sub>2</sub> &gt; Z<sub>1</sub>), the transmitted E-amplitude can exceed the incident one; the power is still smaller because it is divided by the larger Z<sub>2</sub>.</div>
+      <div class="eqline">dB: P<sub>dB</sub> = 10log<sub>10</sub>(P<sub>2</sub>/P<sub>1</sub>) = 20log<sub>10</sub>(E<sub>2</sub>/E<sub>1</sub>); &nbsp; 1 Np = 8.686 dB (field e<sup>&minus;&alpha;z</sup> &rArr; 8.686&middot;&alpha;&middot;z dB)</div>
+    </section>
+
+    <!-- 7 -->
+    <section class="card" id="changes">
+      <h2><span class="n">07</span>Master &ldquo;what if the professor changes&hellip;&rdquo; list</h2>
+      <div class="tw"><table class="t">
+        <tr><th>Change in the question</th><th>What to do</th></tr>
+        <tr><td>E given, H asked (or vice versa)</td><td>Faraday / Amp&egrave;re curl (section 2), check with H = (1/Z)k&#770; &times; E.</td></tr>
+        <tr><td>Only Z and k given, f asked</td><td>&omega; = kZ/&mu; (one line, no &epsilon; needed).</td></tr>
+        <tr><td>Only &epsilon;<sub>r</sub> and f given</td><td>calculator above: n, k, &lambda;, Z.</td></tr>
+        <tr><td>Direction not along an axis</td><td>normalize k&#770;, write e<sup>&minus;jk&middot;r</sup>, check E &perp; k (section 4).</td></tr>
+        <tr><td>Wave travels in &minus;z</td><td>exponent e<sup>+jkz</sup>, H sign flips, handedness label flips.</td></tr>
+        <tr><td>&ldquo;Neglect time dependence&rdquo;</td><td>set t = 0 after taking the real part.</td></tr>
+        <tr><td>Lossy medium</td><td>complex &epsilon;, &alpha;, &beta; &mdash; see <a class="x" href="/page/foundations-2-interfaces-media" target="_top">Foundations 2 &sect;4</a>.</td></tr>
+        <tr><td>Field values at specific points asked</td><td>plug numbers into the phasor, give magnitude and phase, then the real form |E|cos(&omega;t + phase).</td></tr>
+      </table></div>
+    </section>
+  </main>
+
+  <footer>Foundations 1 &middot; built to make Exercises 2&ndash;7 and Supplementary a&ndash;g solvable from the concepts alone &middot; formulas from the Winter 25/26 exam equation sheet &middot; conventions: e<sup>j&omega;t</sup>, e<sup>&minus;jkz</sup> for +z travel.</footer>
+</div>
+
+<script>
+const SVGNS='http://www.w3.org/2000/svg';
+function el(t,a,txt){const e=document.createElementNS(SVGNS,t);for(const k in a)e.setAttribute(k,a[k]);if(txt!=null)e.textContent=txt;return e;}
+
+/* ---- H from E ---- */
+const V={x:[1,0,0],y:[0,1,0],z:[0,0,1]};
+function vec(s){const neg=s[0]==='-';const b=V[s.replace('-','')];return b.map(c=>neg?-c:c);}
+function cross(a,b){return [a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];}
+function name(v){const i=v.findIndex(c=>c!==0);if(i<0)return '0';return (v[i]<0?'−':'+')+['x','y','z'][i];}
+function updH(){
+  const e=document.getElementById('eDir').value,k=document.getElementById('kDir').value;
+  const E=vec(e),K=vec(k),H=cross(K,E);
+  const kax=k.replace('-',''), ksign=k[0]==='-'?'+':'−';
+  const ph=`e<sup>${ksign}jk${kax}</sup>`;
+  const out=document.getElementById('hOut');
+  if(H.every(c=>c===0)){out.innerHTML=`<span style="color:#ff9db0">E is parallel to k — not a plane (TEM) wave. A plane wave needs E ⊥ k.</span>`;return;}
+  const eax=e.replace('-',''), hName=name(H), hax=hName.slice(1);
+  out.innerHTML=`E = ${e[0]==='-'?'−':''}E<sub>0</sub> ${ph} <b>${eax}</b><br>`+
+    `H = (1/Z)·<span class="nhat">k</span> × E = <b style="color:#4fd1c5">${hName[0]==='−'?'−':'+'}(E<sub>0</sub>/Z) ${ph} ${hax}</b><br>`+
+    `<span style="color:#8b97a7">check: E × H points along ${name(cross(E,H))} = direction of travel ✓ &nbsp;·&nbsp; Faraday: only (∇×E)<sub>${hax}</sub> ≠ 0, it contains ∂E<sub>${eax}</sub>/∂${kax}</span>`;
+}
+document.getElementById('eDir').addEventListener('change',updH);
+document.getElementById('kDir').addEventListener('change',updH);
+updH();
+
+/* ---- parameters ---- */
+function updP(){
+  const f=+document.getElementById('pf').value*1e6, er=+document.getElementById('per').value, mr=+document.getElementById('pmr').value;
+  const c=3e8, n=Math.sqrt(er*mr), lam0=c/f, k=2*Math.PI*f*n/c, Z=376.73*Math.sqrt(mr/er);
+  const items=[['n',n.toFixed(3)],['λ0',lam0.toPrecision(4)+' m'],['λ',(lam0/n).toPrecision(4)+' m'],['k',k.toPrecision(4)+' 1/m'],['Z',Z.toFixed(1)+' Ω'],['vp',(c/n).toExponential(3)+' m/s'],['ω',(2*Math.PI*f).toExponential(3)+' 1/s']];
+  document.getElementById('pOut').innerHTML=items.map(([a,b])=>`<div class="stat"><div class="k">${a}</div><div class="v">${b}</div></div>`).join('');
+}
+['pf','per','pmr'].forEach(i=>document.getElementById(i).addEventListener('input',updP));
+updP();
+
+/* ---- polarization ---- */
+let t0=0;
+function polState(){
+  const b=+document.getElementById('pb').value/100, d=+document.getElementById('pd').value*Math.PI/180, dir=+document.getElementById('pk').value;
+  return {b,d,dir};
+}
+function polText(){
+  const {b,d,dir}=polState();
+  document.getElementById('pbO').textContent=b.toFixed(2);
+  document.getElementById('pdO').textContent=Math.round(d*180/Math.PI)+'°';
+  const sd=Math.sin(d);
+  let kind;
+  if(b<0.005||Math.abs(sd)<0.005) kind='LINEAR';
+  else if(Math.abs(b-1)<0.02&&Math.abs(Math.abs(sd)-1)<0.002) kind='CIRCULAR';
+  else kind='ELLIPTICAL';
+  // rotation sense about +z: Lz = -b sin(delta); right-handed if Lz*dir > 0
+  const Lz=-b*sd; let hand='';
+  if(kind!=='LINEAR') hand=(Lz*dir>0)?'right-handed (R)':'left-handed (L)';
+  const rot= kind==='LINEAR'?'no rotation':(Lz>0?'counter-clockwise on screen':'clockwise on screen');
+  const jy=(Math.abs(d)<1e-9)?b.toFixed(2):`${b.toFixed(2)}·e<sup>j${Math.round(d*180/Math.PI)}°</sup>`;
+  document.getElementById('polOut').innerHTML=`Jones vector [1, ${jy}]<br><b style="color:#ffb347">${kind}${hand?' · '+hand:''}</b><br><span style="color:#8b97a7">tip turns ${rot}; wave travels ${dir>0?'+z (towards you)':'−z (away from you)'}</span>`;
+}
+function drawPol(){
+  const {b,d}=polState(); const s=document.getElementById('polSvg'); while(s.firstChild)s.removeChild(s.firstChild);
+  const cx=150,cy=150,R=95, sc=R/Math.max(1,b);
+  s.appendChild(el('line',{x1:20,y1:cy,x2:280,y2:cy,stroke:'#2a3240'}));s.appendChild(el('line',{x1:cx,y1:280,x2:cx,y2:20,stroke:'#2a3240'}));
+  s.appendChild(el('text',{x:270,y:cy-6,fill:'#8b97a7','font-size':12,'font-family':'monospace'},'x'));
+  s.appendChild(el('text',{x:cx+6,y:30,fill:'#8b97a7','font-size':12,'font-family':'monospace'},'y'));
+  s.appendChild(el('circle',{cx,cy,r:6,fill:'none',stroke:'#8b97a7'}));s.appendChild(el('circle',{cx,cy,r:2,fill:'#8b97a7'}));
+  let p='';for(let i=0;i<=200;i++){const w=i/200*2*Math.PI;p+=(i?'L':'M')+(cx+Math.cos(w)*sc).toFixed(1)+','+(cy-b*Math.cos(w+d)*sc).toFixed(1)+' ';}
+  s.appendChild(el('path',{d:p,fill:'none',stroke:'#7aa2f7','stroke-width':1.5,'stroke-dasharray':'4 3'}));
+  const ex=Math.cos(t0), ey=b*Math.cos(t0+d);
+  s.appendChild(el('line',{x1:cx,y1:cy,x2:cx+ex*sc,y2:cy,stroke:'#ff5c7c','stroke-width':1.6,'stroke-dasharray':'3 3'}));
+  s.appendChild(el('line',{x1:cx,y1:cy,x2:cx,y2:cy-ey*sc,stroke:'#4fd1c5','stroke-width':1.6,'stroke-dasharray':'3 3'}));
+  s.appendChild(el('line',{x1:cx,y1:cy,x2:cx+ex*sc,y2:cy-ey*sc,stroke:'#ffb347','stroke-width':3.2,'stroke-linecap':'round'}));
+  s.appendChild(el('circle',{cx:cx+ex*sc,cy:cy-ey*sc,r:5,fill:'#ffb347'}));
+}
+['pb','pd','pk'].forEach(i=>document.getElementById(i).addEventListener('input',()=>{polText();drawPol();}));
+polText();drawPol();
+(function anim(){t0+=0.03;drawPol();requestAnimationFrame(anim);})();
+</script>
+</body>
+</html>

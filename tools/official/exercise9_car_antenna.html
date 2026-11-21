@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Field Theory &mdash; Exercise 9 Interactive</title>
+@@CSS@@
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <p class="kicker">Field Theory &middot; Exercise 9 &middot; Radiation efficiency of a short antenna</p>
+    <h1>A car antenna: <em>how much power really radiates?</em></h1>
+    <p class="lede">A 1.575 m steel antenna is fed at 1 MHz and at 20 MHz. Model it as a short dipole, compute its radiation resistance and its loss resistance (skin effect in steel), and the radiation efficiency &epsilon;<sub>rad</sub> = R<sub>rad</sub>/(R<sub>rad</sub> + R<sub>L</sub>). Every formula is on the Winter 25/26 exam sheet.</p>
+  </header>
+
+  <nav class="tabs">
+    <button data-tab="q" class="active">Question</button>
+    <button data-tab="model">Model &amp; formulas</button>
+    <button data-tab="a">a &middot; 1 MHz</button>
+    <button data-tab="b">b &middot; 20 MHz</button>
+    <button data-tab="sweep">Efficiency vs frequency</button>
+    <button data-tab="twist">&#8635; Twisted questions</button>
+    <button data-tab="sum">&check; Summary</button>
+  </nav>
+
+  <section class="panel show" id="tab-q">
+    <div class="grid">
+      <div class="card">
+        <h2>The original question (Exercise 9)</h2>
+        <p>A fender-mounted car antenna has a length of <b>1.575 m</b> and a diameter of <b>0.159 cm</b>. Calculate the radiation efficiency at frequency <b>a) 1 MHz</b> and <b>b) 20 MHz</b>. Assume a <b>short dipole</b> model for the antenna.</p>
+        <p class="muted">Hint: the conductivity of steel is &sigma; = 2&times;10<sup>6</sup> S/m.</p>
+        <div class="note">Given: l = 1.575 m, wire radius a = d/2 = 0.0795 cm = 7.95&middot;10<sup>&minus;4</sup> m, &sigma; = 2&middot;10<sup>6</sup> S/m, &mu; = &mu;<sub>0</sub>.</div>
+      </div>
+      <div class="card">
+        <h3>Why the efficiency is the whole story</h3>
+        <p>A short antenna has a tiny radiation resistance. The same current that radiates also heats the wire. Whatever fraction does not go into R<sub>rad</sub> is lost in R<sub>L</sub>:</p>
+        <div class="eqline res">&epsilon;<sub>rad</sub> = P<sub>rad</sub>/(P<sub>rad</sub> + P<sub>loss</sub>) = R<sub>rad</sub>/(R<sub>rad</sub> + R<sub>L</sub>)</div>
+        <p class="muted">At AM broadcast frequencies (1 MHz) a car antenna is electrically tiny (l/&lambda; &asymp; 0.005) &mdash; expect a very low efficiency. At 20 MHz it is about &lambda;/10.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel" id="tab-model">
+    <div class="grid">
+      <div class="card">
+        <h2>Model &amp; formulas (exam sheet)</h2>
+        <div class="steps">
+          <div class="step"><h4>Short dipole: triangular current distribution</h4><div class="eqline">R<sub>rad,s</sub> = 20&pi;&sup2;(l/&lambda;)&sup2;</div><p class="muted" style="font-size:13.5px">(one quarter of the ideal-dipole value 80&pi;&sup2;(&Delta;l/&lambda;)&sup2;, because the average current is half the feed current).</p></div>
+          <div class="step"><h4>Surface resistance of the conductor (skin effect)</h4><div class="eqline">R<sub>s</sub> = &radic;(&omega;&mu;<sub>0</sub>/(2&sigma;)) = 1/(&sigma;&delta;)</div></div>
+          <div class="step"><h4>Loss resistance</h4><div class="eqline">ideal dipole (uniform current): R<sub>L,i</sub> = (l/(2&pi;a))&middot;R<sub>s</sub> &nbsp;&nbsp; short dipole (triangular current): R<sub>L,s</sub> = R<sub>L,i</sub>/3</div></div>
+          <div class="step"><h4>Efficiency</h4><div class="eqline">&epsilon;<sub>rad</sub> = R<sub>rad,s</sub>/(R<sub>rad,s</sub> + R<sub>L,s</sub>)</div></div>
+        </div>
+        <div class="warn"><b>Why 1/3 for R<sub>L,s</sub>:</b> the loss power is &frac12;R&prime;&int;|I(z)|&sup2;dz. For a triangular current &int;(1 &minus; 2|z|/l)&sup2;dz = l/3, compared with l for a uniform current.</div>
+      </div>
+      <div class="card">
+        <h3>Current distribution of the short dipole</h3>
+        <svg id="curSvg" viewBox="0 0 440 260"></svg>
+        <p class="muted" style="font-size:13px">Triangular current: maximum at the feed, zero at the ends. Radiated power &prop; (average current)&sup2;, loss &prop; &int;I&sup2;.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel" id="tab-a">
+    <div class="grid">
+      <div class="card">
+        <h2>Part (a) &mdash; f = 1 MHz</h2>
+        <div class="steps">
+          <div class="step"><h4>Wavelength and electrical length</h4><div class="eqline">&lambda; = c/f = 3&middot;10<sup>8</sup>/10<sup>6</sup> = 300 m &nbsp;&nbsp; l/&lambda; = 1.575/300 = 5.25&middot;10<sup>&minus;3</sup> &laquo; 0.1 &check; short dipole</div></div>
+          <div class="step"><h4>Radiation resistance</h4><div class="eqline">R<sub>rad,s</sub> = 20&pi;&sup2;(5.25&middot;10<sup>&minus;3</sup>)&sup2; = 197.4&middot;2.756&middot;10<sup>&minus;5</sup> = 5.44&middot;10<sup>&minus;3</sup> &Omega;</div></div>
+          <div class="step"><h4>Surface resistance</h4><div class="eqline">R<sub>s</sub> = &radic;(2&pi;&middot;10<sup>6</sup>&middot;4&pi;&middot;10<sup>&minus;7</sup>/(2&middot;2&middot;10<sup>6</sup>)) = &radic;(1.974&middot;10<sup>&minus;6</sup>) = 1.405&middot;10<sup>&minus;3</sup> &Omega;</div></div>
+          <div class="step"><h4>Loss resistance</h4><div class="eqline">R<sub>L,i</sub> = (1.575/(2&pi;&middot;7.95&middot;10<sup>&minus;4</sup>))&middot;1.405&middot;10<sup>&minus;3</sup> = 315.3&middot;1.405&middot;10<sup>&minus;3</sup> = 0.443 &Omega; &nbsp;&nbsp; R<sub>L,s</sub> = 0.443/3 = 0.148 &Omega;</div></div>
+          <div class="step"><h4>Efficiency</h4><div class="eqline res">&epsilon;<sub>rad</sub> = 5.44&middot;10<sup>&minus;3</sup>/(5.44&middot;10<sup>&minus;3</sup> + 0.148) = <b>0.0355 = 3.6 %</b> &nbsp;(&minus;14.5 dB)</div></div>
+        </div>
+        <div class="note">Only 3.6 % of the input power is radiated &mdash; 96 % heats the antenna. For reception this matters less (the receiver noise is dominated by atmospheric noise at 1 MHz), which is why such short AM antennas still work.</div>
+      </div>
+      <div class="card">
+        <h3>Where does the power go? (1 MHz)</h3>
+        <svg id="pieA" viewBox="0 0 440 240"></svg>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel" id="tab-b">
+    <div class="grid">
+      <div class="card">
+        <h2>Part (b) &mdash; f = 20 MHz</h2>
+        <div class="steps">
+          <div class="step"><h4>Wavelength and electrical length</h4><div class="eqline">&lambda; = 3&middot;10<sup>8</sup>/2&middot;10<sup>7</sup> = 15 m &nbsp;&nbsp; l/&lambda; = 1.575/15 = 0.105 &asymp; 0.1 (border of the short-dipole range)</div></div>
+          <div class="step"><h4>Radiation resistance (&times;400 since R<sub>rad</sub> &prop; f&sup2;)</h4><div class="eqline">R<sub>rad,s</sub> = 20&pi;&sup2;(0.105)&sup2; = 197.4&middot;0.011025 = 2.176 &Omega;</div></div>
+          <div class="step"><h4>Loss resistance (&times;&radic;20 since R<sub>s</sub> &prop; &radic;f)</h4><div class="eqline">R<sub>s</sub> = 1.405&middot;10<sup>&minus;3</sup>&middot;&radic;20 = 6.283&middot;10<sup>&minus;3</sup> &Omega; &nbsp;&nbsp; R<sub>L,i</sub> = 315.3&middot;6.283&middot;10<sup>&minus;3</sup> = 1.981 &Omega; &nbsp;&nbsp; R<sub>L,s</sub> = 0.660 &Omega;</div></div>
+          <div class="step"><h4>Efficiency</h4><div class="eqline res">&epsilon;<sub>rad</sub> = 2.176/(2.176 + 0.660) = <b>0.767 = 76.7 %</b> &nbsp;(&minus;1.15 dB)</div></div>
+        </div>
+        <div class="note">Going from 1 to 20 MHz: R<sub>rad</sub> grows by 20&sup2; = 400, R<sub>L</sub> only by &radic;20 = 4.47 &rArr; the efficiency jumps from 3.6 % to 76.7 %.</div>
+        <div class="warn">If the loss resistance of the uniform-current (ideal) dipole is used instead (R<sub>L</sub> = R<sub>L,i</sub>), the results are 1.2 % and 52.4 %. Use the short-dipole value R<sub>L,s</sub> = R<sub>L,i</sub>/3 as the exercise asks for the short-dipole model.</div>
+      </div>
+      <div class="card">
+        <h3>Where does the power go? (20 MHz)</h3>
+        <svg id="pieB" viewBox="0 0 440 240"></svg>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel" id="tab-sweep">
+    <div class="grid">
+      <div class="card">
+        <h2>Efficiency vs frequency</h2>
+        <p>R<sub>rad</sub> &prop; f&sup2; and R<sub>L</sub> &prop; &radic;f &rArr; the efficiency rises steeply with frequency until R<sub>rad</sub> dominates. Change the length, the wire diameter and the material.</p>
+        <svg id="swSvg" viewBox="0 0 440 280"></svg>
+        <div class="legend"><span><i class="dot" style="background:var(--acc)"></i> &epsilon;<sub>rad</sub></span><span><i class="dot" style="background:var(--e)"></i> R<sub>rad</sub></span><span><i class="dot" style="background:var(--h)"></i> R<sub>L,s</sub></span></div>
+      </div>
+      <div class="card">
+        <div class="controls">
+          <div class="ctrl"><label><span>frequency f</span> <b id="fO">1.00 MHz</b></label><input type="range" id="fR" min="-0.3" max="1.78" step="0.01" value="0"></div>
+          <div class="ctrl"><label><span>length l</span> <b id="lO">1.575 m</b></label><input type="range" id="lR" min="0.3" max="3" step="0.005" value="1.575"></div>
+          <div class="ctrl"><label><span>wire diameter</span> <b id="dO">0.159 cm</b></label><input type="range" id="dR" min="0.05" max="1" step="0.001" value="0.159"></div>
+          <div class="ctrl"><label><span>conductivity &sigma;</span> <b id="sO">2.0e6 S/m (steel)</b></label><input type="range" id="sR" min="5.5" max="7.8" step="0.01" value="6.301"></div>
+        </div>
+        <div class="readout" id="swOut"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel" id="tab-twist">
+    <div class="card" style="margin-bottom:18px"><h2>Twisted questions &mdash; how the professor can re-pose Exercise 9</h2><p>Knobs: frequency, material, wire thickness, antenna length, ideal vs short dipole, and follow-ups like gain and radiated power.</p></div>
+    <div class="twists" id="twistGrid"></div>
+  </section>
+
+  <section class="panel" id="tab-sum">
+    <div class="card"><h2>Summary</h2>
+      <div class="tw"><table class="t">
+        <tr><th>quantity</th><th>1 MHz</th><th>20 MHz</th></tr>
+        <tr><td>&lambda;, l/&lambda;</td><td class="m">300 m, 0.00525</td><td class="m">15 m, 0.105</td></tr>
+        <tr><td>R<sub>rad,s</sub> = 20&pi;&sup2;(l/&lambda;)&sup2;</td><td class="m">5.44 m&Omega;</td><td class="m">2.18 &Omega;</td></tr>
+        <tr><td>R<sub>s</sub> = &radic;(&omega;&mu;/2&sigma;)</td><td class="m">1.41 m&Omega;</td><td class="m">6.28 m&Omega;</td></tr>
+        <tr><td>R<sub>L,s</sub> = (1/3)(l/2&pi;a)R<sub>s</sub></td><td class="m">0.148 &Omega;</td><td class="m">0.660 &Omega;</td></tr>
+        <tr><td>&epsilon;<sub>rad</sub></td><td class="m"><b>3.6 %</b></td><td class="m"><b>76.7 %</b></td></tr>
+      </table></div>
+    </div>
+  </section>
+
+  <footer>Exercise 9 as given on the professor&rsquo;s sheet &middot; formulas: R<sub>rad,s</sub>, R<sub>L,i</sub>, R<sub>L,s</sub> = R<sub>L,i</sub>/3, &epsilon;<sub>rad</sub> from the Winter 25/26 exam sheet &middot; the double-dipole guide that used to carry this number is kept as an extra topic guide.</footer>
+</div>
+<script>
+@@JS@@
+const C={e:'#5b8cff',h:'#ff5c5c',acc:'#5fd0bd',muted:'#8b97a7',line:'#2a3240',gold:'#ffb347'};
+const mu0=4e-7*Math.PI;
+function calc(f,l,d,s){const lam=3e8/f,a=d/2,Rr=20*Math.PI**2*(l/lam)**2,Rs=Math.sqrt(2*Math.PI*f*mu0/(2*s)),RLs=l/(2*Math.PI*a)*Rs/3;return {lam,Rr,Rs,RLs,eff:Rr/(Rr+RLs)};}
+(function(){const s=document.getElementById('curSvg');const X0=60,X1=400,Y=170;
+  s.appendChild(el('line',{x1:X0,y1:Y,x2:X1,y2:Y,stroke:'#c9d2de','stroke-width':4}));s.appendChild(el('circle',{cx:(X0+X1)/2,cy:Y,r:6,fill:C.gold}));
+  s.appendChild(el('path',{d:`M ${X0} ${Y} L ${(X0+X1)/2} ${Y-110} L ${X1} ${Y}`,fill:'rgba(91,140,255,.18)',stroke:C.e,'stroke-width':2.5}));
+  s.appendChild(el('line',{x1:X0,y1:Y-55,x2:X1,y2:Y-55,stroke:C.acc,'stroke-dasharray':'5 4'}));
+  txt(s,X0,Y+24,'-l/2');txt(s,X1,Y+24,'+l/2',C.muted,12,'end');txt(s,(X0+X1)/2+8,Y-112,'I0 at the feed',C.e);txt(s,X1-4,Y-60,'average = I0/2',C.acc,12,'end');})();
+function pie(id,eff,label){const s=document.getElementById(id);clr(s);const cx=120,cy=120,R=90;
+  const a=eff*2*Math.PI,x=cx+R*Math.sin(a),y=cy-R*Math.cos(a);
+  s.appendChild(el('circle',{cx,cy,r:R,fill:'rgba(255,92,92,.55)'}));
+  s.appendChild(el('path',{d:`M ${cx} ${cy} L ${cx} ${cy-R} A ${R} ${R} 0 ${eff>0.5?1:0} 1 ${x} ${y} Z`,fill:'rgba(95,208,189,.85)'}));
+  txt(s,240,90,'radiated: '+(eff*100).toFixed(1)+' %',C.acc,15);txt(s,240,120,'heat in the wire: '+((1-eff)*100).toFixed(1)+' %','#ff8a8a',15);txt(s,240,160,label,C.muted,12);}
+pie('pieA',calc(1e6,1.575,0.159e-2,2e6).eff,'f = 1 MHz');pie('pieB',calc(20e6,1.575,0.159e-2,2e6).eff,'f = 20 MHz');
+function drawSw(){const f=Math.pow(10,6+ +document.getElementById('fR').value),l=+document.getElementById('lR').value,d=+document.getElementById('dR').value/100,sg=Math.pow(10,+document.getElementById('sR').value);
+  document.getElementById('fO').textContent=(f/1e6).toFixed(2)+' MHz';document.getElementById('lO').textContent=l.toFixed(3)+' m';document.getElementById('dO').textContent=(d*100).toFixed(3)+' cm';document.getElementById('sO').textContent=sg.toExponential(1)+' S/m';
+  const s=document.getElementById('swSvg');clr(s);const X0=46,X1=428,Y0=14,Y1=244,lf0=5.7,lf1=7.8;const xs=lf=>X0+(lf-lf0)/(lf1-lf0)*(X1-X0),ys=v=>Y1-v*(Y1-Y0);
+  for(let v=0;v<=1;v+=0.25){s.appendChild(el('line',{x1:X0,y1:ys(v),x2:X1,y2:ys(v),stroke:C.line,'stroke-width':.6}));txt(s,X0-5,ys(v)+4,(v*100)+'%',C.muted,10,'end');}
+  [[6,'1 MHz'],[7,'10 MHz'],[7.7,'50 MHz']].forEach(([lf,t])=>{s.appendChild(el('line',{x1:xs(lf),y1:Y0,x2:xs(lf),y2:Y1,stroke:C.line,'stroke-width':.6}));txt(s,xs(lf),Y1+16,t,C.muted,10,'middle');});
+  let d1='',d2='',d3='';const rmax=Math.max(calc(Math.pow(10,lf1),l,d,sg).Rr,1);
+  for(let i=0;i<=200;i++){const lf=lf0+(lf1-lf0)*i/200,c=calc(Math.pow(10,lf),l,d,sg);d1+=(i?'L':'M')+xs(lf).toFixed(1)+','+ys(c.eff).toFixed(1)+' ';d2+=(i?'L':'M')+xs(lf).toFixed(1)+','+ys(Math.min(1,c.Rr/rmax)).toFixed(1)+' ';d3+=(i?'L':'M')+xs(lf).toFixed(1)+','+ys(Math.min(1,c.RLs/rmax)).toFixed(1)+' ';}
+  s.appendChild(el('path',{d:d2,fill:'none',stroke:C.e,'stroke-width':1.5,'stroke-dasharray':'5 3'}));s.appendChild(el('path',{d:d3,fill:'none',stroke:C.h,'stroke-width':1.5,'stroke-dasharray':'5 3'}));s.appendChild(el('path',{d:d1,fill:'none',stroke:C.acc,'stroke-width':2.6}));
+  const c=calc(f,l,d,sg),lf=Math.log10(f);s.appendChild(el('line',{x1:xs(lf),y1:Y0,x2:xs(lf),y2:Y1,stroke:C.gold}));s.appendChild(el('circle',{cx:xs(lf),cy:ys(c.eff),r:5,fill:C.acc}));
+  txt(s,X0+4,Y0+10,'R curves normalised to R_rad at 63 MHz',C.muted,10);
+  document.getElementById('swOut').innerHTML=[['l/λ',(l/c.lam).toFixed(4)],['R_rad',c.Rr.toPrecision(3)+' Ω'],['R_L,s',c.RLs.toPrecision(3)+' Ω'],['ε_rad',(c.eff*100).toFixed(1)+' %']].map(([k,v])=>`<div class="stat"><div class="k">${k}</div><div class="v">${v}</div></div>`).join('');}
+['fR','lR','dR','sR'].forEach(i=>document.getElementById(i).addEventListener('input',drawSw));drawSw();
+const twists=[
+ {n:'V1',d:1,k:'frequency',t:'Efficiency at 5 MHz',p:'Same antenna at f = 5 MHz.',eq:'&epsilon; = R<sub>rad</sub>/(R<sub>rad</sub> + R<sub>L,s</sub>)',sol:['l/&lambda; = 0.02625, R<sub>rad</sub> = 0.136 &Omega;','R<sub>L,s</sub> = 0.148&middot;&radic;5 = 0.330 &Omega;','&epsilon; = 29.2 %']},
+ {n:'V2',d:1,k:'material',t:'Copper instead of steel',p:'&sigma; = 5.8&middot;10<sup>7</sup> S/m at 1 MHz.',eq:'R<sub>L</sub> &prop; 1/&radic;&sigma;',sol:['R<sub>L,s</sub> = 0.148&middot;&radic;(2&middot;10<sup>6</sup>/5.8&middot;10<sup>7</sup>) = 0.0274 &Omega;','&epsilon; = 5.44/(5.44 + 27.4) = 16.6 %','still poor: the antenna is simply too short']},
+ {n:'V3',d:2,k:'geometry',t:'Thicker wire: d = 1 cm',p:'Steel, 1 MHz, diameter 1 cm.',eq:'R<sub>L</sub> &prop; 1/a',sol:['R<sub>L,s</sub> = 0.148&middot;(0.159/1) = 0.0235 &Omega;','&epsilon; = 18.8 %','R<sub>rad</sub> unchanged']},
+ {n:'V4',d:2,k:'model',t:'Ideal-dipole model instead',p:'Treat the antenna as an ideal dipole (uniform current) at 1 MHz.',eq:'R<sub>rad,i</sub> = 80&pi;&sup2;(l/&lambda;)&sup2;, R<sub>L,i</sub>',sol:['R<sub>rad,i</sub> = 21.8 m&Omega;, R<sub>L,i</sub> = 0.443 &Omega;','&epsilon; = 4.7 %','both resistances are 4&times; resp. 3&times; larger']},
+ {n:'V5',d:2,k:'gain',t:'Gain at 20 MHz',p:'Gain of the antenna at 20 MHz (short dipole D = 1.5).',eq:'G = &epsilon;<sub>rad</sub>D<sub>0</sub>',sol:['G = 0.767&middot;1.5 = 1.15','G = 0.61 dBi','at 1 MHz: G = 0.053 = &minus;12.7 dBi']},
+ {n:'V6',d:3,k:'power',t:'Radiated power at 1 MHz',p:'The feed current amplitude is I<sub>0</sub> = 1 A at 1 MHz. Radiated and lost power?',eq:'P = &frac12;I<sub>0</sub>&sup2;R',sol:['P<sub>rad</sub> = &frac12;&middot;1&middot;5.44 m&Omega; = 2.7 mW','P<sub>loss</sub> = &frac12;&middot;0.148 = 74 mW','&epsilon; = 3.6 % &check;']},
+];
+const grid=document.getElementById('twistGrid');
+twists.forEach((t,idx)=>{const c=document.createElement('div');c.className='twist';let d='';for(let i=0;i<3;i++)d+='<i class="'+(i<t.d?'f':'')+'"></i>';
+  c.innerHTML='<div class="difficulty">'+d+'</div><div class="num">'+t.n+' &middot; '+t.k+'</div><h4>'+t.t+'</h4><p>'+t.p+'</p><div class="eq">'+t.eq+'</div><button class="solbtn" data-i="'+idx+'">Show solution &#9662;</button><div class="solbox" id="sol'+idx+'">'+t.sol.map(l=>'<div class="solline">'+l+'</div>').join('')+'</div>';grid.appendChild(c);});
+document.querySelectorAll('.solbtn').forEach(b=>b.addEventListener('click',function(){const box=document.getElementById('sol'+this.dataset.i);const o=box.classList.toggle('open');this.innerHTML=o?'Hide solution &#9652;':'Show solution &#9662;';}));
+</script>
+</body>
+</html>

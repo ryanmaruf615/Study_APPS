@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Field Theory &mdash; New Exercise 2: Maxwell’s Equations</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,800&family=Spline+Sans+Mono:wght@400;500;600&family=Spline+Sans:wght@400;500;600;700&display=swap');
+  :root{--bg:#0d1117;--panel:#161b22;--panel-2:#1c2330;--ink:#e8edf4;--muted:#8b97a7;--line:#2a3240;
+    --e:#5b8cff;--h:#ff5c5c;--acc:#5fd0bd;--gold:#ffb347;--eq:#7aa2f7;--inc:#5b8cff;--ref:#ff8a5c;--tra:#5fd0bd}
+  *{box-sizing:border-box}
+  body{margin:0;background:radial-gradient(1200px 600px at 80% -10%, #1a2433 0%, transparent 60%), var(--bg);color:var(--ink);font-family:'Spline Sans',system-ui,sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1180px;margin:0 auto;padding:34px 22px 80px}
+  header.hero{border-bottom:1px solid var(--line);padding-bottom:24px;margin-bottom:8px}
+  .kicker{font-family:'Spline Sans Mono',monospace;font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--acc);margin:0 0 10px}
+  h1{font-family:'Fraunces',serif;font-weight:800;font-size:clamp(30px,5vw,52px);line-height:1.02;margin:0 0 12px;letter-spacing:-.01em}
+  h1 em{font-style:italic;color:var(--acc)}
+  .lede{color:var(--muted);max-width:800px;font-size:16.5px;margin:0}
+  nav.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:30px 0 22px}
+  nav.tabs button{font-family:'Spline Sans Mono',monospace;font-size:13px;background:var(--panel);color:var(--muted);border:1px solid var(--line);padding:10px 16px;border-radius:10px;cursor:pointer;transition:.18s;letter-spacing:.02em}
+  nav.tabs button:hover{color:var(--ink);border-color:#3a4658}
+  nav.tabs button.active{background:linear-gradient(180deg,#243042,#1a2230);color:var(--ink);border-color:var(--acc);box-shadow:0 0 0 1px var(--acc) inset,0 6px 18px -10px var(--acc)}
+  .panel{display:none;animation:fade .35s ease}.panel.show{display:block}
+  @keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  .grid{display:grid;grid-template-columns:1.05fr .95fr;gap:22px;align-items:start}
+  @media(max-width:880px){.grid{grid-template-columns:1fr}}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px 22px}
+  .stack>.card+.card{margin-top:22px}
+  .card h2{font-family:'Fraunces',serif;font-weight:600;font-size:22px;margin:0 0 4px}
+  .card h3{font-size:15px;margin:18px 0 8px;color:var(--acc);font-family:'Spline Sans Mono',monospace;letter-spacing:.03em;text-transform:uppercase;font-weight:500}
+  .card p,.card li{color:#cdd6e2;font-size:15px}
+  .card p{margin:8px 0}
+  .muted{color:var(--muted)}
+  svg{display:block;width:100%;height:auto;border-radius:12px;background:#0a0e14;border:1px solid var(--line)}
+  .controls{display:flex;flex-direction:column;gap:14px;margin-top:14px}
+  .ctrl label{display:flex;justify-content:space-between;font-size:13.5px;font-family:'Spline Sans Mono',monospace;color:var(--muted);margin-bottom:6px}
+  .ctrl label b{color:var(--ink);font-weight:600}
+  input[type=range]{width:100%;-webkit-appearance:none;height:5px;border-radius:5px;background:var(--line);outline:none}
+  input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;background:var(--acc);cursor:pointer;border:3px solid #0d1117;box-shadow:0 0 0 1px var(--acc)}
+  input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:var(--acc);cursor:pointer;border:3px solid #0d1117}
+  .readout{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+  .stat{background:var(--panel-2);border:1px solid var(--line);border-radius:10px;padding:11px 13px}
+  .stat .k{font-size:11.5px;color:var(--muted);font-family:'Spline Sans Mono',monospace}
+  .stat .v{font-size:18px;font-family:'Spline Sans Mono',monospace;margin-top:3px;font-weight:600}
+  .eqline{font-family:'Spline Sans Mono',monospace;background:#10151d;border:1px solid var(--line);border-left:3px solid var(--eq);border-radius:8px;padding:11px 14px;margin:10px 0;font-size:14.2px;color:#dbe5f0;overflow-x:auto;line-height:1.75}
+  .eqline .c{color:var(--muted)}
+  .eqline.res{border-left-color:var(--acc);background:#0f1b1b}
+  .steps{counter-reset:s}
+  .step{counter-increment:s;position:relative;padding-left:34px;margin:16px 0}
+  .step::before{content:counter(s);position:absolute;left:0;top:1px;width:24px;height:24px;border-radius:50%;background:var(--acc);color:#0d1117;font-weight:700;font-size:13px;display:grid;place-items:center;font-family:'Spline Sans Mono',monospace}
+  .step h4{margin:0 0 4px;font-size:15px}
+  .note{background:#16201a;border:1px solid #2a4030;border-left:3px solid var(--acc);border-radius:8px;padding:11px 14px;font-size:13.8px;color:#bfe3da;margin:14px 0}
+  .warn{background:#221b10;border:1px solid #4a3a1c;border-left:3px solid var(--gold);border-radius:8px;padding:11px 14px;font-size:13.8px;color:#f1dcb3;margin:14px 0}
+  .fix{background:#2a1418;border:1px solid #5a2a33;border-left:3px solid #ff5c7c;border-radius:8px;padding:11px 14px;font-size:13.8px;color:#ffd3db;margin:14px 0}
+  .legend{display:flex;gap:16px;flex-wrap:wrap;margin:12px 0 4px;font-size:13px;font-family:'Spline Sans Mono',monospace}
+  .legend span{display:flex;align-items:center;gap:7px;color:var(--muted)}
+  .dot{width:11px;height:11px;border-radius:3px;display:inline-block}
+  table.t{width:100%;border-collapse:collapse;font-size:14px;margin:10px 0}
+  table.t th,table.t td{border-bottom:1px solid var(--line);padding:8px 9px;text-align:left;vertical-align:top}
+  table.t th{font-family:'Spline Sans Mono',monospace;font-size:11.5px;letter-spacing:.06em;color:var(--muted);font-weight:500}
+  table.t td.m{font-family:'Spline Sans Mono',monospace;color:#dbe5f0}
+  .tw{overflow-x:auto}
+  .twists{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;margin-top:6px}
+  .twist{background:linear-gradient(180deg,var(--panel),#13181f);border:1px solid var(--line);border-radius:14px;padding:18px 19px;transition:.2s;position:relative;overflow:hidden}
+  .twist:hover{border-color:#3a4658;transform:translateY(-2px)}
+  .twist .num{font-family:'Spline Sans Mono',monospace;font-size:12px;color:var(--acc);letter-spacing:.1em}
+  .twist h4{font-family:'Fraunces',serif;font-size:18.5px;margin:6px 0 8px;font-weight:600;line-height:1.2}
+  .twist p{font-size:13.8px;color:#bcc7d4;margin:7px 0}
+  .twist .eq{font-family:'Spline Sans Mono',monospace;font-size:12.6px;color:var(--eq);background:#10151d;border-radius:7px;padding:8px 10px;margin-top:10px;border:1px solid var(--line);white-space:normal;word-break:break-word}
+  .twist .from{font-size:11.5px;color:var(--muted);margin-top:9px;font-family:'Spline Sans Mono',monospace}
+  .solbtn{margin-top:11px;font-family:'Spline Sans Mono',monospace;font-size:12px;background:#13201e;color:var(--acc);border:1px solid #2a4a44;padding:7px 13px;border-radius:8px;cursor:pointer;transition:.15s;width:100%;text-align:left}
+  .solbtn:hover{background:#15282e;border-color:var(--acc)}
+  .solbox{display:none;margin-top:10px;padding:12px 14px;background:#0c1418;border:1px solid #243b36;border-left:3px solid var(--acc);border-radius:8px}
+  .solbox.open{display:block;animation:fade .25s ease}
+  .solline{font-family:'Spline Sans Mono',monospace;font-size:12.8px;color:#cfe4dd;margin:5px 0;line-height:1.45}
+  .difficulty{position:absolute;top:14px;right:14px;display:flex;gap:3px}
+  .difficulty i{width:6px;height:6px;border-radius:50%;background:var(--line)}.difficulty i.f{background:var(--acc)}
+  .vec{display:inline-flex;align-items:center;gap:4px;font-family:'Spline Sans Mono',monospace;vertical-align:middle}
+  .vec .col{display:inline-flex;flex-direction:column;text-align:right;line-height:1.35;border-left:2px solid var(--acc);border-right:2px solid var(--acc);border-radius:6px;padding:2px 8px}
+  footer{margin-top:46px;padding-top:20px;border-top:1px solid var(--line);color:var(--muted);font-size:13px;font-family:'Spline Sans Mono',monospace}
+</style>
+<style>
+  .qbox{border-left:4px solid var(--gold);background:#1d1a12;border-radius:10px;padding:12px 16px;margin:0 0 14px}
+  .qbox h3{margin:0 0 6px!important;color:var(--gold)!important;text-transform:none!important;font-family:'Fraunces',serif!important;font-size:18px!important;letter-spacing:0!important}
+  .qbox p{margin:6px 0;color:#efe3c6}
+  .qbox ul{margin:6px 0;padding-left:20px}
+  .qbox .v{display:inline-block;font:600 11px 'Spline Sans Mono',monospace;color:#1b1503;background:var(--gold);border-radius:5px;padding:2px 6px;margin-right:6px;vertical-align:1px}
+  img.sheetfig{display:block;margin:10px auto 4px;background:#fff;border-radius:10px;border:1px solid var(--line);height:auto}
+  .figcap{text-align:center;font:12px 'Spline Sans Mono',monospace;color:var(--muted);margin:0 0 8px}
+  img.sheetpage{display:block;width:100%;max-width:820px;height:auto;margin:0 auto 14px;background:#fff;border-radius:10px;border:1px solid var(--line)}
+  .slides{font:12px 'Spline Sans Mono',monospace;color:var(--acc);margin:2px 0 0}
+  .slides a{color:var(--acc)}
+  .ans{display:inline-block;font:700 12px 'Spline Sans Mono',monospace;border-radius:6px;padding:2px 8px;margin-right:6px}
+  .ans.ok{background:#15362f;color:#7fe6cf;border:1px solid #2e6b5e}
+  .ans.no{background:#3a1820;color:#ff9fb0;border:1px solid #6b2e3a}
+  table.tf td:first-child{width:72px}
+  .ctlrow{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;margin:10px 0}
+  .ctlrow label{font:13px 'Spline Sans Mono',monospace;color:var(--muted);display:flex;align-items:center;gap:8px}
+  .ctlrow select,.ctlrow input[type=number]{background:var(--panel-2);color:var(--ink);border:1px solid var(--line);border-radius:7px;padding:5px 8px;font:13px 'Spline Sans Mono',monospace}
+  .ctlrow input[type=number]{width:110px}
+  .ctlrow input[type=range]{width:170px}
+  .ctlrow b{color:var(--ink);min-width:70px;display:inline-block}
+  .out{font:13.5px/1.7 'Spline Sans Mono',monospace;background:#10151d;border:1px solid var(--line);border-left:3px solid var(--acc);border-radius:8px;padding:10px 14px;margin:10px 0;color:#dbe5f0;overflow-x:auto}
+  .out b{color:var(--gold)}
+  .nvec,.nhat{position:relative;display:inline-block;line-height:1;padding-top:.34em;margin-top:-.2em}
+  .nvec::after{content:"";position:absolute;top:.02em;left:-.04em;right:-.12em;height:.36em;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 8'%3E%3Cpath d='M1 4H17M13 1L18 4L13 7' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat center/100% 100%;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 8'%3E%3Cpath d='M1 4H17M13 1L18 4L13 7' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat center/100% 100%}
+  .nul{text-decoration:underline;text-underline-offset:.16em}
+  @media print{nav.tabs{display:none}.panel{display:block!important}.solbox{display:block!important}}
+</style>
+
+<!-- NOTATION-CSS:BEGIN -->
+<style>
+.nvec,.nhat{position:relative;display:inline-block;line-height:1;padding-top:.34em;margin-top:-.2em;font-style:inherit}
+.nvec::after,.nhat::after{content:"";position:absolute;top:.02em;background:currentColor;pointer-events:none}
+.nvec::after{left:-.04em;right:-.12em;height:.36em;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 8'%3E%3Cpath d='M1 4H17M13 1L18 4L13 7' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat center/100% 100%;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 8'%3E%3Cpath d='M1 4H17M13 1L18 4L13 7' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat center/100% 100%}
+.nhat::after{left:12%;right:12%;height:.28em;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M1 5L5 1L9 5' fill='none' stroke='black' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat center/100% 100%;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M1 5L5 1L9 5' fill='none' stroke='black' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat center/100% 100%}
+.nul{text-decoration:underline;text-underline-offset:.16em;text-decoration-thickness:.07em}
+</style>
+<!-- NOTATION-CSS:END -->
+</head>
+<body>
+<!-- SLIDE-CHECK:BEGIN -->
+<details open id="slide-check" style="max-width:1100px;margin:14px auto 6px;padding:12px 16px;border:1px solid #2f5f56;border-left:4px solid #5fd0bd;border-radius:12px;background:#0f1f1d;color:#d8efe9;font:14px/1.55 Inter,Segoe UI,system-ui,sans-serif;position:relative;z-index:2"><summary style="cursor:pointer;font-weight:700;color:#5fd0bd">✓ Slide check — the solution on this page uses only the professor’s slides</summary><ul style="margin:8px 0 0;padding-left:20px"><li style="margin:3px 0"><a href="/page/lecture-1#s1-24" target="_top" style="color:#7fd9c8">1.24</a> Gauß (electric) ∯D·dS = ∭ρ dV, div D = ρ, <a href="/page/lecture-1#s1-35" target="_top" style="color:#7fd9c8">1.35</a> charge from the closed surface integral, <a href="/page/lecture-1#s1-36" target="_top" style="color:#7fd9c8">1.36</a> D = Q/(4πr²) e<sub>r</sub></li><li style="margin:3px 0"><a href="/page/lecture-1#s1-26" target="_top" style="color:#7fd9c8">1.26</a> field lines from + to −, <a href="/page/lecture-1#s1-38" target="_top" style="color:#7fd9c8">1.38</a> E-lines start/stop, B-lines closed, <a href="/page/lecture-1#s1-39" target="_top" style="color:#7fd9c8">1.39</a> Gauß (magnetic) div B = 0, <a href="/page/lecture-1#s1-40" target="_top" style="color:#7fd9c8">1.40</a> closed flux lines</li><li style="margin:3px 0"><a href="/page/lecture-1#s1-47" target="_top" style="color:#7fd9c8">1.47</a> Faraday curl E = −∂B/∂t, <a href="/page/lecture-1#s1-48" target="_top" style="color:#7fd9c8">1.48</a> V = −∬∂B/∂t·dS, V = ∮E·ds</li><li style="margin:3px 0"><a href="/page/lecture-1#s1-50" target="_top" style="color:#7fd9c8">1.50</a> Ampère curl H = J + ∂D/∂t, <a href="/page/lecture-1#s1-52" target="_top" style="color:#7fd9c8">1.52</a> J = σE, <a href="/page/lecture-1#s1-53" target="_top" style="color:#7fd9c8">1.53</a> I = ∮H·ds, <a href="/page/lecture-1#s1-54" target="_top" style="color:#7fd9c8">1.54</a> displacement current</li><li style="margin:3px 0"><a href="/page/lecture-1#s1-31" target="_top" style="color:#7fd9c8">1.31</a> D = εE = ε₀εᵣE, <a href="/page/lecture-1#s1-55" target="_top" style="color:#7fd9c8">1.55</a> div/curl with ∇, <a href="/page/lecture-1#s1-57" target="_top" style="color:#7fd9c8">1.57</a> static fields: curl E = 0, <a href="/page/lecture-2#s2-29" target="_top" style="color:#7fd9c8">2.29</a> good conductor σ ≫ ωε / dielectric σ = 0</li></ul></details>
+<!-- SLIDE-CHECK:END -->
+
+<div class="wrap">
+  <header class="hero">
+    <p class="kicker">Field Theory &middot; New exercise sheet #2 &middot; Winter 2026/27</p>
+    <h1>Maxwell’s <em>equations</em></h1>
+    <p class="lede">Six statements checked against the four Maxwell equations, divergence and curl read from field pictures, why div curl and the electrostatic curl vanish, charge conservation, Gauß’s law for a charged hollow sphere and Ampère’s law for conductors and insulators — all with Lecture 1 (and slide 2.29).</p>
+  </header>
+  <nav class="tabs">
+    <button data-tab="sheet" class="active">Sheet</button>
+    <button data-tab="q1">2.1 &middot; true / false</button>
+    <button data-tab="q2">2.2 &middot; div from pictures</button>
+    <button data-tab="q3">2.3 &middot; div curl = 0</button>
+    <button data-tab="q4">2.4 &middot; electrostatic curl</button>
+    <button data-tab="q5">2.5 &middot; swirl picture</button>
+    <button data-tab="q6">2.6 &middot; div &amp; curl</button>
+    <button data-tab="q7">2.7 &middot; charge conservation</button>
+    <button data-tab="q8">2.8 &middot; hollow sphere</button>
+    <button data-tab="q9">2.9 &middot; Ampère</button>
+    <button data-tab="exp">Field explorer</button>
+    <button data-tab="tw">Twists</button>
+    <button data-tab="sum">&check; Summary</button>
+  </nav>
+
+  <section class="panel show" id="tab-sheet"><div class="card">
+    <h2>The exercise sheet</h2>
+    <p class="muted">Exercise #2: Maxwell’s equations (2 pages).</p>
+    <img class="sheetpage" src="/assets/sheets/new/ex2-p1.webp" width="1100" height="1556" loading="lazy" alt="Exercise sheet #2, page 1"><img class="sheetpage" src="/assets/sheets/new/ex2-p2.webp" width="1100" height="1556" loading="lazy" alt="Exercise sheet #2, page 2">
+    <div class="note">Reference — the four equations of slide 1.55 (integral forms: slides 1.21, 1.24, 1.39, 1.47, 1.50):<br>
+      Gauß (electric) div <span class="nvec">D</span> = ρ &nbsp;·&nbsp; Gauß (magnetic) div <span class="nvec">B</span> = 0 &nbsp;·&nbsp; Faraday curl <span class="nvec">E</span> = −∂<span class="nvec">B</span>/∂t &nbsp;·&nbsp; Ampère curl <span class="nvec">H</span> = <span class="nvec">J</span> + ∂<span class="nvec">D</span>/∂t</div>
+  </div></section>
+
+  <section class="panel" id="tab-q1"><div class="card">
+    <div class="qbox"><h3>2.1 &mdash; Are the statements correct or wrong? Which Maxwell equation confirms or falsifies them?</h3></div>
+    <div class="tw"><table class="t tf"><tr><th>verdict</th><th>statement</th><th>Maxwell equation and reasoning</th></tr>
+      <tr><td><span class="ans no">✗ wrong</span></td><td>A static magnetic field can generate a static electric field.</td><td><b>Faraday</b> curl E = −∂B/∂t (slide 1.47). Static B ⇒ ∂B/∂t = 0 ⇒ nothing is induced. For static fields slide 1.57 gives curl E = 0: E and B are decoupled.</td></tr>
+      <tr><td><span class="ans ok">✓ correct</span></td><td>A static electric field can exist without the presence of a magnetic field.</td><td><b>Gauß (electric)</b> div D = ρ (slide 1.24): charges alone create E. In the static case (slide 1.57) no equation links E to H — a capacitor (slide 1.36) has E and no H.</td></tr>
+      <tr><td><span class="ans ok">✓ correct</span></td><td>A steady state current will generate a magnetic field.</td><td><b>Ampère</b> curl H = J (static, slide 1.57); integral form I = ∮H·ds (slide 1.53): a conductor with current I is surrounded by H.</td></tr>
+      <tr><td><span class="ans no">✗ wrong</span></td><td>Inside a region with no electric charge, the electric field is zero.</td><td><b>Gauß (electric)</b>: ρ = 0 only gives div D = 0 — no net flux out of the region, field lines pass <i>through</i> it. Example: between capacitor plates there is no charge but E ≠ 0 (slide 1.36); a plane wave in free space has div E = 0 and E ≠ 0 (slide 2.2).</td></tr>
+      <tr><td><span class="ans no">✗ wrong</span></td><td>A volume with zero net magnetic flux must have zero magnetic field everywhere inside.</td><td><b>Gauß (magnetic)</b> ∯B·dS = 0 holds for <i>every</i> closed surface (slides 1.39, 1.40) — flux lines are closed, as many enter as leave. B inside can be large (e.g. inside a coil).</td></tr>
+      <tr><td><span class="ans no">✗ wrong</span></td><td>A conducting coil will always have a current induced in it whenever it is placed inside a magnetic field.</td><td><b>Faraday</b> V = −∬∂B/∂t·dS (slide 1.48): only a <i>change</i> of the flux through the coil induces a voltage. A coil at rest in a constant B gets no current.</td></tr>
+    </table></div>
+  </div></section>
+
+  <section class="panel" id="tab-q2"><div class="grid">
+    <div class="card">
+      <div class="qbox"><h3>2.2 &mdash; Consider the following electric fields. Which statements are correct?</h3><p>For each picture: div <span class="nvec">E</span> &gt; 0, div <span class="nvec">E</span> &lt; 0 or div <span class="nvec">E</span> = 0?</p></div>
+      <img class="sheetfig" src="/assets/sheets/new/ex2-fields22.webp" width="1100" height="581" style="width:min(100%,550px)" alt="Figure of the exercise sheet"><p class="figcap">sheet figure 2.2 — left, middle, right</p>
+      <div class="steps">
+        <div class="step"><h4>Meaning of div (slides 1.24, 1.26, 1.28)</h4><p>div D = ρ: the divergence is the net flux <i>out of</i> a tiny volume. Field lines start at positive charges and end at negative charges (slide 1.26).</p></div>
+        <div class="step"><h4>Left: all arrows point <b>into</b> the point</h4><div class="eqline res">div E &lt; 0 &nbsp; <span class="c">(a sink — a negative charge, ρ &lt; 0)</span></div></div>
+        <div class="step"><h4>Middle: all arrows point <b>away</b> from the point</h4><div class="eqline res">div E &gt; 0 &nbsp; <span class="c">(a source — a positive charge, ρ &gt; 0)</span></div></div>
+        <div class="step"><h4>Right: parallel arrows of equal length</h4><div class="eqline res">div E = 0 &nbsp; <span class="c">(what flows into any small box also flows out — like between capacitor plates, slide 1.36)</span></div></div>
+      </div>
+    </div>
+    <div class="card"><h3>Draw a box and count</h3><p>Put a small closed surface around the point (Gauß, slide 1.35: Q = ∯D·dS):</p>
+      <ul><li>more lines leaving than entering ⇒ positive enclosed charge ⇒ div &gt; 0</li><li>more entering than leaving ⇒ div &lt; 0</li><li>as many entering as leaving ⇒ div = 0</li></ul>
+      <div class="note">Exam trap: “the arrows are long” does not mean div &gt; 0. Only the <i>change</i> of the field across a small box counts.</div></div>
+  </div></section>
+
+  <section class="panel" id="tab-q3"><div class="card">
+    <div class="qbox"><h3>2.3 &mdash; Explain, using an electric field, why the divergence of the curl is always zero.</h3></div>
+    <div class="steps">
+      <div class="step"><h4>Start from Faraday’s law (slide 1.47 / 1.55)</h4><div class="eqline">curl E = −∂B/∂t</div></div>
+      <div class="step"><h4>Take the divergence of both sides</h4><div class="eqline">div(curl E) = −∂/∂t (div B)</div><p>The order of div and ∂/∂t can be swapped (space and time derivatives are independent).</p></div>
+      <div class="step"><h4>Gauß’s law for magnetism (slide 1.39)</h4><div class="eqline">div B = 0 &nbsp; ⇒ &nbsp; div(curl E) = −∂/∂t (0)</div><div class="eqline res">div(curl E) = 0</div></div>
+      <div class="step"><h4>Mathematically (New Exercise 1.2) and in a picture</h4><p>With Nabla (slide 1.55) the terms of ∇•(∇ × E) cancel in pairs. Picture: the curl of a field (here −∂B/∂t) is a field of closed loops — like the magnetic flux lines of slide 1.40. Closed loops never start or end, so they have no source: their divergence is zero.</p></div>
+    </div>
+  </div></section>
+
+  <section class="panel" id="tab-q4"><div class="card">
+    <div class="qbox"><h3>2.4 &mdash; Explain why the curl of an electrostatic field is zero.</h3></div>
+    <div class="steps">
+      <div class="step"><h4>Faraday’s law (slide 1.47)</h4><div class="eqline">curl E(r,t) = −∂B(r,t)/∂t</div></div>
+      <div class="step"><h4>Electrostatic = nothing changes in time</h4><div class="eqline">∂B/∂t = 0 &nbsp; ⇒ &nbsp; curl E = 0 &nbsp; <span class="c">(slide 1.57: Maxwell’s equations for static fields)</span></div></div>
+      <div class="step"><h4>Integral form (slides 1.47, 1.48)</h4><div class="eqline res">∮E•dl = 0 &nbsp; — the voltage around any closed path is zero</div>
+        <p>A test charge carried once around a loop gets back exactly the energy it had: the field has an electric potential φ<sub>E</sub> (slide 1.18), E = −grad φ<sub>E</sub>, and curl grad ≡ 0 (New Exercise 1.2). Its field lines start on + and end on − charges (slide 1.38) — they never close on themselves.</p></div>
+    </div>
+  </div></section>
+
+  <section class="panel" id="tab-q5"><div class="grid">
+    <div class="card">
+      <div class="qbox"><h3>2.5 &mdash; Does the following picture show an electrostatic field? Justify your answer.</h3></div>
+      <img class="sheetfig" src="/assets/sheets/new/ex2-curl25.webp" width="407" height="436" style="width:min(100%,260px)" alt="Figure of the exercise sheet"><p class="figcap">sheet figure 2.5</p>
+      <div class="steps">
+        <div class="step"><h4>Read the picture</h4><p>The arrows run around the centre in closed circles; nothing starts or ends at the dot.</p></div>
+        <div class="step"><h4>Integral around one circle</h4><div class="eqline">∮E•dl = |E| · 2πr ≠ 0 &nbsp; (E is everywhere parallel to dl)</div></div>
+        <div class="step"><h4>Compare with the electrostatic condition (New 2.4, slide 1.57)</h4><div class="eqline res">curl E ≠ 0 ⇒ <b>not</b> an electrostatic field</div>
+          <p>Electrostatic field lines begin and end on charges (slides 1.26, 1.38). A circulating E needs a changing magnetic flux through the circle (Faraday, slides 1.47/1.48) — it is an <i>induced</i> field.</p></div>
+      </div>
+    </div>
+    <div class="card"><h3>Explorer</h3><p class="muted">The same swirl field — click to measure div and curl.</p><svg id="q5svg"></svg><div class="out" id="q5out"></div></div>
+  </div></section>
+
+  <section class="panel" id="tab-q6"><div class="card">
+    <div class="qbox"><h3>2.6 &mdash; Consider the following electric fields. Which statements are correct?</h3><p>Left (swirl) and right (uniform): div <span class="nvec">E</span> &gt; 0 &nbsp;·&nbsp; curl <span class="nvec">E</span> = 0 &nbsp;·&nbsp; curl <span class="nvec">E</span> ≠ 0</p></div>
+    <img class="sheetfig" src="/assets/sheets/new/ex2-fields26.webp" width="1100" height="777" style="width:min(100%,550px)" alt="Figure of the exercise sheet"><p class="figcap">sheet figure 2.6</p>
+    <div class="tw"><table class="t tf"><tr><th></th><th>left: swirl</th><th>right: uniform</th></tr>
+      <tr><td class="m">div E &gt; 0</td><td><span class="ans no">✗</span> no source: every arrow that enters a small box leaves it again ⇒ div E = 0</td><td><span class="ans no">✗</span> parallel, equal arrows ⇒ div E = 0</td></tr>
+      <tr><td class="m">curl E = 0</td><td><span class="ans no">✗</span> ∮E·dl ≠ 0 around the centre</td><td><span class="ans ok">✓</span> ∮E·dl = 0 for every loop (up and down parts cancel)</td></tr>
+      <tr><td class="m">curl E ≠ 0</td><td><span class="ans ok">✓</span></td><td><span class="ans no">✗</span></td></tr></table></div>
+    <div class="note">Correct: <b>left — curl E ≠ 0</b>; <b>right — curl E = 0</b>. Neither picture has div E &gt; 0. The right one could be an electrostatic field (e.g. inside a plate capacitor, slide 1.36); the left one cannot (New 2.5).</div>
+  </div></section>
+
+  <section class="panel" id="tab-q7"><div class="card">
+    <div class="qbox"><h3>2.7 &mdash; Prove the conservation of charges ∂ρ/∂t + div J = 0 using Maxwell’s equations.</h3></div>
+    <div class="steps">
+      <div class="step"><h4>Ampère’s law (slide 1.50)</h4><div class="eqline">curl H = J + ∂D/∂t</div></div>
+      <div class="step"><h4>Take the divergence of both sides</h4><div class="eqline">div(curl H) = div J + ∂/∂t (div D)</div></div>
+      <div class="step"><h4>Left side: div curl ≡ 0 (New 1.2 / 2.3)</h4><div class="eqline">0 = div J + ∂/∂t (div D)</div></div>
+      <div class="step"><h4>Gauß’s law (slide 1.24): div D = ρ</h4><div class="eqline res">∂ρ/∂t + div J = 0 &nbsp; ∎</div>
+        <p>Meaning: if current flows out of a volume (div J &gt; 0), the charge inside decreases (∂ρ/∂t &lt; 0). Without the displacement current ∂D/∂t (slide 1.54) this would not work — that is why Maxwell added it.</p></div>
+    </div>
+  </div></section>
+
+  <section class="panel" id="tab-q8"><div class="grid">
+    <div class="card">
+      <div class="qbox"><h3>2.8 &mdash; Charged hollow sphere</h3><p>A hollow sphere with radius R carries the total charge Q. Calculate the electric field inside and outside of the sphere using Gauß’s law, if the hollow sphere is surrounded by a LHI material.</p></div>
+      <img class="sheetfig" src="/assets/sheets/new/ex2-sphere28.webp" width="528" height="545" style="width:min(100%,264px)" alt="Figure of the exercise sheet"><p class="figcap">sheet figure 2.8</p>
+    </div>
+    <div class="card">
+      <div class="steps">
+        <div class="step"><h4>Gauß’s law (slides 1.24, 1.35)</h4><div class="eqline">∯<sub>S</sub> D•dS = Q<sub>enclosed</sub></div><p>Choose a spherical surface of radius r around the centre. By symmetry D points radially (<span class="nvec">e</span><sub>r</sub>) and has the same size everywhere on it ⇒ ∯D•dS = D·4πr² (sphere surface, slide 6.17).</p></div>
+        <div class="step"><h4>Inside, r &lt; R</h4><div class="eqline">Q<sub>enclosed</sub> = 0 (all charge sits on the shell) ⇒ D·4πr² = 0</div><div class="eqline res">E = 0, D = 0 for r &lt; R</div></div>
+        <div class="step"><h4>Outside, r &gt; R</h4><div class="eqline">D·4πr² = Q ⇒ D = Q/(4πr²) <span class="nvec">e</span><sub>r</sub> &nbsp; <span class="c">(slide 1.36: single charge)</span></div>
+          <div class="eqline">LHI material: D = εE = ε<sub>0</sub>ε<sub>r</sub>E &nbsp; <span class="c">(slides 1.31, 1.32)</span></div>
+          <div class="eqline res">E = Q/(4π ε<sub>0</sub> ε<sub>r</sub> r²) <span class="nvec">e</span><sub>r</sub> for r &gt; R</div></div>
+        <div class="step"><h4>Check</h4><p>Outside, the shell acts like a point charge Q at the centre (Coulomb, slide 1.25). D does not depend on the material, E is reduced by ε<sub>r</sub> (slide 1.34: “electric field does decrease with increase of the permittivity, D remains constant”). E jumps from 0 to Q/(4πε<sub>0</sub>ε<sub>r</sub>R²) at r = R because of the surface charge.</p></div>
+      </div>
+    </div>
+  </div></section>
+
+  <section class="panel" id="tab-q9"><div class="card">
+    <div class="qbox"><h3>2.9 &mdash; How can the general form of Ampère’s law be simplified i) in case of a good conductor and ii) in case of a non-conductive material?</h3></div>
+    <div class="steps">
+      <div class="step"><h4>General form (slides 1.50, 1.52, 1.54, 2.23)</h4><div class="eqline">curl H = J + ∂D/∂t = σE + ε ∂E/∂t &nbsp; → phasor: curl H = σE + jωεE</div><p>Conduction current σE (free charges, slide 1.52) plus displacement current ∂D/∂t (bound charges, slide 1.54).</p></div>
+      <div class="step"><h4>i) Good conductor: σ ≫ ωε (slide 2.29)</h4><div class="eqline res">curl H ≈ J = σE</div><p>The displacement current is negligible compared with the conduction current.</p></div>
+      <div class="step"><h4>ii) Non-conductive material (dielectric): σ = 0 (slide 2.29 “lossless dielectric”)</h4><div class="eqline res">curl H = ∂D/∂t = ε ∂E/∂t &nbsp; (phasor: jωεE)</div><p>No free charges can move, only the displacement current is left — exactly the free-space Ampère law of slides 1.58 / 2.2 with ε<sub>0</sub> → ε.</p></div>
+    </div>
+  </div></section>
+
+  <section class="panel" id="tab-exp"><div class="grid">
+    <div class="card"><h2>Field explorer — the pictures of 2.2, 2.5, 2.6</h2>
+      <div class="ctlrow"><label>field <select id="e2sel"><option value="sink">2.2 left: sink (−r)</option><option value="src">2.2 middle: source (+r)</option><option value="uni">2.2 / 2.6 right: uniform</option><option value="swirl" selected>2.5 / 2.6 left: swirl</option><option value="mix">source + swirl</option></select></label></div>
+      <p class="muted">Click on the plot to measure div E and (curl E)<sub>z</sub> at that point (numerical derivatives, slide 1.55).</p>
+      <div class="out" id="e2out"></div>
+      <div class="note">Read it like this: div ≠ 0 ⇒ charges (Gauß, slide 1.24) · curl ≠ 0 ⇒ a changing B (Faraday, slide 1.47) — impossible for an electrostatic field.</div></div>
+    <div class="card"><svg id="e2svg"></svg></div>
+  </div></section>
+
+  <section class="panel" id="tab-tw"><div class="card"><h2>Professor twists</h2><div class="twists">
+    <div class="twist"><div class="num">TWIST 1</div><h4>Solid charged sphere</h4><p>The charge Q is now spread evenly through the whole sphere (ρ = const). Find E inside.</p>
+      <button class="solbtn">Show solution ▾</button><div class="solbox"><div class="solline">Q<sub>enc</sub>(r) = Q·r³/R³ (volume ratio, slide 1.35)</div><div class="solline">D·4πr² = Q r³/R³ ⇒ D = Q r/(4πR³)</div><div class="solline">E = Q r/(4π ε R³) — grows linearly, equals the outside value at r = R.</div></div><div class="from">slides 1.24, 1.31, 1.35</div></div>
+    <div class="twist"><div class="num">TWIST 2</div><h4>Numbers for 2.8</h4><p>Q = 1 nC, R = 10 cm, surrounding material ε<sub>r</sub> = 4. E just outside the shell?</p>
+      <button class="solbtn">Show solution ▾</button><div class="solbox"><div class="solline">E = 10⁻⁹/(4π·8.8541·10⁻¹²·4·0.1²) = 224.7 V/m</div><div class="solline">in vacuum it would be 4× larger: 898.8 V/m; inside: 0.</div></div><div class="from">slides 1.32, 1.36</div></div>
+    <div class="twist"><div class="num">TWIST 3</div><h4>Is (x, −y, 0) electrostatic?</h4><p>Check div and curl.</p>
+      <button class="solbtn">Show solution ▾</button><div class="solbox"><div class="solline">div = 1 − 1 = 0, curl<sub>z</sub> = ∂(−y)/∂x − ∂x/∂y = 0</div><div class="solline">curl E = 0 ⇒ can be electrostatic (in a charge-free region, since div = 0).</div></div><div class="from">slides 1.55, 1.57</div></div>
+    <div class="twist"><div class="num">TWIST 4</div><h4>Copper at 1 MHz — which Ampère?</h4><p>σ = 5.8·10⁷ S/m, ε ≈ ε<sub>0</sub>. Decide with slide 2.29.</p>
+      <button class="solbtn">Show solution ▾</button><div class="solbox"><div class="solline">ωε<sub>0</sub> = 2π·10⁶·8.854·10⁻¹² = 5.6·10⁻⁵ S/m</div><div class="solline">σ/(ωε) ≈ 10¹² ≫ 1 ⇒ good conductor ⇒ curl H ≈ σE.</div></div><div class="from">slide 2.29</div></div>
+    <div class="twist"><div class="num">TWIST 5</div><h4>Moving magnet</h4><p>A magnet is pushed into a coil. Current — yes or no? And when it stops?</p>
+      <button class="solbtn">Show solution ▾</button><div class="solbox"><div class="solline">While moving: the flux through the coil changes ⇒ V = −∬∂B/∂t·dS ≠ 0 ⇒ current.</div><div class="solline">At rest: ∂B/∂t = 0 ⇒ no voltage, no current (statement 6 of 2.1).</div></div><div class="from">slides 1.47, 1.48</div></div>
+  </div></div></section>
+
+  <section class="panel" id="tab-sum"><div class="card"><h2>Summary</h2><div class="tw"><table class="t">
+    <tr><th>task</th><th>result</th></tr>
+    <tr><td>2.1</td><td class="m">wrong · correct · correct · wrong · wrong · wrong (Faraday · Gauß el. · Ampère · Gauß el. · Gauß mag. · Faraday)</td></tr>
+    <tr><td>2.2</td><td class="m">left div E &lt; 0 · middle div E &gt; 0 · right div E = 0</td></tr>
+    <tr><td>2.3</td><td class="m">div curl E = −∂(div B)/∂t = 0</td></tr>
+    <tr><td>2.4</td><td class="m">static ⇒ ∂B/∂t = 0 ⇒ curl E = 0, ∮E·dl = 0</td></tr>
+    <tr><td>2.5</td><td class="m">no — closed field lines, curl E ≠ 0</td></tr>
+    <tr><td>2.6</td><td class="m">left: curl E ≠ 0 · right: curl E = 0 · div E &gt; 0 for neither</td></tr>
+    <tr><td>2.7</td><td class="m">div of Ampère + Gauß ⇒ ∂ρ/∂t + div J = 0</td></tr>
+    <tr><td>2.8</td><td class="m">r &lt; R: E = 0 · r &gt; R: E = Q/(4πε<sub>0</sub>ε<sub>r</sub>r²) e<sub>r</sub></td></tr>
+    <tr><td>2.9</td><td class="m">good conductor: curl H ≈ σE · insulator: curl H = ε∂E/∂t</td></tr>
+  </table></div></div></section>
+  <footer>New Exercise #2 (WS 2026/27) · solved with the professor’s slides 1.24–1.26, 1.31–1.36, 1.39–1.40, 1.47–1.58 and 2.23/2.29.</footer>
+</div>
+<script>
+const tabs=document.querySelectorAll('nav.tabs button'),panels=document.querySelectorAll('.panel');
+tabs.forEach(b=>b.addEventListener('click',()=>{tabs.forEach(x=>x.classList.remove('active'));panels.forEach(p=>p.classList.remove('show'));b.classList.add('active');document.getElementById('tab-'+b.dataset.tab).classList.add('show');}));
+const NS='http://www.w3.org/2000/svg';
+function el(t,a,x){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(x!=null)e.textContent=x;return e;}
+function clr(s){while(s.firstChild)s.removeChild(s.firstChild);}
+function arr(s,x1,y1,x2,y2,c,w,op){if(Math.hypot(x2-x1,y2-y1)<1.5)return;s.appendChild(el('line',{x1,y1,x2,y2,stroke:c,'stroke-width':w||2,opacity:op??1,'stroke-linecap':'round'}));const a=Math.atan2(y2-y1,x2-x1),h=7;s.appendChild(el('polygon',{points:`${x2},${y2} ${x2-h*Math.cos(a-.45)},${y2-h*Math.sin(a-.45)} ${x2-h*Math.cos(a+.45)},${y2-h*Math.sin(a+.45)}`,fill:c,opacity:op??1}));}
+function txt(s,x,y,t,c,sz,anc){s.appendChild(el('text',{x,y,fill:c||'#8b97a7','font-size':sz||12,'font-family':'monospace','text-anchor':anc||'start'},t));}
+
+// ---- shared helpers of the "New Exercises" pages
+// twist cards: "Show solution" toggles the solution box below the button
+document.querySelectorAll('.solbtn').forEach((b) => b.addEventListener('click', () => {
+  const box = b.nextElementSibling; const on = box.classList.toggle('open');
+  b.textContent = on ? 'Hide solution ▴' : 'Show solution ▾';
+}));
+// open a tab from the URL hash (#tab-q2) — used by the links of the Study Coach and the summary
+(function () { const h = location.hash.replace('#', ''); const b = h && document.querySelector(`nav.tabs button[data-tab="${h.replace(/^tab-/, '')}"]`); if (b) b.click(); })();
+document.querySelectorAll('[data-goto]').forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); const b = document.querySelector(`nav.tabs button[data-tab="${a.dataset.goto}"]`); if (b) { b.click(); scrollTo({ top: 0, behavior: 'smooth' }); } }));
+// every "slide 2.15" / "slides 3.17, 3.19" in the solution text becomes a link to that slide on its lecture page
+document.querySelectorAll('.step h4, .step p, .slides, .note, .warn, .eqline .c, td, .solline, .twist .from').forEach((n) => {
+  if (n.querySelector('a')) return;
+  n.innerHTML = n.innerHTML.replace(/(slides?\s+)((?:[1-8]\.\d{1,2}(?:\s*(?:,|\/|–|and|&amp;)\s*)?)+)/gi, (m, pre, list) =>
+    pre + list.replace(/([1-8])\.(\d{1,2})/g, (k, d, s) => `<a href="/page/lecture-${d}#s${d}-${s}" target="_top" style="color:inherit;text-decoration:underline dotted">${d}.${s}</a>`));
+});
+const fmtN =(v, d = 3) => { if (!isFinite(v)) return '∞'; const a = Math.abs(v); if (a !== 0 && (a < 1e-3 || a >= 1e6)) { const e = Math.floor(Math.log10(a)); return (v / 10 ** e).toFixed(d - 1) + '·10' + String(e).replace('-', '⁻').replace(/\d/g, (c) => '⁰¹²³⁴⁵⁶⁷⁸⁹'[c]); } return (+v.toPrecision(d + 1)).toString(); };
+const MU0 = 1.2566e-6, EPS0 = 8.8541e-12, C0 = 1 / Math.sqrt(MU0 * EPS0), Z0 = Math.sqrt(MU0 / EPS0);   // slides 1.32, 1.43, 2.15, 2.16
+
+// 2-D vector-field plotter: arrows of F(x, y) on a grid, plus div F and (curl F)_z at a clicked point (central differences)
+function fieldPlot(svg, F, opt = {}) {
+  clr(svg);
+  const W = 420, H = 420, R = opt.range || 2, N = opt.n || 11, s = (W - 40) / (2 * R);
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  const X = (x) => W / 2 + x * s, Y = (y) => H / 2 - y * s;
+  svg.appendChild(el('line', { x1: 10, y1: H / 2, x2: W - 10, y2: H / 2, stroke: '#2a3240' }));
+  svg.appendChild(el('line', { x1: W / 2, y1: 10, x2: W / 2, y2: H - 10, stroke: '#2a3240' }));
+  txt(svg, W - 18, H / 2 - 6, 'x'); txt(svg, W / 2 + 6, 16, 'y');
+  let mx = 1e-12; const pts = [];
+  for (let i = 0; i < N; i++) for (let j = 0; j < N; j++) {
+    const x = -R + (2 * R * (i + 0.5)) / N, y = -R + (2 * R * (j + 0.5)) / N, [fx, fy] = F(x, y);
+    const m = Math.hypot(fx, fy); mx = Math.max(mx, m); pts.push([x, y, fx, fy, m]);
+  }
+  const L = (2 * R / N) * s * 0.85;
+  pts.forEach(([x, y, fx, fy, m]) => { if (m < 1e-9) { svg.appendChild(el('circle', { cx: X(x), cy: Y(y), r: 1.5, fill: '#55606f' })); return; }
+    const l = L * (opt.norm ? 1 : m / mx); arr(svg, X(x) - (fx / m) * l / 2, Y(y) + (fy / m) * l / 2, X(x) + (fx / m) * l / 2, Y(y) - (fy / m) * l / 2, opt.color || '#5b8cff', 1.6); });
+  const mark = el('circle', { r: 6, fill: 'none', stroke: '#ffb347', 'stroke-width': 2, cx: -50, cy: -50 }); svg.appendChild(mark);
+  const probe = (x, y) => {
+    const h = 1e-4, d = (g, dx, dy) => (g(x + dx, y + dy) - g(x - dx, y - dy)) / (2 * h);
+    const fx = (a, b) => F(a, b)[0], fy = (a, b) => F(a, b)[1];
+    const div = d(fx, h, 0) + d(fy, 0, h), curl = d(fy, h, 0) - d(fx, 0, h);
+    mark.setAttribute('cx', X(x)); mark.setAttribute('cy', Y(y));
+    if (opt.onProbe) opt.onProbe({ x, y, F: F(x, y), div, curl });
+  };
+  svg.onclick = (e) => { const r = svg.getBoundingClientRect(); probe(((e.clientX - r.left) * W / r.width - W / 2) / s, -((e.clientY - r.top) * H / r.height - H / 2) / s); };
+  probe(opt.px ?? 0.6, opt.py ?? 0.4);
+}
+
+(function(){
+  const $=(i)=>document.getElementById(i);
+  const FIELDS={sink:(x,y)=>[-x,-y],src:(x,y)=>[x,y],uni:(x,y)=>[0,1],swirl:(x,y)=>{const r=Math.hypot(x,y)||1e-9;return[-y/r,x/r];},mix:(x,y)=>[x-y,y+x]};
+  const show=(out)=>({x,y,div,curl})=>{out.innerHTML=`point (${x.toFixed(2)}, ${y.toFixed(2)})<br>div E = <b>${fmtN(div)}</b> ${Math.abs(div)<1e-6?'(no source)':div>0?'(source, ρ &gt; 0)':'(sink, ρ &lt; 0)'}<br>(curl E)<sub>z</sub> = <b>${fmtN(curl)}</b> ${Math.abs(curl)<1e-6?'⇒ could be electrostatic':'⇒ not electrostatic'}`;};
+  function d2(){fieldPlot($('e2svg'),FIELDS[$('e2sel').value],{onProbe:show($('e2out')),norm:$('e2sel').value!=='mix'&&$('e2sel').value!=='sink'&&$('e2sel').value!=='src'});}
+  $('e2sel').addEventListener('input',d2); d2();
+  fieldPlot($('q5svg'),FIELDS.swirl,{onProbe:show($('q5out')),norm:true,px:0.8,py:0});
+})();
+</script>
+</body>
+</html>

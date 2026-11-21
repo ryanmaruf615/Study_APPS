@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+body{margin:0;padding:16px;font-family:Arial,sans-serif;background:#fff;color:#1a1a1a;max-width:680px}
+h2{font-size:17px;font-weight:600;margin:0 0 4px}
+p.sub{font-size:13px;color:#666;margin:0 0 14px}
+.rule-box{background:#f5f4f0;border-radius:10px;padding:14px;margin-bottom:14px}
+.rule-box h3{font-size:14px;font-weight:600;margin:0 0 8px}
+.steps{display:flex;gap:10px;flex-wrap:wrap}
+.step{flex:1;min-width:130px;background:#fff;border-radius:8px;padding:10px;border:1px solid rgba(0,0,0,0.1)}
+.step .num{font-size:20px;font-weight:600;color:#0F6E56;margin-bottom:4px}
+.step p{font-size:12px;color:#555;margin:0;line-height:1.5}
+.formula{font-size:13px;background:#fff;border-radius:6px;padding:8px 12px;margin:8px 0;font-family:monospace;border:1px solid rgba(0,0,0,0.08)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.card{border-radius:10px;padding:12px;border:1.5px solid}
+.card.right{border-color:#0F6E56;background:rgba(29,158,117,0.06)}
+.card.left{border-color:#A32D2D;background:rgba(163,45,45,0.06)}
+.card h4{font-size:13px;font-weight:600;margin:0 0 4px}
+.card p{font-size:12px;margin:3px 0 0;color:#555}
+.card .eq{font-size:11px;font-family:monospace;margin:5px 0 0;color:#333}
+.badge{display:inline-block;font-size:11px;font-weight:600;padding:2px 8px;border-radius:20px;margin-bottom:6px}
+.badge.r{background:#E1F5EE;color:#085041}
+.badge.l{background:#FCEBEB;color:#791F1F}
+.shortcut{background:#fff;border-radius:8px;padding:10px;border:1.5px solid #0F6E56;margin-top:10px;font-size:13px}
+.quiz-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:7px 0}
+.quiz-row span.q{font-size:13px;min-width:200px}
+.btn{font-size:12px;padding:4px 10px;border-radius:6px;border:1px solid rgba(0,0,0,0.15);cursor:pointer;background:#fff}
+.btn:hover{background:#f0f0f0}
+.ans{font-size:12px;font-weight:600;margin-left:4px;display:none}
+.ans.show{display:inline}
+.ans.r{color:#0F6E56}
+.ans.l{color:#A32D2D}
+hr{border:none;border-top:1px solid rgba(0,0,0,0.08);margin:14px 0}
+</style>
+</head>
+<body>
+
+<h2>Right-handed vs Left-handed coordinate systems</h2>
+<p class="sub">One rule. Works every time. No memorising.</p>
+
+<!-- THE RULE -->
+<div class="rule-box">
+  <h3>The right-hand rule — only 1 thing to remember</h3>
+  <div class="steps">
+    <div class="step"><div class="num">①</div><p>Point your <strong>right-hand fingers</strong> along <strong>X</strong></p></div>
+    <div class="step"><div class="num">②</div><p>Curl your fingers toward <strong>Y</strong></p></div>
+    <div class="step"><div class="num">③</div><p>Your <strong>thumb</strong> points along <strong>Z</strong></p></div>
+    <div class="step"><div class="num">④</div><p>Thumb matches drawn Z direction → <strong>RIGHT ✓</strong><br>Thumb opposite → <strong>LEFT ✗</strong></p></div>
+  </div>
+  <div class="formula">Math check:  X̂ × Ŷ = +Ẑ  →  right-handed ✓
+             X̂ × Ŷ = −Ẑ  →  left-handed  ✗</div>
+</div>
+
+<!-- SHORTCUT -->
+<div class="rule-box">
+  <h3>Easiest shortcut — count the flips from the base system</h3>
+  <p style="font-size:13px;margin:0 0 8px">Base system (memorise this one): &nbsp;<strong>X⊗ into page,  Y↑ up,  Z→ right = RIGHT-HANDED ✓</strong></p>
+  <p style="font-size:13px;margin:0 0 4px">Then every time you change one axis:</p>
+  <div style="font-size:13px;line-height:2.2;padding-left:8px">
+    <div>Flip <strong>0 axes</strong> &nbsp;→ &nbsp;RIGHT ✓</div>
+    <div>Flip <strong>1 axis</strong> &nbsp; →  &nbsp;LEFT  ✗</div>
+    <div>Flip <strong>2 axes</strong>  → &nbsp;RIGHT ✓ &nbsp;(two flips cancel)</div>
+    <div>Flip <strong>3 axes</strong>  → &nbsp;LEFT  ✗</div>
+  </div>
+  <div class="shortcut"><strong>Remember:</strong> &nbsp; Even flips = RIGHT ✓ &nbsp;|&nbsp; Odd flips = LEFT ✗</div>
+</div>
+
+<!-- WHAT COUNTS AS A FLIP? -->
+<div class="rule-box">
+  <h3>What counts as "one flip"?</h3>
+  <div style="font-size:13px;line-height:2;padding-left:8px">
+    <div>⊗ → ⊙ &nbsp;(into page becomes out of page) &nbsp;= &nbsp;<strong>1 flip</strong></div>
+    <div>↑ → ↓ &nbsp;(up becomes down) &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;= &nbsp;<strong>1 flip</strong></div>
+    <div>⊙ → ⊗ &nbsp;(out of page becomes into page) &nbsp;= &nbsp;<strong>1 flip</strong></div>
+    <div>↓ → ↑ &nbsp;(down becomes up) &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;= &nbsp;<strong>1 flip</strong></div>
+  </div>
+</div>
+
+<hr>
+
+<!-- ALL 8 CASES -->
+<h3 style="font-size:14px;font-weight:600;margin:0 0 10px">All 8 cases — with handedness and E-field sign</h3>
+<div class="grid">
+  <div class="card right">
+    <span class="badge r">RIGHT ✓</span>
+    <h4>① X⊗ in, Y↑</h4>
+    <p>Base system. 0 flips.</p>
+    <div class="eq">Eᵧ = +E₀ sin(Kₓx) e⁻ʲᵝᶻ</div>
+  </div>
+  <div class="card left">
+    <span class="badge l">LEFT ✗</span>
+    <h4>③ X⊙ out, Y↑</h4>
+    <p>1 flip (X flipped). Odd.</p>
+    <div class="eq">Eᵧ = −E₀ sin(Kₓx) e⁻ʲᵝᶻ</div>
+  </div>
+  <div class="card left">
+    <span class="badge l">LEFT ✗</span>
+    <h4>⑦ X⊗ in, Y↓</h4>
+    <p>1 flip (Y flipped). Odd.</p>
+    <div class="eq">Eᵧ = −E₀ sin(Kₓx) e⁻ʲᵝᶻ</div>
+  </div>
+  <div class="card right">
+    <span class="badge r">RIGHT ✓</span>
+    <h4>⑤ X⊙ out, Y↓</h4>
+    <p>2 flips (X and Y). Even.</p>
+    <div class="eq">Eᵧ = +E₀ sin(Kₓx) e⁻ʲᵝᶻ</div>
+  </div>
+  <div class="card right">
+    <span class="badge r">RIGHT ✓</span>
+    <h4>② Y⊗ up, X↓</h4>
+    <p>Rotation of ①. Even.</p>
+    <div class="eq">Eₓ = +E₀ sin(Kᵧy) e⁻ʲᵝᶻ</div>
+  </div>
+  <div class="card left">
+    <span class="badge l">LEFT ✗</span>
+    <h4>④ Y⊙ up, X↓</h4>
+    <p>1 flip (Y axis). Odd.</p>
+    <div class="eq">Eₓ = −E₀ sin(Kᵧy) e⁻ʲᵝᶻ</div>
+  </div>
+  <div class="card right">
+    <span class="badge r">RIGHT ✓</span>
+    <h4>⑥ X↑, Y⊙ down</h4>
+    <p>2 flips (X and Y). Even.</p>
+    <div class="eq">Eₓ = +E₀ sin(Kᵧy) e⁻ʲᵝᶻ</div>
+  </div>
+  <div class="card left">
+    <span class="badge l">LEFT ✗</span>
+    <h4>⑧ X↑, Y⊗ down</h4>
+    <p>1 flip (Y axis). Odd.</p>
+    <div class="eq">Eₓ = −E₀ sin(Kᵧy) e⁻ʲᵝᶻ</div>
+  </div>
+</div>
+
+<hr>
+
+<!-- QUICK QUIZ -->
+<div class="rule-box">
+  <h3>Quick test yourself — tap to reveal</h3>
+  <div class="quiz-row"><span class="q">X⊗ into page,  Y↑ up</span><button class="btn" onclick="show(this)">Show</button><span class="ans r">RIGHT ✓ — 0 flips</span></div>
+  <div class="quiz-row"><span class="q">X⊙ out of page, Y↑ up</span><button class="btn" onclick="show(this)">Show</button><span class="ans l">LEFT ✗ — 1 flip (X)</span></div>
+  <div class="quiz-row"><span class="q">X⊙ out of page, Y↓ down</span><button class="btn" onclick="show(this)">Show</button><span class="ans r">RIGHT ✓ — 2 flips (cancel)</span></div>
+  <div class="quiz-row"><span class="q">X⊗ into page,  Y↓ down</span><button class="btn" onclick="show(this)">Show</button><span class="ans l">LEFT ✗ — 1 flip (Y)</span></div>
+  <div class="quiz-row"><span class="q">X↑ up, Y⊙ out of page ↓</span><button class="btn" onclick="show(this)">Show</button><span class="ans r">RIGHT ✓ — 2 flips (cancel)</span></div>
+  <div class="quiz-row"><span class="q">X↑ up, Y⊗ into page ↓</span><button class="btn" onclick="show(this)">Show</button><span class="ans l">LEFT ✗ — 1 flip (Y)</span></div>
+</div>
+
+<script>
+function show(btn){
+  btn.style.display='none';
+  btn.nextElementSibling.classList.add('show');
+}
+</script>
+</body>
+</html>

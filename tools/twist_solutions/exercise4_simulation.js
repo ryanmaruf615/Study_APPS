@@ -1,0 +1,14 @@
+[
+{ s:['§Check / why','Smaller b &rArr; larger k<sub>c</sub> = &pi;/b &rArr; higher f<sub>c</sub> = c/(2b). Since f<sub>c</sub> &prop; 1/b, halving b doubles every cut-off.','=b = 5 cm: 3 GHz &nbsp;|&nbsp; b = 2 cm: 7.5 GHz &nbsp;|&nbsp; b = 1 cm: 15 GHz'],
+  n:'If f &lt; f<sub>c,1</sub> nothing propagates: the field decays as e<sup>&minus;&alpha;z</sup> with &alpha; = &radic;((&pi;/b)&sup2; &minus; k&sup2;) (see Foundations 3 &sect;3). For b = 1 cm at 10 GHz: &alpha; = &radic;(314.2&sup2; &minus; 209.4&sup2;) = 234 Np/m &rArr; 20 dB loss in about 1 cm.'},
+{ n:'General recipe: number of TE modes = largest integer m with m&middot;f<sub>c,1</sub> &lt; f, i.e. m &lt; 2bf&radic;(&epsilon;<sub>r</sub>)/c. Exactly at f = m&middot;f<sub>c,1</sub> the mode is at cut-off and does not carry power.'},
+{ n:'Reverse questions always use the same inequality f<sub>c,m</sub> &lt; f. "Lowest f for N modes" = f<sub>c,N</sub> (just above it). "Highest f for single-mode operation" = f<sub>c,2</sub> = 6 GHz for b = 5 cm.'},
+{ s:['§Full field set for TE<sub>m</sub> (Faraday)','=E<sub>y</sub> = E<sub>0</sub>sin(m&pi;x/b)e<sup>&minus;jk<sub>z</sub>z</sup>','=H<sub>x</sub> = &minus;(k<sub>z</sub>/&omega;&mu;)E<sub>0</sub>sin(m&pi;x/b)e<sup>&minus;jk<sub>z</sub>z</sup> &nbsp;&nbsp; H<sub>z</sub> = j(m&pi;/(&omega;&mu;b))E<sub>0</sub>cos(m&pi;x/b)e<sup>&minus;jk<sub>z</sub>z</sup>'],
+  n:'The j in H<sub>z</sub> is the 90&deg; phase shift mentioned in the solution. H lines form closed loops in the x&ndash;z plane; E lines go straight from plate to plate.'},
+{ s:['§Check the dispersion relation','=k<sub>x</sub>&sup2; + k<sub>z</sub>&sup2; = 62.8&sup2; + 199.9&sup2; = 3944 + 39960 = 43904 &asymp; 209.5&sup2; = 43890 &check;'],
+  n:'Bounce angle measured from the plates (z-axis): cos&theta; = k<sub>z</sub>/k. At cut-off k<sub>z</sub> = 0 &rArr; &theta; = 90&deg;: the plane waves bounce straight up and down and make no progress along z.'},
+{ n:'Check: &epsilon;<sub>r</sub> = 2.25 gives f<sub>c,5</sub> = 10 GHz exactly (TE5 just at cut-off, does not count) and &epsilon;<sub>r</sub> = 3.24 gives f<sub>c,6</sub> = 10 GHz. So both ends are open intervals.'},
+{ s:['§Check v<sub>p</sub>&middot;v<sub>g</sub> = c&sup2;','=v<sub>p</sub> = &omega;/k<sub>z</sub> = 2&pi;&middot;10<sup>10</sup>/199.9 = 3.143&middot;10<sup>8</sup> m/s &nbsp;&nbsp; v<sub>g</sub> = c&sup2;/v<sub>p</sub> = 2.863&middot;10<sup>8</sup> m/s'],
+  n:'Guide impedance for TE<sub>1</sub>: Z<sub>TE</sub> = &omega;&mu;/k<sub>z</sub> = Z<sub>0</sub>&middot;k/k<sub>z</sub> = 377&middot;1.048 = 395 &Omega;.'},
+{ n:'At an operating frequency of 4 GHz only TE<sub>10</sub> propagates (2.5 GHz &lt; f &lt; 5 GHz): this single-mode band is why the wide side a is made twice the narrow side b. TM modes start at TM<sub>11</sub> = 5.59 GHz (degenerate with TE<sub>11</sub>).'}
+]

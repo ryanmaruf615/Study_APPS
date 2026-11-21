@@ -1,0 +1,1244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Field Theory — Oblique Incidence Complete Guide</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#0d1117;--bg2:#161b22;--bg3:#21262d;--bg4:#0a0e14;
+  --border:#30363d;--border2:#444c56;
+  --teal:#1D9E75;--teal2:#5dcaa5;--teal3:rgba(29,158,117,0.14);--teal4:rgba(29,158,117,0.06);
+  --blue:#378add;--blue2:#85b7eb;--blue3:rgba(55,138,221,0.13);
+  --coral:#D85A30;--coral2:#f0997b;--coral3:rgba(216,90,48,0.13);
+  --red:#E24B4A;--red2:rgba(226,75,74,0.13);
+  --amber:#EF9F27;--amber2:rgba(239,159,39,0.13);
+  --purple:#8b5cf6;--purple2:rgba(139,92,246,0.13);
+  --text:#e6edf3;--text2:#8b949e;--text3:#484f58;--text4:#c9d1d9;
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;line-height:1.6;font-size:15px;overflow-x:hidden}
+h1{font-size:2.2rem;font-weight:700;line-height:1.2}
+h2{font-size:1.25rem;font-weight:600;color:var(--text);margin-bottom:16px;display:flex;align-items:center;gap:10px}
+h2 .bar{width:4px;height:20px;background:var(--teal);border-radius:2px;flex-shrink:0}
+h3{font-size:0.97rem;font-weight:600;color:var(--text);margin-bottom:8px}
+p{color:var(--text2);margin-bottom:8px;font-size:0.9rem;line-height:1.65}
+code{font-family:'Courier New',monospace;font-size:0.85rem;background:var(--bg3);padding:1px 5px;border-radius:4px;color:var(--text4)}
+sup{font-size:0.7em;vertical-align:super}
+.container{max-width:1000px;margin:0 auto;padding:0 22px}
+section{padding:56px 0;border-bottom:1px solid var(--border)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+@media(max-width:700px){.grid2,.grid3{grid-template-columns:1fr}.grid4{grid-template-columns:1fr 1fr}}
+.card{background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:20px}
+.card-sm{background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:14px}
+.eq{background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:14px 18px;font-family:'Courier New',monospace;font-size:0.85rem;color:var(--text2);margin:12px 0;line-height:2.2}
+.eq strong{color:var(--text4)}
+.eq em{color:var(--teal2);font-style:normal}
+.eq .neg{color:var(--coral2)}
+.eq .hl{color:var(--amber);font-weight:700}
+.eq .blu{color:var(--blue2)}
+.eq .grn{color:var(--teal2)}
+.eq .red{color:var(--coral2)}
+.tag{display:inline-block;background:var(--teal3);color:var(--teal2);border:1px solid rgba(29,158,117,.35);border-radius:6px;padding:2px 10px;font-size:0.73rem;font-weight:700;text-transform:uppercase;letter-spacing:.07em;margin-bottom:10px}
+.badge-te{display:inline-block;background:var(--teal3);color:var(--teal2);border:1px solid rgba(29,158,117,.35);border-radius:12px;padding:2px 10px;font-size:0.75rem;font-weight:700}
+.badge-tm{display:inline-block;background:var(--blue3);color:var(--blue2);border:1px solid rgba(55,138,221,.35);border-radius:12px;padding:2px 10px;font-size:0.75rem;font-weight:700}
+.badge-n{display:inline-block;background:var(--amber2);color:var(--amber);border:1px solid rgba(239,159,39,.35);border-radius:12px;padding:2px 10px;font-size:0.75rem;font-weight:700}
+.badge-w{display:inline-block;background:var(--red2);color:var(--red);border:1px solid rgba(226,75,74,.35);border-radius:12px;padding:2px 10px;font-size:0.75rem;font-weight:700}
+.warn-box{background:rgba(239,159,39,0.08);border:1px solid rgba(239,159,39,.3);border-radius:8px;padding:12px 16px;margin:12px 0;font-size:0.85rem;color:var(--amber);line-height:1.6}
+.info-box{background:var(--teal3);border:1px solid rgba(29,158,117,.3);border-radius:8px;padding:12px 16px;margin:12px 0;font-size:0.85rem;color:var(--teal2);line-height:1.6}
+.mt8{margin-top:8px}.mt12{margin-top:12px}.mt16{margin-top:16px}.mt24{margin-top:24px}.mt32{margin-top:32px}
+
+/* NAV */
+.nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(13,17,23,0.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--border);height:48px;display:flex;align-items:center}
+.nav-inner{display:flex;align-items:center;gap:4px;width:100%;max-width:1000px;margin:0 auto;padding:0 22px;overflow-x:auto}
+.nav a{color:var(--text3);font-size:0.78rem;padding:4px 10px;border-radius:6px;white-space:nowrap;text-decoration:none;transition:all .18s}
+.nav a:hover,.nav a.active{color:var(--teal);background:var(--teal4)}
+.nav-brand{font-size:0.82rem;font-weight:600;color:var(--text2);margin-right:12px;white-space:nowrap;border-right:1px solid var(--border);padding-right:14px}
+
+/* HERO */
+.hero{padding:96px 0 56px;text-align:center;background:radial-gradient(ellipse at 50% 0%,rgba(29,158,117,0.08) 0%,transparent 65%)}
+.hero h1{background:linear-gradient(100deg,var(--teal2) 0%,var(--blue2) 60%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:12px}
+.hero p{font-size:1rem;max-width:560px;margin:0 auto 24px;color:var(--text2)}
+.pill-row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.pill{background:var(--bg2);border:1px solid var(--border);color:var(--text2);padding:5px 14px;border-radius:20px;font-size:0.8rem;transition:all .2s;cursor:pointer;text-decoration:none}
+.pill:hover{border-color:var(--teal);color:var(--teal)}
+
+/* CASE CARDS */
+.case-card{background:var(--bg2);border:1.5px solid var(--border);border-radius:12px;padding:16px;cursor:pointer;transition:all .2s;user-select:none}
+.case-card:hover{transform:translateY(-2px)}
+.case-card.normal{border-color:rgba(239,159,39,.35)}
+.case-card.normal:hover{border-color:var(--amber);box-shadow:0 4px 24px rgba(239,159,39,.15)}
+.case-card.inc{border-color:rgba(29,158,117,.35)}
+.case-card.inc:hover{border-color:var(--teal);box-shadow:0 4px 24px rgba(29,158,117,.18)}
+.case-card.ref{border-color:rgba(216,90,48,.35)}
+.case-card.ref:hover{border-color:var(--coral);box-shadow:0 4px 24px rgba(216,90,48,.18)}
+.case-card.active-c{outline:2.5px solid var(--teal);outline-offset:2px}
+.exp-tag{font-family:'Courier New',monospace;font-size:1.05rem;font-weight:700;margin:10px 0 6px;letter-spacing:0.02em}
+
+/* INTERACTIVE BUILDER */
+.pick-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.pick-btn{background:var(--bg3);border:1.5px solid var(--border);color:var(--text2);padding:6px 14px;border-radius:8px;cursor:pointer;font-size:0.82rem;transition:all .18s;font-family:inherit}
+.pick-btn:hover{border-color:var(--border2);color:var(--text)}
+.pick-btn.sel-teal{border-color:var(--teal);color:var(--teal2);background:var(--teal3)}
+.pick-btn.sel-blue{border-color:var(--blue);color:var(--blue2);background:var(--blue3)}
+.pick-btn.sel-amber{border-color:var(--amber);color:var(--amber);background:var(--amber2)}
+.result-panel{background:var(--bg3);border:1.5px solid var(--teal);border-radius:12px;padding:20px;margin-top:16px;transition:all .3s}
+.result-panel.tm-mode{border-color:var(--blue)}
+
+/* SUMMARY TABLE */
+.sum-table{width:100%;border-collapse:collapse;font-size:0.8rem}
+.sum-table th{background:var(--bg3);padding:9px 10px;text-align:left;font-weight:600;border-bottom:1px solid var(--border);color:var(--text);white-space:nowrap}
+.sum-table td{padding:8px 10px;border-bottom:1px solid rgba(48,54,61,.5);color:var(--text2);font-family:monospace;vertical-align:top;line-height:1.8}
+.sum-table tr:last-child td{border-bottom:none}
+.sum-table .grn{color:var(--teal2)}.sum-table .blu{color:var(--blue2)}.sum-table .org{color:var(--coral2)}.sum-table .amb{color:var(--amber)}
+
+/* WAVE CANVAS */
+#waveCanvas{display:block;width:100%;height:200px;border-radius:8px;cursor:crosshair;background:#0a0e14}
+.sim-controls{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:14px}
+.sim-controls label{font-size:0.82rem;color:var(--text2)}
+.sim-controls input[type=range]{accent-color:var(--teal);width:110px;cursor:pointer}
+.sim-controls select,.sim-btn{background:var(--bg3);border:1px solid var(--border);color:var(--text);padding:5px 12px;border-radius:7px;font-family:inherit;font-size:0.82rem;cursor:pointer;transition:border-color .2s}
+.sim-btn:hover{border-color:var(--teal);color:var(--teal)}
+</style>
+<!-- NOTATION-CSS:BEGIN -->
+<style>
+.nvec,.nhat{position:relative;display:inline-block;line-height:1;padding-top:.34em;margin-top:-.2em;font-style:inherit}
+.nvec::after,.nhat::after{content:"";position:absolute;top:.02em;background:currentColor;pointer-events:none}
+.nvec::after{left:-.04em;right:-.12em;height:.36em;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 8'%3E%3Cpath d='M1 4H17M13 1L18 4L13 7' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat center/100% 100%;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 8'%3E%3Cpath d='M1 4H17M13 1L18 4L13 7' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat center/100% 100%}
+.nhat::after{left:12%;right:12%;height:.28em;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M1 5L5 1L9 5' fill='none' stroke='black' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat center/100% 100%;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M1 5L5 1L9 5' fill='none' stroke='black' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat center/100% 100%}
+.nul{text-decoration:underline;text-underline-offset:.16em;text-decoration-thickness:.07em}
+</style>
+<!-- NOTATION-CSS:END -->
+</head>
+<body>
+<!-- SLIDE-CHECK:BEGIN -->
+<details open id="slide-check" style="max-width:1100px;margin:14px auto 6px;padding:12px 16px;border:1px solid #2f5f56;border-left:4px solid #5fd0bd;border-radius:12px;background:#0f1f1d;color:#d8efe9;font:14px/1.55 Inter,Segoe UI,system-ui,sans-serif;position:relative;z-index:2"><summary style="cursor:pointer;font-weight:700;color:#5fd0bd">✓ Slide check — which professor’s slides this page explains</summary><ul style="margin:8px 0 0;padding-left:20px"><li style="margin:3px 0"><a href="/page/lecture-3#s3-15" target="_top" style="color:#7fd9c8">3.15</a> wave vectors, <a href="/page/lecture-3#s3-16" target="_top" style="color:#7fd9c8">3.16</a> TM components, <a href="/page/lecture-3#s3-19" target="_top" style="color:#7fd9c8">3.19</a> Fresnel equations, <a href="/page/lecture-3#s3-20" target="_top" style="color:#7fd9c8">3.20</a> critical angle</li></ul><div style="margin-top:10px;padding:8px 12px;border-radius:9px;background:#2a1d0c;border:1px solid #5a4318;color:#f3dcae"><b>Not on the slides — background only, do not use as the exam method:</b><ul style="margin:6px 0 0;padding-left:20px"><li style="margin:3px 0">Evanescent field under total reflection — background only (slide 3.20).</li></ul></div></details>
+<!-- SLIDE-CHECK:END -->
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="nav-inner">
+    <span class="nav-brand">Field Theory</span>
+    <a href="#phases">Phase Factors</a>
+    <a href="#te">TE Wave</a>
+    <a href="#tm">TM Wave</a>
+    <a href="#builder">Case Builder</a>
+    <a href="#etot">E_tot Summary</a>
+    <a href="#decide">Which Equation?</a>
+    <a href="#sim">Wave Sim</a>
+    <a href="#samples">Sample Qs</a>
+    <a href="#notes">Exam Notes</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="container">
+    <div class="tag">Field Theory · Oblique Incidence</div>
+    <h1>Complete Oblique Incidence Guide</h1>
+    <p>All phase factor cases · TE and TM field expressions · E<sub>tot</sub> = E<sub>in</sub> + E<sub>ref</sub> for every configuration · Interactive case builder</p>
+    <div class="pill-row">
+      <a class="pill" href="#phases">Phase Factors</a>
+      <a class="pill" href="#te">TE Equations</a>
+      <a class="pill" href="#tm">TM Equations</a>
+      <a class="pill" href="#builder">Interactive Builder</a>
+      <a class="pill" href="#etot">E_tot Table</a>
+      <a class="pill" href="#sim">Wave Simulator</a>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     SECTION 1 — PHASE FACTOR CATALOG
+══════════════════════════════════════ -->
+<section id="phases">
+<div class="container">
+  <h2><span class="bar"></span>All possible phase factors — when does each one appear?</h2>
+  <p>Every plane wave solution contains a phase factor e<sup>−j <b>k</b>·<b>r</b></sup>. In the xz-plane geometry used by your professor, <b>r</b> = x <span class="nhat">x</span> + z ẑ, so the exponent splits into a sum of x and z parts. The sign of each part tells you the direction of travel.</p>
+
+  <div class="info-box">📐 <strong>Setup:</strong> Interface at z = 0. Medium 1 is z &lt; 0. Medium 2 is z &gt; 0. The wave vector k lies in the xz-plane. kₓ = k·sinφ (always positive for standard setup), k_z = k·cosφ.</div>
+
+  <!-- 6 cases grid -->
+  <div class="grid2 mt24">
+
+    <!-- Normal incidence cases -->
+    <div class="card normal" style="border-color:rgba(239,159,39,.4)">
+      <span class="badge-n">Normal incidence</span>
+      <div class="exp-tag" style="color:var(--amber)">e<sup>−jk<sub>z</sub>z</sup></div>
+      <h3>Case N1 — traveling in +z direction</h3>
+      <div class="eq">
+        <em><b>E</b> = E₀ (<span class="nhat">x</span> or ŷ) · e<sup>−jk<sub>z</sub>z</sup></em><br>
+        <b>k</b> = k<sub>z</sub> ẑ &nbsp;→ &nbsp;<b>k</b>·<b>r</b> = k<sub>z</sub>z
+      </div>
+      <p>This is the <strong style="color:var(--text)">incident</strong> wave for normal incidence. The wave front moves in the +z direction. φᵢ = 0°, so kₓ = 0 and k_z = k = ω√(με).</p>
+    </div>
+
+    <div class="card normal" style="border-color:rgba(239,159,39,.4)">
+      <span class="badge-n">Normal incidence</span>
+      <div class="exp-tag" style="color:var(--amber)">e<sup>+jk<sub>z</sub>z</sup></div>
+      <h3>Case N2 — traveling in −z direction</h3>
+      <div class="eq">
+        <em><b>E</b> = r · E₀ (<span class="nhat">x</span> or ŷ) · e<sup>+jk<sub>z</sub>z</sup></em><br>
+        <b>k</b> = −k<sub>z</sub> ẑ &nbsp;→ &nbsp;−<b>k</b>·<b>r</b> = +k<sub>z</sub>z
+      </div>
+      <p>This is the <strong style="color:var(--text)">reflected</strong> wave for normal incidence. Traveling in −z direction means the z-component of k is negative → exponent gets a + sign.</p>
+    </div>
+
+    <!-- Oblique incident cases -->
+    <div class="card inc">
+      <span class="badge-te">Oblique Incident</span>
+      <div class="exp-tag" style="color:var(--teal2)">e<sup>−j(k<sub>x</sub>x + k<sub>z</sub>z)</sup></div>
+      <h3>Case O1 — incident wave (+x, +z)</h3>
+      <div class="eq">
+        <b>k</b><sub>i</sub> = k₁ sinφᵢ <span class="nhat">x</span> + k₁ cosφᵢ ẑ<br>
+        <b>k</b><sub>i</sub> · <b>r</b> = <em>k<sub>x</sub>x + k<sub>z</sub>z</em><br>
+        <strong>Both signs NEGATIVE in exponent</strong>
+      </div>
+      <p>Standard oblique incident wave. Both kₓ and k_z components are positive, so the phase factor is e<sup>−j(kₓx + k_z z)</sup>. The wave travels toward the interface at z=0.</p>
+      <div class="info-box" style="margin-top:8px;font-size:0.8rem">kₓ = k₁ sinφᵢ &nbsp;·&nbsp; k_z = k₁ cosφᵢ</div>
+    </div>
+
+    <div class="card ref">
+      <span class="badge-n" style="background:var(--coral3);color:var(--coral2);border-color:rgba(216,90,48,.35)">Oblique Reflected</span>
+      <div class="exp-tag" style="color:var(--coral2)">e<sup>−j(k<sub>x</sub>x − k<sub>z</sub>z)</sup></div>
+      <h3>Case O2 — reflected wave (+x, −z)</h3>
+      <div class="eq">
+        <b>k</b><sub>r</sub> = k₁ sinφᵢ <span class="nhat">x</span> <span class="neg">− k₁ cosφᵢ ẑ</span><br>
+        <b>k</b><sub>r</sub> · <b>r</b> = <em>k<sub>x</sub>x</em> <span class="neg">− k<sub>z</sub>z</span><br>
+        <strong>kₓ stays same, k_z flips sign</strong>
+      </div>
+      <p>The reflected wave. Reflection reverses the normal (z) component of k but keeps the tangential (x) component. This is why kₓ is identical in incident and reflected waves — Snell's law follows from this!</p>
+    </div>
+
+    <!-- Transmitted -->
+    <div class="card" style="border-color:rgba(55,138,221,.35)">
+      <span class="badge-tm">Oblique Transmitted</span>
+      <div class="exp-tag" style="color:var(--blue2)">e<sup>−j(k<sub>x</sub>x + k<sub>z</sub>z)</sup></div>
+      <h3>Case O3 — transmitted wave (in medium 2)</h3>
+      <div class="eq">
+        <b>k</b><sub>t</sub> = k₂ sinφₜ <span class="nhat">x</span> + k₂ cosφₜ ẑ<br>
+        <b>k</b><sub>t</sub> · <b>r</b> = <em class="blu">k'<sub>x</sub>x + k'<sub>z</sub>z</em><br>
+        <strong>Same form as incident, different k</strong>
+      </div>
+      <p>Same sign structure as the incident wave, but with k₂ (wavenumber of medium 2) and angle φₜ from Snell's law. Note: kₓ is continuous across the boundary (same value both sides).</p>
+      <div class="info-box" style="margin-top:8px;font-size:0.8rem">k'ₓ = k₂ sinφₜ = k₁ sinφᵢ &nbsp;(continuous!) &nbsp;·&nbsp; k'_z = k₂ cosφₜ</div>
+    </div>
+
+    <!-- Evanescent -->
+    <div class="card" style="border-color:rgba(139,92,246,.35)">
+      <span style="display:inline-block;background:var(--purple2);color:var(--purple);border:1px solid rgba(139,92,246,.35);border-radius:12px;padding:2px 10px;font-size:0.75rem;font-weight:700">Evanescent (TIR)</span>
+      <div class="exp-tag" style="color:var(--purple)">e<sup>−jk<sub>x</sub>x</sup> · e<sup>−αz</sup></div>
+      <h3>Case E — evanescent wave (TIR condition)</h3>
+      <div class="eq">
+        When sinφᵢ &gt; n₂/n₁ &nbsp;→ &nbsp;sinφₜ &gt; 1 (impossible!)<br>
+        k'_z becomes imaginary: k'_z = −jα<br>
+        <span class="neg">e<sup>−j(kₓx + k'_z z)</sup> → e<sup>−jkₓx</sup> · e<sup>−αz</sup></span>
+      </div>
+      <p>Total internal reflection (TIR). The transmitted "wave" decays exponentially in the +z direction — it does not carry energy. The field exists but drops off as e<sup>−αz</sup>. All energy is reflected.</p>
+    </div>
+
+  </div>
+
+  <!-- Sign rule summary -->
+  <div class="card mt24">
+    <h3>Quick sign rule — reading the exponent</h3>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:10px">
+      <div style="text-align:center;padding:12px;border-radius:8px;background:var(--bg3);border:1px solid var(--border)">
+        <div style="font-family:monospace;color:var(--teal2);font-size:0.9rem">−jkₓx</div>
+        <div style="font-size:0.75rem;color:var(--teal);margin-top:4px">→ wave moves in <strong>+x</strong></div>
+      </div>
+      <div style="text-align:center;padding:12px;border-radius:8px;background:var(--bg3);border:1px solid var(--border)">
+        <div style="font-family:monospace;color:var(--coral2);font-size:0.9rem">+jkₓx</div>
+        <div style="font-size:0.75rem;color:var(--coral);margin-top:4px">→ wave moves in <strong>−x</strong></div>
+      </div>
+      <div style="text-align:center;padding:12px;border-radius:8px;background:var(--bg3);border:1px solid var(--border)">
+        <div style="font-family:monospace;color:var(--text2);font-size:0.9rem">kₓ = k sinφ</div>
+        <div style="font-size:0.75rem;color:var(--text3);margin-top:4px">always a positive number</div>
+      </div>
+      <div style="text-align:center;padding:12px;border-radius:8px;background:var(--bg3);border:1px solid var(--border)">
+        <div style="font-family:monospace;color:var(--teal2);font-size:0.9rem">−jkzz</div>
+        <div style="font-size:0.75rem;color:var(--teal);margin-top:4px">→ wave moves in <strong>+z</strong></div>
+      </div>
+      <div style="text-align:center;padding:12px;border-radius:8px;background:var(--bg3);border:1px solid var(--border)">
+        <div style="font-family:monospace;color:var(--coral2);font-size:0.9rem">+jkzz</div>
+        <div style="font-size:0.75rem;color:var(--coral);margin-top:4px">→ wave moves in <strong>−z</strong></div>
+      </div>
+      <div style="text-align:center;padding:12px;border-radius:8px;background:var(--bg3);border:1px solid var(--border)">
+        <div style="font-family:monospace;color:var(--text2);font-size:0.9rem">kz = k cosφ</div>
+        <div style="font-size:0.75rem;color:var(--text3);margin-top:4px">always a positive number</div>
+      </div>
+    </div>
+    <div class="warn-box mt12">⚡ The e<sup>−jkzz</sup> factor means travel in <strong>+z</strong> (toward boundary). The e<sup>+jkzz</sup> factor means travel in <strong>−z</strong> (away from boundary). This is the key to understanding the reflected wave sign.</div>
+  </div>
+</div>
+</section>
+
+<!-- ══════════════════════════════════════
+     SECTION 2 — TE WAVE
+══════════════════════════════════════ -->
+<section id="te">
+<div class="container">
+  <h2><span class="bar"></span>TE Wave — complete field expressions</h2>
+  <p><strong style="color:var(--teal2)">TE (Transverse Electric):</strong> E-field is perpendicular to the plane of incidence. Since the plane of incidence is xz, E points in the ŷ direction. This is the simpler case — E stays scalar.</p>
+
+  <div class="grid2 mt16">
+    <div>
+      <div class="card">
+        <span class="badge-te">TE Incident</span>
+        <div class="exp-tag" style="color:var(--teal2)">E = E₀ ŷ · e<sup>−j(kₓx + kzz)</sup></div>
+        <div class="eq">
+          <em><b>E</b><sub>i</sub> = ŷ · E₀ · e<sup>−j(kₓx + kzz)</sup></em><br><br>
+          Hₓ,ᵢ = −(E₀/Z₁) cosφᵢ · e<sup>−j(kₓx + kzz)</sup><br>
+          Hz,ᵢ = +(E₀/Z₁) sinφᵢ · e<sup>−j(kₓx + kzz)</sup>
+        </div>
+        <p>E has only ŷ component. H lies in the xz-plane (from ∇×E = −jωμH). Phase factor: <code>e<sup>−j(kₓx+kzz)</code> — wave going in +x, +z.</p>
+        <div class="info-box" style="font-size:0.8rem">kₓ = k₁ sinφᵢ &nbsp;·&nbsp; kz = k₁ cosφᵢ</div>
+      </div>
+
+      <div class="card mt12">
+        <span class="badge-te" style="background:var(--coral3);color:var(--coral2);border-color:rgba(216,90,48,.35)">TE Reflected</span>
+        <div class="exp-tag" style="color:var(--coral2)">E = rTE · E₀ ŷ · e<sup>−j(kₓx − kzz)</sup></div>
+        <div class="eq">
+          <em><b>E</b><sub>r</sub> = ŷ · rTE · E₀ · e<sup>−j(kₓx − kzz)</sup></em><br><br>
+          Hₓ,ᵣ = +rTE(E₀/Z₁) cosφᵢ · e<sup>−j(kₓx − kzz)</sup><br>
+          Hz,ᵣ = +rTE(E₀/Z₁) sinφᵢ · e<sup>−j(kₓx − kzz)</sup>
+        </div>
+        <p>Same ŷ direction. Phase factor: <code>e<sup>−j(kₓx − kzz)</code> — same kₓ, but kz reverses (wave now going in +x, <strong style="color:var(--coral2)">−z</strong>).</p>
+      </div>
+
+      <div class="card mt12">
+        <span class="badge-tm" style="background:var(--blue3)">TE Transmitted</span>
+        <div class="exp-tag" style="color:var(--blue2)">E = tTE · E₀ ŷ · e<sup>−j(k'ₓx + k'zz)</sup></div>
+        <div class="eq">
+          <em><b>E</b><sub>t</sub> = ŷ · tTE · E₀ · e<sup>−j(k'ₓx + k'zz)</sup></em><br><br>
+          k'ₓ = k₂ sinφₜ = k₁ sinφᵢ &nbsp;(continuous!)<br>
+          k'z = k₂ cosφₜ
+        </div>
+        <p>Same form as incident but with medium 2 parameters and angle φₜ from Snell's law.</p>
+      </div>
+    </div>
+
+    <div>
+      <div class="card" style="border-color:rgba(29,158,117,.4);position:sticky;top:60px">
+        <h3>TE Total field in medium 1</h3>
+        <p style="font-size:0.82rem;color:var(--text2);margin-bottom:12px">E_tot = E_incident + E_reflected (in medium 1, z &lt; 0):</p>
+
+        <div class="eq" style="background:rgba(29,158,117,0.06);border-color:rgba(29,158,117,.3);font-size:0.9rem;line-height:2.4">
+          <strong><b>E</b>_tot = ŷ · E₀ · e<sup>−jkₓx</sup> · [e<sup>−jkzz</sup> + rTE · e<sup>+jkzz</sup>]</strong>
+        </div>
+
+        <div style="margin-top:14px;font-size:0.83rem;color:var(--text2)">
+          <div style="padding:8px 0;border-bottom:1px solid var(--border)">The common factor <code>e<sup>−jkₓx</code> means the field <em>slides</em> along x — this is a <strong style="color:var(--text)">traveling wave in x</strong> and a <strong style="color:var(--text)">standing-wave-like pattern in z</strong>.</div>
+          <div style="padding:8px 0;border-bottom:1px solid var(--border)">
+            <span style="color:var(--teal2)">e<sup>−jkzz</sup></span> = incident part (traveling toward +z)<br>
+            <span style="color:var(--coral2)">rTE · e<sup>+jkzz</sup></span> = reflected part (traveling away, −z)
+          </div>
+          <div style="padding:8px 0">
+            If rTE = −1 (PEC wall): e<sup>−jkzz</sup> − e<sup>+jkzz</sup> = −2j sin(kzz) → pure standing wave!
+          </div>
+        </div>
+
+        <div class="info-box mt12">
+          <strong>Special case rTE = 0 (no reflection):</strong><br>
+          E_tot = E₀ ŷ e<sup>−j(kₓx+kzz)</sup> → pure traveling wave, no standing wave pattern
+        </div>
+
+        <div style="margin-top:14px">
+          <h3>Fresnel rTE (from your professor's slides)</h3>
+          <div class="eq">
+            rTE = <em>(Z₂ cosφᵢ − Z₁ cosφₜ) / (Z₂ cosφᵢ + Z₁ cosφₜ)</em><br>
+            tTE = <em>2Z₂ cosφᵢ / (Z₂ cosφᵢ + Z₁ cosφₜ)</em><br>
+            Identity: 1 + rTE = tTE
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ══════════════════════════════════════
+     SECTION 3 — TM WAVE
+══════════════════════════════════════ -->
+<section id="tm">
+<div class="container">
+  <h2><span class="bar"></span>TM Wave — complete field expressions</h2>
+  <p><strong style="color:var(--blue2)">TM (Transverse Magnetic):</strong> H-field is perpendicular to the plane of incidence. H points in ŷ. The E-field now lies in the plane of incidence (xz-plane) so it has <strong style="color:var(--text)">both <span class="nhat">x</span> and ẑ components</strong> — this is more complex than TE!</p>
+
+  <div class="warn-box">
+    ⚠️ <strong>Critical TM detail:</strong> The reflected E-field has a <strong style="color:var(--coral2)">MINUS sign on the Ez component</strong> but NOT on Ex. This comes from the reflected wave traveling in the −z direction — the z-component of E flips. This is from Slide 13 of your professor's notes.
+  </div>
+
+  <div class="grid2 mt16">
+    <div>
+      <div class="card" style="border-color:rgba(55,138,221,.3)">
+        <span class="badge-tm">TM Incident</span>
+        <div class="exp-tag" style="color:var(--blue2)">Phase: e<sup>−j(kₓx + kzz)</sup></div>
+        <div class="eq">
+          <em class="blu">Ex,i = E₀ cosφᵢ · e<sup>−j(kₓx + kzz)</sup></em><br>
+          <em class="blu">Ez,i = E₀ sinφᵢ · e<sup>−j(kₓx + kzz)</sup></em><br>
+          Hy,i = (E₀/Z₁) · e<sup>−j(kₓx + kzz)</sup>
+        </div>
+        <p>E has x and z components. The amplitudes are E₀ cosφᵢ and E₀ sinφᵢ — projection of E onto the x and z axes. Note: both components carry the <strong style="color:var(--text)">same phase factor</strong>.</p>
+      </div>
+
+      <div class="card mt12" style="border-color:rgba(216,90,48,.3)">
+        <span class="badge-n" style="background:var(--coral3);color:var(--coral2);border-color:rgba(216,90,48,.35)">TM Reflected</span>
+        <div class="exp-tag" style="color:var(--coral2)">Phase: e<sup>−j(kₓx − kzz)</sup></div>
+        <div class="eq">
+          <em class="grn">Ex,r = r · E₀ cosφᵢ · e<sup>−j(kₓx − kzz)</sup></em><br>
+          <span class="neg">Ez,r = − r · E₀ sinφᵢ · e<sup>−j(kₓx − kzz)</sup></span><br>
+          Hy,r = −r · (E₀/Z₁) · e<sup>−j(kₓx − kzz)</sup>
+        </div>
+        <p>The <strong style="color:var(--coral2)">Ez component gets a MINUS sign!</strong> This is because the z-direction of travel reverses. Ex keeps the same sign.</p>
+        <div class="warn-box" style="margin-top:8px;font-size:0.78rem">Ez,r = −r·E₀·sinφᵢ · e<sup>−j(kₓx−kzz)</sup> &nbsp;← minus is essential, from Slide 13!</div>
+      </div>
+
+      <div class="card mt12" style="border-color:rgba(55,138,221,.2)">
+        <span class="badge-tm">TM Transmitted</span>
+        <div class="exp-tag" style="color:var(--blue2)">Phase: e<sup>−j(k'ₓx + k'zz)</sup></div>
+        <div class="eq">
+          <em class="blu">Ex,t = t · E₀ cosφₜ · e<sup>−j(k'ₓx + k'zz)</sup></em><br>
+          <em class="blu">Ez,t = t · E₀ sinφₜ · e<sup>−j(k'ₓx + k'zz)</sup></em><br>
+          Hy,t = t · (E₀/Z₂) · e<sup>−j(k'ₓx + k'zz)</sup>
+        </div>
+        <p>Same form as incident. Note: transmitted Ez uses sinφₜ (not sinφᵢ). No minus sign.</p>
+        <div class="info-box" style="font-size:0.78rem;margin-top:8px">rTM = (Z₂cosφₜ − Z₁cosφᵢ)/(Z₂cosφₜ + Z₁cosφᵢ) &nbsp;·&nbsp; tTM = 2Z₂cosφᵢ/(Z₂cosφₜ + Z₁cosφᵢ)</div>
+      </div>
+    </div>
+
+    <div>
+      <div class="card" style="border-color:rgba(55,138,221,.4);position:sticky;top:60px">
+        <h3>TM Total field in medium 1</h3>
+        <p style="font-size:0.82rem;color:var(--text2);margin-bottom:12px">E_tot = E_i + E_r (components treated separately!):</p>
+
+        <div class="eq" style="background:rgba(55,138,221,0.06);border-color:rgba(55,138,221,.3);font-size:0.88rem;line-height:2.4">
+          <strong style="color:var(--blue2)">Ex,tot:</strong><br>
+          <em class="blu">E₀ cosφᵢ · e<sup>−jkₓx</sup> · [e<sup>−jkzz</sup> <span class="grn">+ r · e<sup>+jkzz</sup></span>]</em><br><br>
+          <strong style="color:var(--coral2)">Ez,tot:</strong><br>
+          <em>E₀ sinφᵢ · e<sup>−jkₓx</sup> · [e<sup>−jkzz</sup> <span class="neg">− r · e<sup>+jkzz</sup></span>]</em>
+        </div>
+
+        <div style="margin-top:14px;font-size:0.83rem;color:var(--text2)">
+          <div style="padding:8px 0;border-bottom:1px solid var(--border)">
+            <span style="color:var(--blue2)">Ex,tot</span> has the <strong style="color:var(--text)">SUM</strong> (e<sup>−jkzz</sup> + r·e<sup>+jkzz</sup>) → same pattern as TE Ey!
+          </div>
+          <div style="padding:8px 0;border-bottom:1px solid var(--border)">
+            <span style="color:var(--coral2)">Ez,tot</span> has the <strong style="color:var(--text)">DIFFERENCE</strong> (e<sup>−jkzz</sup> − r·e<sup>+jkzz</sup>) → because Ez,r had the minus sign!
+          </div>
+          <div style="padding:8px 0">
+            <strong style="color:var(--amber)">Key insight:</strong> The x-component creates a standing-wave-in-z pattern (sum). The z-component creates a complementary pattern (difference). These two together form a hybrid traveling+standing wave.
+          </div>
+        </div>
+
+        <div class="warn-box mt12">
+          ⚡ For TM you must track Ex and Ez <em>separately</em>. They have opposite relative signs in the standing-wave part!
+        </div>
+
+        <div style="margin-top:14px">
+          <h3>TM vs TE comparison at a glance</h3>
+          <table style="width:100%;border-collapse:collapse;font-size:0.8rem;margin-top:8px">
+            <tr>
+              <th style="padding:7px;text-align:left;border-bottom:1px solid var(--border);color:var(--text)">Component</th>
+              <th style="padding:7px;text-align:left;border-bottom:1px solid var(--border);color:var(--text)">Z-standing pattern</th>
+            </tr>
+            <tr style="border-bottom:1px solid rgba(48,54,61,.4)">
+              <td style="padding:7px;color:var(--teal2)">TE: Ey</td>
+              <td style="padding:7px;font-family:monospace;font-size:0.78rem;color:var(--text2)">e<sup>−jkzz</sup> + rTE·e<sup>+jkzz</sup></td>
+            </tr>
+            <tr style="border-bottom:1px solid rgba(48,54,61,.4)">
+              <td style="padding:7px;color:var(--blue2)">TM: Ex</td>
+              <td style="padding:7px;font-family:monospace;font-size:0.78rem;color:var(--text2)">e<sup>−jkzz</sup> + rTM·e<sup>+jkzz</sup></td>
+            </tr>
+            <tr>
+              <td style="padding:7px;color:var(--coral2)">TM: Ez</td>
+              <td style="padding:7px;font-family:monospace;font-size:0.78rem;color:var(--text2)">e<sup>−jkzz</sup> − rTM·e<sup>+jkzz</sup> &nbsp;← MINUS!</td>
+            </tr>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ══════════════════════════════════════
+     SECTION 4 — INTERACTIVE BUILDER
+══════════════════════════════════════ -->
+<section id="builder">
+<div class="container">
+  <h2><span class="bar"></span>Interactive case builder — pick your situation</h2>
+  <p>Select the configuration and see the correct phase factor, field expression, and E_tot formula automatically.</p>
+
+  <div class="grid2 mt16">
+    <div class="card">
+      <h3>Step 1 — Wave direction</h3>
+      <div class="pick-row mt8" id="dirPicks">
+        <button class="pick-btn sel-amber" onclick="pick('dir','nz+',this)">Normal +z</button>
+        <button class="pick-btn" onclick="pick('dir','nz-',this)">Normal −z</button>
+        <button class="pick-btn" onclick="pick('dir','xzpp',this)">+x +z (incident oblique)</button>
+        <button class="pick-btn" onclick="pick('dir','xzpm',this)">+x −z (reflected oblique)</button>
+        <button class="pick-btn" onclick="pick('dir','xzmp',this)">−x +z</button>
+        <button class="pick-btn" onclick="pick('dir','xzmm',this)">−x −z</button>
+      </div>
+
+      <h3 class="mt16">Step 2 — Polarisation</h3>
+      <div class="pick-row mt8" id="polPicks">
+        <button class="pick-btn sel-teal" onclick="pick('pol','TE',this)">TE &nbsp;(E in ŷ)</button>
+        <button class="pick-btn" onclick="pick('pol','TM',this)">TM &nbsp;(H in ŷ, E in xz-plane)</button>
+      </div>
+
+      <h3 class="mt16">Step 3 — Which field?</h3>
+      <div class="pick-row mt8" id="fieldPicks">
+        <button class="pick-btn sel-teal" onclick="pick('fld','inc',this)">Incident</button>
+        <button class="pick-btn" onclick="pick('fld','ref',this)">Reflected</button>
+        <button class="pick-btn" onclick="pick('fld','tot',this)">Total (E_tot)</button>
+        <button class="pick-btn" onclick="pick('fld','trans',this)">Transmitted</button>
+      </div>
+    </div>
+
+    <div>
+      <div class="result-panel" id="builderResult">
+        <div id="builderContent"></div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ══════════════════════════════════════
+     SECTION 5 — E_tot SUMMARY TABLE
+══════════════════════════════════════ -->
+<section id="etot">
+<div class="container">
+  <h2><span class="bar"></span>E_tot = E_in + E_ref — complete summary table</h2>
+  <p>All cases in one place. These are the total fields in medium 1 (incident + reflected). Medium 2 only has the transmitted wave.</p>
+
+  <div class="card mt16" style="overflow-x:auto">
+    <table class="sum-table">
+      <thead>
+        <tr>
+          <th>Case</th>
+          <th>Geometry</th>
+          <th>E_incident</th>
+          <th>E_reflected</th>
+          <th>E_tot = E_in + E_ref</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="badge-n">N · TE/TM</span></td>
+          <td>Normal incidence<br><span style="color:var(--text3);font-family:monospace;font-size:0.75rem">φᵢ = 0</span></td>
+          <td class="grn">E₀ ŷ · e<sup>−jkzz</sup></td>
+          <td class="org">r · E₀ ŷ · e<sup>+jkzz</sup></td>
+          <td><span class="grn">E₀ ŷ</span> (e<sup>−jkzz</sup> + r·e<sup>+jkzz</sup>)</td>
+        </tr>
+        <tr>
+          <td><span class="badge-te">TE oblique</span></td>
+          <td>Plane of inc. = xz<br><span style="color:var(--text3);font-family:monospace;font-size:0.75rem">kₓ=k₁sinφᵢ, kz=k₁cosφᵢ</span></td>
+          <td class="grn">E₀ ŷ · e<sup>−j(kₓx+kzz)</sup></td>
+          <td class="org">rTE·E₀ ŷ · e<sup>−j(kₓx−kzz)</sup></td>
+          <td><span class="grn">E₀ ŷ · e<sup>−jkₓx</sup></span> [e<sup>−jkzz</sup> + rTE·e<sup>+jkzz</sup>]</td>
+        </tr>
+        <tr>
+          <td><span class="badge-tm">TM: Ex</span></td>
+          <td>x-component<br><span style="color:var(--text3);font-family:monospace;font-size:0.75rem">H in ŷ direction</span></td>
+          <td class="blu">E₀cosφᵢ · e<sup>−j(kₓx+kzz)</sup></td>
+          <td class="org">rTM·E₀cosφᵢ · e<sup>−j(kₓx−kzz)</sup></td>
+          <td><span class="blu">E₀cosφᵢ · e<sup>−jkₓx</sup></span> [e<sup>−jkzz</sup> + rTM·e<sup>+jkzz</sup>]</td>
+        </tr>
+        <tr>
+          <td><span class="badge-tm">TM: Ez</span></td>
+          <td>z-component<br><span style="color:var(--text3);font-family:monospace;font-size:0.75rem"><strong style="color:var(--coral2)">MINUS on reflected!</strong></span></td>
+          <td class="blu">E₀sinφᵢ · e<sup>−j(kₓx+kzz)</sup></td>
+          <td class="org">−rTM·E₀sinφᵢ · e<sup>−j(kₓx−kzz)</sup></td>
+          <td><span class="blu">E₀sinφᵢ · e<sup>−jkₓx</sup></span> [e<sup>−jkzz</sup> <span style="color:var(--red)">− rTM·e<sup>+jkzz</sup></span>]</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card mt16">
+    <h3>Pattern summary</h3>
+    <div class="grid3 mt12">
+      <div style="padding:14px;border-radius:8px;background:var(--bg3);border:1px solid var(--teal3)">
+        <div style="font-family:monospace;font-size:0.85rem;color:var(--teal2);margin-bottom:6px">TE: Ey</div>
+        <div style="font-family:monospace;font-size:0.78rem;color:var(--text2)">e<sup>−jkzz</sup> <span style="color:var(--teal2)">+</span> rTE·e<sup>+jkzz</sup></div>
+        <div style="font-size:0.75rem;color:var(--text3);margin-top:6px">Factor: e<sup>−jkₓx</sup> out front</div>
+      </div>
+      <div style="padding:14px;border-radius:8px;background:var(--bg3);border:1px solid rgba(55,138,221,.3)">
+        <div style="font-family:monospace;font-size:0.85rem;color:var(--blue2);margin-bottom:6px">TM: Ex</div>
+        <div style="font-family:monospace;font-size:0.78rem;color:var(--text2)">e<sup>−jkzz</sup> <span style="color:var(--teal2)">+</span> rTM·e<sup>+jkzz</sup></div>
+        <div style="font-size:0.75rem;color:var(--text3);margin-top:6px">Same pattern as TE!</div>
+      </div>
+      <div style="padding:14px;border-radius:8px;background:var(--bg3);border:1px solid rgba(226,75,74,.3)">
+        <div style="font-family:monospace;font-size:0.85rem;color:var(--coral2);margin-bottom:6px">TM: Ez</div>
+        <div style="font-family:monospace;font-size:0.78rem;color:var(--text2)">e<sup>−jkzz</sup> <span style="color:var(--red)">−</span> rTM·e<sup>+jkzz</sup></div>
+        <div style="font-size:0.75rem;color:var(--red);margin-top:6px">OPPOSITE sign!</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Wave vector diagram -->
+  <div class="card mt16">
+    <h3>Wave vector diagram (xz-plane geometry)</h3>
+    <svg viewBox="0 0 680 320" width="100%" style="display:block;margin-top:12px">
+      <defs>
+        <marker id="aw" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </marker>
+      </defs>
+      <!-- Interface -->
+      <line x1="60" y1="160" x2="620" y2="160" stroke="#444c56" stroke-width="2"/>
+      <text x="630" y="164" font-size="11" fill="#484f58" font-family="sans-serif">z=0</text>
+      <!-- Medium labels -->
+      <text x="80" y="100" font-size="13" fill="#5dcaa5" font-family="sans-serif" font-weight="600">Medium 1 (n₁)</text>
+      <text x="80" y="220" font-size="13" fill="#85b7eb" font-family="sans-serif" font-weight="600">Medium 2 (n₂)</text>
+      <!-- Normal -->
+      <line x1="340" y1="60" x2="340" y2="260" stroke="#444c56" stroke-width="1" stroke-dasharray="5,4"/>
+      <text x="346" y="56" font-size="11" fill="#484f58" font-family="sans-serif">normal <tspan font-weight="700">n</tspan></text>
+      <!-- Incident wave -->
+      <line x1="200" y1="50" x2="340" y2="160" stroke="#1D9E75" stroke-width="2.5" marker-end="url(#aw)"/>
+      <text x="180" y="40" font-size="12" fill="#5dcaa5" font-family="sans-serif" font-weight="700">k_i = k1·sinφi·<tspan font-weight="700">x</tspan> + k1·cosφi·ẑ</text>
+      <!-- Incident angle arc -->
+      <path d="M 340 160 m 0 -50 a 50 50 0 0 0 -35 35" fill="none" stroke="#1D9E75" stroke-width="1" stroke-dasharray="3,3"/>
+      <text x="290" y="120" font-size="11" fill="#5dcaa5" font-family="sans-serif">φᵢ</text>
+      <!-- Reflected wave -->
+      <line x1="340" y1="160" x2="480" y2="50" stroke="#D85A30" stroke-width="2.5" marker-end="url(#aw)"/>
+      <text x="450" y="40" font-size="12" fill="#f0997b" font-family="sans-serif" font-weight="700">k_r = k1·sinφi·<tspan font-weight="700">x</tspan> − k1·cosφi·ẑ</text>
+      <!-- Reflected angle arc -->
+      <path d="M 340 160 m 35 -35 a 50 50 0 0 1 0 -14" fill="none" stroke="#D85A30" stroke-width="1" stroke-dasharray="3,3"/>
+      <text x="366" y="120" font-size="11" fill="#f0997b" font-family="sans-serif">φᵣ=φᵢ</text>
+      <!-- Transmitted wave -->
+      <line x1="340" y1="160" x2="430" y2="270" stroke="#85b7eb" stroke-width="2.5" marker-end="url(#aw)"/>
+      <text x="430" y="285" font-size="12" fill="#85b7eb" font-family="sans-serif" font-weight="700">k_t = k2·sinφt·<tspan font-weight="700">x</tspan> + k2·cosφt·ẑ</text>
+      <!-- Transmitted angle arc -->
+      <path d="M 340 160 m 0 50 a 50 50 0 0 1 25 25" fill="none" stroke="#85b7eb" stroke-width="1" stroke-dasharray="3,3"/>
+      <text x="360" y="210" font-size="11" fill="#85b7eb" font-family="sans-serif">φₜ</text>
+      <!-- Phase factor labels on the rays -->
+      <text x="195" y="100" font-size="10" fill="#1D9E75" font-family="monospace">e^−j(kₓx+kzz)</text>
+      <text x="435" y="100" font-size="10" fill="#D85A30" font-family="monospace">e^−j(kₓx−kzz)</text>
+      <text x="385" y="245" font-size="10" fill="#378add" font-family="monospace">e^−j(k'ₓx+k'zz)</text>
+      <!-- E field indicators -->
+      <circle cx="270" cy="105" r="6" fill="none" stroke="#5dcaa5" stroke-width="1.5"/>
+      <circle cx="270" cy="105" r="2" fill="#5dcaa5"/>
+      <text x="280" y="109" font-size="10" fill="#5dcaa5" font-family="sans-serif">Eᵢ ŷ (TE)</text>
+    </svg>
+  </div>
+</div>
+</section>
+
+<!-- ══════════════════════════════════════
+     SECTION — WHICH EQUATION DO I WRITE?
+══════════════════════════════════════ -->
+<section id="decide">
+<div class="container">
+  <h2><span class="bar"></span>Which equation do I write? — reading the question</h2>
+  <p>This is the most important skill: looking at a problem and knowing instantly which form to write. Here is exactly what to look for in the wording of a question.</p>
+
+  <!-- DECISION FLOW -->
+  <div class="card mt16">
+    <h3>The 4 questions to ask yourself — in order</h3>
+    <svg viewBox="0 0 680 470" width="100%" style="display:block;margin-top:14px">
+      <defs>
+        <marker id="ad" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </marker>
+      </defs>
+
+      <!-- Q1 -->
+      <rect x="190" y="20" width="300" height="52" rx="10" fill="#161b22" stroke="#EF9F27" stroke-width="1.5"/>
+      <text x="340" y="42" text-anchor="middle" font-size="13" fill="#EF9F27" font-family="sans-serif" font-weight="700">Q1: Is an angle φᵢ given?</text>
+      <text x="340" y="60" text-anchor="middle" font-size="11" fill="#8b949e" font-family="sans-serif">("oblique", "60°", "plane of incidence")</text>
+
+      <!-- arrows down to NO / YES -->
+      <line x1="270" y1="72" x2="160" y2="108" stroke="#444c56" stroke-width="1.5" marker-end="url(#ad)"/>
+      <text x="195" y="95" font-size="11" fill="#5dcaa5" font-family="sans-serif" font-weight="700">NO</text>
+      <line x1="410" y1="72" x2="520" y2="108" stroke="#444c56" stroke-width="1.5" marker-end="url(#ad)"/>
+      <text x="470" y="95" font-size="11" fill="#85b7eb" font-family="sans-serif" font-weight="700">YES</text>
+
+      <!-- Normal branch -->
+      <rect x="40" y="110" width="240" height="60" rx="10" fill="rgba(239,159,39,0.08)" stroke="#EF9F27" stroke-width="1"/>
+      <text x="160" y="132" text-anchor="middle" font-size="12" fill="#EF9F27" font-family="sans-serif" font-weight="700">NORMAL INCIDENCE</text>
+      <text x="160" y="152" text-anchor="middle" font-size="12" fill="#e6edf3" font-family="monospace">E = E₀ ê · e^∓jkzz</text>
+      <text x="160" y="166" text-anchor="middle" font-size="10" fill="#8b949e" font-family="sans-serif">only z in the exponent</text>
+
+      <!-- Oblique branch -->
+      <rect x="400" y="110" width="240" height="60" rx="10" fill="rgba(55,138,221,0.08)" stroke="#378add" stroke-width="1"/>
+      <text x="520" y="132" text-anchor="middle" font-size="12" fill="#85b7eb" font-family="sans-serif" font-weight="700">OBLIQUE INCIDENCE</text>
+      <text x="520" y="152" text-anchor="middle" font-size="12" fill="#e6edf3" font-family="monospace">E = E₀ ê · e^−j(kₓx ∓ kzz)</text>
+      <text x="520" y="166" text-anchor="middle" font-size="10" fill="#8b949e" font-family="sans-serif">both x and z in exponent</text>
+
+      <!-- Q2 -->
+      <rect x="190" y="200" width="300" height="52" rx="10" fill="#161b22" stroke="#1D9E75" stroke-width="1.5"/>
+      <text x="340" y="222" text-anchor="middle" font-size="13" fill="#5dcaa5" font-family="sans-serif" font-weight="700">Q2: Which direction does it travel?</text>
+      <text x="340" y="240" text-anchor="middle" font-size="11" fill="#8b949e" font-family="sans-serif">incident (toward) vs reflected (away)</text>
+      <line x1="340" y1="170" x2="340" y2="198" stroke="#444c56" stroke-width="1.5" marker-end="url(#ad)"/>
+
+      <line x1="270" y1="252" x2="190" y2="285" stroke="#444c56" stroke-width="1.5" marker-end="url(#ad)"/>
+      <line x1="410" y1="252" x2="490" y2="285" stroke="#444c56" stroke-width="1.5" marker-end="url(#ad)"/>
+
+      <rect x="55" y="288" width="240" height="54" rx="10" fill="rgba(29,158,117,0.08)" stroke="#1D9E75" stroke-width="1"/>
+      <text x="175" y="310" text-anchor="middle" font-size="12" fill="#5dcaa5" font-family="sans-serif" font-weight="700">+z (incident, toward)</text>
+      <text x="175" y="330" text-anchor="middle" font-size="12" fill="#e6edf3" font-family="monospace">e^−jkzz  →  MINUS</text>
+
+      <rect x="385" y="288" width="240" height="54" rx="10" fill="rgba(216,90,48,0.08)" stroke="#D85A30" stroke-width="1"/>
+      <text x="505" y="310" text-anchor="middle" font-size="12" fill="#f0997b" font-family="sans-serif" font-weight="700">−z (reflected, away)</text>
+      <text x="505" y="330" text-anchor="middle" font-size="12" fill="#e6edf3" font-family="monospace">e^+jkzz  →  PLUS</text>
+
+      <!-- Q3 -->
+      <rect x="190" y="372" width="300" height="52" rx="10" fill="#161b22" stroke="#85b7eb" stroke-width="1.5"/>
+      <text x="340" y="394" text-anchor="middle" font-size="13" fill="#85b7eb" font-family="sans-serif" font-weight="700">Q3: TE or TM? → picks ê direction</text>
+      <text x="340" y="412" text-anchor="middle" font-size="11" fill="#8b949e" font-family="sans-serif">TE → êy &nbsp;|&nbsp; TM → êx and êz</text>
+      <line x1="340" y1="342" x2="340" y2="370" stroke="#444c56" stroke-width="1.5" marker-end="url(#ad)"/>
+
+      <text x="340" y="450" text-anchor="middle" font-size="12" fill="#EF9F27" font-family="sans-serif" font-weight="700">Q4: Need total field? → E_tot = E_in + E_ref</text>
+    </svg>
+  </div>
+
+  <!-- CUE TABLE -->
+  <div class="card mt16" style="overflow-x:auto">
+    <h3>Cue table — what the wording tells you</h3>
+    <table class="sum-table" style="margin-top:10px">
+      <thead>
+        <tr>
+          <th>If the question says…</th>
+          <th>It means…</th>
+          <th>Write this form</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td style="font-family:sans-serif;color:var(--text4)">"normal incidence", "perpendicular", no angle, "propagating in z"</td>
+          <td style="font-family:sans-serif">Only z-direction travel</td>
+          <td class="amb">E₀ ê · e<sup>−jkzz</sup></td>
+        </tr>
+        <tr>
+          <td style="font-family:sans-serif;color:var(--text4)">"angle of incidence φᵢ = 60°", "oblique", "plane of incidence"</td>
+          <td style="font-family:sans-serif">Travel in x AND z</td>
+          <td class="blu">E₀ ê · e<sup>−j(kₓx + kzz)</sup></td>
+        </tr>
+        <tr>
+          <td style="font-family:sans-serif;color:var(--text4)">"propagation direction k = (1/√2)(<span class="nhat">x</span> + ẑ)"</td>
+          <td style="font-family:sans-serif">k has x and z parts → split it</td>
+          <td class="blu">E₀ ê · e<sup>−j(kₓx + kzz)</sup></td>
+        </tr>
+        <tr>
+          <td style="font-family:sans-serif;color:var(--text4)">"incident wave", "approaching", "toward the interface"</td>
+          <td style="font-family:sans-serif">Going +z</td>
+          <td class="grn">e<sup>−jkzz</sup> &nbsp;(minus)</td>
+        </tr>
+        <tr>
+          <td style="font-family:sans-serif;color:var(--text4)">"reflected wave", "going back", "away from interface"</td>
+          <td style="font-family:sans-serif">Going −z</td>
+          <td class="org">e<sup>+jkzz</sup> &nbsp;(plus)</td>
+        </tr>
+        <tr>
+          <td style="font-family:sans-serif;color:var(--text4)">"TE wave", "E perpendicular to plane of incidence"</td>
+          <td style="font-family:sans-serif">E only in ŷ</td>
+          <td class="grn">ê = ŷ &nbsp;(E_y only)</td>
+        </tr>
+        <tr>
+          <td style="font-family:sans-serif;color:var(--text4)">"TM wave", "H perpendicular to plane", "E in plane"</td>
+          <td style="font-family:sans-serif">E in xz-plane</td>
+          <td class="blu">ê = <span class="nhat">x</span> and ẑ (E_x, E_z)</td>
+        </tr>
+        <tr>
+          <td style="font-family:sans-serif;color:var(--text4)">"total field", "field in region 1", "field at z = −1m", "standing wave"</td>
+          <td style="font-family:sans-serif">Sum incident + reflected</td>
+          <td class="amb">E_tot = E_in + E_ref</td>
+        </tr>
+        <tr>
+          <td style="font-family:sans-serif;color:var(--text4)">"field in region 2", "transmitted field", "z &gt; 0"</td>
+          <td style="font-family:sans-serif">Only transmitted wave exists</td>
+          <td class="blu">E_trans = t·E₀ ê · e<sup>−jk₂z</sup></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="info-box mt16">
+    💡 <strong>The golden rule:</strong> count how many coordinates appear in the propagation. One coordinate (just z) = normal incidence. Two coordinates (x and z) = oblique. The presence of an angle is your biggest clue.
+  </div>
+
+  <!-- k decomposition graph -->
+  <div class="card mt16">
+    <h3>How kₓ and kz come from k and φ — the decomposition</h3>
+    <p>When a question gives you an angle φᵢ, you split the wavenumber k into its x and z parts. This is just trigonometry on the wave vector.</p>
+    <svg viewBox="0 0 680 280" width="100%" style="display:block;margin-top:12px">
+      <defs>
+        <marker id="ak" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </marker>
+      </defs>
+      <!-- axes -->
+      <line x1="120" y1="230" x2="120" y2="40" stroke="#444c56" stroke-width="1.5" marker-end="url(#ak)"/>
+      <text x="106" y="40" font-size="13" fill="#8b949e" font-family="sans-serif">z</text>
+      <line x1="120" y1="230" x2="560" y2="230" stroke="#444c56" stroke-width="1.5" marker-end="url(#ak)"/>
+      <text x="565" y="234" font-size="13" fill="#8b949e" font-family="sans-serif">x</text>
+      <!-- k vector at angle phi from z axis -->
+      <line x1="120" y1="230" x2="380" y2="80" stroke="#EF9F27" stroke-width="3" marker-end="url(#ak)"/>
+      <text x="250" y="135" font-size="15" fill="#EF9F27" font-family="sans-serif" font-weight="700">k</text>
+      <!-- kz component (vertical projection) -->
+      <line x1="120" y1="230" x2="120" y2="80" stroke="#1D9E75" stroke-width="2" stroke-dasharray="5,4"/>
+      <line x1="120" y1="80" x2="380" y2="80" stroke="#444c56" stroke-width="0.5" stroke-dasharray="3,3"/>
+      <text x="80" y="155" font-size="13" fill="#5dcaa5" font-family="sans-serif" font-weight="700">kz</text>
+      <text x="60" y="172" font-size="11" fill="#5dcaa5" font-family="sans-serif">= k cosφ</text>
+      <!-- kx component (horizontal projection) -->
+      <line x1="120" y1="230" x2="380" y2="230" stroke="#85b7eb" stroke-width="2" stroke-dasharray="5,4"/>
+      <line x1="380" y1="230" x2="380" y2="80" stroke="#444c56" stroke-width="0.5" stroke-dasharray="3,3"/>
+      <text x="240" y="252" font-size="13" fill="#85b7eb" font-family="sans-serif" font-weight="700">kx = k sinφ</text>
+      <!-- angle arc -->
+      <path d="M 120 150 A 80 80 0 0 1 165 95" fill="none" stroke="#EF9F27" stroke-width="1.5"/>
+      <text x="138" y="135" font-size="13" fill="#EF9F27" font-family="sans-serif">φ</text>
+      <!-- formulas box -->
+      <rect x="430" y="90" width="220" height="110" rx="10" fill="#161b22" stroke="#30363d" stroke-width="1"/>
+      <text x="450" y="118" font-size="13" fill="#e6edf3" font-family="monospace">kx = k·sinφ</text>
+      <text x="450" y="142" font-size="13" fill="#e6edf3" font-family="monospace">kz = k·cosφ</text>
+      <text x="450" y="170" font-size="12" fill="#8b949e" font-family="monospace">k = ω√(με)</text>
+      <text x="450" y="190" font-size="12" fill="#8b949e" font-family="monospace">  = 2π/λ</text>
+    </svg>
+    <div class="info-box" style="font-size:0.82rem">📐 Angle φ is measured <strong>from the normal</strong> (the z-axis), not from the surface. So at normal incidence φ=0: kₓ = k·sin0 = 0 (no x-travel), kz = k·cos0 = k (all in z). That is why normal incidence has only the z-term!</div>
+  </div>
+</div>
+</section>
+
+<!-- ══════════════════════════════════════
+     SECTION 6 — WAVE SIMULATOR
+══════════════════════════════════════ -->
+<section id="sim">
+<div class="container">
+  <h2><span class="bar"></span>Wave simulator — see the standing wave pattern</h2>
+  <p>This shows the E-field amplitude as a function of z in medium 1 (z &lt; 0), for both TE and TM waves. Adjust the reflection coefficient to see how the standing-wave pattern changes.</p>
+
+  <div class="card mt16">
+    <canvas id="waveCanvas"></canvas>
+    <div class="sim-controls">
+      <label>|r| <input type="range" id="rSlider" min="0" max="100" value="70" oninput="document.getElementById('rLbl').textContent=(this.value/100).toFixed(2);"> <span id="rLbl">0.70</span></label>
+      <label>Mode:
+        <select id="modeSelect">
+          <option value="te">TE (Ey)</option>
+          <option value="tm_x">TM: Ex component (sum)</option>
+          <option value="tm_z">TM: Ez component (difference)</option>
+        </select>
+      </label>
+      <label>φᵢ: <input type="range" id="angSlider" min="0" max="85" value="30" oninput="document.getElementById('angLbl').textContent=this.value+'°';"> <span id="angLbl">30°</span></label>
+      <button class="sim-btn" onclick="togglePause()">⏸ Pause</button>
+    </div>
+    <div style="display:flex;gap:20px;margin-top:10px;flex-wrap:wrap">
+      <div style="display:flex;align-items:center;gap:6px;font-size:0.78rem;color:var(--text2)"><div style="width:12px;height:3px;background:#1D9E75;border-radius:2px"></div>Incident</div>
+      <div style="display:flex;align-items:center;gap:6px;font-size:0.78rem;color:var(--text2)"><div style="width:12px;height:3px;background:#D85A30;border-radius:2px"></div>Reflected</div>
+      <div style="display:flex;align-items:center;gap:6px;font-size:0.78rem;color:var(--text2)"><div style="width:12px;height:3px;background:#EF9F27;border-radius:2px"></div>Total (E_tot)</div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ══════════════════════════════════════
+     SECTION — SAMPLE QUESTIONS
+══════════════════════════════════════ -->
+<section id="samples">
+<div class="container">
+  <h2><span class="bar"></span>Sample questions — worked from your course exercises</h2>
+  <p>These are based on the supplementary exercises from your course. For each one, notice the cue in the wording that tells you which equation form to write.</p>
+
+  <!-- Q1 -->
+  <div class="card mt16" style="border-color:rgba(55,138,221,.3)">
+    <span class="badge-tm">Sample 1 · Exercise b</span>
+    <h3 class="mt8">Propagation direction with both x and z components</h3>
+    <div class="eq" style="background:rgba(55,138,221,0.05)">
+      A TEM wave in free space has <strong>E(r=0) = 3 ŷ</strong> V/m, propagation direction<br>
+      <strong><span class="nhat">k</span> = (1/√2)(<span class="nhat">x</span> + ẑ)</strong>, and ω = 2π·10⁸ rad/s. Find E(r).
+    </div>
+    <div style="background:rgba(239,159,39,0.08);border-left:3px solid var(--amber);padding:10px 14px;border-radius:0 8px 8px 0;margin:10px 0;font-size:0.84rem;color:var(--amber)">
+      🔍 <strong>Cue:</strong> the propagation direction has <em>both</em> <span class="nhat">x</span> and ẑ parts → this is oblique-style → write the <strong>e<sup>−j(kₓx + kzz)</sup></strong> form. E is in ŷ.
+    </div>
+    <div class="eq" style="line-height:2.2">
+      <strong>Step 1 — find k:</strong> &nbsp; k = ω/c = 2π·10⁸ / 3·10⁸ = <em>2π/3 rad/m</em><br><br>
+      <strong>Step 2 — split into components</strong> (<span class="nhat">k</span> = (1/√2)(<span class="nhat">x</span>+ẑ)):<br>
+      &nbsp;&nbsp;kₓ = k/√2 = 2π/(3√2) ≈ <em>1.48 rad/m</em><br>
+      &nbsp;&nbsp;kz = k/√2 = 2π/(3√2) ≈ <em>1.48 rad/m</em><br><br>
+      <strong>Step 3 — write the field:</strong><br>
+      &nbsp;&nbsp;<strong style="color:var(--blue2)">E(r) = 3 ŷ · e<sup>−j(kₓx + kzz)</sup></strong><br>
+      &nbsp;&nbsp;= 3 ŷ · e<sup>−j·1.48·(x + z)</sup> &nbsp; V/m
+    </div>
+    <p style="font-size:0.82rem">This is the cleanest example of <em>when</em> you write the two-coordinate form: the wave does not travel along a single axis, so the phase has both kₓx and kzz.</p>
+  </div>
+
+  <!-- Q2 -->
+  <div class="card mt16" style="border-color:rgba(239,159,39,.3)">
+    <span class="badge-n">Sample 2 · Exercise c</span>
+    <h3 class="mt8">Normal incidence — total field in region 1</h3>
+    <div class="eq" style="background:rgba(239,159,39,0.05)">
+      A plane wave in free space propagates toward a dielectric under <strong>normal incidence</strong>.<br>
+      Incident amplitude 25 V/m, f = 37.5 MHz. Find the field at <strong>z = −1m</strong> and <strong>z = +1m</strong>.
+    </div>
+    <div style="background:rgba(239,159,39,0.08);border-left:3px solid var(--amber);padding:10px 14px;border-radius:0 8px 8px 0;margin:10px 0;font-size:0.84rem;color:var(--amber)">
+      🔍 <strong>Cue 1:</strong> "normal incidence" → only z in exponent, <strong>e<sup>∓jkzz</sup></strong>.<br>
+      🔍 <strong>Cue 2:</strong> z = −1m is in <em>region 1</em> (before the interface) → there's an incident AND reflected wave → use <strong>E_tot = E_in + E_ref</strong>.<br>
+      🔍 <strong>Cue 3:</strong> z = +1m is in <em>region 2</em> → only the transmitted wave.
+    </div>
+    <div class="eq" style="line-height:2.2">
+      <strong>Step 1 — wavenumber:</strong> k₁ = 2πf/c = 2π·37.5·10⁶/3·10⁸ = <em>π/4 rad/m</em><br>
+      &nbsp;&nbsp;(λ = c/f = 8 m)<br><br>
+      <strong>Step 2 — region 1 (z = −1m): total field</strong><br>
+      &nbsp;&nbsp;<strong style="color:var(--amber)">E_tot(z) = E₀ <span class="nhat">x</span> (e<sup>−jk₁z</sup> + r·e<sup>+jk₁z</sup>)</strong><br>
+      &nbsp;&nbsp;with E₀ = 25 V/m, and r from Fresnel (needs ε of the dielectric)<br><br>
+      <strong>Step 3 — region 2 (z = +1m): transmitted only</strong><br>
+      &nbsp;&nbsp;<strong style="color:var(--blue2)">E_trans(z) = t·E₀ <span class="nhat">x</span> · e<sup>−jk₂z</sup></strong>
+    </div>
+    <div class="warn-box" style="font-size:0.82rem">⚠️ The key decision here: <strong>region 1 needs E_tot</strong> (two waves), but <strong>region 2 needs only E_trans</strong> (one wave). The interface separates them. Plug in r and t once you know the dielectric ε from the figure.</div>
+  </div>
+
+  <!-- Q3 -->
+  <div class="card mt16" style="border-color:rgba(29,158,117,.3)">
+    <span class="badge-te">Sample 3 · Exercise d</span>
+    <h3 class="mt8">Oblique incidence — reflection, transmission, tangential field</h3>
+    <div class="eq" style="background:rgba(29,158,117,0.05)">
+      A plane wave in free space approaches a dielectric interface at <strong>φᵢ = 60°</strong>.<br>
+      Calculate r and t. Determine the <strong>tangential E-field in both regions</strong>.
+    </div>
+    <div style="background:rgba(29,158,117,0.08);border-left:3px solid var(--teal);padding:10px 14px;border-radius:0 8px 8px 0;margin:10px 0;font-size:0.84rem;color:var(--teal2)">
+      🔍 <strong>Cue 1:</strong> angle φᵢ = 60° given → <strong>oblique</strong> → e<sup>−j(kₓx ∓ kzz)</sup> forms.<br>
+      🔍 <strong>Cue 2:</strong> "tangential E-field" → the component <em>along the interface</em> (x-direction here).<br>
+      🔍 <strong>Cue 3:</strong> "both regions" → region 1 = E_tot (in+ref), region 2 = transmitted.
+    </div>
+    <div class="eq" style="line-height:2.2">
+      <strong>Step 1 — Snell's law → φₜ:</strong><br>
+      &nbsp;&nbsp;sinφₜ = (n₁/n₂)·sin60° &nbsp;→ solve for φₜ<br><br>
+      <strong>Step 2 — components:</strong> kₓ = k₁ sin60°, &nbsp; kz = k₁ cos60°<br><br>
+      <strong>Step 3 — Fresnel (pick TE or TM):</strong><br>
+      &nbsp;&nbsp;rTE = (Z₂cosφᵢ − Z₁cosφₜ)/(Z₂cosφᵢ + Z₁cosφₜ)<br>
+      &nbsp;&nbsp;tTE = 2Z₂cosφᵢ/(Z₂cosφᵢ + Z₁cosφₜ)<br><br>
+      <strong>Step 4 — tangential field, region 1</strong> (TE: E = E_y is tangential):<br>
+      &nbsp;&nbsp;<strong style="color:var(--teal2)">E_y,tot = E₀ e<sup>−jkₓx</sup>(e<sup>−jkzz</sup> + rTE·e<sup>+jkzz</sup>)</strong><br><br>
+      <strong>Step 5 — tangential field, region 2:</strong><br>
+      &nbsp;&nbsp;<strong style="color:var(--blue2)">E_y,trans = tTE·E₀ e<sup>−j(k'ₓx + k'zz)</sup></strong>
+    </div>
+    <div class="info-box" style="font-size:0.82rem">💡 For TE, the entire E-field (E_y) is already tangential to the interface, so the "tangential field" is just E_y itself. For TM you would take the E_x component as the tangential one.</div>
+  </div>
+
+  <!-- decision recap -->
+  <div class="card mt24" style="border-color:rgba(239,159,39,.4)">
+    <h3 style="color:var(--amber)">Recap — the same 3 questions every time</h3>
+    <div class="grid3 mt12">
+      <div style="padding:14px;border-radius:8px;background:var(--bg3);border:1px solid var(--border)">
+        <div style="font-size:0.82rem;font-weight:700;color:var(--amber)">1. Angle given?</div>
+        <div style="font-size:0.78rem;color:var(--text2);margin-top:6px">No → normal (e<sup>∓jkzz</sup>)<br>Yes → oblique (e<sup>−j(kₓx∓kzz)</sup>)</div>
+      </div>
+      <div style="padding:14px;border-radius:8px;background:var(--bg3);border:1px solid var(--border)">
+        <div style="font-size:0.82rem;font-weight:700;color:var(--teal2)">2. Which region?</div>
+        <div style="font-size:0.78rem;color:var(--text2);margin-top:6px">Region 1 → E_tot = E_in+E_ref<br>Region 2 → E_trans only</div>
+      </div>
+      <div style="padding:14px;border-radius:8px;background:var(--bg3);border:1px solid var(--border)">
+        <div style="font-size:0.82rem;font-weight:700;color:var(--blue2)">3. TE or TM?</div>
+        <div style="font-size:0.78rem;color:var(--text2);margin-top:6px">TE → ê = ŷ<br>TM → ê = <span class="nhat">x</span> and ẑ</div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ══════════════════════════════════════
+     SECTION 7 — EXAM NOTES
+══════════════════════════════════════ -->
+<section id="notes">
+<div class="container">
+  <h2><span class="bar"></span>Exam quick reference</h2>
+
+  <div class="grid2 mt16">
+    <div class="card" style="border-color:rgba(239,159,39,.3)">
+      <h3 style="color:var(--amber)">⚡ Exam workflow (3 steps)</h3>
+      <div class="eq" style="line-height:2.5">
+        <strong>Step 1:</strong> Use Snell's law → find φₜ<br>
+        &nbsp;&nbsp;n₁·sinφᵢ = n₂·sinφₜ<br><br>
+        <strong>Step 2:</strong> Compute kₓ, kz from φᵢ and φₜ<br>
+        &nbsp;&nbsp;kₓ = k₁ sinφᵢ &nbsp;·&nbsp; kz = k₁ cosφᵢ<br><br>
+        <strong>Step 3:</strong> Apply Fresnel → find r, t<br>
+        &nbsp;&nbsp;Substitute into E_tot formula
+      </div>
+    </div>
+
+    <div class="card" style="border-color:rgba(226,75,74,.3)">
+      <h3 style="color:var(--red)">🚨 Common exam mistakes</h3>
+      <div style="font-size:0.85rem;line-height:1.9;color:var(--text2)">
+        ❌ Forgetting the <strong style="color:var(--coral2)">MINUS on Ez,reflected</strong> in TM<br>
+        ❌ Wrong denominator in rTE (slide 15 has typo!)<br>
+        ❌ Using φᵢ instead of φₜ in rTM formula<br>
+        ❌ Forgetting <strong style="color:var(--text)">e<sup>−jkₓx</sup></strong> common factor in E_tot<br>
+        ❌ Claiming Brewster angle works for TE<br>
+        ❌ Applying critical angle when n₁ &lt; n₂
+      </div>
+    </div>
+
+    <div class="card" style="border-color:rgba(29,158,117,.3)">
+      <h3 style="color:var(--teal2)">✅ Fresnel equations (correct version)</h3>
+      <div class="eq" style="line-height:2.4;font-size:0.82rem">
+        <em>rTE = (Z₂cosφᵢ − Z₁cosφₜ) / (Z₂cosφᵢ + Z₁cosφₜ)</em><br>
+        <em>tTE = 2Z₂cosφᵢ / (Z₂cosφᵢ + Z₁cosφₜ)</em><br>
+        <em>rTM = (Z₂cosφₜ − Z₁cosφᵢ) / (Z₂cosφₜ + Z₁cosφᵢ)</em><br>
+        <em>tTM = 2Z₂cosφᵢ / (Z₂cosφₜ + Z₁cosφᵢ)</em>
+      </div>
+    </div>
+
+    <div class="card" style="border-color:rgba(55,138,221,.3)">
+      <h3 style="color:var(--blue2)">📌 Special angles</h3>
+      <div class="eq" style="line-height:2.5;font-size:0.82rem">
+        <strong>Critical angle</strong> (only if n₁ &gt; n₂):<br>
+        &nbsp;&nbsp;φ꜀ = arcsin(n₂/n₁)<br><br>
+        <strong>Brewster angle</strong> (TM only, rTM = 0):<br>
+        &nbsp;&nbsp;φB = arctan(n₂/n₁) &nbsp;[for μ₁=μ₂]<br><br>
+        <strong>Identities:</strong><br>
+        &nbsp;&nbsp;1 + rTE = tTE<br>
+        &nbsp;&nbsp;1 + rTM = (cosφₜ/cosφᵢ)·tTM
+      </div>
+    </div>
+  </div>
+
+  <!-- Full E_tot boxed for printing -->
+  <div class="card mt24" style="border-color:rgba(29,158,117,.5)">
+    <h3>Complete E_tot expressions — box to memorise</h3>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px">
+      <div>
+        <div style="font-size:0.8rem;font-weight:700;color:var(--teal2);margin-bottom:6px">Normal incidence</div>
+        <div class="eq" style="font-size:0.8rem;line-height:2">
+          E_tot = E₀ ŷ · (e<sup>−jkzz</sup> + r·e<sup>+jkzz</sup>)
+        </div>
+      </div>
+      <div>
+        <div style="font-size:0.8rem;font-weight:700;color:var(--teal2);margin-bottom:6px">TE oblique</div>
+        <div class="eq" style="font-size:0.8rem;line-height:2">
+          E_tot = E₀ ŷ · e<sup>−jkₓx</sup> · (e<sup>−jkzz</sup> + rTE·e<sup>+jkzz</sup>)
+        </div>
+      </div>
+      <div>
+        <div style="font-size:0.8rem;font-weight:700;color:var(--blue2);margin-bottom:6px">TM oblique — x component</div>
+        <div class="eq" style="font-size:0.8rem;line-height:2">
+          Ex,tot = E₀cosφᵢ · e<sup>−jkₓx</sup> · (e<sup>−jkzz</sup> + rTM·e<sup>+jkzz</sup>)
+        </div>
+      </div>
+      <div>
+        <div style="font-size:0.8rem;font-weight:700;color:var(--coral2);margin-bottom:6px">TM oblique — z component</div>
+        <div class="eq" style="font-size:0.8rem;line-height:2">
+          Ez,tot = E₀sinφᵢ · e<sup>−jkₓx</sup> · (e<sup>−jkzz</sup> <strong style="color:var(--red)">−</strong> rTM·e<sup>+jkzz</sup>)
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<div style="height:40px"></div>
+
+<script>
+// ── BUILDER STATE ──
+const bState = { dir:'nz+', pol:'TE', fld:'inc' };
+
+function pick(key, val, btn) {
+  bState[key] = val;
+  const grpMap = {dir:'dirPicks', pol:'polPicks', fld:'fieldPicks'};
+  document.querySelectorAll('#'+grpMap[key]+' .pick-btn').forEach(b => {
+    b.classList.remove('sel-teal','sel-blue','sel-amber');
+  });
+  const cls = key==='pol' ? (val==='TM'?'sel-blue':'sel-teal') : key==='dir' ? 'sel-amber' : 'sel-teal';
+  btn.classList.add(cls);
+  renderBuilder();
+}
+
+function renderBuilder() {
+  const { dir, pol, fld } = bState;
+  const panel = document.getElementById('builderResult');
+  panel.className = 'result-panel' + (pol==='TM' ? ' tm-mode' : '');
+
+  const isTM = pol === 'TM';
+  const colorTE = '#5dcaa5', colorTM = '#85b7eb', colorRed = '#f0997b', colorAmber = '#EF9F27';
+  const mainColor = isTM ? colorTM : colorTE;
+
+  // Phase factor for each direction
+  const phases = {
+    'nz+':  { phase: 'e<sup>−jkzz</sup>',         dir_label: 'traveling in +z (normal incidence)' },
+    'nz-':  { phase: 'e<sup>+jkzz</sup>',          dir_label: 'traveling in −z (reflected, normal)' },
+    'xzpp': { phase: 'e<sup>−j(kₓx+kzz)</sup>',   dir_label: 'traveling in +x, +z (oblique incident)' },
+    'xzpm': { phase: 'e<sup>−j(kₓx−kzz)</sup>',   dir_label: 'traveling in +x, −z (oblique reflected)' },
+    'xzmp': { phase: 'e<sup>−j(−kₓx+kzz)</sup>',  dir_label: 'traveling in −x, +z' },
+    'xzmm': { phase: 'e<sup>−j(−kₓx−kzz)</sup>',  dir_label: 'traveling in −x, −z' },
+  };
+
+  const ph = phases[dir];
+
+  let html = '';
+  let eqContent = '';
+  const lbl = fld === 'inc' ? 'Incident' : fld === 'ref' ? 'Reflected' : fld === 'trans' ? 'Transmitted' : 'Total (E_tot)';
+
+  if (dir === 'nz+' || dir === 'nz-') {
+    // Normal incidence
+    if (fld === 'inc') {
+      eqContent = `<strong style="color:${mainColor}"><b>E</b>_inc = E₀ ŷ · ${ph.phase}</strong>`;
+    } else if (fld === 'ref') {
+      eqContent = `<strong style="color:${colorRed}"><b>E</b>_ref = r · E₀ ŷ · e<sup>+jkzz</sup></strong>`;
+    } else if (fld === 'tot') {
+      eqContent = `<strong style="color:${colorAmber}"><b>E</b>_tot = E₀ ŷ · (e<sup>−jkzz</sup> + r · e<sup>+jkzz</sup>)</strong>`;
+    } else {
+      eqContent = `<strong style="color:var(--blue2)"><b>E</b>_trans = t · E₀ ŷ · e<sup>−jk'zz</sup></strong><br><span style="color:var(--text3);font-size:0.8rem">k'z = k₂ (for normal incidence, φₜ = 0)</span>`;
+    }
+  } else if (!isTM) {
+    // TE oblique
+    const rfac = dir==='xzpp'? '' : dir==='xzpm' ? 'rTE · ' : '';
+    if (fld === 'inc') {
+      eqContent = `<strong style="color:${colorTE}"><b>E</b>_inc = E₀ ŷ · e<sup>−j(kₓx + kzz)</sup></strong>`;
+    } else if (fld === 'ref') {
+      eqContent = `<strong style="color:${colorRed}"><b>E</b>_ref = rTE · E₀ ŷ · e<sup>−j(kₓx − kzz)</sup></strong><br><span style="font-size:0.8rem;color:var(--text2)">Note: kz reverses sign (traveling in −z now)</span>`;
+    } else if (fld === 'trans') {
+      eqContent = `<strong style="color:var(--blue2)"><b>E</b>_trans = tTE · E₀ ŷ · e<sup>−j(k'ₓx + k'zz)</sup></strong><br><span style="font-size:0.8rem;color:var(--text2)">k'ₓ = k₁sinφᵢ (same as incident!) &nbsp; k'z = k₂cosφₜ</span>`;
+    } else {
+      eqContent = `<strong style="color:${colorAmber}"><b>E</b>_tot = E₀ ŷ · e<sup>−jkₓx</sup> · (e<sup>−jkzz</sup> + rTE · e<sup>+jkzz</sup>)</strong><br><span style="font-size:0.8rem;color:var(--text2)">Factor e<sup>−jkₓx</sup> out front = traveling wave in x direction</span>`;
+    }
+  } else {
+    // TM oblique
+    if (fld === 'inc') {
+      eqContent = `<strong style="color:${colorTM}">Ex,i = E₀ cosφᵢ · e<sup>−j(kₓx + kzz)</sup></strong><br>` +
+                  `<strong style="color:${colorTM}">Ez,i = E₀ sinφᵢ · e<sup>−j(kₓx + kzz)</sup></strong><br>` +
+                  `<span style="color:var(--text2);font-size:0.82rem">Hy,i = (E₀/Z₁) · e<sup>−j(kₓx + kzz)</sup></span>`;
+    } else if (fld === 'ref') {
+      eqContent = `<strong style="color:${colorRed}">Ex,r = rTM · E₀ cosφᵢ · e<sup>−j(kₓx − kzz)</sup></strong><br>` +
+                  `<strong style="color:${colorRed}">Ez,r = <span style="color:#E24B4A">−</span>rTM · E₀ sinφᵢ · e<sup>−j(kₓx − kzz)</sup></strong><br>` +
+                  `<span style="font-size:0.8rem;color:var(--amber)">⚠️ Minus sign on Ez,r — critical! From Slide 13.</span>`;
+    } else if (fld === 'trans') {
+      eqContent = `<strong style="color:var(--blue2)">Ex,t = tTM · E₀ cosφₜ · e<sup>−j(k'ₓx + k'zz)</sup></strong><br>` +
+                  `<strong style="color:var(--blue2)">Ez,t = tTM · E₀ sinφₜ · e<sup>−j(k'ₓx + k'zz)</sup></strong>`;
+    } else {
+      eqContent = `<strong style="color:${colorAmber}">Ex,tot = E₀cosφᵢ · e<sup>−jkₓx</sup> · (e<sup>−jkzz</sup> + rTM·e<sup>+jkzz</sup>)</strong><br><br>` +
+                  `<strong style="color:${colorAmber}">Ez,tot = E₀sinφᵢ · e<sup>−jkₓx</sup> · (e<sup>−jkzz</sup> <span style="color:#E24B4A">−</span> rTM·e<sup>+jkzz</sup>)</strong><br>` +
+                  `<span style="font-size:0.8rem;color:var(--coral2)">Ex has + sign, Ez has − sign in the standing-wave part!</span>`;
+    }
+  }
+
+  html = `<div style="display:flex;align-items:center;gap:8px;margin-bottom:12px">
+    <span class="badge-${isTM?'tm':'te'}">${pol}</span>
+    <span style="font-size:0.8rem;color:var(--text2)">${lbl} · ${ph.dir_label}</span>
+  </div>
+  <div class="eq" style="background:rgba(${isTM?'55,138,221':'29,158,117'},0.06);border-color:rgba(${isTM?'55,138,221':'29,158,117'},.3);font-size:0.88rem;line-height:2.6">
+    ${eqContent}
+  </div>
+  <div style="margin-top:10px;font-size:0.82rem;color:var(--text3)">
+    Phase factor: <code style="font-size:0.8rem">${ph.phase}</code> &nbsp;→ ${ph.dir_label}
+  </div>`;
+
+  document.getElementById('builderContent').innerHTML = html;
+}
+
+renderBuilder();
+
+// ── WAVE SIMULATOR ──
+const canvas = document.getElementById('waveCanvas');
+let wt = 0, paused = false, raf;
+
+function resizeCanvas() {
+  const r = canvas.getBoundingClientRect();
+  if (r.width > 0) { canvas.width = Math.floor(r.width); canvas.height = 200; }
+}
+resizeCanvas();
+window.addEventListener('resize', resizeCanvas);
+
+function togglePause() {
+  paused = !paused;
+  document.querySelector('#sim .sim-btn').textContent = paused ? '▶ Play' : '⏸ Pause';
+}
+
+function waveFrame() {
+  const W = canvas.width, H = canvas.height;
+  const ctx = canvas.getContext('2d');
+  const r = document.getElementById('rSlider').value / 100;
+  const mode = document.getElementById('modeSelect').value;
+  const phi = document.getElementById('angSlider').value * Math.PI / 180;
+  const kz = Math.cos(phi);
+
+  ctx.fillStyle = '#0a0e14';
+  ctx.fillRect(0, 0, W, H);
+
+  // Grid lines
+  ctx.strokeStyle = 'rgba(48,54,61,0.4)';
+  ctx.lineWidth = 0.5;
+  for (let i = 1; i < 4; i++) {
+    ctx.beginPath(); ctx.moveTo(0, i * H / 4); ctx.lineTo(W, i * H / 4); ctx.stroke();
+  }
+  ctx.strokeStyle = 'rgba(48,54,61,0.3)';
+  for (let i = 0; i <= 10; i++) {
+    ctx.beginPath(); ctx.moveTo(i * W / 10, 0); ctx.lineTo(i * W / 10, H); ctx.stroke();
+  }
+
+  const midY = H / 2;
+  const amp = H * 0.32;
+  const freq = 6;
+
+  function drawWave(color, wFn) {
+    ctx.beginPath();
+    ctx.strokeStyle = color;
+    ctx.lineWidth = 2;
+    for (let px = 0; px <= W; px++) {
+      const z = (px / W) * freq * 2 * Math.PI;
+      const val = wFn(z);
+      const y = midY - val * amp;
+      px === 0 ? ctx.moveTo(px, y) : ctx.lineTo(px, y);
+    }
+    ctx.stroke();
+  }
+
+  // Incident wave
+  drawWave('#1D9E75', z => Math.cos(1.5 * wt - z));
+  // Reflected wave
+  let rfn;
+  if (mode === 'tm_z') {
+    rfn = z => -r * Math.cos(1.5 * wt + z);
+  } else {
+    rfn = z => r * Math.cos(1.5 * wt + z);
+  }
+  drawWave('#D85A30', rfn);
+  // Total wave
+  drawWave('#EF9F27', z => Math.cos(1.5 * wt - z) + rfn(z));
+
+  // Labels
+  ctx.fillStyle = 'rgba(139,148,158,0.5)'; ctx.font = '10px sans-serif';
+  ctx.fillText('← z=0 boundary', W - 106, 14);
+  ctx.fillStyle = 'rgba(29,158,117,0.7)'; ctx.fillText('incident', 8, 14);
+  ctx.fillStyle = 'rgba(216,90,48,0.7)'; ctx.fillText('reflected (r=' + r.toFixed(2) + ')', 8, 26);
+  ctx.fillStyle = 'rgba(239,159,39,0.8)'; ctx.fillText('total E_tot', 8, 38);
+  if (mode === 'tm_z') {
+    ctx.fillStyle = 'rgba(226,75,74,0.8)'; ctx.fillText('TM Ez: reflected has − sign!', 8, H - 8);
+  }
+
+  if (!paused) wt += 0.025;
+  raf = requestAnimationFrame(waveFrame);
+}
+setTimeout(() => { resizeCanvas(); waveFrame(); }, 200);
+
+// ── NAV ACTIVE ──
+const sections = ['phases','te','tm','builder','etot','decide','sim','samples','notes'];
+window.addEventListener('scroll', () => {
+  let cur = 'phases';
+  sections.forEach(id => {
+    const el = document.getElementById(id);
+    if (el && el.getBoundingClientRect().top < 100) cur = id;
+  });
+  document.querySelectorAll('.nav a').forEach(a => {
+    a.classList.toggle('active', a.getAttribute('href') === '#' + cur);
+  });
+});
+</script>
+</body>
+</html>

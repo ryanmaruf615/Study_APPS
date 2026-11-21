@@ -1,0 +1,23 @@
+[
+"Two identical ideal dipoles are fed with equal amplitude and in phase; the double-dipole pattern is F(&theta;) = sin&theta;&middot;cos((kd/2)cos&theta;). The element spacing is now <b>d = &lambda;/3</b>. Find all nulls of the radiation pattern between 0&deg; and 180&deg;.",
+"Two identical, in-phase dipoles with pattern F(&theta;) = sin&theta;&middot;cos((kd/2)cos&theta;) are given. At what minimum spacing d does an additional null (besides 0&deg; and 180&deg;) first appear?",
+"Two identical, in-phase dipoles with pattern F(&theta;) = sin&theta;&middot;cos((kd/2)cos&theta;) are spaced <b>d = 3&lambda;</b> apart. How many nulls does the total pattern have between 0&deg; and 180&deg;, and where are they?",
+"The two identical dipoles of the double-dipole antenna (spacing d, elements at &plusmn;d/2) are now fed with equal amplitude but <b>180&deg; out of phase</b>. Derive the new radiation pattern and describe it for d = &lambda;/2.",
+"The two identical dipoles of the double-dipole antenna (d = &lambda;/2) are fed with equal amplitude but with a <b>90&deg; phase difference</b> (progressive phase &alpha; = &pi;/2). Where is the main beam now, and where is the null?",
+"In the double-dipole antenna the two dipoles are replaced with <b>isotropic radiators</b> (equal amplitude, in phase, spacing d). Which pattern results and what changes compared with dipole elements (consider d = &lambda;)?",
+"The double-dipole antenna now consists of two <b>x-oriented</b> dipoles, and the pattern is observed in the <b>x&ndash;y plane</b>. Set up the radiation pattern (element factor and array factor) for spacing d.",
+"A <b>third</b> identical, in-phase dipole is added at the centre of the double-dipole antenna, so the elements are at &minus;d/2, 0, +d/2 with equal excitation. Find the new array factor and the total pattern, and discuss d = &lambda;/2.",
+"Calculate the directivity D<sub>0</sub> of the double-dipole antenna (two in-phase ideal dipoles, d = &lambda;/2, F(&theta;) = sin&theta;&middot;cos((&pi;/2)cos&theta;)) and compare it with a single ideal dipole.",
+"Determine the HPBW of the main lobe of the double-dipole antenna (two in-phase ideal dipoles, d = &lambda;/2, broadside) and compare it with a single dipole.",
+"A measured polar plot of an in-phase double-dipole antenna shows its first null (besides 0&deg;) at <b>&theta; = 48.6&deg;</b>. Determine the element spacing d.",
+"The measured pattern of an in-phase double-dipole antenna shows additional nulls at <b>&plusmn;60&deg;</b> and <b>&plusmn;120&deg;</b> besides the dipole nulls. Which element spacing produced this pattern?",
+"The double-dipole antenna has d = &lambda;/2 and operates at <b>f = 2.4 GHz</b>. At what physical distance does the far field begin (treat the extent of the array as the aperture D)?",
+"The double-dipole antenna (d = &lambda;/2, lossless) is used as transmit antenna with P<sub>t</sub> = 20 dBm at f = 2.4 GHz. The receiver at R = 1 km has G<sub>r</sub> = 0 dBi. Calculate the received power P<sub>r</sub> (use the directivity of the double dipole as gain).",
+"In the double-dipole antenna one dipole is fed with <b>twice the current amplitude</b> of the other (same phase). How does the radiation pattern change?",
+"The two dipoles are now separated <b>along their own axis</b> (collinear) instead of side by side. How does the radiation pattern change? Compare both arrangements.",
+"Design the spacing d of an in-phase double-dipole antenna so that a null appears exactly at <b>&theta; = 45&deg;</b>.",
+"Design the spacing d of an in-phase double-dipole antenna so that the array factor has <b>exactly one pair</b> of nulls (two nulls besides the dipole nulls) between 0&deg; and 180&deg;.",
+"True or false: the radiation pattern of the double-dipole antenna is always symmetric about &theta; = 90&deg;. Justify for in-phase, opposite-phase and quadrature feeding.",
+"N &minus; 2 further identical, equally spaced and equally fed dipoles are added to the double-dipole antenna to form an N-element uniform linear array. Which formula now gives the null directions?",
+"Show that the double-dipole array factor cos((kd/2)cos&theta;) and the general N-element array factor sin(N&psi;/2)/(N sin(&psi;/2)) are consistent."
+]

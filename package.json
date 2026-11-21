@@ -1,0 +1,19 @@
+{
+  "name": "field-theory-study-hub",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Dashboard + viewer for all Field Theory study pages, served at http://localhost:3030",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "autostart:install": "powershell -ExecutionPolicy Bypass -File scripts/install-autostart.ps1",
+    "autostart:remove": "powershell -ExecutionPolicy Bypass -File scripts/uninstall-autostart.ps1",
+    "stop": "powershell -ExecutionPolicy Bypass -File scripts/stop-server.ps1"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.12.0"
+  }
+}

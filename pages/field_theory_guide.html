@@ -1,0 +1,1143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Field Theory — Coordinate Systems &amp; EM Waves</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#0d1117;--bg2:#161b22;--bg3:#21262d;--bg4:#0a0e14;
+  --border:#30363d;--border2:#444c56;
+  --teal:#1D9E75;--teal2:#5dcaa5;--teal3:rgba(29,158,117,0.14);--teal4:rgba(29,158,117,0.06);
+  --blue:#378add;--blue2:#85b7eb;--blue3:rgba(55,138,221,0.13);
+  --coral:#D85A30;--coral2:#f0997b;--coral3:rgba(216,90,48,0.13);
+  --red:#E24B4A;--red2:rgba(226,75,74,0.13);
+  --amber:#EF9F27;--amber2:rgba(239,159,39,0.13);
+  --text:#e6edf3;--text2:#8b949e;--text3:#484f58;--text4:#c9d1d9;
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;line-height:1.6;font-size:15px;overflow-x:hidden}
+h1{font-size:2.2rem;font-weight:700;line-height:1.2}
+h2{font-size:1.25rem;font-weight:600;color:var(--text);margin-bottom:16px;display:flex;align-items:center;gap:10px}
+h2 .bar{width:4px;height:20px;background:var(--teal);border-radius:2px;flex-shrink:0}
+h3{font-size:0.97rem;font-weight:600;color:var(--text);margin-bottom:8px}
+p{color:var(--text2);margin-bottom:8px;font-size:0.9rem;line-height:1.65}
+code{font-family:'Courier New',monospace;font-size:0.85rem;background:var(--bg3);padding:1px 5px;border-radius:4px;color:var(--text4)}
+.container{max-width:1000px;margin:0 auto;padding:0 22px}
+section{padding:56px 0;border-bottom:1px solid var(--border)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+@media(max-width:700px){.grid2,.grid3{grid-template-columns:1fr}.grid4{grid-template-columns:1fr 1fr}}
+.card{background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:20px}
+.card-sm{background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:14px}
+.eq{background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:14px 18px;font-family:'Courier New',monospace;font-size:0.85rem;color:var(--text2);margin:12px 0;line-height:2}
+.eq strong{color:var(--text4)}
+.eq em{color:var(--teal2);font-style:normal}
+.eq .neg{color:var(--coral2)}
+.tag{display:inline-block;background:var(--teal3);color:var(--teal2);border:1px solid rgba(29,158,117,.35);border-radius:6px;padding:2px 10px;font-size:0.73rem;font-weight:700;text-transform:uppercase;letter-spacing:.07em;margin-bottom:10px}
+.badge-r{display:inline-block;background:var(--teal3);color:var(--teal2);border:1px solid rgba(29,158,117,.35);border-radius:12px;padding:2px 10px;font-size:0.75rem;font-weight:700}
+.badge-l{display:inline-block;background:var(--red2);color:var(--red);border:1px solid rgba(226,75,74,.35);border-radius:12px;padding:2px 10px;font-size:0.75rem;font-weight:700}
+.mt8{margin-top:8px}.mt12{margin-top:12px}.mt16{margin-top:16px}.mt24{margin-top:24px}.mt32{margin-top:32px}
+
+/* ── NAV ── */
+.nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(13,17,23,0.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--border);height:48px;display:flex;align-items:center}
+.nav-inner{display:flex;align-items:center;gap:4px;width:100%;max-width:1000px;margin:0 auto;padding:0 22px;overflow-x:auto}
+.nav a{color:var(--text3);font-size:0.78rem;padding:4px 10px;border-radius:6px;white-space:nowrap;transition:all .18s}
+.nav a:hover,.nav a.active{color:var(--teal);background:var(--teal4)}
+.nav-brand{font-size:0.82rem;font-weight:600;color:var(--text2);margin-right:12px;white-space:nowrap;border-right:1px solid var(--border);padding-right:14px}
+
+/* ── HERO ── */
+.hero{padding:96px 0 56px;text-align:center;background:radial-gradient(ellipse at 50% 0%,rgba(29,158,117,0.08) 0%,transparent 65%)}
+.hero h1{background:linear-gradient(100deg,var(--teal2) 0%,var(--blue2) 60%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:12px}
+.hero p{font-size:1rem;max-width:540px;margin:0 auto 24px;color:var(--text2)}
+.pill-row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.pill{background:var(--bg2);border:1px solid var(--border);color:var(--text2);padding:5px 14px;border-radius:20px;font-size:0.8rem;transition:all .2s;cursor:pointer;text-decoration:none}
+.pill:hover{border-color:var(--teal);color:var(--teal)}
+
+/* ── SYMBOL SECTION ── */
+.sym-demo{display:flex;gap:20px;align-items:center;padding:18px;border-radius:10px;border:1px solid var(--border);background:var(--bg3);cursor:pointer;transition:border-color .2s}
+.sym-demo:hover{border-color:var(--border2)}
+.big-sym{font-size:3.8rem;width:64px;text-align:center;line-height:1;transition:transform .3s}
+.sym-demo:hover .big-sym{transform:scale(1.15)}
+
+/* ── HAND RULE ── */
+.step-btn{background:var(--bg3);border:1.5px solid var(--border);border-radius:10px;padding:12px 16px;cursor:pointer;transition:all .2s;text-align:left;width:100%}
+.step-btn:hover{border-color:var(--border2)}
+.step-btn.active-1{border-color:var(--teal);background:var(--teal4)}
+.step-btn.active-2{border-color:var(--blue);background:var(--blue3)}
+.step-btn.active-3{border-color:var(--coral);background:var(--coral3)}
+.step-num{font-size:1.5rem;font-weight:700;line-height:1;margin-bottom:3px}
+
+/* ── FLIP TOOL ── */
+.axis-btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.ax-btn{background:var(--bg3);border:1.5px solid var(--border);color:var(--text2);padding:6px 13px;border-radius:8px;cursor:pointer;font-size:0.85rem;transition:all .18s;font-family:inherit}
+.ax-btn:hover{border-color:var(--border2);color:var(--text)}
+.ax-btn.sel-x{border-color:var(--teal);color:var(--teal);background:var(--teal3)}
+.ax-btn.sel-y{border-color:var(--blue);color:var(--blue2);background:var(--blue3)}
+.result-box{padding:16px 20px;border-radius:10px;border:1.5px solid;transition:all .3s;margin-top:16px}
+.result-box.r{border-color:var(--teal);background:var(--teal3)}
+.result-box.l{border-color:var(--red);background:var(--red2)}
+.result-title{font-size:1.3rem;font-weight:700}
+.rt{color:var(--teal2)}.rl{color:var(--red)}
+.flip-count{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.flip-pip{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.75rem;font-weight:700;border:1.5px solid;transition:all .3s}
+.flip-pip.even{border-color:var(--teal);color:var(--teal)}
+.flip-pip.odd{border-color:var(--red);color:var(--red)}
+.flip-pip.active{background:var(--teal);color:#000}
+.flip-pip.active-l{background:var(--red);color:#fff}
+
+/* ── 8 SYSTEMS ── */
+.sys-card{background:var(--bg2);border:1.5px solid var(--border);border-radius:10px;padding:12px 8px 10px;text-align:center;cursor:pointer;transition:transform .15s,border-color .2s,box-shadow .2s;user-select:none}
+.sys-card:hover{transform:translateY(-3px)}
+.sys-card.rs{border-color:rgba(29,158,117,.4)}
+.sys-card.rs:hover{border-color:var(--teal);box-shadow:0 4px 24px rgba(29,158,117,.2)}
+.sys-card.ls{border-color:rgba(226,75,74,.3)}
+.sys-card.ls:hover{border-color:var(--red);box-shadow:0 4px 24px rgba(226,75,74,.15)}
+.sys-card.picked{outline:2.5px solid var(--teal);outline-offset:2px}
+.sys-num{font-size:1.3rem;font-weight:700;line-height:1;margin-bottom:3px}
+.sys-name{font-size:0.7rem;color:var(--text2);margin:4px 0}
+.sys-eq{font-family:monospace;font-size:0.68rem;color:var(--text3);margin-top:5px}
+
+/* ── WAVE SIMULATOR ── */
+#waveCanvas{display:block;width:100%;height:200px;border-radius:8px;cursor:crosshair}
+.sim-controls{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:14px}
+.sim-controls label{font-size:0.82rem;color:var(--text2)}
+.sim-controls input[type=range]{accent-color:var(--teal);width:110px;cursor:pointer}
+.sim-controls select,.sim-btn{background:var(--bg3);border:1px solid var(--border);color:var(--text);padding:5px 12px;border-radius:7px;font-family:inherit;font-size:0.82rem;cursor:pointer;transition:border-color .2s}
+.sim-btn:hover{border-color:var(--teal);color:var(--teal)}
+.legend{display:flex;gap:16px;flex-wrap:wrap;margin-top:10px}
+.leg{display:flex;align-items:center;gap:6px;font-size:0.78rem;color:var(--text2)}
+.leg-dot{width:10px;height:10px;border-radius:50%}
+
+/* ── TOTAL FIELD ── */
+.eqn-big{background:var(--bg3);border:1px solid var(--border);border-radius:10px;padding:18px 22px;font-family:'Courier New',monospace;font-size:0.9rem;color:var(--text2);margin:14px 0;line-height:2.1}
+.eqn-big .green{color:var(--teal2)}.eqn-big .orange{color:var(--coral2)}.eqn-big .white{color:var(--text)}
+
+/* ── WAVEGUIDE TABLE ── */
+.wg-table{width:100%;border-collapse:collapse;font-size:0.82rem;margin-top:12px}
+.wg-table th{background:var(--bg3);padding:9px 12px;text-align:left;font-weight:600;border-bottom:1px solid var(--border);color:var(--text);white-space:nowrap}
+.wg-table td{padding:8px 12px;border-bottom:1px solid rgba(48,54,61,.6);font-family:monospace;color:var(--text2);vertical-align:top}
+.wg-table tr:last-child td{border-bottom:none}
+
+/* ── SUMMARY TABLE ── */
+.sum-table{width:100%;border-collapse:collapse;font-size:0.82rem}
+.sum-table th{background:var(--bg3);padding:9px 12px;text-align:left;font-weight:600;border-bottom:1px solid var(--border);color:var(--text)}
+.sum-table td{padding:8px 12px;border-bottom:1px solid rgba(48,54,61,.5);color:var(--text2)}
+.sum-table .green{color:var(--teal2)}.sum-table .red{color:var(--red)}
+
+/* ── ANIMATIONS ── */
+@keyframes fly-out{0%,70%{transform:scale(1);opacity:1}85%{transform:scale(.12) translateZ(0);opacity:0}86%{transform:scale(.12);opacity:0}100%{transform:scale(1);opacity:1}}
+@keyframes fly-in{0%{transform:scale(.12);opacity:0}15%,85%{transform:scale(1);opacity:1}100%{transform:scale(1);opacity:1}}
+@keyframes pulse-ring{0%,100%{box-shadow:0 0 0 0 rgba(29,158,117,.4)}50%{box-shadow:0 0 0 8px rgba(29,158,117,0)}}
+@keyframes scan{0%{transform:translateX(-100%)}100%{transform:translateX(100%)}}
+.fly-out-anim{animation:fly-out 2.2s ease-in-out infinite}
+.fly-in-anim{animation:fly-in 2.2s ease-in-out infinite}
+</style>
+<!-- NOTATION-CSS:BEGIN -->
+<style>
+.nvec,.nhat{position:relative;display:inline-block;line-height:1;padding-top:.34em;margin-top:-.2em;font-style:inherit}
+.nvec::after,.nhat::after{content:"";position:absolute;top:.02em;background:currentColor;pointer-events:none}
+.nvec::after{left:-.04em;right:-.12em;height:.36em;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 8'%3E%3Cpath d='M1 4H17M13 1L18 4L13 7' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat center/100% 100%;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 8'%3E%3Cpath d='M1 4H17M13 1L18 4L13 7' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat center/100% 100%}
+.nhat::after{left:12%;right:12%;height:.28em;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M1 5L5 1L9 5' fill='none' stroke='black' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat center/100% 100%;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M1 5L5 1L9 5' fill='none' stroke='black' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat center/100% 100%}
+.nul{text-decoration:underline;text-underline-offset:.16em;text-decoration-thickness:.07em}
+</style>
+<!-- NOTATION-CSS:END -->
+</head>
+<body>
+<!-- SLIDE-CHECK:BEGIN -->
+<details open id="slide-check" style="max-width:1100px;margin:14px auto 6px;padding:12px 16px;border:1px solid #2f5f56;border-left:4px solid #5fd0bd;border-radius:12px;background:#0f1f1d;color:#d8efe9;font:14px/1.55 Inter,Segoe UI,system-ui,sans-serif;position:relative;z-index:2"><summary style="cursor:pointer;font-weight:700;color:#5fd0bd">✓ Slide check — which professor’s slides this page explains</summary><ul style="margin:8px 0 0;padding-left:20px"><li style="margin:3px 0"><a href="/page/lecture-2#s2-6" target="_top" style="color:#7fd9c8">2.6</a> e<sup>−j<span class="nvec">k</span>·<span class="nvec">r</span></sup> waves, <a href="/page/lecture-3#s3-15" target="_top" style="color:#7fd9c8">3.15</a> wave vectors at oblique incidence, <a href="/page/lecture-4#s4-9" target="_top" style="color:#7fd9c8">4.9</a> k = √(k<sub>x</sub>² + k<sub>z</sub>²)</li></ul><div style="margin-top:10px;padding:8px 12px;border-radius:9px;background:#2a1d0c;border:1px solid #5a4318;color:#f3dcae"><b>Not on the slides — background only, do not use as the exam method:</b><ul style="margin:6px 0 0;padding-left:20px"><li style="margin:3px 0">The TE wave impedance Z<sub>TE</sub> = η/√(1 − (f<sub>c</sub>/f)²) — not on the slides.</li></ul></div></details>
+<!-- SLIDE-CHECK:END -->
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="nav-inner">
+    <span class="nav-brand">Field Theory</span>
+    <a href="#symbols">⊗⊙ Symbols</a>
+    <a href="#handrule">Hand Rule</a>
+    <a href="#flipper">Flip Counter</a>
+    <a href="#systems">8 Systems</a>
+    <a href="#totalfield">Total Field</a>
+    <a href="#wave">Wave Sim</a>
+    <a href="#exg">Exercise G</a>
+    <a href="#summary">Summary</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="container">
+    <div class="tag">Field Theory · Optical &amp; Microwave Systems</div>
+    <h1>Coordinate Systems &amp; EM Waves</h1>
+    <p>Complete interactive guide: ⊗/⊙ symbols · right-hand rule · handedness · total field equations · TE modes · Exercise G</p>
+    <div class="pill-row">
+      <a class="pill" href="#symbols">⊗ ⊙ Symbols</a>
+      <a class="pill" href="#handrule">Hand Rule</a>
+      <a class="pill" href="#flipper">Flip Counter</a>
+      <a class="pill" href="#systems">All 8 Systems</a>
+      <a class="pill" href="#wave">Wave Simulator</a>
+      <a class="pill" href="#exg">Exercise G</a>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════
+     SECTION 1 — SYMBOLS
+════════════════════════════════════════ -->
+<section id="symbols">
+<div class="container">
+  <h2><span class="bar"></span>What do ⊗ and ⊙ mean?</h2>
+  <p>These symbols represent an axis going <strong>into</strong> or <strong>out of</strong> the page. Think of an arrow flying through the page:</p>
+
+  <div class="grid2 mt16">
+    <div class="sym-demo" onclick="this.querySelector('.big-sym').style.transform='scale(1.3)';setTimeout(()=>this.querySelector('.big-sym').style.transform='scale(1)',400)">
+      <div class="big-sym fly-out-anim" style="color:var(--coral2)">⊗</div>
+      <div>
+        <h3 style="color:var(--coral2)">⊗ Cross = INTO the page</h3>
+        <p>You see the <strong>tail</strong> of the arrow — like the feathers on a dart flying <em>away from you</em> into the screen.</p>
+        <div class="eq" style="margin:8px 0 0">In Exercise G: <strong>X⊗</strong> = X axis points into the page</div>
+      </div>
+    </div>
+    <div class="sym-demo" onclick="this.querySelector('.big-sym').style.transform='scale(1.3)';setTimeout(()=>this.querySelector('.big-sym').style.transform='scale(1)',400)">
+      <div class="big-sym fly-in-anim" style="color:var(--teal2)">⊙</div>
+      <div>
+        <h3 style="color:var(--teal2)">⊙ Dot = OUT OF the page</h3>
+        <p>You see the <strong>tip</strong> of the arrow — like the pointy end coming <em>toward you</em> out of the screen.</p>
+        <div class="eq" style="margin:8px 0 0">If ⊙ shown: that axis comes <strong>OUT</strong> toward the viewer</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card mt24">
+    <h3>Live symbol demo — hover each box</h3>
+    <p>The animation shows the arrow moving through the page. Outer ring = the page itself.</p>
+    <canvas id="symbolCanvas" style="width:100%;height:160px;display:block;background:var(--bg3);border-radius:8px;margin-top:10px"></canvas>
+  </div>
+</div>
+</section>
+
+<!-- ════════════════════════════════════════
+     SECTION 2 — HAND RULE
+════════════════════════════════════════ -->
+<section id="handrule">
+<div class="container">
+  <h2><span class="bar"></span>Right-hand rule — with pictures</h2>
+  <p>One rule that works every single time. Click each step to highlight it on the diagram.</p>
+
+  <div class="grid2 mt16" style="align-items:start">
+    <!-- Steps -->
+    <div>
+      <button class="step-btn active-1" id="sb1" onclick="hStep(1)">
+        <div class="step-num" style="color:var(--teal)">①</div>
+        <h3 style="color:var(--teal)">Point fingers along X</h3>
+        <p>Your right-hand fingers point in the <strong style="color:var(--teal)">X direction</strong></p>
+      </button>
+      <button class="step-btn mt8" id="sb2" onclick="hStep(2)">
+        <div class="step-num" style="color:var(--blue2)">②</div>
+        <h3 style="color:var(--blue2)">Curl fingers toward Y</h3>
+        <p>Curl them in the <strong style="color:var(--blue2)">Y direction</strong></p>
+      </button>
+      <button class="step-btn mt8" id="sb3" onclick="hStep(3)">
+        <div class="step-num" style="color:var(--coral2)">③</div>
+        <h3 style="color:var(--coral2)">Thumb = Z direction</h3>
+        <p>Your <strong style="color:var(--coral2)">thumb</strong> points in the Z direction</p>
+      </button>
+      <button class="step-btn mt8" id="sb4" onclick="hStep(4)">
+        <div class="step-num" style="color:var(--amber)">④</div>
+        <h3 style="color:var(--amber)">Check the result</h3>
+        <p>If thumb matches drawn Z → <strong style="color:var(--teal)">RIGHT ✓</strong><br>Opposite → <strong style="color:var(--red)">LEFT ✗</strong></p>
+      </button>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px">
+        <div style="padding:14px;border-radius:10px;background:var(--teal3);border:1.5px solid rgba(29,158,117,.4);text-align:center">
+          <div style="font-family:monospace;font-size:0.9rem;color:var(--teal2)"><span class="nhat">x</span> × ŷ = +ẑ</div>
+          <div style="font-size:0.78rem;color:var(--teal);font-weight:700;margin-top:4px">RIGHT-HANDED ✓</div>
+        </div>
+        <div style="padding:14px;border-radius:10px;background:var(--red2);border:1.5px solid rgba(226,75,74,.4);text-align:center">
+          <div style="font-family:monospace;font-size:0.9rem;color:var(--red)"><span class="nhat">x</span> × ŷ = −ẑ</div>
+          <div style="font-size:0.78rem;color:var(--red);font-weight:700;margin-top:4px">LEFT-HANDED ✗</div>
+        </div>
+      </div>
+    </div>
+    <!-- Hand SVG diagram -->
+    <div class="card" style="padding:24px 16px;display:flex;flex-direction:column;align-items:center">
+      <svg id="handSVG" viewBox="0 0 260 230" width="100%" style="max-width:320px">
+        <defs>
+          <marker id="mT" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M2 1L8 5L2 9" fill="none" stroke="#1D9E75" stroke-width="1.5" stroke-linecap="round"/>
+          </marker>
+          <marker id="mB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M2 1L8 5L2 9" fill="none" stroke="#378add" stroke-width="1.5" stroke-linecap="round"/>
+          </marker>
+          <marker id="mC" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M2 1L8 5L2 9" fill="none" stroke="#D85A30" stroke-width="1.5" stroke-linecap="round"/>
+          </marker>
+        </defs>
+        <!-- Palm -->
+        <rect id="hPalm" x="72" y="90" width="52" height="78" rx="16" fill="#161b22" stroke="#30363d" stroke-width="2"/>
+        <!-- Thumb = Y direction (up) -->
+        <g id="hThumb">
+          <rect x="75" y="46" width="16" height="50" rx="8" fill="#161b22" stroke="#378add" stroke-width="2"/>
+          <line x1="83" y1="40" x2="83" y2="14" stroke="#378add" stroke-width="2.5" stroke-linecap="round" marker-end="url(#mB)"/>
+          <text x="90" y="12" font-size="14" font-weight="700" fill="#85b7eb" font-family="sans-serif">Y</text>
+          <text x="44" y="76" font-size="10" fill="#378add" font-family="sans-serif" opacity="0.75">thumb → Y</text>
+        </g>
+        <!-- 4 Fingers = X direction (right) -->
+        <g id="hFingers">
+          <rect x="124" y="92" width="62" height="11" rx="5" fill="#161b22" stroke="#1D9E75" stroke-width="2"/>
+          <rect x="124" y="104" width="72" height="11" rx="5" fill="#161b22" stroke="#1D9E75" stroke-width="2"/>
+          <rect x="124" y="116" width="68" height="11" rx="5" fill="#161b22" stroke="#1D9E75" stroke-width="2"/>
+          <rect x="124" y="130" width="52" height="10" rx="5" fill="#161b22" stroke="#1D9E75" stroke-width="2"/>
+          <line x1="200" y1="110" x2="230" y2="110" stroke="#1D9E75" stroke-width="2.5" stroke-linecap="round" marker-end="url(#mT)"/>
+          <text x="234" y="114" font-size="14" font-weight="700" fill="#5dcaa5" font-family="sans-serif">X</text>
+          <text x="124" y="156" font-size="10" fill="#1D9E75" font-family="sans-serif" opacity="0.75">fingers → X</text>
+        </g>
+        <!-- Z = ⊙ (out of page) result on palm -->
+        <g id="hZ">
+          <circle cx="98" cy="130" r="16" fill="none" stroke="#D85A30" stroke-width="2.5"/>
+          <circle cx="98" cy="130" r="6" fill="#D85A30"/>
+          <text x="118" y="134" font-size="12" font-weight="700" fill="#f0997b" font-family="sans-serif">Z ⊙</text>
+          <text x="44" y="178" font-size="10" fill="#D85A30" font-family="sans-serif" opacity="0.75">result → Z out of page</text>
+        </g>
+        <!-- Step highlight ring -->
+        <circle id="hRing" cx="98" cy="130" r="28" fill="none" stroke="#D85A30" stroke-width="1.5" stroke-dasharray="5,3" opacity="0"/>
+        <!-- Caption -->
+        <text id="hCaption" x="130" y="218" text-anchor="middle" font-size="11" fill="#484f58" font-family="sans-serif">↑ click a step to highlight</text>
+      </svg>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ════════════════════════════════════════
+     SECTION 3 — FLIP COUNTER
+════════════════════════════════════════ -->
+<section id="flipper">
+<div class="container">
+  <h2><span class="bar"></span>Interactive flip counter — try all combinations</h2>
+  <p>Start from the base system (X⊗ in, Y↑ up). Every time you change one axis direction, count it as one "flip". Even flips = RIGHT ✓, Odd flips = LEFT ✗.</p>
+
+  <div class="grid2 mt16" style="align-items:start">
+    <div>
+      <div class="card">
+        <h3>Base system:</h3>
+        <div class="eq" style="margin:8px 0"><strong>X⊗</strong> into page · <strong>Y↑</strong> up · <strong>Z→</strong> right = <em>RIGHT-HANDED ✓</em></div>
+
+        <div class="mt12">
+          <p style="font-size:0.82rem;margin-bottom:6px"><strong style="color:var(--teal)">X axis</strong> direction:</p>
+          <div class="axis-btns">
+            <button class="ax-btn sel-x" data-ax="x" data-d="in"   onclick="pickDir('x','in',this)">⊗ into page</button>
+            <button class="ax-btn"       data-ax="x" data-d="out"  onclick="pickDir('x','out',this)">⊙ out of page</button>
+            <button class="ax-btn"       data-ax="x" data-d="up"   onclick="pickDir('x','up',this)">↑ up</button>
+            <button class="ax-btn"       data-ax="x" data-d="down" onclick="pickDir('x','down',this)">↓ down</button>
+          </div>
+        </div>
+        <div class="mt12">
+          <p style="font-size:0.82rem;margin-bottom:6px"><strong style="color:var(--blue2)">Y axis</strong> direction:</p>
+          <div class="axis-btns">
+            <button class="ax-btn sel-y" data-ax="y" data-d="up"   onclick="pickDir('y','up',this)">↑ up</button>
+            <button class="ax-btn"       data-ax="y" data-d="down" onclick="pickDir('y','down',this)">↓ down</button>
+            <button class="ax-btn"       data-ax="y" data-d="in"   onclick="pickDir('y','in',this)">⊗ into page</button>
+            <button class="ax-btn"       data-ax="y" data-d="out"  onclick="pickDir('y','out',this)">⊙ out of page</button>
+          </div>
+        </div>
+
+        <!-- Flip pips -->
+        <div style="margin-top:14px">
+          <p style="font-size:0.8rem;color:var(--text3);margin-bottom:6px">Flip count from base:</p>
+          <div class="flip-count" id="flipPips">
+            <div class="flip-pip even" id="pip0">0</div>
+            <div class="flip-pip" id="pip1">1</div>
+            <div class="flip-pip" id="pip2">2</div>
+            <div class="flip-pip" id="pip3">3</div>
+          </div>
+        </div>
+
+        <div class="result-box r" id="flipResult">
+          <div class="result-title rt" id="rTitle">RIGHT-HANDED ✓</div>
+          <div style="font-family:monospace;font-size:0.85rem;color:var(--text2);margin-top:8px" id="rCross"><span class="nhat">x</span> × ŷ = +ẑ</div>
+          <div style="font-family:monospace;font-size:0.85rem;color:var(--text2);margin-top:4px" id="rFlips">0 flips (even → RIGHT)</div>
+          <div style="font-family:monospace;font-size:0.85rem;margin-top:8px" id="rEq"><em style="color:var(--teal2)">E_y = +E₀ sin(Kₓx) e^(−jkzz)</em></div>
+        </div>
+      </div>
+
+      <!-- Shortcut summary -->
+      <div class="card mt16">
+        <h3>The shortcut — count flips</h3>
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:8px;margin-top:10px">
+          <div style="text-align:center;padding:10px;border-radius:8px;background:var(--teal3);border:1px solid rgba(29,158,117,.3)">
+            <div style="font-size:1.3rem;font-weight:700;color:var(--teal2)">0</div>
+            <div style="font-size:0.72rem;color:var(--teal)">RIGHT ✓</div>
+          </div>
+          <div style="text-align:center;padding:10px;border-radius:8px;background:var(--red2);border:1px solid rgba(226,75,74,.3)">
+            <div style="font-size:1.3rem;font-weight:700;color:var(--red)">1</div>
+            <div style="font-size:0.72rem;color:var(--red)">LEFT ✗</div>
+          </div>
+          <div style="text-align:center;padding:10px;border-radius:8px;background:var(--teal3);border:1px solid rgba(29,158,117,.3)">
+            <div style="font-size:1.3rem;font-weight:700;color:var(--teal2)">2</div>
+            <div style="font-size:0.72rem;color:var(--teal)">RIGHT ✓</div>
+          </div>
+          <div style="text-align:center;padding:10px;border-radius:8px;background:var(--red2);border:1px solid rgba(226,75,74,.3)">
+            <div style="font-size:1.3rem;font-weight:700;color:var(--red)">3</div>
+            <div style="font-size:0.72rem;color:var(--red)">LEFT ✗</div>
+          </div>
+        </div>
+        <p class="mt8" style="font-size:0.82rem">Even flips = RIGHT ✓ &nbsp;|&nbsp; Odd flips = LEFT ✗<br>Two flips = 180° rotation around Z → still right-handed!</p>
+      </div>
+    </div>
+
+    <!-- Live coordinate SVG -->
+    <div class="card" style="padding:20px 12px">
+      <h3 style="text-align:center;margin-bottom:12px">Live coordinate diagram</h3>
+      <svg id="liveSVG" viewBox="0 0 200 220" width="100%" style="max-width:300px;display:block;margin:0 auto">
+        <defs>
+          <marker id="aLive" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round"/>
+          </marker>
+        </defs>
+        <g id="liveAxes"></g>
+        <circle id="liveRing" cx="100" cy="106" r="74" fill="none" stroke="#30363d" stroke-width="1" stroke-dasharray="4,3"/>
+        <text id="liveCaption" x="100" y="210" text-anchor="middle" font-size="11" fill="#484f58" font-family="sans-serif"></text>
+      </svg>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ════════════════════════════════════════
+     SECTION 4 — 8 SYSTEMS
+════════════════════════════════════════ -->
+<section id="systems">
+<div class="container">
+  <h2><span class="bar"></span>All 8 coordinate systems — Z always points right →</h2>
+  <p>Click any card for full details. <span class="badge-r">GREEN = right-handed ✓</span> &nbsp; <span class="badge-l">RED = left-handed ✗</span>. Only right-handed systems give the standard + sign in field equations.</p>
+
+  <div class="grid4 mt16" id="sysGrid"></div>
+
+  <div id="sysDetail" class="card mt16" style="display:none"></div>
+</div>
+</section>
+
+<!-- ════════════════════════════════════════
+     SECTION 5 — TOTAL FIELD EQUATION
+════════════════════════════════════════ -->
+<section id="totalfield">
+<div class="container">
+  <h2><span class="bar"></span>Total field equation — region 1 (with reflection)</h2>
+  <p>Inside the waveguide in region 1, the total field is the sum of the forward-traveling (incident) wave and the backward-traveling (reflected) wave:</p>
+
+  <div class="eqn-big">
+    <span class="white">E_tot,1</span> = <span class="green">E₀ · sin(Kₓx) · e<sup>−jkz₁z</sup></span> &nbsp;+&nbsp; <span class="orange">r · E₀ · sin(Kₓx) · e<sup>+jkz₁z</sup></span><br>
+    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="green" style="font-size:.8rem">↑ incident wave (→ +z direction)</span> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="orange" style="font-size:.8rem">↑ reflected wave (← −z direction)</span>
+  </div>
+
+  <div class="grid3 mt16">
+    <div class="card-sm">
+      <h3 style="color:var(--teal2)">Kₓ — transverse wavenumber</h3>
+      <div class="eq">Kₓ = mπ/a<br>(m = 1 for TE₁₀)</div>
+      <p>Set by wall boundary conditions: E = 0 at the metal walls. This is always sin(Kₓx) regardless of coordinate orientation.</p>
+    </div>
+    <div class="card-sm">
+      <h3 style="color:var(--blue2)">kz — propagation constant</h3>
+      <div class="eq">kz₁ = √(k₁² − Kₓ²)<br>k₁ = ω√(ε₁μ₀)</div>
+      <p>The z-component. This appears in the phase factors e<sup>±jkzz</sup>. Different in each material region.</p>
+    </div>
+    <div class="card-sm">
+      <h3 style="color:var(--coral2)">r — reflection coefficient</h3>
+      <div class="eq">r = (Z₂−Z₁)/(Z₂+Z₁)<br>Zᵢ = ωμ₀/kzᵢ</div>
+      <p>r = 0 → no reflection, pure traveling wave. r = 1 → full reflection, standing wave forms.</p>
+    </div>
+  </div>
+
+  <div class="card mt16">
+    <h3>What changes with coordinate system?</h3>
+    <table class="sum-table mt8">
+      <thead><tr><th>Change to system</th><th>Effect on total field</th><th>Why</th></tr></thead>
+      <tbody>
+        <tr><td>⊗ → ⊙ on X only</td><td class="red">Both terms get − sign</td><td>1 flip → left-handed → sign reverses</td></tr>
+        <tr><td>Y↑ → Y↓ only</td><td class="red">Both terms get − sign</td><td>1 flip → left-handed → sign reverses</td></tr>
+        <tr><td>Both X and Y flip</td><td class="green">Sign stays + (same as base)</td><td>2 flips cancel → still right-handed</td></tr>
+        <tr><td>X → Y position swap</td><td>sin(Kₓx) → sin(Kᵧy), Eᵧ → Eₓ</td><td>Variation axis changes but sin form same</td></tr>
+        <tr><td>Z stays → right</td><td>e<sup>−jkzz</sup> stays the same</td><td>Z is the propagation direction, always fixed</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- All 8 equations -->
+  <div class="card mt16">
+    <h3>All 8 systems — E field equations</h3>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px" id="eqGrid"></div>
+  </div>
+</div>
+</section>
+
+<!-- ════════════════════════════════════════
+     SECTION 6 — WAVE SIMULATOR
+════════════════════════════════════════ -->
+<section id="wave">
+<div class="container">
+  <h2><span class="bar"></span>TE₁₀ wave simulator — inside the waveguide</h2>
+  <p>Visualises E_y(x, z, t) = E₀·sin(πx/a) · [cos(ωt−βz) + r·cos(ωt+βz)]. Horizontal = z (propagation), vertical = x (waveguide width). Color intensity = field strength.</p>
+
+  <div class="card mt16" style="padding:16px">
+    <canvas id="waveCanvas" width="900" height="200"></canvas>
+    <div class="sim-controls mt12">
+      <label>r (reflection): <strong id="rLbl">0.5</strong></label>
+      <input type="range" id="rSlider" min="0" max="1" step="0.05" value="0.5" oninput="setR(this.value)">
+
+      <label>Mode m:</label>
+      <select id="mMode" onchange="redraw()">
+        <option value="1">m=1 (TE₁₀)</option>
+        <option value="2">m=2 (TE₂₀)</option>
+        <option value="3">m=3 (TE₃₀)</option>
+      </select>
+
+      <label>Show:</label>
+      <select id="wShow" onchange="redraw()">
+        <option value="total">Total field</option>
+        <option value="inc">Incident only</option>
+        <option value="ref">Reflected only</option>
+      </select>
+
+      <button class="sim-btn" onclick="togglePause()">⏸ Pause</button>
+      <button class="sim-btn" onclick="wTime=0">↺ Reset</button>
+    </div>
+    <div class="legend mt8">
+      <div class="leg"><div class="leg-dot" style="background:var(--teal)"></div>+E field</div>
+      <div class="leg"><div class="leg-dot" style="background:var(--coral)"></div>−E field</div>
+      <div class="leg"><div class="leg-dot" style="background:#20282f"></div>node (zero)</div>
+    </div>
+  </div>
+
+  <div class="grid2 mt16">
+    <div class="card-sm">
+      <h3>r = 0 &nbsp;(no reflection)</h3>
+      <p>Pure traveling wave. The bright bands move steadily in the +z direction. This is what you see deep inside a matched-terminated waveguide.</p>
+    </div>
+    <div class="card-sm">
+      <h3>r = 1 &nbsp;(total reflection)</h3>
+      <p>A perfect standing wave. The bright bands are fixed in space — they pulse in brightness but do NOT travel. This happens at a short-circuit (PEC) termination.</p>
+    </div>
+  </div>
+
+  <!-- Phase matching note -->
+  <div class="card mt16">
+    <h3>Why sin(πx/a) in the x-direction?</h3>
+    <p>The PEC wall boundary condition requires <strong>E_tangential = 0</strong> at the metal walls:</p>
+    <div class="eq">At x = 0: &nbsp; sin(0) = 0 &nbsp;✓ &nbsp;(automatic)<br>At x = a: &nbsp; sin(π·a/a) = sin(π) = 0 &nbsp;✓<br>→ The only function satisfying both walls is sin(mπx/a)</div>
+    <p>The cross symbol ⊗ on the X axis tells you X goes into the page — this is why you draw the sin profile looking at the YZ plane.</p>
+  </div>
+</div>
+</section>
+
+<!-- ════════════════════════════════════════
+     SECTION 7 — EXERCISE G
+════════════════════════════════════════ -->
+<section id="exg">
+<div class="container">
+  <h2><span class="bar"></span>Exercise G — Two-material rectangular waveguide</h2>
+  <p>Waveguide filled with two materials (ε₁μ₀ left, ε₀μ₀ right). Wave propagates in +z. Coordinate: X⊗ into page, Y↑ up, Z→ right. Find EM fields for mode with lowest cutoff (a &gt; b).</p>
+
+  <div class="grid2 mt16" style="align-items:start">
+    <!-- Waveguide diagram -->
+    <div>
+      <div class="card" style="padding:16px">
+        <svg viewBox="0 0 320 210" width="100%">
+          <defs>
+            <marker id="aG" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+              <path d="M2 1L8 5L2 9" fill="none" stroke="#1D9E75" stroke-width="1.5" stroke-linecap="round"/>
+            </marker>
+            <marker id="aGb" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+              <path d="M2 1L8 5L2 9" fill="none" stroke="#378add" stroke-width="1.5" stroke-linecap="round"/>
+            </marker>
+          </defs>
+          <!-- Region 1 -->
+          <rect x="22" y="22" width="132" height="146" fill="rgba(29,158,117,.1)" stroke="none"/>
+          <!-- Region 2 -->
+          <rect x="154" y="22" width="132" height="146" fill="rgba(55,138,221,.08)" stroke="none"/>
+          <!-- Outer wall -->
+          <rect x="22" y="22" width="264" height="146" rx="3" fill="none" stroke="#444c56" stroke-width="2.5"/>
+          <!-- Interface -->
+          <line x1="154" y1="22" x2="154" y2="168" stroke="#555" stroke-width="1.5" stroke-dasharray="5,3"/>
+          <text x="154" y="16" text-anchor="middle" font-size="9" fill="#555" font-family="sans-serif">interface x = a/2</text>
+          <!-- Labels -->
+          <text x="88" y="88" text-anchor="middle" font-size="13" font-weight="700" fill="#5dcaa5" font-family="monospace">ε₁, μ₀</text>
+          <text x="88" y="104" text-anchor="middle" font-size="10" fill="#8b949e" font-family="monospace">Region 1</text>
+          <text x="220" y="88" text-anchor="middle" font-size="13" font-weight="700" fill="#85b7eb" font-family="monospace">ε₀, μ₀</text>
+          <text x="220" y="104" text-anchor="middle" font-size="10" fill="#8b949e" font-family="monospace">Region 2</text>
+          <!-- Dimension a -->
+          <line x1="22" y1="182" x2="286" y2="182" stroke="#484f58" stroke-width="1"/>
+          <line x1="22" y1="178" x2="22" y2="186" stroke="#484f58" stroke-width="1"/>
+          <line x1="286" y1="178" x2="286" y2="186" stroke="#484f58" stroke-width="1"/>
+          <text x="154" y="196" text-anchor="middle" font-size="11" fill="#8b949e" font-family="sans-serif">a (a &gt; b)</text>
+          <!-- Dimension b -->
+          <line x1="300" y1="22" x2="300" y2="168" stroke="#484f58" stroke-width="1"/>
+          <line x1="296" y1="22" x2="304" y2="22" stroke="#484f58" stroke-width="1"/>
+          <line x1="296" y1="168" x2="304" y2="168" stroke="#484f58" stroke-width="1"/>
+          <text x="312" y="99" text-anchor="middle" font-size="11" fill="#8b949e" font-family="sans-serif" transform="rotate(90,312,99)">b</text>
+          <!-- Z arrow -->
+          <line x1="234" y1="152" x2="264" y2="152" stroke="#1D9E75" stroke-width="2" marker-end="url(#aG)"/>
+          <text x="268" y="156" font-size="10" fill="#5dcaa5" font-family="sans-serif">z</text>
+          <!-- Coord symbol X⊗ -->
+          <circle cx="46" cy="152" r="9" fill="none" stroke="#D85A30" stroke-width="1.5"/>
+          <line x1="40" y1="146" x2="52" y2="158" stroke="#D85A30" stroke-width="1.5"/>
+          <line x1="52" y1="146" x2="40" y2="158" stroke="#D85A30" stroke-width="1.5"/>
+          <text x="58" y="156" font-size="9" fill="#f0997b" font-family="sans-serif">x⊗</text>
+          <!-- Y arrow -->
+          <line x1="46" y1="142" x2="46" y2="124" stroke="#378add" stroke-width="1.5" marker-end="url(#aGb)"/>
+          <text x="50" y="121" font-size="9" fill="#85b7eb" font-family="sans-serif">y</text>
+        </svg>
+        <p style="font-size:0.78rem;text-align:center;color:var(--text3);margin-top:4px">Right-handed: X⊗ into page, Y↑ up, Z→ right</p>
+      </div>
+
+      <div class="card-sm mt12">
+        <h3>Why TE₁₀ has lowest cutoff (a &gt; b)</h3>
+        <div class="eq">f_c(m,n) = c/(2π√ε_r) · √[(mπ/a)² + (nπ/b)²]<br><br>TE₁₀: m=1, n=0 → f_c = c/(2a√ε_r)<br>TE₀₁: m=0, n=1 → f_c = c/(2b√ε_r)<br><br>Since a &gt; b: &nbsp; f_c(TE₁₀) &lt; f_c(TE₀₁) &nbsp;✓</div>
+      </div>
+    </div>
+
+    <div>
+      <table class="wg-table">
+        <thead>
+          <tr><th>Field</th><th>Region 1 (ε₁)</th><th>Region 2 (ε₀)</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td style="color:var(--text)">E_y</td>
+            <td style="color:var(--teal2)">A·sin(K₁x)·e<sup>−jkzz</sup></td>
+            <td style="color:var(--blue2)">B·sin(K₂(a−x))·e<sup>−jkzz</sup></td>
+          </tr>
+          <tr>
+            <td>H_x</td>
+            <td>−(kz/ωμ₀)·E_y1</td>
+            <td>−(kz/ωμ₀)·E_y2</td>
+          </tr>
+          <tr>
+            <td>H_z</td>
+            <td>j(K₁/ωμ₀)·A·cos(K₁x)·e<sup>−jkzz</sup></td>
+            <td>−j(K₂/ωμ₀)·B·cos(K₂(a−x))·e<sup>−jkzz</sup></td>
+          </tr>
+          <tr>
+            <td>E_x, E_z</td>
+            <td colspan="2" style="color:var(--text3);text-align:center">= 0 &nbsp;(TE mode: no longitudinal E)</td>
+          </tr>
+          <tr>
+            <td>Kᵢ</td>
+            <td style="color:var(--teal2)">K₁ = √(k₁² − kz²)</td>
+            <td style="color:var(--blue2)">K₂ = √(k₂² − kz²)</td>
+          </tr>
+          <tr>
+            <td>kᵢ</td>
+            <td>k₁ = ω√(ε₁μ₀)</td>
+            <td>k₂ = ω√(ε₀μ₀)</td>
+          </tr>
+          <tr>
+            <td>Zᵢ (TE)</td>
+            <td>Z₁ = ωμ₀/kz</td>
+            <td>Z₂ = ωμ₀/kz</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="card-sm mt12">
+        <h3>Boundary conditions at x = a/2</h3>
+        <div class="eq">Tangential E continuous (E_y):<br>&nbsp;&nbsp;A·sin(K₁·a/2) = B·sin(K₂·a/2)<br><br>Tangential H continuous (H_z):<br>&nbsp;&nbsp;A·K₁·cos(K₁·a/2) = B·K₂·cos(K₂·a/2)<br><br>Dividing → eigenvalue equation:<br>&nbsp;&nbsp;K₁·cot(K₁·a/2) = K₂·cot(K₂·a/2)</div>
+      </div>
+
+      <div class="card-sm mt12">
+        <h3>Wall boundary conditions</h3>
+        <div class="eq">At x = 0: &nbsp;E_y = 0 → sin(0) = 0 ✓<br>At x = a: &nbsp;E_y = 0 → sin(K₂·a/2)… <br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;checked via eigenvalue eq.<br>Same kz in both regions (phase matching in z)</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Interactive field profile -->
+  <div class="card mt24">
+    <h3>E_y field profile across waveguide width — interactive</h3>
+    <p style="font-size:0.82rem">The sin shape is fixed by the walls. Drag the slider to see how ε₁/ε₀ ratio affects K₁, K₂ and the field asymmetry.</p>
+    <canvas id="profileCanvas" style="width:100%;height:160px;display:block;border-radius:6px;background:var(--bg3);margin-top:10px"></canvas>
+    <div class="sim-controls mt10">
+      <label>ε₁/ε₀ ratio: <strong id="epsLbl">2.0</strong></label>
+      <input type="range" id="epsSlider" min="1" max="10" step="0.1" value="2" oninput="setEps(this.value)">
+      <label style="margin-left:8px">frequency:</label>
+      <input type="range" id="freqSlider" min="0.5" max="3" step="0.05" value="1.2" oninput="drawProfile()">
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ════════════════════════════════════════
+     SECTION 8 — SUMMARY
+════════════════════════════════════════ -->
+<section id="summary">
+<div class="container">
+  <h2><span class="bar"></span>Full summary — exam reference</h2>
+
+  <div class="grid2">
+    <div class="card">
+      <h3>Coordinate system quick-check</h3>
+      <table class="sum-table mt8">
+        <thead><tr><th>X axis</th><th>Y axis</th><th>Handedness</th><th>E sign</th></tr></thead>
+        <tbody>
+          <tr><td>⊗ into</td><td>↑ up</td><td class="green">RIGHT ✓</td><td class="green">+</td></tr>
+          <tr><td>⊙ out</td><td>↑ up</td><td class="red">LEFT ✗</td><td class="red">−</td></tr>
+          <tr><td>⊗ into</td><td>↓ down</td><td class="red">LEFT ✗</td><td class="red">−</td></tr>
+          <tr><td>⊙ out</td><td>↓ down</td><td class="green">RIGHT ✓</td><td class="green">+</td></tr>
+          <tr><td>↓ down</td><td>⊗ into</td><td class="green">RIGHT ✓</td><td class="green">+</td></tr>
+          <tr><td>↓ down</td><td>⊙ out</td><td class="red">LEFT ✗</td><td class="red">−</td></tr>
+          <tr><td>↑ up</td><td>⊙ out</td><td class="red">LEFT ✗</td><td class="red">−</td></tr>
+          <tr><td>↑ up</td><td>⊗ into</td><td class="green">RIGHT ✓</td><td class="green">+</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div>
+      <div class="card">
+        <h3>Key equations (from exam sheet)</h3>
+        <div class="eq">
+          <strong>Total field region 1:</strong><br>
+          E_tot = <em>E₀·sin(Kₓx)·e<sup>−jkzz</sup></em> + <span class="neg">r·E₀·sin(Kₓx)·e<sup>+jkzz</sup></span><br><br>
+          <strong>Propagation constant:</strong><br>
+          kz = √(k² − Kₓ²), &nbsp; k = ω√(εμ)<br><br>
+          <strong>TE wave impedance:</strong><br>
+          Z_TE = ωμ/kz = η/√(1−(f_c/f)²)<br><br>
+          <strong>Cutoff frequency:</strong><br>
+          f_c = c/(2a) &nbsp; for TE₁₀ (a &gt; b)
+        </div>
+      </div>
+      <div class="card mt12">
+        <h3>What the ⊗/⊙ symbol tells you in an exam</h3>
+        <p>1. It tells you which axis is "into/out of page"</p>
+        <p>2. From the three axes, check <span class="nhat">x</span> × ŷ: if it equals +ẑ → use the equation as written (+ sign)</p>
+        <p>3. If <span class="nhat">x</span> × ŷ = −ẑ → your system is left-handed → both field terms get a − sign</p>
+        <p>4. The <strong>sin(Kₓx)</strong> shape never changes — it's always imposed by the wall BCs</p>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<div style="padding:32px 0 48px;text-align:center;color:var(--text3);font-size:0.8rem;border-top:1px solid var(--border)">
+  Field Theory for Optical &amp; Microwave Systems &nbsp;·&nbsp; Interactive Study Guide
+</div>
+
+<!-- ════ SCRIPTS ════ -->
+<script>
+// ── SYMBOL CANVAS ──
+(function(){
+  const c = document.getElementById('symbolCanvas');
+  if(!c) return;
+  const ctx = c.getContext('2d');
+  let t = 0;
+  function resize(){ const r=c.getBoundingClientRect(); c.width=Math.floor(r.width)||600; c.height=160; }
+  resize(); window.addEventListener('resize', resize);
+  function draw(){
+    const W=c.width, H=c.height;
+    ctx.clearRect(0,0,W,H);
+    ctx.fillStyle='#0d1117'; ctx.fillRect(0,0,W,H);
+    const panels = [
+      {x:W*.18, label:'⊗ into page', col:'#D85A30', dir:-1},
+      {x:W*.5,  label:'⊙ out of page', col:'#1D9E75', dir:1},
+    ];
+    panels.forEach(p=>{
+      // Page circle
+      ctx.strokeStyle=p.col; ctx.lineWidth=1.5; ctx.setLineDash([5,4]);
+      ctx.beginPath(); ctx.arc(p.x,H/2,46,0,Math.PI*2); ctx.stroke(); ctx.setLineDash([]);
+      // Label
+      ctx.fillStyle=p.col; ctx.font='12px sans-serif'; ctx.textAlign='center';
+      ctx.fillText(p.label, p.x, H*.88);
+      // Animated arrow shaft
+      const prog = ((t*0.7 + (p.dir>0?0:0.5)) % 1);
+      const z = (prog - 0.5) * 200 * p.dir; // −100 to +100
+      const alpha = 1 - Math.abs(z)/110;
+      const scale = 1 - Math.abs(z)/180;
+      if(alpha <= 0) return;
+      ctx.save();
+      ctx.globalAlpha = Math.max(0, alpha);
+      ctx.translate(p.x, H/2);
+      // Draw cross or dot depending on z position
+      if(p.dir < 0) { // into page: near viewer = ⊙, far = ⊗, show as shrinking dot→cross
+        const s = scale * 18;
+        if(z > 30) { // far away = cross
+          ctx.strokeStyle=p.col; ctx.lineWidth=2.5*scale;
+          ctx.beginPath(); ctx.moveTo(-s,-s); ctx.lineTo(s,s); ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(s,-s); ctx.lineTo(-s,s); ctx.stroke();
+        } else { // close = dot
+          ctx.fillStyle=p.col;
+          ctx.beginPath(); ctx.arc(0,0,s*.4,0,Math.PI*2); ctx.fill();
+        }
+        ctx.strokeStyle=p.col; ctx.lineWidth=2*scale;
+        ctx.beginPath(); ctx.arc(0,0,s,0,Math.PI*2); ctx.stroke();
+      } else { // out of page
+        const s = scale * 18;
+        if(z < -30) {
+          ctx.strokeStyle=p.col; ctx.lineWidth=2.5*scale;
+          ctx.beginPath(); ctx.moveTo(-s,-s); ctx.lineTo(s,s); ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(s,-s); ctx.lineTo(-s,s); ctx.stroke();
+        } else {
+          ctx.fillStyle=p.col;
+          ctx.beginPath(); ctx.arc(0,0,s*.4,0,Math.PI*2); ctx.fill();
+        }
+        ctx.strokeStyle=p.col; ctx.lineWidth=2*scale;
+        ctx.beginPath(); ctx.arc(0,0,s,0,Math.PI*2); ctx.stroke();
+      }
+      ctx.restore();
+    });
+    t += 0.008;
+    requestAnimationFrame(draw);
+  }
+  draw();
+})();
+
+// ── HAND STEP ──
+let curStep = 1;
+function hStep(n){
+  curStep = n;
+  [1,2,3,4].forEach(i=>{
+    const b=document.getElementById('sb'+i);
+    b.className='step-btn'+(i>1?' mt8':'');
+    if(i===n) b.classList.add(i===1?'active-1':i===2?'active-2':i===3?'active-3':'active-3');
+  });
+  const svgEls = {
+    fingers: document.getElementById('hFingers'),
+    thumb:   document.getElementById('hThumb'),
+    z:       document.getElementById('hZ'),
+    palm:    document.getElementById('hPalm'),
+    ring:    document.getElementById('hRing'),
+    caption: document.getElementById('hCaption'),
+  };
+  Object.values(svgEls).forEach(el=>{ if(el){el.style.opacity='0.35';el.style.filter='';} });
+  if(svgEls.palm) svgEls.palm.style.opacity='0.7';
+  const configs = {
+    1:{el:'fingers',col:'#1D9E75',cx:180,cy:110,msg:'① Fingers → X direction (right)'},
+    2:{el:'thumb',  col:'#378add',cx:83, cy:70, msg:'② Curl / Thumb → Y direction (up)'},
+    3:{el:'z',      col:'#D85A30',cx:98, cy:130,msg:'③ Thumb result = Z direction (⊙ out of page)'},
+    4:{el:'fingers',col:'#1D9E75',cx:180,cy:110,msg:'④ If thumb matches Z drawn → RIGHT ✓, else LEFT ✗'},
+  };
+  const cfg = configs[n];
+  const el = svgEls[cfg.el];
+  if(el){ el.style.opacity='1'; el.style.filter='drop-shadow(0 0 8px '+cfg.col+')'; }
+  if(n===3 && svgEls.z) svgEls.z.style.opacity='1';
+  const ring = svgEls.ring;
+  if(ring){ ring.setAttribute('cx',cfg.cx); ring.setAttribute('cy',cfg.cy); ring.setAttribute('stroke',cfg.col); ring.style.opacity='0.6'; }
+  if(svgEls.caption){ svgEls.caption.textContent=cfg.msg; svgEls.caption.setAttribute('fill',cfg.col); }
+}
+hStep(1);
+
+// ── FLIP TOOL ──
+const fState = {x:'in', y:'up'};
+function d2v(d){ return {in:[0,0,-1],out:[0,0,1],up:[0,1,0],down:[0,-1,0],right:[1,0,0],left:[-1,0,0]}[d]||[0,0,0]; }
+function cross3(a,b){ return [a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]]; }
+function isRH(x,y){ const c=cross3(d2v(x),d2v(y)); return c[0]>0.5; } // z=(1,0,0) always
+
+function pickDir(ax, dir, btn){
+  fState[ax]=dir;
+  document.querySelectorAll('[data-ax="'+ax+'"]').forEach(b=>b.classList.remove('sel-x','sel-y'));
+  btn.classList.add(ax==='x'?'sel-x':'sel-y');
+  updateFlip();
+}
+
+function updateFlip(){
+  const x=fState.x, y=fState.y;
+  const isR=isRH(x,y);
+  const baseX='in', baseY='up';
+  const flips = (x!==baseX?1:0)+(y!==baseY?1:0);
+  const sign=isR?'+':'−';
+  const comp=(x==='up'||x==='down')?'E_x':'E_y';
+  const kv=(x==='up'||x==='down')?'Kᵧy':'Kₓx';
+
+  // Pips
+  [0,1,2,3].forEach(i=>{
+    const pip=document.getElementById('pip'+i);
+    pip.className='flip-pip '+(i%2===0?'even':'odd');
+    if(i===flips){ pip.classList.add(isR?'active':'active-l'); pip.textContent='●'; }
+    else pip.textContent=i;
+  });
+
+  const rb=document.getElementById('flipResult');
+  rb.className='result-box '+(isR?'r':'l');
+  document.getElementById('rTitle').textContent=isR?'RIGHT-HANDED ✓':'LEFT-HANDED ✗';
+  document.getElementById('rTitle').className='result-title '+(isR?'rt':'rl');
+  document.getElementById('rCross').innerHTML=isR?'<span class="nhat">x</span> × ŷ = +ẑ ✓':'<span class="nhat">x</span> × ŷ = −ẑ ✗';
+  document.getElementById('rFlips').textContent=flips+' flip'+(flips===1?'':'s')+' ('+( flips%2===0?'even → RIGHT':'odd → LEFT')+')';
+  document.getElementById('rEq').innerHTML=`<span style="color:${isR?'var(--teal2)':'var(--red)'}">${comp} = ${sign}E₀ sin(${kv}) e<sup>−jkzz</sup></span>`;
+  drawLiveSVG();
+}
+
+function drawLiveSVG(){
+  const g=document.getElementById('liveAxes');
+  const ring=document.getElementById('liveRing');
+  const cap=document.getElementById('liveCaption');
+  const cx=100,cy=106,L=52,r=12;
+  const x=fState.x, y=fState.y;
+  const isR=isRH(x,y);
+  const bCol=isR?'#1D9E75':'#E24B4A';
+  ring.setAttribute('stroke',bCol);
+
+  const colX='#1D9E75', colY='#378add', colZ='#D85A30';
+  let h='';
+
+  // Z axis always right
+  h+=arrow(cx,cy,cx+L,cy,colZ)+'<text x="'+(cx+L+7)+'" y="'+(cy+4)+'" font-size="13" font-weight="700" fill="'+colZ+'" font-family="sans-serif">Z</text>';
+
+  // X axis
+  h+=axisHTML('X',x,cx,cy,colX,L,r);
+  h+=axisHTML('Y',y,cx,cy,colY,L,r);
+
+  // Handedness label
+  h+='<text x="'+cx+'" y="200" text-anchor="middle" font-size="12" font-weight="700" fill="'+bCol+'" font-family="sans-serif">'+(isR?'RIGHT-HANDED ✓':'LEFT-HANDED ✗')+'</text>';
+
+  g.innerHTML=h;
+  cap.textContent=x+' · '+y;
+}
+
+function arrow(x1,y1,x2,y2,col){
+  return '<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="'+col+'" stroke-width="2.5" stroke-linecap="round" marker-end="url(#aLive)"/>';
+}
+function axisHTML(lbl,dir,cx,cy,col,L,r){
+  const off = lbl==='Y' ? 20 : 0; // slight offset for Y label
+  if(dir==='in'){
+    return '<circle cx="'+cx+'" cy="'+cy+'" r="'+r+'" fill="none" stroke="'+col+'" stroke-width="2"/>'
+      +'<line x1="'+(cx-r*.7)+'" y1="'+(cy-r*.7)+'" x2="'+(cx+r*.7)+'" y2="'+(cy+r*.7)+'" stroke="'+col+'" stroke-width="2"/>'
+      +'<line x1="'+(cx+r*.7)+'" y1="'+(cy-r*.7)+'" x2="'+(cx-r*.7)+'" y2="'+(cy+r*.7)+'" stroke="'+col+'" stroke-width="2"/>'
+      +'<text x="'+(cx-r-14)+'" y="'+(cy+4)+'" font-size="12" font-weight="700" fill="'+col+'" font-family="sans-serif">'+lbl+'</text>';
+  } else if(dir==='out'){
+    return '<circle cx="'+cx+'" cy="'+cy+'" r="'+r+'" fill="none" stroke="'+col+'" stroke-width="2"/>'
+      +'<circle cx="'+cx+'" cy="'+cy+'" r="'+(r*.38)+'" fill="'+col+'"/>'
+      +'<text x="'+(cx-r-14)+'" y="'+(cy+4)+'" font-size="12" font-weight="700" fill="'+col+'" font-family="sans-serif">'+lbl+'</text>';
+  } else if(dir==='up'){
+    return arrow(cx,cy,cx,cy-L,col)+'<text x="'+(cx+6)+'" y="'+(cy-L-3)+'" font-size="12" font-weight="700" fill="'+col+'" font-family="sans-serif">'+lbl+'</text>';
+  } else if(dir==='down'){
+    return arrow(cx,cy,cx,cy+L,col)+'<text x="'+(cx+6)+'" y="'+(cy+L+12)+'" font-size="12" font-weight="700" fill="'+col+'" font-family="sans-serif">'+lbl+'</text>';
+  }
+  return '';
+}
+updateFlip();
+
+// ── 8 SYSTEMS GRID ──
+const SYSTEMS=[
+  {n:1,xd:'in',   yd:'up',   right:true,  name:'X⊗ in · Y↑',      eq:'E_y = +E₀sin(Kₓx)',  detail:'Base system. 0 flips. <span class="nhat">x</span>×ŷ=+ẑ ✓'},
+  {n:2,xd:'down', yd:'in',   right:true,  name:'Y⊗ up · X↓',      eq:'E_x = +E₀sin(Kᵧy)',  detail:'90° rotation of ①. 0 flips from rotated base. Still right.'},
+  {n:3,xd:'out',  yd:'up',   right:false, name:'X⊙ out · Y↑',     eq:'E_y = −E₀sin(Kₓx)',  detail:'1 flip (X flipped). <span class="nhat">x</span>×ŷ=−ẑ ✗. Both terms get − sign.'},
+  {n:4,xd:'down', yd:'out',  right:false, name:'Y⊙ up · X↓',      eq:'E_x = −E₀sin(Kᵧy)',  detail:'1 flip (Y flipped). <span class="nhat">x</span>×ŷ=−ẑ ✗. Both terms get − sign.'},
+  {n:5,xd:'out',  yd:'down', right:true,  name:'X⊙ out · Y↓',     eq:'E_y = +E₀sin(Kₓx)',  detail:'2 flips (X and Y). Even → cancel → RIGHT ✓. Sign restores to +.'},
+  {n:6,xd:'up',   yd:'out',  right:true,  name:'X↑ · Y⊙ down',    eq:'E_x = +E₀sin(Kᵧy)',  detail:'2 flips cancel → RIGHT ✓. Rotation of ①.'},
+  {n:7,xd:'in',   yd:'down', right:false, name:'X⊗ in · Y↓',      eq:'E_y = −E₀sin(Kₓx)',  detail:'1 flip (Y flipped). <span class="nhat">x</span>×ŷ=−ẑ ✗. Sign negative.'},
+  {n:8,xd:'up',   yd:'in',   right:false, name:'X↑ · Y⊗ down',    eq:'E_x = −E₀sin(Kᵧy)',  detail:'1 flip (Y flipped). <span class="nhat">x</span>×ŷ=−ẑ ✗. Sign negative.'},
+];
+const NUMS=['①','②','③','④','⑤','⑥','⑦','⑧'];
+
+function makeMiniSVG(s,sz){
+  sz=sz||86;
+  const cx=sz/2,cy=sz/2-4,L=sz*.32,r=sz*.11;
+  const colX='#1D9E75',colY='#378add',colZ='#D85A30';
+  let h='<svg viewBox="0 0 '+sz+' '+sz+'" width="'+sz+'" style="display:block;margin:0 auto">';
+  h+='<defs><marker id="am'+s.n+'" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round"/></marker></defs>';
+  // Z right
+  h+='<line x1="'+cx+'" y1="'+cy+'" x2="'+(cx+L)+'" y2="'+cy+'" stroke="'+colZ+'" stroke-width="2" marker-end="url(#am'+s.n+')"/>';
+  h+='<text x="'+(cx+L+5)+'" y="'+(cy+4)+'" font-size="9" font-weight="700" fill="'+colZ+'" font-family="sans-serif">Z</text>';
+  h+=miniAxis('X',s.xd,cx,cy,colX,L,r,s.n);
+  h+=miniAxis('Y',s.yd,cx,cy,colY,L,r,s.n);
+  h+='</svg>';
+  return h;
+}
+function miniAxis(lbl,dir,cx,cy,col,L,r,n){
+  if(dir==='in') return '<circle cx="'+cx+'" cy="'+cy+'" r="'+r+'" fill="none" stroke="'+col+'" stroke-width="1.5"/><line x1="'+(cx-r*.7)+'" y1="'+(cy-r*.7)+'" x2="'+(cx+r*.7)+'" y2="'+(cy+r*.7)+'" stroke="'+col+'" stroke-width="1.5"/><line x1="'+(cx+r*.7)+'" y1="'+(cy-r*.7)+'" x2="'+(cx-r*.7)+'" y2="'+(cy+r*.7)+'" stroke="'+col+'" stroke-width="1.5"/><text x="'+(cx-r-10)+'" y="'+(cy+3)+'" font-size="9" font-weight="700" fill="'+col+'" font-family="sans-serif">'+lbl+'</text>';
+  if(dir==='out') return '<circle cx="'+cx+'" cy="'+cy+'" r="'+r+'" fill="none" stroke="'+col+'" stroke-width="1.5"/><circle cx="'+cx+'" cy="'+cy+'" r="'+(r*.38)+'" fill="'+col+'"/><text x="'+(cx-r-10)+'" y="'+(cy+3)+'" font-size="9" font-weight="700" fill="'+col+'" font-family="sans-serif">'+lbl+'</text>';
+  if(dir==='up') return '<line x1="'+cx+'" y1="'+cy+'" x2="'+cx+'" y2="'+(cy-L)+'" stroke="'+col+'" stroke-width="2" marker-end="url(#am'+n+')"/><text x="'+(cx+4)+'" y="'+(cy-L-2)+'" font-size="9" font-weight="700" fill="'+col+'" font-family="sans-serif">'+lbl+'</text>';
+  if(dir==='down') return '<line x1="'+cx+'" y1="'+cy+'" x2="'+cx+'" y2="'+(cy+L)+'" stroke="'+col+'" stroke-width="2" marker-end="url(#am'+n+')"/><text x="'+(cx+4)+'" y="'+(cy+L+11)+'" font-size="9" font-weight="700" fill="'+col+'" font-family="sans-serif">'+lbl+'</text>';
+  return '';
+}
+
+const sysGrid = document.getElementById('sysGrid');
+let pickedSys = null;
+SYSTEMS.forEach((s,i)=>{
+  const d=document.createElement('div');
+  d.className='sys-card '+(s.right?'rs':'ls');
+  d.innerHTML=`<div class="sys-num">${NUMS[i]}</div>
+    <span class="${s.right?'badge-r':'badge-l'}">${s.right?'RIGHT ✓':'LEFT ✗'}</span>
+    <div class="sys-name">${s.name}</div>
+    ${makeMiniSVG(s)}
+    <div class="sys-eq">${s.eq} · e<sup>−jkzz</sup></div>`;
+  d.onclick=()=>showDetail(s,d,i);
+  sysGrid.appendChild(d);
+});
+
+function showDetail(s,card,i){
+  document.querySelectorAll('.sys-card').forEach(c=>c.classList.remove('picked'));
+  card.classList.add('picked');
+  const det=document.getElementById('sysDetail');
+  det.style.display='block';
+  det.style.borderColor=s.right?'var(--teal)':'var(--red)';
+  const xv=d2v(s.xd),yv=d2v(s.yd),cv=cross3(xv,yv);
+  const flips=(s.xd!=='in'?1:0)+(s.yd!=='up'?1:0);
+  det.innerHTML=`<div style="display:flex;gap:16px;flex-wrap:wrap;align-items:start">
+    <div style="flex:1;min-width:220px">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px">
+        <span style="font-size:1.4rem;font-weight:700">${NUMS[i]}</span>
+        <h3>${s.name}</h3>
+        <span class="${s.right?'badge-r':'badge-l'}">${s.right?'RIGHT ✓':'LEFT ✗'}</span>
+      </div>
+      <div class="eq">
+        Cross product: <span class="nhat">x</span> × ŷ<br>
+        = (${xv}) × (${yv})<br>
+        = (${cv[0].toFixed(0)}, ${cv[1].toFixed(0)}, ${cv[2].toFixed(0)})<br>
+        Z = (1,0,0) &nbsp;→ match? ${cv[0]>0.5?'<em style="color:var(--teal2)">YES → RIGHT ✓</em>':'<span style="color:var(--red)">NO → LEFT ✗</span>'}<br><br>
+        Flips from base: ${flips} (${flips%2===0?'even → RIGHT':'odd → LEFT'})<br><br>
+        ${s.detail}
+      </div>
+      <div class="eq">
+        <strong>Incident:</strong> &nbsp;${s.eq} · e<sup>−jkzz</sup><br>
+        <strong>Reflected:</strong> r · ${s.eq} · e<sup>+jkzz</sup><br>
+        <strong>Total: &nbsp;&nbsp;</strong> E_tot = (${s.eq.includes('+')?' ':''}) E₀sin(K·)[e<sup>−jkzz</sup> + r·e<sup>+jkzz</sup>]
+      </div>
+    </div>
+    <div style="flex-shrink:0">${makeMiniSVG(s,140)}</div>
+  </div>`;
+  det.scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+
+// ── EQUATION GRID ──
+const eqGrid=document.getElementById('eqGrid');
+SYSTEMS.forEach((s,i)=>{
+  const d=document.createElement('div');
+  d.style.cssText='padding:12px 14px;border-radius:8px;background:var(--bg3);border:1px solid '+(s.right?'rgba(29,158,117,.3)':'rgba(226,75,74,.25)');
+  d.innerHTML=`<div style="font-size:.82rem;font-weight:700;margin-bottom:5px;color:${s.right?'var(--teal2)':'var(--red)'}">${NUMS[i]} ${s.name} &nbsp;<span class="${s.right?'badge-r':'badge-l'}">${s.right?'✓':'✗'}</span></div>
+    <div style="font-family:monospace;font-size:.8rem;color:${s.right?'var(--teal2)':'var(--red)'}">E_tot = ${s.eq} · e<sup>−jkzz</sup> + r·(${s.eq}) · e<sup>+jkzz</sup></div>`;
+  eqGrid.appendChild(d);
+});
+
+// ── WAVE SIMULATOR ──
+const wCanvas=document.getElementById('waveCanvas');
+let wTime=0, wPaused=false, wRAF;
+function resizeWave(){const r=wCanvas.getBoundingClientRect();if(r.width>0){wCanvas.width=Math.floor(r.width);wCanvas.height=200;}}
+resizeWave(); window.addEventListener('resize',resizeWave);
+
+function setR(v){document.getElementById('rLbl').textContent=parseFloat(v).toFixed(2);}
+function togglePause(){wPaused=!wPaused;document.querySelector('#wave .sim-btn').textContent=wPaused?'▶ Play':'⏸ Pause';}
+function redraw(){}
+
+function waveFrame(){
+  const W=wCanvas.width,H=wCanvas.height;
+  const ctx=wCanvas.getContext('2d');
+  const r=parseFloat(document.getElementById('rSlider').value);
+  const m=parseInt(document.getElementById('mMode').value);
+  const show=document.getElementById('wShow').value;
+  const idata=ctx.createImageData(W,H);
+  const px=idata.data;
+  const zPer=5,beta=1,omega=1.3;
+
+  for(let py=0;py<H;py++){
+    const xn=py/H;
+    const mode=Math.sin(m*Math.PI*xn);
+    for(let pix=0;pix<W;pix++){
+      const z=(pix/W)*zPer*2*Math.PI/beta;
+      let E=0;
+      if(show==='total') E=mode*(Math.cos(omega*wTime-beta*z)+r*Math.cos(omega*wTime+beta*z));
+      else if(show==='inc') E=mode*Math.cos(omega*wTime-beta*z);
+      else E=mode*r*Math.cos(omega*wTime+beta*z);
+      E=Math.max(-1.6,Math.min(1.6,E));
+      const idx=(py*W+pix)*4;
+      if(E>0){const f=Math.min(1,E*.8);px[idx]=Math.round(6+f*23);px[idx+1]=Math.round(10+f*148);px[idx+2]=Math.round(16+f*101);}
+      else{const f=Math.min(1,-E*.8);px[idx]=Math.round(6+f*210);px[idx+1]=Math.round(10+f*80);px[idx+2]=Math.round(16+f*32);}
+      px[idx+3]=255;
+    }
+  }
+  ctx.putImageData(idata,0,0);
+  // Wall lines
+  ctx.strokeStyle='rgba(68,76,86,.8)';ctx.lineWidth=2;
+  ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(W,0);ctx.stroke();
+  ctx.beginPath();ctx.moveTo(0,H-1);ctx.lineTo(W,H-1);ctx.stroke();
+  // Labels
+  ctx.fillStyle='rgba(255,255,255,.22)';ctx.font='10px sans-serif';
+  ctx.fillText('x=0 (wall)',4,12);ctx.fillText('x=a (wall)',4,H-4);
+  ctx.save();ctx.translate(W-10,H/2);ctx.rotate(-Math.PI/2);
+  ctx.fillText('→ z (propagation)',0,0);ctx.restore();
+  if(!wPaused) wTime+=0.03;
+  wRAF=requestAnimationFrame(waveFrame);
+}
+setTimeout(()=>{resizeWave();waveFrame();},200);
+
+// ── FIELD PROFILE ──
+const pCanvas=document.getElementById('profileCanvas');
+let epsr=2;
+function setEps(v){epsr=parseFloat(v);document.getElementById('epsLbl').textContent=parseFloat(v).toFixed(1);drawProfile();}
+function drawProfile(){
+  const r=pCanvas.getBoundingClientRect();
+  pCanvas.width=Math.floor(r.width)||600;pCanvas.height=160;
+  const W=pCanvas.width,H=pCanvas.height;
+  const ctx=pCanvas.getContext('2d');
+  ctx.clearRect(0,0,W,H);
+  ctx.fillStyle='#0a0e14';ctx.fillRect(0,0,W,H);
+  const freq=parseFloat(document.getElementById('freqSlider').value);
+  const k0=freq*Math.PI;
+  const k1=k0*Math.sqrt(epsr),k2=k0;
+  const a=1; // normalised
+  // Numerically find kz satisfying eigenvalue: K1*cot(K1*a/2) = K2*cot(K2*a/2)
+  let kzBest=k0*.8,minErr=999;
+  for(let trial=0;trial<2000;trial++){
+    const kz=0.05+trial*(Math.min(k1,k2)-0.05)/2000;
+    const K1=Math.sqrt(Math.max(0,k1*k1-kz*kz));
+    const K2=Math.sqrt(Math.max(0,k2*k2-kz*kz));
+    if(K1<0.01||K2<0.01) continue;
+    const lhs=K1/Math.tan(K1*a/2);
+    const rhs=K2/Math.tan(K2*a/2);
+    const err=Math.abs(lhs-rhs);
+    if(err<minErr){minErr=err;kzBest=kz;}
+  }
+  const K1f=Math.sqrt(Math.max(0,k1*k1-kzBest*kzBest));
+  const K2f=Math.sqrt(Math.max(0,k2*k2-kzBest*kzBest));
+  const A=1,B=A*Math.sin(K1f*a/2)/Math.sin(K2f*a/2+0.001);
+
+  // Draw field profile
+  ctx.beginPath();ctx.strokeStyle='#1D9E75';ctx.lineWidth=2.5;
+  let first=true;
+  for(let pix=0;pix<W;pix++){
+    const x=pix/W*a;
+    let E=0;
+    if(x<a/2) E=A*Math.sin(K1f*x);
+    else E=B*Math.sin(K2f*(a-x));
+    const yp=H/2-E*(H*.38);
+    if(first){ctx.moveTo(pix,yp);first=false;}
+    else ctx.lineTo(pix,yp);
+  }
+  ctx.stroke();
+  // Interface line
+  ctx.strokeStyle='rgba(255,255,255,.2)';ctx.lineWidth=1;ctx.setLineDash([4,4]);
+  ctx.beginPath();ctx.moveTo(W/2,0);ctx.lineTo(W/2,H);ctx.stroke();ctx.setLineDash([]);
+  // Labels
+  ctx.fillStyle='rgba(29,158,117,.5)';ctx.font='11px monospace';
+  ctx.fillText('ε₁='+epsr.toFixed(1)+'ε₀',8,14);
+  ctx.fillStyle='rgba(55,138,221,.5)';ctx.fillText('ε₂=ε₀',W/2+8,14);
+  ctx.fillStyle='rgba(255,255,255,.3)';
+  ctx.fillText('x=0',4,H-4);ctx.fillText('x=a/2',W/2-20,H-4);ctx.fillText('x=a',W-28,H-4);
+  ctx.fillText('K₁='+K1f.toFixed(2),8,H/2-8);
+  ctx.fillText('K₂='+K2f.toFixed(2),W/2+8,H/2-8);
+}
+setTimeout(()=>{drawProfile();},300);
+
+// ── NAV ACTIVE ──
+(function(){
+  const secs=['symbols','handrule','flipper','systems','totalfield','wave','exg','summary'];
+  window.addEventListener('scroll',()=>{
+    let cur='symbols';
+    secs.forEach(id=>{const el=document.getElementById(id);if(el&&el.getBoundingClientRect().top<120)cur=id;});
+    document.querySelectorAll('.nav a').forEach(a=>{
+      a.classList.toggle('active',a.getAttribute('href')==='#'+cur);
+    });
+  });
+})();
+</script>
+</body>
+</html>

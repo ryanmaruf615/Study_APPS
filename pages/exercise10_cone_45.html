@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Field Theory &mdash; Exercise 10 Interactive</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,800&family=Spline+Sans+Mono:wght@400;500;600&family=Spline+Sans:wght@400;500;600;700&display=swap');
+  :root{--bg:#0d1117;--panel:#161b22;--panel-2:#1c2330;--ink:#e8edf4;--muted:#8b97a7;--line:#2a3240;
+    --e:#5b8cff;--h:#ff5c5c;--acc:#5fd0bd;--gold:#ffb347;--eq:#7aa2f7;--inc:#5b8cff;--ref:#ff8a5c;--tra:#5fd0bd}
+  *{box-sizing:border-box}
+  body{margin:0;background:radial-gradient(1200px 600px at 80% -10%, #1a2433 0%, transparent 60%), var(--bg);color:var(--ink);font-family:'Spline Sans',system-ui,sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1180px;margin:0 auto;padding:34px 22px 80px}
+  header.hero{border-bottom:1px solid var(--line);padding-bottom:24px;margin-bottom:8px}
+  .kicker{font-family:'Spline Sans Mono',monospace;font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--acc);margin:0 0 10px}
+  h1{font-family:'Fraunces',serif;font-weight:800;font-size:clamp(30px,5vw,52px);line-height:1.02;margin:0 0 12px;letter-spacing:-.01em}
+  h1 em{font-style:italic;color:var(--acc)}
+  .lede{color:var(--muted);max-width:800px;font-size:16.5px;margin:0}
+  nav.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:30px 0 22px}
+  nav.tabs button{font-family:'Spline Sans Mono',monospace;font-size:13px;background:var(--panel);color:var(--muted);border:1px solid var(--line);padding:10px 16px;border-radius:10px;cursor:pointer;transition:.18s;letter-spacing:.02em}
+  nav.tabs button:hover{color:var(--ink);border-color:#3a4658}
+  nav.tabs button.active{background:linear-gradient(180deg,#243042,#1a2230);color:var(--ink);border-color:var(--acc);box-shadow:0 0 0 1px var(--acc) inset,0 6px 18px -10px var(--acc)}
+  .panel{display:none;animation:fade .35s ease}.panel.show{display:block}
+  @keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  .grid{display:grid;grid-template-columns:1.05fr .95fr;gap:22px;align-items:start}
+  @media(max-width:880px){.grid{grid-template-columns:1fr}}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px 22px}
+  .stack>.card+.card{margin-top:22px}
+  .card h2{font-family:'Fraunces',serif;font-weight:600;font-size:22px;margin:0 0 4px}
+  .card h3{font-size:15px;margin:18px 0 8px;color:var(--acc);font-family:'Spline Sans Mono',monospace;letter-spacing:.03em;text-transform:uppercase;font-weight:500}
+  .card p,.card li{color:#cdd6e2;font-size:15px}
+  .card p{margin:8px 0}
+  .muted{color:var(--muted)}
+  svg{display:block;width:100%;height:auto;border-radius:12px;background:#0a0e14;border:1px solid var(--line)}
+  .controls{display:flex;flex-direction:column;gap:14px;margin-top:14px}
+  .ctrl label{display:flex;justify-content:space-between;font-size:13.5px;font-family:'Spline Sans Mono',monospace;color:var(--muted);margin-bottom:6px}
+  .ctrl label b{color:var(--ink);font-weight:600}
+  input[type=range]{width:100%;-webkit-appearance:none;height:5px;border-radius:5px;background:var(--line);outline:none}
+  input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;background:var(--acc);cursor:pointer;border:3px solid #0d1117;box-shadow:0 0 0 1px var(--acc)}
+  input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:var(--acc);cursor:pointer;border:3px solid #0d1117}
+  .readout{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+  .stat{background:var(--panel-2);border:1px solid var(--line);border-radius:10px;padding:11px 13px}
+  .stat .k{font-size:11.5px;color:var(--muted);font-family:'Spline Sans Mono',monospace}
+  .stat .v{font-size:18px;font-family:'Spline Sans Mono',monospace;margin-top:3px;font-weight:600}
+  .eqline{font-family:'Spline Sans Mono',monospace;background:#10151d;border:1px solid var(--line);border-left:3px solid var(--eq);border-radius:8px;padding:11px 14px;margin:10px 0;font-size:14.2px;color:#dbe5f0;overflow-x:auto;line-height:1.75}
+  .eqline .c{color:var(--muted)}
+  .eqline.res{border-left-color:var(--acc);background:#0f1b1b}
+  .steps{counter-reset:s}
+  .step{counter-increment:s;position:relative;padding-left:34px;margin:16px 0}
+  .step::before{content:counter(s);position:absolute;left:0;top:1px;width:24px;height:24px;border-radius:50%;background:var(--acc);color:#0d1117;font-weight:700;font-size:13px;display:grid;place-items:center;font-family:'Spline Sans Mono',monospace}
+  .step h4{margin:0 0 4px;font-size:15px}
+  .note{background:#16201a;border:1px solid #2a4030;border-left:3px solid var(--acc);border-radius:8px;padding:11px 14px;font-size:13.8px;color:#bfe3da;margin:14px 0}
+  .warn{background:#221b10;border:1px solid #4a3a1c;border-left:3px solid var(--gold);border-radius:8px;padding:11px 14px;font-size:13.8px;color:#f1dcb3;margin:14px 0}
+  .fix{background:#2a1418;border:1px solid #5a2a33;border-left:3px solid #ff5c7c;border-radius:8px;padding:11px 14px;font-size:13.8px;color:#ffd3db;margin:14px 0}
+  .legend{display:flex;gap:16px;flex-wrap:wrap;margin:12px 0 4px;font-size:13px;font-family:'Spline Sans Mono',monospace}
+  .legend span{display:flex;align-items:center;gap:7px;color:var(--muted)}
+  .dot{width:11px;height:11px;border-radius:3px;display:inline-block}
+  table.t{width:100%;border-collapse:collapse;font-size:14px;margin:10px 0}
+  table.t th,table.t td{border-bottom:1px solid var(--line);padding:8px 9px;text-align:left;vertical-align:top}
+  table.t th{font-family:'Spline Sans Mono',monospace;font-size:11.5px;letter-spacing:.06em;color:var(--muted);font-weight:500}
+  table.t td.m{font-family:'Spline Sans Mono',monospace;color:#dbe5f0}
+  .tw{overflow-x:auto}
+  .twists{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;margin-top:6px}
+  .twist{background:linear-gradient(180deg,var(--panel),#13181f);border:1px solid var(--line);border-radius:14px;padding:18px 19px;transition:.2s;position:relative;overflow:hidden}
+  .twist:hover{border-color:#3a4658;transform:translateY(-2px)}
+  .twist .num{font-family:'Spline Sans Mono',monospace;font-size:12px;color:var(--acc);letter-spacing:.1em}
+  .twist h4{font-family:'Fraunces',serif;font-size:18.5px;margin:6px 0 8px;font-weight:600;line-height:1.2}
+  .twist p{font-size:13.8px;color:#bcc7d4;margin:7px 0}
+  .twist .eq{font-family:'Spline Sans Mono',monospace;font-size:12.6px;color:var(--eq);background:#10151d;border-radius:7px;padding:8px 10px;margin-top:10px;border:1px solid var(--line);white-space:normal;word-break:break-word}
+  .twist .from{font-size:11.5px;color:var(--muted);margin-top:9px;font-family:'Spline Sans Mono',monospace}
+  .solbtn{margin-top:11px;font-family:'Spline Sans Mono',monospace;font-size:12px;background:#13201e;color:var(--acc);border:1px solid #2a4a44;padding:7px 13px;border-radius:8px;cursor:pointer;transition:.15s;width:100%;text-align:left}
+  .solbtn:hover{background:#15282e;border-color:var(--acc)}
+  .solbox{display:none;margin-top:10px;padding:12px 14px;background:#0c1418;border:1px solid #243b36;border-left:3px solid var(--acc);border-radius:8px}
+  .solbox.open{display:block;animation:fade .25s ease}
+  .solline{font-family:'Spline Sans Mono',monospace;font-size:12.8px;color:#cfe4dd;margin:5px 0;line-height:1.45}
+  .difficulty{position:absolute;top:14px;right:14px;display:flex;gap:3px}
+  .difficulty i{width:6px;height:6px;border-radius:50%;background:var(--line)}.difficulty i.f{background:var(--acc)}
+  .vec{display:inline-flex;align-items:center;gap:4px;font-family:'Spline Sans Mono',monospace;vertical-align:middle}
+  .vec .col{display:inline-flex;flex-direction:column;text-align:right;line-height:1.35;border-left:2px solid var(--acc);border-right:2px solid var(--acc);border-radius:6px;padding:2px 8px}
+  footer{margin-top:46px;padding-top:20px;border-top:1px solid var(--line);color:var(--muted);font-size:13px;font-family:'Spline Sans Mono',monospace}
+</style>
+</head>
+<body>
+<!-- SLIDE-CHECK:BEGIN -->
+<details open id="slide-check" style="max-width:1100px;margin:14px auto 6px;padding:12px 16px;border:1px solid #2f5f56;border-left:4px solid #5fd0bd;border-radius:12px;background:#0f1f1d;color:#d8efe9;font:14px/1.55 Inter,Segoe UI,system-ui,sans-serif;position:relative;z-index:2"><summary style="cursor:pointer;font-weight:700;color:#5fd0bd">✓ Slide check — the solution on this page uses only the professor’s slides</summary><ul style="margin:8px 0 0;padding-left:20px"><li style="margin:3px 0"><a href="/page/lecture-6#s6-36" target="_top" style="color:#7fd9c8">6.36</a> D₀ = 4π / ∫∫|F|² sin θ dθ dφ</li><li style="margin:3px 0"><a href="/page/lecture-6#s6-16" target="_top" style="color:#7fd9c8">6.16</a> area element r² sin θ dθ dφ, <a href="/page/lecture-6#s6-17" target="_top" style="color:#7fd9c8">6.17</a> the sphere integral 4π</li><li style="margin:3px 0"><a href="/page/lecture-6#s6-34" target="_top" style="color:#7fd9c8">6.34</a> D = 4πr² S<sub>av</sub>/P<sub>rad</sub>, <a href="/page/lecture-6#s6-25" target="_top" style="color:#7fd9c8">6.25</a> isotropic radiator</li><li style="margin:3px 0"><a href="/page/lecture-6#s6-37" target="_top" style="color:#7fd9c8">6.37</a> D(dB) = 10 log D</li></ul><div style="margin-top:10px;padding:8px 12px;border-radius:9px;background:#2a1d0c;border:1px solid #5a4318;color:#f3dcae"><b>Not on the slides — background only, do not use as the exam method:</b><ul style="margin:6px 0 0;padding-left:20px"><li style="margin:3px 0">“Beam solid angle Ω<sub>A</sub>” is only a name for the denominator integral of slide 6.36 — the slides do not use the term.</li></ul></div></details>
+<!-- SLIDE-CHECK:END -->
+
+
+
+<div class="wrap">
+  <header class="hero">
+    <p class="kicker">Field Theory &middot; Exercise 10 &middot; Directivity of a conical pattern</p>
+    <h1>All power into a <em>45&deg; cone</em></h1>
+    <p class="lede">The antenna radiates uniformly into a cone of half-angle 45&deg; and not at all outside. One integral &mdash; the beam solid angle &mdash; gives the directivity. The same result drives the cone approximation of Exercise 8.</p>
+  </header>
+  <nav class="tabs">
+    <button data-tab="q" class="active">Question</button>
+    <button data-tab="sol">Solution</button>
+    <button data-tab="explore">Explore &theta;<sub>0</sub></button>
+    <button data-tab="twist">&#8635; Twisted questions</button>
+    <button data-tab="sum">&check; Summary</button>
+  </nav>
+
+  <section class="panel show" id="tab-q">
+    <div class="grid">
+      <div class="card">
+        <h2>The original question (Exercise 10)</h2>
+        <p>An antenna has a conical radiation pattern with a normalized radiation intensity <b>F(&theta;) = 1 for &theta; between 0&deg; and 45&deg;</b> and zero intensity for &theta; between 45&deg; and 180&deg;. The pattern is independent of the azimuth angle &phi;.</p>
+        <p><b>Calculate the directivity.</b></p>
+      </div>
+      <div class="card">
+        <h3>The pattern</h3>
+        <svg id="coneSvg" viewBox="0 0 440 280"></svg>
+        <p class="muted" style="font-size:13px">Cross-section through the axis (&theta; measured from +z). Rotating it about the axis gives the 3-D cone.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel" id="tab-sol">
+    <div class="grid">
+      <div class="card">
+        <h2>Solution</h2>
+        <div class="steps">
+          <div class="step"><h4>Directivity definition (exam sheet)</h4><div class="eqline">D<sub>0</sub> = 4&pi; / &Omega;<sub>A</sub>, &nbsp;&nbsp; &Omega;<sub>A</sub> = &int;<sub>0</sub><sup>2&pi;</sup>&int;<sub>0</sub><sup>&pi;</sup> |F(&theta;,&phi;)|&sup2; sin&theta; d&theta; d&phi;</div></div>
+          <div class="step"><h4>Insert F = 1 for &theta; &le; 45&deg;, 0 otherwise</h4><div class="eqline">&Omega;<sub>A</sub> = &int;<sub>0</sub><sup>2&pi;</sup>d&phi; &middot; &int;<sub>0</sub><sup>&pi;/4</sup> sin&theta; d&theta; = 2&pi;&middot;[&minus;cos&theta;]<sub>0</sub><sup>&pi;/4</sup> = 2&pi;(1 &minus; cos45&deg;)</div></div>
+          <div class="step"><h4>Numbers</h4><div class="eqline">1 &minus; cos45&deg; = 1 &minus; 0.70711 = 0.29289 &nbsp;&rArr;&nbsp; &Omega;<sub>A</sub> = 2&pi;&middot;0.29289 = 1.840 sr</div></div>
+          <div class="step"><h4>Directivity</h4><div class="eqline res">D<sub>0</sub> = 4&pi;/1.840 = 2/(1 &minus; cos45&deg;) = <b>6.83</b> &nbsp;&rArr;&nbsp; 10log(6.83) = <b>8.34 dBi</b></div></div>
+        </div>
+        <div class="note">General result: D<sub>0</sub> = 2/(1 &minus; cos&theta;<sub>0</sub>). Check the limits: &theta;<sub>0</sub> = 90&deg; (hemisphere) &rArr; 2; &theta;<sub>0</sub> = 180&deg; (sphere) &rArr; 1 (isotropic).</div>
+        <div class="warn">Trap: do not forget the sin&theta; in d&Omega; = sin&theta; d&theta; d&phi;. Without it you would get &Omega; = 2&pi;&middot;&pi;/4 and the wrong D<sub>0</sub> = 2.55.</div>
+      </div>
+      <div class="card">
+        <h3>Solid angle on the unit sphere</h3>
+        <svg id="solidSvg" viewBox="0 0 440 280"></svg>
+        <p class="muted" style="font-size:13px">The cone cuts a cap of area 2&pi;(1 &minus; cos&theta;<sub>0</sub>) out of the unit sphere (area 4&pi;). D<sub>0</sub> = sphere / cap.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel" id="tab-explore">
+    <div class="grid">
+      <div class="card">
+        <h2>D<sub>0</sub> as a function of the cone half-angle</h2>
+        <svg id="dSvg" viewBox="0 0 440 280"></svg>
+      </div>
+      <div class="card">
+        <div class="controls"><div class="ctrl"><label><span>half-angle &theta;<sub>0</sub></span> <b id="tO">45&deg;</b></label><input type="range" id="tR" min="1" max="180" step="0.5" value="45"></div></div>
+        <div class="readout" id="dOut"></div>
+        <div class="note">Exercise 8 uses the same formula with &theta;<sub>0</sub> = HPBW/2 = 5&deg; &rArr; D<sub>0</sub> = 525.6 (27.2 dBi).</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel" id="tab-twist">
+    <div class="card" style="margin-bottom:18px"><h2>Twisted questions &mdash; how the professor can re-pose Exercise 10</h2><p>Knobs: the cone angle, the pattern shape inside the cone, half-space patterns, efficiency, and the reverse question (angle from D<sub>0</sub>).</p></div>
+    <div class="twists" id="twistGrid"></div>
+  </section>
+
+  <section class="panel" id="tab-sum">
+    <div class="card"><h2>Summary</h2><div class="tw"><table class="t">
+      <tr><th>quantity</th><th>value</th></tr>
+      <tr><td>beam solid angle &Omega;<sub>A</sub> = 2&pi;(1 &minus; cos45&deg;)</td><td class="m">1.840 sr</td></tr>
+      <tr><td>directivity D<sub>0</sub> = 4&pi;/&Omega;<sub>A</sub></td><td class="m"><b>6.83 = 8.34 dBi</b></td></tr>
+      <tr><td>general</td><td class="m">D<sub>0</sub> = 2/(1 &minus; cos&theta;<sub>0</sub>)</td></tr>
+    </table></div></div>
+  </section>
+  <footer>Exercise 10 as given on the professor&rsquo;s sheet &middot; directivity integral from the Winter 25/26 exam sheet &middot; the extended cone-directivity guide is kept as a topic guide.</footer>
+</div>
+<script>
+const tabs=document.querySelectorAll('nav.tabs button'),panels=document.querySelectorAll('.panel');
+tabs.forEach(b=>b.addEventListener('click',()=>{tabs.forEach(x=>x.classList.remove('active'));panels.forEach(p=>p.classList.remove('show'));b.classList.add('active');document.getElementById('tab-'+b.dataset.tab).classList.add('show');}));
+const NS='http://www.w3.org/2000/svg';
+function el(t,a,x){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(x!=null)e.textContent=x;return e;}
+function clr(s){while(s.firstChild)s.removeChild(s.firstChild);}
+function arr(s,x1,y1,x2,y2,c,w,op){if(Math.hypot(x2-x1,y2-y1)<1.5)return;s.appendChild(el('line',{x1,y1,x2,y2,stroke:c,'stroke-width':w||2,opacity:op??1,'stroke-linecap':'round'}));const a=Math.atan2(y2-y1,x2-x1),h=7;s.appendChild(el('polygon',{points:`${x2},${y2} ${x2-h*Math.cos(a-.45)},${y2-h*Math.sin(a-.45)} ${x2-h*Math.cos(a+.45)},${y2-h*Math.sin(a+.45)}`,fill:c,opacity:op??1}));}
+function txt(s,x,y,t,c,sz,anc){s.appendChild(el('text',{x,y,fill:c||'#8b97a7','font-size':sz||12,'font-family':'monospace','text-anchor':anc||'start'},t));}
+
+const C={e:'#5b8cff',h:'#ff5c5c',acc:'#5fd0bd',muted:'#8b97a7',line:'#2a3240',gold:'#ffb347'};
+const D0=t=>2/(1-Math.cos(t*Math.PI/180));
+function drawCone(id,t0){const s=document.getElementById(id);clr(s);const cx=220,cy=230,R=190,a=t0*Math.PI/180;
+  s.appendChild(el('line',{x1:cx,y1:cy,x2:cx,y2:20,stroke:C.muted,'stroke-dasharray':'4 4'}));txt(s,cx+6,26,'z (θ = 0)');
+  s.appendChild(el('path',{d:`M ${cx} ${cy} L ${cx-R*Math.sin(a)} ${cy-R*Math.cos(a)} A ${R} ${R} 0 0 1 ${cx+R*Math.sin(a)} ${cy-R*Math.cos(a)} Z`,fill:'rgba(95,208,189,.35)',stroke:C.acc,'stroke-width':2}));
+  s.appendChild(el('path',{d:`M ${cx} ${cy-50} A 50 50 0 0 1 ${cx+50*Math.sin(a)} ${cy-50*Math.cos(a)}`,fill:'none',stroke:C.gold,'stroke-width':1.5}));
+  txt(s,cx+50*Math.sin(a/2)+6,cy-50*Math.cos(a/2)-4,'θ₀ = '+t0+'°',C.gold,12);txt(s,20,cy+30>270?268:cy+30,'F = 1 inside the cone, F = 0 outside',C.acc);}
+drawCone('coneSvg',45);
+(function(){const s=document.getElementById('solidSvg');const cx=220,cy=150,R=110,a=Math.PI/4;
+  s.appendChild(el('circle',{cx,cy,r:R,fill:'none',stroke:C.muted}));s.appendChild(el('ellipse',{cx,cy,rx:R,ry:24,fill:'none',stroke:C.line,'stroke-dasharray':'4 4'}));
+  const yc=cy-R*Math.cos(a),rc=R*Math.sin(a);
+  s.appendChild(el('path',{d:`M ${cx-rc} ${yc} A ${R} ${R} 0 0 1 ${cx+rc} ${yc} A ${rc} ${rc*0.22} 0 0 1 ${cx-rc} ${yc} Z`,fill:'rgba(95,208,189,.45)',stroke:C.acc}));
+  s.appendChild(el('ellipse',{cx,cy:yc,rx:rc,ry:rc*0.22,fill:'none',stroke:C.acc}));
+  s.appendChild(el('line',{x1:cx,y1:cy,x2:cx-rc,y2:yc,stroke:C.gold}));s.appendChild(el('line',{x1:cx,y1:cy,x2:cx+rc,y2:yc,stroke:C.gold}));
+  txt(s,cx+R+8,cy-R+20,'cap area = 2π(1 - cos45°) = 1.840',C.acc,12);txt(s,cx+R+8,cy-R+38,'sphere area = 4π = 12.566',C.muted,12);txt(s,cx+R+8,cy-R+56,'D0 = 12.566/1.840 = 6.83','#e8edf4',12);})();
+function drawD(){const t=+document.getElementById('tR').value;document.getElementById('tO').textContent=t+'°';const s=document.getElementById('dSvg');clr(s);
+  const X0=50,X1=428,Y0=14,Y1=250,lmin=0,lmax=3;const xs=v=>X0+v/180*(X1-X0),ys=l=>Y1-(l-lmin)/(lmax-lmin)*(Y1-Y0);
+  for(let l=0;l<=3;l++){s.appendChild(el('line',{x1:X0,y1:ys(l),x2:X1,y2:ys(l),stroke:C.line,'stroke-width':.6}));txt(s,X0-5,ys(l)+4,Math.pow(10,l)+'',C.muted,10,'end');}
+  for(let v=0;v<=180;v+=30)txt(s,xs(v),Y1+16,v+'°',C.muted,10,'middle');
+  let d='';for(let v=1;v<=180;v+=0.5){d+=(v===1?'M':'L')+xs(v).toFixed(1)+','+ys(Math.log10(D0(v))).toFixed(1)+' ';}s.appendChild(el('path',{d,fill:'none',stroke:C.acc,'stroke-width':2.4}));
+  s.appendChild(el('circle',{cx:xs(t),cy:ys(Math.log10(D0(t))),r:5,fill:C.gold}));s.appendChild(el('circle',{cx:xs(45),cy:ys(Math.log10(D0(45))),r:4,fill:'none',stroke:'#e8edf4'}));txt(s,xs(45)+6,ys(Math.log10(D0(45)))-6,'Ex 10: 6.83','#e8edf4',11);
+  const d0=D0(t);document.getElementById('dOut').innerHTML=[['Ω_A',(2*Math.PI*(1-Math.cos(t*Math.PI/180))).toFixed(4)+' sr'],['D0',d0.toFixed(2)],['D0 [dBi]',(10*Math.log10(d0)).toFixed(2)],['vs isotropic',d0>=1?'×'+d0.toFixed(1):'']].map(([k,v])=>`<div class="stat"><div class="k">${k}</div><div class="v">${v}</div></div>`).join('');}
+document.getElementById('tR').addEventListener('input',drawD);drawD();
+const twists=[
+ {n:'V1',d:1,k:'angle',t:'Cone of 30&deg; instead of 45&deg;',p:'F = 1 for 0 &le; &theta; &le; 30&deg;, else 0.',eq:'D<sub>0</sub> = 2/(1 &minus; cos30&deg;)',sol:['1 &minus; cos30&deg; = 0.13397','D<sub>0</sub> = 14.93 = 11.74 dBi','narrower cone &rArr; higher directivity']},
+ {n:'V2',d:1,k:'hemisphere',t:'Uniform over the upper hemisphere',p:'F = 1 for 0 &le; &theta; &le; 90&deg;.',eq:'&Omega;<sub>A</sub> = 2&pi;',sol:['D<sub>0</sub> = 4&pi;/2&pi; = 2','= 3.01 dBi','like an ideal antenna above a ground plane']},
+ {n:'V3',d:2,k:'reverse',t:'Which cone gives 10 dBi?',p:'Find &theta;<sub>0</sub> for D<sub>0</sub> = 10 dBi.',eq:'1 &minus; cos&theta;<sub>0</sub> = 2/D<sub>0</sub>',sol:['D<sub>0</sub> = 10 &rArr; 1 &minus; cos&theta;<sub>0</sub> = 0.2','cos&theta;<sub>0</sub> = 0.8 &rArr; &theta;<sub>0</sub> = 36.87&deg;','full cone 73.7&deg;']},
+ {n:'V4',d:2,k:'shape',t:'F = cos&theta; inside the 45&deg; cone',p:'F(&theta;) = cos&theta; for &theta; &le; 45&deg;, 0 elsewhere.',eq:'&Omega;<sub>A</sub> = 2&pi;&int;cos&sup2;&theta; sin&theta; d&theta;',sol:['&Omega;<sub>A</sub> = (2&pi;/3)(1 &minus; cos&sup3;45&deg;) = (2&pi;/3)(0.6464) = 1.354 sr','D<sub>0</sub> = 4&pi;/1.354 = 9.28','= 9.68 dBi (tapered beam &rArr; higher)']},
+ {n:'V5',d:2,k:'efficiency',t:'Gain with 80 % efficiency',p:'The 45&deg;-cone antenna has &epsilon;<sub>rad</sub> = 80 %.',eq:'G = &epsilon;D<sub>0</sub>',sol:['G = 0.8&middot;6.83 = 5.46','= 8.34 &minus; 0.97 = 7.37 dBi','losses cost 0.97 dB']},
+ {n:'V6',d:3,k:'two cones',t:'Radiation into two opposite 45&deg; cones',p:'F = 1 for &theta; &le; 45&deg; and for &theta; &ge; 135&deg;.',eq:'&Omega;<sub>A</sub> = 2&middot;2&pi;(1 &minus; cos45&deg;)',sol:['&Omega;<sub>A</sub> = 3.680 sr','D<sub>0</sub> = 3.41 = 5.33 dBi','half the single-cone value']},
+];
+const grid=document.getElementById('twistGrid');
+twists.forEach((t,idx)=>{const c=document.createElement('div');c.className='twist';let d='';for(let i=0;i<3;i++)d+='<i class="'+(i<t.d?'f':'')+'"></i>';
+  c.innerHTML='<div class="difficulty">'+d+'</div><div class="num">'+t.n+' &middot; '+t.k+'</div><h4>'+t.t+'</h4><p>'+t.p+'</p><div class="eq">'+t.eq+'</div><button class="solbtn" data-i="'+idx+'">Show solution &#9662;</button><div class="solbox" id="sol'+idx+'">'+t.sol.map(l=>'<div class="solline">'+l+'</div>').join('')+'</div>';grid.appendChild(c);});
+document.querySelectorAll('.solbtn').forEach(b=>b.addEventListener('click',function(){const box=document.getElementById('sol'+this.dataset.i);const o=box.classList.toggle('open');this.innerHTML=o?'Hide solution &#9652;':'Show solution &#9662;';}));
+</script>
+<!-- TWIST-MODAL:BEGIN (generated by tools/inject_twists.py — edit tools/twist_solutions/*.js and re-run) -->
+<style>
+.twm-btn{display:inline-flex;align-items:center;gap:6px;margin-top:10px;padding:6px 12px;border-radius:999px;border:1px solid #2f6f66;
+  background:#0f2421;color:#7fe3d3;font:600 12.5px/1.2 system-ui,-apple-system,"Segoe UI",sans-serif;cursor:pointer;letter-spacing:.01em}
+.twm-btn:hover{background:#143430;border-color:#4fd1c5;color:#c9fff6}
+.twm-ov{position:fixed;inset:0;z-index:2147483000;background:rgba(4,7,11,.74);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);
+  display:none;align-items:center;justify-content:center;padding:2.5vh 2vw}
+.twm-ov.open{display:flex}
+.twm-box{width:min(1020px,96vw);max-height:95vh;display:flex;flex-direction:column;background:#11161e;color:#e3e9f1;border:1px solid #2c3644;
+  border-radius:16px;box-shadow:0 30px 80px rgba(0,0,0,.55);overflow:hidden;font:15px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+.twm-head{display:flex;align-items:flex-start;gap:12px;padding:16px 20px 14px;border-bottom:1px solid #2c3644;background:#141b25}
+.twm-head .twm-meta{flex:1;min-width:0}
+.twm-tag{font:600 11px/1.2 ui-monospace,"Cascadia Code",Consolas,monospace;letter-spacing:.1em;text-transform:uppercase;color:#ffb347}
+.twm-q{margin:6px 0 0;font-size:17px;font-weight:650;line-height:1.35;color:#f3f6fa}
+.twm-x{flex:none;width:36px;height:36px;border-radius:10px;border:1px solid #2c3644;background:#1a2230;color:#c3cdd9;font-size:20px;cursor:pointer;line-height:1}
+.twm-x:hover{background:#243042;color:#fff}
+.twm-body{padding:18px 22px 24px;overflow-y:auto;overscroll-behavior:contain}
+.twm-body h4{margin:18px 0 6px;font-size:14.5px;color:#ffcf8a;display:flex;gap:9px;align-items:baseline}
+.twm-body h4 .twm-n{flex:none;width:22px;height:22px;border-radius:50%;background:#ffb347;color:#11161e;font:700 12px/22px ui-monospace,monospace;text-align:center}
+.twm-body p{margin:6px 0;color:#d2dae4}
+.twm-given{background:#151d29;border:1px solid #2c3a4f;border-radius:10px;padding:10px 14px;margin:0 0 6px;color:#cfd9e6}
+.twm-given b:first-child{color:#8fb4ff}
+.twm-eq{font:14px/1.75 ui-monospace,"Cascadia Code",Consolas,monospace;background:#0c1118;border:1px solid #263142;border-left:3px solid #7aa2f7;
+  border-radius:8px;padding:9px 13px;margin:7px 0;overflow-x:auto;color:#dfe8f3;white-space:normal}
+.twm-res{font:600 15px/1.7 ui-monospace,"Cascadia Code",Consolas,monospace;background:#0e1d1c;border:1px solid #23504a;border-left:4px solid #4fd1c5;
+  border-radius:10px;padding:11px 14px;margin:16px 0 8px;color:#bff5ec}
+.twm-res::before{content:"RESULT";display:block;font:700 10.5px/1 system-ui,sans-serif;letter-spacing:.14em;color:#4fd1c5;margin-bottom:6px}
+.twm-note{background:#16201a;border:1px solid #2a4030;border-left:3px solid #8bd17c;border-radius:8px;padding:10px 13px;margin:12px 0 0;color:#cfe8c9;font-size:14px}
+.twm-note::before{content:"WHY / EXAM TIP";display:block;font:700 10.5px/1 system-ui,sans-serif;letter-spacing:.14em;color:#8bd17c;margin-bottom:6px}
+.twm-warn{background:#231b0f;border:1px solid #4a3a1c;border-left:3px solid #f0b13a;border-radius:8px;padding:10px 13px;margin:10px 0;color:#f1dcb3;font-size:14px}
+.twm-fix{background:#2a1418;border:1px solid #5a2a33;border-left:3px solid #ff5c7c;border-radius:8px;padding:10px 13px;margin:0 0 12px;color:#ffd3db;font-size:14px}
+.twm-fix::before{content:"CORRECTION TO THE SHORT ANSWER";display:block;font:700 10.5px/1 system-ui,sans-serif;letter-spacing:.14em;color:#ff8da1;margin-bottom:6px}
+.twm-fq{background:#101b2e;border:1px solid #2f4a78;border-left:4px solid #7aa2f7;border-radius:10px;padding:12px 15px;margin:0 0 6px;color:#dbe6f7;font-size:15px;line-height:1.65}
+.twm-fq::before{content:"FULL QUESTION (WITH THE TWIST)";display:block;font:700 10.5px/1 system-ui,sans-serif;letter-spacing:.14em;color:#7aa2f7;margin-bottom:8px}
+.twm-fq ol,.twm-fq ul{margin:6px 0 0;padding-left:22px}
+.twm-solhead{display:flex;align-items:center;gap:10px;margin:18px 0 4px;font:700 11px/1 system-ui,sans-serif;letter-spacing:.16em;color:#ffb347}
+.twm-solhead::after{content:"";flex:1;height:1px;background:#2c3644}
+.twm-clone{margin-top:4px}
+.twm-clone *{max-height:none!important}
+.twm-foot{display:flex;align-items:center;gap:10px;padding:10px 16px;border-top:1px solid #2c3644;background:#141b25;font:13px system-ui,sans-serif;color:#8b97a7}
+.twm-foot button{border:1px solid #2c3644;background:#1a2230;color:#d4dce7;border-radius:9px;padding:7px 13px;cursor:pointer;font:600 13px system-ui,sans-serif}
+.twm-foot button:hover:not(:disabled){background:#243042}
+.twm-foot button:disabled{opacity:.35;cursor:default}
+.twm-foot .twm-sp{flex:1}
+@media (max-width:640px){.twm-ov{padding:0}.twm-box{width:100vw;max-height:100vh;height:100vh;border-radius:0}.twm-body{padding:14px 14px 20px}}
+@media print{.twm-ov,.twm-btn{display:none!important}}
+</style>
+<script>
+(function(){
+  var CFG = {"card": "#twistGrid .twist", "title": "h4", "tag": ".num"};
+  var SOL = [
+{ s:['§Beam solid angle','=&Omega;<sub>A</sub> = 2&pi;(1 &minus; cos30&deg;) = 2&pi;(1 &minus; 0.86603) = 0.8418 sr','§Directivity','=D<sub>0</sub> = 4&pi;/0.8418 = 2/(1 &minus; cos30&deg;) = 14.93 &rArr; 11.74 dBi'], r:'D<sub>0</sub> = 14.9 (11.7 dBi).', n:'Going from 45&deg; to 30&deg; roughly doubles D<sub>0</sub>.'},
+{ s:['§Beam solid angle','=&Omega;<sub>A</sub> = 2&pi;&int;<sub>0</sub><sup>&pi;/2</sup>sin&theta; d&theta; = 2&pi;&middot;1 = 2&pi; sr','§Directivity','=D<sub>0</sub> = 4&pi;/2&pi; = 2 &rArr; 3.01 dBi'], r:'D<sub>0</sub> = 2 (3 dBi).', n:'Confining the power to half of all directions doubles the intensity where it radiates.'},
+{ s:['§dBi to linear','=D<sub>0</sub> = 10<sup>10/10</sup> = 10','§Invert D<sub>0</sub> = 2/(1 &minus; cos&theta;<sub>0</sub>)','=1 &minus; cos&theta;<sub>0</sub> = 0.2 &rArr; cos&theta;<sub>0</sub> = 0.8 &rArr; &theta;<sub>0</sub> = 36.87&deg;','§Check','=2/(1 &minus; 0.8) = 10 &check;'], r:'&theta;<sub>0</sub> = 36.9&deg; (full cone 73.7&deg;).', n:'For comparison: 45&deg; gives 8.34 dBi, so a slightly narrower cone is needed.'},
+{ s:['§|F|&sup2; = cos&sup2;&theta; inside the cone','=&Omega;<sub>A</sub> = 2&pi;&int;<sub>0</sub><sup>&pi;/4</sup>cos&sup2;&theta; sin&theta; d&theta;','§Substitution u = cos&theta;','=&int; u&sup2; du from 0.7071 to 1 = (1 &minus; 0.7071&sup3;)/3 = (1 &minus; 0.3536)/3 = 0.2155','§Directivity','=&Omega;<sub>A</sub> = 2&pi;&middot;0.2155 = 1.354 sr &rArr; D<sub>0</sub> = 4&pi;/1.354 = 9.28 &rArr; 9.68 dBi'], r:'D<sub>0</sub> = 9.28 (9.68 dBi).', n:'A pattern that is strongest on the axis has a smaller &Omega;<sub>A</sub> than the flat cone (1.840 sr) and therefore a higher directivity.'},
+{ s:['§Gain','=G = &epsilon;<sub>rad</sub>D<sub>0</sub> = 0.8&middot;6.83 = 5.46','§dBi','=G = 8.34 + 10log(0.8) = 8.34 &minus; 0.97 = 7.37 dBi'], r:'G = 5.46 (7.37 dBi).', n:'Efficiency scales the level only; the pattern and D<sub>0</sub> are unchanged.'},
+{ s:['§Two equal caps','=&Omega;<sub>A</sub> = 2&middot;2&pi;(1 &minus; cos45&deg;) = 2&middot;1.840 = 3.680 sr','§Directivity','=D<sub>0</sub> = 4&pi;/3.680 = 3.41 &rArr; 5.33 dBi'], r:'D<sub>0</sub> = 3.41 (5.33 dBi), half of the single-cone value.', n:'Splitting the power into two beams halves the directivity (&minus;3 dB).'}
+];
+  var QST = [
+"An antenna has a conical radiation pattern with normalized intensity F(&theta;) = 1 for <b>0&deg; &le; &theta; &le; 30&deg;</b> and zero for 30&deg; &lt; &theta; &le; 180&deg;, independent of &phi;. Calculate the directivity.",
+"An antenna radiates uniformly into the <b>whole upper hemisphere</b> (F = 1 for 0&deg; &le; &theta; &le; 90&deg;) and not at all below. Calculate the directivity.",
+"An antenna with an ideal conical pattern (F = 1 inside a cone of half-angle &theta;<sub>0</sub>, 0 outside) shall have a directivity of <b>10 dBi</b>. Determine the required half-angle &theta;<sub>0</sub>.",
+"An antenna has the normalized pattern <b>F(&theta;) = cos&theta; for 0&deg; &le; &theta; &le; 45&deg;</b> and zero elsewhere (independent of &phi;). Calculate the directivity.",
+"The antenna of Exercise 10 (F = 1 for &theta; &le; 45&deg;) has a radiation efficiency of <b>80 %</b>. Calculate its gain in dBi.",
+"An antenna radiates uniformly into <b>two opposite cones</b>: F = 1 for 0&deg; &le; &theta; &le; 45&deg; and for 135&deg; &le; &theta; &le; 180&deg;, zero elsewhere. Calculate the directivity."
+];
+  function ready(fn){ if(document.readyState!=='loading') setTimeout(fn,0); else document.addEventListener('DOMContentLoaded',function(){setTimeout(fn,0);}); }
+  function txt(el){ return el ? el.textContent.replace(/\s+/g,' ').trim() : ''; }
+
+  function render(sol){
+    if(!sol) return '';
+    var h='', n=0;
+    if(sol.fix) h+='<div class="twm-fix">'+sol.fix+'</div>';
+    if(sol.g) h+='<div class="twm-given"><b>Given:</b> '+sol.g+'</div>';
+    (sol.s||[]).forEach(function(line){
+      var c=line.charAt(0), rest=line.slice(1);
+      if(c==='§'){ n++; h+='<h4><span class="twm-n">'+n+'</span><span>'+rest+'</span></h4>'; }
+      else if(c==='='){ h+='<div class="twm-eq">'+rest+'</div>'; }
+      else if(c==='!'){ h+='<div class="twm-warn">'+rest+'</div>'; }
+      else { h+='<p>'+line+'</p>'; }
+    });
+    if(sol.r) h+='<div class="twm-res">'+sol.r+'</div>';
+    if(sol.n) h+='<div class="twm-note">'+sol.n+'</div>';
+    return h;
+  }
+
+  ready(function(){
+    var items=[];
+    if(CFG.mode==='pairs'){
+      // heading + answer block pairs inside a section (e.g. "Q1." h3 followed by a .note)
+      var start=document.querySelector(CFG.start);
+      for(var el=start?start.nextElementSibling:null; el && !el.matches(CFG.stop); el=el.nextElementSibling){
+        if(el.matches(CFG.q)){
+          var ans=el.nextElementSibling;
+          while(ans && !ans.matches(CFG.a) && !ans.matches(CFG.q) && !ans.matches(CFG.stop)) ans=ans.nextElementSibling;
+          if(ans && ans.matches(CFG.a)) items.push({card:ans, q:txt(el), clone:ans, tag:CFG.tagText||''});
+        }
+      }
+    } else {
+      document.querySelectorAll(CFG.card).forEach(function(c){
+        items.push({card:c, q:txt(c.querySelector(CFG.title)), tag:CFG.tag?txt(c.querySelector(CFG.tag)):'', clone:CFG.clone?c.querySelector(CFG.clone):null});
+      });
+    }
+    if(!items.length) return;
+
+    var ov=document.createElement('div'); ov.className='twm-ov'; ov.setAttribute('role','dialog'); ov.setAttribute('aria-modal','true');
+    ov.innerHTML='<div class="twm-box"><div class="twm-head"><div class="twm-meta"><div class="twm-tag"></div><div class="twm-q"></div></div>'+
+      '<button class="twm-x" type="button" aria-label="Close">&times;</button></div><div class="twm-body"></div>'+
+      '<div class="twm-foot"><button type="button" data-d="-1">&larr; Previous twist</button><span class="twm-pos"></span><span class="twm-sp"></span>'+
+      '<span>Esc to close</span><button type="button" data-d="1">Next twist &rarr;</button></div></div>';
+    document.body.appendChild(ov);
+    var cur=-1, tagEl=ov.querySelector('.twm-tag'), qEl=ov.querySelector('.twm-q'), body=ov.querySelector('.twm-body'), pos=ov.querySelector('.twm-pos');
+    var prevB=ov.querySelector('[data-d="-1"]'), nextB=ov.querySelector('[data-d="1"]'), lastFocus=null;
+
+    function show(i){
+      cur=i; var it=items[i], sol=SOL[i]||null;
+      tagEl.textContent=(CFG.label||'Twist')+' '+(i+1)+(it.tag?' · '+it.tag:'');
+      qEl.textContent=it.q;
+      var h='';
+      var fq=(QST[i]||'');
+      if(fq) h+='<div class="twm-fq">'+fq+'</div><div class="twm-solhead">SOLUTION</div>';
+      if(sol && sol.fix) h+='<div class="twm-fix">'+sol.fix+'</div>';
+      if(it.clone){
+        var cl=it.clone.cloneNode(true); cl.removeAttribute('id'); cl.style.display='block'; cl.classList.add('open');
+        cl.querySelectorAll('.twm-btn').forEach(function(b){b.remove();});
+        cl.querySelectorAll('[style*="display:none"],[style*="display: none"]').forEach(function(e){e.style.display='';});
+        h+='<div class="twm-clone">'+cl.outerHTML+'</div>';
+        if(sol){ var extra=Object.assign({},sol); delete extra.fix; h+=render(extra); }
+      } else {
+        h+= sol ? render(Object.assign({},sol,{fix:null})) : '<p>No extended solution yet.</p>';
+      }
+      body.innerHTML=h; body.scrollTop=0;
+      pos.textContent=(i+1)+' / '+items.length;
+      prevB.disabled=i===0; nextB.disabled=i===items.length-1;
+    }
+    function open(i){ lastFocus=document.activeElement; show(i); ov.classList.add('open'); document.documentElement.style.overflow='hidden'; ov.querySelector('.twm-x').focus(); }
+    function close(){ ov.classList.remove('open'); document.documentElement.style.overflow=''; if(lastFocus&&lastFocus.focus) lastFocus.focus(); }
+
+    items.forEach(function(it,i){
+      var b=document.createElement('button'); b.type='button'; b.className='twm-btn'; b.innerHTML='Full solution &#10530;';
+      b.addEventListener('click',function(e){ e.stopPropagation(); e.preventDefault(); open(i); });
+      if(CFG.mode==='pairs') it.card.appendChild(b);
+      else (CFG.btnIn ? (it.card.querySelector(CFG.btnIn)||it.card) : it.card).appendChild(b);
+    });
+    ov.addEventListener('click',function(e){ if(e.target===ov) close(); });
+    ov.querySelector('.twm-x').addEventListener('click',close);
+    prevB.addEventListener('click',function(){ if(cur>0) show(cur-1); });
+    nextB.addEventListener('click',function(){ if(cur<items.length-1) show(cur+1); });
+    document.addEventListener('keydown',function(e){
+      if(!ov.classList.contains('open')) return;
+      if(e.key==='Escape'){ e.preventDefault(); e.stopPropagation(); close(); }
+      else if(e.key==='ArrowRight' && cur<items.length-1){ e.stopPropagation(); show(cur+1); }
+      else if(e.key==='ArrowLeft' && cur>0){ e.stopPropagation(); show(cur-1); }
+      else e.stopPropagation();
+    },true);
+  });
+})();
+</script>
+<!-- TWIST-MODAL:END -->
+
+</body>
+</html>

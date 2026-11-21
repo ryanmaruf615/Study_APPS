@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Exercise 12 — Friis Link Budget</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Syne:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a0c10;--bg2:#111318;--bg3:#181c24;--bg4:#1e2330;
+--border:rgba(255,255,255,0.07);--border2:rgba(255,255,255,0.14);
+--text:#e8eaf0;--text2:#c2c6d6;--text3:#9096ac;--muted:#7a8099;--dim:#3d4460;
+--blue:#5b8df6;--blue2:#8fb2ff;--green:#3ecfaa;--teal2:#5fe3c0;--orange:#f0854a;
+--purple:#c97cf4;--yellow:#f5c842;--red:#f0554a;--amber:#f0a83a;
+--acc:#f0854a;--acc2:#f5c842;
+--mono:'JetBrains Mono',monospace;--sans:'Syne',sans-serif;}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);font-size:14px;line-height:1.65}
+.container{max-width:1100px;margin:0 auto;padding:0 24px}
+.nav{background:rgba(10,12,16,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--border2);position:sticky;top:0;z-index:300}
+.nav-inner{max-width:1100px;margin:0 auto;padding:0 24px;display:flex;align-items:center;gap:4px;height:52px;overflow-x:auto;scrollbar-width:none}
+.nav-inner::-webkit-scrollbar{display:none}
+.nav-brand{font-family:var(--mono);font-weight:700;font-size:12px;color:var(--acc);letter-spacing:.04em;padding-right:16px;border-right:1px solid var(--border2);margin-right:8px;flex-shrink:0}
+.nav a{color:var(--muted);text-decoration:none;font-size:11.5px;font-weight:500;padding:6px 10px;border-radius:6px;white-space:nowrap;font-family:var(--mono);transition:all .15s;flex-shrink:0}
+.nav a:hover{color:var(--text);background:var(--bg3)}
+.hero{padding:52px 0 36px;border-bottom:1px solid var(--border)}
+.tag{display:inline-block;font-family:var(--mono);font-size:11px;color:var(--acc);background:rgba(91,141,246,.1);border:1px solid rgba(91,141,246,.3);padding:4px 12px;border-radius:20px;margin-bottom:18px}
+h1{font-size:2.1rem;font-weight:800;letter-spacing:-.02em;margin-bottom:12px}
+.hero p{color:var(--text3);font-size:14.5px;max-width:700px}
+section{padding:40px 0;border-bottom:1px solid var(--border)}
+.sec-head{display:flex;align-items:baseline;gap:12px;margin-bottom:20px;flex-wrap:wrap}
+.bar{width:4px;height:22px;background:linear-gradient(var(--acc),var(--acc2));border-radius:2px;display:inline-block}
+h2{font-size:1.4rem;font-weight:700;letter-spacing:-.01em}
+.sec-sub{color:var(--muted);font-size:12px;font-family:var(--mono)}
+.card{background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:18px 20px;margin-bottom:14px}
+.card .name{font-weight:700;font-size:14.5px;margin-bottom:8px;color:var(--text)}
+.formula{font-family:var(--mono);background:var(--bg4);border-radius:7px;padding:12px 14px;margin:10px 0;font-size:13.5px;color:var(--blue2);overflow-x:auto}
+.desc{color:var(--text3);font-size:13px;line-height:1.6}
+.note{color:var(--amber);font-size:12px;margin-top:8px;font-family:var(--mono)}
+.tip{color:var(--teal2);font-size:12.5px;margin-top:8px;font-family:var(--mono)}
+.step{display:flex;gap:14px;margin-bottom:18px}
+.step-num{flex-shrink:0;width:30px;height:30px;border-radius:8px;background:var(--bg4);border:1px solid var(--border2);display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-weight:700;color:var(--acc);font-size:13px}
+.step-content{flex:1}
+.step-content .stitle{font-weight:700;margin-bottom:4px;font-size:13.5px}
+.result-box{background:rgba(62,207,170,.08);border:1px solid rgba(62,207,170,.3);border-radius:10px;padding:14px 18px;margin-top:10px}
+.result-box .rlabel{font-family:var(--mono);font-size:10.5px;color:var(--teal2);text-transform:uppercase;letter-spacing:.05em;margin-bottom:4px}
+.result-box .rval{font-family:var(--mono);font-size:15px;color:var(--text);font-weight:700}
+canvas{width:100%;background:var(--bg2);border:1px solid var(--border2);border-radius:12px;display:block}
+.calc-panel{background:var(--bg2);border:1px solid var(--border2);border-radius:14px;padding:22px;margin-top:16px}
+.calc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+.calc-row{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.calc-row label{font-size:11.5px;color:var(--text3);width:120px;flex-shrink:0;font-family:var(--mono)}
+.calc-row input,.calc-row select{flex:1;background:var(--bg4);border:1px solid var(--border2);border-radius:6px;padding:7px 10px;color:var(--text);font-family:var(--mono);font-size:12.5px}
+.calc-out-row{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--border);font-family:var(--mono);font-size:12.5px}
+.calc-out-row span:first-child{color:var(--muted)}
+.calc-out-row span:last-child{color:var(--teal2);font-weight:700;text-align:right}
+.twist-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.twist-card{background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:16px;cursor:pointer;transition:border .15s}
+.twist-card:hover{border-color:var(--acc)}
+.twist-card .tcat{font-family:var(--mono);font-size:10px;color:var(--acc);text-transform:uppercase;margin-bottom:6px}
+.twist-card .tq{font-size:13px;font-weight:600;margin-bottom:8px}
+.twist-card .tans{font-size:12px;color:var(--text3);max-height:0;overflow:hidden;transition:max-height .3s}
+.twist-card.open .tans{max-height:600px;margin-top:8px}
+.twist-card .thint{font-family:var(--mono);font-size:10.5px;color:var(--dim)}
+.tbl-wrap{background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:6px 12px;overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+th{text-align:left;color:var(--muted);font-family:var(--mono);font-weight:500;font-size:11px;text-transform:uppercase;padding:8px 12px;border-bottom:1px solid var(--border2)}
+td{padding:9px 12px;border-bottom:1px solid var(--border);color:var(--text2)}
+td.mono{font-family:var(--mono)}
+.controls-row{display:flex;gap:16px;flex-wrap:wrap;margin-top:14px;align-items:center}
+.controls-row label{font-family:var(--mono);font-size:11.5px;color:var(--text3);display:flex;align-items:center;gap:6px}
+.controls-row input[type=range]{width:130px}
+.catcount{display:inline-block;background:var(--bg4);color:var(--acc);font-family:var(--mono);font-size:11px;padding:3px 10px;border-radius:12px;margin-left:8px}
+ul.tips{padding-left:20px;color:var(--text2);font-size:13px;line-height:2}
+footer{padding:30px 0;text-align:center;color:var(--dim);font-family:var(--mono);font-size:11px}
+</style></head><body>
+<!-- SLIDE-CHECK:BEGIN -->
+<details open id="slide-check" style="max-width:1100px;margin:14px auto 6px;padding:12px 16px;border:1px solid #2f5f56;border-left:4px solid #5fd0bd;border-radius:12px;background:#0f1f1d;color:#d8efe9;font:14px/1.55 Inter,Segoe UI,system-ui,sans-serif;position:relative;z-index:2"><summary style="cursor:pointer;font-weight:700;color:#5fd0bd">✓ Slide check — the solution on this page uses only the professor’s slides</summary><ul style="margin:8px 0 0;padding-left:20px"><li style="margin:3px 0"><a href="/page/lecture-7#s7-41" target="_top" style="color:#7fd9c8">7.41</a> Friis equation, <a href="/page/lecture-7#s7-42" target="_top" style="color:#7fd9c8">7.42</a> free-space loss α<sub>f</sub>, <a href="/page/lecture-7#s7-43" target="_top" style="color:#7fd9c8">7.43</a> budget in dB</li><li style="margin:3px 0"><a href="/page/lecture-7#s7-40" target="_top" style="color:#7fd9c8">7.40</a> a<sub>e</sub> = λ²G/4π and the polarization factor cos²ψ<sub>P</sub></li><li style="margin:3px 0"><a href="/page/lecture-6#s6-46" target="_top" style="color:#7fd9c8">6.46</a> short dipole D₀ = 1.5</li></ul><div style="margin-top:10px;padding:8px 12px;border-radius:9px;background:#2a1d0c;border:1px solid #5a4318;color:#f3dcae"><b>Not on the slides — background only, do not use as the exam method:</b><ul style="margin:6px 0 0;padding-left:20px"><li style="margin:3px 0">Fade margin, rain fade, implementation losses and EIRP — engineering terms not on the slides (the slides only use P<sub>T</sub>, G<sub>T</sub>, G<sub>E</sub>, α<sub>f</sub>).</li></ul></div></details>
+<!-- SLIDE-CHECK:END -->
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<nav class="nav"><div class="nav-inner">
+<span class="nav-brand">EXERCISE 12</span>
+<a href="#problem">Problem</a><a href="#theory">Theory</a><a href="#units">Units</a>
+<a href="#solution">Solution</a><a href="#viz">Waterfall</a><a href="#rules">dB Rules</a>
+<a href="#tips">Tips</a><a href="#calc">Calculator</a><a href="#twists">Twists</a>
+</div></nav>
+
+<div class="hero"><div class="container">
+<div class="tag">Field Theory &middot; Exercise 12 &middot; Friis Link Budget</div>
+<h1>Exercise 12 &mdash; Friis Equation &amp; Link Budget</h1>
+<p>A transmitter, a path, and a receiver. Work out how much power arrives, how far the link can reach, and what margin you have. Everything reduces to one additive dB equation &mdash; but the traps are in the units, and in knowing which constraint actually binds.</p>
+</div></div>
+
+<section id="problem"><div class="container">
+<div class="sec-head"><span class="bar"></span><h2>The Problem</h2></div>
+<div class="card">
+<div class="name">Typical setup (cellular / point-to-point link)</div>
+<div class="desc">A base station transmits with power P_t through an antenna of gain G_t. A mobile receiver at distance R has antenna gain G_r and requires a minimum received power P_r,min to decode the signal. Operating frequency f.</div>
+<div class="formula">P_t = 43 dBm &nbsp;|&nbsp; G_t = 15 dBi &nbsp;|&nbsp; G_r = 2 dBi &nbsp;|&nbsp; f = 2 GHz &nbsp;|&nbsp; R = 5 km &nbsp;|&nbsp; P_r,min = &minus;100 dBm</div>
+<div class="name" style="margin-top:14px">Find</div>
+<div class="desc">
+(a) The free-space path loss at 5 km &nbsp;&middot;&nbsp;
+(b) The received power P_r &nbsp;&middot;&nbsp;
+(c) The link margin above the receiver's sensitivity &nbsp;&middot;&nbsp;
+(d) The maximum range R_max at which the link still works
+</div>
+</div>
+</div></section>
+
+<section id="theory"><div class="container">
+<div class="sec-head"><span class="bar"></span><h2>Theory &mdash; Friis in Two Forms</h2></div>
+<div class="card">
+<div class="name">Linear form (from the slides)</div>
+<div class="formula">P_r = P_t &middot; G_t &middot; G_r &middot; (&lambda; / 4&pi;R)&sup2;</div>
+<div class="desc">The (&lambda;/4&pi;R)&sup2; factor is the "spreading" term: power radiated isotropically spreads over a sphere of area 4&pi;R&sup2;, and the receiving antenna captures it over its effective aperture a_e=&lambda;&sup2;G_r/4&pi;. Multiply those together and the &lambda;&sup2;/(4&pi;R)&sup2; falls out.</div>
+</div>
+<div class="card">
+<div class="name">dB form &mdash; the one you actually use</div>
+<div class="formula">P_r(dBm) = P_t(dBm) + G_t(dBi) + G_r(dBi) &minus; L_fs(dB)</div>
+<div class="formula">L_fs(dB) = 20&middot;log&#8321;&#8320;(4&pi;R / &lambda;)</div>
+<div class="desc">Taking 10log of the linear form turns every multiplication into an addition. Gains add, losses subtract. This is why link budgets are always done in dB &mdash; it becomes simple arithmetic instead of scientific-notation juggling.</div>
+<div class="tip">Every link budget is: start at P_t, add all gains, subtract all losses, end at P_r. Extra terms (cable loss, connector loss, rain fade, fade margin) simply insert into the same chain as more subtractions.</div>
+</div>
+<div class="card">
+<div class="name">Why &lambda; appears &mdash; the frequency dependence</div>
+<div class="desc">Higher frequency &rarr; shorter &lambda; &rarr; larger L_fs. Doubling the frequency adds 6 dB of path loss for the same distance and the same <i>gains</i>. (Physically it's not that space absorbs more &mdash; it's that a fixed-gain antenna has a smaller effective aperture at higher frequency.)</div>
+</div>
+</div></section>
+
+<section id="units"><div class="container">
+<div class="sec-head"><span class="bar"></span><h2>Units &mdash; Where Marks Are Lost</h2></div>
+<div class="tbl-wrap"><table>
+<tr><th>Unit</th><th>Meaning</th><th>Reference</th><th>Type</th></tr>
+<tr><td class="mono">dBm</td><td>Absolute power</td><td class="mono">1 mW</td><td>Absolute &mdash; can be added to dB</td></tr>
+<tr><td class="mono">dBW</td><td>Absolute power</td><td class="mono">1 W</td><td class="mono">dBW = dBm &minus; 30</td></tr>
+<tr><td class="mono">dBi</td><td>Antenna gain</td><td>Isotropic radiator</td><td>Relative (a ratio)</td></tr>
+<tr><td class="mono">dB</td><td>Any power ratio</td><td>&mdash;</td><td>Relative (a ratio)</td></tr>
+</table></div>
+<div class="card" style="margin-top:14px">
+<div class="name">Conversion quick-reference</div>
+<div class="formula">P(dBm) = 10&middot;log&#8321;&#8320;(P in mW) &nbsp;&nbsp;|&nbsp;&nbsp; P(mW) = 10^(P(dBm)/10)</div>
+<div class="tbl-wrap"><table>
+<tr><th>Power</th><th>dBm</th><th>Power</th><th>dBm</th></tr>
+<tr><td class="mono">1 mW</td><td class="mono">0</td><td class="mono">1 W</td><td class="mono">30</td></tr>
+<tr><td class="mono">2 mW</td><td class="mono">3</td><td class="mono">10 W</td><td class="mono">40</td></tr>
+<tr><td class="mono">10 mW</td><td class="mono">10</td><td class="mono">20 W</td><td class="mono">43</td></tr>
+<tr><td class="mono">100 mW</td><td class="mono">20</td><td class="mono">100 W</td><td class="mono">50</td></tr>
+<tr><td class="mono">1 &micro;W</td><td class="mono">&minus;30</td><td class="mono">1 pW</td><td class="mono">&minus;90</td></tr>
+</table></div>
+<div class="note">Rule: dBm + dB = dBm (adding a gain to a power gives a power). dBm &minus; dBm = dB (comparing two powers gives a ratio). You can never add two dBm values together &mdash; that's physically meaningless.</div>
+</div>
+</div></section>
+
+<section id="solution"><div class="container">
+<div class="sec-head"><span class="bar"></span><h2>Complete Solution</h2></div>
+<div class="step"><div class="step-num">1</div><div class="step-content">
+<div class="stitle">Part (a) &mdash; wavelength, then path loss</div>
+<div class="formula">&lambda; = c/f = 3&times;10&#8312; / 2&times;10&#8313; = 0.15 m</div>
+<div class="formula">L_fs = 20log&#8321;&#8320;(4&pi;R/&lambda;) = 20log&#8321;&#8320;(4&pi;&times;5000 / 0.15) = 20log&#8321;&#8320;(418,879) = 112.4 dB</div>
+</div></div>
+<div class="step"><div class="step-num">2</div><div class="step-content">
+<div class="stitle">Part (b) &mdash; received power</div>
+<div class="formula">P_r = 43 + 15 + 2 &minus; 112.4 = &minus;52.4 dBm</div>
+<div class="desc">Sanity check in linear terms: &minus;52.4 dBm = 10^(&minus;5.24) mW &asymp; 5.75 nW. Tiny, but far above the receiver's floor.</div>
+</div></div>
+<div class="step"><div class="step-num">3</div><div class="step-content">
+<div class="stitle">Part (c) &mdash; link margin</div>
+<div class="formula">Margin = P_r &minus; P_r,min = &minus;52.4 &minus; (&minus;100) = 47.6 dB</div>
+<div class="desc">A very healthy margin &mdash; the signal is about 57,500&times; stronger than the minimum needed.</div>
+</div></div>
+<div class="step"><div class="step-num">4</div><div class="step-content">
+<div class="stitle">Part (d) &mdash; maximum range</div>
+<div class="desc">At maximum range the binding constraint is P_r = P_r,min. Solve for the allowable path loss, then invert L_fs for R.</div>
+<div class="formula">L_fs,max = P_t + G_t + G_r &minus; P_r,min = 43 + 15 + 2 &minus; (&minus;100) = 160 dB</div>
+<div class="formula">160 = 20log&#8321;&#8320;(4&pi;R/&lambda;) &rArr; 4&pi;R/&lambda; = 10^(160/20) = 10&#8312; &rArr; R = 10&#8312;&times;0.15/(4&pi;) = 1,193,662 m</div>
+<div class="desc">&asymp; 1194 km in ideal free space. (Real cellular links are limited to a few km by terrain, buildings, and the curvature of the Earth &mdash; not by free-space loss.)</div>
+</div></div>
+<div class="result-box"><div class="rlabel">Results</div><div class="rval">L_fs = 112.4 dB &nbsp;|&nbsp; P_r = &minus;52.4 dBm &nbsp;|&nbsp; Margin = 47.6 dB &nbsp;|&nbsp; R_max &asymp; 1194 km (free space)</div></div>
+</div></section>
+
+<section id="viz"><div class="container">
+<div class="sec-head"><span class="bar"></span><h2>Link Budget Waterfall</h2><span class="sec-sub">Watch the power flow from Tx to Rx</span></div>
+<canvas id="wfCanvas" width="900" height="360"></canvas>
+<div class="controls-row">
+<label>P_t (dBm) <input type="range" id="v-pt" min="0" max="60" step="1" value="43"><span id="v-pt-val">43</span></label>
+<label>G_t (dBi) <input type="range" id="v-gt" min="0" max="40" step="1" value="15"><span id="v-gt-val">15</span></label>
+<label>G_r (dBi) <input type="range" id="v-gr" min="0" max="40" step="1" value="2"><span id="v-gr-val">2</span></label>
+<label>R (km) <input type="range" id="v-r" min="0.5" max="50" step="0.5" value="5"><span id="v-r-val">5</span></label>
+<label>f (GHz) <input type="range" id="v-f" min="0.5" max="30" step="0.5" value="2"><span id="v-f-val">2</span></label>
+</div>
+<div class="result-box"><div class="rlabel">Live</div><div class="rval" id="viz-out">&mdash;</div></div>
+</div></section>
+
+<section id="rules"><div class="container">
+<div class="sec-head"><span class="bar"></span><h2>The dB Shortcuts Worth Memorizing</h2></div>
+<div class="tbl-wrap"><table>
+<tr><th>Change</th><th>Effect on L_fs</th><th>Effect on P_r</th><th>Why</th></tr>
+<tr><td>Distance &times;2</td><td class="mono">+6.02 dB</td><td class="mono">&minus;6.02 dB</td><td class="mono">20log(2)</td></tr>
+<tr><td>Distance &times;10</td><td class="mono">+20 dB</td><td class="mono">&minus;20 dB</td><td class="mono">20log(10)</td></tr>
+<tr><td>Distance &divide;2</td><td class="mono">&minus;6.02 dB</td><td class="mono">+6.02 dB</td><td class="mono">20log(0.5)</td></tr>
+<tr><td>Frequency &times;2</td><td class="mono">+6.02 dB</td><td class="mono">&minus;6.02 dB</td><td>&lambda; halves</td></tr>
+<tr><td>Gain +3 dB</td><td class="mono">no change</td><td class="mono">+3 dB</td><td>Direct addition</td></tr>
+<tr><td>Power &times;2</td><td class="mono">no change</td><td class="mono">+3.01 dB</td><td class="mono">10log(2)</td></tr>
+</table></div>
+<div class="card" style="margin-top:14px">
+<div class="name">Why distance uses 20log but power uses 10log</div>
+<div class="desc">10log is for power ratios. 20log is for amplitude/field ratios &mdash; or equivalently, for a quantity that appears <b>squared</b> inside a power expression. In Friis, R appears as R&sup2; in the denominator, so 10log(R&sup2;)=20log(R). Same reason &lambda; and voltage use 20log.</div>
+<div class="note">Trap: a question saying "the power doubles" wants 10log(2)=3 dB. A question saying "the distance doubles" wants 20log(2)=6 dB. Confusing these is the most common link-budget error.</div>
+</div>
+</div></section>
+
+<section id="tips"><div class="container">
+<div class="sec-head"><span class="bar"></span><h2>Tips &amp; Tricks</h2></div>
+<div class="card"><ul class="tips">
+<li><b>Always compute &lambda; first.</b> Everything downstream depends on it, and it's the easiest place to make a power-of-ten slip. f in GHz &rarr; &lambda;(m) = 0.3/f(GHz).</li>
+<li><b>Work entirely in dB.</b> Convert everything to dBm/dBi/dB at the start, do pure addition and subtraction, convert back only if asked.</li>
+<li><b>R must be in metres</b> when using L_fs=20log(4&pi;R/&lambda;) with &lambda; in metres. Forgetting to convert km&rarr;m costs exactly 60 dB (20log(1000)).</li>
+<li><b>At maximum range, the binding constraint is P_r = P_r,min.</b> Set them equal, solve for L_fs,max, then invert to get R. Don't try to solve the linear Friis equation directly &mdash; it's messier.</li>
+<li><b>Use the +6 dB rule</b> for "what if distance doubles" questions instead of recomputing. It's faster and less error-prone.</li>
+<li><b>Sanity-check magnitudes.</b> Typical L_fs values: ~90 dB at 1 km/1 GHz, ~112 dB at 5 km/2 GHz, ~140+ dB for satellite links. If you get 30 dB or 300 dB, recheck your units.</li>
+<li><b>Extra losses just extend the chain.</b> Cable loss, polarization mismatch, rain fade, implementation margin &mdash; all subtract in the same equation. The structure never changes.</li>
+<li><b>Gain can come from any earlier exercise.</b> If G isn't given directly, it may need computing from D&#8320; (Ex.8/10 cone, Ex.11 array, Ex.15 aperture) and then G=&epsilon;_rad&middot;D&#8320;.</li>
+<li><b>Negative P_r is normal.</b> Received powers are almost always negative in dBm (below 1 mW). A positive P_r at a long range signals an error.</li>
+</ul></div>
+</div></section>
+
+<section id="calc"><div class="container">
+<div class="sec-head"><span class="bar"></span><h2>Live Calculator</h2></div>
+<div class="calc-panel"><div class="calc-grid">
+<div>
+<div class="calc-row"><label>P_t (dBm)</label><input type="number" id="c-pt" value="43"></div>
+<div class="calc-row"><label>G_t (dBi)</label><input type="number" id="c-gt" value="15"></div>
+<div class="calc-row"><label>G_r (dBi)</label><input type="number" id="c-gr" value="2"></div>
+<div class="calc-row"><label>R (km)</label><input type="number" id="c-r" value="5" step="0.1"></div>
+<div class="calc-row"><label>f (GHz)</label><input type="number" id="c-f" value="2" step="0.1"></div>
+<div class="calc-row"><label>P_r,min (dBm)</label><input type="number" id="c-prmin" value="-100"></div>
+<div class="calc-row"><label>extra losses (dB)</label><input type="number" id="c-extra" value="0"></div>
+</div>
+<div>
+<div class="calc-out-row"><span>&lambda;</span><span id="o-lam">0.1500 m</span></div>
+<div class="calc-out-row"><span>L_fs</span><span id="o-lfs">112.4 dB</span></div>
+<div class="calc-out-row"><span>P_r</span><span id="o-pr">-52.4 dBm</span></div>
+<div class="calc-out-row"><span>P_r (linear)</span><span id="o-prlin">5.75 nW</span></div>
+<div class="calc-out-row"><span>Link margin</span><span id="o-margin">47.6 dB</span></div>
+<div class="calc-out-row"><span>Status</span><span id="o-status">LINK OK</span></div>
+<div class="calc-out-row"><span>R_max</span><span id="o-rmax">1193.7 km</span></div>
+<div class="calc-out-row"><span>If R doubles &rarr; P_r</span><span id="o-rdouble">-58.4 dBm</span></div>
+<div class="calc-out-row"><span>If f doubles &rarr; P_r</span><span id="o-fdouble">-58.4 dBm</span></div>
+</div>
+</div></div>
+</div></section>
+
+<section id="twists"><div class="container">
+<div class="sec-head"><span class="bar"></span><h2>Exam Twist Variants<span class="catcount" id="twistcount"></span></h2><span class="sec-sub">Click any card to reveal</span></div>
+<div class="twist-grid">
+
+<div class="twist-card"><div class="tcat">A &middot; Distance scaling</div><div class="tq">"If the distance doubles from 5 km to 10 km, what is the new P_r?"</div>
+<div class="tans">Doubling distance adds exactly 20log(2)=6.02 dB of loss. P_r = &minus;52.4 &minus; 6.02 = &minus;58.4 dBm. No need to recompute L_fs from scratch.</div>
+<div class="thint">The +6 dB rule. Fastest possible route to the answer.</div></div>
+
+<div class="twist-card"><div class="tcat">A &middot; Distance scaling</div><div class="tq">"At what distance does the received power drop by exactly 20 dB from its 5 km value?"</div>
+<div class="tans">20 dB corresponds to a factor of 10 in distance (20log10=20). So R = 5&times;10 = 50 km.</div>
+<div class="thint">Work backwards through the same log rule.</div></div>
+
+<div class="twist-card"><div class="tcat">A &middot; Distance scaling</div><div class="tq">"The link must survive an extra 10 dB fade margin. What is the new R_max?"</div>
+<div class="tans">Allowable L_fs drops from 160 to 150 dB. R scales as 10^(&Delta;L/20)=10^(&minus;10/20)=10^(&minus;0.5)=0.316. New R_max=1194&times;0.316=377 km.</div>
+<div class="thint">Every 6 dB of extra margin halves the range; every 20 dB divides it by 10.</div></div>
+
+<div class="twist-card"><div class="tcat">B &middot; Frequency</div><div class="tq">"The system moves from 2 GHz to 6 GHz, everything else unchanged. What happens to P_r?"</div>
+<div class="tans">Frequency &times;3 &rArr; &lambda; &divide;3 &rArr; L_fs increases by 20log(3)=9.54 dB. P_r = &minus;52.4 &minus; 9.54 = &minus;61.9 dBm.</div>
+<div class="thint">Frequency and distance both enter as 20log &mdash; treat them identically.</div></div>
+
+<div class="twist-card"><div class="tcat">B &middot; Frequency</div><div class="tq">"Why do higher frequencies suffer more free-space loss if space itself doesn't absorb energy?"</div>
+<div class="tans">Free space doesn't absorb anything. The extra "loss" comes from the receive antenna: for a fixed gain G_r, its effective aperture a_e=&lambda;&sup2;G_r/4&pi; shrinks as &lambda; shrinks. A physically smaller capture area intercepts less of the spreading wavefront. If instead you kept the antenna's physical size fixed (letting gain rise with frequency), the link would actually improve with frequency.</div>
+<div class="thint">Conceptual question the professor genuinely likes. The a_e=&lambda;&sup2;G/4&pi; relation is the key.</div></div>
+
+<div class="twist-card"><div class="tcat">C &middot; Reversed / design</div><div class="tq">"What G_t is needed to close a 20 km link at 2 GHz with P_t=30 dBm, G_r=0 dBi, P_r,min=&minus;95 dBm?"</div>
+<div class="tans">&lambda;=0.15m. L_fs=20log(4&pi;&times;20000/0.15)=20log(1.6755e6)=124.5 dB. Need P_t+G_t+G_r&minus;L_fs &ge; P_r,min: 30+G_t+0&minus;124.5 &ge; &minus;95 &rArr; G_t &ge; &minus;0.5 dBi. Essentially any antenna works &mdash; even a slightly lossy one.</div>
+<div class="thint">Rearranging for the unknown is always the same additive equation.</div></div>
+
+<div class="twist-card"><div class="tcat">C &middot; Reversed / design</div><div class="tq">"How much transmit power (in watts) is needed for a 100 km link at 5 GHz with G_t=G_r=20 dBi and P_r,min=&minus;90 dBm?"</div>
+<div class="tans">&lambda;=0.06m. L_fs=20log(4&pi;&times;100000/0.06)=20log(2.0944e7)=146.4 dB. P_t = P_r,min + L_fs &minus; G_t &minus; G_r = &minus;90+146.4&minus;20&minus;20 = 16.4 dBm = 10^(1.64) mW = 43.7 mW &asymp; 0.044 W.</div>
+<div class="thint">Convert the final dBm back to watts only at the very end.</div></div>
+
+<div class="twist-card"><div class="tcat">C &middot; Reversed / design</div><div class="tq">"A receiver has sensitivity &minus;110 dBm. With P_t=20 dBm, G_t=G_r=10 dBi at 900 MHz, what is R_max?"</div>
+<div class="tans">&lambda;=0.333m. L_fs,max=20+10+10&minus;(&minus;110)=150 dB. 4&pi;R/&lambda;=10^7.5=3.162e7 &rArr; R=3.162e7&times;0.333/(4&pi;)=838 km.</div>
+<div class="thint">Standard R_max pipeline: sum the budget, invert L_fs.</div></div>
+
+<div class="twist-card"><div class="tcat">D &middot; Extra losses</div><div class="tq">"Add 3 dB cable loss at the transmitter and 2 dB at the receiver. New P_r?"</div>
+<div class="tans">These are additional subtractions: P_r = 43+15+2&minus;112.4&minus;3&minus;2 = &minus;57.4 dBm. Margin drops from 47.6 to 42.6 dB.</div>
+<div class="thint">Any loss anywhere in the chain just subtracts. The equation's structure never changes.</div></div>
+
+<div class="twist-card"><div class="tcat">D &middot; Extra losses</div><div class="tq">"Rain fade of 15 dB occurs. Does the link survive? By how much?"</div>
+<div class="tans">P_r = &minus;52.4 &minus; 15 = &minus;67.4 dBm, still well above P_r,min=&minus;100 dBm. Margin remaining = 32.6 dB. Link survives comfortably.</div>
+<div class="thint">Compare against P_r,min, not against zero. Negative dBm is expected.</div></div>
+
+<div class="twist-card"><div class="tcat">D &middot; Polarization</div><div class="tq">"The receive antenna is cross-polarized (90&deg; mismatch). What happens?"</div>
+<div class="tans">Ideal cross-polarization gives theoretically infinite loss (zero coupling); in practice 20&ndash;30 dB of polarization loss. Insert it as another subtraction: P_r = &minus;52.4 &minus; 20 = &minus;72.4 dBm (using 20 dB). Still above sensitivity here, but the margin is badly eroded.</div>
+<div class="thint">Polarization mismatch is just one more dB subtraction in the same chain.</div></div>
+
+<div class="twist-card"><div class="tcat">E &middot; Linear-unit traps</div><div class="tq">"P_t is given as 20 W. Convert and find P_r at the standard settings."</div>
+<div class="tans">20 W = 20000 mW. P_t(dBm)=10log(20000)=43.0 dBm. (Alternatively 20W &rarr; 10log(20)=13 dBW, and dBm=dBW+30=43 dBm.) Then P_r = 43+15+2&minus;112.4 = &minus;52.4 dBm as before.</div>
+<div class="thint">W&rarr;mW is &times;1000 (=+30 dB). Watch this factor; it's a favourite trap.</div></div>
+
+<div class="twist-card"><div class="tcat">E &middot; Linear-unit traps</div><div class="tq">"Express P_r = &minus;52.4 dBm in watts and in nanowatts."</div>
+<div class="tans">P(mW)=10^(&minus;52.4/10)=10^(&minus;5.24)=5.754&times;10&#8315;&#8310; mW = 5.754&times;10&#8315;&#8313; W = 5.75 nW.</div>
+<div class="thint">10^(dBm/10) gives milliwatts. Divide by 1000 for watts.</div></div>
+
+<div class="twist-card"><div class="tcat">E &middot; Trap</div><div class="tq">"A student writes P_r = 43 dBm + 15 dBm + 2 dBm &minus; 112.4 dB. What's wrong?"</div>
+<div class="tans">G_t and G_r are gains, measured in <b>dBi</b> (a ratio), not dBm (an absolute power). Writing them as dBm implies three separate power sources being summed, which is meaningless. Only one dBm term (P_t) may appear; everything else is a dB ratio.</div>
+<div class="thint">Exactly one absolute term per budget. Everything else is relative.</div></div>
+
+<div class="twist-card"><div class="tcat">F &middot; Mixed with Ex.8/10</div><div class="tq">"The transmitter uses a parabolic reflector with HPBW=10&deg; and &epsilon;_rad=62%. Find G_t, then P_r at 5 km / 2 GHz."</div>
+<div class="tans">Cone approx: &theta;&#8320;=5&deg;, D&#8320;=2/(1&minus;cos5&deg;)=525.6 (27.21 dBi). G_t=27.21+10log(0.62)=27.21&minus;2.08=25.13 dBi. P_r=43+25.13+2&minus;112.4=&minus;42.3 dBm &mdash; about 10 dB better than the 15 dBi antenna.</div>
+<div class="thint">The full chain: HPBW&rarr;cone D&#8320;&rarr;G&rarr;Friis. Practise it; it's very likely.</div></div>
+
+<div class="twist-card"><div class="tcat">F &middot; Mixed with Ex.11</div><div class="tq">"G_t comes from a 16-element &lambda;/2 array. Find G_t (assume lossless) and the resulting P_r."</div>
+<div class="tans">Nd=8&lambda;, D&#8320;&asymp;2Nd/&lambda;=16 &rarr; 12.04 dBi. Lossless so G_t=12.04 dBi. P_r=43+12.04+2&minus;112.4=&minus;55.4 dBm.</div>
+<div class="thint">Array directivity plugs straight in as the antenna gain.</div></div>
+
+<div class="twist-card"><div class="tcat">F &middot; Mixed with Ex.15</div><div class="tq">"The transmit antenna is a 4&lambda;&times;4&lambda; uniform aperture. Find G_t and P_r at 10 km / 10 GHz."</div>
+<div class="tans">D&#8339;=D&#8342;=2&times;4=8, D&#8320;&asymp;&pi;&times;8&times;8=201 (23.03 dBi). &lambda;=0.03m. L_fs=20log(4&pi;&times;10000/0.03)=20log(4.189e6)=132.4 dB. P_r=43+23.03+2&minus;132.4=&minus;64.4 dBm.</div>
+<div class="thint">Aperture directivity &rarr; gain &rarr; Friis. Same pipeline, different source of G.</div></div>
+
+<div class="twist-card"><div class="tcat">F &middot; Mixed with far-field</div><div class="tq">"For a 2 m dish at 10 GHz, is a receiver at 100 m in the far field? Does Friis even apply?"</div>
+<div class="tans">&lambda;=0.03m. r_min=2D&sup2;/&lambda;=2(4)/0.03=266.7 m. At 100 m the receiver is INSIDE the near field, so the far-field Friis equation is not valid there &mdash; the pattern and the 1/R&sup2; spreading law haven't fully developed.</div>
+<div class="thint">Always check far-field validity before applying Friis on short-range, large-antenna problems.</div></div>
+
+<div class="twist-card"><div class="tcat">G &middot; Two-link comparison</div><div class="tq">"Link A: 1 GHz, 10 km. Link B: 4 GHz, 5 km. Which has more path loss, and by how much?"</div>
+<div class="tans">A: &lambda;=0.3, L=20log(4&pi;&times;10000/0.3)=20log(4.189e5)=112.4 dB. B: &lambda;=0.075, L=20log(4&pi;&times;5000/0.075)=20log(8.378e5)=118.5 dB. B loses 6.1 dB more: frequency &times;4 adds 12 dB, distance &divide;2 saves 6 dB &rarr; net +6 dB.</div>
+<div class="thint">Combine the shortcuts instead of computing both from scratch.</div></div>
+
+<div class="twist-card"><div class="tcat">G &middot; Effective aperture</div><div class="tq">"Find the effective aperture of the receive antenna (G_r=2 dBi at 2 GHz) and interpret it."</div>
+<div class="tans">G_r=10^(0.2)=1.585. &lambda;=0.15m. a_e=&lambda;&sup2;G_r/4&pi;=(0.0225)(1.585)/12.566=0.002838 m&sup2; &asymp; 28.4 cm&sup2;. Physically: the antenna behaves like a 28 cm&sup2; "window" collecting energy from the passing wavefront.</div>
+<div class="thint">a_e=&lambda;&sup2;G/4&pi; is the bridge between Friis (Ex.12) and antenna measurement (Ex.14).</div></div>
+
+<div class="twist-card"><div class="tcat">G &middot; Power density</div><div class="tq">"What is the power density S at the receiver, 5 km away?"</div>
+<div class="tans">S = P_t&middot;G_t/(4&pi;R&sup2;). P_t=43dBm=19.95W, G_t=10^1.5=31.6. S=19.95&times;31.6/(4&pi;&times;25&times;10&#8310;)=630.4/(3.1416&times;10&#8312;)=2.006&times;10&#8315;&#8310; W/m&sup2; = 2.0 &micro;W/m&sup2;. Check: P_r=S&times;a_e=2.006e-6&times;0.002838=5.69&times;10&#8315;&#8313; W = 5.69 nW &check; matches the dB result.</div>
+<div class="thint">S&times;a_e=P_r is an excellent independent cross-check on any Friis answer.</div></div>
+
+<div class="twist-card"><div class="tcat">H &middot; Conceptual</div><div class="tq">"Does increasing P_t improve range as effectively as increasing G_t?"</div>
+<div class="tans">In dB they're identical &mdash; +3 dB from either source improves the budget by 3 dB. But antenna gain is usually cheaper and adds nothing to power consumption, whereas transmit power costs energy and may hit regulatory limits. Also, gain helps on <i>both</i> ends if you can upgrade both antennas.</div>
+<div class="thint">Mathematically equal, practically different. Good short-answer material.</div></div>
+
+<div class="twist-card"><div class="tcat">H &middot; Conceptual</div><div class="tq">"Why is the margin at maximum range exactly zero?"</div>
+<div class="tans">By definition. R_max is the distance at which P_r has fallen exactly to P_r,min, so margin = P_r &minus; P_r,min = 0. Any further and the link fails. Real systems design for positive margin (10&ndash;20 dB) to absorb fading and interference.</div>
+<div class="thint">Understanding what "binds" at R_max is the core insight of part (d).</div></div>
+
+</div></div></section>
+
+<footer>Field Theory &middot; Exercise 12 &middot; Friis Link Budget &middot; all formulas from Part 8 slides and the exam equation sheet</footer>
+
+<script>
+var tc=document.getElementById('twistcount');
+if(tc) tc.textContent = document.querySelectorAll('.twist-card').length + ' variants';
+document.querySelectorAll('.twist-card').forEach(function(c){
+  c.addEventListener('click',function(){c.classList.toggle('open');});
+});
+
+var cv=document.getElementById('wfCanvas'), c=cv.getContext('2d');
+function drawWF(pt,gt,gr,lfs,pr){
+  var W=cv.width,H=cv.height;c.clearRect(0,0,W,H);
+  var cum=[pt,pt+gt,pt+gt+gr,pr];
+  var labels=['P_t','+G_t','+G_r','−L_fs = P_r'];
+  var colors=['#5b8df6','#3ecfaa','#3ecfaa','#f0554a'];
+  var vals=cum.concat([0]);
+  var vMin=Math.min.apply(null,vals)-12,vMax=Math.max.apply(null,vals)+12;
+  var pL=72,pR=30,pT=22,pB=42;
+  var pw=W-pL-pR,ph=H-pT-pB;
+  function Y(v){return pT+(vMax-v)/(vMax-vMin)*ph;}
+  c.strokeStyle='rgba(255,255,255,0.07)';c.fillStyle='#7a8099';c.font='10.5px JetBrains Mono, monospace';
+  var stepv=Math.ceil((vMax-vMin)/8/10)*10;
+  for(var v=Math.ceil(vMin/stepv)*stepv;v<=vMax;v+=stepv){
+    var y=Y(v);c.beginPath();c.moveTo(pL,y);c.lineTo(W-pR,y);c.stroke();
+    c.fillText(v.toFixed(0)+' dBm',6,y+4);
+  }
+  var xStep=pw/cum.length, bw=xStep*0.5;
+  for(var i=0;i<cum.length;i++){
+    var xx=pL+xStep*i+(xStep-bw)/2;
+    var yv=Y(cum[i]);
+    var base=Y(Math.max(vMin+2,Math.min(0,vMin+2)));
+    c.fillStyle=colors[i];
+    c.fillRect(xx,yv,bw,(H-pB)-yv);
+    c.fillStyle='#e8eaf0';c.font='11.5px JetBrains Mono, monospace';
+    c.fillText(cum[i].toFixed(1),xx,yv-7);
+    c.fillStyle='#9096ac';c.font='10.5px JetBrains Mono, monospace';
+    c.fillText(labels[i],xx-4,H-pB+16);
+    if(i>0){
+      c.strokeStyle='rgba(255,255,255,0.25)';c.setLineDash([3,3]);
+      c.beginPath();c.moveTo(xx-(xStep-bw),Y(cum[i-1]));c.lineTo(xx,Y(cum[i-1]));c.stroke();c.setLineDash([]);
+    }
+  }
+}
+function vizUpdate(){
+  var pt=+document.getElementById('v-pt').value,gt=+document.getElementById('v-gt').value,
+      gr=+document.getElementById('v-gr').value,R=+document.getElementById('v-r').value,
+      f=+document.getElementById('v-f').value;
+  document.getElementById('v-pt-val').textContent=pt;
+  document.getElementById('v-gt-val').textContent=gt;
+  document.getElementById('v-gr-val').textContent=gr;
+  document.getElementById('v-r-val').textContent=R;
+  document.getElementById('v-f-val').textContent=f;
+  var lam=0.3/f, lfs=20*Math.log10(4*Math.PI*R*1000/lam), pr=pt+gt+gr-lfs;
+  drawWF(pt,gt,gr,lfs,pr);
+  document.getElementById('viz-out').textContent='λ='+lam.toFixed(4)+' m | L_fs='+lfs.toFixed(1)+' dB | P_r='+pr.toFixed(1)+' dBm';
+}
+['v-pt','v-gt','v-gr','v-r','v-f'].forEach(function(id){document.getElementById(id).addEventListener('input',vizUpdate);});
+vizUpdate();
+
+function calcUpdate(){
+  var pt=+document.getElementById('c-pt').value,gt=+document.getElementById('c-gt').value,
+      gr=+document.getElementById('c-gr').value,R=+document.getElementById('c-r').value,
+      f=+document.getElementById('c-f').value,prmin=+document.getElementById('c-prmin').value,
+      ex=+document.getElementById('c-extra').value;
+  var lam=0.3/f;
+  var lfs=20*Math.log10(4*Math.PI*R*1000/lam);
+  var pr=pt+gt+gr-lfs-ex;
+  document.getElementById('o-lam').textContent=lam.toFixed(4)+' m';
+  document.getElementById('o-lfs').textContent=lfs.toFixed(2)+' dB';
+  document.getElementById('o-pr').textContent=pr.toFixed(2)+' dBm';
+  var mw=Math.pow(10,pr/10);
+  var lin;
+  if(mw>=1) lin=mw.toFixed(3)+' mW';
+  else if(mw>=1e-3) lin=(mw*1e3).toFixed(3)+' µW';
+  else if(mw>=1e-6) lin=(mw*1e6).toFixed(3)+' nW';
+  else lin=(mw*1e9).toFixed(3)+' pW';
+  document.getElementById('o-prlin').textContent=lin;
+  var margin=pr-prmin;
+  document.getElementById('o-margin').textContent=margin.toFixed(2)+' dB';
+  var st=document.getElementById('o-status');
+  st.textContent = margin>=0 ? 'LINK OK ('+margin.toFixed(1)+' dB margin)' : 'LINK FAILS (short by '+Math.abs(margin).toFixed(1)+' dB)';
+  st.style.color = margin>=0 ? 'var(--teal2)' : 'var(--red)';
+  var lfsmax=pt+gt+gr-prmin-ex;
+  var rmax=lam*Math.pow(10,lfsmax/20)/(4*Math.PI);
+  document.getElementById('o-rmax').textContent=(rmax/1000).toFixed(1)+' km';
+  document.getElementById('o-rdouble').textContent=(pr-6.02).toFixed(2)+' dBm';
+  document.getElementById('o-fdouble').textContent=(pr-6.02).toFixed(2)+' dBm';
+}
+document.querySelectorAll('.calc-panel input').forEach(function(e){e.addEventListener('input',calcUpdate);});
+calcUpdate();
+</script>
+
+
+
+
+
+
+
+
+
+
+
+<!-- TWIST-MODAL:BEGIN (generated by tools/inject_twists.py — edit tools/twist_solutions/*.js and re-run) -->
+<style>
+.twm-btn{display:inline-flex;align-items:center;gap:6px;margin-top:10px;padding:6px 12px;border-radius:999px;border:1px solid #2f6f66;
+  background:#0f2421;color:#7fe3d3;font:600 12.5px/1.2 system-ui,-apple-system,"Segoe UI",sans-serif;cursor:pointer;letter-spacing:.01em}
+.twm-btn:hover{background:#143430;border-color:#4fd1c5;color:#c9fff6}
+.twm-ov{position:fixed;inset:0;z-index:2147483000;background:rgba(4,7,11,.74);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);
+  display:none;align-items:center;justify-content:center;padding:2.5vh 2vw}
+.twm-ov.open{display:flex}
+.twm-box{width:min(1020px,96vw);max-height:95vh;display:flex;flex-direction:column;background:#11161e;color:#e3e9f1;border:1px solid #2c3644;
+  border-radius:16px;box-shadow:0 30px 80px rgba(0,0,0,.55);overflow:hidden;font:15px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+.twm-head{display:flex;align-items:flex-start;gap:12px;padding:16px 20px 14px;border-bottom:1px solid #2c3644;background:#141b25}
+.twm-head .twm-meta{flex:1;min-width:0}
+.twm-tag{font:600 11px/1.2 ui-monospace,"Cascadia Code",Consolas,monospace;letter-spacing:.1em;text-transform:uppercase;color:#ffb347}
+.twm-q{margin:6px 0 0;font-size:17px;font-weight:650;line-height:1.35;color:#f3f6fa}
+.twm-x{flex:none;width:36px;height:36px;border-radius:10px;border:1px solid #2c3644;background:#1a2230;color:#c3cdd9;font-size:20px;cursor:pointer;line-height:1}
+.twm-x:hover{background:#243042;color:#fff}
+.twm-body{padding:18px 22px 24px;overflow-y:auto;overscroll-behavior:contain}
+.twm-body h4{margin:18px 0 6px;font-size:14.5px;color:#ffcf8a;display:flex;gap:9px;align-items:baseline}
+.twm-body h4 .twm-n{flex:none;width:22px;height:22px;border-radius:50%;background:#ffb347;color:#11161e;font:700 12px/22px ui-monospace,monospace;text-align:center}
+.twm-body p{margin:6px 0;color:#d2dae4}
+.twm-given{background:#151d29;border:1px solid #2c3a4f;border-radius:10px;padding:10px 14px;margin:0 0 6px;color:#cfd9e6}
+.twm-given b:first-child{color:#8fb4ff}
+.twm-eq{font:14px/1.75 ui-monospace,"Cascadia Code",Consolas,monospace;background:#0c1118;border:1px solid #263142;border-left:3px solid #7aa2f7;
+  border-radius:8px;padding:9px 13px;margin:7px 0;overflow-x:auto;color:#dfe8f3;white-space:normal}
+.twm-res{font:600 15px/1.7 ui-monospace,"Cascadia Code",Consolas,monospace;background:#0e1d1c;border:1px solid #23504a;border-left:4px solid #4fd1c5;
+  border-radius:10px;padding:11px 14px;margin:16px 0 8px;color:#bff5ec}
+.twm-res::before{content:"RESULT";display:block;font:700 10.5px/1 system-ui,sans-serif;letter-spacing:.14em;color:#4fd1c5;margin-bottom:6px}
+.twm-note{background:#16201a;border:1px solid #2a4030;border-left:3px solid #8bd17c;border-radius:8px;padding:10px 13px;margin:12px 0 0;color:#cfe8c9;font-size:14px}
+.twm-note::before{content:"WHY / EXAM TIP";display:block;font:700 10.5px/1 system-ui,sans-serif;letter-spacing:.14em;color:#8bd17c;margin-bottom:6px}
+.twm-warn{background:#231b0f;border:1px solid #4a3a1c;border-left:3px solid #f0b13a;border-radius:8px;padding:10px 13px;margin:10px 0;color:#f1dcb3;font-size:14px}
+.twm-fix{background:#2a1418;border:1px solid #5a2a33;border-left:3px solid #ff5c7c;border-radius:8px;padding:10px 13px;margin:0 0 12px;color:#ffd3db;font-size:14px}
+.twm-fix::before{content:"CORRECTION TO THE SHORT ANSWER";display:block;font:700 10.5px/1 system-ui,sans-serif;letter-spacing:.14em;color:#ff8da1;margin-bottom:6px}
+.twm-fq{background:#101b2e;border:1px solid #2f4a78;border-left:4px solid #7aa2f7;border-radius:10px;padding:12px 15px;margin:0 0 6px;color:#dbe6f7;font-size:15px;line-height:1.65}
+.twm-fq::before{content:"FULL QUESTION (WITH THE TWIST)";display:block;font:700 10.5px/1 system-ui,sans-serif;letter-spacing:.14em;color:#7aa2f7;margin-bottom:8px}
+.twm-fq ol,.twm-fq ul{margin:6px 0 0;padding-left:22px}
+.twm-solhead{display:flex;align-items:center;gap:10px;margin:18px 0 4px;font:700 11px/1 system-ui,sans-serif;letter-spacing:.16em;color:#ffb347}
+.twm-solhead::after{content:"";flex:1;height:1px;background:#2c3644}
+.twm-clone{margin-top:4px}
+.twm-clone *{max-height:none!important}
+.twm-foot{display:flex;align-items:center;gap:10px;padding:10px 16px;border-top:1px solid #2c3644;background:#141b25;font:13px system-ui,sans-serif;color:#8b97a7}
+.twm-foot button{border:1px solid #2c3644;background:#1a2230;color:#d4dce7;border-radius:9px;padding:7px 13px;cursor:pointer;font:600 13px system-ui,sans-serif}
+.twm-foot button:hover:not(:disabled){background:#243042}
+.twm-foot button:disabled{opacity:.35;cursor:default}
+.twm-foot .twm-sp{flex:1}
+@media (max-width:640px){.twm-ov{padding:0}.twm-box{width:100vw;max-height:100vh;height:100vh;border-radius:0}.twm-body{padding:14px 14px 20px}}
+@media print{.twm-ov,.twm-btn{display:none!important}}
+</style>
+<script>
+(function(){
+  var CFG = {"card": "#twists .twist-card", "title": ".tq", "tag": ".tcat"};
+  var SOL = [
+{ g:'Base link: P<sub>t</sub> = 43 dBm, G<sub>t</sub> = 15 dBi, G<sub>r</sub> = 2 dBi, f = 2 GHz, P<sub>r</sub>(5 km) = &minus;52.4 dBm. Now R = 10 km.',
+  s:['§How L<sub>fs</sub> scales with R','=L<sub>fs</sub> = 20log(4&pi;R/&lambda;) &rArr; &Delta;L = 20log(R<sub>2</sub>/R<sub>1</sub>) = 20log(2) = 6.02 dB',
+     '§New received power','=P<sub>r</sub> = &minus;52.44 &minus; 6.02 = &minus;58.5 dBm',
+     '§Check from scratch','=L<sub>fs</sub>(10 km) = 20log(4&pi;&middot;10<sup>4</sup>/0.15) = 118.46 dB &rArr; P<sub>r</sub> = 43 + 15 + 2 &minus; 118.46 = &minus;58.5 dBm &check;'],
+  r:'P<sub>r</sub> &asymp; &minus;58.5 dBm (6 dB less)',
+  n:'Free-space rule: every doubling of distance costs 6 dB, every &times;10 costs 20 dB.'},
+{ g:'Find R where P<sub>r</sub> is 20 dB below its 5 km value.',
+  s:['§Required extra loss','=&Delta;L = 20 dB = 20log(R/5 km)',
+     '§Solve','=R/5 km = 10<sup>20/20</sup> = 10 &rArr; R = 50 km'],
+  r:'R = 50 km',
+  n:'In dB form you never need to recompute the full Friis equation for a pure distance change.'},
+{ g:'Original budget allows L<sub>fs,max</sub> = 43 + 15 + 2 &minus; (&minus;100) = 160 dB (R<sub>max</sub> = 1194 km). Now keep a 10 dB fade margin.',
+  s:['§Allowed path loss','=L<sub>fs,max</sub> = 160 &minus; 10 = 150 dB',
+     '§Distance','=R<sub>max</sub> = (&lambda;/4&pi;)&middot;10<sup>L/20</sup> = (0.15/12.566)&middot;10<sup>7.5</sup> = 0.011937&middot;3.162&middot;10<sup>7</sup> = 3.77&middot;10<sup>5</sup> m',
+     '§Ratio check','=10<sup>&minus;10/20</sup> = 0.316 &rArr; 1194&middot;0.316 = 377 km &check;'],
+  r:'R<sub>max</sub> &asymp; 377 km',
+  n:'A margin of M dB shrinks the range by 10<sup>M/20</sup> (10 dB &rarr; &divide;3.16).'},
+{ g:'f: 2 GHz &rarr; 6 GHz, everything else unchanged (same gains).',
+  s:['§Frequency in L<sub>fs</sub>','=L<sub>fs</sub> = 20log(4&pi;Rf/c) &rArr; &Delta;L = 20log(6/2) = 9.54 dB',
+     '§New P<sub>r</sub>','=&minus;52.44 &minus; 9.54 = &minus;62.0 dBm'],
+  r:'P<sub>r</sub> &asymp; &minus;62.0 dBm',
+  n:'This assumes the antenna GAINS stay the same (so the antennas physically shrink). With fixed antenna SIZES the gains rise as f&sup2; and the link improves.'},
+{ g:'Why does "free-space loss" grow with frequency?',
+  s:['§Split Friis into spreading and capture','=P<sub>r</sub> = [P<sub>t</sub>G<sub>t</sub>/(4&pi;R&sup2;)]&middot;a<sub>e,r</sub>, &nbsp; a<sub>e,r</sub> = &lambda;&sup2;G<sub>r</sub>/(4&pi;)',
+     '§Only a<sub>e</sub> depends on &lambda;','=power density at R does not depend on f; for fixed G<sub>r</sub>, a<sub>e</sub> &prop; &lambda;&sup2; &prop; 1/f&sup2;',
+     '§Example','=G<sub>r</sub> = 2 dBi: a<sub>e</sub>(2 GHz) = 28.4 cm&sup2;, a<sub>e</sub>(6 GHz) = 3.15 cm&sup2; (&divide;9 = &minus;9.5 dB)'],
+  r:'The "loss" is a smaller capture area of the receive antenna at higher frequency, not absorption.',
+  n:'Real absorption (rain, oxygen) is an extra term on top of L<sub>fs</sub>.'},
+{ g:'R = 20 km, f = 2 GHz, P<sub>t</sub> = 30 dBm, G<sub>r</sub> = 0 dBi, P<sub>r,min</sub> = &minus;95 dBm. Find G<sub>t</sub>.',
+  s:['§Path loss','=&lambda; = 0.15 m &nbsp; L<sub>fs</sub> = 20log(4&pi;&middot;20000/0.15) = 20log(1.676&middot;10<sup>6</sup>) = 124.5 dB',
+     '§Budget inequality','=P<sub>t</sub> + G<sub>t</sub> + G<sub>r</sub> &minus; L<sub>fs</sub> &ge; P<sub>r,min</sub>',
+     '§Solve','=G<sub>t</sub> &ge; &minus;95 &minus; 30 &minus; 0 + 124.5 = &minus;0.5 dBi'],
+  r:'G<sub>t</sub> &ge; &minus;0.5 dBi &mdash; practically any antenna closes the link.',
+  n:'Design questions are the same equation solved for a different unknown.'},
+{ g:'R = 100 km, f = 5 GHz, G<sub>t</sub> = G<sub>r</sub> = 20 dBi, P<sub>r,min</sub> = &minus;90 dBm. Find P<sub>t</sub> in W.',
+  s:['§Path loss','=&lambda; = 0.06 m &nbsp; L<sub>fs</sub> = 20log(4&pi;&middot;10<sup>5</sup>/0.06) = 20log(2.094&middot;10<sup>7</sup>) = 146.4 dB',
+     '§Solve for P<sub>t</sub>','=P<sub>t</sub> = P<sub>r,min</sub> + L<sub>fs</sub> &minus; G<sub>t</sub> &minus; G<sub>r</sub> = &minus;90 + 146.4 &minus; 20 &minus; 20 = 16.4 dBm',
+     '§Convert','=P<sub>t</sub> = 10<sup>1.64</sup> mW = 43.9 mW &asymp; 0.044 W'],
+  r:'P<sub>t</sub> &asymp; 16.4 dBm = 44 mW',
+  n:'dBm &rarr; mW: 10<sup>dBm/10</sup>. dBW = dBm &minus; 30.'},
+{ g:'Sensitivity &minus;110 dBm, P<sub>t</sub> = 20 dBm, G<sub>t</sub> = G<sub>r</sub> = 10 dBi, f = 900 MHz. Find R<sub>max</sub>.',
+  s:['§Maximum allowed path loss','=L<sub>max</sub> = P<sub>t</sub> + G<sub>t</sub> + G<sub>r</sub> &minus; P<sub>r,min</sub> = 20 + 10 + 10 + 110 = 150 dB',
+     '§Wavelength','=&lambda; = 3&middot;10<sup>8</sup>/9&middot;10<sup>8</sup> = 0.333 m',
+     '§Distance','=4&pi;R/&lambda; = 10<sup>150/20</sup> = 3.162&middot;10<sup>7</sup> &rArr; R = 3.162&middot;10<sup>7</sup>&middot;0.333/(4&pi;) = 8.39&middot;10<sup>5</sup> m'],
+  r:'R<sub>max</sub> &asymp; 839 km (free space only)',
+  n:'Real terrestrial links are limited far earlier by the radio horizon and obstacles.'},
+{ g:'Add 3 dB cable loss at TX and 2 dB at RX to the base link.',
+  s:['§Losses subtract','=P<sub>r</sub> = 43 &minus; 3 + 15 + 2 &minus; 2 &minus; 112.44 = &minus;57.4 dBm',
+     '§Margin','=M = &minus;57.4 &minus; (&minus;100) = 42.6 dB (was 47.6 dB)'],
+  r:'P<sub>r</sub> = &minus;57.4 dBm, margin 42.6 dB',
+  n:'Put each loss where it physically sits; in the sum the position does not matter.'},
+{ g:'15 dB rain fade on the base link.',
+  s:['§Received power','=P<sub>r</sub> = &minus;52.44 &minus; 15 = &minus;67.4 dBm',
+     '§Compare with sensitivity','=&minus;67.4 dBm &gt; &minus;100 dBm &rArr; link survives',
+     '§Remaining margin','=47.6 &minus; 15 = 32.6 dB'],
+  r:'Survives with 32.6 dB margin.',
+  n:'Fade margin = how many dB of unexpected loss the link tolerates.'},
+{ g:'Receive antenna rotated 90&deg; (cross-polarized).',
+  s:['§Polarization loss factor','=PLF = cos&sup2;(&Delta;&psi;) = cos&sup2;90&deg; = 0 &rArr; ideally infinite loss',
+     '§Practical value','=finite cross-polar isolation, typically 20&hellip;30 dB',
+     '§With 20 dB','=P<sub>r</sub> = &minus;52.44 &minus; 20 = &minus;72.4 dBm (still above &minus;100 dBm)'],
+  r:'Ideally no signal; practically 20&ndash;30 dB extra loss (&minus;72 to &minus;82 dBm here).',
+  n:'45&deg; misalignment: cos&sup2;45&deg; = 0.5 &rArr; 3 dB loss.'},
+{ g:'P<sub>t</sub> = 20 W.',
+  s:['§W &rarr; dBm','=P<sub>t</sub> = 10log(20000 mW) = 43.0 dBm &nbsp;(or 10log20 = 13.0 dBW, + 30 = 43.0 dBm)',
+     '§Budget','=P<sub>r</sub> = 43 + 15 + 2 &minus; 112.44 = &minus;52.4 dBm'],
+  r:'P<sub>t</sub> = 43 dBm, P<sub>r</sub> = &minus;52.4 dBm',
+  n:'Memorize: 1 W = 30 dBm, 2 W = 33 dBm, 10 W = 40 dBm, 20 W = 43 dBm.'},
+{ g:'P<sub>r</sub> = &minus;52.44 dBm.',
+  s:['§dBm &rarr; mW','=P = 10<sup>&minus;52.44/10</sup> mW = 10<sup>&minus;5.244</sup> mW = 5.70&middot;10<sup>&minus;6</sup> mW',
+     '§Watts and nanowatts','=5.70&middot;10<sup>&minus;9</sup> W = 5.70 nW'],
+  r:'P<sub>r</sub> &asymp; 5.7 nW',
+  n:'&minus;60 dBm = 1 nW, &minus;90 dBm = 1 pW.'},
+{ g:'A student writes 43 dBm + 15 dBm + 2 dBm &minus; 112.4 dB.',
+  s:['§Units','dBm = power relative to 1 mW (absolute). dBi = gain relative to an isotropic antenna (ratio).',
+     '§Correct form','=P<sub>r</sub>[dBm] = P<sub>t</sub>[dBm] + G<sub>t</sub>[dBi] + G<sub>r</sub>[dBi] &minus; L<sub>fs</sub>[dB]'],
+  r:'Only one absolute term (dBm) may appear; gains and losses are dB ratios.',
+  n:'Adding two dBm values would mean multiplying two powers &mdash; physically meaningless.'},
+{ g:'Transmit reflector: HPBW = 10&deg;, &epsilon;<sub>rad</sub> = 62 % (Exercise 8). Link at 5 km, 2 GHz.',
+  s:['§Directivity (cone)','=D<sub>0</sub> = 2/(1 &minus; cos5&deg;) = 525.6 &rArr; 27.21 dBi',
+     '§Gain','=G<sub>t</sub> = 27.21 + 10log0.62 = 27.21 &minus; 2.08 = 25.13 dBi',
+     '§Received power','=P<sub>r</sub> = 43 + 25.13 + 2 &minus; 112.44 = &minus;42.3 dBm'],
+  r:'G<sub>t</sub> = 25.1 dBi, P<sub>r</sub> = &minus;42.3 dBm (10 dB better than with 15 dBi)',
+  n:'Exercise 8 &rarr; Exercise 12 is a typical exam combination.'},
+{ g:'G<sub>t</sub> from a 16-element &lambda;/2 array (lossless).',
+  s:['§Directivity','=D<sub>0</sub> &asymp; 2Nd/&lambda; = 2&middot;16&middot;0.5 = 16 &rArr; 12.04 dBi',
+     '§Received power','=P<sub>r</sub> = 43 + 12.04 + 2 &minus; 112.44 = &minus;55.4 dBm'],
+  r:'G<sub>t</sub> = 12.0 dBi, P<sub>r</sub> = &minus;55.4 dBm',
+  n:'Lossless &rArr; G = D.'},
+{ g:'TX = 4&lambda;&times;4&lambda; uniform aperture; link at 10 km, 10 GHz.',
+  s:['§Aperture directivity (Exercise 15)','=D<sub>x</sub> = D<sub>y</sub> = 2&middot;4 = 8 &rArr; D<sub>0</sub> = &pi;&middot;8&middot;8 = 201 &rArr; 23.03 dBi',
+     '§Path loss','=&lambda; = 0.03 m &nbsp; L<sub>fs</sub> = 20log(4&pi;&middot;10<sup>4</sup>/0.03) = 20log(4.189&middot;10<sup>6</sup>) = 132.4 dB',
+     '§Received power','=P<sub>r</sub> = 43 + 23.03 + 2 &minus; 132.4 = &minus;64.4 dBm'],
+  r:'G<sub>t</sub> = 23 dBi, P<sub>r</sub> &asymp; &minus;64.4 dBm',
+  n:'Check of the aperture gain: G = 4&pi;A/&lambda;&sup2; = 4&pi;&middot;16 = 201 &check;.'},
+{ g:'2 m dish at 10 GHz, receiver at 100 m.',
+  s:['§Far-field distance','=&lambda; = 0.03 m &nbsp; r<sub>ff</sub> = 2D&sup2;/&lambda; = 2&middot;4/0.03 = 266.7 m',
+     '§Compare','=100 m &lt; 266.7 m &rArr; near field (Fresnel region)'],
+  r:'Not in the far field: Friis does not apply at 100 m.',
+  n:'In the Fresnel region the power does not yet fall as 1/R&sup2; and the gain is not fully formed.'},
+{ g:'Link A: 1 GHz, 10 km. Link B: 4 GHz, 5 km.',
+  s:['§Link A','=&lambda; = 0.3 m &nbsp; L = 20log(4&pi;&middot;10<sup>4</sup>/0.3) = 112.4 dB',
+     '§Link B','=&lambda; = 0.075 m &nbsp; L = 20log(4&pi;&middot;5000/0.075) = 118.5 dB',
+     '§Shortcut','=&Delta;L = 20log(4) + 20log(1/2) = 12.04 &minus; 6.02 = +6.0 dB'],
+  r:'Link B has 6.0 dB more path loss.',
+  n:'20log(f) and 20log(R) terms simply add.'},
+{ g:'G<sub>r</sub> = 2 dBi at 2 GHz.',
+  s:['§Linear gain','=G<sub>r</sub> = 10<sup>0.2</sup> = 1.585',
+     '§Effective aperture','=a<sub>e</sub> = &lambda;&sup2;G<sub>r</sub>/(4&pi;) = 0.0225&middot;1.585/12.566 = 2.84&middot;10<sup>&minus;3</sup> m&sup2; = 28.4 cm&sup2;'],
+  r:'a<sub>e</sub> &asymp; 28 cm&sup2;',
+  n:'P<sub>r</sub> = S&middot;a<sub>e</sub>: the antenna collects the power falling on 28 cm&sup2; of the incoming wave.'},
+{ g:'Power density at the receiver (5 km).',
+  s:['§Linear inputs','=P<sub>t</sub> = 10<sup>4.3</sup> mW = 19.95 W &nbsp; G<sub>t</sub> = 10<sup>1.5</sup> = 31.6',
+     '§Power density','=S = P<sub>t</sub>G<sub>t</sub>/(4&pi;R&sup2;) = 19.95&middot;31.6/(4&pi;&middot;25&middot;10<sup>6</sup>) = 2.01&middot;10<sup>&minus;6</sup> W/m&sup2;',
+     '§Check with the effective aperture','=P<sub>r</sub> = S&middot;a<sub>e</sub> = 2.01&middot;10<sup>&minus;6</sup>&middot;2.84&middot;10<sup>&minus;3</sup> = 5.70&middot;10<sup>&minus;9</sup> W = &minus;52.4 dBm &check;'],
+  r:'S &asymp; 2.0 &mu;W/m&sup2;',
+  n:'Equivalent field strength: E = &radic;(2Z<sub>0</sub>S) = &radic;(2&middot;377&middot;2&middot;10<sup>&minus;6</sup>) = 39 mV/m (peak).'},
+{ g:'+3 dB of P<sub>t</sub> vs +3 dB of G<sub>t</sub>.',
+  s:['§In the budget','=both add 3 dB to P<sub>r</sub> &rArr; identical effect, range &times;10<sup>3/20</sup> = &times;1.41',
+     '§Practical differences','Doubling P<sub>t</sub> doubles DC power and may exceed EIRP limits; gain costs no power but narrows the beam (coverage). Gain can be added at both ends.'],
+  r:'Same improvement in dB; gain is usually the cheaper route.',
+  n:'EIRP = P<sub>t</sub> + G<sub>t</sub> is what regulators limit.'},
+{ g:'Margin at R<sub>max</sub>.',
+  s:['§Definitions','=M = P<sub>r</sub>(R) &minus; P<sub>r,min</sub>; R<sub>max</sub> is defined by P<sub>r</sub>(R<sub>max</sub>) = P<sub>r,min</sub>',
+     '§Therefore','=M(R<sub>max</sub>) = 0 dB'],
+  r:'Zero, by definition.',
+  n:'Real systems are designed with 10&ndash;20 dB margin for fading.'}
+];
+  var QST = [
+"A base station transmits P<sub>t</sub> = 43 dBm through an antenna with G<sub>t</sub> = 15 dBi at f = 2 GHz; the mobile receiver has G<sub>r</sub> = 2 dBi. The distance is now <b>R = 10 km</b> (instead of 5 km). Calculate the received power.",
+"For the link P<sub>t</sub> = 43 dBm, G<sub>t</sub> = 15 dBi, G<sub>r</sub> = 2 dBi, f = 2 GHz (P<sub>r</sub> = &minus;52.4 dBm at 5 km): at what distance has the received power dropped by exactly <b>20 dB</b>?",
+"For the link P<sub>t</sub> = 43 dBm, G<sub>t</sub> = 15 dBi, G<sub>r</sub> = 2 dBi, f = 2 GHz, P<sub>r,min</sub> = &minus;100 dBm, the link must additionally keep a <b>10 dB fade margin</b>. Calculate the new maximum range.",
+"The link P<sub>t</sub> = 43 dBm, G<sub>t</sub> = 15 dBi, G<sub>r</sub> = 2 dBi, R = 5 km is moved from 2 GHz to <b>6 GHz</b>, everything else unchanged. Calculate the new received power.",
+"Explain why the free-space path loss L<sub>fs</sub> = 20log(4&pi;R/&lambda;) increases with frequency, although free space does not absorb any energy.",
+"Which transmit antenna gain G<sub>t</sub> is needed to close a <b>20 km</b> link at <b>2 GHz</b> with P<sub>t</sub> = 30 dBm, G<sub>r</sub> = 0 dBi and P<sub>r,min</sub> = &minus;95 dBm?",
+"How much transmit power (in W) is needed for a <b>100 km</b> link at <b>5 GHz</b> with G<sub>t</sub> = G<sub>r</sub> = 20 dBi and P<sub>r,min</sub> = &minus;90 dBm?",
+"A receiver has a sensitivity of <b>&minus;110 dBm</b>. With P<sub>t</sub> = 20 dBm and G<sub>t</sub> = G<sub>r</sub> = 10 dBi at <b>900 MHz</b>, what is the maximum free-space range?",
+"In the link P<sub>t</sub> = 43 dBm, G<sub>t</sub> = 15 dBi, G<sub>r</sub> = 2 dBi, f = 2 GHz, R = 5 km, P<sub>r,min</sub> = &minus;100 dBm, a cable loss of <b>3 dB at the transmitter</b> and <b>2 dB at the receiver</b> is added. Calculate the new received power and margin.",
+"A <b>rain fade of 15 dB</b> occurs on the link P<sub>t</sub> = 43 dBm, G<sub>t</sub> = 15 dBi, G<sub>r</sub> = 2 dBi, f = 2 GHz, R = 5 km (P<sub>r,min</sub> = &minus;100 dBm). Does the link survive, and with which margin?",
+"The receive antenna of the link (P<sub>r</sub> = &minus;52.4 dBm when aligned) is rotated by 90&deg; so that it is <b>cross-polarized</b>. What happens to the received power?",
+"The transmit power of the base station is given as <b>P<sub>t</sub> = 20 W</b>. Convert it to dBm and calculate P<sub>r</sub> with G<sub>t</sub> = 15 dBi, G<sub>r</sub> = 2 dBi, f = 2 GHz, R = 5 km.",
+"Express the received power <b>P<sub>r</sub> = &minus;52.4 dBm</b> in watts and in nanowatts.",
+"A student writes P<sub>r</sub> = 43 dBm + 15 dBm + 2 dBm &minus; 112.4 dB. What is wrong, and what is the correct expression?",
+"The base-station antenna is replaced by the <b>parabolic reflector of Exercise 8</b> (HPBW = 10&deg;, &epsilon;<sub>rad</sub> = 62 %). Calculate G<sub>t</sub> and the received power at 5 km and 2 GHz (P<sub>t</sub> = 43 dBm, G<sub>r</sub> = 2 dBi).",
+"The transmit antenna is a lossless <b>16-element linear array</b> with d = &lambda;/2. Calculate G<sub>t</sub> and the received power at 5 km and 2 GHz (P<sub>t</sub> = 43 dBm, G<sub>r</sub> = 2 dBi).",
+"The transmit antenna is the <b>4&lambda; &times; 4&lambda; uniform aperture</b> of Exercise 15. Calculate G<sub>t</sub> and the received power at <b>10 km</b> and <b>10 GHz</b> (P<sub>t</sub> = 43 dBm, G<sub>r</sub> = 2 dBi).",
+"A <b>2 m</b> dish operates at <b>10 GHz</b>; the receiver is <b>100 m</b> away. Is the receiver in the far field? Does the Friis equation apply?",
+"Link A operates at <b>1 GHz over 10 km</b>, link B at <b>4 GHz over 5 km</b>. Which link has more free-space path loss, and by how much?",
+"Calculate the effective aperture of the receive antenna (<b>G<sub>r</sub> = 2 dBi</b> at <b>2 GHz</b>) and interpret it.",
+"Calculate the power density at the receiver of the link P<sub>t</sub> = 43 dBm, G<sub>t</sub> = 15 dBi at a distance of <b>5 km</b>, and check the received power with the effective aperture of the receive antenna (G<sub>r</sub> = 2 dBi, 2 GHz).",
+"Does increasing the transmit power P<sub>t</sub> by 3 dB improve the link as effectively as increasing the antenna gain G<sub>t</sub> by 3 dB? Discuss.",
+"Why is the link margin exactly zero at the maximum range R<sub>max</sub>?"
+];
+  function ready(fn){ if(document.readyState!=='loading') setTimeout(fn,0); else document.addEventListener('DOMContentLoaded',function(){setTimeout(fn,0);}); }
+  function txt(el){ return el ? el.textContent.replace(/\s+/g,' ').trim() : ''; }
+
+  function render(sol){
+    if(!sol) return '';
+    var h='', n=0;
+    if(sol.fix) h+='<div class="twm-fix">'+sol.fix+'</div>';
+    if(sol.g) h+='<div class="twm-given"><b>Given:</b> '+sol.g+'</div>';
+    (sol.s||[]).forEach(function(line){
+      var c=line.charAt(0), rest=line.slice(1);
+      if(c==='§'){ n++; h+='<h4><span class="twm-n">'+n+'</span><span>'+rest+'</span></h4>'; }
+      else if(c==='='){ h+='<div class="twm-eq">'+rest+'</div>'; }
+      else if(c==='!'){ h+='<div class="twm-warn">'+rest+'</div>'; }
+      else { h+='<p>'+line+'</p>'; }
+    });
+    if(sol.r) h+='<div class="twm-res">'+sol.r+'</div>';
+    if(sol.n) h+='<div class="twm-note">'+sol.n+'</div>';
+    return h;
+  }
+
+  ready(function(){
+    var items=[];
+    if(CFG.mode==='pairs'){
+      // heading + answer block pairs inside a section (e.g. "Q1." h3 followed by a .note)
+      var start=document.querySelector(CFG.start);
+      for(var el=start?start.nextElementSibling:null; el && !el.matches(CFG.stop); el=el.nextElementSibling){
+        if(el.matches(CFG.q)){
+          var ans=el.nextElementSibling;
+          while(ans && !ans.matches(CFG.a) && !ans.matches(CFG.q) && !ans.matches(CFG.stop)) ans=ans.nextElementSibling;
+          if(ans && ans.matches(CFG.a)) items.push({card:ans, q:txt(el), clone:ans, tag:CFG.tagText||''});
+        }
+      }
+    } else {
+      document.querySelectorAll(CFG.card).forEach(function(c){
+        items.push({card:c, q:txt(c.querySelector(CFG.title)), tag:CFG.tag?txt(c.querySelector(CFG.tag)):'', clone:CFG.clone?c.querySelector(CFG.clone):null});
+      });
+    }
+    if(!items.length) return;
+
+    var ov=document.createElement('div'); ov.className='twm-ov'; ov.setAttribute('role','dialog'); ov.setAttribute('aria-modal','true');
+    ov.innerHTML='<div class="twm-box"><div class="twm-head"><div class="twm-meta"><div class="twm-tag"></div><div class="twm-q"></div></div>'+
+      '<button class="twm-x" type="button" aria-label="Close">&times;</button></div><div class="twm-body"></div>'+
+      '<div class="twm-foot"><button type="button" data-d="-1">&larr; Previous twist</button><span class="twm-pos"></span><span class="twm-sp"></span>'+
+      '<span>Esc to close</span><button type="button" data-d="1">Next twist &rarr;</button></div></div>';
+    document.body.appendChild(ov);
+    var cur=-1, tagEl=ov.querySelector('.twm-tag'), qEl=ov.querySelector('.twm-q'), body=ov.querySelector('.twm-body'), pos=ov.querySelector('.twm-pos');
+    var prevB=ov.querySelector('[data-d="-1"]'), nextB=ov.querySelector('[data-d="1"]'), lastFocus=null;
+
+    function show(i){
+      cur=i; var it=items[i], sol=SOL[i]||null;
+      tagEl.textContent=(CFG.label||'Twist')+' '+(i+1)+(it.tag?' · '+it.tag:'');
+      qEl.textContent=it.q;
+      var h='';
+      var fq=(QST[i]||'');
+      if(fq) h+='<div class="twm-fq">'+fq+'</div><div class="twm-solhead">SOLUTION</div>';
+      if(sol && sol.fix) h+='<div class="twm-fix">'+sol.fix+'</div>';
+      if(it.clone){
+        var cl=it.clone.cloneNode(true); cl.removeAttribute('id'); cl.style.display='block'; cl.classList.add('open');
+        cl.querySelectorAll('.twm-btn').forEach(function(b){b.remove();});
+        cl.querySelectorAll('[style*="display:none"],[style*="display: none"]').forEach(function(e){e.style.display='';});
+        h+='<div class="twm-clone">'+cl.outerHTML+'</div>';
+        if(sol){ var extra=Object.assign({},sol); delete extra.fix; h+=render(extra); }
+      } else {
+        h+= sol ? render(Object.assign({},sol,{fix:null})) : '<p>No extended solution yet.</p>';
+      }
+      body.innerHTML=h; body.scrollTop=0;
+      pos.textContent=(i+1)+' / '+items.length;
+      prevB.disabled=i===0; nextB.disabled=i===items.length-1;
+    }
+    function open(i){ lastFocus=document.activeElement; show(i); ov.classList.add('open'); document.documentElement.style.overflow='hidden'; ov.querySelector('.twm-x').focus(); }
+    function close(){ ov.classList.remove('open'); document.documentElement.style.overflow=''; if(lastFocus&&lastFocus.focus) lastFocus.focus(); }
+
+    items.forEach(function(it,i){
+      var b=document.createElement('button'); b.type='button'; b.className='twm-btn'; b.innerHTML='Full solution &#10530;';
+      b.addEventListener('click',function(e){ e.stopPropagation(); e.preventDefault(); open(i); });
+      if(CFG.mode==='pairs') it.card.appendChild(b);
+      else (CFG.btnIn ? (it.card.querySelector(CFG.btnIn)||it.card) : it.card).appendChild(b);
+    });
+    ov.addEventListener('click',function(e){ if(e.target===ov) close(); });
+    ov.querySelector('.twm-x').addEventListener('click',close);
+    prevB.addEventListener('click',function(){ if(cur>0) show(cur-1); });
+    nextB.addEventListener('click',function(){ if(cur<items.length-1) show(cur+1); });
+    document.addEventListener('keydown',function(e){
+      if(!ov.classList.contains('open')) return;
+      if(e.key==='Escape'){ e.preventDefault(); e.stopPropagation(); close(); }
+      else if(e.key==='ArrowRight' && cur<items.length-1){ e.stopPropagation(); show(cur+1); }
+      else if(e.key==='ArrowLeft' && cur>0){ e.stopPropagation(); show(cur-1); }
+      else e.stopPropagation();
+    },true);
+  });
+})();
+</script>
+<!-- TWIST-MODAL:END -->
+
+</body></html>

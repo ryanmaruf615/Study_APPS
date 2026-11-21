@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Field Theory &mdash; New Exercise 3: Plane Wave Propagation</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,800&family=Spline+Sans+Mono:wght@400;500;600&family=Spline+Sans:wght@400;500;600;700&display=swap');
+  :root{--bg:#0d1117;--panel:#161b22;--panel-2:#1c2330;--ink:#e8edf4;--muted:#8b97a7;--line:#2a3240;
+    --e:#5b8cff;--h:#ff5c5c;--acc:#5fd0bd;--gold:#ffb347;--eq:#7aa2f7;--inc:#5b8cff;--ref:#ff8a5c;--tra:#5fd0bd}
+  *{box-sizing:border-box}
+  body{margin:0;background:radial-gradient(1200px 600px at 80% -10%, #1a2433 0%, transparent 60%), var(--bg);color:var(--ink);font-family:'Spline Sans',system-ui,sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1180px;margin:0 auto;padding:34px 22px 80px}
+  header.hero{border-bottom:1px solid var(--line);padding-bottom:24px;margin-bottom:8px}
+  .kicker{font-family:'Spline Sans Mono',monospace;font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--acc);margin:0 0 10px}
+  h1{font-family:'Fraunces',serif;font-weight:800;font-size:clamp(30px,5vw,52px);line-height:1.02;margin:0 0 12px;letter-spacing:-.01em}
+  h1 em{font-style:italic;color:var(--acc)}
+  .lede{color:var(--muted);max-width:800px;font-size:16.5px;margin:0}
+  nav.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:30px 0 22px}
+  nav.tabs button{font-family:'Spline Sans Mono',monospace;font-size:13px;background:var(--panel);color:var(--muted);border:1px solid var(--line);padding:10px 16px;border-radius:10px;cursor:pointer;transition:.18s;letter-spacing:.02em}
+  nav.tabs button:hover{color:var(--ink);border-color:#3a4658}
+  nav.tabs button.active{background:linear-gradient(180deg,#243042,#1a2230);color:var(--ink);border-color:var(--acc);box-shadow:0 0 0 1px var(--acc) inset,0 6px 18px -10px var(--acc)}
+  .panel{display:none;animation:fade .35s ease}.panel.show{display:block}
+  @keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  .grid{display:grid;grid-template-columns:1.05fr .95fr;gap:22px;align-items:start}
+  @media(max-width:880px){.grid{grid-template-columns:1fr}}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px 22px}
+  .stack>.card+.card{margin-top:22px}
+  .card h2{font-family:'Fraunces',serif;font-weight:600;font-size:22px;margin:0 0 4px}
+  .card h3{font-size:15px;margin:18px 0 8px;color:var(--acc);font-family:'Spline Sans Mono',monospace;letter-spacing:.03em;text-transform:uppercase;font-weight:500}
+  .card p,.card li{color:#cdd6e2;font-size:15px}
+  .card p{margin:8px 0}
+  .muted{color:var(--muted)}
+  svg{display:block;width:100%;height:auto;border-radius:12px;background:#0a0e14;border:1px solid var(--line)}
+  .controls{display:flex;flex-direction:column;gap:14px;margin-top:14px}
+  .ctrl label{display:flex;justify-content:space-between;font-size:13.5px;font-family:'Spline Sans Mono',monospace;color:var(--muted);margin-bottom:6px}
+  .ctrl label b{color:var(--ink);font-weight:600}
+  input[type=range]{width:100%;-webkit-appearance:none;height:5px;border-radius:5px;background:var(--line);outline:none}
+  input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;background:var(--acc);cursor:pointer;border:3px solid #0d1117;box-shadow:0 0 0 1px var(--acc)}
+  input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:var(--acc);cursor:pointer;border:3px solid #0d1117}
+  .readout{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+  .stat{background:var(--panel-2);border:1px solid var(--line);border-radius:10px;padding:11px 13px}
+  .stat .k{font-size:11.5px;color:var(--muted);font-family:'Spline Sans Mono',monospace}
+  .stat .v{font-size:18px;font-family:'Spline Sans Mono',monospace;margin-top:3px;font-weight:600}
+  .eqline{font-family:'Spline Sans Mono',monospace;background:#10151d;border:1px solid var(--line);border-left:3px solid var(--eq);border-radius:8px;padding:11px 14px;margin:10px 0;font-size:14.2px;color:#dbe5f0;overflow-x:auto;line-height:1.75}
+  .eqline .c{color:var(--muted)}
+  .eqline.res{border-left-color:var(--acc);background:#0f1b1b}
+  .steps{counter-reset:s}
+  .step{counter-increment:s;position:relative;padding-left:34px;margin:16px 0}
+  .step::before{content:counter(s);position:absolute;left:0;top:1px;width:24px;height:24px;border-radius:50%;background:var(--acc);color:#0d1117;font-weight:700;font-size:13px;display:grid;place-items:center;font-family:'Spline Sans Mono',monospace}
+  .step h4{margin:0 0 4px;font-size:15px}
+  .note{background:#16201a;border:1px solid #2a4030;border-left:3px solid var(--acc);border-radius:8px;padding:11px 14px;font-size:13.8px;color:#bfe3da;margin:14px 0}
+  .warn{background:#221b10;border:1px solid #4a3a1c;border-left:3px solid var(--gold);border-radius:8px;padding:11px 14px;font-size:13.8px;color:#f1dcb3;margin:14px 0}
+  .fix{background:#2a1418;border:1px solid #5a2a33;border-left:3px solid #ff5c7c;border-radius:8px;padding:11px 14px;font-size:13.8px;color:#ffd3db;margin:14px 0}
+  .legend{display:flex;gap:16px;flex-wrap:wrap;margin:12px 0 4px;font-size:13px;font-family:'Spline Sans Mono',monospace}
+  .legend span{display:flex;align-items:center;gap:7px;color:var(--muted)}
+  .dot{width:11px;height:11px;border-radius:3px;display:inline-block}
+  table.t{width:100%;border-collapse:collapse;font-size:14px;margin:10px 0}
+  table.t th,table.t td{border-bottom:1px solid var(--line);padding:8px 9px;text-align:left;vertical-align:top}
+  table.t th{font-family:'Spline Sans Mono',monospace;font-size:11.5px;letter-spacing:.06em;color:var(--muted);font-weight:500}
+  table.t td.m{font-family:'Spline Sans Mono',monospace;color:#dbe5f0}
+  .tw{overflow-x:auto}
+  .twists{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;margin-top:6px}
+  .twist{background:linear-gradient(180deg,var(--panel),#13181f);border:1px solid var(--line);border-radius:14px;padding:18px 19px;transition:.2s;position:relative;overflow:hidden}
+  .twist:hover{border-color:#3a4658;transform:translateY(-2px)}
+  .twist .num{font-family:'Spline Sans Mono',monospace;font-size:12px;color:var(--acc);letter-spacing:.1em}
+  .twist h4{font-family:'Fraunces',serif;font-size:18.5px;margin:6px 0 8px;font-weight:600;line-height:1.2}
+  .twist p{font-size:13.8px;color:#bcc7d4;margin:7px 0}
+  .twist .eq{font-family:'Spline Sans Mono',monospace;font-size:12.6px;color:var(--eq);background:#10151d;border-radius:7px;padding:8px 10px;margin-top:10px;border:1px solid var(--line);white-space:normal;word-break:break-word}
+  .twist .from{font-size:11.5px;color:var(--muted);margin-top:9px;font-family:'Spline Sans Mono',monospace}
+  .solbtn{margin-top:11px;font-family:'Spline Sans Mono',monospace;font-size:12px;background:#13201e;color:var(--acc);border:1px solid #2a4a44;padding:7px 13px;border-radius:8px;cursor:pointer;transition:.15s;width:100%;text-align:left}
+  .solbtn:hover{background:#15282e;border-color:var(--acc)}
+  .solbox{display:none;margin-top:10px;padding:12px 14px;background:#0c1418;border:1px solid #243b36;border-left:3px solid var(--acc);border-radius:8px}
+  .solbox.open{display:block;animation:fade .25s ease}
+  .solline{font-family:'Spline Sans Mono',monospace;font-size:12.8px;color:#cfe4dd;margin:5px 0;line-height:1.45}
+  .difficulty{position:absolute;top:14px;right:14px;display:flex;gap:3px}
+  .difficulty i{width:6px;height:6px;border-radius:50%;background:var(--line)}.difficulty i.f{background:var(--acc)}
+  .vec{display:inline-flex;align-items:center;gap:4px;font-family:'Spline Sans Mono',monospace;vertical-align:middle}
+  .vec .col{display:inline-flex;flex-direction:column;text-align:right;line-height:1.35;border-left:2px solid var(--acc);border-right:2px solid var(--acc);border-radius:6px;padding:2px 8px}
+  footer{margin-top:46px;padding-top:20px;border-top:1px solid var(--line);color:var(--muted);font-size:13px;font-family:'Spline Sans Mono',monospace}
+</style>
+<style>
+  .qbox{border-left:4px solid var(--gold);background:#1d1a12;border-radius:10px;padding:12px 16px;margin:0 0 14px}
+  .qbox h3{margin:0 0 6px!important;color:var(--gold)!important;text-transform:none!important;font-family:'Fraunces',serif!important;font-size:18px!important;letter-spacing:0!important}
+  .qbox p{margin:6px 0;color:#efe3c6}
+  .qbox ul{margin:6px 0;padding-left:20px}
+  .qbox .v{display:inline-block;font:600 11px 'Spline Sans Mono',monospace;color:#1b1503;background:var(--gold);border-radius:5px;padding:2px 6px;margin-right:6px;vertical-align:1px}
+  img.sheetfig{display:block;margin:10px auto 4px;background:#fff;border-radius:10px;border:1px solid var(--line);height:auto}
+  .figcap{text-align:center;font:12px 'Spline Sans Mono',monospace;color:var(--muted);margin:0 0 8px}
+  img.sheetpage{display:block;width:100%;max-width:820px;height:auto;margin:0 auto 14px;background:#fff;border-radius:10px;border:1px solid var(--line)}
+  .slides{font:12px 'Spline Sans Mono',monospace;color:var(--acc);margin:2px 0 0}
+  .slides a{color:var(--acc)}
+  .ans{display:inline-block;font:700 12px 'Spline Sans Mono',monospace;border-radius:6px;padding:2px 8px;margin-right:6px}
+  .ans.ok{background:#15362f;color:#7fe6cf;border:1px solid #2e6b5e}
+  .ans.no{background:#3a1820;color:#ff9fb0;border:1px solid #6b2e3a}
+  table.tf td:first-child{width:72px}
+  .ctlrow{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;margin:10px 0}
+  .ctlrow label{font:13px 'Spline Sans Mono',monospace;color:var(--muted);display:flex;align-items:center;gap:8px}
+  .ctlrow select,.ctlrow input[type=number]{background:var(--panel-2);color:var(--ink);border:1px solid var(--line);border-radius:7px;padding:5px 8px;font:13px 'Spline Sans Mono',monospace}
+  .ctlrow input[type=number]{width:110px}
+  .ctlrow input[type=range]{width:170px}
+  .ctlrow b{color:var(--ink);min-width:70px;display:inline-block}
+  .out{font:13.5px/1.7 'Spline Sans Mono',monospace;background:#10151d;border:1px solid var(--line);border-left:3px solid var(--acc);border-radius:8px;padding:10px 14px;margin:10px 0;color:#dbe5f0;overflow-x:auto}
+  .out b{color:var(--gold)}
+  .nvec,.nhat{position:relative;display:inline-block;line-height:1;padding-top:.34em;margin-top:-.2em}
+  .nvec::after{content:"";position:absolute;top:.02em;left:-.04em;right:-.12em;height:.36em;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 8'%3E%3Cpath d='M1 4H17M13 1L18 4L13 7' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat center/100% 100%;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 8'%3E%3Cpath d='M1 4H17M13 1L18 4L13 7' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat center/100% 100%}
+  .nul{text-decoration:underline;text-underline-offset:.16em}
+  @media print{nav.tabs{display:none}.panel{display:block!important}.solbox{display:block!important}}
+</style>
+
+<!-- NOTATION-CSS:BEGIN -->
+<style>
+.nvec,.nhat{position:relative;display:inline-block;line-height:1;padding-top:.34em;margin-top:-.2em;font-style:inherit}
+.nvec::after,.nhat::after{content:"";position:absolute;top:.02em;background:currentColor;pointer-events:none}
+.nvec::after{left:-.04em;right:-.12em;height:.36em;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 8'%3E%3Cpath d='M1 4H17M13 1L18 4L13 7' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat center/100% 100%;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 8'%3E%3Cpath d='M1 4H17M13 1L18 4L13 7' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat center/100% 100%}
+.nhat::after{left:12%;right:12%;height:.28em;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M1 5L5 1L9 5' fill='none' stroke='black' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat center/100% 100%;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M1 5L5 1L9 5' fill='none' stroke='black' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat center/100% 100%}
+.nul{text-decoration:underline;text-underline-offset:.16em;text-decoration-thickness:.07em}
+</style>
+<!-- NOTATION-CSS:END -->
+</head>
+<body>
+<!-- SLIDE-CHECK:BEGIN -->
+<details open id="slide-check" style="max-width:1100px;margin:14px auto 6px;padding:12px 16px;border:1px solid #2f5f56;border-left:4px solid #5fd0bd;border-radius:12px;background:#0f1f1d;color:#d8efe9;font:14px/1.55 Inter,Segoe UI,system-ui,sans-serif;position:relative;z-index:2"><summary style="cursor:pointer;font-weight:700;color:#5fd0bd">✓ Slide check — the solution on this page uses only the professor’s slides</summary><ul style="margin:8px 0 0;padding-left:20px"><li style="margin:3px 0"><a href="/page/lecture-2#s2-14" target="_top" style="color:#7fd9c8">2.14</a> k = ω√(με), k = 2π/λ, v<sub>p</sub> = ω/k = λf, <a href="/page/lecture-2#s2-15" target="_top" style="color:#7fd9c8">2.15</a> Z = √(μ/ε), Z₀ = 376.73 Ω, <a href="/page/lecture-2#s2-16" target="_top" style="color:#7fd9c8">2.16</a> c₀ from μ₀, ε₀, <a href="/page/lecture-2#s2-17" target="_top" style="color:#7fd9c8">2.17</a> n = √(μᵣεᵣ), v = v₀/n</li><li style="margin:3px 0"><a href="/page/lecture-2#s2-4" target="_top" style="color:#7fd9c8">2.4</a> curl H = jωεE (phasor Ampère), <a href="/page/lecture-2#s2-11" target="_top" style="color:#7fd9c8">2.11</a> Poynting vector check, <a href="/page/lecture-2#s2-8" target="_top" style="color:#7fd9c8">2.8</a> E ⊥ H ⊥ k</li><li style="margin:3px 0"><a href="/page/lecture-2#s2-18" target="_top" style="color:#7fd9c8">2.18</a> Jones vector, <a href="/page/lecture-2#s2-19" target="_top" style="color:#7fd9c8">2.19</a> linear polarization, <a href="/page/lecture-2#s2-20" target="_top" style="color:#7fd9c8">2.20</a> (1, j) left / (1, −j) right circular, <a href="/page/lecture-2#s2-21" target="_top" style="color:#7fd9c8">2.21</a> elliptical, <a href="/page/lecture-2#s2-30" target="_top" style="color:#7fd9c8">2.30</a> real field with e<sup>jωt</sup></li><li style="margin:3px 0"><a href="/page/lecture-2#s2-26" target="_top" style="color:#7fd9c8">2.26</a> μ ≈ μ₀, <a href="/page/lecture-2#s2-29" target="_top" style="color:#7fd9c8">2.29</a> good conductor σ ≫ ωε, <a href="/page/lecture-2#s2-32" target="_top" style="color:#7fd9c8">2.32</a> skin depth δ = 1/√(πfμσ)</li></ul></details>
+<!-- SLIDE-CHECK:END -->
+
+<div class="wrap">
+  <header class="hero">
+    <p class="kicker">Field Theory &middot; New exercise sheet #3 &middot; Winter 2026/27</p>
+    <h1>Plane wave <em>propagation</em></h1>
+    <p class="lede">Wave parameters in a dielectric, the electric field of a TEM wave from its magnetic field with Maxwell’s equations, the real field of a circularly polarized phasor, LHCP + RHCP = linear, and the skin depth of a microwave-oven wall — with the formulas of Lecture 2 only.</p>
+  </header>
+  <nav class="tabs">
+    <button data-tab="sheet" class="active">Sheet</button>
+    <button data-tab="q1">3.1 &middot; 20 MHz, εr = 9</button>
+    <button data-tab="q2">V 3.2 &middot; E from H</button>
+    <button data-tab="q3">3.3 &middot; real field</button>
+    <button data-tab="q4">3.4 &middot; LHCP + RHCP</button>
+    <button data-tab="q5">3.5 &middot; oven wall</button>
+    <button data-tab="exp">Explorers</button>
+    <button data-tab="tw">Twists</button>
+    <button data-tab="sum">&check; Summary</button>
+  </nav>
+
+  <section class="panel show" id="tab-sheet"><div class="card">
+    <h2>The exercise sheet</h2><p class="muted">Exercise #3: Plane wave propagation. “V” = task for volunteering.</p>
+    <img class="sheetpage" src="/assets/sheets/new/ex3-p1.webp" width="1100" height="1556" loading="lazy" alt="Exercise sheet #3, page 1">
+    <div class="note">Constants used (slides 1.32, 1.43, 2.16): μ<sub>0</sub> = 1,2566·10<sup>−6</sup> N/A², ε<sub>0</sub> = 8,8541·10<sup>−12</sup> As/Vm ⇒ c<sub>0</sub> = 1/√(μ<sub>0</sub>ε<sub>0</sub>) = 2.998·10<sup>8</sup> m/s, Z<sub>0</sub> = √(μ<sub>0</sub>/ε<sub>0</sub>) = 376.73 Ω (slide 2.15).</div>
+  </div></section>
+
+  <section class="panel" id="tab-q1"><div class="card">
+    <div class="qbox"><h3>3.1 &mdash; 20 MHz plane wave in ε<sub>r</sub> = 9</h3><p>A 20 MHz uniform plane wave is travelling in a non-magnetic medium with ε<sub>r</sub> = 9. Calculate i) the wave number, ii) the wavelength, iii) the impedance of the medium and iv) the phase velocity of the wave.</p></div>
+    <div class="steps">
+      <div class="step"><h4>Given</h4><div class="eqline">f = 20 MHz ⇒ ω = 2πf = 1.2566·10<sup>8</sup> 1/s · non-magnetic: μ = μ<sub>0</sub> (slide 2.26) · ε = 9ε<sub>0</sub> · n = √(μ<sub>r</sub>ε<sub>r</sub>) = 3 (slide 2.17)</div></div>
+      <div class="step"><h4>i) Wave number (slide 2.14, with με instead of μ<sub>0</sub>ε<sub>0</sub>)</h4><div class="eqline">k = ω√(με) = ω√(μ<sub>0</sub>ε<sub>0</sub>)·√ε<sub>r</sub> = (2π·20·10<sup>6</sup>/2.998·10<sup>8</sup>)·3</div><div class="eqline res">k = 1.257 rad/m</div></div>
+      <div class="step"><h4>ii) Wavelength (slide 2.14: k = 2π/λ; slide 2.17: λ = λ<sub>0</sub>/n)</h4><div class="eqline">λ = 2π/k = 2π/1.257 &nbsp; = λ<sub>0</sub>/n = 14.99 m / 3</div><div class="eqline res">λ = 5.00 m</div></div>
+      <div class="step"><h4>iii) Impedance (slide 2.15)</h4><div class="eqline">Z = √(μ<sub>0</sub>μ<sub>r</sub>/(ε<sub>0</sub>ε<sub>r</sub>)) = Z<sub>0</sub>/√9 = 376.73 Ω/3</div><div class="eqline res">Z = 125.6 Ω</div></div>
+      <div class="step"><h4>iv) Phase velocity (slides 2.14, 2.17)</h4><div class="eqline">v<sub>p</sub> = ω/k = λf = c<sub>0</sub>/n = 2.998·10<sup>8</sup>/3</div><div class="eqline res">v<sub>p</sub> = 1.0·10<sup>8</sup> m/s</div></div>
+    </div>
+    <div class="note">Check: v<sub>p</sub> = λf = 5.00 m · 20 MHz = 1.0·10<sup>8</sup> m/s ✓. The frequency stays 20 MHz — only λ and v change in the material (slide 2.17).</div>
+  </div></section>
+
+  <section class="panel" id="tab-q2"><div class="card">
+    <div class="qbox"><h3><span class="v">V</span>3.2 &mdash; E from a given H</h3><p>A TEM wave with f = 1 GHz is propagating in z-direction through a lossless medium with ε = ε<sub>0</sub>·5. The magnetic field strength is given by <b><span class="nvec">H</span>(z,t) = 2<span class="nvec">e</span><sub>x</sub> cos(ωt − kz) A/m</b>. Calculate the wave number k and the corresponding electric field <span class="nvec">E</span>(z,t) using Maxwell’s equations for μ = μ<sub>0</sub>.</p></div>
+    <div class="steps">
+      <div class="step"><h4>Wave number (slide 2.14 with ε = 5ε<sub>0</sub>)</h4><div class="eqline">k = ω√(μ<sub>0</sub>·5ε<sub>0</sub>) = (2π·10<sup>9</sup>/2.998·10<sup>8</sup>)·√5 = 20.96·2.236</div><div class="eqline res">k = 46.86 rad/m &nbsp; (λ = 2π/k = 13.4 cm)</div></div>
+      <div class="step"><h4>Phasor of H (slide 2.30: field = Re{phasor·e<sup>jωt</sup>})</h4><div class="eqline">H(z) = 2 e<sup>−jkz</sup> <span class="nvec">e</span><sub>x</sub> A/m</div></div>
+      <div class="step"><h4>Ampère’s law, lossless (σ = 0): curl H = jωεE (slides 2.4, 2.23)</h4><div class="eqline">curl H = ( ∂H<sub>z</sub>/∂y − ∂H<sub>y</sub>/∂z , ∂H<sub>x</sub>/∂z − ∂H<sub>z</sub>/∂x , ∂H<sub>y</sub>/∂x − ∂H<sub>x</sub>/∂y ) = ( 0 , ∂H<sub>x</sub>/∂z , 0 )</div><div class="eqline">∂H<sub>x</sub>/∂z = −jk·2 e<sup>−jkz</sup> &nbsp;⇒&nbsp; jωε E<sub>y</sub> = −2jk e<sup>−jkz</sup></div><div class="eqline">E<sub>y</sub> = −(2k/(ωε)) e<sup>−jkz</sup> &nbsp; with k/(ωε) = √(μ<sub>0</sub>/ε) = Z (slide 2.15)</div></div>
+      <div class="step"><h4>Numbers</h4><div class="eqline">Z = Z<sub>0</sub>/√5 = 376.73/2.236 = 168.5 Ω &nbsp;⇒&nbsp; 2Z = 337.0 V/m</div><div class="eqline res"><span class="nvec">E</span>(z,t) = −337 <span class="nvec">e</span><sub>y</sub> cos(ωt − 46.86 z) V/m</div></div>
+      <div class="step"><h4>Check with the Poynting vector (slide 2.11)</h4><div class="eqline">E × H ∝ (−<span class="nvec">e</span><sub>y</sub>) × (<span class="nvec">e</span><sub>x</sub>) = +<span class="nvec">e</span><sub>z</sub> ✓ — the energy flows in +z, the direction of propagation. |E|/|H| = 337/2 = 168.5 Ω = Z ✓ (slide 2.15).</div></div>
+    </div>
+    <div class="warn">Sign trap: E = +337<span class="nvec">e</span><sub>y</sub>… would give E × H along −z — a wave travelling backwards. The minus sign is required (slide 2.8: E, H, k form a right-handed set).</div>
+  </div></section>
+
+  <section class="panel" id="tab-q3"><div class="card">
+    <div class="qbox"><h3>3.3 &mdash; Instantaneous field of a complex plane wave</h3><p>The complex description of a homogeneous plane wave is given by <b><span class="nul">E</span>(z,t) = E<sub>0</sub>(<span class="nvec">e</span><sub>x</sub> + j<span class="nvec">e</span><sub>y</sub>) e<sup>j(ωt − k<sub>z</sub>z)</sup> V/m</b>. Write down the instantaneous electric field <span class="nvec">E</span>(z,t). (Hint: express the phase shift j between the x- and y-component as exponential function).</p></div>
+    <div class="steps">
+      <div class="step"><h4>The hint: j as an exponential</h4><div class="eqline">j = e<sup>jπ/2</sup></div></div>
+      <div class="step"><h4>Merge the exponentials</h4><div class="eqline"><span class="nul">E</span> = E<sub>0</sub> [ <span class="nvec">e</span><sub>x</sub> e<sup>j(ωt − k<sub>z</sub>z)</sup> + <span class="nvec">e</span><sub>y</sub> e<sup>j(ωt − k<sub>z</sub>z + π/2)</sup> ]</div></div>
+      <div class="step"><h4>Real part = instantaneous field (slide 2.30 time factor e<sup>jωt</sup>)</h4><div class="eqline">E(z,t) = Re{<span class="nul">E</span>} = E<sub>0</sub>[ cos(ωt − k<sub>z</sub>z) <span class="nvec">e</span><sub>x</sub> + cos(ωt − k<sub>z</sub>z + π/2) <span class="nvec">e</span><sub>y</sub> ]</div><div class="eqline">cos(φ + π/2) = −sin φ</div>
+        <div class="eqline res"><span class="nvec">E</span>(z,t) = E<sub>0</sub> cos(ωt − k<sub>z</sub>z) <span class="nvec">e</span><sub>x</sub> − E<sub>0</sub> sin(ωt − k<sub>z</sub>z) <span class="nvec">e</span><sub>y</sub> &nbsp; V/m</div></div>
+      <div class="step"><h4>Which polarization? (slide 2.20)</h4><p>Equal amplitudes and 90° phase difference ⇒ the tip of E moves on a circle of radius E<sub>0</sub>. Jones vector (1, j) ⇒ by slide 2.20 <b>left-hand circular polarization</b>. (Slide 2.20 writes the time factor e<sup>−jωt</sup>, this sheet e<sup>+jωt</sup>: in the real field above the tip turns from +x towards −y. Always name it from the Jones vector.)</p></div>
+    </div>
+  </div></section>
+
+  <section class="panel" id="tab-q4"><div class="card">
+    <div class="qbox"><h3>3.4 &mdash; Proof: LHCP + RHCP = linear</h3><p>Prove that the superposition of a left-handed and a right-handed circular polarized wave results in a linear polarized wave.</p></div>
+    <div class="steps">
+      <div class="step"><h4>The two waves with the Jones vectors of slide 2.20</h4><div class="eqline">RHCP: E<sub>R</sub> = E<sub>0</sub>(1/√2)(1, −j)<sup>T</sup> e<sup>−jkz</sup>e<sup>−jωt</sup> &nbsp;&nbsp; LHCP: E<sub>L</sub> = E<sub>0</sub>(1/√2)(1, j)<sup>T</sup> e<sup>−jkz</sup>e<sup>−jωt</sup></div></div>
+      <div class="step"><h4>Add them (linearity — fields superpose)</h4><div class="eqline">E = E<sub>R</sub> + E<sub>L</sub> = (E<sub>0</sub>/√2)[(1, −j) + (1, j)]<sup>T</sup> e<sup>−jkz</sup>e<sup>−jωt</sup> = (E<sub>0</sub>/√2)(2, 0)<sup>T</sup> e<sup>−jkz</sup>e<sup>−jωt</sup></div>
+        <div class="eqline res">E = √2 E<sub>0</sub> (1, 0)<sup>T</sup> e<sup>−jkz</sup>e<sup>−jωt</sup> &nbsp; → Jones vector (1, 0): linear x-polarized (slide 2.19)</div></div>
+      <div class="step"><h4>General case — a phase shift ψ between the two</h4><div class="eqline">E = (E<sub>0</sub>/√2)[(1, −j) + e<sup>jψ</sup>(1, j)] = (E<sub>0</sub>/√2) e<sup>jψ/2</sup> [ (e<sup>−jψ/2</sup> + e<sup>jψ/2</sup>), −j(e<sup>−jψ/2</sup> − e<sup>jψ/2</sup>) ]</div>
+        <div class="eqline res">E = √2 E<sub>0</sub> e<sup>jψ/2</sup> ( cos(ψ/2), −sin(ψ/2) )<sup>T</sup> … → slide 2.19 form (cos φ, sin φ) with φ = −ψ/2: still linear, only tilted</div>
+        <p class="muted">Both components carry the same complex factor — no phase difference between x and y ⇒ the E-vector only swings along a fixed line (slide 2.19). Equal amplitudes are needed: if |E<sub>L</sub>| ≠ |E<sub>R</sub>| the sum is elliptical (slide 2.21).</p></div>
+      <div class="step"><h4>Real-field picture</h4><p>At z = 0 the RHCP vector turns one way, the LHCP vector the other way with the same speed. Their y-parts cancel at every instant, the x-parts add: the sum oscillates along x — see the explorer.</p></div>
+    </div>
+  </div></section>
+
+  <section class="panel" id="tab-q5"><div class="card">
+    <div class="qbox"><h3>3.5 &mdash; Shielding of a microwave oven</h3><p>A microwave oven is operated at a frequency of 2.45 GHz. To ensure sufficient shielding, the walls must have a thickness equal to three times the skin depth. How thick must the walls be, if they are made of copper (σ = 5.8 × 10<sup>5</sup> S/cm)?</p></div>
+    <div class="steps">
+      <div class="step"><h4>Units</h4><div class="eqline">σ = 5.8·10<sup>5</sup> S/cm = 5.8·10<sup>7</sup> S/m &nbsp; (1 cm = 10<sup>−2</sup> m) · μ = μ<sub>0</sub> (non-magnetic metal, slide 2.26)</div></div>
+      <div class="step"><h4>Good conductor? (slide 2.29)</h4><div class="eqline">ωε<sub>0</sub> = 2π·2.45·10<sup>9</sup>·8.8541·10<sup>−12</sup> = 0.136 S/m &nbsp;⇒&nbsp; σ/(ωε) = 4.3·10<sup>8</sup> ≫ 1 ✓</div></div>
+      <div class="step"><h4>Skin depth (slide 2.32)</h4><div class="eqline">δ = 1/α = 1/√(πfμσ) = 1/√(π · 2.45·10<sup>9</sup> · 1.2566·10<sup>−6</sup> · 5.8·10<sup>7</sup>)</div><div class="eqline res">δ = 1.335 µm</div></div>
+      <div class="step"><h4>Wall thickness</h4><div class="eqline res">d = 3δ = 4.0 µm</div><p class="muted">After 3δ the field is down to e<sup>−3</sup> = 5 % of its value at the surface (slide 2.30: E ∝ e<sup>−αz</sup>, α = 1/δ). Real oven walls are much thicker for mechanical reasons — electrically a few micrometres of copper would already shield.</p></div>
+    </div>
+    <div class="warn">Trap: forgetting S/cm → S/m gives δ 10× too large (13.4 µm).</div>
+  </div></section>
+
+  <section class="panel" id="tab-exp"><div class="grid">
+    <div class="card"><h2>Wave calculator (slides 2.14–2.17, 2.28, 2.32)</h2>
+      <div class="ctlrow"><label>f [MHz] <input type="number" id="w_f" value="20" step="any"></label><label>ε<sub>r</sub> <input type="number" id="w_e" value="9" step="any"></label><label>σ [S/m] <input type="number" id="w_s" value="0" step="any"></label></div>
+      <div class="out" id="w_out"></div>
+      <p class="muted">Try 3.1 (20 MHz, 9, 0), 3.2 (1000 MHz, 5, 0), 3.5 (2450 MHz, 1, 5.8e7).</p></div>
+    <div class="card"><h2>Polarization explorer (slides 2.18–2.21)</h2>
+      <div class="ctlrow"><label>wave <select id="p_sel"><option value="L">3.3: E₀(1, j) — LHCP</option><option value="R">(1, −j) — RHCP</option><option value="LR">3.4: LHCP + RHCP</option><option value="LRp">3.4: LHCP + RHCP, phase 60°</option><option value="E">elliptical (1, −0.5j)</option></select></label></div>
+      <svg id="p_svg" viewBox="0 0 420 300"></svg><div class="out" id="p_out"></div></div>
+  </div></section>
+
+  <section class="panel" id="tab-tw"><div class="card"><h2>Professor twists</h2><div class="twists">
+    <div class="twist"><div class="num">TWIST 1</div><h4>3.1 at 100 MHz in water-like εr = 81</h4><p>k, λ, Z, v<sub>p</sub>?</p><button class="solbtn">Show solution ▾</button><div class="solbox"><div class="solline">n = 9 ⇒ k = 2π·10⁸·9/2.998·10⁸ = 18.86 rad/m</div><div class="solline">λ = 0.333 m, Z = 376.73/9 = 41.9 Ω, v<sub>p</sub> = 3.33·10⁷ m/s</div></div><div class="from">slides 2.14, 2.15, 2.17</div></div>
+    <div class="twist"><div class="num">TWIST 2</div><h4>3.2 with H along y</h4><p>H = 2<span class="nvec">e</span><sub>y</sub> cos(ωt − kz), same medium. E?</p><button class="solbtn">Show solution ▾</button><div class="solbox"><div class="solline">curl H = (−∂H<sub>y</sub>/∂z, 0, 0) = (2jk e<sup>−jkz</sup>, 0, 0)</div><div class="solline">E<sub>x</sub> = 2jk/(jωε) = 2Z ⇒ E = +337 <span class="nvec">e</span><sub>x</sub> cos(ωt − kz) V/m</div><div class="solline">check: e<sub>x</sub> × e<sub>y</sub> = +e<sub>z</sub> ✓</div></div><div class="from">slides 2.4, 2.11, 2.15</div></div>
+    <div class="twist"><div class="num">TWIST 3</div><h4>Real field of E₀(e<sub>x</sub> − j e<sub>y</sub>)e<sup>j(ωt−kz)</sup></h4><p>Write E(z,t) and name the polarization.</p><button class="solbtn">Show solution ▾</button><div class="solbox"><div class="solline">−j = e<sup>−jπ/2</sup> ⇒ E<sub>y</sub> = E₀cos(ωt − kz − π/2) = E₀ sin(ωt − kz)</div><div class="solline">E = E₀cos(ωt−kz) e<sub>x</sub> + E₀ sin(ωt−kz) e<sub>y</sub> — Jones (1, −j): right-hand circular (slide 2.20)</div></div><div class="from">slides 2.20, 2.30</div></div>
+    <div class="twist"><div class="num">TWIST 4</div><h4>Aluminium wall instead of copper</h4><p>σ = 3.5·10⁷ S/m, 2.45 GHz. 3δ = ?</p><button class="solbtn">Show solution ▾</button><div class="solbox"><div class="solline">δ = 1/√(π·2.45·10⁹·1.2566·10⁻⁶·3.5·10⁷) = 1.72 µm</div><div class="solline">3δ = 5.2 µm</div></div><div class="from">slide 2.32</div></div>
+    <div class="twist"><div class="num">TWIST 5</div><h4>Power density of 3.2</h4><p>|S| for the wave of 3.2?</p><button class="solbtn">Show solution ▾</button><div class="solbox"><div class="solline">|S| = ½ E₀H₀ = ½·337·2 = 337 W/m²</div><div class="solline">= ½ |E₀|²/Z = ½·337²/168.5 ✓ (slide 2.12 with Z instead of Z₀)</div></div><div class="from">slides 2.11, 2.12</div></div>
+  </div></div></section>
+
+  <section class="panel" id="tab-sum"><div class="card"><h2>Summary</h2><div class="tw"><table class="t">
+    <tr><th>task</th><th>result</th></tr>
+    <tr><td>3.1</td><td class="m">k = 1.257 rad/m · λ = 5.00 m · Z = 125.6 Ω · v<sub>p</sub> = 1.0·10⁸ m/s</td></tr>
+    <tr><td>V 3.2</td><td class="m">k = 46.86 rad/m · E(z,t) = −337 e<sub>y</sub> cos(ωt − 46.86z) V/m (Z = 168.5 Ω)</td></tr>
+    <tr><td>3.3</td><td class="m">E = E₀cos(ωt − k<sub>z</sub>z) e<sub>x</sub> − E₀sin(ωt − k<sub>z</sub>z) e<sub>y</sub> — left-hand circular (1, j)</td></tr>
+    <tr><td>3.4</td><td class="m">(1, −j) + (1, j) = (2, 0) ⇒ linear; with a phase shift: tilted linear</td></tr>
+    <tr><td>3.5</td><td class="m">δ = 1.335 µm ⇒ wall ≥ 3δ = 4.0 µm</td></tr>
+  </table></div></div></section>
+  <footer>New Exercise #3 (WS 2026/27) · solved with the professor’s slides 2.4, 2.8, 2.11–2.20, 2.23, 2.26, 2.29, 2.30, 2.32.</footer>
+</div>
+<script>
+const tabs=document.querySelectorAll('nav.tabs button'),panels=document.querySelectorAll('.panel');
+tabs.forEach(b=>b.addEventListener('click',()=>{tabs.forEach(x=>x.classList.remove('active'));panels.forEach(p=>p.classList.remove('show'));b.classList.add('active');document.getElementById('tab-'+b.dataset.tab).classList.add('show');}));
+const NS='http://www.w3.org/2000/svg';
+function el(t,a,x){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(x!=null)e.textContent=x;return e;}
+function clr(s){while(s.firstChild)s.removeChild(s.firstChild);}
+function arr(s,x1,y1,x2,y2,c,w,op){if(Math.hypot(x2-x1,y2-y1)<1.5)return;s.appendChild(el('line',{x1,y1,x2,y2,stroke:c,'stroke-width':w||2,opacity:op??1,'stroke-linecap':'round'}));const a=Math.atan2(y2-y1,x2-x1),h=7;s.appendChild(el('polygon',{points:`${x2},${y2} ${x2-h*Math.cos(a-.45)},${y2-h*Math.sin(a-.45)} ${x2-h*Math.cos(a+.45)},${y2-h*Math.sin(a+.45)}`,fill:c,opacity:op??1}));}
+function txt(s,x,y,t,c,sz,anc){s.appendChild(el('text',{x,y,fill:c||'#8b97a7','font-size':sz||12,'font-family':'monospace','text-anchor':anc||'start'},t));}
+
+// ---- shared helpers of the "New Exercises" pages
+// twist cards: "Show solution" toggles the solution box below the button
+document.querySelectorAll('.solbtn').forEach((b) => b.addEventListener('click', () => {
+  const box = b.nextElementSibling; const on = box.classList.toggle('open');
+  b.textContent = on ? 'Hide solution ▴' : 'Show solution ▾';
+}));
+// open a tab from the URL hash (#tab-q2) — used by the links of the Study Coach and the summary
+(function () { const h = location.hash.replace('#', ''); const b = h && document.querySelector(`nav.tabs button[data-tab="${h.replace(/^tab-/, '')}"]`); if (b) b.click(); })();
+document.querySelectorAll('[data-goto]').forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); const b = document.querySelector(`nav.tabs button[data-tab="${a.dataset.goto}"]`); if (b) { b.click(); scrollTo({ top: 0, behavior: 'smooth' }); } }));
+// every "slide 2.15" / "slides 3.17, 3.19" in the solution text becomes a link to that slide on its lecture page
+document.querySelectorAll('.step h4, .step p, .slides, .note, .warn, .eqline .c, td, .solline, .twist .from').forEach((n) => {
+  if (n.querySelector('a')) return;
+  n.innerHTML = n.innerHTML.replace(/(slides?\s+)((?:[1-8]\.\d{1,2}(?:\s*(?:,|\/|–|and|&amp;)\s*)?)+)/gi, (m, pre, list) =>
+    pre + list.replace(/([1-8])\.(\d{1,2})/g, (k, d, s) => `<a href="/page/lecture-${d}#s${d}-${s}" target="_top" style="color:inherit;text-decoration:underline dotted">${d}.${s}</a>`));
+});
+const fmtN =(v, d = 3) => { if (!isFinite(v)) return '∞'; const a = Math.abs(v); if (a !== 0 && (a < 1e-3 || a >= 1e6)) { const e = Math.floor(Math.log10(a)); return (v / 10 ** e).toFixed(d - 1) + '·10' + String(e).replace('-', '⁻').replace(/\d/g, (c) => '⁰¹²³⁴⁵⁶⁷⁸⁹'[c]); } return (+v.toPrecision(d + 1)).toString(); };
+const MU0 = 1.2566e-6, EPS0 = 8.8541e-12, C0 = 1 / Math.sqrt(MU0 * EPS0), Z0 = Math.sqrt(MU0 / EPS0);   // slides 1.32, 1.43, 2.15, 2.16
+
+// 2-D vector-field plotter: arrows of F(x, y) on a grid, plus div F and (curl F)_z at a clicked point (central differences)
+function fieldPlot(svg, F, opt = {}) {
+  clr(svg);
+  const W = 420, H = 420, R = opt.range || 2, N = opt.n || 11, s = (W - 40) / (2 * R);
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  const X = (x) => W / 2 + x * s, Y = (y) => H / 2 - y * s;
+  svg.appendChild(el('line', { x1: 10, y1: H / 2, x2: W - 10, y2: H / 2, stroke: '#2a3240' }));
+  svg.appendChild(el('line', { x1: W / 2, y1: 10, x2: W / 2, y2: H - 10, stroke: '#2a3240' }));
+  txt(svg, W - 18, H / 2 - 6, 'x'); txt(svg, W / 2 + 6, 16, 'y');
+  let mx = 1e-12; const pts = [];
+  for (let i = 0; i < N; i++) for (let j = 0; j < N; j++) {
+    const x = -R + (2 * R * (i + 0.5)) / N, y = -R + (2 * R * (j + 0.5)) / N, [fx, fy] = F(x, y);
+    const m = Math.hypot(fx, fy); mx = Math.max(mx, m); pts.push([x, y, fx, fy, m]);
+  }
+  const L = (2 * R / N) * s * 0.85;
+  pts.forEach(([x, y, fx, fy, m]) => { if (m < 1e-9) { svg.appendChild(el('circle', { cx: X(x), cy: Y(y), r: 1.5, fill: '#55606f' })); return; }
+    const l = L * (opt.norm ? 1 : m / mx); arr(svg, X(x) - (fx / m) * l / 2, Y(y) + (fy / m) * l / 2, X(x) + (fx / m) * l / 2, Y(y) - (fy / m) * l / 2, opt.color || '#5b8cff', 1.6); });
+  const mark = el('circle', { r: 6, fill: 'none', stroke: '#ffb347', 'stroke-width': 2, cx: -50, cy: -50 }); svg.appendChild(mark);
+  const probe = (x, y) => {
+    const h = 1e-4, d = (g, dx, dy) => (g(x + dx, y + dy) - g(x - dx, y - dy)) / (2 * h);
+    const fx = (a, b) => F(a, b)[0], fy = (a, b) => F(a, b)[1];
+    const div = d(fx, h, 0) + d(fy, 0, h), curl = d(fy, h, 0) - d(fx, 0, h);
+    mark.setAttribute('cx', X(x)); mark.setAttribute('cy', Y(y));
+    if (opt.onProbe) opt.onProbe({ x, y, F: F(x, y), div, curl });
+  };
+  svg.onclick = (e) => { const r = svg.getBoundingClientRect(); probe(((e.clientX - r.left) * W / r.width - W / 2) / s, -((e.clientY - r.top) * H / r.height - H / 2) / s); };
+  probe(opt.px ?? 0.6, opt.py ?? 0.4);
+}
+
+(function(){
+  const $=(i)=>document.getElementById(i);
+  function wave(){
+    const f=+$('w_f').value*1e6, er=+$('w_e').value, s=+$('w_s').value, w=2*Math.PI*f, eps=EPS0*er, mu=MU0;
+    const q=s/(w*eps), a=w*Math.sqrt(mu*eps/2)*Math.sqrt(Math.sqrt(1+q*q)-1), b=w*Math.sqrt(mu*eps/2)*Math.sqrt(Math.sqrt(1+q*q)+1);
+    let h=`ω = <b>${fmtN(w)}</b> 1/s · σ/(ωε) = <b>${fmtN(q)}</b> ${q===0?'(lossless)':q>100?'(good conductor, slide 2.29)':'(use slide 2.28)'}<br>`;
+    if(q===0){const k=w*Math.sqrt(mu*eps);h+=`k = ω√(με) = <b>${fmtN(k)}</b> rad/m · λ = 2π/k = <b>${fmtN(2*Math.PI/k)}</b> m<br>Z = √(μ/ε) = <b>${fmtN(Math.sqrt(mu/eps))}</b> Ω · v<sub>p</sub> = ω/k = <b>${fmtN(w/k)}</b> m/s · n = <b>${fmtN(Math.sqrt(er))}</b>`;}
+    else h+=`α = <b>${fmtN(a)}</b> 1/m · β = <b>${fmtN(b)}</b> rad/m (slide 2.28)<br>δ = 1/α = <b>${fmtN(1/a)}</b> m ${q>100?`· good-conductor form 1/√(πfμσ) = <b>${fmtN(1/Math.sqrt(Math.PI*f*mu*s))}</b> m (slide 2.32)`:''}<br>3δ = <b>${fmtN(3/a)}</b> m`;
+    $('w_out').innerHTML=h;
+  }
+  ['w_f','w_e','w_s'].forEach(i=>$(i).addEventListener('input',wave)); wave();
+  // polarization: real field at z = 0 with time factor e^{+jωt} (as on the sheet)
+  const svg=$('p_svg'); const C={x:'#5b8cff',L:'#5fd0bd',R:'#ff8a5c',S:'#ffb347'};
+  const J={L:[[1,0],[0,1]],R:[[1,0],[0,-1]],E:[[1,0],[0,-0.5]]};
+  function comps(sel,t){ // returns list of [label, [Ex,Ey] real], component phasors as [re,im]
+    const real=(jv)=>[jv[0][0]*Math.cos(t)-jv[0][1]*Math.sin(t), jv[1][0]*Math.cos(t)-jv[1][1]*Math.sin(t)];
+    const sh=(jv,p)=>jv.map(([re,im])=>[re*Math.cos(p)-im*Math.sin(p), re*Math.sin(p)+im*Math.cos(p)]);
+    if(sel==='L')return[['LHCP (1, j)',real(J.L),C.L]]; if(sel==='R')return[['RHCP (1, −j)',real(J.R),C.R]]; if(sel==='E')return[['elliptical',real(J.E),C.L]];
+    const p=sel==='LRp'?Math.PI/3:0, l=real(sh(J.L,p)), r=real(J.R); return[['LHCP',l,C.L],['RHCP',r,C.R],['sum',[l[0]+r[0],l[1]+r[1]],C.S]];
+  }
+  let t0=performance.now();
+  function frame(now){
+    const sel=$('p_sel').value, t=((now-t0)/1000)*1.6; clr(svg);
+    const cx=210,cy=150,R=55;
+    arr(svg,cx-135,cy,cx+135,cy,'#3a4658',1);arr(svg,cx,cy+130,cx,cy-130,'#3a4658',1);txt(svg,cx+128,cy+16,'x');txt(svg,cx+8,cy-118,'y');
+    const trace=[];for(let i=0;i<=120;i++){const c=comps(sel,i/120*2*Math.PI);const v=c[c.length-1][1];trace.push(`${cx+v[0]*R},${cy-v[1]*R}`);}
+    svg.appendChild(el('polyline',{points:trace.join(' '),fill:'none',stroke:'#2e3a4c','stroke-width':2}));
+    comps(sel,t).forEach(([lab,v,c],i,all)=>{arr(svg,cx,cy,cx+v[0]*R,cy-v[1]*R,c,i===all.length-1?3:2);txt(svg,12,20+16*i,lab,c,12);});
+    const v=comps(sel,t).slice(-1)[0][1];
+    $('p_out').innerHTML=`ωt = ${((t*180/Math.PI)%360).toFixed(0)}° · E<sub>x</sub> = <b>${v[0].toFixed(2)}</b>·E₀ · E<sub>y</sub> = <b>${v[1].toFixed(2)}</b>·E₀ · |E| = <b>${Math.hypot(v[0],v[1]).toFixed(2)}</b>·E₀`+(sel.startsWith('LR')?' — the y-parts cancel along a fixed line ⇒ linear':'');
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>

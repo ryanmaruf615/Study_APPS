@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Field Theory &mdash; Exercise 14 Interactive</title>
+@@CSS@@
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <p class="kicker">Field Theory &middot; Exercise 14 &middot; Measurement in an anechoic chamber</p>
+    <h1>Measure the gain, <em>then the aperture</em></h1>
+    <p class="lede">P<sub>T</sub> = 10 dBm, G<sub>T</sub> = 16.4 dB, r = 5 m, receiver diameter 250 mm, f = 10 GHz, measured P<sub>R</sub> = &minus;14 dBm. Prove the far-field condition, find the receiver gain, both effective areas and the aperture efficiency.</p>
+  </header>
+  <nav class="tabs">
+    <button data-tab="q" class="active">Question</button>
+    <button data-tab="a">a &middot; Far field</button>
+    <button data-tab="b">b &middot; Receiver gain</button>
+    <button data-tab="c">c &middot; Effective areas</button>
+    <button data-tab="d">d &middot; Aperture efficiency</button>
+    <button data-tab="calc">Measurement calculator</button>
+    <button data-tab="twist">&#8635; Twisted questions</button>
+    <button data-tab="sum">&check; Summary</button>
+  </nav>
+
+  <section class="panel show" id="tab-q">
+    <div class="grid">
+      <div class="card">
+        <h2>The original question (Exercise 14)</h2>
+        <p>Consider a measurement setup in an anechoic chamber. Transmitter power: <b>10 dBm</b>. Transmitter gain: <b>16.4 dB</b>. Distance: <b>r = 5 m</b>. Diameter receiver: <b>250 mm</b>. Frequency: <b>10 GHz</b>.</p>
+        <ol type="a">
+          <li>Give an expression for the far field and prove that the measurement setup fulfils the far-field condition.</li>
+          <li>The measured power at the receiver is <b>&minus;14 dBm</b>. Determine the gain of the receiver antenna.</li>
+          <li>Calculate the effective area of the transmitting and receiving antenna.</li>
+          <li>The relation between the physical aperture A and the effective aperture is called the aperture efficiency &epsilon;<sub>ap</sub>. Calculate &epsilon;<sub>ap</sub> for the receiving antenna.</li>
+        </ol>
+      </div>
+      <div class="card"><h3>The setup</h3><svg id="setSvg" viewBox="0 0 440 220"></svg></div>
+    </div>
+  </section>
+
+  <section class="panel" id="tab-a">
+    <div class="grid">
+      <div class="card">
+        <h2>Part (a) &mdash; far-field condition</h2>
+        <div class="eqline">far field (Fraunhofer region): r &gt; 2D&sup2;/&lambda; &nbsp; (and r &raquo; D, r &raquo; &lambda;), D = largest dimension of the antenna</div>
+        <div class="steps">
+          <div class="step"><h4>Wavelength</h4><div class="eqline">&lambda; = c/f = 3&middot;10<sup>8</sup>/10<sup>10</sup> = 0.03 m</div></div>
+          <div class="step"><h4>Far-field distance of the receiver (D = 0.25 m)</h4><div class="eqline">r<sub>ff</sub> = 2&middot;0.25&sup2;/0.03 = 0.125/0.03 = 4.17 m</div></div>
+          <div class="step"><h4>Compare</h4><div class="eqline res">r = 5 m &gt; 4.17 m &check; &nbsp; r &raquo; &lambda; (167&lambda;) &check; &nbsp; r &raquo; D (20D) &check; &rArr; far-field condition fulfilled</div></div>
+        </div>
+        <div class="note">Meaning of 2D&sup2;/&lambda;: at this distance the spherical wave front deviates from a plane by at most &lambda;/16 over the aperture (phase error &pi;/8 = 22.5&deg;), so the measured gain and pattern are correct.</div>
+      </div>
+      <div class="card"><h3>Phase error across the aperture vs distance</h3><svg id="ffSvg" viewBox="0 0 440 260"></svg></div>
+    </div>
+  </section>
+
+  <section class="panel" id="tab-b">
+    <div class="grid">
+      <div class="card">
+        <h2>Part (b) &mdash; gain of the receiving antenna</h2>
+        <div class="steps">
+          <div class="step"><h4>Friis in dB, solved for G<sub>R</sub></h4><div class="eqline">P<sub>R</sub> = P<sub>T</sub> + G<sub>T</sub> + G<sub>R</sub> &minus; L<sub>fs</sub> &nbsp;&rArr;&nbsp; G<sub>R</sub> = P<sub>R</sub> &minus; P<sub>T</sub> &minus; G<sub>T</sub> + L<sub>fs</sub></div></div>
+          <div class="step"><h4>Free-space loss</h4><div class="eqline">L<sub>fs</sub> = 20log(4&pi;r/&lambda;) = 20log(4&pi;&middot;5/0.03) = 20log(2094.4) = 66.42 dB</div></div>
+          <div class="step"><h4>Insert</h4><div class="eqline res">G<sub>R</sub> = &minus;14 &minus; 10 &minus; 16.4 + 66.42 = <b>26.0 dB</b> &nbsp;&rArr;&nbsp; linear G<sub>R</sub> = 10<sup>2.602</sup> &asymp; <b>400</b></div></div>
+        </div>
+        <div class="note">Linear check: P<sub>R</sub> = P<sub>T</sub>G<sub>T</sub>G<sub>R</sub>(&lambda;/4&pi;r)&sup2; = 10 mW&middot;43.65&middot;400&middot;(0.03/62.83)&sup2; = 0.0398 mW = &minus;14.0 dBm &check;</div>
+      </div>
+      <div class="card"><h3>Link budget waterfall</h3><svg id="wfSvg" viewBox="0 0 440 260"></svg></div>
+    </div>
+  </section>
+
+  <section class="panel" id="tab-c">
+    <div class="grid">
+      <div class="card">
+        <h2>Part (c) &mdash; effective areas</h2>
+        <div class="eqline">A<sub>e</sub> = &lambda;&sup2;G/(4&pi;) &nbsp;&nbsp; &lambda;&sup2;/(4&pi;) = 0.0009/12.566 = 7.162&middot;10<sup>&minus;5</sup> m&sup2;</div>
+        <div class="steps">
+          <div class="step"><h4>Transmitting antenna</h4><div class="eqline">G<sub>T</sub> = 10<sup>1.64</sup> = 43.65 &nbsp;&rArr;&nbsp; A<sub>e,T</sub> = 43.65&middot;7.162&middot;10<sup>&minus;5</sup> = <b>3.13&middot;10<sup>&minus;3</sup> m&sup2;</b> (31.3 cm&sup2;)</div></div>
+          <div class="step"><h4>Receiving antenna</h4><div class="eqline">G<sub>R</sub> = 400 &nbsp;&rArr;&nbsp; A<sub>e,R</sub> = 400&middot;7.162&middot;10<sup>&minus;5</sup> = <b>2.87&middot;10<sup>&minus;2</sup> m&sup2;</b> (286.5 cm&sup2;)</div></div>
+        </div>
+        <div class="note">The effective area is the &ldquo;catching area&rdquo;: P<sub>R</sub> = S&middot;A<sub>e,R</sub>, with the power density S = P<sub>T</sub>G<sub>T</sub>/(4&pi;r&sup2;) = 10<sup>&minus;2</sup>&middot;43.65/(314.2) = 1.39 mW/m&sup2; &rArr; P<sub>R</sub> = 1.39&middot;0.0287 = 0.0398 mW &check;</div>
+      </div>
+      <div class="card"><h3>Physical vs effective area (receiver)</h3><svg id="aeSvg" viewBox="0 0 440 260"></svg></div>
+    </div>
+  </section>
+
+  <section class="panel" id="tab-d">
+    <div class="grid">
+      <div class="card">
+        <h2>Part (d) &mdash; aperture efficiency of the receiver</h2>
+        <div class="steps">
+          <div class="step"><h4>Physical aperture (circular, D = 0.25 m)</h4><div class="eqline">A = &pi;(D/2)&sup2; = &pi;&middot;0.125&sup2; = 0.0491 m&sup2;</div></div>
+          <div class="step"><h4>Aperture efficiency</h4><div class="eqline res">&epsilon;<sub>ap</sub> = A<sub>e,R</sub>/A = 0.0287/0.0491 = <b>0.584 = 58.4 %</b></div></div>
+        </div>
+        <div class="note">Typical for a reflector or horn (50&ndash;70 %): tapered illumination, spill-over and blockage keep it below 100 %. A uniformly illuminated, lossless aperture would reach 100 % (G = 4&pi;A/&lambda;&sup2; = 685 = 28.4 dBi).</div>
+      </div>
+      <div class="card"><div class="readout" id="dOut"></div></div>
+    </div>
+  </section>
+
+  <section class="panel" id="tab-calc">
+    <div class="grid">
+      <div class="card">
+        <h2>Measurement calculator</h2>
+        <div class="controls">
+          <div class="ctrl"><label><span>P<sub>T</sub></span> <b id="ptO">10 dBm</b></label><input type="range" id="ptR" min="-10" max="30" step="0.5" value="10"></div>
+          <div class="ctrl"><label><span>G<sub>T</sub></span> <b id="gtO">16.4 dB</b></label><input type="range" id="gtR" min="0" max="30" step="0.1" value="16.4"></div>
+          <div class="ctrl"><label><span>distance r</span> <b id="rO">5 m</b></label><input type="range" id="rR" min="1" max="20" step="0.1" value="5"></div>
+          <div class="ctrl"><label><span>receiver diameter D</span> <b id="dO">250 mm</b></label><input type="range" id="dR" min="50" max="800" step="5" value="250"></div>
+          <div class="ctrl"><label><span>frequency</span> <b id="fO">10 GHz</b></label><input type="range" id="fR" min="1" max="40" step="0.5" value="10"></div>
+          <div class="ctrl"><label><span>measured P<sub>R</sub></span> <b id="prO">-14 dBm</b></label><input type="range" id="prR" min="-60" max="10" step="0.5" value="-14"></div>
+        </div>
+      </div>
+      <div class="card"><div class="readout" id="calcOut"></div></div>
+    </div>
+  </section>
+
+  <section class="panel" id="tab-twist">
+    <div class="card" style="margin-bottom:18px"><h2>Twisted questions &mdash; how the professor can re-pose Exercise 14</h2><p>Knobs: distance (far-field check), frequency, antenna size, measured power, reversed questions and measurement errors.</p></div>
+    <div class="twists" id="twistGrid"></div>
+  </section>
+
+  <section class="panel" id="tab-sum">
+    <div class="card"><h2>Summary</h2><div class="tw"><table class="t">
+      <tr><th>part</th><th>result</th></tr>
+      <tr><td>a</td><td class="m">r<sub>ff</sub> = 2D&sup2;/&lambda; = 4.17 m &lt; 5 m &check;</td></tr>
+      <tr><td>b</td><td class="m">L<sub>fs</sub> = 66.42 dB, G<sub>R</sub> = 26.0 dB (&asymp; 400)</td></tr>
+      <tr><td>c</td><td class="m">A<sub>e,T</sub> = 31.3 cm&sup2;, A<sub>e,R</sub> = 286.5 cm&sup2;</td></tr>
+      <tr><td>d</td><td class="m">&epsilon;<sub>ap</sub> = 0.0287/0.0491 = 58.4 %</td></tr>
+    </table></div></div>
+  </section>
+  <footer>Exercise 14 as given on the professor&rsquo;s sheet &middot; Friis, A<sub>e</sub> = &lambda;&sup2;G/4&pi;, far-field distance from the Winter 25/26 exam sheet &middot; the general measurement guide is kept as a topic guide.</footer>
+</div>
+<script>
+@@JS@@
+const C={e:'#5b8cff',h:'#ff5c5c',acc:'#5fd0bd',muted:'#8b97a7',line:'#2a3240',gold:'#ffb347'};
+(function(){const s=document.getElementById('setSvg');for(let i=0;i<22;i++){s.appendChild(el('polygon',{points:`${10+i*20},210 ${20+i*20},190 ${30+i*20},210`,fill:'#2a3240'}));s.appendChild(el('polygon',{points:`${10+i*20},10 ${20+i*20},30 ${30+i*20},10`,fill:'#2a3240'}));}
+  s.appendChild(el('rect',{x:40,y:80,width:60,height:50,rx:6,fill:'#1c2330',stroke:C.e}));txt(s,70,104,'TX',C.e,13,'middle');txt(s,70,122,'16.4 dB',C.muted,10,'middle');
+  s.appendChild(el('path',{d:'M 360 60 Q 330 105 360 150',fill:'none',stroke:C.acc,'stroke-width':4}));txt(s,372,104,'RX',C.acc,13);txt(s,372,122,'D = 250 mm',C.muted,10);
+  arr(s,110,105,330,105,C.gold,1.6);txt(s,220,96,'r = 5 m, f = 10 GHz',C.gold,12,'middle');txt(s,70,150,'P_T = 10 dBm',C.muted,11,'middle');txt(s,372,140,'P_R = -14 dBm',C.muted,11);})();
+(function(){const s=document.getElementById('ffSvg');const X0=50,X1=428,Y0=14,Y1=230,D=0.25,lam=0.03;const ph=r=>(D*D/(8*r))/lam*360; // max path difference D^2/(8r)
+  const xs=r=>X0+(r-1)/(10-1)*(X1-X0),ys=p=>Y1-p/90*(Y1-Y0);
+  for(let p=0;p<=90;p+=22.5){s.appendChild(el('line',{x1:X0,y1:ys(p),x2:X1,y2:ys(p),stroke:C.line,'stroke-width':.6}));txt(s,X0-5,ys(p)+4,p+'°',C.muted,10,'end');}
+  for(let r=1;r<=10;r++)txt(s,xs(r),Y1+16,r+' m',C.muted,10,'middle');
+  let d='';for(let i=0;i<=200;i++){const r=1+9*i/200;d+=(i?'L':'M')+xs(r).toFixed(1)+','+ys(Math.min(90,ph(r))).toFixed(1)+' ';}s.appendChild(el('path',{d,fill:'none',stroke:C.acc,'stroke-width':2.4}));
+  s.appendChild(el('line',{x1:X0,y1:ys(22.5),x2:X1,y2:ys(22.5),stroke:C.h,'stroke-dasharray':'5 4'}));txt(s,X1-4,ys(22.5)-6,'22.5° limit (π/8)',C.h,11,'end');
+  s.appendChild(el('line',{x1:xs(4.17),y1:Y0,x2:xs(4.17),y2:Y1,stroke:C.gold,'stroke-dasharray':'3 3'}));txt(s,xs(4.17)+4,Y0+12,'2D²/λ = 4.17 m',C.gold,11);
+  s.appendChild(el('circle',{cx:xs(5),cy:ys(ph(5)),r:5,fill:'#e8edf4'}));txt(s,xs(5)+8,ys(ph(5))-6,'r = 5 m: '+ph(5).toFixed(1)+'°','#e8edf4',11);})();
+(function(){const s=document.getElementById('wfSvg');const steps=[['P_T',10],['+G_T',16.4],['−L_fs',-66.42],['+G_R',26.02]];let acc=0;const ys=v=>130-v*1.6;
+  s.appendChild(el('line',{x1:20,y1:ys(0),x2:420,y2:ys(0),stroke:C.line}));
+  steps.forEach(([t,v],i)=>{const a=acc,b=acc+v;acc=b;const x=40+i*95;s.appendChild(el('rect',{x,y:Math.min(ys(a),ys(b)),width:60,height:Math.abs(ys(a)-ys(b)),fill:v>=0?'rgba(95,208,189,.6)':'rgba(255,92,92,.6)'}));txt(s,x+30,250,t,'#e8edf4',12,'middle');txt(s,x+30,Math.min(ys(a),ys(b))-4,(v>0?'+':'')+v.toFixed(1),C.muted,10,'middle');});
+  txt(s,420,ys(-14)-6,'P_R = -14 dBm',C.gold,12,'end');s.appendChild(el('line',{x1:20,y1:ys(-14),x2:420,y2:ys(-14),stroke:C.gold,'stroke-dasharray':'4 4'}));})();
+(function(){const s=document.getElementById('aeSvg');const cx=150,cy=130,R=100,Ra=R*Math.sqrt(0.584);
+  s.appendChild(el('circle',{cx,cy,r:R,fill:'rgba(139,151,167,.2)',stroke:C.muted}));s.appendChild(el('circle',{cx,cy,r:Ra,fill:'rgba(95,208,189,.55)',stroke:C.acc}));
+  txt(s,270,100,'physical A = 491 cm²',C.muted,13);txt(s,270,125,'effective A_e = 287 cm²',C.acc,13);txt(s,270,150,'ε_ap = 58.4 %','#e8edf4',14);})();
+document.getElementById('dOut').innerHTML=[['A (physical)','0.0491 m²'],['A_e,R','0.0287 m²'],['ε_ap','58.4 %'],['G if ε_ap = 100 %','685 (28.4 dBi)']].map(([k,v])=>`<div class="stat"><div class="k">${k}</div><div class="v">${v}</div></div>`).join('');
+function calc(){const pt=+ptR.value,gt=+gtR.value,r=+rR.value,D=+dR.value/1000,f=+fR.value*1e9,pr=+prR.value,lam=3e8/f;
+  ptO.textContent=pt+' dBm';gtO.textContent=gt+' dB';rO.textContent=r+' m';dO.textContent=Math.round(D*1000)+' mm';fO.textContent=f/1e9+' GHz';prO.textContent=pr+' dBm';
+  const rff=2*D*D/lam,L=20*Math.log10(4*Math.PI*r/lam),gr=pr-pt-gt+L,G=Math.pow(10,gr/10),ae=lam*lam*G/(4*Math.PI),ap=Math.PI*D*D/4;
+  document.getElementById('calcOut').innerHTML=[['far field 2D²/λ',rff.toFixed(2)+' m '+(r>rff?'✓':'✗ too close')],['L_fs',L.toFixed(2)+' dB'],['G_R',gr.toFixed(2)+' dB'],['A_e,R',(ae*1e4).toFixed(1)+' cm²'],['ε_ap',(ae/ap*100).toFixed(1)+' %'],['A_e,T',(lam*lam*Math.pow(10,gt/10)/(4*Math.PI)*1e4).toFixed(1)+' cm²']].map(([k,v])=>`<div class="stat"><div class="k">${k}</div><div class="v" style="font-size:15px">${v}</div></div>`).join('');}
+const ptR=document.getElementById('ptR'),gtR=document.getElementById('gtR'),rR=document.getElementById('rR'),dR=document.getElementById('dR'),fR=document.getElementById('fR'),prR=document.getElementById('prR');
+const ptO=document.getElementById('ptO'),gtO=document.getElementById('gtO'),rO=document.getElementById('rO'),dO=document.getElementById('dO'),fO=document.getElementById('fO'),prO=document.getElementById('prO');
+[ptR,gtR,rR,dR,fR,prR].forEach(x=>x.addEventListener('input',calc));calc();
+const twists=[
+ {n:'V1',d:1,k:'distance',t:'Chamber only 3 m long',p:'Same antennas, r = 3 m. Far field?',eq:'r<sub>ff</sub> = 4.17 m',sol:['3 m &lt; 4.17 m &rArr; NOT far field','phase error across the dish &gt; 22.5&deg;','gain would be under-estimated']},
+ {n:'V2',d:2,k:'frequency',t:'Same set-up at 20 GHz',p:'r = 5 m, D = 250 mm, f = 20 GHz.',eq:'r<sub>ff</sub> = 2D&sup2;/&lambda; &prop; f',sol:['&lambda; = 1.5 cm &rArr; r<sub>ff</sub> = 8.33 m','5 m &lt; 8.33 m &rArr; far field violated','need r &gt; 8.33 m (or a compact range)']},
+ {n:'V3',d:2,k:'measured power',t:'P<sub>R</sub> = &minus;20 dBm',p:'All else as in Exercise 14.',eq:'G<sub>R</sub> = P<sub>R</sub> &minus; P<sub>T</sub> &minus; G<sub>T</sub> + L<sub>fs</sub>',sol:['G<sub>R</sub> = &minus;20 &minus; 10 &minus; 16.4 + 66.42 = 20.0 dB','A<sub>e,R</sub> = 100&middot;7.16&middot;10<sup>&minus;5</sup> = 71.6 cm&sup2;','&epsilon;<sub>ap</sub> = 14.6 %']},
+ {n:'V4',d:2,k:'reverse',t:'What P<sub>R</sub> for &epsilon;<sub>ap</sub> = 70 %?',p:'Expected received power if the dish had 70 % aperture efficiency.',eq:'G = 4&pi;&epsilon;<sub>ap</sub>A/&lambda;&sup2;',sol:['G = 0.7&middot;685 = 480 = 26.8 dB','P<sub>R</sub> = 10 + 16.4 + 26.8 &minus; 66.42 = &minus;13.2 dBm','0.8 dB more than measured']},
+ {n:'V5',d:2,k:'TX aperture',t:'Size of the transmit horn',p:'If the TX horn has &epsilon;<sub>ap</sub> = 60 %, how large is its physical aperture?',eq:'A = A<sub>e,T</sub>/&epsilon;<sub>ap</sub>',sol:['A = 31.3/0.6 = 52.1 cm&sup2;','e.g. a 7.2 cm &times; 7.2 cm horn mouth','its far field: 2D&sup2;/&lambda; with D = diagonal &asymp; 0.1 m &rArr; 0.69 m &check;']},
+ {n:'V6',d:3,k:'error',t:'Cable loss of 1.5 dB not calibrated',p:'The &minus;14 dBm reading already includes 1.5 dB cable loss. Correct G<sub>R</sub> and &epsilon;<sub>ap</sub>.',eq:'P<sub>R,true</sub> = &minus;14 + 1.5',sol:['G<sub>R</sub> = 26.0 + 1.5 = 27.5 dB (565)','A<sub>e,R</sub> = 404.7 cm&sup2;','&epsilon;<sub>ap</sub> = 82.4 %']},
+];
+const grid=document.getElementById('twistGrid');
+twists.forEach((t,idx)=>{const c=document.createElement('div');c.className='twist';let d='';for(let i=0;i<3;i++)d+='<i class="'+(i<t.d?'f':'')+'"></i>';
+  c.innerHTML='<div class="difficulty">'+d+'</div><div class="num">'+t.n+' &middot; '+t.k+'</div><h4>'+t.t+'</h4><p>'+t.p+'</p><div class="eq">'+t.eq+'</div><button class="solbtn" data-i="'+idx+'">Show solution &#9662;</button><div class="solbox" id="sol'+idx+'">'+t.sol.map(l=>'<div class="solline">'+l+'</div>').join('')+'</div>';grid.appendChild(c);});
+document.querySelectorAll('.solbtn').forEach(b=>b.addEventListener('click',function(){const box=document.getElementById('sol'+this.dataset.i);const o=box.classList.toggle('open');this.innerHTML=o?'Hide solution &#9652;':'Show solution &#9662;';}));
+</script>
+</body>
+</html>

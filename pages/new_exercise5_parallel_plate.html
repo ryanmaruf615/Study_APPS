@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Field Theory &mdash; New Exercise 5: Parallel Plate Waveguides</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,800&family=Spline+Sans+Mono:wght@400;500;600&family=Spline+Sans:wght@400;500;600;700&display=swap');
+  :root{--bg:#0d1117;--panel:#161b22;--panel-2:#1c2330;--ink:#e8edf4;--muted:#8b97a7;--line:#2a3240;
+    --e:#5b8cff;--h:#ff5c5c;--acc:#5fd0bd;--gold:#ffb347;--eq:#7aa2f7;--inc:#5b8cff;--ref:#ff8a5c;--tra:#5fd0bd}
+  *{box-sizing:border-box}
+  body{margin:0;background:radial-gradient(1200px 600px at 80% -10%, #1a2433 0%, transparent 60%), var(--bg);color:var(--ink);font-family:'Spline Sans',system-ui,sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1180px;margin:0 auto;padding:34px 22px 80px}
+  header.hero{border-bottom:1px solid var(--line);padding-bottom:24px;margin-bottom:8px}
+  .kicker{font-family:'Spline Sans Mono',monospace;font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--acc);margin:0 0 10px}
+  h1{font-family:'Fraunces',serif;font-weight:800;font-size:clamp(30px,5vw,52px);line-height:1.02;margin:0 0 12px;letter-spacing:-.01em}
+  h1 em{font-style:italic;color:var(--acc)}
+  .lede{color:var(--muted);max-width:800px;font-size:16.5px;margin:0}
+  nav.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:30px 0 22px}
+  nav.tabs button{font-family:'Spline Sans Mono',monospace;font-size:13px;background:var(--panel);color:var(--muted);border:1px solid var(--line);padding:10px 16px;border-radius:10px;cursor:pointer;transition:.18s;letter-spacing:.02em}
+  nav.tabs button:hover{color:var(--ink);border-color:#3a4658}
+  nav.tabs button.active{background:linear-gradient(180deg,#243042,#1a2230);color:var(--ink);border-color:var(--acc);box-shadow:0 0 0 1px var(--acc) inset,0 6px 18px -10px var(--acc)}
+  .panel{display:none;animation:fade .35s ease}.panel.show{display:block}
+  @keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  .grid{display:grid;grid-template-columns:1.05fr .95fr;gap:22px;align-items:start}
+  @media(max-width:880px){.grid{grid-template-columns:1fr}}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px 22px}
+  .stack>.card+.card{margin-top:22px}
+  .card h2{font-family:'Fraunces',serif;font-weight:600;font-size:22px;margin:0 0 4px}
+  .card h3{font-size:15px;margin:18px 0 8px;color:var(--acc);font-family:'Spline Sans Mono',monospace;letter-spacing:.03em;text-transform:uppercase;font-weight:500}
+  .card p,.card li{color:#cdd6e2;font-size:15px}
+  .card p{margin:8px 0}
+  .muted{color:var(--muted)}
+  svg{display:block;width:100%;height:auto;border-radius:12px;background:#0a0e14;border:1px solid var(--line)}
+  .controls{display:flex;flex-direction:column;gap:14px;margin-top:14px}
+  .ctrl label{display:flex;justify-content:space-between;font-size:13.5px;font-family:'Spline Sans Mono',monospace;color:var(--muted);margin-bottom:6px}
+  .ctrl label b{color:var(--ink);font-weight:600}
+  input[type=range]{width:100%;-webkit-appearance:none;height:5px;border-radius:5px;background:var(--line);outline:none}
+  input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;background:var(--acc);cursor:pointer;border:3px solid #0d1117;box-shadow:0 0 0 1px var(--acc)}
+  input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:var(--acc);cursor:pointer;border:3px solid #0d1117}
+  .readout{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+  .stat{background:var(--panel-2);border:1px solid var(--line);border-radius:10px;padding:11px 13px}
+  .stat .k{font-size:11.5px;color:var(--muted);font-family:'Spline Sans Mono',monospace}
+  .stat .v{font-size:18px;font-family:'Spline Sans Mono',monospace;margin-top:3px;font-weight:600}
+  .eqline{font-family:'Spline Sans Mono',monospace;background:#10151d;border:1px solid var(--line);border-left:3px solid var(--eq);border-radius:8px;padding:11px 14px;margin:10px 0;font-size:14.2px;color:#dbe5f0;overflow-x:auto;line-height:1.75}
+  .eqline .c{color:var(--muted)}
+  .eqline.res{border-left-color:var(--acc);background:#0f1b1b}
+  .steps{counter-reset:s}
+  .step{counter-increment:s;position:relative;padding-left:34px;margin:16px 0}
+  .step::before{content:counter(s);position:absolute;left:0;top:1px;width:24px;height:24px;border-radius:50%;background:var(--acc);color:#0d1117;font-weight:700;font-size:13px;display:grid;place-items:center;font-family:'Spline Sans Mono',monospace}
+  .step h4{margin:0 0 4px;font-size:15px}
+  .note{background:#16201a;border:1px solid #2a4030;border-left:3px solid var(--acc);border-radius:8px;padding:11px 14px;font-size:13.8px;color:#bfe3da;margin:14px 0}
+  .warn{background:#221b10;border:1px solid #4a3a1c;border-left:3px solid var(--gold);border-radius:8px;padding:11px 14px;font-size:13.8px;color:#f1dcb3;margin:14px 0}
+  .fix{background:#2a1418;border:1px solid #5a2a33;border-left:3px solid #ff5c7c;border-radius:8px;padding:11px 14px;font-size:13.8px;color:#ffd3db;margin:14px 0}
+  .legend{display:flex;gap:16px;flex-wrap:wrap;margin:12px 0 4px;font-size:13px;font-family:'Spline Sans Mono',monospace}
+  .legend span{display:flex;align-items:center;gap:7px;color:var(--muted)}
+  .dot{width:11px;height:11px;border-radius:3px;display:inline-block}
+  table.t{width:100%;border-collapse:collapse;font-size:14px;margin:10px 0}
+  table.t th,table.t td{border-bottom:1px solid var(--line);padding:8px 9px;text-align:left;vertical-align:top}
+  table.t th{font-family:'Spline Sans Mono',monospace;font-size:11.5px;letter-spacing:.06em;color:var(--muted);font-weight:500}
+  table.t td.m{font-family:'Spline Sans Mono',monospace;color:#dbe5f0}
+  .tw{overflow-x:auto}
+  .twists{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;margin-top:6px}
+  .twist{background:linear-gradient(180deg,var(--panel),#13181f);border:1px solid var(--line);border-radius:14px;padding:18px 19px;transition:.2s;position:relative;overflow:hidden}
+  .twist:hover{border-color:#3a4658;transform:translateY(-2px)}
+  .twist .num{font-family:'Spline Sans Mono',monospace;font-size:12px;color:var(--acc);letter-spacing:.1em}
+  .twist h4{font-family:'Fraunces',serif;font-size:18.5px;margin:6px 0 8px;font-weight:600;line-height:1.2}
+  .twist p{font-size:13.8px;color:#bcc7d4;margin:7px 0}
+  .twist .eq{font-family:'Spline Sans Mono',monospace;font-size:12.6px;color:var(--eq);background:#10151d;border-radius:7px;padding:8px 10px;margin-top:10px;border:1px solid var(--line);white-space:normal;word-break:break-word}
+  .twist .from{font-size:11.5px;color:var(--muted);margin-top:9px;font-family:'Spline Sans Mono',monospace}
+  .solbtn{margin-top:11px;font-family:'Spline Sans Mono',monospace;font-size:12px;background:#13201e;color:var(--acc);border:1px solid #2a4a44;padding:7px 13px;border-radius:8px;cursor:pointer;transition:.15s;width:100%;text-align:left}
+  .solbtn:hover{background:#15282e;border-color:var(--acc)}
+  .solbox{display:none;margin-top:10px;padding:12px 14px;background:#0c1418;border:1px solid #243b36;border-left:3px solid var(--acc);border-radius:8px}
+  .solbox.open{display:block;animation:fade .25s ease}
+  .solline{font-family:'Spline Sans Mono',monospace;font-size:12.8px;color:#cfe4dd;margin:5px 0;line-height:1.45}
+  .difficulty{position:absolute;top:14px;right:14px;display:flex;gap:3px}
+  .difficulty i{width:6px;height:6px;border-radius:50%;background:var(--line)}.difficulty i.f{background:var(--acc)}
+  .vec{display:inline-flex;align-items:center;gap:4px;font-family:'Spline Sans Mono',monospace;vertical-align:middle}
+  .vec .col{display:inline-flex;flex-direction:column;text-align:right;line-height:1.35;border-left:2px solid var(--acc);border-right:2px solid var(--acc);border-radius:6px;padding:2px 8px}
+  footer{margin-top:46px;padding-top:20px;border-top:1px solid var(--line);color:var(--muted);font-size:13px;font-family:'Spline Sans Mono',monospace}
+</style>
+<style>
+  .qbox{border-left:4px solid var(--gold);background:#1d1a12;border-radius:10px;padding:12px 16px;margin:0 0 14px}
+  .qbox h3{margin:0 0 6px!important;color:var(--gold)!important;text-transform:none!important;font-family:'Fraunces',serif!important;font-size:18px!important;letter-spacing:0!important}
+  .qbox p{margin:6px 0;color:#efe3c6}
+  .qbox ul{margin:6px 0;padding-left:20px}
+  .qbox .v{display:inline-block;font:600 11px 'Spline Sans Mono',monospace;color:#1b1503;background:var(--gold);border-radius:5px;padding:2px 6px;margin-right:6px;vertical-align:1px}
+  img.sheetfig{display:block;margin:10px auto 4px;background:#fff;border-radius:10px;border:1px solid var(--line);height:auto}
+  .figcap{text-align:center;font:12px 'Spline Sans Mono',monospace;color:var(--muted);margin:0 0 8px}
+  img.sheetpage{display:block;width:100%;max-width:820px;height:auto;margin:0 auto 14px;background:#fff;border-radius:10px;border:1px solid var(--line)}
+  .slides{font:12px 'Spline Sans Mono',monospace;color:var(--acc);margin:2px 0 0}
+  .slides a{color:var(--acc)}
+  .ans{display:inline-block;font:700 12px 'Spline Sans Mono',monospace;border-radius:6px;padding:2px 8px;margin-right:6px}
+  .ans.ok{background:#15362f;color:#7fe6cf;border:1px solid #2e6b5e}
+  .ans.no{background:#3a1820;color:#ff9fb0;border:1px solid #6b2e3a}
+  table.tf td:first-child{width:72px}
+  .ctlrow{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;margin:10px 0}
+  .ctlrow label{font:13px 'Spline Sans Mono',monospace;color:var(--muted);display:flex;align-items:center;gap:8px}
+  .ctlrow select,.ctlrow input[type=number]{background:var(--panel-2);color:var(--ink);border:1px solid var(--line);border-radius:7px;padding:5px 8px;font:13px 'Spline Sans Mono',monospace}
+  .ctlrow input[type=number]{width:110px}
+  .ctlrow input[type=range]{width:170px}
+  .ctlrow b{color:var(--ink);min-width:70px;display:inline-block}
+  .out{font:13.5px/1.7 'Spline Sans Mono',monospace;background:#10151d;border:1px solid var(--line);border-left:3px solid var(--acc);border-radius:8px;padding:10px 14px;margin:10px 0;color:#dbe5f0;overflow-x:auto}
+  .out b{color:var(--gold)}
+  .nvec,.nhat{position:relative;display:inline-block;line-height:1;padding-top:.34em;margin-top:-.2em}
+  .nvec::after{content:"";position:absolute;top:.02em;left:-.04em;right:-.12em;height:.36em;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 8'%3E%3Cpath d='M1 4H17M13 1L18 4L13 7' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat center/100% 100%;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 8'%3E%3Cpath d='M1 4H17M13 1L18 4L13 7' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat center/100% 100%}
+  .nul{text-decoration:underline;text-underline-offset:.16em}
+  @media print{nav.tabs{display:none}.panel{display:block!important}.solbox{display:block!important}}
+</style>
+
+</head>
+<body>
+<!-- SLIDE-CHECK:BEGIN -->
+<details open id="slide-check" style="max-width:1100px;margin:14px auto 6px;padding:12px 16px;border:1px solid #2f5f56;border-left:4px solid #5fd0bd;border-radius:12px;background:#0f1f1d;color:#d8efe9;font:14px/1.55 Inter,Segoe UI,system-ui,sans-serif;position:relative;z-index:2"><summary style="cursor:pointer;font-weight:700;color:#5fd0bd">✓ Slide check — the solution on this page uses only the professor’s slides</summary><ul style="margin:8px 0 0;padding-left:20px"><li style="margin:3px 0"><a href="/page/lecture-4#s4-12" target="_top" style="color:#7fd9c8">4.12</a> TE<sub>m</sub>: E<sub>y</sub> = E₀ sin(mπx/b)e<sup>−jk<sub>z</sub>z</sup>, <a href="/page/lecture-4#s4-13" target="_top" style="color:#7fd9c8">4.13</a> TE₁/TE₂ field sketches, <a href="/page/lecture-4#s4-16" target="_top" style="color:#7fd9c8">4.16</a> all TE components, TE₀ does not exist</li><li style="margin:3px 0"><a href="/page/lecture-4#s4-19" target="_top" style="color:#7fd9c8">4.19</a> k<sub>z</sub> = √(ω²με − (mπ/b)²), f<sub>c,m</sub> = m/(2b√(με)), k<sub>z</sub> imaginary below cut-off</li><li style="margin:3px 0"><a href="/page/lecture-4#s4-22" target="_top" style="color:#7fd9c8">4.22</a> TM<sub>m</sub> cut-off, TM₀ = TEM with f<sub>c</sub> = 0, <a href="/page/lecture-4#s4-10" target="_top" style="color:#7fd9c8">4.10</a> PEC: tangential E = 0</li><li style="margin:3px 0"><a href="/page/lecture-2#s2-17" target="_top" style="color:#7fd9c8">2.17</a> n = √(μᵣεᵣ), <a href="/page/lecture-2#s2-27" target="_top" style="color:#7fd9c8">2.27</a> k = β − jα, E ∝ e<sup>−αz</sup>, <a href="/page/lecture-5#s5-26" target="_top" style="color:#7fd9c8">5.26</a> dB factor 8.686</li></ul></details>
+<!-- SLIDE-CHECK:END -->
+
+<div class="wrap">
+  <header class="hero">
+    <p class="kicker">Field Theory &middot; New exercise sheet #5 &middot; Winter 2026/27</p>
+    <h1>Parallel plate <em>waveguides</em></h1>
+    <p class="lede">Cut-off of the fundamental TE mode, how many modes travel at 10 GHz, the transverse field sketches, the effect of a dielectric filling, a TEM-only design and the attenuation of a mode below its cut-off — with the parallel-plate formulas of Lecture 4.</p>
+  </header>
+  <nav class="tabs">
+    <button data-tab="sheet" class="active">Sheet</button>
+    <button data-tab="q1">V 5.1 a&ndash;b &middot; cut-off, modes</button>
+    <button data-tab="q1c">5.1 c &middot; sketches</button>
+    <button data-tab="q1d">5.1 d &middot; εr = 4</button>
+    <button data-tab="q2">5.2 &middot; TEM design, TM₃, TM₄ in dB</button>
+    <button data-tab="exp">Mode explorer</button>
+    <button data-tab="chk">&#9888; Sheet notes</button>
+    <button data-tab="tw">Twists</button>
+    <button data-tab="sum">&check; Summary</button>
+  </nav>
+
+  <section class="panel show" id="tab-sheet"><div class="card">
+    <h2>The exercise sheet</h2><p class="muted">Exercise #5: Parallel plate waveguides. “V” = task for volunteering.</p>
+    <img class="sheetpage" src="/assets/sheets/new/ex5-p1.webp" width="1100" height="1556" loading="lazy" alt="Exercise sheet #5, page 1">
+    <div class="note">Formulas used (Lecture 4): TE<sub>m</sub>: E<sub>y</sub> = E<sub>0</sub>sin(mπx/b)e<sup>−jk<sub>z</sub>z</sup>, m = 1, 2, 3 … (slides 4.12, 4.16) · TM<sub>m</sub>: H<sub>y</sub> = H<sub>0</sub>cos(mπx/b)e<sup>−jk<sub>z</sub>z</sup>, m = 0, 1, 2 … (slides 4.20, 4.22) · k<sub>z</sub> = √(ω²με − (mπ/b)²) and f<sub>c,m</sub> = m/(2b√(με)) for both (slides 4.19, 4.22) · TE<sub>0</sub> does not exist, TM<sub>0</sub> = TEM with f<sub>c</sub> = 0.</div>
+  </div></section>
+
+  <section class="panel" id="tab-q1"><div class="grid">
+    <div class="card">
+      <div class="qbox"><h3><span class="v">V</span>5.1 &mdash; TE wave between PEC plates, b = 5 cm</h3><p>A TE wave is guided by a parallel plate waveguide with perfectly conducting plates (PEC). Both plates are separated by b = 5 cm.<br>a) Calculate the cut-off frequency of the fundamental mode.<br>b) How many modes are propagating at a frequency of 10 GHz?</p></div>
+      <img class="sheetfig" src="/assets/sheets/new/ex5-ppwg51.webp" width="1100" height="424" style="width:min(100%,550px)" alt="Figure of the exercise sheet"><p class="figcap">sheet figure 5.1 — plates at x = 0 and x = b, propagation along z</p>
+    </div>
+    <div class="card"><div class="steps">
+      <div class="step"><h4>a) Fundamental TE mode = TE<sub>1</sub> (slide 4.16: TE<sub>0</sub> does not exist)</h4><div class="eqline">f<sub>c,m</sub> = m/(2b√(με)) &nbsp; (slide 4.19) · air: √(μ<sub>0</sub>ε<sub>0</sub>) = 1/c<sub>0</sub></div><div class="eqline">f<sub>c,1</sub> = c<sub>0</sub>/(2b) = 2.998·10<sup>8</sup>/(2·0.05)</div><div class="eqline res">f<sub>c,1</sub> = 3.0 GHz</div></div>
+      <div class="step"><h4>b) Propagation condition (slide 4.19): k<sub>z</sub> real ⇔ f &gt; f<sub>c,m</sub></h4><div class="eqline">f<sub>c,m</sub> = m · 3.0 GHz: &nbsp; TE<sub>1</sub> 3.0 · TE<sub>2</sub> 6.0 · TE<sub>3</sub> 9.0 · TE<sub>4</sub> 12.0 GHz</div><div class="eqline">10 GHz &gt; 9.0 GHz but &lt; 12.0 GHz ⇒ m = 1, 2, 3</div><div class="eqline res">3 TE modes propagate at 10 GHz: TE<sub>1</sub>, TE<sub>2</sub>, TE<sub>3</sub></div></div>
+      <div class="step"><h4>Propagation constants at 10 GHz (slide 4.19)</h4><div class="eqline">k = 2πf/c<sub>0</sub> = 209.6 rad/m · k<sub>z,1</sub> = √(209.6² − 62.8²) = 199.9 · k<sub>z,2</sub> = 167.7 · k<sub>z,3</sub> = 91.6 rad/m · TE<sub>4</sub>: imaginary</div></div>
+    </div>
+    <div class="note">If TM modes were also excited (the sheet asks about a TE wave), TM<sub>0</sub> (= TEM), TM<sub>1</sub>, TM<sub>2</sub>, TM<sub>3</sub> would travel too (same cut-offs, slide 4.22) — 7 modes in total.</div></div>
+  </div></section>
+
+  <section class="panel" id="tab-q1c"><div class="grid">
+    <div class="card">
+      <div class="qbox"><h3>5.1 c &mdash; Sketch the transverse electric field</h3><p>Draw a sketch of the transverse electric field (= x/y-plane) for all propagating modes at 10 GHz.</p></div>
+      <div class="steps">
+        <div class="step"><h4>Field of TE<sub>m</sub> (slides 4.12, 4.16)</h4><div class="eqline">E<sub>x</sub> = 0, E<sub>z</sub> = 0, E<sub>y</sub> = E<sub>0</sub> sin(mπx/b) e<sup>−jk<sub>z</sub>z</sup></div><p>In the x–y cross-section the arrows point along ±y (parallel to the plates); their length follows sin(mπx/b) across the gap. It is zero at both plates (tangential E = 0 on PEC, slide 4.10).</p></div>
+        <div class="step"><h4>How to draw (slide 4.13)</h4><ul><li><b>TE<sub>1</sub></b>: one half-sine — longest arrows in the middle (x = b/2).</li><li><b>TE<sub>2</sub></b>: two half-sines of opposite direction — zero in the middle.</li><li><b>TE<sub>3</sub></b>: three half-sines, directions +, −, + — zeros at x = b/3 and 2b/3.</li></ul><p>Half a guide wavelength further along z (z = π/k<sub>z</sub>) every arrow is reversed.</p></div>
+      </div>
+    </div>
+    <div class="card"><h3>The three sketches (z = 0)</h3><svg id="sk_svg" viewBox="0 0 520 300"></svg><p class="muted">Drawn like slide 4.13: x vertical (plate at x = 0 below, x = b above), y to the right, z into the page (⊗).</p></div>
+  </div></section>
+
+  <section class="panel" id="tab-q1d"><div class="card">
+    <div class="qbox"><h3>5.1 d &mdash; Dielectric filling ε<sub>r</sub> = 4, μ<sub>r</sub> = 1</h3><p>The parallel plate waveguide is now filled with a dielectric material with ε<sub>r</sub> = 4 and μ<sub>r</sub> = 1. Recalculate a) and b).</p></div>
+    <div class="steps">
+      <div class="step"><h4>a) Cut-off with √(με) = √ε<sub>r</sub>/c<sub>0</sub> (slide 4.19)</h4><div class="eqline">f<sub>c,1</sub> = c<sub>0</sub>/(2b√ε<sub>r</sub>) = 3.0 GHz/√4</div><div class="eqline res">f<sub>c,1</sub> = 1.5 GHz</div></div>
+      <div class="step"><h4>b) Modes at 10 GHz</h4><div class="eqline">f<sub>c,m</sub> = m · 1.5 GHz: 1.5 · 3.0 · 4.5 · 6.0 · 7.5 · 9.0 · <s>10.5</s> GHz</div><div class="eqline res">6 TE modes propagate (TE<sub>1</sub> … TE<sub>6</sub>)</div></div>
+    </div>
+    <div class="note">The filling lowers every cut-off by √ε<sub>r</sub> = n = 2 — the same effect as slide 5.16 shows for the rectangular guide. Inside the material the wave is shorter (λ = λ<sub>0</sub>/n, slide 2.17), so more half-waves fit between the plates.</div>
+  </div></section>
+
+  <section class="panel" id="tab-q2"><div class="card">
+    <div class="qbox"><h3>5.2 &mdash; TEM-only design, TM<sub>3</sub> cut-off and the attenuated TM<sub>4</sub> mode</h3><p>An air-filled parallel plate waveguide shall be designed in such a way that only TEM-modes can propagate below a frequency of 5 GHz. What is the allowed spacing of the plates?<br>The waveguide is now filled with a dielectric material (n = 3,2; μ<sub>r</sub> = 1). What is the cut-off frequency of the TM<sub>3</sub>-mode?<br>How much (in dB) is the TM<sub>4</sub>-mode attenuated in the filled waveguide, if its length is 2 cm? (Hint: TM<sub>4</sub>-mode is excited at the cut-off frequency of the TM<sub>3</sub>-mode)</p></div>
+    <div class="steps">
+      <div class="step"><h4>Which mode is the TEM mode? (slide 4.22)</h4><p>TM<sub>0</sub> has only E<sub>x</sub> and H<sub>y</sub> — it is the TEM mode, its cut-off is zero, it always propagates. The next modes are TE<sub>1</sub> and TM<sub>1</sub>, both with f<sub>c,1</sub> = 1/(2b√(με)).</p></div>
+      <div class="step"><h4>Only TEM below 5 GHz ⇒ f<sub>c,1</sub> ≥ 5 GHz</h4><div class="eqline">c<sub>0</sub>/(2b) ≥ 5·10<sup>9</sup> Hz &nbsp;⇒&nbsp; b ≤ c<sub>0</sub>/(2·5·10<sup>9</sup>) = 2.998·10<sup>8</sup>/10<sup>10</sup></div><div class="eqline res">b ≤ 3.0 cm</div></div>
+      <div class="step"><h4>TM<sub>3</sub> cut-off with the filling n = 3.2 (slides 2.17, 4.22)</h4><div class="eqline">√(με) = n/c<sub>0</sub> &nbsp;(n = √(μ<sub>r</sub>ε<sub>r</sub>), ε<sub>r</sub> = n² = 10.24)</div><div class="eqline">f<sub>c,3</sub> = 3c<sub>0</sub>/(2bn) = 3·3·10<sup>8</sup>/(2·0.03·3.2) = 9·10<sup>8</sup>/0.192</div><div class="eqline res">f<sub>c,3</sub> = 4.69 GHz &nbsp; (for the largest allowed spacing b = 3 cm)</div></div>
+      <div class="step"><h4>TM<sub>4</sub> at f = f<sub>c,3</sub>: k<sub>z</sub> is imaginary (slide 4.19)</h4><div class="eqline">at the TM<sub>3</sub> cut-off: ω²με = (3π/b)² &nbsp; (that is the definition of f<sub>c,3</sub>)</div><div class="eqline">k<sub>z,4</sub> = √(ω²με − (4π/b)²) = √((3π/b)² − (4π/b)²) = √(−7)·π/b = −j·√7·π/b</div><div class="eqline">k<sub>z</sub> = β − jα (slide 2.27) ⇒ β = 0, α = √7·π/b = 2.646·π/0.03 m = 277.1 1/m</div></div>
+      <div class="step"><h4>Attenuation over l = 2 cm (slide 2.30: E ∝ e<sup>−αz</sup>; dB factor 8,686 of slide 5.26)</h4><div class="eqline">|E(l)|/|E(0)| = e<sup>−αl</sup> = e<sup>−277.1·0.02</sup> = e<sup>−5.54</sup> = 3.9·10<sup>−3</sup></div><div class="eqline">A = 20·log<sub>10</sub>(e<sup>αl</sup>) = 8.686·α·l = 8.686·277.1·0.02</div><div class="eqline res">A ≈ 48.1 dB</div>
+        <p class="muted">Nice detail: α = √(4² − 3²)·π/b does not depend on n — the filling cancels out because the frequency was chosen at the TM<sub>3</sub> cut-off of the same filling.</p></div>
+    </div>
+    <div class="warn">“How much (in dB)” — the field (amplitude) decays with e<sup>−αz</sup>, so use 20·log<sub>10</sub> (= 8.686 dB per neper, as in slide 5.26). Using 10·log<sub>10</sub> would give only 24.1 dB.</div>
+  </div></section>
+
+  <section class="panel" id="tab-exp"><div class="grid">
+    <div class="card"><h2>Mode explorer (slides 4.19, 4.22)</h2>
+      <div class="ctlrow"><label>b [cm] <input type="number" id="m_b" value="5" step="any"></label><label>n = √ε<sub>r</sub> <input type="number" id="m_n" value="1" step="any"></label><label>f [GHz] <input type="number" id="m_f" value="10" step="any"></label></div>
+      <div class="ctlrow"><label>length l [cm] for the attenuation <input type="number" id="m_l" value="2" step="any"></label></div>
+      <div class="out" id="m_out"></div>
+      <p class="muted">5.1: b = 5, n = 1, f = 10 · 5.1 d: n = 2 · 5.2: b = 3, n = 3.2, f = 4.6875, l = 2.</p></div>
+    <div class="card"><h2>Dispersion k<sub>z</sub>(f)</h2><svg id="m_svg" viewBox="0 0 420 260"></svg><p class="muted">Real k<sub>z</sub> (solid) above cut-off, α = |Im k<sub>z</sub>| (dashed) below — the mode is attenuated (slide 4.19). Yellow line: your frequency.</p></div>
+  </div></section>
+
+  <section class="panel" id="tab-chk"><div class="card"><h2>Notes on the sheet</h2><div class="tw"><table class="t"><tr><th>task</th><th>note</th></tr>
+    <tr><td>5.1 b</td><td>“How many modes” — the guide carries a <b>TE</b> wave, so the answer counts TE modes: 3. Counting TM modes as well (TM<sub>0</sub> … TM<sub>3</sub>) gives 7.</td></tr>
+    <tr><td>5.1 c</td><td>The figure of the sheet draws E<sub>0</sub> along y and H<sub>0</sub> in the x–z plane — exactly the TE<sub>m</sub> components of slide 4.16.</td></tr>
+    <tr><td>5.2</td><td>The spacing is an inequality (b ≤ 3 cm). The TM<sub>3</sub> cut-off and the TM<sub>4</sub> attenuation are given for the largest allowed spacing b = 3 cm (with b = 2.998 cm: 4.6875 GHz and 48.2 dB). For a smaller b the cut-off rises as 1/b and α = √7·π/b grows.</td></tr>
+  </table></div></div></section>
+
+  <section class="panel" id="tab-tw"><div class="card"><h2>Professor twists</h2><div class="twists">
+    <div class="twist"><div class="num">TWIST 1</div><h4>b = 2 cm, air, 20 GHz</h4><p>How many TE modes? Which is the highest?</p><button class="solbtn">Show solution ▾</button><div class="solbox"><div class="solline">f<sub>c,m</sub> = m·c₀/(2·0.02) = m·7.5 GHz</div><div class="solline">7.5, 15 &lt; 20 &lt; 22.5 ⇒ 2 TE modes, highest TE₂</div></div><div class="from">slide 4.19</div></div>
+    <div class="twist"><div class="num">TWIST 2</div><h4>Which ε<sub>r</sub> for 10 TE modes at 10 GHz (b = 5 cm)?</h4><p>Find the minimum ε<sub>r</sub>.</p><button class="solbtn">Show solution ▾</button><div class="solbox"><div class="solline">need f<sub>c,10</sub> = 10·3 GHz/√ε<sub>r</sub> &lt; 10 GHz ⇒ √ε<sub>r</sub> &gt; 3</div><div class="solline">ε<sub>r</sub> &gt; 9 — and for exactly 10, TE₁₁ must stay cut off: 33 GHz/√ε<sub>r</sub> ≥ 10 GHz ⇒ ε<sub>r</sub> ≤ 10.89</div></div><div class="from">slide 4.19</div></div>
+    <div class="twist"><div class="num">TWIST 3</div><h4>TE₄ of 5.1 at 10 GHz over 1 cm</h4><p>Attenuation in dB?</p><button class="solbtn">Show solution ▾</button><div class="solbox"><div class="solline">k = 209.6, k<sub>x</sub> = 4π/0.05 = 251.3 rad/m</div><div class="solline">α = √(251.3² − 209.6²) = 138.6 1/m ⇒ A = 8.686·138.6·0.01 = 12.0 dB</div></div><div class="from">slides 4.19, 2.27, 5.26</div></div>
+    <div class="twist"><div class="num">TWIST 4</div><h4>5.2 with the filling first</h4><p>Filled with n = 3.2 from the start: spacing for TEM-only below 5 GHz?</p><button class="solbtn">Show solution ▾</button><div class="solbox"><div class="solline">c₀/(2bn) ≥ 5 GHz ⇒ b ≤ 3 cm/3.2 = 0.94 cm</div></div><div class="from">slides 4.22, 2.17</div></div>
+    <div class="twist"><div class="num">TWIST 5</div><h4>H-field of TE₁ (5.1 at 10 GHz)</h4><p>Ratio |H<sub>x</sub>|/|E<sub>y</sub>| in the middle of the gap?</p><button class="solbtn">Show solution ▾</button><div class="solbox"><div class="solline">H<sub>x</sub> = −E₀(k<sub>z</sub>/ωμ)sin(πx/b) (slide 4.16)</div><div class="solline">k<sub>z</sub>/(ωμ₀) = 199.9/(2π·10¹⁰·1.2566·10⁻⁶) = 2.53·10⁻³ S ⇒ E/H = 395 Ω (&gt; Z₀)</div></div><div class="from">slide 4.16</div></div>
+  </div></div></section>
+
+  <section class="panel" id="tab-sum"><div class="card"><h2>Summary</h2><div class="tw"><table class="t">
+    <tr><th>task</th><th>result</th></tr>
+    <tr><td>5.1 a</td><td class="m">f<sub>c,1</sub> = c₀/(2b) = 3.0 GHz (TE₁)</td></tr>
+    <tr><td>5.1 b</td><td class="m">3 TE modes at 10 GHz (TE₁, TE₂, TE₃)</td></tr>
+    <tr><td>5.1 c</td><td class="m">E<sub>y</sub> ∝ sin(mπx/b): 1, 2, 3 half-sines along y-arrows, zero at the plates</td></tr>
+    <tr><td>5.1 d</td><td class="m">f<sub>c,1</sub> = 1.5 GHz · 6 TE modes</td></tr>
+    <tr><td>5.2</td><td class="m">b ≤ 3.0 cm · f<sub>c</sub>(TM₃) = 4.69 GHz · α(TM₄) = √7π/b = 277 1/m ⇒ 48.1 dB over 2 cm</td></tr>
+  </table></div></div></section>
+  <footer>New Exercise #5 (WS 2026/27) · solved with the professor’s slides 4.10–4.13, 4.16, 4.19, 4.22, 2.17, 2.27, 2.30 and 5.26 (dB factor).</footer>
+</div>
+<script>
+const tabs=document.querySelectorAll('nav.tabs button'),panels=document.querySelectorAll('.panel');
+tabs.forEach(b=>b.addEventListener('click',()=>{tabs.forEach(x=>x.classList.remove('active'));panels.forEach(p=>p.classList.remove('show'));b.classList.add('active');document.getElementById('tab-'+b.dataset.tab).classList.add('show');}));
+const NS='http://www.w3.org/2000/svg';
+function el(t,a,x){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(x!=null)e.textContent=x;return e;}
+function clr(s){while(s.firstChild)s.removeChild(s.firstChild);}
+function arr(s,x1,y1,x2,y2,c,w,op){if(Math.hypot(x2-x1,y2-y1)<1.5)return;s.appendChild(el('line',{x1,y1,x2,y2,stroke:c,'stroke-width':w||2,opacity:op??1,'stroke-linecap':'round'}));const a=Math.atan2(y2-y1,x2-x1),h=7;s.appendChild(el('polygon',{points:`${x2},${y2} ${x2-h*Math.cos(a-.45)},${y2-h*Math.sin(a-.45)} ${x2-h*Math.cos(a+.45)},${y2-h*Math.sin(a+.45)}`,fill:c,opacity:op??1}));}
+function txt(s,x,y,t,c,sz,anc){s.appendChild(el('text',{x,y,fill:c||'#8b97a7','font-size':sz||12,'font-family':'monospace','text-anchor':anc||'start'},t));}
+
+// ---- shared helpers of the "New Exercises" pages
+// twist cards: "Show solution" toggles the solution box below the button
+document.querySelectorAll('.solbtn').forEach((b) => b.addEventListener('click', () => {
+  const box = b.nextElementSibling; const on = box.classList.toggle('open');
+  b.textContent = on ? 'Hide solution ▴' : 'Show solution ▾';
+}));
+// open a tab from the URL hash (#tab-q2) — used by the links of the Study Coach and the summary
+(function () { const h = location.hash.replace('#', ''); const b = h && document.querySelector(`nav.tabs button[data-tab="${h.replace(/^tab-/, '')}"]`); if (b) b.click(); })();
+document.querySelectorAll('[data-goto]').forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); const b = document.querySelector(`nav.tabs button[data-tab="${a.dataset.goto}"]`); if (b) { b.click(); scrollTo({ top: 0, behavior: 'smooth' }); } }));
+// every "slide 2.15" / "slides 3.17, 3.19" in the solution text becomes a link to that slide on its lecture page
+document.querySelectorAll('.step h4, .step p, .slides, .note, .warn, .eqline .c, td, .solline, .twist .from').forEach((n) => {
+  if (n.querySelector('a')) return;
+  n.innerHTML = n.innerHTML.replace(/(slides?\s+)((?:[1-8]\.\d{1,2}(?:\s*(?:,|\/|–|and|&amp;)\s*)?)+)/gi, (m, pre, list) =>
+    pre + list.replace(/([1-8])\.(\d{1,2})/g, (k, d, s) => `<a href="/page/lecture-${d}#s${d}-${s}" target="_top" style="color:inherit;text-decoration:underline dotted">${d}.${s}</a>`));
+});
+const fmtN =(v, d = 3) => { if (!isFinite(v)) return '∞'; const a = Math.abs(v); if (a !== 0 && (a < 1e-3 || a >= 1e6)) { const e = Math.floor(Math.log10(a)); return (v / 10 ** e).toFixed(d - 1) + '·10' + String(e).replace('-', '⁻').replace(/\d/g, (c) => '⁰¹²³⁴⁵⁶⁷⁸⁹'[c]); } return (+v.toPrecision(d + 1)).toString(); };
+const MU0 = 1.2566e-6, EPS0 = 8.8541e-12, C0 = 1 / Math.sqrt(MU0 * EPS0), Z0 = Math.sqrt(MU0 / EPS0);   // slides 1.32, 1.43, 2.15, 2.16
+
+// 2-D vector-field plotter: arrows of F(x, y) on a grid, plus div F and (curl F)_z at a clicked point (central differences)
+function fieldPlot(svg, F, opt = {}) {
+  clr(svg);
+  const W = 420, H = 420, R = opt.range || 2, N = opt.n || 11, s = (W - 40) / (2 * R);
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  const X = (x) => W / 2 + x * s, Y = (y) => H / 2 - y * s;
+  svg.appendChild(el('line', { x1: 10, y1: H / 2, x2: W - 10, y2: H / 2, stroke: '#2a3240' }));
+  svg.appendChild(el('line', { x1: W / 2, y1: 10, x2: W / 2, y2: H - 10, stroke: '#2a3240' }));
+  txt(svg, W - 18, H / 2 - 6, 'x'); txt(svg, W / 2 + 6, 16, 'y');
+  let mx = 1e-12; const pts = [];
+  for (let i = 0; i < N; i++) for (let j = 0; j < N; j++) {
+    const x = -R + (2 * R * (i + 0.5)) / N, y = -R + (2 * R * (j + 0.5)) / N, [fx, fy] = F(x, y);
+    const m = Math.hypot(fx, fy); mx = Math.max(mx, m); pts.push([x, y, fx, fy, m]);
+  }
+  const L = (2 * R / N) * s * 0.85;
+  pts.forEach(([x, y, fx, fy, m]) => { if (m < 1e-9) { svg.appendChild(el('circle', { cx: X(x), cy: Y(y), r: 1.5, fill: '#55606f' })); return; }
+    const l = L * (opt.norm ? 1 : m / mx); arr(svg, X(x) - (fx / m) * l / 2, Y(y) + (fy / m) * l / 2, X(x) + (fx / m) * l / 2, Y(y) - (fy / m) * l / 2, opt.color || '#5b8cff', 1.6); });
+  const mark = el('circle', { r: 6, fill: 'none', stroke: '#ffb347', 'stroke-width': 2, cx: -50, cy: -50 }); svg.appendChild(mark);
+  const probe = (x, y) => {
+    const h = 1e-4, d = (g, dx, dy) => (g(x + dx, y + dy) - g(x - dx, y - dy)) / (2 * h);
+    const fx = (a, b) => F(a, b)[0], fy = (a, b) => F(a, b)[1];
+    const div = d(fx, h, 0) + d(fy, 0, h), curl = d(fy, h, 0) - d(fx, 0, h);
+    mark.setAttribute('cx', X(x)); mark.setAttribute('cy', Y(y));
+    if (opt.onProbe) opt.onProbe({ x, y, F: F(x, y), div, curl });
+  };
+  svg.onclick = (e) => { const r = svg.getBoundingClientRect(); probe(((e.clientX - r.left) * W / r.width - W / 2) / s, -((e.clientY - r.top) * H / r.height - H / 2) / s); };
+  probe(opt.px ?? 0.6, opt.py ?? 0.4);
+}
+
+(function(){
+  const $=(i)=>document.getElementById(i);
+  // 5.1 c sketches
+  (function(){const s=$('sk_svg');[1,2,3].forEach((m,i)=>{const x0=20+i*170,w=150,top=40,bot=250;
+    s.appendChild(el('line',{x1:x0,y1:top,x2:x0+w,y2:top,stroke:'#8b97a7','stroke-width':4}));s.appendChild(el('line',{x1:x0,y1:bot,x2:x0+w,y2:bot,stroke:'#8b97a7','stroke-width':4}));
+    txt(s,x0+w/2,24,'TE'+m+'  (f_c = '+(3*m).toFixed(1)+' GHz)','#5fd0bd',12,'middle');
+    let d='';for(let k=0;k<=60;k++){const xx=k/60;const v=Math.sin(m*Math.PI*xx);const Y=bot-xx*(bot-top);d+=(k?'L':'M')+(x0+20+v*55+55)+' '+Y;}
+    s.appendChild(el('path',{d,fill:'none',stroke:'#3a4658','stroke-dasharray':'3 3'}));
+    for(let k=1;k<12;k++){const xx=k/12,v=Math.sin(m*Math.PI*xx),Y=bot-xx*(bot-top),L=v*55;if(Math.abs(L)>2)arr(s,x0+75-L/2+0,Y,x0+75+L/2,Y,'#5b8cff',1.8);}
+    txt(s,x0+2,bot-4,'x=0','#8b97a7',10);txt(s,x0+2,top+12,'x=b','#8b97a7',10);});txt(s,250,292,'arrows = E_y (→ +y); same picture reversed at z = π/k_z','#8b97a7',11,'middle');})();
+  // mode explorer
+  function modes(){
+    const b=(+$('m_b').value||5)/100,n=+$('m_n').value||1,f=(+$('m_f').value||10)*1e9,l=(+$('m_l').value||0)/100;
+    const k=2*Math.PI*f*n/C0,fc=(m)=>m*C0/(2*b*n);let rows='',te=0,tm=0;
+    for(let m=0;m<=Math.max(6,Math.ceil(f/fc(1))+1);m++){const kx=m*Math.PI/b,q=k*k-kx*kx,prop=q>=0;
+      if(m>0&&prop)te++; if(prop)tm++;
+      rows+=`<tr><td>${m===0?'TM₀ (TEM)':'TE'+m+' / TM'+m}</td><td>${fmtN(fc(m)/1e9)} GHz</td><td>${prop?'k<sub>z</sub> = '+fmtN(Math.sqrt(q))+' rad/m':'α = '+fmtN(Math.sqrt(-q))+' 1/m'}</td><td>${prop?'<span class="ans ok">propagates</span>':`<span class="ans no">attenuated</span> ${fmtN(8.686*Math.sqrt(-q)*l)} dB over ${fmtN(l*100)} cm`}</td></tr>`;}
+    $('m_out').innerHTML=`k = ω√(με) = <b>${fmtN(k)}</b> rad/m · f<sub>c,m</sub> = m · <b>${fmtN(fc(1)/1e9)}</b> GHz<br>TE modes propagating: <b>${te}</b> · TM modes (incl. TEM): <b>${tm}</b><table class="t" style="margin-top:8px"><tr><th>mode</th><th>f<sub>c</sub></th><th>k<sub>z</sub> / α</th><th></th></tr>${rows}</table>`;
+    const s=$('m_svg');clr(s);const X0=40,X1=400,Y0=230,Y1=15,fmax=Math.max(f*1.6,fc(4)*1.1),kmax=2*Math.PI*fmax*n/C0;
+    s.appendChild(el('line',{x1:X0,y1:Y0,x2:X1,y2:Y0,stroke:'#3a4658'}));s.appendChild(el('line',{x1:X0,y1:Y0,x2:X0,y2:Y1,stroke:'#3a4658'}));
+    txt(s,X1-30,Y0+16,'f');txt(s,X0+4,Y1+10,'k_z');txt(s,X0,Y0+16,'0');txt(s,X1-60,Y0+16,fmtN(fmax/1e9)+' GHz');
+    const cols=['#5fd0bd','#5b8cff','#ff8a5c','#c792ea','#ffb347','#ff5c5c','#8bd450'];
+    for(let m=0;m<=6;m++){let d1='',d2='';for(let i=0;i<=200;i++){const ff=fmax*i/200,kk=2*Math.PI*ff*n/C0,q=kk*kk-(m*Math.PI/b)**2,X=X0+(X1-X0)*i/200;
+      if(q>=0)d1+=(d1?'L':'M')+X+' '+(Y0-(Y0-Y1)*Math.sqrt(q)/kmax);else d2+=(d2?'L':'M')+X+' '+(Y0-(Y0-Y1)*Math.min(1,Math.sqrt(-q)/kmax));}
+      if(d1)s.appendChild(el('path',{d:d1,fill:'none',stroke:cols[m],'stroke-width':2}));if(d2&&m>0)s.appendChild(el('path',{d:d2,fill:'none',stroke:cols[m],'stroke-width':1,'stroke-dasharray':'3 3',opacity:.6}));
+      if(fc(m)<fmax&&m>0)txt(s,X0+(X1-X0)*fc(m)/fmax+2,Y0-4,'m='+m,cols[m],10);}
+    const xf=X0+(X1-X0)*f/fmax;s.appendChild(el('line',{x1:xf,y1:Y1,x2:xf,y2:Y0,stroke:'#ffb347'}));
+  }
+  ['m_b','m_n','m_f','m_l'].forEach(i=>$(i).addEventListener('input',modes));modes();
+})();
+</script>
+</body>
+</html>

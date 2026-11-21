@@ -1,0 +1,825 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Exercise 9 — Double Dipole Antenna Complete Study Guide</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Syne:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0a0c10;--bg2:#111318;--bg3:#181c24;--bg4:#1e2330;
+  --border:rgba(255,255,255,0.07);--border2:rgba(255,255,255,0.14);
+  --text:#e8eaf0;--text2:#c2c6d6;--text3:#9096ac;--muted:#7a8099;--dim:#3d4460;
+  --blue:#5b8df6;--blue2:#8fb2ff;--green:#3ecfaa;--teal2:#5fe3c0;--orange:#f0854a;
+  --purple:#c97cf4;--yellow:#f5c842;--red:#f0554a;--amber:#f0a83a;
+  --mono:'JetBrains Mono',monospace;--sans:'Syne',sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);font-size:14px;line-height:1.65}
+.container{max-width:1100px;margin:0 auto;padding:0 24px}
+.nav{background:rgba(10,12,16,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--border2);position:sticky;top:0;z-index:300}
+.nav-inner{max-width:1100px;margin:0 auto;padding:0 24px;display:flex;align-items:center;gap:4px;height:52px;overflow-x:auto;scrollbar-width:none}
+.nav-inner::-webkit-scrollbar{display:none}
+.nav-brand{font-family:var(--mono);font-weight:700;font-size:12px;color:var(--blue2);letter-spacing:.04em;padding-right:16px;border-right:1px solid var(--border2);margin-right:8px;flex-shrink:0}
+.nav a{color:var(--muted);text-decoration:none;font-size:11.5px;font-weight:500;padding:6px 10px;border-radius:6px;white-space:nowrap;font-family:var(--mono);transition:all .15s;flex-shrink:0}
+.nav a:hover{color:var(--text);background:var(--bg3)}
+.hero{padding:52px 0 36px;border-bottom:1px solid var(--border)}
+.tag{display:inline-block;font-family:var(--mono);font-size:11px;color:var(--blue2);background:rgba(91,141,246,.1);border:1px solid rgba(91,141,246,.3);padding:4px 12px;border-radius:20px;margin-bottom:18px}
+h1{font-size:2.1rem;font-weight:800;letter-spacing:-.02em;margin-bottom:12px}
+.hero p{color:var(--text3);font-size:14.5px;max-width:680px}
+section{padding:40px 0;border-bottom:1px solid var(--border)}
+.sec-head{display:flex;align-items:baseline;gap:12px;margin-bottom:20px;flex-wrap:wrap}
+.bar{width:4px;height:22px;background:linear-gradient(var(--blue),var(--teal2));border-radius:2px;display:inline-block}
+h2{font-size:1.4rem;font-weight:700;letter-spacing:-.01em}
+.sec-sub{color:var(--muted);font-size:12px;font-family:var(--mono)}
+.card{background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:18px 20px;margin-bottom:14px}
+.card .name{font-weight:700;font-size:14.5px;margin-bottom:8px;color:var(--text)}
+.formula{font-family:var(--mono);background:var(--bg4);border-radius:7px;padding:12px 14px;margin:10px 0;font-size:13.5px;color:var(--blue2);overflow-x:auto}
+.desc{color:var(--text3);font-size:13px;line-height:1.6}
+.note{color:var(--amber);font-size:12px;margin-top:8px;font-family:var(--mono)}
+.tip{color:var(--teal2);font-size:12.5px;margin-top:8px;font-family:var(--mono)}
+.step{display:flex;gap:14px;margin-bottom:18px}
+.step-num{flex-shrink:0;width:30px;height:30px;border-radius:8px;background:var(--bg4);border:1px solid var(--border2);display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-weight:700;color:var(--blue2);font-size:13px}
+.step-content{flex:1}
+.step-content .stitle{font-weight:700;margin-bottom:4px;font-size:13.5px}
+.result-box{background:rgba(62,207,170,.08);border:1px solid rgba(62,207,170,.3);border-radius:10px;padding:14px 18px;margin-top:10px}
+.result-box .rlabel{font-family:var(--mono);font-size:10.5px;color:var(--teal2);text-transform:uppercase;letter-spacing:.05em;margin-bottom:4px}
+.result-box .rval{font-family:var(--mono);font-size:15px;color:var(--text);font-weight:700}
+canvas{width:100%;background:var(--bg2);border:1px solid var(--border2);border-radius:12px;display:block}
+.calc-panel{background:var(--bg2);border:1px solid var(--border2);border-radius:14px;padding:22px;margin-top:16px}
+.calc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.calc-row{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.calc-row label{font-size:11.5px;color:var(--text3);width:110px;flex-shrink:0;font-family:var(--mono)}
+.calc-row input{flex:1;background:var(--bg4);border:1px solid var(--border2);border-radius:6px;padding:7px 10px;color:var(--text);font-family:var(--mono);font-size:12.5px}
+.calc-out-row{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--border);font-family:var(--mono);font-size:13px}
+.calc-out-row span:first-child{color:var(--muted)}
+.calc-out-row span:last-child{color:var(--teal2);font-weight:700}
+.twist-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.twist-card{background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:16px;cursor:pointer;transition:border .15s}
+.twist-card:hover{border-color:var(--blue)}
+.twist-card .tcat{font-family:var(--mono);font-size:10px;color:var(--blue2);text-transform:uppercase;margin-bottom:6px}
+.twist-card .tq{font-size:13px;font-weight:600;margin-bottom:8px}
+.twist-card .tans{font-size:12px;color:var(--text3);max-height:0;overflow:hidden;transition:max-height .3s}
+.twist-card.open .tans{max-height:500px;margin-top:8px}
+.twist-card .thint{font-family:var(--mono);font-size:10.5px;color:var(--dim)}
+.tbl-wrap{background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:6px 12px;overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+th{text-align:left;color:var(--muted);font-family:var(--mono);font-weight:500;font-size:11px;text-transform:uppercase;padding:8px 12px;border-bottom:1px solid var(--border2)}
+td{padding:9px 12px;border-bottom:1px solid var(--border);color:var(--text2)}
+.controls-row{display:flex;gap:16px;flex-wrap:wrap;margin-top:14px;align-items:center}
+.controls-row label{font-family:var(--mono);font-size:11.5px;color:var(--text3);display:flex;align-items:center;gap:6px}
+.controls-row input[type=range]{width:130px}
+.catcount{display:inline-block;background:var(--bg4);color:var(--blue2);font-family:var(--mono);font-size:11px;padding:3px 10px;border-radius:12px;margin-left:8px}
+footer{padding:30px 0;text-align:center;color:var(--dim);font-family:var(--mono);font-size:11px}
+</style>
+</head>
+<body>
+<!-- SLIDE-CHECK:BEGIN -->
+<details open id="slide-check" style="max-width:1100px;margin:14px auto 6px;padding:12px 16px;border:1px solid #2f5f56;border-left:4px solid #5fd0bd;border-radius:12px;background:#0f1f1d;color:#d8efe9;font:14px/1.55 Inter,Segoe UI,system-ui,sans-serif;position:relative;z-index:2"><summary style="cursor:pointer;font-weight:700;color:#5fd0bd">✓ Slide check — the solution on this page uses only the professor’s slides</summary><ul style="margin:8px 0 0;padding-left:20px"><li style="margin:3px 0"><a href="/page/lecture-7#s7-8" target="_top" style="color:#7fd9c8">7.8</a> superposition of two ideal dipoles, <a href="/page/lecture-7#s7-9" target="_top" style="color:#7fd9c8">7.9</a> far field: 2E sin θ cos(k(d/2)cos θ)</li><li style="margin:3px 0"><a href="/page/lecture-7#s7-10" target="_top" style="color:#7fd9c8">7.10</a> element × array factor, <a href="/page/lecture-7#s7-13" target="_top" style="color:#7fd9c8">7.13</a> AF with ψ = (kd/2)cos θ</li><li style="margin:3px 0"><a href="/page/lecture-7#s7-14" target="_top" style="color:#7fd9c8">7.14</a> nulls of the dipole, <a href="/page/lecture-7#s7-15" target="_top" style="color:#7fd9c8">7.15</a> nulls of the array θ<sub>N</sub> = cos⁻¹(±[n + ½]λ/d)</li><li style="margin:3px 0"><a href="/page/lecture-7#s7-22" target="_top" style="color:#7fd9c8">7.22</a> maxima θ<sub>m</sub> = cos⁻¹(±mλ/d), <a href="/page/lecture-7#s7-21" target="_top" style="color:#7fd9c8">7.21</a> spacing d changes the side lobes</li></ul><div style="margin-top:10px;padding:8px 12px;border-radius:9px;background:#2a1d0c;border:1px solid #5a4318;color:#f3dcae"><b>Not on the slides — background only, do not use as the exam method:</b><ul style="margin:6px 0 0;padding-left:20px"><li style="margin:3px 0">Tapered (unequal) element currents: the slides treat them only for continuous line sources and apertures (slides 8.14, 8.31); for discrete arrays only equal currents and a progressive phase (slides 7.18, 7.27).</li></ul></div></details>
+<!-- SLIDE-CHECK:END -->
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<nav class="nav">
+  <div class="nav-inner">
+    <span class="nav-brand">EXERCISE 9</span>
+    <a href="#problem">Problem</a><a href="#theory">Theory</a><a href="#graph">Graph</a>
+    <a href="#nulls">Nulls</a><a href="#maxima">Maxima/Grating</a><a href="#special">Special Cases</a>
+    <a href="#tips">Tips</a><a href="#calc">Calculator</a><a href="#twists">Twists</a>
+  </div>
+</nav>
+
+<div class="hero">
+  <div class="container">
+    <div class="tag">Field Theory &middot; Exercise 9 &middot; Double Dipole Antenna</div>
+    <h1>Exercise 9 — Double Dipole, Complete Guide</h1>
+    <p>Two identical dipoles separated by spacing d, fed in phase. The total pattern is the single-dipole element pattern multiplied by a 2-element array factor &mdash; the simplest possible case of pattern multiplication, and the seed idea behind every array problem that follows (Ex. 10, 11).</p>
+  </div>
+</div>
+
+<!-- PROBLEM -->
+<section id="problem"><div class="container">
+  <div class="sec-head"><span class="bar"></span><h2>The Problem</h2></div>
+  <div class="card">
+    <div class="name">Setup</div>
+    <div class="desc">Two identical, parallel dipoles lie along the z-axis, separated by a distance d along the y-axis, both fed with equal amplitude and phase. Using the far-field approximation (&theta;&#8321;&asymp;&theta;&#8322;&asymp;&theta; and equal amplitudes E&#8321;=E&#8322;=E), superposition of their fields gives one combined pattern.</div>
+    <div class="formula">E_tot = E&#8321; + E&#8322; = 2E &middot; (e<sup>-jkr</sup>/r) &middot; sin&theta; &middot; cos(kd/2 &middot; cos&theta;)</div>
+    <div class="name" style="margin-top:14px">Find</div>
+    <div class="desc">
+      (a) The normalized total pattern, as element pattern &times; array factor &nbsp;&middot;&nbsp;
+      (b) Positions of the pattern nulls &nbsp;&middot;&nbsp;
+      (c) How the pattern changes as spacing d changes (including when grating lobes appear) &nbsp;&middot;&nbsp;
+      (d) Special-case patterns at d=&lambda;/4, &lambda;/2, &lambda;, 2&lambda;
+    </div>
+  </div>
+</div></section>
+
+<!-- THEORY -->
+<section id="theory"><div class="container">
+  <div class="sec-head"><span class="bar"></span><h2>Theory — Pattern Multiplication in Its Simplest Form</h2></div>
+  <div class="step">
+    <div class="step-num">1</div>
+    <div class="step-content">
+      <div class="stitle">Two sources, far-field approximation</div>
+      <div class="desc">At a distant observation point, the rays from both dipoles are treated as parallel, so &theta;&#8321;&asymp;&theta;&#8322;&asymp;&theta;. The only difference between the two contributions is a path-length difference of d&middot;cos&theta;, which becomes a phase difference of k&middot;d&middot;cos&theta;.</div>
+    </div>
+  </div>
+  <div class="step">
+    <div class="step-num">2</div>
+    <div class="step-content">
+      <div class="stitle">Add the two fields (phasors)</div>
+      <div class="formula">E_tot = E&middot;e<sup>+j(kd/2)cos&theta;</sup> + E&middot;e<sup>-j(kd/2)cos&theta;</sup> = 2E&middot;cos(kd/2&middot;cos&theta;)</div>
+      <div class="desc">Placing the origin at the array's midpoint makes the two path-length differences symmetric (&plusmn;d/2), which is what turns the sum of two exponentials into a clean cosine (Euler's formula: e<sup>jx</sup>+e<sup>-jx</sup>=2cos x).</div>
+    </div>
+  </div>
+  <div class="step">
+    <div class="step-num">3</div>
+    <div class="step-content">
+      <div class="stitle">Multiply by the single-element pattern</div>
+      <div class="desc">Each dipole individually radiates with pattern sin&theta;. The array factor above just describes how the two sources interfere &mdash; it says nothing about how a single dipole radiates on its own. Total pattern = element pattern &times; array factor.</div>
+      <div class="formula">F(&theta;) = F_element(&theta;) &middot; AF(&theta;) = sin&theta; &middot; cos(kd/2&middot;cos&theta;)</div>
+      <div class="note">This is the exact same principle used in every array exercise (10, 11): never add patterns, always multiply element &times; array factor.</div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="name">Why sin&theta; and not something else?</div>
+    <div class="desc">sin&theta; is the far-field pattern of a single ideal/short dipole oriented along z (from Part 6). It is zero along the dipole's own axis (&theta;=0&deg;,180&deg;) and maximum broadside (&theta;=90&deg;) &mdash; a dipole never radiates off its own tip.</div>
+  </div>
+</div></section>
+
+<!-- GRAPH -->
+<section id="graph"><div class="container">
+  <div class="sec-head"><span class="bar"></span><h2>Interactive Pattern Plotter</h2><span class="sec-sub">Polar view &middot; live nulls/maxima</span></div>
+  <div class="card">
+    <div class="desc">Drag the spacing slider and watch the pattern morph in real time: at small d it's nearly a plain dipole figure-8; as d grows past &lambda;/2, extra lobes appear; at d=&lambda; a full grating lobe forms along the array axis.</div>
+    <canvas id="patternCanvas" width="900" height="460"></canvas>
+    <div class="controls-row">
+      <label>Spacing d (&times;&lambda;) <input type="range" id="g-d" min="0.05" max="2.5" step="0.05" value="0.5"><span id="g-d-val">0.50</span></label>
+    </div>
+  </div>
+  <div class="result-box"><div class="rlabel">Live readout</div><div class="rval" id="graph-result">d=0.50&lambda; &mdash; nulls at 0&deg;, 180&deg; only (no extra nulls, no grating lobes)</div></div>
+</div></section>
+
+<!-- NULLS -->
+<section id="nulls"><div class="container">
+  <div class="sec-head"><span class="bar"></span><h2>Finding the Nulls</h2></div>
+  <div class="step">
+    <div class="step-num">1</div>
+    <div class="step-content">
+      <div class="stitle">Nulls from the element factor sin&theta;</div>
+      <div class="desc">sin&theta;=0 at &theta;=0&deg; and &theta;=180&deg; &mdash; <b>always</b>, no matter what d is. A dipole simply doesn't radiate along its own axis.</div>
+    </div>
+  </div>
+  <div class="step">
+    <div class="step-num">2</div>
+    <div class="step-content">
+      <div class="stitle">Nulls from the array factor cos(kd/2&middot;cos&theta;)</div>
+      <div class="desc">cos(x)=0 when x=&plusmn;&pi;/2, &plusmn;3&pi;/2, &plusmn;5&pi;/2, ... i.e. x=(m+&frac12;)&pi; for integer m.</div>
+      <div class="formula">kd/2 &middot; cos&theta; = (m+&frac12;)&pi; &nbsp;&rArr;&nbsp; cos&theta; = (2m+1)&lambda; / (2d) &nbsp;,&nbsp; m = 0,&plusmn;1,&plusmn;2,...</div>
+      <div class="desc">Only values of m that keep the right-hand side inside [&minus;1, 1] give real (visible) nulls &mdash; this is exactly why more nulls appear as d grows.</div>
+    </div>
+  </div>
+  <div class="step">
+    <div class="step-num">3</div>
+    <div class="step-content">
+      <div class="stitle">Worked example: d = &lambda;</div>
+      <div class="desc">cos&theta; = (2m+1)/2. For m=0: cos&theta;=0.5 &rArr; &theta;=60&deg;. For m=&minus;1: cos&theta;=&minus;0.5 &rArr; &theta;=120&deg;. Larger |m| gives |cos&theta;|&gt;1 &mdash; no more nulls. Combined with the dipole nulls at 0&deg;/180&deg;: full null set = 0&deg;, 60&deg;, 120&deg;, 180&deg;.</div>
+    </div>
+  </div>
+  <div class="tip">Tip: always find the sin&theta; nulls first (0&deg;/180&deg;, free every time), then solve the array-factor nulls separately, then combine the two lists.</div>
+</div></section>
+
+<!-- MAXIMA / GRATING LOBES -->
+<section id="maxima"><div class="container">
+  <div class="sec-head"><span class="bar"></span><h2>Maxima and Grating Lobes</h2></div>
+  <div class="card">
+    <div class="name">Main maximum</div>
+    <div class="desc">Broadside (&theta;=90&deg;) is always a maximum for this in-phase-fed pair: sin(90&deg;)=1 (element factor maxed) and cos(0)=1 (array factor maxed, since cos&theta;=0 there). This holds for <i>any</i> spacing d.</div>
+  </div>
+  <div class="card">
+    <div class="name">When do grating lobes appear?</div>
+    <div class="desc">A grating lobe is an <i>extra</i> full-strength maximum away from broadside. The array factor cos(kd/2&middot;cos&theta;) repeats to &plusmn;1 whenever kd/2&middot;cos&theta;=n&pi; for integer n&ne;0.</div>
+    <div class="formula">cos&theta; = n&lambda;/d &nbsp;(needs a solution with |cos&theta;|&le;1 for n&ne;0)</div>
+    <div class="desc">For n=&plusmn;1 to have a real solution, you need d&ge;&lambda;. That's the grating-lobe threshold for a 2-element in-phase array: <b>grating lobes appear once d reaches &lambda;</b> (they land exactly at &theta;=0&deg;,180&deg; when d=&lambda; &mdash; but the dipole element factor sin&theta; kills them there anyway, since sin(0&deg;)=sin(180&deg;)=0!).</div>
+    <div class="note">Special twist: for isotropic elements the d=&lambda; grating lobe is full-strength and dangerous. For dipole elements specifically, the element pattern's own null at 0&deg;/180&deg; cancels it &mdash; a favorite "gotcha" the professor can test.</div>
+  </div>
+</div></section>
+
+<!-- SPECIAL CASES -->
+<section id="special"><div class="container">
+  <div class="sec-head"><span class="bar"></span><h2>Special Cases Table</h2></div>
+  <div class="tbl-wrap"><table>
+    <tr><th>Spacing d</th><th>Array factor nulls (&theta;)</th><th>Full null set (incl. sin&theta;)</th><th>Character</th></tr>
+    <tr><td class="mono">&lambda;/4</td><td class="mono">none in visible range</td><td class="mono">0&deg;, 180&deg;</td><td>Nearly identical to a single dipole; elements too close to interfere much</td></tr>
+    <tr><td class="mono">&lambda;/2</td><td class="mono">none in visible range</td><td class="mono">0&deg;, 180&deg;</td><td>Broadened main lobe vs. single dipole, still just one lobe</td></tr>
+    <tr><td class="mono">&lambda;</td><td class="mono">60&deg;, 120&deg;</td><td class="mono">0&deg;, 60&deg;, 120&deg;, 180&deg;</td><td>Pattern splits into a narrower main lobe plus side structure</td></tr>
+    <tr><td class="mono">2&lambda;</td><td class="mono">&asymp;41.4&deg;, 75.5&deg;, 104.5&deg;, 138.6&deg;</td><td class="mono">0&deg;, 41.4&deg;, 75.5&deg;, 104.5&deg;, 138.6&deg;, 180&deg;</td><td>Multi-lobed, narrow main beam, classic grating-lobe risk zone for isotropic elements</td></tr>
+  </table></div>
+  <div class="note" style="margin-top:10px">General rule visible in this table: as d grows, the number of array-factor nulls (and hence side lobes) increases, and the main lobe narrows &mdash; exactly the same trend you'll see again in Ex. 10/11 for N-element arrays.</div>
+</div></section>
+
+<!-- TIPS -->
+<section id="tips"><div class="container">
+  <div class="sec-head"><span class="bar"></span><h2>Tips &amp; Tricks</h2></div>
+  <div class="card">
+    <ul style="padding-left:20px;color:var(--text2);font-size:13px;line-height:2">
+      <li><b>Always split the problem in two:</b> element factor (from the antenna type) &times; array factor (from the geometry). Solve each separately, then multiply.</li>
+      <li><b>Place the phase reference at the array's center</b>, not at one element &mdash; this is what turns the sum of two exponentials into a clean real cosine instead of a messy complex expression.</li>
+      <li><b>The array factor alone can have grating lobes; the total pattern might not</b> &mdash; always check whether the element pattern happens to null out exactly where the array factor peaks (as it does for dipoles at d=&lambda;).</li>
+      <li><b>Nulls of a product are the union of the nulls of each factor</b> &mdash; you never lose a null by multiplying, and you never need both factors to be zero simultaneously.</li>
+      <li><b>Broadside (&theta;=90&deg;) is always a max for equal-phase, equal-amplitude feeding</b>, regardless of spacing &mdash; a fast sanity check for any answer.</li>
+      <li><b>Converting the phase term:</b> kd/2 needs d in the same units as 1/k (meters if k is in rad/m). If d is given as a multiple of &lambda; (e.g. "d=0.5&lambda;"), substitute k=2&pi;/&lambda; so the &lambda;'s cancel algebraically &mdash; you never need to know the actual frequency for a pure "sketch the pattern" question.</li>
+      <li><b>Sketching without a calculator:</b> plug in &theta;=90&deg; first (always gives array-factor=1), then &theta;=0&deg;/180&deg; (always gives element-factor=0), then fill in with 1-2 intermediate angles.</li>
+    </ul>
+  </div>
+</div></section>
+
+<!-- CALCULATOR -->
+<section id="calc"><div class="container">
+  <div class="sec-head"><span class="bar"></span><h2>Live Calculator</h2><span class="sec-sub">Enter spacing, get nulls/maxima instantly</span></div>
+  <div class="calc-panel">
+    <div class="calc-grid">
+      <div class="calc-row"><label>d (&times;&lambda;)</label><input type="number" id="c-d" value="1" step="0.05"></div>
+    </div>
+    <div class="calc-out-row"><span>Array-factor nulls (0&ndash;180&deg;)</span><span id="c-afnulls">60.0°, 120.0°</span></div>
+    <div class="calc-out-row"><span>Full pattern nulls</span><span id="c-fullnulls">0.0°, 60.0°, 120.0°, 180.0°</span></div>
+    <div class="calc-out-row"><span>Grating lobe present?</span><span id="c-grating">Yes, at 0°/180° (cancelled by dipole element null)</span></div>
+    <div class="calc-out-row"><span>Main beam</span><span id="c-mainbeam">90.0° (broadside, always)</span></div>
+  </div>
+</div></section>
+
+<!-- TWISTS -->
+<section id="twists"><div class="container">
+  <div class="sec-head"><span class="bar"></span><h2>Exam Twist Variants<span class="catcount" id="twistcount"></span></h2><span class="sec-sub">Click any card to reveal the answer</span></div>
+  <div class="twist-grid" id="twistgrid">
+
+    <div class="twist-card"><div class="tcat">Category A &middot; Spacing changes</div>
+      <div class="tq">"Find all nulls for d = &lambda;/3."</div>
+      <div class="tans">cos&theta;=(2m+1)&lambda;/(2d)=(2m+1)&times;1.5. For m=0: cos&theta;=1.5 &mdash; out of range, no solution. No array-factor nulls exist at all for d&lambda;/3&lt;&frac12;&lambda;. Full null set = just 0&deg;, 180&deg; from the dipole factor.</div>
+      <div class="thint">If (2m+1)&lambda;/(2d) never falls inside [-1,1], the array factor has zero extra nulls.</div>
+    </div>
+
+    <div class="twist-card"><div class="tcat">Category A &middot; Spacing changes</div>
+      <div class="tq">"At what minimum spacing d does a third null first appear (beyond 0&deg;, 180&deg;)?"</div>
+      <div class="tans">Need m=0 solution to exist: (1)&lambda;/(2d) &le; 1 &rArr; d &ge; &lambda;/2. At exactly d=&lambda;/2, cos&theta;=1 &rArr; &theta;=0&deg; (merges with existing dipole null, not really "new" yet). The first genuinely new pair of nulls appears just after d=&lambda;/2.</div>
+      <div class="thint">Set the smallest |m| case equal to the boundary cos&theta;=&plusmn;1.</div>
+    </div>
+
+    <div class="twist-card"><div class="tcat">Category A &middot; Spacing changes</div>
+      <div class="tq">"How many total nulls (0&deg;-180&deg;) exist for d = 3&lambda;?"</div>
+      <div class="tans">cos&theta;=(2m+1)/6 must satisfy |&middot;|&le;1 &rArr; (2m+1)&le;6 &rArr; m=0,1,2 (and negatives by symmetry) give cos&theta;=1/6,1/2,5/6 &rArr; &theta;&asymp;80.4&deg;,60&deg;,33.6&deg;, plus mirrored 99.6&deg;,120&deg;,146.4&deg;. That's 6 array-factor nulls + 0&deg;/180&deg; = 8 total nulls.</div>
+      <div class="thint">Larger d packs in more (2m+1) values before exceeding &plusmn;1 &mdash; more nulls, narrower lobes, just like a bigger N in Ex.11.</div>
+    </div>
+
+    <div class="twist-card"><div class="tcat">Category B &middot; Out-of-phase feeding</div>
+      <div class="tq">"The two dipoles are now fed 180&deg; out of phase (equal amplitude). Find the new pattern."</div>
+      <div class="tans">Flipping one feed's sign turns the cosine sum into a sine sum: E_tot=E&middot;e<sup>+j(kd/2)cos&theta;</sup>&minus;E&middot;e<sup>-j(kd/2)cos&theta;</sup>=2jE&middot;sin(kd/2&middot;cos&theta;). Total pattern becomes F(&theta;)=sin&theta;&middot;sin(kd/2&middot;cos&theta;). Broadside (&theta;=90&deg;) is now a <b>null</b> instead of the maximum &mdash; the opposite of the in-phase case!</div>
+      <div class="thint">Sign flip: cosine sum &rarr; sine sum. Broadside min &harr; max swap.</div>
+    </div>
+
+    <div class="twist-card"><div class="tcat">Category B &middot; Quadrature feeding</div>
+      <div class="tq">"Dipoles are fed with a 90&deg; phase difference. Where is the main beam now?"</div>
+      <div class="tans">Progressive phase &alpha;=90&deg;=&pi;/2 shifts the effective phase term to &psi;=kd cos&theta;+&pi;/2. Main beam at &psi;=0: cos&theta;&#8320;=&minus;(&pi;/2)/(kd)=&minus;&lambda;/(4d). For d=&lambda;/2: cos&theta;&#8320;=&minus;0.5 &rArr; &theta;&#8320;=120&deg; &mdash; beam steers away from broadside.</div>
+      <div class="thint">Same &theta;_m=cos&#8315;&sup1;(&lambda;&alpha;/2&pi;d) formula from the array-symbol sheet applies even for just 2 elements.</div>
+    </div>
+
+    <div class="twist-card"><div class="tcat">Category C &middot; Different element type</div>
+      <div class="tq">"Replace the dipoles with isotropic radiators. What changes?"</div>
+      <div class="tans">Element factor becomes 1 (isotropic radiates equally all directions) instead of sin&theta;. Total pattern is now just the bare array factor F(&theta;)=cos(kd/2&middot;cos&theta;) &mdash; the 0&deg;/180&deg; dipole nulls disappear entirely, so at d=&lambda; the grating lobe at 0&deg;/180&deg; is now full-strength and real (no dipole factor to cancel it).</div>
+      <div class="thint">This is exactly the "gotcha" flagged in the grating-lobe section &mdash; removing the dipole factor removes the built-in cancellation.</div>
+    </div>
+
+    <div class="twist-card"><div class="tcat">Category C &middot; Different element type</div>
+      <div class="tq">"Dipoles are now x-oriented instead of z-oriented, observed in the x-y plane. Find the pattern."</div>
+      <div class="tans">An x-oriented dipole observed in the azimuth (x-y) plane has a different element pattern than sin&theta; (which assumed z-orientation observed at polar angle &theta;). You'd need the dipole's pattern as a function of &phi; in that plane (from Part 6) multiplied by the same array factor &mdash; the array factor doesn't care about element orientation, only geometry.</div>
+      <div class="thint">Pattern multiplication always separates cleanly: array factor is untouched by element orientation/type; only the element factor changes.</div>
+    </div>
+
+    <div class="twist-card"><div class="tcat">Category D &middot; Extend to 3 elements</div>
+      <div class="tq">"Add a third identical dipole at the center (between the original two, same spacing d/2 from each). Find the new array factor."</div>
+      <div class="tans">Now a 3-element array at positions -d/2, 0, +d/2, equal excitation. This is a uniform 3-element array: AF=(1/3)sin(3&psi;/2)/sin(&psi;/2) with &psi;=kd'cos&theta; where d'=d/2 is the new element spacing. Multiply by the same sin&theta; dipole factor.</div>
+      <div class="thint">3 equally-spaced elements always reduces to the standard uniform-array AF formula from the exam sheet with N=3.</div>
+    </div>
+
+    <div class="twist-card"><div class="tcat">Category E &middot; Directivity</div>
+      <div class="tq">"Estimate the directivity of the double dipole at d=&lambda;/2 compared to a single dipole."</div>
+      <div class="tans">A single ideal dipole has D&#8320;=1.5. Two in-phase dipoles at d=&lambda;/2 constructively add along broadside (doubling the field, quadrupling power there) while not doubling total radiated power in every direction equally, so directivity increases &mdash; the full integral of |sin&theta;cos(kd/2cos&theta;)|&sup2; gives D&#8320; = 2.30 (3.62 dBi).</div>
+      <div class="thint">More elements/spacing &rArr; more directive, exactly the same trend as the large-array approximation D&#8320;&asymp;2Nd/&lambda; in Ex.10.</div>
+    </div>
+
+    <div class="twist-card"><div class="tcat">Category F &middot; HPBW</div>
+      <div class="tq">"Estimate the HPBW of the double-dipole main lobe at d=&lambda;/2 (broadside), qualitatively."</div>
+      <div class="tans">A single dipole has HPBW=90&deg;. Adding the second in-phase element narrows the main lobe somewhat (array factor tapers the pattern near broadside slightly faster than sin&theta; alone) &mdash; solving sin&theta;&middot;cos((&pi;/2)cos&theta;) = 0.707 gives an exact HPBW of 50.7&deg; (vs 90&deg; for one dipole), even though d=&lambda;/2 is still a "small" array (only 2 elements, aperture only &lambda;/2 wide, far from the Nd&#8811;&lambda; large-array regime).</div>
+      <div class="thint">HPBW narrowing only becomes dramatic once Nd&#8811;&lambda; (Ex.10 territory) &mdash; 2 elements at &lambda;/2 barely qualifies.</div>
+    </div>
+
+    <div class="twist-card"><div class="tcat">Category G &middot; Reading off a graph</div>
+      <div class="tq">"A polar plot shows the first null at 48.6&deg;. What is d?"</div>
+      <div class="tans">cos(48.6&deg;)=0.662. Setting the smallest-m array factor null: cos&theta;=&lambda;/(2d) &rArr; 0.662=&lambda;/(2d) &rArr; d=&lambda;/(2&times;0.662)&asymp;0.755&lambda;.</div>
+      <div class="thint">Invert the null formula for d instead of &theta; &mdash; same equation, solved for a different variable.</div>
+    </div>
+
+    <div class="twist-card"><div class="tcat">Category G &middot; Reading off a graph</div>
+      <div class="tq">"The measured pattern shows side lobes appearing at &plusmn;60&deg; and &plusmn;120&deg; in addition to the dipole nulls. What spacing produced this?"</div>
+      <div class="tans">These match the d=&lambda; worked example exactly (nulls at 60&deg;,120&deg; from the array factor). So d=&lambda;.</div>
+      <div class="thint">Memorize the d=&lambda; special case &mdash; it's a common "identify the spacing from the graph" twist.</div>
+    </div>
+
+    <div class="twist-card"><div class="tcat">Category H &middot; Mixed with far-field</div>
+      <div class="tq">"If d=&lambda;/2 and f=2.4 GHz, at what physical distance does far-field begin (treat the array's total extent as its aperture D)?"</div>
+      <div class="tans">&lambda;=c/f=3&times;10&#8312;/2.4&times;10&#8313;=0.125m. Aperture D=d=0.0625m (physical spacing). r&gt;2D&sup2;/&lambda;=2(0.0625)&sup2;/0.125=0.0625m &mdash; very close range since the array is electrically tiny.</div>
+      <div class="thint">This borrows the far-field formula straight from the single-antenna toolkit (Part 6/A2) &mdash; the professor loves connecting Ex.9 to that formula.</div>
+    </div>
+
+    <div class="twist-card"><div class="tcat">Category H &middot; Mixed with link budget</div>
+      <div class="tq">"If this double-dipole is used as the transmit antenna with G_t derived from D&#8320;&asymp;3 (assume &epsilon;_rad=100%), and it feeds into the Friis equation with P_t=20dBm, R=1km, f=2.4GHz &mdash; find P_r (G_r=0dBi)."</div>
+      <div class="tans">G_t(dBi)=10log(2.30)=3.62dBi. &lambda;=0.125m. L_fs=20log(4&pi;&times;1000/0.125)=20log(100,530)=100.05dB. P_r=20+3.62+0&minus;100.05=&minus;76.4dBm.</div>
+      <div class="thint">Classic "combine two exercises" question: get G from Ex.9's directivity, then plug straight into the Ex.12 Friis toolkit.</div>
+    </div>
+
+    <div class="twist-card"><div class="tcat">Category I &middot; Amplitude mismatch</div>
+      <div class="tq">"One dipole is fed with twice the current amplitude of the other (same phase). How does the pattern change?"</div>
+      <div class="tans">E_tot=2E&middot;e<sup>+j&psi;/2</sup>+E&middot;e<sup>-j&psi;/2</sup> (unequal amplitudes) &mdash; the clean cosine collapse no longer applies. The nulls of the array factor will no longer reach exactly zero (perfect cancellation needs equal amplitudes); expect a pattern with raised "nulls" (now just minima) but no squint: with equal phases |AF|&sup2; = (5+4cos&psi;)/9 stays symmetric, the minima rise to 1/3 (&minus;9.5 dB) and the beam widens slightly.</div>
+      <div class="thint">Perfect nulls require perfectly equal, oppositely-phased contributions. Any amplitude mismatch fills in the nulls &mdash; a common "why don't my nulls go to zero" conceptual twist.</div>
+    </div>
+
+    <div class="twist-card"><div class="tcat">Category I &middot; Vertical vs horizontal spacing</div>
+      <div class="tq">"The two dipoles are now separated along the z-axis (their own axis) instead of a perpendicular axis. What happens to the pattern?"</div>
+      <div class="tans">This changes the geometry entirely: with elements along z and observed at polar angle &theta; from z, the path-length difference becomes d&middot;cos&theta; measured differently, but more importantly, end-fire spacing (elements along the same line as their own pattern's null direction) means the array factor's own maxima can now land exactly on top of the dipole's natural nulls, potentially cancelling the main lobe altogether depending on d. Always re-derive the path-length geometry when the array axis changes relative to the element orientation &mdash; don't reuse the broadside formula blindly.</div>
+      <div class="thint">The formula E_tot=2E&middot;cos(kd/2cos&theta;) assumed elements spaced along an axis <i>perpendicular</i> to z. Changing that axis changes the whole geometric derivation.</div>
+    </div>
+
+    <div class="twist-card"><div class="tcat">Category J &middot; Design (reversed) question</div>
+      <div class="tq">"Design a spacing d so that a null appears exactly at &theta;=45&deg;."</div>
+      <div class="tans">cos(45&deg;)=0.7071. Using the m=0 null: cos&theta;=&lambda;/(2d) &rArr; 0.7071=&lambda;/(2d) &rArr; d=&lambda;/(2&times;0.7071)&asymp;0.707&lambda;.</div>
+      <div class="thint">Every "design d for a target null angle" question is just the null formula solved for d instead of &theta;.</div>
+    </div>
+
+    <div class="twist-card"><div class="tcat">Category J &middot; Design (reversed) question</div>
+      <div class="tq">"Design a spacing so the array factor has exactly 2 nulls (besides the dipole's own) in 0&deg;-180&deg;."</div>
+      <div class="tans">Need exactly one value of m&ge;0 giving a valid solution: (1)&lambda;/(2d)&le;1 valid but (3)&lambda;/(2d)&gt;1 invalid &rArr; &lambda;/2 &le; d &lt; 3&lambda;/2. Any spacing in that range gives exactly one pair of extra nulls (2 total, symmetric about 90&deg;).</div>
+      <div class="thint">Count nulls by counting how many odd integers (2m+1) fit under 2d/&lambda; before exceeding it.</div>
+    </div>
+
+    <div class="twist-card"><div class="tcat">Category K &middot; Symmetry / conceptual</div>
+      <div class="tq">"True or false: the double-dipole pattern is always symmetric about &theta;=90&deg;."</div>
+      <div class="tans">True for equal-amplitude, equal- or opposite-phase (0&deg; or 180&deg;) feeding &mdash; both sin&theta; and cos(kd/2cos&theta;) are symmetric under &theta;&rarr;180&deg;&minus;&theta;. It becomes <b>false</b> the moment a nonzero progressive phase &alpha;&ne;0,180&deg; is introduced (see the quadrature-feeding twist above), since that breaks the left-right symmetry and steers/skews the beam.</div>
+      <div class="thint">Symmetry is a feeding-phase question, not a spacing question &mdash; test this distinction directly.</div>
+    </div>
+
+    <div class="twist-card"><div class="tcat">Category K &middot; Conceptual</div>
+      <div class="tq">"Professor mixes Ex.9 with Ex.11 concepts: 'if you added N-2 more identical, equally-spaced, equally-fed dipoles to make this an N-element uniform array, which formula would you now use for the nulls?'"</div>
+      <div class="tans">Switch from the 2-element cosine formula to the general uniform-array null formula from the exam sheet: &theta;<sub>n</sub>=cos&#8315;&sup1;(&minus;&alpha;/kd &plusmn; n&lambda;/Nd), n=1,2,3... With &alpha;=0 (in-phase) this simplifies to cos&theta;<sub>n</sub>=&plusmn;n&lambda;/(Nd).</div>
+      <div class="thint">This IS the professor's favorite move: dress up an Ex.11 array-theory question in Ex.9's double-dipole language. Recognize the underlying formula regardless of which exercise number it's labeled under.</div>
+    </div>
+
+    <div class="twist-card"><div class="tcat">Category K &middot; Conceptual</div>
+      <div class="tq">"Why does the double-dipole formula use cos(kd/2&middot;cos&theta;) but the general N-element array factor uses a sine ratio sin(N&psi;/2)/sin(&psi;/2)? Aren't they inconsistent?"</div>
+      <div class="tans">No &mdash; they're the same formula. For N=2, sin(2&psi;/2)/sin(&psi;/2) = sin(&psi;)/sin(&psi;/2) = 2cos(&psi;/2) (double-angle identity), and normalizing by 1/N=1/2 gives cos(&psi;/2)=cos(kd/2&middot;cos&theta;+&alpha;/2). Setting &alpha;=0 recovers exactly the double-dipole array factor. The 2-element case is a special case of the general formula, not a separate one.</div>
+      <div class="thint">Good exam insight to state explicitly if asked to "derive the 2-element case from the general array factor."</div>
+    </div>
+
+  </div>
+</div></section>
+
+<footer>Field Theory &middot; Exercise 9 &middot; Double Dipole Antenna &middot; content derived strictly from Part 6/7 slides and the exam equation sheet</footer>
+
+<script>
+// twist counter
+document.getElementById('twistcount').textContent = document.querySelectorAll('.twist-card').length + ' variants';
+
+// twist toggles
+document.querySelectorAll('.twist-card').forEach(function(card){
+  card.addEventListener('click', function(){ card.classList.toggle('open'); });
+});
+
+// ===== POLAR PATTERN PLOTTER =====
+var canvas = document.getElementById('patternCanvas');
+var ctx = canvas.getContext('2d');
+function drawPattern(dLambda){
+  var W = canvas.width, H = canvas.height;
+  ctx.clearRect(0,0,W,H);
+  var cx=W/2, cy=H/2, R=Math.min(W,H)/2-50;
+  ctx.strokeStyle='rgba(255,255,255,0.08)';
+  ctx.fillStyle='#7a8099';
+  ctx.font='11px JetBrains Mono, monospace';
+  [0.25,0.5,0.75,1].forEach(function(f){
+    ctx.beginPath(); ctx.arc(cx,cy,R*f,0,2*Math.PI); ctx.stroke();
+  });
+  for(var a=0;a<360;a+=30){
+    var rad=a*Math.PI/180;
+    ctx.beginPath(); ctx.moveTo(cx,cy); ctx.lineTo(cx+R*Math.sin(rad), cy-R*Math.cos(rad)); ctx.stroke();
+  }
+  ctx.fillText('0° (dipole axis)', cx-45, cy-R-10);
+  ctx.fillText('90° (broadside)', cx+R+6, cy+4);
+  ctx.fillText('180°', cx-15, cy+R+20);
+
+  var k=2*Math.PI; // lambda=1 normalization
+  var pts=[];
+  var maxVal=0;
+  for(var deg=0; deg<=360; deg+=0.5){
+    var th=deg*Math.PI/180;
+    var val=Math.abs(Math.sin(th)*Math.cos(k*dLambda/2*Math.cos(th)));
+    pts.push(val);
+    if(val>maxVal) maxVal=val;
+  }
+  ctx.strokeStyle='#5b8df6';
+  ctx.lineWidth=2.3;
+  ctx.beginPath();
+  for(var i=0;i<pts.length;i++){
+    var deg=i*0.5, th=deg*Math.PI/180;
+    var rr=(pts[i]/(maxVal||1))*R;
+    var x=cx+rr*Math.sin(th), y=cy-rr*Math.cos(th);
+    if(i===0) ctx.moveTo(x,y); else ctx.lineTo(x,y);
+  }
+  ctx.closePath();
+  ctx.stroke();
+  ctx.fillStyle='rgba(91,141,246,0.12)';
+  ctx.fill();
+}
+
+function computeNulls(dLambda){
+  var afNulls=[];
+  for(var m=-8;m<=8;m++){
+    var c=(2*m+1)/(2*dLambda);
+    if(c>=-1 && c<=1){
+      var th=Math.acos(c)*180/Math.PI;
+      if(th>0.5 && th<179.5) afNulls.push(Math.round(th*10)/10);
+    }
+  }
+  afNulls = Array.from(new Set(afNulls)).sort(function(a,b){return a-b;});
+  var fullNulls = [0].concat(afNulls).concat([180]);
+  fullNulls = Array.from(new Set(fullNulls)).sort(function(a,b){return a-b;});
+  return {af:afNulls, full:fullNulls};
+}
+
+function updateGraph(){
+  var d = parseFloat(document.getElementById('g-d').value);
+  document.getElementById('g-d-val').textContent = d.toFixed(2);
+  drawPattern(d);
+  var n = computeNulls(d);
+  var grating = (d>=1) ? 'grating lobe threshold reached (d≥λ) — check if element pattern cancels it at 0°/180°' : 'no grating lobe (d<λ)';
+  document.getElementById('graph-result').textContent = 'd='+d.toFixed(2)+'λ — full nulls: '+n.full.map(function(x){return x.toFixed(1)+'°';}).join(', ')+'  |  '+grating;
+}
+document.getElementById('g-d').addEventListener('input', updateGraph);
+updateGraph();
+
+// ===== CALCULATOR =====
+function calcUpdate(){
+  var d = parseFloat(document.getElementById('c-d').value)||1;
+  var n = computeNulls(d);
+  document.getElementById('c-afnulls').textContent = n.af.length? n.af.map(function(x){return x.toFixed(1)+'°';}).join(', ') : 'none in visible range';
+  document.getElementById('c-fullnulls').textContent = n.full.map(function(x){return x.toFixed(1)+'°';}).join(', ');
+  var gratingTxt;
+  if(d<1){ gratingTxt='No (d<λ)'; }
+  else if(Math.abs(d-1)<0.001){ gratingTxt='Yes, at 0°/180° — but cancelled by dipole element null (sinθ=0 there)'; }
+  else { gratingTxt='Yes — check element pattern at the grating-lobe angle to see if it cancels'; }
+  document.getElementById('c-grating').textContent = gratingTxt;
+  document.getElementById('c-mainbeam').textContent = '90.0° (broadside, always — for equal-amplitude in-phase feeding)';
+}
+document.getElementById('c-d').addEventListener('input', calcUpdate);
+calcUpdate();
+</script>
+
+
+
+
+
+
+
+
+
+
+
+<!-- TWIST-MODAL:BEGIN (generated by tools/inject_twists.py — edit tools/twist_solutions/*.js and re-run) -->
+<style>
+.twm-btn{display:inline-flex;align-items:center;gap:6px;margin-top:10px;padding:6px 12px;border-radius:999px;border:1px solid #2f6f66;
+  background:#0f2421;color:#7fe3d3;font:600 12.5px/1.2 system-ui,-apple-system,"Segoe UI",sans-serif;cursor:pointer;letter-spacing:.01em}
+.twm-btn:hover{background:#143430;border-color:#4fd1c5;color:#c9fff6}
+.twm-ov{position:fixed;inset:0;z-index:2147483000;background:rgba(4,7,11,.74);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);
+  display:none;align-items:center;justify-content:center;padding:2.5vh 2vw}
+.twm-ov.open{display:flex}
+.twm-box{width:min(1020px,96vw);max-height:95vh;display:flex;flex-direction:column;background:#11161e;color:#e3e9f1;border:1px solid #2c3644;
+  border-radius:16px;box-shadow:0 30px 80px rgba(0,0,0,.55);overflow:hidden;font:15px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+.twm-head{display:flex;align-items:flex-start;gap:12px;padding:16px 20px 14px;border-bottom:1px solid #2c3644;background:#141b25}
+.twm-head .twm-meta{flex:1;min-width:0}
+.twm-tag{font:600 11px/1.2 ui-monospace,"Cascadia Code",Consolas,monospace;letter-spacing:.1em;text-transform:uppercase;color:#ffb347}
+.twm-q{margin:6px 0 0;font-size:17px;font-weight:650;line-height:1.35;color:#f3f6fa}
+.twm-x{flex:none;width:36px;height:36px;border-radius:10px;border:1px solid #2c3644;background:#1a2230;color:#c3cdd9;font-size:20px;cursor:pointer;line-height:1}
+.twm-x:hover{background:#243042;color:#fff}
+.twm-body{padding:18px 22px 24px;overflow-y:auto;overscroll-behavior:contain}
+.twm-body h4{margin:18px 0 6px;font-size:14.5px;color:#ffcf8a;display:flex;gap:9px;align-items:baseline}
+.twm-body h4 .twm-n{flex:none;width:22px;height:22px;border-radius:50%;background:#ffb347;color:#11161e;font:700 12px/22px ui-monospace,monospace;text-align:center}
+.twm-body p{margin:6px 0;color:#d2dae4}
+.twm-given{background:#151d29;border:1px solid #2c3a4f;border-radius:10px;padding:10px 14px;margin:0 0 6px;color:#cfd9e6}
+.twm-given b:first-child{color:#8fb4ff}
+.twm-eq{font:14px/1.75 ui-monospace,"Cascadia Code",Consolas,monospace;background:#0c1118;border:1px solid #263142;border-left:3px solid #7aa2f7;
+  border-radius:8px;padding:9px 13px;margin:7px 0;overflow-x:auto;color:#dfe8f3;white-space:normal}
+.twm-res{font:600 15px/1.7 ui-monospace,"Cascadia Code",Consolas,monospace;background:#0e1d1c;border:1px solid #23504a;border-left:4px solid #4fd1c5;
+  border-radius:10px;padding:11px 14px;margin:16px 0 8px;color:#bff5ec}
+.twm-res::before{content:"RESULT";display:block;font:700 10.5px/1 system-ui,sans-serif;letter-spacing:.14em;color:#4fd1c5;margin-bottom:6px}
+.twm-note{background:#16201a;border:1px solid #2a4030;border-left:3px solid #8bd17c;border-radius:8px;padding:10px 13px;margin:12px 0 0;color:#cfe8c9;font-size:14px}
+.twm-note::before{content:"WHY / EXAM TIP";display:block;font:700 10.5px/1 system-ui,sans-serif;letter-spacing:.14em;color:#8bd17c;margin-bottom:6px}
+.twm-warn{background:#231b0f;border:1px solid #4a3a1c;border-left:3px solid #f0b13a;border-radius:8px;padding:10px 13px;margin:10px 0;color:#f1dcb3;font-size:14px}
+.twm-fix{background:#2a1418;border:1px solid #5a2a33;border-left:3px solid #ff5c7c;border-radius:8px;padding:10px 13px;margin:0 0 12px;color:#ffd3db;font-size:14px}
+.twm-fix::before{content:"CORRECTION TO THE SHORT ANSWER";display:block;font:700 10.5px/1 system-ui,sans-serif;letter-spacing:.14em;color:#ff8da1;margin-bottom:6px}
+.twm-fq{background:#101b2e;border:1px solid #2f4a78;border-left:4px solid #7aa2f7;border-radius:10px;padding:12px 15px;margin:0 0 6px;color:#dbe6f7;font-size:15px;line-height:1.65}
+.twm-fq::before{content:"FULL QUESTION (WITH THE TWIST)";display:block;font:700 10.5px/1 system-ui,sans-serif;letter-spacing:.14em;color:#7aa2f7;margin-bottom:8px}
+.twm-fq ol,.twm-fq ul{margin:6px 0 0;padding-left:22px}
+.twm-solhead{display:flex;align-items:center;gap:10px;margin:18px 0 4px;font:700 11px/1 system-ui,sans-serif;letter-spacing:.16em;color:#ffb347}
+.twm-solhead::after{content:"";flex:1;height:1px;background:#2c3644}
+.twm-clone{margin-top:4px}
+.twm-clone *{max-height:none!important}
+.twm-foot{display:flex;align-items:center;gap:10px;padding:10px 16px;border-top:1px solid #2c3644;background:#141b25;font:13px system-ui,sans-serif;color:#8b97a7}
+.twm-foot button{border:1px solid #2c3644;background:#1a2230;color:#d4dce7;border-radius:9px;padding:7px 13px;cursor:pointer;font:600 13px system-ui,sans-serif}
+.twm-foot button:hover:not(:disabled){background:#243042}
+.twm-foot button:disabled{opacity:.35;cursor:default}
+.twm-foot .twm-sp{flex:1}
+@media (max-width:640px){.twm-ov{padding:0}.twm-box{width:100vw;max-height:100vh;height:100vh;border-radius:0}.twm-body{padding:14px 14px 20px}}
+@media print{.twm-ov,.twm-btn{display:none!important}}
+</style>
+<script>
+(function(){
+  var CFG = {"card": "#twists .twist-card", "title": ".tq", "tag": ".tcat"};
+  var SOL = [
+{ g:'Double dipole, in-phase, d = &lambda;/3. Pattern F(&theta;) = sin&theta;&middot;cos((kd/2)cos&theta;).',
+  s:['§Null condition of the array factor','=cos((kd/2)cos&theta;) = 0 &rArr; (kd/2)cos&theta; = (2m+1)&pi;/2 &rArr; cos&theta; = (2m+1)&lambda;/(2d)',
+     '§Insert d = &lambda;/3','=cos&theta; = (2m+1)&middot;&lambda;/(2&lambda;/3) = (2m+1)&middot;1.5',
+     '§Check every m','=m = 0: cos&theta; = 1.5 &gt; 1 &rArr; impossible; larger m are even bigger &rArr; no array-factor nulls',
+     '§Nulls from the element factor','=sin&theta; = 0 &rArr; &theta; = 0&deg;, 180&deg;'],
+  r:'Only nulls: &theta; = 0&deg; and 180&deg; (from the dipoles). The array factor has none.',
+  n:'General rule: AF nulls exist only if &lambda;/(2d) &le; 1, i.e. d &ge; &lambda;/2. At d = &lambda;/3 the AF is only reduced near end-fire: AF(0&deg;) = cos(&pi;/3) = 0.5.'},
+{ g:'In-phase pair, spacing d variable.',
+  s:['§First AF null needs m = 0 to be solvable','=cos&theta; = &lambda;/(2d) &le; 1 &rArr; d &ge; &lambda;/2',
+     '§At exactly d = &lambda;/2','=cos&theta; = 1 &rArr; &theta; = 0&deg; &mdash; coincides with the dipole null, not a new direction',
+     '§Just above &lambda;/2 (example d = 0.6&lambda;)','=cos&theta; = 1/1.2 = 0.833 &rArr; &theta; = 33.6&deg; and 146.4&deg; &mdash; a new pair of nulls'],
+  r:'New nulls (besides 0&deg;/180&deg;) appear for any d &gt; &lambda;/2; they start at end-fire and move towards broadside as d grows.',
+  n:'Each further pair appears when (2m+1)&lambda;/(2d) drops below 1: d &gt; 3&lambda;/2, 5&lambda;/2, &hellip;'},
+{ g:'d = 3&lambda;, in-phase.',
+  s:['§Null condition','=cos&theta; = (2m+1)&lambda;/(2d) = (2m+1)/6',
+     '§Allowed m (|cos&theta;| &le; 1)','=(2m+1) &le; 6 &rArr; m = 0, 1, 2 &rArr; cos&theta; = 1/6, 3/6, 5/6 (and the negative values)',
+     '§Angles','=&theta; = 80.4&deg;, 60.0&deg;, 33.6&deg; and their mirrors 99.6&deg;, 120.0&deg;, 146.4&deg;',
+     '§Add the dipole nulls','=&theta; = 0&deg; and 180&deg;',
+     '§Count','=6 (array) + 2 (dipole) = 8 nulls in 0&deg;&hellip;180&deg;'],
+  r:'8 nulls: 0&deg;, 33.6&deg;, 60&deg;, 80.4&deg;, 99.6&deg;, 120&deg;, 146.4&deg;, 180&deg;',
+  n:'Number of AF nulls in 0&hellip;180&deg; for in-phase pairs = 2&middot;(number of odd integers &le; 2d/&lambda;).'},
+{ g:'Equal amplitudes, opposite phase (180&deg;), elements at &plusmn;d/2.',
+  s:['§Sum of the two contributions','=E<sub>tot</sub> &prop; sin&theta;&middot;[e<sup>+j(kd/2)cos&theta;</sup> &minus; e<sup>&minus;j(kd/2)cos&theta;</sup>] = 2j&middot;sin&theta;&middot;sin((kd/2)cos&theta;)',
+     '§Normalized pattern','=F(&theta;) = sin&theta;&middot;|sin((kd/2)cos&theta;)|',
+     '§Broadside (&theta; = 90&deg;)','=cos90&deg; = 0 &rArr; sin(0) = 0 &rArr; NULL at broadside (opposite of the in-phase case)',
+     '§Where is the maximum for d = &lambda;/2?','=F = sin&theta;&middot;|sin((&pi;/2)cos&theta;)| &rArr; numerically maximum at &theta; &asymp; 51&deg; and 129&deg;, value 0.65 of the in-phase broadside peak',
+     '§Other nulls','=sin((kd/2)cos&theta;) = 0 &rArr; cos&theta; = m&lambda;/d; for d = &lambda;/2 only m = 0 (90&deg;) plus the dipole nulls 0&deg;, 180&deg;'],
+  r:'F(&theta;) = sin&theta;&middot;|sin((kd/2)cos&theta;)|: null at 90&deg;, two lobes tilted towards the array axis (at &asymp;51&deg;/129&deg; for d = &lambda;/2).',
+  n:'Equivalent to a progressive phase &alpha; = &pi;: the AF maximum moves to cos&theta;<sub>0</sub> = &minus;&alpha;/(kd) = &minus;1 (end-fire), but the dipole factor kills end-fire, so the lobes end up in between.'},
+{ g:'Equal amplitudes, progressive phase &alpha; = 90&deg; = &pi;/2, d = &lambda;/2.',
+  s:['§Phase parameter','=&psi; = kd&middot;cos&theta; + &alpha; = &pi;cos&theta; + &pi;/2',
+     '§Main beam of the array factor (&psi; = 0)','=cos&theta;<sub>0</sub> = &minus;&alpha;/(kd) = &minus;(&pi;/2)/&pi; = &minus;0.5 &rArr; &theta;<sub>0</sub> = 120&deg;',
+     '§Pattern','=F(&theta;) = sin&theta;&middot;|cos((&pi;/2)cos&theta; + &pi;/4)|',
+     '§With the element factor','The sin&theta; factor pulls the total maximum slightly back towards 90&deg;: numerically the maximum of F is at &theta; &asymp; 110&deg;.',
+     '§AF null','=&psi; = &plusmn;&pi; &rArr; &pi;cos&theta; = &pi;/2 &rArr; cos&theta; = 0.5 &rArr; &theta; = 60&deg; (the other solution is outside the visible region)'],
+  r:'Array-factor beam at 120&deg; (total-pattern maximum &asymp; 110&deg;); null at 60&deg;.',
+  n:'The beam turns towards the element that LAGS in phase. Sign rule: &alpha; = &minus;kd&middot;cos&theta;<sub>0</sub>.'},
+{ g:'Replace the dipoles by isotropic radiators (element factor 1).',
+  s:['§Pattern multiplication','=F = EF&middot;AF = 1&middot;cos((kd/2)cos&theta;)',
+     '§What disappears','The dipole nulls at 0&deg; and 180&deg; are gone; the pattern is rotationally symmetric about the array axis.',
+     '§d = &lambda; example','=AF(0&deg;) = cos(&pi;) = &minus;1 &rArr; |AF| = 1: full-strength grating lobes at 0&deg; and 180&deg;'],
+  r:'F = |cos((kd/2)cos&theta;)|: same AF nulls, no element nulls; at d = &lambda; the end-fire grating lobes are as strong as the main beam.',
+  n:'With dipoles along the array axis the element null "hides" these grating lobes &mdash; a classic exam gotcha.'},
+{ g:'Two x-oriented dipoles, observed in the x&ndash;y plane (angle &phi; from the x-axis).',
+  s:['§Element factor of an x-dipole','=EF = sin(angle to the x-axis) &rArr; in the x&ndash;y plane EF = |sin&phi;|',
+     '§Array factor (unchanged by the element type)','=AF = cos((kd/2)&middot;(r&#770;&middot;&acirc;)), &acirc; = unit vector of the array axis',
+     '=array along y: r&#770;&middot;y&#770; = sin&phi; &rArr; AF = cos((kd/2)sin&phi;) &nbsp;&nbsp; array along x: AF = cos((kd/2)cos&phi;)',
+     '§Total (array along y)','=F(&phi;) = |sin&phi;|&middot;|cos((kd/2)sin&phi;)|; for d = &lambda;/2: null at &phi; = 0&deg;, 180&deg; (dipole axis) and at &phi; = 90&deg;, 270&deg; (AF = cos(&pi;/2) = 0)'],
+  r:'F(&phi;) = |sin&phi;|&middot;|cos((kd/2)&middot;(r&#770;&middot;&acirc;))| &mdash; write EF from the dipole&rsquo;s own axis and AF from the array axis.',
+  n:'For d = &lambda;/2 along y and x-dipoles, the x&ndash;y plane pattern has four nulls (0&deg;, 90&deg;, 180&deg;, 270&deg;) with one lobe in each quadrant: the dipole null sits where the AF is maximum (&phi; = 0&deg;) and the AF null sits where the dipole is maximum (&phi; = 90&deg;).'},
+{ g:'Three equal, in-phase dipoles at &minus;d/2, 0, +d/2 (new spacing d&prime; = d/2).',
+  s:['§Uniform 3-element array factor','=AF = (1/3)&middot;sin(3&psi;&prime;/2)/sin(&psi;&prime;/2), &nbsp; &psi;&prime; = kd&prime;cos&theta; = k(d/2)cos&theta;',
+     '§Direct sum (check)','=1 + e<sup>j&psi;&prime;</sup> + e<sup>&minus;j&psi;&prime;</sup> = 1 + 2cos&psi;&prime; &rArr; AF = (1 + 2cos&psi;&prime;)/3',
+     '§Total pattern','=F = sin&theta;&middot;|1 + 2cos(k(d/2)cos&theta;)|/3',
+     '§Example d = &lambda;/2 (d&prime; = &lambda;/4)','=&psi;&prime; = (&pi;/2)cos&theta; &rArr; AF nulls need cos&psi;&prime; = &minus;1/2 &rArr; &psi;&prime; = 2&pi;/3 &gt; &pi;/2 &rArr; no AF null in the visible region'],
+  r:'F(&theta;) = sin&theta;&middot;|1 + 2cos((kd/2)cos&theta;)|/3 &nbsp;(= the N = 3 uniform AF with spacing d/2)',
+  n:'Adding elements in between does not lengthen the array, so the beam barely narrows; it mainly reduces side/grating lobes.'},
+{ g:'In-phase pair, d = &lambda;/2: F(&theta;) = sin&theta;&middot;cos((&pi;/2)cos&theta;).',
+  s:['§Directivity definition','=D<sub>0</sub> = 4&pi;/&Omega;<sub>A</sub>, &nbsp; &Omega;<sub>A</sub> = 2&pi;&int;<sub>0</sub><sup>&pi;</sup> |F(&theta;)|&sup2; sin&theta; d&theta;',
+     '§Insert the pattern','=&Omega;<sub>A</sub> = 2&pi;&int;<sub>0</sub><sup>&pi;</sup> sin&sup3;&theta;&middot;cos&sup2;((&pi;/2)cos&theta;) d&theta;',
+     '§Substitute u = cos&theta; (du = &minus;sin&theta;d&theta;)','=&Omega;<sub>A</sub> = 2&pi;&int;<sub>&minus;1</sub><sup>1</sup> (1 &minus; u&sup2;)cos&sup2;(&pi;u/2) du = 2&pi;&middot;0.8693 = 5.462 sr (numerical)',
+     '§Directivity','=D<sub>0</sub> = 4&pi;/5.462 = 2.30 &nbsp;&rArr;&nbsp; 3.62 dBi',
+     '§Compare','=single ideal dipole: 1.5 (1.76 dBi) &rArr; gain of the pair: +1.86 dB'],
+  r:'D<sub>0</sub> = 2.30 (3.62 dBi)',
+  n:'Two elements do not double the directivity here because the aperture is only &lambda;/2. The large-array rule D &asymp; 2Nd/&lambda; (= 2) is not valid for N = 2.'},
+{ g:'F(&theta;) = sin&theta;&middot;cos((&pi;/2)cos&theta;), d = &lambda;/2.',
+  s:['§Half-power condition','=F&sup2;(&theta;) = 0.5 &rArr; sin&theta;&middot;cos((&pi;/2)cos&theta;) = 0.707',
+     '§Solve numerically (start near 90&deg;)','=&theta; = 115.3&deg;: sin(115.3&deg;) = 0.904, cos((&pi;/2)&middot;(&minus;0.427)) = cos(&minus;0.671) = 0.783, product = 0.708 &check;',
+     '§Beamwidth','=HPBW = 2&middot;(115.3&deg; &minus; 90&deg;) = 50.7&deg;',
+     '§Compare','=single dipole: sin&sup2;&theta; = 0.5 at 45&deg;/135&deg; &rArr; HPBW = 90&deg;'],
+  r:'HPBW &asymp; 51&deg; (single dipole: 90&deg;)',
+  n:'The array factor alone (cos((&pi;/2)cos&theta;)) has HPBW 60&deg;; multiplying by sin&theta; narrows it further to 51&deg;.'},
+{ g:'First null read from a polar plot: &theta; = 48.6&deg; (in-phase pair).',
+  s:['§First AF null (m = 0)','=cos&theta; = &lambda;/(2d)',
+     '§Insert the angle','=cos48.6&deg; = 0.6613',
+     '§Solve for d','=d = &lambda;/(2&middot;0.6613) = 0.756&lambda;',
+     '§Check: no second null','=m = 1: cos&theta; = 3&lambda;/(2d) = 1.98 &gt; 1 &rArr; only one pair (48.6&deg;, 131.4&deg;) &check;'],
+  r:'d &asymp; 0.756&lambda;',
+  n:'If the frequency is given, convert: e.g. at 3 GHz (&lambda; = 10 cm) d = 7.6 cm.'},
+{ g:'Measured: extra nulls at &plusmn;60&deg; and &plusmn;120&deg; besides the dipole nulls.',
+  s:['§Null condition','=cos&theta; = (2m+1)&lambda;/(2d)',
+     '§Use the first null 60&deg;','=cos60&deg; = 0.5 = &lambda;/(2d) &rArr; d = &lambda;',
+     '§Check the second (m = 1)','=3&lambda;/(2&lambda;) = 1.5 &gt; 1 &rArr; no further nulls &check; (120&deg; is the mirror of 60&deg;)'],
+  r:'d = &lambda;',
+  n:'At d = &lambda; the AF has full grating lobes at 0&deg;/180&deg;, but they coincide with the dipole nulls, so they do not appear in the total pattern.'},
+{ g:'d = &lambda;/2, f = 2.4 GHz; aperture D = largest dimension of the array.',
+  s:['§Wavelength','=&lambda; = c/f = 3&middot;10<sup>8</sup>/2.4&middot;10<sup>9</sup> = 0.125 m',
+     '§Physical spacing','=d = &lambda;/2 = 0.0625 m &rArr; take D &asymp; d = 0.0625 m',
+     '§Fraunhofer distance','=r = 2D&sup2;/&lambda; = 2&middot;0.0625&sup2;/0.125 = 0.0625 m',
+     '§But also r &raquo; &lambda; (and r &raquo; D)','=practical far field: r &ge; max(2D&sup2;/&lambda;, a few &lambda;) &asymp; 0.5&hellip;1 m'],
+  r:'2D&sup2;/&lambda; = 6.25 cm, but for an electrically small array the binding condition is r &raquo; &lambda; (&gt; about 1 m).',
+  n:'2D&sup2;/&lambda; only controls the phase error across a LARGE aperture. For small antennas the reactive near field (r &lt; &lambda;/2&pi;) decides.'},
+{ g:'P<sub>t</sub> = 20 dBm, G<sub>t</sub> from D<sub>0</sub> (lossless), G<sub>r</sub> = 0 dBi, R = 1 km, f = 2.4 GHz.',
+  s:['§Transmit gain','=G<sub>t</sub> = D<sub>0</sub> = 2.30 &rArr; 10log(2.30) = 3.62 dBi',
+     '§Free-space loss','=&lambda; = 0.125 m &nbsp; L<sub>fs</sub> = 20log(4&pi;R/&lambda;) = 20log(4&pi;&middot;1000/0.125) = 20log(100531) = 100.05 dB',
+     '§Friis in dB','=P<sub>r</sub> = P<sub>t</sub> + G<sub>t</sub> + G<sub>r</sub> &minus; L<sub>fs</sub> = 20 + 3.62 + 0 &minus; 100.05 = &minus;76.4 dBm',
+     '§In linear units','=10<sup>&minus;7.64</sup> mW = 2.3&middot;10<sup>&minus;8</sup> mW = 23 pW'],
+  r:'P<sub>r</sub> &asymp; &minus;76.4 dBm (&minus;75.3 dBm with the card&rsquo;s estimate D<sub>0</sub> = 3)',
+  n:'Each dB of antenna gain is a dB of received power &mdash; that is why an accurate D<sub>0</sub> matters in a link budget.'},
+{ g:'Element 1 current 2I, element 2 current I, same phase.',
+  s:['§Array factor','=AF = (2e<sup>j&psi;/2</sup> + e<sup>&minus;j&psi;/2</sup>)/3, &psi; = kd&middot;cos&theta;',
+     '§Magnitude squared','=|AF|&sup2; = (4 + 1 + 4cos&psi;)/9 = (5 + 4cos&psi;)/9',
+     '§Maximum','=&psi; = 0 &rArr; |AF| = 1 (broadside, unchanged)',
+     '§Former nulls (&psi; = &plusmn;&pi;)','=|AF|&sup2; = 1/9 &rArr; |AF| = 1/3 &rArr; &minus;9.5 dB instead of zero',
+     '§Symmetry','=|AF|&sup2; depends on cos&psi; only &rArr; pattern stays symmetric about broadside, no squint'],
+  r:'Main beam unchanged; the nulls fill up to |AF| = 1/3 (&minus;9.5 dB); the beam gets slightly wider.',
+  n:'Perfect nulls need equal amplitudes. Unequal amplitudes are an amplitude taper: lower side-lobe structure, wider beam.'},
+{ g:'Two dipoles: compare spacing ALONG their own axis (collinear) with spacing PERPENDICULAR to it (side by side).',
+  s:['§General rule','=AF = cos((kd/2)&middot;(r&#770;&middot;&acirc;)), &acirc; = direction of the separation; EF = sin(angle to the dipole axis)',
+     '§Collinear (dipoles along z, separated along z)','=r&#770;&middot;z&#770; = cos&theta; &rArr; F = sin&theta;&middot;cos((kd/2)cos&theta;) &mdash; maxima at broadside, both factors share the end-fire nulls',
+     '§Side by side (along z, separated along y), plane y&ndash;z','=r&#770;&middot;y&#770; = sin&theta; &rArr; F = sin&theta;&middot;cos((kd/2)sin&theta;); d = &lambda;/2: AF = 0 at &theta; = 90&deg; &rArr; null in the y-direction',
+     '§Side by side, plane x&ndash;z','=r&#770;&middot;y&#770; = 0 &rArr; AF = 1 &rArr; F = sin&theta; (like a single dipole)'],
+  r:'Collinear: sin&theta;&middot;cos((kd/2)cos&theta;). Side by side: sin&theta;&middot;cos((kd/2)sin&theta;) in the y&ndash;z plane and sin&theta; in the x&ndash;z plane.',
+  n:'Never reuse a formula blindly: the path difference is always d&middot;(r&#770;&middot;&acirc;), with &acirc; the separation direction.'},
+{ g:'Design: AF null exactly at &theta; = 45&deg;, in-phase pair.',
+  s:['§Use the first null (m = 0)','=cos&theta; = &lambda;/(2d) &rArr; d = &lambda;/(2cos&theta;)',
+     '§Insert','=d = &lambda;/(2&middot;0.7071) = 0.707&lambda;',
+     '§Check for other nulls','=m = 1: 3&lambda;/(2&middot;0.707&lambda;) = 2.12 &gt; 1 &rArr; only the pair 45&deg;/135&deg;'],
+  r:'d = &lambda;/&radic;2 &asymp; 0.707&lambda;',
+  n:'Alternatively m = 1 with d = 3&lambda;/(2&middot;0.707) = 2.12&lambda; also puts a null at 45&deg;, but adds more nulls and lobes; the smallest d is the design answer.'},
+{ g:'Want exactly one pair of AF nulls in 0&deg;&hellip;180&deg;.',
+  s:['§m = 0 must exist','=&lambda;/(2d) &le; 1 &rArr; d &ge; &lambda;/2',
+     '§m = 1 must NOT exist','=3&lambda;/(2d) &gt; 1 &rArr; d &lt; 3&lambda;/2',
+     '§Combine','=&lambda;/2 &le; d &lt; 3&lambda;/2 (at d = &lambda;/2 the pair sits exactly at 0&deg;/180&deg; on top of the dipole nulls, so take d &gt; &lambda;/2 for distinct nulls)'],
+  r:'&lambda;/2 &lt; d &lt; 3&lambda;/2',
+  n:'Example: d = &lambda; gives the pair at 60&deg;/120&deg;.'},
+{ g:'Is F(&theta;) = sin&theta;&middot;cos((kd/2)cos&theta; + &alpha;/2) symmetric about 90&deg;?',
+  s:['§Replace &theta; by 180&deg; &minus; &theta;','=sin(180&deg; &minus; &theta;) = sin&theta; &nbsp;&nbsp; cos(180&deg; &minus; &theta;) = &minus;cos&theta;',
+     '§&alpha; = 0','=|cos(&minus;(kd/2)cos&theta;)| = |cos((kd/2)cos&theta;)| &rArr; symmetric &check;',
+     '§&alpha; = &pi;','=|cos(&minus;x + &pi;/2)| = |sin x| = |cos(x + &pi;/2)| up to sign &rArr; symmetric &check;',
+     '§&alpha; = &pi;/2 (counter-example)','=&theta; = 60&deg;: |cos(&pi;/4 + &pi;/4)| = 0; &theta; = 120&deg;: |cos(&minus;&pi;/4 + &pi;/4)| = 1 &rArr; NOT symmetric'],
+  r:'True for &alpha; = 0 or &pi; (equal amplitudes); false for any other progressive phase.',
+  n:'Any &alpha; &ne; 0, &pi; steers the beam to one side.'},
+{ g:'Extend the pair to N equal, equally spaced, in-phase dipoles.',
+  s:['§General uniform AF (sheet)','=AF = (1/N)&middot;sin(N&psi;/2)/sin(&psi;/2), &psi; = kd&middot;cos&theta; + &alpha;',
+     '§Nulls','=N&psi;/2 = n&pi; (n &ne; 0, N, 2N, &hellip;) &rArr; &theta;<sub>n</sub> = arccos(&minus;&alpha;/(kd) &plusmn; n&lambda;/(Nd))',
+     '§In-phase (&alpha; = 0)','=cos&theta;<sub>n</sub> = &plusmn;n&lambda;/(Nd)',
+     '§Total pattern','=F = sin&theta;&middot;|AF| (dipole nulls 0&deg;, 180&deg; stay)'],
+  r:'Nulls: cos&theta;<sub>n</sub> = &plusmn;n&lambda;/(Nd), n = 1, 2, &hellip; (skip multiples of N).',
+  n:'Check with N = 2: cos&theta; = &plusmn;n&lambda;/(2d) with odd n only (even n are multiples of N) &rArr; (2m+1)&lambda;/(2d) &check;.'},
+{ g:'Show that the N-element formula contains the double-dipole cosine.',
+  s:['§N = 2 in the general AF','=AF = (1/2)&middot;sin(&psi;)/sin(&psi;/2)',
+     '§Double-angle identity sin&psi; = 2sin(&psi;/2)cos(&psi;/2)','=AF = (1/2)&middot;2sin(&psi;/2)cos(&psi;/2)/sin(&psi;/2) = cos(&psi;/2)',
+     '§Insert &psi;','=AF = cos((kd/2)cos&theta; + &alpha;/2) &rArr; &alpha; = 0: cos((kd/2)cos&theta;) &check;'],
+  r:'Identical: the 2-element cosine is the N = 2 case of sin(N&psi;/2)/(N sin(&psi;/2)).',
+  n:'Same trick for N = 3: sin(3x)/sin(x) = 3 &minus; 4sin&sup2;x = 1 + 2cos(2x).'}
+];
+  var QST = [
+"Two identical ideal dipoles are fed with equal amplitude and in phase; the double-dipole pattern is F(&theta;) = sin&theta;&middot;cos((kd/2)cos&theta;). The element spacing is now <b>d = &lambda;/3</b>. Find all nulls of the radiation pattern between 0&deg; and 180&deg;.",
+"Two identical, in-phase dipoles with pattern F(&theta;) = sin&theta;&middot;cos((kd/2)cos&theta;) are given. At what minimum spacing d does an additional null (besides 0&deg; and 180&deg;) first appear?",
+"Two identical, in-phase dipoles with pattern F(&theta;) = sin&theta;&middot;cos((kd/2)cos&theta;) are spaced <b>d = 3&lambda;</b> apart. How many nulls does the total pattern have between 0&deg; and 180&deg;, and where are they?",
+"The two identical dipoles of the double-dipole antenna (spacing d, elements at &plusmn;d/2) are now fed with equal amplitude but <b>180&deg; out of phase</b>. Derive the new radiation pattern and describe it for d = &lambda;/2.",
+"The two identical dipoles of the double-dipole antenna (d = &lambda;/2) are fed with equal amplitude but with a <b>90&deg; phase difference</b> (progressive phase &alpha; = &pi;/2). Where is the main beam now, and where is the null?",
+"In the double-dipole antenna the two dipoles are replaced with <b>isotropic radiators</b> (equal amplitude, in phase, spacing d). Which pattern results and what changes compared with dipole elements (consider d = &lambda;)?",
+"The double-dipole antenna now consists of two <b>x-oriented</b> dipoles, and the pattern is observed in the <b>x&ndash;y plane</b>. Set up the radiation pattern (element factor and array factor) for spacing d.",
+"A <b>third</b> identical, in-phase dipole is added at the centre of the double-dipole antenna, so the elements are at &minus;d/2, 0, +d/2 with equal excitation. Find the new array factor and the total pattern, and discuss d = &lambda;/2.",
+"Calculate the directivity D<sub>0</sub> of the double-dipole antenna (two in-phase ideal dipoles, d = &lambda;/2, F(&theta;) = sin&theta;&middot;cos((&pi;/2)cos&theta;)) and compare it with a single ideal dipole.",
+"Determine the HPBW of the main lobe of the double-dipole antenna (two in-phase ideal dipoles, d = &lambda;/2, broadside) and compare it with a single dipole.",
+"A measured polar plot of an in-phase double-dipole antenna shows its first null (besides 0&deg;) at <b>&theta; = 48.6&deg;</b>. Determine the element spacing d.",
+"The measured pattern of an in-phase double-dipole antenna shows additional nulls at <b>&plusmn;60&deg;</b> and <b>&plusmn;120&deg;</b> besides the dipole nulls. Which element spacing produced this pattern?",
+"The double-dipole antenna has d = &lambda;/2 and operates at <b>f = 2.4 GHz</b>. At what physical distance does the far field begin (treat the extent of the array as the aperture D)?",
+"The double-dipole antenna (d = &lambda;/2, lossless) is used as transmit antenna with P<sub>t</sub> = 20 dBm at f = 2.4 GHz. The receiver at R = 1 km has G<sub>r</sub> = 0 dBi. Calculate the received power P<sub>r</sub> (use the directivity of the double dipole as gain).",
+"In the double-dipole antenna one dipole is fed with <b>twice the current amplitude</b> of the other (same phase). How does the radiation pattern change?",
+"The two dipoles are now separated <b>along their own axis</b> (collinear) instead of side by side. How does the radiation pattern change? Compare both arrangements.",
+"Design the spacing d of an in-phase double-dipole antenna so that a null appears exactly at <b>&theta; = 45&deg;</b>.",
+"Design the spacing d of an in-phase double-dipole antenna so that the array factor has <b>exactly one pair</b> of nulls (two nulls besides the dipole nulls) between 0&deg; and 180&deg;.",
+"True or false: the radiation pattern of the double-dipole antenna is always symmetric about &theta; = 90&deg;. Justify for in-phase, opposite-phase and quadrature feeding.",
+"N &minus; 2 further identical, equally spaced and equally fed dipoles are added to the double-dipole antenna to form an N-element uniform linear array. Which formula now gives the null directions?",
+"Show that the double-dipole array factor cos((kd/2)cos&theta;) and the general N-element array factor sin(N&psi;/2)/(N sin(&psi;/2)) are consistent."
+];
+  function ready(fn){ if(document.readyState!=='loading') setTimeout(fn,0); else document.addEventListener('DOMContentLoaded',function(){setTimeout(fn,0);}); }
+  function txt(el){ return el ? el.textContent.replace(/\s+/g,' ').trim() : ''; }
+
+  function render(sol){
+    if(!sol) return '';
+    var h='', n=0;
+    if(sol.fix) h+='<div class="twm-fix">'+sol.fix+'</div>';
+    if(sol.g) h+='<div class="twm-given"><b>Given:</b> '+sol.g+'</div>';
+    (sol.s||[]).forEach(function(line){
+      var c=line.charAt(0), rest=line.slice(1);
+      if(c==='§'){ n++; h+='<h4><span class="twm-n">'+n+'</span><span>'+rest+'</span></h4>'; }
+      else if(c==='='){ h+='<div class="twm-eq">'+rest+'</div>'; }
+      else if(c==='!'){ h+='<div class="twm-warn">'+rest+'</div>'; }
+      else { h+='<p>'+line+'</p>'; }
+    });
+    if(sol.r) h+='<div class="twm-res">'+sol.r+'</div>';
+    if(sol.n) h+='<div class="twm-note">'+sol.n+'</div>';
+    return h;
+  }
+
+  ready(function(){
+    var items=[];
+    if(CFG.mode==='pairs'){
+      // heading + answer block pairs inside a section (e.g. "Q1." h3 followed by a .note)
+      var start=document.querySelector(CFG.start);
+      for(var el=start?start.nextElementSibling:null; el && !el.matches(CFG.stop); el=el.nextElementSibling){
+        if(el.matches(CFG.q)){
+          var ans=el.nextElementSibling;
+          while(ans && !ans.matches(CFG.a) && !ans.matches(CFG.q) && !ans.matches(CFG.stop)) ans=ans.nextElementSibling;
+          if(ans && ans.matches(CFG.a)) items.push({card:ans, q:txt(el), clone:ans, tag:CFG.tagText||''});
+        }
+      }
+    } else {
+      document.querySelectorAll(CFG.card).forEach(function(c){
+        items.push({card:c, q:txt(c.querySelector(CFG.title)), tag:CFG.tag?txt(c.querySelector(CFG.tag)):'', clone:CFG.clone?c.querySelector(CFG.clone):null});
+      });
+    }
+    if(!items.length) return;
+
+    var ov=document.createElement('div'); ov.className='twm-ov'; ov.setAttribute('role','dialog'); ov.setAttribute('aria-modal','true');
+    ov.innerHTML='<div class="twm-box"><div class="twm-head"><div class="twm-meta"><div class="twm-tag"></div><div class="twm-q"></div></div>'+
+      '<button class="twm-x" type="button" aria-label="Close">&times;</button></div><div class="twm-body"></div>'+
+      '<div class="twm-foot"><button type="button" data-d="-1">&larr; Previous twist</button><span class="twm-pos"></span><span class="twm-sp"></span>'+
+      '<span>Esc to close</span><button type="button" data-d="1">Next twist &rarr;</button></div></div>';
+    document.body.appendChild(ov);
+    var cur=-1, tagEl=ov.querySelector('.twm-tag'), qEl=ov.querySelector('.twm-q'), body=ov.querySelector('.twm-body'), pos=ov.querySelector('.twm-pos');
+    var prevB=ov.querySelector('[data-d="-1"]'), nextB=ov.querySelector('[data-d="1"]'), lastFocus=null;
+
+    function show(i){
+      cur=i; var it=items[i], sol=SOL[i]||null;
+      tagEl.textContent=(CFG.label||'Twist')+' '+(i+1)+(it.tag?' · '+it.tag:'');
+      qEl.textContent=it.q;
+      var h='';
+      var fq=(QST[i]||'');
+      if(fq) h+='<div class="twm-fq">'+fq+'</div><div class="twm-solhead">SOLUTION</div>';
+      if(sol && sol.fix) h+='<div class="twm-fix">'+sol.fix+'</div>';
+      if(it.clone){
+        var cl=it.clone.cloneNode(true); cl.removeAttribute('id'); cl.style.display='block'; cl.classList.add('open');
+        cl.querySelectorAll('.twm-btn').forEach(function(b){b.remove();});
+        cl.querySelectorAll('[style*="display:none"],[style*="display: none"]').forEach(function(e){e.style.display='';});
+        h+='<div class="twm-clone">'+cl.outerHTML+'</div>';
+        if(sol){ var extra=Object.assign({},sol); delete extra.fix; h+=render(extra); }
+      } else {
+        h+= sol ? render(Object.assign({},sol,{fix:null})) : '<p>No extended solution yet.</p>';
+      }
+      body.innerHTML=h; body.scrollTop=0;
+      pos.textContent=(i+1)+' / '+items.length;
+      prevB.disabled=i===0; nextB.disabled=i===items.length-1;
+    }
+    function open(i){ lastFocus=document.activeElement; show(i); ov.classList.add('open'); document.documentElement.style.overflow='hidden'; ov.querySelector('.twm-x').focus(); }
+    function close(){ ov.classList.remove('open'); document.documentElement.style.overflow=''; if(lastFocus&&lastFocus.focus) lastFocus.focus(); }
+
+    items.forEach(function(it,i){
+      var b=document.createElement('button'); b.type='button'; b.className='twm-btn'; b.innerHTML='Full solution &#10530;';
+      b.addEventListener('click',function(e){ e.stopPropagation(); e.preventDefault(); open(i); });
+      if(CFG.mode==='pairs') it.card.appendChild(b);
+      else (CFG.btnIn ? (it.card.querySelector(CFG.btnIn)||it.card) : it.card).appendChild(b);
+    });
+    ov.addEventListener('click',function(e){ if(e.target===ov) close(); });
+    ov.querySelector('.twm-x').addEventListener('click',close);
+    prevB.addEventListener('click',function(){ if(cur>0) show(cur-1); });
+    nextB.addEventListener('click',function(){ if(cur<items.length-1) show(cur+1); });
+    document.addEventListener('keydown',function(e){
+      if(!ov.classList.contains('open')) return;
+      if(e.key==='Escape'){ e.preventDefault(); e.stopPropagation(); close(); }
+      else if(e.key==='ArrowRight' && cur<items.length-1){ e.stopPropagation(); show(cur+1); }
+      else if(e.key==='ArrowLeft' && cur>0){ e.stopPropagation(); show(cur-1); }
+      else e.stopPropagation();
+    },true);
+  });
+})();
+</script>
+<!-- TWIST-MODAL:END -->
+
+</body>
+</html>

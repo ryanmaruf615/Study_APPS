@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Field Theory &mdash; Exercise 2 Interactive</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,800&family=Spline+Sans+Mono:wght@400;500;600&family=Spline+Sans:wght@400;500;600;700&display=swap');
+
+  :root{
+    --bg:#0d1117; --panel:#161b22; --panel-2:#1c2330;
+    --ink:#e8edf4; --muted:#8b97a7; --line:#2a3240;
+    --inc:#ffb347; --ref:#ff5c7c; --tra:#4fd1c5; --eq:#7aa2f7;
+    --accent:#ffb347;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;background:
+      radial-gradient(1200px 600px at 80% -10%, #1a2433 0%, transparent 60%), var(--bg);
+    color:var(--ink);
+    font-family:'Spline Sans',system-ui,sans-serif;line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:1180px;margin:0 auto;padding:34px 22px 80px}
+
+  /* vector notation: letter with an overline arrow, no combining chars */
+  .vec{position:relative;display:inline-block;padding-top:1px}
+  .vec::after{content:"";position:absolute;left:-1px;right:-1px;top:-2px;height:1.5px;
+    background:currentColor;border-radius:2px}
+  .vec.arr::before{content:"";position:absolute;right:-3px;top:-4px;width:5px;height:5px;
+    border-top:1.5px solid currentColor;border-right:1.5px solid currentColor;transform:rotate(45deg)}
+
+  header.hero{border-bottom:1px solid var(--line);padding-bottom:24px;margin-bottom:8px}
+  .kicker{font-family:'Spline Sans Mono',monospace;font-size:12px;letter-spacing:.22em;
+    text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+  h1{font-family:'Fraunces',serif;font-weight:800;font-size:clamp(30px,5vw,52px);
+    line-height:1.02;margin:0 0 12px;letter-spacing:-.01em}
+  h1 em{font-style:italic;color:var(--inc)}
+  .lede{color:var(--muted);max-width:760px;font-size:16.5px;margin:0}
+
+  .fieldeq{margin:22px 0 0;background:var(--panel);border:1px solid var(--line);
+    border-radius:14px;padding:18px 22px;display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+  .fieldeq .big{font-family:'Spline Sans Mono',monospace;font-size:21px;color:var(--ink)}
+  .fieldeq .big .x{color:var(--inc)} .fieldeq .big .y{color:var(--tra)}
+  .fieldeq .tag{font-size:13px;color:var(--muted)}
+
+  nav.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:30px 0 22px}
+  nav.tabs button{font-family:'Spline Sans Mono',monospace;font-size:13px;
+    background:var(--panel);color:var(--muted);border:1px solid var(--line);
+    padding:10px 16px;border-radius:10px;cursor:pointer;transition:.18s;letter-spacing:.02em}
+  nav.tabs button:hover{color:var(--ink);border-color:#3a4658}
+  nav.tabs button.active{background:linear-gradient(180deg,#243042,#1a2230);color:var(--ink);
+    border-color:var(--accent);box-shadow:0 0 0 1px var(--accent) inset, 0 6px 18px -10px var(--accent)}
+
+  .panel{display:none;animation:fade .35s ease}
+  .panel.show{display:block}
+  @keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+  .grid{display:grid;grid-template-columns:1.15fr .85fr;gap:22px;align-items:start}
+  @media(max-width:880px){.grid{grid-template-columns:1fr}}
+
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px 22px}
+  .card h2{font-family:'Fraunces',serif;font-weight:600;font-size:22px;margin:0 0 4px}
+  .card h3{font-size:15px;margin:18px 0 8px;color:var(--accent);
+    font-family:'Spline Sans Mono',monospace;letter-spacing:.03em;text-transform:uppercase;font-weight:500}
+  .card p{color:#cdd6e2;font-size:15px;margin:8px 0}
+  .muted{color:var(--muted)}
+
+  svg{display:block;width:100%;height:auto;border-radius:12px;background:#0a0e14;border:1px solid var(--line)}
+
+  .controls{display:flex;flex-direction:column;gap:14px;margin-top:6px}
+  .ctrl label{display:flex;justify-content:space-between;font-size:13.5px;
+    font-family:'Spline Sans Mono',monospace;color:var(--muted);margin-bottom:6px}
+  .ctrl label b{color:var(--ink);font-weight:600}
+  input[type=range]{width:100%;-webkit-appearance:none;height:5px;border-radius:5px;background:var(--line);outline:none}
+  input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;
+    background:var(--accent);cursor:pointer;border:3px solid #0d1117;box-shadow:0 0 0 1px var(--accent)}
+  input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:var(--accent);
+    cursor:pointer;border:3px solid #0d1117}
+
+  .readout{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+  .stat{background:var(--panel-2);border:1px solid var(--line);border-radius:10px;padding:11px 13px}
+  .stat .k{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-family:'Spline Sans Mono',monospace}
+  .stat .v{font-size:19px;font-family:'Spline Sans Mono',monospace;margin-top:3px;font-weight:600}
+
+  .eqline{font-family:'Spline Sans Mono',monospace;background:#10151d;border:1px solid var(--line);
+    border-left:3px solid var(--eq);border-radius:8px;padding:11px 14px;margin:10px 0;font-size:14.5px;
+    color:#dbe5f0;overflow-x:auto}
+  .eqline .c{color:var(--muted)}
+  .steps{counter-reset:s}
+  .step{counter-increment:s;position:relative;padding-left:34px;margin:16px 0}
+  .step::before{content:counter(s);position:absolute;left:0;top:1px;width:24px;height:24px;border-radius:50%;
+    background:var(--accent);color:#0d1117;font-weight:700;font-size:13px;display:grid;place-items:center;
+    font-family:'Spline Sans Mono',monospace}
+  .step h4{margin:0 0 4px;font-size:15px}
+
+  .legend{display:flex;gap:16px;flex-wrap:wrap;margin:12px 0 4px;font-size:13px;font-family:'Spline Sans Mono',monospace}
+  .legend span{display:flex;align-items:center;gap:7px;color:var(--muted)}
+  .dot{width:11px;height:11px;border-radius:3px;display:inline-block}
+
+  .twists{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;margin-top:6px}
+  .twist{background:linear-gradient(180deg,var(--panel),#13181f);border:1px solid var(--line);
+    border-radius:14px;padding:18px 19px;transition:.2s;position:relative;overflow:hidden}
+  .twist:hover{border-color:#3a4658;transform:translateY(-2px)}
+  .twist .num{font-family:'Spline Sans Mono',monospace;font-size:12px;color:var(--accent);letter-spacing:.1em}
+  .twist h4{font-family:'Fraunces',serif;font-size:18.5px;margin:6px 0 8px;font-weight:600;line-height:1.2}
+  .twist p{font-size:13.8px;color:#bcc7d4;margin:7px 0}
+  .twist .eq{font-family:'Spline Sans Mono',monospace;font-size:12.8px;color:var(--eq);background:#10151d;
+    border-radius:7px;padding:8px 10px;margin-top:10px;border:1px solid var(--line);overflow-x:auto;white-space:nowrap}
+  .twist .from{font-size:11.5px;color:var(--muted);margin-top:9px;font-family:'Spline Sans Mono',monospace}
+  .difficulty{position:absolute;top:14px;right:14px;display:flex;gap:3px}
+  .difficulty i{width:6px;height:6px;border-radius:50%;background:var(--line)}
+  .difficulty i.f{background:var(--accent)}
+
+  footer{margin-top:46px;padding-top:20px;border-top:1px solid var(--line);color:var(--muted);
+    font-size:13px;font-family:'Spline Sans Mono',monospace}
+  .note{background:#16201a;border:1px solid #2a4030;border-left:3px solid #4fd1c5;border-radius:8px;
+    padding:11px 14px;font-size:13.5px;color:#bfe3da;margin:14px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <p class="kicker">Field Theory &middot; Exercise 2 &middot; Plane wave at an interface</p>
+    <h1>A circularly polarized wave <em>hits a wall</em></h1>
+    <p class="lede">An interactive walkthrough of Exercise 2 &mdash; the real field, the magnetic field &amp; wave impedance, and the reflection / transmission coefficients. Every formula used comes straight from your <b>Winter 25/26 exam equation sheet</b>. Drag the sliders, watch the physics.</p>
+
+    <div class="fieldeq">
+      <span class="big">E&#770;<sub>i</sub> = E<sub>0</sub> (<span class="x vec arr">x</span> + j<span class="y vec arr">y</span>) e<sup>&#8202;j(&omega;t &minus; k<sub>z</sub>z)</sup></span>
+      <span class="tag">incident field &middot; the &ldquo;<b style="color:var(--inc)">j</b>&rdquo; between x and y is a 90&deg; phase shift &rarr; <b>circular polarization</b></span>
+    </div>
+  </header>
+
+  <nav class="tabs">
+    <button data-tab="a" class="active">a &middot; Real field</button>
+    <button data-tab="b">b &middot; H-field &amp; impedance</button>
+    <button data-tab="c">c &middot; r &amp; t coefficients</button>
+    <button data-tab="twist">&#8635; How the prof can twist it</button>
+  </nav>
+
+  <!-- ============ PART A ============ -->
+  <section class="panel show" id="tab-a">
+    <div class="grid">
+      <div class="card">
+        <h2>Part (a) &mdash; the real-valued field</h2>
+        <p>The trick is to treat the imaginary unit <b style="color:var(--inc)">j</b> as a phase: <b>j = e<sup>j&pi;/2</sup></b>. That turns the y-component into a wave shifted 90&deg; from the x-component. Then take the real part using <span class="muted">Re{e<sup>j&theta;</sup>} = cos&nbsp;&theta;</span> (from your sheet).</p>
+
+        <div class="steps">
+          <div class="step"><h4>Write j as a phase</h4>
+            <div class="eqline">E&#770;<sub>i</sub> = E<sub>0</sub>(<span class="vec arr">x</span> + e<sup>j&pi;/2</sup> <span class="vec arr">y</span>) e<sup>j(&omega;t&minus;k<sub>z</sub>z)</sup> <span class="c">// j = e^(j&pi;/2)</span></div>
+          </div>
+          <div class="step"><h4>Drop time dependence (allowed by the problem)</h4>
+            <div class="eqline">= E<sub>0</sub> <span class="vec arr">x</span> e<sup>&minus;jk<sub>z</sub>z</sup> + E<sub>0</sub> <span class="vec arr">y</span> e<sup>j(&pi;/2 &minus; k<sub>z</sub>z)</sup></div>
+          </div>
+          <div class="step"><h4>Take the real part</h4>
+            <div class="eqline">Re{E&#770;<sub>i</sub>} = E<sub>0</sub> <span class="vec arr">x</span> cos(k<sub>z</sub>z) + E<sub>0</sub> <span class="vec arr">y</span> cos(&pi;/2 &minus; k<sub>z</sub>z)</div>
+            <div class="eqline">= E<sub>0</sub> <span class="vec arr">x</span> cos(k<sub>z</sub>z) + E<sub>0</sub> <span class="vec arr">y</span> sin(k<sub>z</sub>z) <span class="c">// cos(&pi;/2&minus;x)=sin x</span></div>
+          </div>
+        </div>
+        <div class="note">Because x leads with <b>cos</b> and y lags by <b>sin</b>, the tip of the E-vector traces a <b>circle</b> as it moves in z &mdash; the circular polarization the slides write as the <span class="muted">(1, &plusmn;j)/&radic;2</span> form.</div>
+      </div>
+
+      <div class="card">
+        <h3>Watch the E-vector rotate</h3>
+        <p class="muted" style="margin-top:0;font-size:13.5px">The amber arrow is the real E-field tip in the x&ndash;y plane at the slice z you choose. As z advances, it spirals &mdash; that&rsquo;s the corkscrew of a circular wave.</p>
+        <svg id="svgA" viewBox="0 0 420 300"></svg>
+        <div class="controls">
+          <div class="ctrl">
+            <label>slice position k<sub>z</sub>&middot;z <b id="ka">0.80 rad</b></label>
+            <input type="range" id="rngA" min="0" max="628" value="80">
+          </div>
+        </div>
+        <div class="legend">
+          <span><i class="dot" style="background:var(--inc)"></i> E vector (tip)</span>
+          <span><i class="dot" style="background:var(--ref)"></i> E<sub>x</sub> = cos</span>
+          <span><i class="dot" style="background:var(--tra)"></i> E<sub>y</sub> = sin</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PART B ============ -->
+  <section class="panel" id="tab-b">
+    <div class="grid">
+      <div class="card">
+        <h2>Part (b) &mdash; magnetic field &amp; wave impedance</h2>
+        <p>Now set <b>E<sub>y</sub> = 0</b> (linear x-pol). We want H. Use <b>Faraday&rsquo;s law</b> from your sheet:</p>
+        <div class="eqline">curl <span class="vec arr">E</span> = &minus; &part;<span class="vec arr">B</span>/&part;t = &minus;j&omega;&mu; <span class="vec arr">H</span> <span class="c">// time-harmonic</span></div>
+        <p>With only E<sub>x</sub>(z) present, the curl has just one surviving term, and only <b>H<sub>y</sub></b> is non-zero (H<sub>x</sub>=H<sub>z</sub>=0):</p>
+        <div class="steps">
+          <div class="step"><h4>Curl picks out &part;E<sub>x</sub>/&part;z</h4>
+            <div class="eqline">&minus;&part;E<sub>x</sub>/&part;z = &minus;j&omega;&mu; H<sub>y</sub></div>
+          </div>
+          <div class="step"><h4>Differentiate E<sub>x</sub> = E<sub>0</sub>e<sup>&minus;jk<sub>z</sub>z</sup></h4>
+            <div class="eqline">H<sub>y</sub> = (1/j&omega;&mu;)&middot;&part;/&part;z (E<sub>0</sub>e<sup>&minus;jk<sub>z</sub>z</sup>) = (k<sub>z</sub>/&omega;&mu;) E<sub>0</sub> e<sup>&minus;jk<sub>z</sub>z</sup></div>
+          </div>
+          <div class="step"><h4>Impedance Z = E/H</h4>
+            <div class="eqline">Z = E<sub>x</sub>/H<sub>y</sub> = &omega;&mu; / k<sub>z</sub></div>
+            <div class="eqline">with k = &omega;&radic;(&mu;&epsilon;) &rArr; Z = &radic;(&mu;/&epsilon;) <span class="c">// matches the sheet</span></div>
+          </div>
+        </div>
+        <div class="note">In free space Z = &radic;(&mu;<sub>0</sub>/&epsilon;<sub>0</sub>) &asymp; <b>377 &Omega;</b>. Both <b>Z = &radic;(&mu;/&epsilon;)</b> and <b>k = &omega;&radic;(&mu;&epsilon;)</b> are printed on your exam sheet &mdash; no extra formulas needed.</div>
+      </div>
+
+      <div class="card">
+        <h3>E and H, locked together</h3>
+        <p class="muted" style="margin-top:0;font-size:13.5px">E (amber) and H (teal) are in phase, perpendicular, and travel together in +z. Change the medium and watch the wavelength &amp; the E/H amplitude ratio (= impedance) change.</p>
+        <svg id="svgB" viewBox="0 0 420 240"></svg>
+        <div class="controls">
+          <div class="ctrl">
+            <label>relative permittivity &epsilon;<sub>r</sub> <b id="erb">1.0</b></label>
+            <input type="range" id="rngEr" min="10" max="120" value="10">
+          </div>
+        </div>
+        <div class="readout">
+          <div class="stat"><div class="k">Impedance Z</div><div class="v" id="zout" style="color:var(--inc)">377 &Omega;</div></div>
+          <div class="stat"><div class="k">wavelength (rel.)</div><div class="v" id="lamout" style="color:var(--tra)">1.00</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PART C ============ -->
+  <section class="panel" id="tab-c">
+    <div class="grid">
+      <div class="card">
+        <h2>Part (c) &mdash; reflection &amp; transmission</h2>
+        <p>At z = 0 the <b>tangential</b> E and H must be continuous (boundary conditions from the slides). Matching them gives two equations:</p>
+        <div class="eqline">E: &nbsp; 1 + r = t <span class="c">// (i) tangential E continuous</span></div>
+        <div class="eqline">H: &nbsp; (1/Z<sub>1</sub>)(1 &minus; r) = t/Z<sub>2</sub> <span class="c">// (ii) tangential H, reflected H flips sign</span></div>
+        <p>Solving the pair:</p>
+        <div class="eqline" style="border-left-color:var(--ref)">r = (Z<sub>2</sub> &minus; Z<sub>1</sub>) / (Z<sub>1</sub> + Z<sub>2</sub>)</div>
+        <div class="eqline" style="border-left-color:var(--tra)">t = 2Z<sub>2</sub> / (Z<sub>1</sub> + Z<sub>2</sub>)</div>
+        <p class="muted" style="font-size:13.5px">These are the normal-incidence specialization of the TE/TM coefficients on your sheet &mdash; at &phi;<sub>i</sub>=0, cos&phi;=1, the sheet&rsquo;s r<sub>TE</sub> reduces to exactly this.</p>
+        <div class="note">Sanity checks: if Z<sub>2</sub>=Z<sub>1</sub> &rArr; r=0, t=1 (no reflection). If Z<sub>2</sub>=0 (perfect conductor) &rArr; r=&minus;1, t=0 (full reflection, phase flip).</div>
+      </div>
+
+      <div class="card">
+        <h3>Two media, one boundary</h3>
+        <p class="muted" style="margin-top:0;font-size:13.5px">Slide the impedance of medium 2. See how much wave bounces back (pink) vs passes through (teal). The boundary is the vertical line.</p>
+        <svg id="svgC" viewBox="0 0 420 240"></svg>
+        <div class="controls">
+          <div class="ctrl">
+            <label>Z<sub>2</sub> / Z<sub>1</sub> ratio <b id="zratio">1.0</b></label>
+            <input type="range" id="rngZ" min="5" max="400" value="100">
+          </div>
+        </div>
+        <div class="readout">
+          <div class="stat"><div class="k">reflection r</div><div class="v" id="rout" style="color:var(--ref)">0.00</div></div>
+          <div class="stat"><div class="k">transmission t</div><div class="v" id="tout" style="color:var(--tra)">1.00</div></div>
+          <div class="stat"><div class="k">power refl. |r|&sup2;</div><div class="v" id="rpow">0%</div></div>
+          <div class="stat"><div class="k">power trans. 1&minus;|r|&sup2;</div><div class="v" id="tpow">100%</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ TWISTS ============ -->
+  <section class="panel" id="tab-twist">
+    <div class="card" style="margin-bottom:18px">
+      <h2>How many ways can the professor twist this exercise?</h2>
+      <p>Exercise 2 has three independent &ldquo;knobs&rdquo;: the <b>polarization</b> (part a), the <b>field/impedance derivation</b> (part b), and the <b>interface conditions</b> (part c). Each can be re-pointed using only formulas on your sheet. Here are <b>9 realistic exam variations</b>, grouped by which knob is turned &mdash; ordered roughly easiest &rarr; hardest.</p>
+    </div>
+    <div class="twists" id="twistGrid"></div>
+  </section>
+
+  <footer>
+    Built from your project slides (Parts 1&ndash;3) and the Winter 25/26 exam equation sheet &middot; all formulas used appear on that sheet &middot; time dependence neglected as the problem allows.
+  </footer>
+</div>
+
+<script>
+const tabs=document.querySelectorAll('nav.tabs button');
+const panels=document.querySelectorAll('.panel');
+tabs.forEach(b=>b.addEventListener('click',()=>{
+  tabs.forEach(x=>x.classList.remove('active'));
+  panels.forEach(p=>p.classList.remove('show'));
+  b.classList.add('active');
+  document.getElementById('tab-'+b.dataset.tab).classList.add('show');
+  if(b.dataset.tab==='a') drawA();
+  if(b.dataset.tab==='b') drawB();
+  if(b.dataset.tab==='c') drawC();
+}));
+
+const SVGNS='http://www.w3.org/2000/svg';
+function el(t,a){const e=document.createElementNS(SVGNS,t);for(const k in a)e.setAttribute(k,a[k]);return e;}
+function clear(s){while(s.firstChild)s.removeChild(s.firstChild);}
+
+/* ---- PART A: rotating E vector (all labels ASCII) ---- */
+const svgA=document.getElementById('svgA'), rngA=document.getElementById('rngA');
+function drawA(){
+  clear(svgA);
+  const phase=+rngA.value/100;
+  document.getElementById('ka').textContent=phase.toFixed(2)+' rad';
+  const cx=140, cy=150, R=95;
+  svgA.appendChild(el('line',{x1:cx-R-15,y1:cy,x2:cx+R+15,y2:cy,stroke:'#2a3240','stroke-width':1}));
+  svgA.appendChild(el('line',{x1:cx,y1:cy-R-15,x2:cx,y2:cy+R+15,stroke:'#2a3240','stroke-width':1}));
+  let t=el('text',{x:cx+R+18,y:cy+4,fill:'#8b97a7','font-size':12,'font-family':'monospace'});t.textContent='x';svgA.appendChild(t);
+  t=el('text',{x:cx-4,y:cy-R-18,fill:'#8b97a7','font-size':12,'font-family':'monospace'});t.textContent='y';svgA.appendChild(t);
+  svgA.appendChild(el('circle',{cx,cy,r:R,fill:'none',stroke:'#1c2330','stroke-width':1.4}));
+  const ex=Math.cos(phase), ey=Math.sin(phase), px=cx+ex*R, py=cy-ey*R;
+  svgA.appendChild(el('line',{x1:cx,y1:cy,x2:px,y2:cy,stroke:'#ff5c7c','stroke-width':2,'stroke-dasharray':'3 3'}));
+  svgA.appendChild(el('line',{x1:px,y1:cy,x2:px,y2:py,stroke:'#4fd1c5','stroke-width':2,'stroke-dasharray':'3 3'}));
+  svgA.appendChild(el('line',{x1:cx,y1:cy,x2:px,y2:py,stroke:'#ffb347','stroke-width':3.5,'stroke-linecap':'round'}));
+  svgA.appendChild(el('circle',{cx:px,cy:py,r:5.5,fill:'#ffb347'}));
+  const ox=290, oy0=40, oh=220;
+  svgA.appendChild(el('line',{x1:ox,y1:oy0,x2:ox,y2:oy0+oh,stroke:'#2a3240','stroke-width':1}));
+  t=el('text',{x:ox-6,y:oy0-8,fill:'#8b97a7','font-size':10,'font-family':'monospace'});t.textContent='along z';svgA.appendChild(t);
+  let dx='', dy='';
+  for(let i=0;i<=60;i++){const z=i/60*6.0; const yy=oy0+(i/60)*oh;
+    dx+=(i?'L':'M')+(ox+Math.cos(z)*42)+','+yy+' ';
+    dy+=(i?'L':'M')+(ox+Math.sin(z)*42)+','+yy+' ';}
+  svgA.appendChild(el('path',{d:dx,fill:'none',stroke:'#ff5c7c','stroke-width':1.6,opacity:.85}));
+  svgA.appendChild(el('path',{d:dy,fill:'none',stroke:'#4fd1c5','stroke-width':1.6,opacity:.85}));
+  const my=oy0+(phase/6.0)*oh;
+  if(my<=oy0+oh){svgA.appendChild(el('circle',{cx:ox+Math.cos(phase)*42,cy:my,r:3.5,fill:'#ff5c7c'}));
+                 svgA.appendChild(el('circle',{cx:ox+Math.sin(phase)*42,cy:my,r:3.5,fill:'#4fd1c5'}));}
+}
+rngA.addEventListener('input',drawA);
+
+/* ---- PART B: E & H wave ---- */
+const svgB=document.getElementById('svgB'), rngEr=document.getElementById('rngEr');
+function drawB(){
+  clear(svgB);
+  const er=+rngEr.value/10;
+  document.getElementById('erb').textContent=er.toFixed(1);
+  const Z=377/Math.sqrt(er), lam=1/Math.sqrt(er);
+  document.getElementById('zout').textContent=Math.round(Z)+' \u03A9';
+  document.getElementById('lamout').textContent=lam.toFixed(2);
+  const W=420,H=240,mid=120;
+  svgB.appendChild(el('line',{x1:20,y1:mid,x2:W-12,y2:mid,stroke:'#2a3240','stroke-width':1}));
+  let t=el('text',{x:W-30,y:mid-7,fill:'#8b97a7','font-size':11,'font-family':'monospace'});t.textContent='z';svgB.appendChild(t);
+  const k=2*Math.PI*Math.sqrt(er)/120, ampE=70, Hscale=Z/377;
+  let pe='',ph='';
+  for(let x=20;x<=W-12;x+=2){const z=x-20;
+    const e=Math.cos(k*z)*ampE, h=Math.cos(k*z)*ampE*(1/Hscale);
+    pe+=(x===20?'M':'L')+x+','+(mid-e)+' ';
+    ph+=(x===20?'M':'L')+x+','+(mid-h*0.55)+' ';}
+  svgB.appendChild(el('path',{d:ph,fill:'none',stroke:'#4fd1c5','stroke-width':2.4,opacity:.95}));
+  svgB.appendChild(el('path',{d:pe,fill:'none',stroke:'#ffb347','stroke-width':2.4}));
+  t=el('text',{x:26,y:34,fill:'#ffb347','font-size':12,'font-family':'monospace'});t.textContent='E (x)';svgB.appendChild(t);
+  t=el('text',{x:26,y:50,fill:'#4fd1c5','font-size':12,'font-family':'monospace'});t.textContent='H (y) = E/Z';svgB.appendChild(t);
+}
+rngEr.addEventListener('input',drawB);
+
+/* ---- PART C: reflection / transmission ---- */
+const svgC=document.getElementById('svgC'), rngZ=document.getElementById('rngZ');
+function drawC(){
+  clear(svgC);
+  const ratio=+rngZ.value/100;
+  document.getElementById('zratio').textContent=ratio.toFixed(2);
+  const r=(ratio-1)/(1+ratio), t=2*ratio/(1+ratio);
+  document.getElementById('rout').textContent=r.toFixed(2);
+  document.getElementById('tout').textContent=t.toFixed(2);
+  document.getElementById('rpow').textContent=Math.round(r*r*100)+'%';
+  document.getElementById('tpow').textContent=Math.round((1-r*r)*100)+'%';
+  const W=420,H=240,mid=120,bx=210;
+  svgC.appendChild(el('rect',{x:0,y:0,width:bx,height:H,fill:'#13202c'}));
+  svgC.appendChild(el('rect',{x:bx,y:0,width:W-bx,height:H,fill:'#1d2836'}));
+  svgC.appendChild(el('line',{x1:bx,y1:0,x2:bx,y2:H,stroke:'#ffb347','stroke-width':2,'stroke-dasharray':'5 4'}));
+  let tx=el('text',{x:14,y:22,fill:'#8b97a7','font-size':12,'font-family':'monospace'});tx.textContent='Medium 1 (Z1)';svgC.appendChild(tx);
+  tx=el('text',{x:bx+12,y:22,fill:'#8b97a7','font-size':12,'font-family':'monospace'});tx.textContent='Medium 2 (Z2)';svgC.appendChild(tx);
+  svgC.appendChild(el('line',{x1:20,y1:mid,x2:W-12,y2:mid,stroke:'#2a3240','stroke-width':1}));
+  let pin='';for(let x=20;x<=bx;x+=2){const e=Math.cos((x-20)/14)*46;pin+=(x===20?'M':'L')+x+','+(mid-e)+' ';}
+  svgC.appendChild(el('path',{d:pin,fill:'none',stroke:'#ffb347','stroke-width':2.4}));
+  let pre='';for(let x=20;x<=bx;x+=2){const e=Math.cos((x-20)/14+Math.PI*(r<0?1:0))*46*Math.abs(r);pre+=(x===20?'M':'L')+x+','+(mid-e)+' ';}
+  if(Math.abs(r)>0.01) svgC.appendChild(el('path',{d:pre,fill:'none',stroke:'#ff5c7c','stroke-width':2.4,opacity:.9,'stroke-dasharray':'6 3'}));
+  let ptr='';for(let x=bx;x<=W-12;x+=2){const e=Math.cos((x-bx)/(14/Math.sqrt(ratio)))*46*Math.min(t,1.8);ptr+=(x===bx?'M':'L')+x+','+(mid-e)+' ';}
+  svgC.appendChild(el('path',{d:ptr,fill:'none',stroke:'#4fd1c5','stroke-width':2.4}));
+  tx=el('text',{x:60,y:H-16,fill:'#ffb347','font-size':11,'font-family':'monospace'});tx.textContent='incident';svgC.appendChild(tx);
+  tx=el('text',{x:60,y:H-2,fill:'#ff5c7c','font-size':11,'font-family':'monospace'});tx.textContent='reflected';svgC.appendChild(tx);
+  tx=el('text',{x:bx+20,y:H-16,fill:'#4fd1c5','font-size':11,'font-family':'monospace'});tx.textContent='transmitted';svgC.appendChild(tx);
+}
+rngZ.addEventListener('input',drawC);
+
+/* ---- TWISTS (HTML entities, no raw symbols) ---- */
+const twists=[
+ {n:'T1',d:1,knob:'polarization (a)',title:'Switch to the other circular sense',
+  p:'Give E&#770;<sub>i</sub> = E<sub>0</sub>(x &minus; j y)&hellip; and ask for the real field. The sign of j flips the rotation direction (LHCP / RHCP).',
+  eq:'Re{E} = E0 x cos(kz z) &minus; E0 y sin(kz z)',from:'uses: j = e^(&plusmn;j&pi;/2), Re{e^(j&theta;)}=cos&theta;'},
+ {n:'T2',d:1,knob:'polarization (a)',title:'Linear-at-a-tilt instead of circular',
+  p:'Replace (x+jy) with (cos&phi; x + sin&phi; y). No phase shift now &mdash; ask which polarization state this is and draw it.',
+  eq:'Re{E} = E0(cos&phi; x + sin&phi; y) cos(kz z)',from:'uses: linear-tilt form from the slides'},
+ {n:'T3',d:2,knob:'field/impedance (b)',title:'Keep E_x = 0 instead of E_y = 0',
+  p:'Mirror of part (b): only E<sub>y</sub> survives. Derive H from Faraday &mdash; this time only H<sub>x</sub> is non-zero (with a sign change).',
+  eq:'H_x = &minus;(kz/&omega;&mu;) E0 e^(&minus;j kz z),  Z = &radic;(&mu;/&epsilon;)',from:'uses: curl E = &minus;j&omega;&mu;H (sheet)'},
+ {n:'T4',d:2,knob:'field/impedance (b)',title:'Use Amp\u00E8re\u2019s law to get E from H',
+  p:'Hand you the H-field and ask for E using curl H = j&omega;&epsilon;E (the source-free Amp\u00E8re law on your sheet). Same impedance, reverse direction.',
+  eq:'E_x = (kz/&omega;&epsilon;) H0 e^(&minus;j kz z),  Z = &radic;(&mu;/&epsilon;)',from:'uses: curl H = J + &part;D/&part;t (sheet)'},
+ {n:'T5',d:3,knob:'field/impedance (b)',title:'Lossy / conductive medium',
+  p:'Make medium 1 conductive (&sigma; &ne; 0). Use complex &epsilon; = &epsilon;<sub>0</sub>&epsilon;<sub>r</sub> + &sigma;/(j&omega;). Find complex impedance, plus &alpha;, &beta;, skin depth &delta;.',
+  eq:'&epsilon; = &epsilon;0&epsilon;r + &sigma;/(j&omega;),  &delta; = &radic;(2/&omega;&mu;&sigma;)',from:'uses: &epsilon;, &alpha;, &beta;, &delta; (sheet pg 2)'},
+ {n:'T6',d:2,knob:'interface (c)',title:'Give numbers, compute r and t',
+  p:'Specify &epsilon;<sub>r1</sub>, &epsilon;<sub>r2</sub> (e.g. air &rarr; glass &epsilon;<sub>r</sub>=4). Compute Z<sub>1</sub>, Z<sub>2</sub>, plug into r, t and report reflected power |r|&sup2;.',
+  eq:'r = (Z2&minus;Z1)/(Z1+Z2),  t = 2Z2/(Z1+Z2)',from:'uses: Z = &radic;(&mu;/&epsilon;) + normal-incidence r,t'},
+ {n:'T7',d:3,knob:'interface (c)',title:'Oblique incidence &mdash; TE wave',
+  p:'Tilt the incoming wave by angle &phi;<sub>i</sub>. Now a TE problem: use the full Fresnel coefficient and Snell&rsquo;s law for &phi;<sub>t</sub>.',
+  eq:'r_TE = (Z2 cos&phi;i &minus; Z1 cos&phi;t)/(Z2 cos&phi;i + Z1 cos&phi;t)',from:'uses: r_TE, sin&phi;i/sin&phi;t = n2/n1 (sheet pg 3)'},
+ {n:'T8',d:3,knob:'interface (c)',title:'Oblique incidence &mdash; TM &amp; Brewster angle',
+  p:'Same tilt but TM polarization. Ask for the angle where r<sub>TM</sub>=0 (no reflection) &mdash; the Brewster angle.',
+  eq:'&phi;B = tan&minus;&sup1; &radic;(&epsilon;2/&epsilon;1)',from:'uses: r_TM and &phi;B (sheet pg 3)'},
+ {n:'T9',d:3,knob:'combined',title:'Is the polarization preserved through the interface?',
+  p:'Conceptual + math: send the circular wave in at normal incidence and ask whether the transmitted wave is still circular. (Yes &mdash; both components see the same Z, same t.)',
+  eq:'t identical for x and y &rArr; phase &amp; ratio preserved',from:'uses: r,t reasoning + boundary conditions'},
+];
+const grid=document.getElementById('twistGrid');
+twists.forEach(t=>{
+  const c=document.createElement('div');c.className='twist';
+  let dots='';for(let i=0;i<3;i++)dots+='<i class="'+(i<t.d?'f':'')+'"></i>';
+  c.innerHTML='<div class="difficulty">'+dots+'</div>'+
+    '<div class="num">'+t.n+' &middot; '+t.knob+'</div>'+
+    '<h4>'+t.title+'</h4><p>'+t.p+'</p>'+
+    '<div class="eq">'+t.eq+'</div><div class="from">'+t.from+'</div>';
+  grid.appendChild(c);
+});
+
+drawA();
+</script>
+</body>
+</html>

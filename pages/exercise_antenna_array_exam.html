@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Field Theory &mdash; Antenna Array Exam Exercise (N = 4 phased array)</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,800&family=Spline+Sans+Mono:wght@400;500;600&family=Spline+Sans:wght@400;500;600;700&display=swap');
+  :root{--bg:#0d1117;--panel:#161b22;--panel-2:#1c2330;--ink:#e8edf4;--muted:#8b97a7;--line:#2a3240;
+    --e:#5b8cff;--h:#ff5c5c;--acc:#5fd0bd;--gold:#ffb347;--eq:#7aa2f7;--inc:#5b8cff;--ref:#ff8a5c;--tra:#5fd0bd}
+  *{box-sizing:border-box}
+  body{margin:0;background:radial-gradient(1200px 600px at 80% -10%, #1a2433 0%, transparent 60%), var(--bg);color:var(--ink);font-family:'Spline Sans',system-ui,sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1180px;margin:0 auto;padding:34px 22px 80px}
+  header.hero{border-bottom:1px solid var(--line);padding-bottom:24px;margin-bottom:8px}
+  .kicker{font-family:'Spline Sans Mono',monospace;font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--acc);margin:0 0 10px}
+  h1{font-family:'Fraunces',serif;font-weight:800;font-size:clamp(30px,5vw,52px);line-height:1.02;margin:0 0 12px;letter-spacing:-.01em}
+  h1 em{font-style:italic;color:var(--acc)}
+  .lede{color:var(--muted);max-width:800px;font-size:16.5px;margin:0}
+  nav.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:30px 0 22px}
+  nav.tabs button{font-family:'Spline Sans Mono',monospace;font-size:13px;background:var(--panel);color:var(--muted);border:1px solid var(--line);padding:10px 16px;border-radius:10px;cursor:pointer;transition:.18s;letter-spacing:.02em}
+  nav.tabs button:hover{color:var(--ink);border-color:#3a4658}
+  nav.tabs button.active{background:linear-gradient(180deg,#243042,#1a2230);color:var(--ink);border-color:var(--acc);box-shadow:0 0 0 1px var(--acc) inset,0 6px 18px -10px var(--acc)}
+  .panel{display:none;animation:fade .35s ease}.panel.show{display:block}
+  @keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  .grid{display:grid;grid-template-columns:1.05fr .95fr;gap:22px;align-items:start}
+  @media(max-width:880px){.grid{grid-template-columns:1fr}}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px 22px}
+  .stack>.card+.card{margin-top:22px}
+  .card h2{font-family:'Fraunces',serif;font-weight:600;font-size:22px;margin:0 0 4px}
+  .card h3{font-size:15px;margin:18px 0 8px;color:var(--acc);font-family:'Spline Sans Mono',monospace;letter-spacing:.03em;text-transform:uppercase;font-weight:500}
+  .card p,.card li{color:#cdd6e2;font-size:15px}
+  .card p{margin:8px 0}
+  .muted{color:var(--muted)}
+  svg{display:block;width:100%;height:auto;border-radius:12px;background:#0a0e14;border:1px solid var(--line)}
+  .controls{display:flex;flex-direction:column;gap:14px;margin-top:14px}
+  .ctrl label{display:flex;justify-content:space-between;font-size:13.5px;font-family:'Spline Sans Mono',monospace;color:var(--muted);margin-bottom:6px}
+  .ctrl label b{color:var(--ink);font-weight:600}
+  input[type=range]{width:100%;-webkit-appearance:none;height:5px;border-radius:5px;background:var(--line);outline:none}
+  input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;background:var(--acc);cursor:pointer;border:3px solid #0d1117;box-shadow:0 0 0 1px var(--acc)}
+  input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:var(--acc);cursor:pointer;border:3px solid #0d1117}
+  .readout{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+  .stat{background:var(--panel-2);border:1px solid var(--line);border-radius:10px;padding:11px 13px}
+  .stat .k{font-size:11.5px;color:var(--muted);font-family:'Spline Sans Mono',monospace}
+  .stat .v{font-size:18px;font-family:'Spline Sans Mono',monospace;margin-top:3px;font-weight:600}
+  .eqline{font-family:'Spline Sans Mono',monospace;background:#10151d;border:1px solid var(--line);border-left:3px solid var(--eq);border-radius:8px;padding:11px 14px;margin:10px 0;font-size:14.2px;color:#dbe5f0;overflow-x:auto;line-height:1.75}
+  .eqline .c{color:var(--muted)}
+  .eqline.res{border-left-color:var(--acc);background:#0f1b1b}
+  .steps{counter-reset:s}
+  .step{counter-increment:s;position:relative;padding-left:34px;margin:16px 0}
+  .step::before{content:counter(s);position:absolute;left:0;top:1px;width:24px;height:24px;border-radius:50%;background:var(--acc);color:#0d1117;font-weight:700;font-size:13px;display:grid;place-items:center;font-family:'Spline Sans Mono',monospace}
+  .step h4{margin:0 0 4px;font-size:15px}
+  .note{background:#16201a;border:1px solid #2a4030;border-left:3px solid var(--acc);border-radius:8px;padding:11px 14px;font-size:13.8px;color:#bfe3da;margin:14px 0}
+  .warn{background:#221b10;border:1px solid #4a3a1c;border-left:3px solid var(--gold);border-radius:8px;padding:11px 14px;font-size:13.8px;color:#f1dcb3;margin:14px 0}
+  .fix{background:#2a1418;border:1px solid #5a2a33;border-left:3px solid #ff5c7c;border-radius:8px;padding:11px 14px;font-size:13.8px;color:#ffd3db;margin:14px 0}
+  .legend{display:flex;gap:16px;flex-wrap:wrap;margin:12px 0 4px;font-size:13px;font-family:'Spline Sans Mono',monospace}
+  .legend span{display:flex;align-items:center;gap:7px;color:var(--muted)}
+  .dot{width:11px;height:11px;border-radius:3px;display:inline-block}
+  table.t{width:100%;border-collapse:collapse;font-size:14px;margin:10px 0}
+  table.t th,table.t td{border-bottom:1px solid var(--line);padding:8px 9px;text-align:left;vertical-align:top}
+  table.t th{font-family:'Spline Sans Mono',monospace;font-size:11.5px;letter-spacing:.06em;color:var(--muted);font-weight:500}
+  table.t td.m{font-family:'Spline Sans Mono',monospace;color:#dbe5f0}
+  .tw{overflow-x:auto}
+  .twists{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;margin-top:6px}
+  .twist{background:linear-gradient(180deg,var(--panel),#13181f);border:1px solid var(--line);border-radius:14px;padding:18px 19px;transition:.2s;position:relative;overflow:hidden}
+  .twist:hover{border-color:#3a4658;transform:translateY(-2px)}
+  .twist .num{font-family:'Spline Sans Mono',monospace;font-size:12px;color:var(--acc);letter-spacing:.1em}
+  .twist h4{font-family:'Fraunces',serif;font-size:18.5px;margin:6px 0 8px;font-weight:600;line-height:1.2}
+  .twist p{font-size:13.8px;color:#bcc7d4;margin:7px 0}
+  .twist .eq{font-family:'Spline Sans Mono',monospace;font-size:12.6px;color:var(--eq);background:#10151d;border-radius:7px;padding:8px 10px;margin-top:10px;border:1px solid var(--line);white-space:normal;word-break:break-word}
+  .twist .from{font-size:11.5px;color:var(--muted);margin-top:9px;font-family:'Spline Sans Mono',monospace}
+  .solbtn{margin-top:11px;font-family:'Spline Sans Mono',monospace;font-size:12px;background:#13201e;color:var(--acc);border:1px solid #2a4a44;padding:7px 13px;border-radius:8px;cursor:pointer;transition:.15s;width:100%;text-align:left}
+  .solbtn:hover{background:#15282e;border-color:var(--acc)}
+  .solbox{display:none;margin-top:10px;padding:12px 14px;background:#0c1418;border:1px solid #243b36;border-left:3px solid var(--acc);border-radius:8px}
+  .solbox.open{display:block;animation:fade .25s ease}
+  .solline{font-family:'Spline Sans Mono',monospace;font-size:12.8px;color:#cfe4dd;margin:5px 0;line-height:1.45}
+  .difficulty{position:absolute;top:14px;right:14px;display:flex;gap:3px}
+  .difficulty i{width:6px;height:6px;border-radius:50%;background:var(--line)}.difficulty i.f{background:var(--acc)}
+  .vec{display:inline-flex;align-items:center;gap:4px;font-family:'Spline Sans Mono',monospace;vertical-align:middle}
+  .vec .col{display:inline-flex;flex-direction:column;text-align:right;line-height:1.35;border-left:2px solid var(--acc);border-right:2px solid var(--acc);border-radius:6px;padding:2px 8px}
+  footer{margin-top:46px;padding-top:20px;border-top:1px solid var(--line);color:var(--muted);font-size:13px;font-family:'Spline Sans Mono',monospace}
+</style>
+<style>.qbox{border-left:4px solid #ffb347;background:#1d1a12;border-radius:10px;padding:12px 14px;margin:0 0 12px}.qbox h3{margin:0 0 6px;color:#ffb347}table.giv td,table.giv th{padding:4px 10px}</style>
+</head>
+<body>
+<!-- SLIDE-CHECK:BEGIN -->
+<details open id="slide-check" style="max-width:1100px;margin:14px auto 6px;padding:12px 16px;border:1px solid #2f5f56;border-left:4px solid #5fd0bd;border-radius:12px;background:#0f1f1d;color:#d8efe9;font:14px/1.55 Inter,Segoe UI,system-ui,sans-serif;position:relative;z-index:2"><summary style="cursor:pointer;font-weight:700;color:#5fd0bd">✓ Slide check — the solution on this page uses only the professor’s slides</summary><ul style="margin:8px 0 0;padding-left:20px"><li style="margin:3px 0"><a href="/page/lecture-2#s2-14" target="_top" style="color:#7fd9c8">2.14</a> λ, k = 2π/λ, <a href="/page/lecture-6#s6-24" target="_top" style="color:#7fd9c8">6.24</a> far field r > 2D²/λ</li><li style="margin:3px 0"><a href="/page/lecture-7#s7-27" target="_top" style="color:#7fd9c8">7.27</a> phased array, ψ = kd cosθ + α, <a href="/page/lecture-7#s7-28" target="_top" style="color:#7fd9c8">7.28</a> normalized AF with α, main beam where ψ = 0</li><li style="margin:3px 0"><a href="/page/lecture-7#s7-22" target="_top" style="color:#7fd9c8">7.22</a> nulls, HPBW ≈ 0.886λ/(Nd) for Nd ≫ λ, <a href="/page/lecture-7#s7-23" target="_top" style="color:#7fd9c8">7.23</a> SLL (N = 4: −11.35 dB), <a href="/page/lecture-7#s7-24" target="_top" style="color:#7fd9c8">7.24</a> D₀ ≈ 2Nd/λ</li><li style="margin:3px 0"><a href="/page/lecture-7#s7-10" target="_top" style="color:#7fd9c8">7.10</a> pattern = element factor × AF, <a href="/page/lecture-6#s6-45" target="_top" style="color:#7fd9c8">6.45</a> ideal dipole F = sinθ</li></ul><div style="margin-top:10px;padding:8px 12px;border-radius:9px;background:#2a1d0c;border:1px solid #5a4318;color:#f3dcae"><b>Not on the slides — background only, do not use as the exam method:</b><ul style="margin:6px 0 0;padding-left:20px"><li style="margin:3px 0">The sheet’s −3 dB points (47.3°/72.7°) do not satisfy |AF|² = 0.5 — the page shows the exact points (43.3°–74.2°).</li></ul></div></details>
+<!-- SLIDE-CHECK:END -->
+
+
+
+<div class="wrap">
+  <header class="hero">
+    <p class="kicker">Field Theory &middot; Antenna Array Exam Exercise &middot; Winter 2025/26</p>
+    <h1>A 4-element <em>phased dipole array</em> steered to 60&deg;</h1>
+    <p class="lede">Ideal dipoles along z, d = &lambda;/2, progressive phase &alpha; = &minus;90&deg;, corporate feed with 4 A input. Eight steps: &lambda; and k, element currents, far field, array factor, beam direction, side lobes, beamwidth and directivity, total pattern &mdash; all with Lecture 6 and 7 slides.</p>
+  </header>
+  <nav class="tabs">
+    <button data-tab="q" class="active">Question</button>
+    <button data-tab="sol">Solution (8 steps)</button>
+    <button data-tab="chk">&#9888; Slide check of the sheet</button>
+    <button data-tab="explore">Explore the pattern</button>
+    <button data-tab="sum">&check; Summary</button>
+  </nav>
+
+  <section class="panel show" id="tab-q">
+    <div class="grid">
+      <div class="card">
+        <div class="qbox"><h3>Exercise &mdash; Linear phased antenna array (N = 4)</h3>
+          <p>A uniform linear phased antenna array consists of <b>N = 4 identical ideal dipole antennas</b>, each of dipole length &Delta;l = &lambda;/20, arranged along the <b>z-axis</b> with equal element spacing d. The elements are fed in parallel through a lossless corporate-feed network. The feed network introduces a constant progressive phase shift &alpha; between consecutive elements. The total input current entering the feed port is I<sub>in</sub>.</p>
+          <div class="tw"><table class="t giv"><tr><th>symbol</th><th>quantity</th><th>value</th></tr>
+            <tr><td>f</td><td>operating frequency</td><td>3 GHz</td></tr><tr><td>N</td><td>number of elements</td><td>4</td></tr>
+            <tr><td>d</td><td>element spacing (z-axis)</td><td>&lambda;/2</td></tr><tr><td>&Delta;l</td><td>ideal dipole length</td><td>&lambda;/20</td></tr>
+            <tr><td>&alpha;</td><td>progressive phase shift</td><td>&minus;&pi;/2 = &minus;90&deg;</td></tr><tr><td>I<sub>in</sub></td><td>total feed current</td><td>4 A</td></tr></table></div>
+          <p><b>Determine:</b> 1) &lambda; and k &middot; 2) the current i<sub>n</sub> of each element (I<sub>in</sub> = i<sub>1</sub> + i<sub>2</sub> + i<sub>3</sub> + i<sub>4</sub>) &middot; 3) the minimum far-field distance &middot; 4) the normalized array factor |AF(&theta;)| with &psi; defined explicitly &middot; 5) the main beam direction &theta;<sub>m</sub> &middot; 6) the side lobe level SLL &middot; 7) HPBW and array directivity D<sub>0</sub> &middot; 8) the total pattern F(&theta;) = EF&middot;AF evaluated at &theta;<sub>m</sub>.</p></div>
+      </div>
+      <div class="card"><h3>The array</h3><svg id="arrSvg" viewBox="0 0 440 300"></svg><p class="muted" style="font-size:13px">Four dipoles on the z-axis, &lambda;/2 apart; each lags its neighbour by 90&deg;. The beam leans from broadside (90&deg;) towards +z.</p></div>
+    </div>
+  </section>
+
+  <section class="panel" id="tab-sol">
+    <div class="card">
+      <h2>Complete solution</h2>
+      <div class="steps">
+        <div class="step"><h4>1 &middot; Wavelength and wave number (slides 2.14)</h4><div class="eqline">&lambda; = c/f = 3&middot;10<sup>8</sup>/3&middot;10<sup>9</sup> = 0.1 m &nbsp;&nbsp; k = 2&pi;/&lambda; = 20&pi; = 62.83 rad/m &nbsp;&nbsp; kd = (2&pi;/&lambda;)(&lambda;/2) = &pi; (180&deg;)</div><div class="eqline res">&lambda; = 10 cm, k = 62.83 rad/m, kd = &pi;</div></div>
+        <div class="step"><h4>2 &middot; Element currents</h4><div class="eqline">lossless, symmetric corporate feed &rArr; equal amplitudes (uniform array, slide 7.18): I<sub>in</sub> = N&middot;i<sub>n</sub></div><div class="eqline res">i<sub>n</sub> = 4 A/4 = 1 A each, phases 0&deg;, &minus;90&deg;, &minus;180&deg;, &minus;270&deg;</div></div>
+        <div class="step"><h4>3 &middot; Far-field distance (slide 6.24: r &gt; 2D&sup2;/&lambda;)</h4><div class="eqline">D = largest dimension = (N &minus; 1)d = 3&middot;5 cm = 15 cm = 1.5&lambda;</div><div class="eqline res">r<sub>ff</sub> = 2&middot;0.15&sup2;/0.1 = 0.45 m</div></div>
+        <div class="step"><h4>4 &middot; Array factor (slides 7.27, 7.28)</h4><div class="eqline">AF = &Sigma; I<sub>n</sub>e<sup>j&psi;<sub>n</sub></sup>, &nbsp; &psi;<sub>n</sub> = n(kd cos&theta; + &alpha;) &nbsp;&rArr;&nbsp; &psi; = kd cos&theta; + &alpha; = &pi;cos&theta; &minus; &pi;/2</div>
+          <div class="eqline res">|AF(&theta;)| = (1/4) |sin(2&psi;)| / |sin(&psi;/2)| = (1/4) |sin(2&pi;cos&theta; &minus; &pi;)| / |sin(&pi;cos&theta;/2 &minus; &pi;/4)|</div></div>
+        <div class="step"><h4>5 &middot; Main beam (slide 7.28: kd cos&theta;<sub>m</sub> + &alpha; = 0)</h4><div class="eqline">cos&theta;<sub>m</sub> = &minus;&alpha;/(kd) = (&pi;/2)/&pi; = 0.5</div><div class="eqline res">&theta;<sub>m</sub> = 60&deg; (30&deg; away from broadside towards +z)</div></div>
+        <div class="step"><h4>6 &middot; Side lobe level (slide 7.23)</h4><div class="eqline">SLL = 20 log[(1/N)&middot;1/sin(3&pi;/(2N))] = 20 log[(1/4)/sin(67.5&deg;)] = 20 log(0.2706)</div><div class="eqline res">SLL = &minus;11.35 dB (side lobes at &theta; = 104.5&deg; and 138.6&deg;, both 0.2706)</div>
+          <p class="muted">Side lobes sit where 2&psi; = &plusmn;3&pi;/2, &plusmn;5&pi;/2: &psi; = &minus;3&pi;/4 &rArr; cos&theta; = &minus;0.25 (104.5&deg;), &psi; = &minus;5&pi;/4 &rArr; cos&theta; = &minus;0.75 (138.6&deg;). Nulls (2&psi; = n&pi;, slide 7.22): &theta; = 0&deg;, 90&deg;, 120&deg;, 180&deg;.</p></div>
+        <div class="step"><h4>7 &middot; HPBW and directivity (slides 7.22, 7.24 &mdash; formulas for Nd &raquo; &lambda;)</h4>
+          <div class="eqline">&theta;<sub>HPBW</sub> &asymp; 0.886&lambda;/(Nd) = 0.886/2 = 0.443 rad = 25.4&deg; &nbsp;&nbsp; D<sub>0</sub> &asymp; 2Nd/&lambda; = 4 (6.02 dBi)</div>
+          <div class="eqline res">exact from |AF|&sup2; = 0.5: &minus;3 dB at 43.3&deg; and 74.2&deg; &rArr; HPBW = 30.9&deg;; &nbsp; D<sub>0</sub> = 4 (6.02 dBi)</div>
+          <p class="muted">Nd = 2&lambda; is <b>not</b> &raquo; &lambda;, and the beam is steered, so 0.886&lambda;/(Nd) underestimates the beamwidth (steering widens it roughly by 1/cos30&deg;: 25.4&deg;/0.866 = 29.3&deg;). D<sub>0</sub> = 4 happens to be exact for isotropic elements with d = &lambda;/2 (slide 7.24 integral, numerically).</p></div>
+        <div class="step"><h4>8 &middot; Total pattern (slide 7.10: F = EF &middot; AF; ideal dipole EF = sin&theta;, slide 6.45)</h4>
+          <div class="eqline">F(&theta;) = |sin&theta;| &middot; (1/4) |sin(2&pi;cos&theta; &minus; &pi;)| / |sin(&pi;cos&theta;/2 &minus; &pi;/4)|</div>
+          <div class="eqline res">F(60&deg;) = sin60&deg;&middot;1 = 0.866 = &minus;1.25 dB (relative to the AF peak)</div>
+          <p class="muted">Because sin&theta; still rises after 60&deg;, the total pattern actually peaks a little later: max of F at &theta; &asymp; 63&deg; (F = 0.879). With the dipole elements D<sub>0</sub> &asymp; 4.31 (6.35 dBi).</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel" id="tab-chk">
+    <div class="card">
+      <h2>Slide check of the exercise sheet&rsquo;s own solution</h2>
+      <p>The PDF already contains a solution. Every step was re-calculated with the professor&rsquo;s slide formulas:</p>
+      <div class="tw"><table class="t"><tr><th>step</th><th>sheet says</th><th>check</th></tr>
+        <tr><td>1&ndash;2, 4&ndash;6</td><td>&lambda; = 10 cm, i<sub>n</sub> = 1 A, |AF|, &theta;<sub>m</sub> = 60&deg;, SLL = &minus;11.35 dB</td><td>&check; correct (slides 7.23, 7.27, 7.28)</td></tr>
+        <tr><td>3</td><td>r<sub>ff</sub> = 0.45 m with D = (N&minus;1)d</td><td>&check; consistent with slide 6.24 (D = largest dimension). If D = Nd = 2&lambda; is used: 0.8 m.</td></tr>
+        <tr><td>7</td><td>HPBW = 25.4&deg;, &minus;3 dB points at 47.3&deg; and 72.7&deg;</td><td>&#9888; 25.4&deg; is the slide 7.22 approximation, which is only valid for Nd &raquo; &lambda; (here Nd = 2&lambda;) and for broadside. Exact &minus;3 dB points: <b>43.3&deg; and 74.2&deg; &rArr; 30.9&deg;</b>. The stated 47.3&deg;/72.7&deg; do not satisfy |AF|&sup2; = 0.5.</td></tr>
+        <tr><td>7</td><td>D<sub>0</sub> = 4 (6.02 dBi)</td><td>&check; (approximation 2Nd/&lambda;; exact for isotropic elements with d = &lambda;/2)</td></tr>
+        <tr><td>8</td><td>F(60&deg;) = 0.866 (&minus;1.25 dB)</td><td>&check; correct value; note the total pattern peaks at &asymp; 63&deg; (0.879), not exactly at 60&deg;</td></tr>
+        <tr><td>&mdash;</td><td>&ldquo;equations exclusively from the exam sheet&rdquo;</td><td>&check; all used formulas are on slides 6.24, 6.45, 7.10, 7.22&ndash;7.24, 7.27&ndash;7.28</td></tr>
+      </table></div>
+      <div class="warn">In the exam: if you use HPBW &asymp; 0.886&lambda;/(Nd), write &ldquo;approximation for Nd &raquo; &lambda;&rdquo; next to it &mdash; for a 4-element steered array the exact value is about 31&deg;.</div>
+    </div>
+  </section>
+
+  <section class="panel" id="tab-explore">
+    <div class="grid">
+      <div class="card"><h3>Polar pattern (&theta; from +z, array axis vertical)</h3><svg id="polSvg" viewBox="0 0 440 400"></svg>
+        <div class="legend"><span><i class="dot" style="background:#5fd0bd"></i> |AF|</span><span><i class="dot" style="background:#ff5c5c"></i> F = sin&theta;&middot;|AF|</span></div></div>
+      <div class="card">
+        <div class="controls">
+          <div class="ctrl"><label><span>phase shift &alpha;</span> <b id="aO">&minus;90&deg;</b></label><input type="range" id="aR" min="-180" max="180" step="5" value="-90"></div>
+          <div class="ctrl"><label><span>elements N</span> <b id="nO">4</b></label><input type="range" id="nR" min="2" max="12" step="1" value="4"></div>
+          <div class="ctrl"><label><span>spacing d/&lambda;</span> <b id="dO">0.50</b></label><input type="range" id="dR" min="0.1" max="1.5" step="0.05" value="0.5"></div>
+        </div>
+        <div class="readout" id="pOut"></div>
+        <div class="note">Set &alpha; = 0 for broadside (90&deg;), &alpha; = &minus;180&deg; for endfire towards +z. Increase d above &lambda; to see grating lobes (slide 7.21).</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel" id="tab-sum">
+    <div class="card"><h2>Summary</h2><div class="tw"><table class="t">
+      <tr><th>step</th><th>quantity</th><th>result</th><th>slide</th></tr>
+      <tr><td>1</td><td>&lambda;, k, kd</td><td class="m">10 cm, 62.83 rad/m, &pi;</td><td>2.12</td></tr>
+      <tr><td>2</td><td>element current</td><td class="m">1 A each</td><td>7.18</td></tr>
+      <tr><td>3</td><td>far field</td><td class="m">r<sub>ff</sub> = 0.45 m</td><td>6.24</td></tr>
+      <tr><td>4</td><td>array factor</td><td class="m">&psi; = &pi;cos&theta; &minus; &pi;/2, |AF| = &frac14;|sin2&psi;|/|sin(&psi;/2)|</td><td>7.27, 7.28</td></tr>
+      <tr><td>5</td><td>main beam</td><td class="m">&theta;<sub>m</sub> = 60&deg;</td><td>7.28</td></tr>
+      <tr><td>6</td><td>SLL</td><td class="m">&minus;11.35 dB</td><td>7.23</td></tr>
+      <tr><td>7</td><td>HPBW, D<sub>0</sub></td><td class="m">25.4&deg; (approx.) / 30.9&deg; (exact); D<sub>0</sub> = 4 = 6.02 dBi</td><td>7.22, 7.24</td></tr>
+      <tr><td>8</td><td>F(&theta;<sub>m</sub>)</td><td class="m">0.866 = &minus;1.25 dB (peak of F at &asymp; 63&deg;)</td><td>6.45, 7.10</td></tr>
+    </table></div></div>
+  </section>
+  <footer>Antenna Array Exam Exercise (Winter 2025/26 practice sheet) &middot; solution re-checked with the professor&rsquo;s slides 6.24, 6.45, 7.10, 7.22&ndash;7.28.</footer>
+</div>
+<script>
+const tabs=document.querySelectorAll('nav.tabs button'),panels=document.querySelectorAll('.panel');
+tabs.forEach(b=>b.addEventListener('click',()=>{tabs.forEach(x=>x.classList.remove('active'));panels.forEach(p=>p.classList.remove('show'));b.classList.add('active');document.getElementById('tab-'+b.dataset.tab).classList.add('show');}));
+const NS='http://www.w3.org/2000/svg';
+function el(t,a,x){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(x!=null)e.textContent=x;return e;}
+function clr(s){while(s.firstChild)s.removeChild(s.firstChild);}
+function arr(s,x1,y1,x2,y2,c,w,op){if(Math.hypot(x2-x1,y2-y1)<1.5)return;s.appendChild(el('line',{x1,y1,x2,y2,stroke:c,'stroke-width':w||2,opacity:op??1,'stroke-linecap':'round'}));const a=Math.atan2(y2-y1,x2-x1),h=7;s.appendChild(el('polygon',{points:`${x2},${y2} ${x2-h*Math.cos(a-.45)},${y2-h*Math.sin(a-.45)} ${x2-h*Math.cos(a+.45)},${y2-h*Math.sin(a+.45)}`,fill:c,opacity:op??1}));}
+function txt(s,x,y,t,c,sz,anc){s.appendChild(el('text',{x,y,fill:c||'#8b97a7','font-size':sz||12,'font-family':'monospace','text-anchor':anc||'start'},t));}
+
+const C={e:'#ff5c5c',acc:'#5fd0bd',muted:'#8b97a7',line:'#2a3240',gold:'#ffb347',ink:'#e8edf4',h:'#5b8cff'};
+(function(){const s=document.getElementById('arrSvg'),cx=150;arr(s,cx,285,cx,15,C.muted,1.2);txt(s,cx+8,20,'z');
+  for(let n=0;n<4;n++){const y=230-n*55;s.appendChild(el('line',{x1:cx,y1:y-14,x2:cx,y2:y+14,stroke:C.gold,'stroke-width':5}));s.appendChild(el('circle',{cx:cx,cy:y,r:3,fill:C.e}));txt(s,cx-80,y+4,`n=${n}: 1 A ∠${-90*n}°`,C.ink,11);}
+  txt(s,cx+14,205,'d = λ/2 = 5 cm',C.muted,11);const a=Math.PI/3;s.appendChild(el('line',{x1:cx,y1:150,x2:cx+230*Math.sin(a),y2:150-230*Math.cos(a),stroke:C.acc,'stroke-width':2.5,'stroke-dasharray':'7 5'}));
+  txt(s,cx+175,30,'main beam θm = 60°',C.acc,12);s.appendChild(el('path',{d:`M ${cx} ${90} A 60 60 0 0 1 ${cx+60*Math.sin(a)} ${150-60*Math.cos(a)}`,fill:'none',stroke:C.gold}));})();
+function AFf(t,N,kd,al){const p=kd*Math.cos(t)+al,s=Math.sin(p/2);return Math.abs(s)<1e-9?1:Math.abs(Math.sin(N*p/2)/(N*s));}
+function draw(){const al=+document.getElementById('aR').value*Math.PI/180,N=+document.getElementById('nR').value,dl=+document.getElementById('dR').value,kd=2*Math.PI*dl;
+  document.getElementById('aO').textContent=document.getElementById('aR').value+'°';document.getElementById('nO').textContent=N;document.getElementById('dO').textContent=dl.toFixed(2);
+  const s=document.getElementById('polSvg');clr(s);const cx=220,cy=200,R=170;
+  [0.25,0.5,0.75,1].forEach(r=>s.appendChild(el('circle',{cx,cy,r:R*r,fill:'none',stroke:C.line})));for(let g=0;g<180;g+=30){const t=g*Math.PI/180;s.appendChild(el('line',{x1:cx-R*Math.sin(t),y1:cy+R*Math.cos(t),x2:cx+R*Math.sin(t),y2:cy-R*Math.cos(t),stroke:C.line}));}
+  txt(s,cx+4,cy-R-6,'0° (+z)',C.muted,11);txt(s,cx+R+4,cy+4,'90°',C.muted,11);
+  let mF=0;for(let i=0;i<=1800;i++){const t=i/1800*Math.PI;mF=Math.max(mF,Math.abs(Math.sin(t))*AFf(t,N,kd,al));}
+  const path=(f,col,w)=>{let d='';for(let i=0;i<=720;i++){const t=i/720*2*Math.PI,r=f(t);d+=(i?'L':'M')+(cx+R*r*Math.sin(t)).toFixed(1)+','+(cy-R*r*Math.cos(t)).toFixed(1)+' ';}s.appendChild(el('path',{d,fill:'none',stroke:col,'stroke-width':w}));};
+  path(t=>AFf(t,N,kd,al),C.acc,2);path(t=>Math.abs(Math.sin(t))*AFf(t,N,kd,al)/(mF||1),C.e,2);
+  const c=-al/kd,th=Math.abs(c)<=1?Math.acos(c)*180/Math.PI:null;
+  let hp='—';if(th!==null){const t0=th*Math.PI/180;let l=t0,r=t0;while(l>0&&AFf(l,N,kd,al)**2>0.5)l-=0.0005;while(r<Math.PI&&AFf(r,N,kd,al)**2>0.5)r+=0.0005;hp=((r-l)*180/Math.PI).toFixed(1)+'°';}
+  const sll=20*Math.log10(1/(N*Math.sin(3*Math.PI/(2*N))));
+  document.getElementById('pOut').innerHTML=[['θm (|AF| max)',th===null?'none':th.toFixed(1)+'°'],['HPBW (exact)',hp],['HPBW 0.886λ/(Nd)',(0.886/(N*dl)*180/Math.PI).toFixed(1)+'°'],['SLL (slide 7.23)',sll.toFixed(2)+' dB'],['D0 ≈ 2Nd/λ',(2*N*dl).toFixed(2)]].map(([k,v])=>`<div class="stat"><div class="k">${k}</div><div class="v">${v}</div></div>`).join('');}
+['aR','nR','dR'].forEach(i=>document.getElementById(i).addEventListener('input',draw));draw();
+</script>
+</body>
+</html>

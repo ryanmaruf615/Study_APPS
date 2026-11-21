@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Study Roadmap — Exercises to Concepts</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,800&family=Spline+Sans+Mono:wght@400;500;600&family=Spline+Sans:wght@400;500;600;700&display=swap');
+  :root{--bg:#0d1117;--panel:#161b22;--panel-2:#1c2330;--ink:#e8edf4;--muted:#8b97a7;--line:#2a3240;
+    --a:#ffb347;--b:#4fd1c5;--c:#ff5c7c;--eq:#7aa2f7;--warn:#f0b13a;--accent:#7aa2f7}
+  *{box-sizing:border-box}
+  body{margin:0;background:radial-gradient(1200px 600px at 85% -10%,#18233a 0%,transparent 60%),var(--bg);color:var(--ink);
+    font-family:'Spline Sans',system-ui,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
+  .layout{max-width:1260px;margin:0 auto;padding:30px 22px 90px;display:grid;grid-template-columns:230px 1fr;gap:30px}
+  @media(max-width:980px){.layout{grid-template-columns:1fr}.toc{position:static!important;max-height:none!important}}
+  .toc{position:sticky;top:18px;align-self:start;max-height:calc(100vh - 36px);overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 12px}
+  .toc b{display:block;font-family:'Spline Sans Mono',monospace;font-size:11px;letter-spacing:.16em;color:var(--accent);text-transform:uppercase;margin:0 6px 8px}
+  .toc a{display:block;color:var(--muted);text-decoration:none;font-size:13.5px;padding:5px 8px;border-radius:7px}
+  .toc a:hover{background:var(--panel-2);color:var(--ink)}
+  .toc .sep{height:1px;background:var(--line);margin:8px 4px}
+  header.hero{grid-column:1/-1;border-bottom:1px solid var(--line);padding-bottom:22px}
+  .kicker{font-family:'Spline Sans Mono',monospace;font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+  h1{font-family:'Fraunces',serif;font-weight:800;font-size:clamp(30px,4.6vw,48px);line-height:1.04;margin:0 0 12px}
+  h1 em{font-style:italic;color:var(--a)}
+  .lede{color:var(--muted);max-width:860px;font-size:16px;margin:0}
+  main{min-width:0}
+  section.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px 24px;margin-bottom:24px;scroll-margin-top:16px}
+  .card h2{font-family:'Fraunces',serif;font-weight:600;font-size:25px;margin:0 0 6px}
+  .card h2 .n{font-family:'Spline Sans Mono',monospace;font-size:13px;color:var(--accent);margin-right:10px;vertical-align:middle}
+  .card h3{font-size:14px;margin:20px 0 8px;color:var(--a);font-family:'Spline Sans Mono',monospace;letter-spacing:.04em;text-transform:uppercase;font-weight:500}
+  .card p,.card li{color:#cdd6e2;font-size:15px}
+  .card ul,.card ol{padding-left:22px}
+  .muted{color:var(--muted)}
+  .eqline{font-family:'Spline Sans Mono',monospace;background:#10151d;border:1px solid var(--line);border-left:3px solid var(--eq);border-radius:8px;padding:11px 14px;margin:10px 0;font-size:14.2px;color:#dbe5f0;overflow-x:auto;line-height:1.75}
+  .eqline .c{color:var(--muted)}
+  .eqline.key{border-left-color:var(--a);background:#17140d}
+  .eqline.res{border-left-color:var(--b);background:#0f1b1b}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  @media(max-width:760px){.two{grid-template-columns:1fr}}
+  .recipe{background:#111a2a;border:1px solid #2b3d5c;border-radius:12px;padding:12px 16px;margin:14px 0}
+  .recipe .t{font-family:'Spline Sans Mono',monospace;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--eq);margin-bottom:4px}
+  .recipe ol{margin:6px 0;padding-left:20px}
+  .recipe li{font-size:14.5px;margin:3px 0}
+  .note{background:#16201a;border:1px solid #2a4030;border-left:3px solid var(--b);border-radius:8px;padding:11px 14px;font-size:14px;color:#bfe3da;margin:14px 0}
+  .warn{background:#221b10;border:1px solid #4a3a1c;border-left:3px solid var(--warn);border-radius:8px;padding:11px 14px;font-size:14px;color:#f1dcb3;margin:14px 0}
+  .change{background:#1d1626;border:1px solid #3c2d52;border-left:3px solid #b48cff;border-radius:10px;padding:12px 16px;margin:16px 0}
+  .change .t{font-family:'Spline Sans Mono',monospace;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#c9a8ff;margin-bottom:4px}
+  .change li{font-size:14.3px;color:#ddd0f2;margin:4px 0}
+  details.ex{background:#121821;border:1px solid var(--line);border-radius:12px;margin:14px 0;overflow:hidden}
+  details.ex summary{cursor:pointer;padding:12px 16px;font-weight:600;color:var(--ink);list-style:none;display:flex;gap:10px;align-items:center}
+  details.ex summary::before{content:"\25B6";font-size:11px;color:var(--b);transition:.2s}
+  details.ex[open] summary::before{transform:rotate(90deg)}
+  details.ex summary .tag{font-family:'Spline Sans Mono',monospace;font-size:11px;color:var(--b);border:1px solid #234040;border-radius:999px;padding:1px 8px;font-weight:500}
+  details.ex .body{padding:0 18px 14px}
+  table.t{width:100%;border-collapse:collapse;font-size:14px;margin:10px 0}
+  table.t th,table.t td{border-bottom:1px solid var(--line);padding:8px 9px;text-align:left;vertical-align:top}
+  table.t th{font-family:'Spline Sans Mono',monospace;font-size:11.5px;letter-spacing:.06em;color:var(--muted);font-weight:500}
+  table.t td.m{font-family:'Spline Sans Mono',monospace;color:#dbe5f0;white-space:nowrap}
+  .tw{overflow-x:auto}
+  .widget{background:#0f141c;border:1px solid var(--line);border-radius:14px;padding:16px;margin:16px 0}
+  .widget .wt{font-family:'Spline Sans Mono',monospace;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--a);margin-bottom:8px}
+  svg{display:block;width:100%;height:auto;border-radius:10px;background:#0a0e14;border:1px solid var(--line)}
+  .ctrls{display:flex;flex-direction:column;gap:12px;margin-top:10px}
+  .ctrl label{display:flex;justify-content:space-between;font-size:13.5px;font-family:'Spline Sans Mono',monospace;color:var(--muted);margin-bottom:5px}
+  .ctrl label b{color:var(--ink)}
+  input[type=range]{width:100%;-webkit-appearance:none;height:5px;border-radius:5px;background:var(--line);outline:none}
+  input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:17px;height:17px;border-radius:50%;background:var(--a);cursor:pointer;border:3px solid #0d1117;box-shadow:0 0 0 1px var(--a)}
+  input[type=range]::-moz-range-thumb{width:17px;height:17px;border-radius:50%;background:var(--a);cursor:pointer;border:3px solid #0d1117}
+  select,input[type=number]{background:var(--panel-2);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:7px 9px;font-family:'Spline Sans Mono',monospace;font-size:13.5px}
+  .row{display:flex;gap:12px;flex-wrap:wrap;align-items:center;font-family:'Spline Sans Mono',monospace;font-size:13.5px;color:var(--muted)}
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-top:12px}
+  .stat{background:var(--panel-2);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+  .stat .k{font-size:11.5px;color:var(--muted);font-family:'Spline Sans Mono',monospace}
+  .stat .v{font-size:18px;font-family:'Spline Sans Mono',monospace;font-weight:600;margin-top:2px}
+  .big{font-family:'Spline Sans Mono',monospace;font-size:16px;color:var(--ink);background:var(--panel-2);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-top:10px;line-height:1.7}
+  a.x{color:var(--b);text-decoration:none;border-bottom:1px dotted var(--b)}
+  .map td:first-child{white-space:nowrap;font-family:'Spline Sans Mono',monospace;color:var(--a)}
+  footer{grid-column:1/-1;margin-top:10px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:13px;font-family:'Spline Sans Mono',monospace}
+</style>
+</head>
+<body>
+<!-- SLIDE-CHECK:BEGIN -->
+<details open id="slide-check" style="max-width:1100px;margin:14px auto 6px;padding:12px 16px;border:1px solid #2f5f56;border-left:4px solid #5fd0bd;border-radius:12px;background:#0f1f1d;color:#d8efe9;font:14px/1.55 Inter,Segoe UI,system-ui,sans-serif;position:relative;z-index:2"><summary style="cursor:pointer;font-weight:700;color:#5fd0bd">✓ Slide check — which professor’s slides this page explains</summary><ul style="margin:8px 0 0;padding-left:20px"><li style="margin:3px 0">Start with the professor’s slides: <a href="/page/lecture-1" target="_top" style="color:#7fd9c8">Lecture 1</a>, <a href="/page/lecture-2" target="_top" style="color:#7fd9c8">Lecture 2</a>, <a href="/page/lecture-3" target="_top" style="color:#7fd9c8">Lecture 3</a>, <a href="/page/lecture-4" target="_top" style="color:#7fd9c8">Lecture 4</a>, <a href="/page/lecture-5" target="_top" style="color:#7fd9c8">Lecture 5</a>, <a href="/page/lecture-6" target="_top" style="color:#7fd9c8">Lecture 6</a>, <a href="/page/lecture-7" target="_top" style="color:#7fd9c8">Lecture 7</a>, <a href="/page/lecture-8" target="_top" style="color:#7fd9c8">Lecture 8</a> (Dashboard → Professor’s Lecture Slides).</li><li style="margin:3px 0">Every exercise page now has its own “Slide check” box listing the slides it uses.</li></ul><div style="margin-top:10px;padding:8px 12px;border-radius:9px;background:#2a1d0c;border:1px solid #5a4318;color:#f3dcae"><b>Not on the slides — background only, do not use as the exam method:</b><ul style="margin:6px 0 0;padding-left:20px"><li style="margin:3px 0">The name “loss tangent” for σ/(ωε) is not used on the slides — the quantity itself appears in slide 2.28.</li></ul></div></details>
+<!-- SLIDE-CHECK:END -->
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="layout">
+  <header class="hero">
+    <p class="kicker">Field Theory &middot; Study roadmap</p>
+    <h1>Every exercise &rarr; <em>the concepts that solve it</em></h1>
+    <p class="lede">Read the concepts listed for an exercise and you can solve it, and any variation of it, without having seen the solution. Click a link to jump to that page. &ldquo;F1/F2/F3 &sect;n&rdquo; = Foundations page 1/2/3, section n.</p>
+  </header>
+
+  <nav class="toc">
+    <b>On this page</b>
+    <a href="#order">1 &middot; Reading order (Steps 1&ndash;11)</a>
+    <a href="#waves">2 &middot; Waves &amp; waveguides (Ex 2&ndash;7)</a>
+    <a href="#supp">3 &middot; Supplementary a&ndash;g</a>
+    <a href="#ant">4 &middot; Antennas (Ex 8&ndash;15)</a>
+    <a href="#flow">5 &middot; Universal solving flow</a>
+    <div class="sep"></div>
+    <a href="/page/foundations-1-maxwell-plane-waves" target="_top">Foundations 1</a>
+    <a href="/page/foundations-2-interfaces-media" target="_top">Foundations 2</a>
+    <a href="/page/foundations-3-waveguides" target="_top">Foundations 3</a>
+  </nav>
+
+  <main>
+    <section class="card" id="order">
+      <h2><span class="n">01</span>Reading order &mdash; Step 1 to Step 11</h2>
+      <p>The same numbers appear as <b>Step</b> badges on the dashboard. Each step uses only what the steps before it explained.</p>
+      <div class="tw"><table class="t map">
+        <tr><th>Step</th><th>Page</th><th>What you learn</th><th>Unlocks</th></tr>
+        <tr><td>1</td><td><a class="x" href="/page/study-roadmap" target="_top">Study Roadmap</a> (this page)</td><td>what every exercise needs</td><td>&mdash;</td></tr>
+        <tr><td>2</td><td><a class="x" href="/page/right-hand-rule" target="_top">Right-hand rule</a></td><td>&otimes;/&odot;, right vs left-handed systems</td><td>reading every figure</td></tr>
+        <tr><td>3</td><td><a class="x" href="/page/coordinate-systems-em-waves" target="_top">Coordinate Systems &amp; EM Waves</a></td><td>the 8 axis systems, total field, TE<sub>10</sub> preview, Exercise G</td><td>signs in all field equations</td></tr>
+        <tr><td>4</td><td><a class="x" href="/page/foundations-1-maxwell-plane-waves" target="_top">Foundations 1</a></td><td>phasors, Maxwell / curl, plane waves, polarization, power</td><td>Ex 2, Supp a, b</td></tr>
+        <tr><td>5</td><td><a class="x" href="/page/foundations-2-interfaces-media" target="_top">Foundations 2</a></td><td>boundary conditions, normal incidence, TE/TM, lossy &amp; anisotropic media</td><td>Ex 2c, Ex 3, Supp c, d</td></tr>
+        <tr><td>6</td><td><a class="x" href="/page/oblique-incidence-lesson" target="_top">Oblique Incidence &mdash; Lesson</a></td><td>Snell, Fresnel, critical &amp; Brewster angle, step by step</td><td>Ex 3b, Ex 5</td></tr>
+        <tr><td>7</td><td><a class="x" href="/page/oblique-incidence" target="_top">Oblique Incidence &mdash; Complete Guide</a></td><td>all phase-factor cases, TE/TM field expressions, case builder</td><td>Ex 5 fields</td></tr>
+        <tr><td>8</td><td><a class="x" href="/page/oblique-incidence-extended" target="_top">Oblique Incidence &mdash; Extended</a></td><td>&ldquo;which equation?&rdquo;, sample questions, exam notes</td><td>changed oblique questions</td></tr>
+        <tr><td>9</td><td><a class="x" href="/page/coordinate-flip-effect" target="_top">Coordinate flip effect</a></td><td>what a flipped axis does to r and t</td><td>convention traps</td></tr>
+        <tr><td>10</td><td><a class="x" href="/page/foundations-3-waveguides" target="_top">Foundations 3</a></td><td>waveguides, cut-off, evanescence, reading field pictures</td><td>Ex 4, 6, 7, Supp e, f, g</td></tr>
+        <tr><td>11</td><td><a class="x" href="/page/axis-convention-explorer" target="_top">Axis convention explorer</a></td><td>how a/b orientation changes the TE equations</td><td>rotated waveguide questions</td></tr>
+      </table></div>
+      <p class="muted" style="font-size:13.5px">Antennas (Ex 8&ndash;15) after that: <a class="x" href="/page/formula-symbol-reference" target="_top">Formula &amp; Symbol Reference</a> + <a class="x" href="/page/exam-guide-ex8-15" target="_top">Complete Exam Guide (Ex 8&ndash;15)</a>.</p>
+    </section>
+
+    <section class="card" id="waves">
+      <h2><span class="n">02</span>Waves &amp; waveguides &mdash; Exercises 2 to 7</h2>
+      <div class="tw"><table class="t map">
+        <tr><th>Exercise</th><th>Topic</th><th>Concepts to read</th><th>Solution page</th></tr>
+        <tr><td>Ex 2</td><td>circular wave, H by Maxwell, r and t</td><td>F1 &sect;1, &sect;2, &sect;5 &middot; F2 &sect;1, &sect;2</td><td><a class="x" href="/page/exercise-2" target="_top">Exercise 2</a></td></tr>
+        <tr><td>Ex 3a</td><td>rod medium &sigma; = (0, &infin;, 0)</td><td>F2 &sect;1, &sect;2, &sect;5 &middot; F1 &sect;2</td><td><a class="x" href="/page/exercise-3" target="_top">Exercise 3</a></td></tr>
+        <tr><td>Ex 3b</td><td>TE/TM at soil, skin depth</td><td>F2 &sect;3, &sect;4</td><td><a class="x" href="/page/exercise-3" target="_top">Exercise 3</a>, <a class="x" href="/page/exercise-soil-interface" target="_top">3b variant</a></td></tr>
+        <tr><td>Ex 4</td><td>parallel-plate TE modes</td><td>F3 &sect;1&ndash;3, &sect;6</td><td><a class="x" href="/page/exercise-4" target="_top">Exercise 4</a></td></tr>
+        <tr><td>Ex 5</td><td>dielectric interface, critical angle, fields in both media</td><td>F2 &sect;2, &sect;3 &middot; oblique guides</td><td><a class="x" href="/page/exercise-5" target="_top">Exercise 5</a></td></tr>
+        <tr><td>Ex 6</td><td>rectangular modes, cut-off</td><td>F3 &sect;4, &sect;5</td><td><a class="x" href="/page/exercise-6" target="_top">Exercise 6</a></td></tr>
+        <tr><td>Ex 7</td><td>E or H? E<sub>y</sub>, H by Faraday, which mode</td><td>F3 &sect;4, &sect;5 (fully worked there) &middot; F1 &sect;2</td><td><a class="x" href="/page/exercise-7" target="_top">Exercise 7</a></td></tr>
+      </table></div>
+    </section>
+
+    <section class="card" id="supp">
+      <h2><span class="n">03</span>Supplementary exercises a&ndash;g (07.01.2026)</h2>
+      <div class="tw"><table class="t map">
+        <tr><th>Exercise</th><th>Topic</th><th>Where it is solved / explained</th></tr>
+        <tr><td>Supp a</td><td>H from E, f from Z and k, E(z,t)</td><td>F1 &sect;1 + &sect;3 (worked)</td></tr>
+        <tr><td>Supp b</td><td>TEM wave towards (x+z)/&radic;2</td><td>F1 &sect;4 (worked)</td></tr>
+        <tr><td>Supp c</td><td>E, H at z = &plusmn;1 m, normal incidence</td><td>F2 &sect;2 (worked)</td></tr>
+        <tr><td>Supp d</td><td>TM at 60&deg;, tangential E (rotated drawing)</td><td>F2 &sect;3 (worked, both angle readings)</td></tr>
+        <tr><td>Supp e</td><td>attenuation of TE<sub>1</sub> below cut-off</td><td>F3 &sect;3 (worked)</td></tr>
+        <tr><td>Supp f</td><td>H components, mode name, cut-off</td><td>F3 &sect;5 (worked: TM<sub>21</sub>, 4.24 GHz)</td></tr>
+        <tr><td>Supp g</td><td>two-material rectangular guide</td><td>F3 &sect;6 + <a class="x" href="/page/coordinate-systems-em-waves" target="_top">Coordinate Systems guide &ldquo;Exercise G&rdquo;</a></td></tr>
+      </table></div>
+    </section>
+
+    <section class="card" id="ant">
+      <h2><span class="n">04</span>Antennas &mdash; Exercises 8 to 15</h2>
+      <p>This part was already covered completely by your reference pages; nothing new was needed. Where to read:</p>
+      <div class="tw"><table class="t map">
+        <tr><th>Exercise</th><th>Topic</th><th>Concepts</th><th>Solution page</th></tr>
+        <tr><td>Ex 8</td><td>parabolic reflector: HPBW, SLL, D, G, far field</td><td><a class="x" href="/page/formula-symbol-reference" target="_top">Formula Ref A1, A2, A6</a></td><td><a class="x" href="/page/exercise-8" target="_top">Ex 8</a>, <a class="x" href="/page/exercise-8-study-guide" target="_top">study guide</a></td></tr>
+        <tr><td>Ex 9</td><td>car antenna: radiation efficiency of a short dipole (1 / 20 MHz)</td><td>Formula Ref A3 (R<sub>rad</sub>, R<sub>L</sub>), F2 &sect;4 (skin effect)</td><td><a class="x" href="/page/exercise-9" target="_top">Ex 9</a>, extra: <a class="x" href="/page/double-dipole-guide" target="_top">double-dipole guide</a></td></tr>
+        <tr><td>Ex 10</td><td>directivity of a 45&deg; cone</td><td>Formula Ref A2</td><td><a class="x" href="/page/exercise-10" target="_top">Ex 10</a>, <a class="x" href="/page/exercise-10-guide" target="_top">topic guide</a></td></tr>
+        <tr><td>Ex 11</td><td>linear array: AF, SLL, HPBW</td><td>Formula Ref A4, A5</td><td><a class="x" href="/page/exercise-11" target="_top">Ex 11</a>, <a class="x" href="/page/exercise-11-study-guide" target="_top">study guide</a></td></tr>
+        <tr><td>Ex 12</td><td>cellular downlink, 8 users, Friis</td><td>Formula Ref A7</td><td><a class="x" href="/page/exercise-12" target="_top">Ex 12</a>, <a class="x" href="/page/exercise-12-guide" target="_top">topic guide</a></td></tr>
+        <tr><td>Ex 13</td><td>finite dipoles</td><td>Formula Ref A3</td><td><a class="x" href="/page/exercise-13" target="_top">Ex 13</a></td></tr>
+        <tr><td>Ex 14</td><td>anechoic-chamber measurement, gain, effective area</td><td>Formula Ref A7</td><td><a class="x" href="/page/exercise-14" target="_top">Ex 14</a>, <a class="x" href="/page/exercise-14-guide" target="_top">topic guide</a></td></tr>
+        <tr><td>Ex 15</td><td>rectangular aperture</td><td>Formula Ref A6</td><td><a class="x" href="/page/exercise-15" target="_top">Ex 15</a></td></tr>
+      </table></div>
+    </section>
+
+    <section class="card" id="flow">
+      <h2><span class="n">05</span>Universal solving flow (for any changed question)</h2>
+      <div class="recipe"><div class="t">Do these 7 things, in this order</div><ol>
+        <li><b>Draw / redraw the geometry</b> with a right-handed system. Mark the normal, the direction of travel, and which field is &odot;/&otimes;.</li>
+        <li><b>Classify:</b> plane wave in a medium? Interface (normal or oblique, TE or TM)? Waveguide (parallel plate or rectangular, TE or TM)? Antenna?</li>
+        <li><b>List the material numbers:</b> n, Z, k, &lambda; for every region (F1 &sect;3), and the loss tangent if &sigma; &ne; 0 (F2 &sect;4).</li>
+        <li><b>Write every wave with its phase factor</b> e<sup>&minus;jk&middot;r</sup>, with the right sign for its direction.</li>
+        <li><b>Apply the boundary conditions</b> (tangential E, tangential H) or the waveguide wall conditions.</li>
+        <li><b>Get the other field</b> with Faraday / Amp&egrave;re or H = (1/Z)k&#770; &times; E.</li>
+        <li><b>Check:</b> 1 + r = t, E<sub>tan</sub> continuous, power balance R + T = 1, units, special angles (Brewster, critical), cut-off.</li>
+      </ol></div>
+    </section>
+  </main>
+  <footer>Study roadmap &middot; links open inside the Study Hub viewer.</footer>
+</div>
+</body>
+</html>

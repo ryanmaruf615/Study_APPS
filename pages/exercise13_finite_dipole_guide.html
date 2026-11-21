@@ -1,0 +1,792 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Exercise 13 — Finite-Length Dipoles</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Syne:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a0c10;--bg2:#111318;--bg3:#181c24;--bg4:#1e2330;
+--border:rgba(255,255,255,0.07);--border2:rgba(255,255,255,0.14);
+--text:#e8eaf0;--text2:#c2c6d6;--text3:#9096ac;--muted:#7a8099;--dim:#3d4460;
+--blue:#5b8df6;--blue2:#8fb2ff;--green:#3ecfaa;--teal2:#5fe3c0;--orange:#f0854a;
+--purple:#c97cf4;--yellow:#f5c842;--red:#f0554a;--amber:#f0a83a;
+--acc:#c97cf4;--acc2:#8fb2ff;
+--mono:'JetBrains Mono',monospace;--sans:'Syne',sans-serif;}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);font-size:14px;line-height:1.65}
+.container{max-width:1100px;margin:0 auto;padding:0 24px}
+.nav{background:rgba(10,12,16,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--border2);position:sticky;top:0;z-index:300}
+.nav-inner{max-width:1100px;margin:0 auto;padding:0 24px;display:flex;align-items:center;gap:4px;height:52px;overflow-x:auto;scrollbar-width:none}
+.nav-inner::-webkit-scrollbar{display:none}
+.nav-brand{font-family:var(--mono);font-weight:700;font-size:12px;color:var(--acc);letter-spacing:.04em;padding-right:16px;border-right:1px solid var(--border2);margin-right:8px;flex-shrink:0}
+.nav a{color:var(--muted);text-decoration:none;font-size:11.5px;font-weight:500;padding:6px 10px;border-radius:6px;white-space:nowrap;font-family:var(--mono);transition:all .15s;flex-shrink:0}
+.nav a:hover{color:var(--text);background:var(--bg3)}
+.hero{padding:52px 0 36px;border-bottom:1px solid var(--border)}
+.tag{display:inline-block;font-family:var(--mono);font-size:11px;color:var(--acc);background:rgba(91,141,246,.1);border:1px solid rgba(91,141,246,.3);padding:4px 12px;border-radius:20px;margin-bottom:18px}
+h1{font-size:2.1rem;font-weight:800;letter-spacing:-.02em;margin-bottom:12px}
+.hero p{color:var(--text3);font-size:14.5px;max-width:700px}
+section{padding:40px 0;border-bottom:1px solid var(--border)}
+.sec-head{display:flex;align-items:baseline;gap:12px;margin-bottom:20px;flex-wrap:wrap}
+.bar{width:4px;height:22px;background:linear-gradient(var(--acc),var(--acc2));border-radius:2px;display:inline-block}
+h2{font-size:1.4rem;font-weight:700;letter-spacing:-.01em}
+.sec-sub{color:var(--muted);font-size:12px;font-family:var(--mono)}
+.card{background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:18px 20px;margin-bottom:14px}
+.card .name{font-weight:700;font-size:14.5px;margin-bottom:8px;color:var(--text)}
+.formula{font-family:var(--mono);background:var(--bg4);border-radius:7px;padding:12px 14px;margin:10px 0;font-size:13.5px;color:var(--blue2);overflow-x:auto}
+.desc{color:var(--text3);font-size:13px;line-height:1.6}
+.note{color:var(--amber);font-size:12px;margin-top:8px;font-family:var(--mono)}
+.tip{color:var(--teal2);font-size:12.5px;margin-top:8px;font-family:var(--mono)}
+.step{display:flex;gap:14px;margin-bottom:18px}
+.step-num{flex-shrink:0;width:30px;height:30px;border-radius:8px;background:var(--bg4);border:1px solid var(--border2);display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-weight:700;color:var(--acc);font-size:13px}
+.step-content{flex:1}
+.step-content .stitle{font-weight:700;margin-bottom:4px;font-size:13.5px}
+.result-box{background:rgba(62,207,170,.08);border:1px solid rgba(62,207,170,.3);border-radius:10px;padding:14px 18px;margin-top:10px}
+.result-box .rlabel{font-family:var(--mono);font-size:10.5px;color:var(--teal2);text-transform:uppercase;letter-spacing:.05em;margin-bottom:4px}
+.result-box .rval{font-family:var(--mono);font-size:15px;color:var(--text);font-weight:700}
+canvas{width:100%;background:var(--bg2);border:1px solid var(--border2);border-radius:12px;display:block}
+.calc-panel{background:var(--bg2);border:1px solid var(--border2);border-radius:14px;padding:22px;margin-top:16px}
+.calc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+.calc-row{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.calc-row label{font-size:11.5px;color:var(--text3);width:120px;flex-shrink:0;font-family:var(--mono)}
+.calc-row input,.calc-row select{flex:1;background:var(--bg4);border:1px solid var(--border2);border-radius:6px;padding:7px 10px;color:var(--text);font-family:var(--mono);font-size:12.5px}
+.calc-out-row{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--border);font-family:var(--mono);font-size:12.5px}
+.calc-out-row span:first-child{color:var(--muted)}
+.calc-out-row span:last-child{color:var(--teal2);font-weight:700;text-align:right}
+.twist-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.twist-card{background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:16px;cursor:pointer;transition:border .15s}
+.twist-card:hover{border-color:var(--acc)}
+.twist-card .tcat{font-family:var(--mono);font-size:10px;color:var(--acc);text-transform:uppercase;margin-bottom:6px}
+.twist-card .tq{font-size:13px;font-weight:600;margin-bottom:8px}
+.twist-card .tans{font-size:12px;color:var(--text3);max-height:0;overflow:hidden;transition:max-height .3s}
+.twist-card.open .tans{max-height:600px;margin-top:8px}
+.twist-card .thint{font-family:var(--mono);font-size:10.5px;color:var(--dim)}
+.tbl-wrap{background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:6px 12px;overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+th{text-align:left;color:var(--muted);font-family:var(--mono);font-weight:500;font-size:11px;text-transform:uppercase;padding:8px 12px;border-bottom:1px solid var(--border2)}
+td{padding:9px 12px;border-bottom:1px solid var(--border);color:var(--text2)}
+td.mono{font-family:var(--mono)}
+.controls-row{display:flex;gap:16px;flex-wrap:wrap;margin-top:14px;align-items:center}
+.controls-row label{font-family:var(--mono);font-size:11.5px;color:var(--text3);display:flex;align-items:center;gap:6px}
+.controls-row input[type=range]{width:130px}
+.catcount{display:inline-block;background:var(--bg4);color:var(--acc);font-family:var(--mono);font-size:11px;padding:3px 10px;border-radius:12px;margin-left:8px}
+ul.tips{padding-left:20px;color:var(--text2);font-size:13px;line-height:2}
+footer{padding:30px 0;text-align:center;color:var(--dim);font-family:var(--mono);font-size:11px}
+</style></head><body>
+<!-- SLIDE-CHECK:BEGIN -->
+<details open id="slide-check" style="max-width:1100px;margin:14px auto 6px;padding:12px 16px;border:1px solid #2f5f56;border-left:4px solid #5fd0bd;border-radius:12px;background:#0f1f1d;color:#d8efe9;font:14px/1.55 Inter,Segoe UI,system-ui,sans-serif;position:relative;z-index:2"><summary style="cursor:pointer;font-weight:700;color:#5fd0bd">✓ Slide check — the solution on this page uses only the professor’s slides</summary><ul style="margin:8px 0 0;padding-left:20px"><li style="margin:3px 0"><a href="/page/lecture-8#s8-6" target="_top" style="color:#7fd9c8">8.6</a> sinusoidal current I(z) = I₀ sin[k(l/2 − |z|)], <a href="/page/lecture-8#s8-7" target="_top" style="color:#7fd9c8">8.7</a> far field of a finite dipole</li><li style="margin:3px 0"><a href="/page/lecture-8#s8-8" target="_top" style="color:#7fd9c8">8.8</a> power patterns λ/2, λ, <a href="/page/lecture-8#s8-10" target="_top" style="color:#7fd9c8">8.10</a> HPBW / D₀ table</li><li style="margin:3px 0"><a href="/page/lecture-7#s7-3" target="_top" style="color:#7fd9c8">7.3</a> R<sub>rad</sub> of ideal and short dipole, <a href="/page/lecture-8#s8-13" target="_top" style="color:#7fd9c8">8.13</a> Re{Z<sub>A</sub>} plot (λ/2 ≈ 73 Ω)</li><li style="margin:3px 0"><a href="/page/lecture-7#s7-4" target="_top" style="color:#7fd9c8">7.4</a> R<sub>s</sub>, R<sub>L</sub>, ε<sub>rad</sub>, <a href="/page/lecture-6#s6-38" target="_top" style="color:#7fd9c8">6.38</a> G = ε<sub>rad</sub>D</li><li style="margin:3px 0"><a href="/page/lecture-8#s8-21" target="_top" style="color:#7fd9c8">8.21</a> quarter-wave monopole = λ/2 dipole, <a href="/page/lecture-8#s8-24" target="_top" style="color:#7fd9c8">8.24</a> D₀ = 5.16 dB</li></ul><div style="margin-top:10px;padding:8px 12px;border-radius:9px;background:#2a1d0c;border:1px solid #5a4318;color:#f3dcae"><b>Not on the slides — background only, do not use as the exam method:</b><ul style="margin:6px 0 0;padding-left:20px"><li style="margin:3px 0">The “typical setup” (λ/2 at 300 MHz, copper) is a model task — there is no official Exercise 13 sheet in the PDF folder.</li><li style="margin:3px 0">Monopole radiation resistance ≈ 36.5 Ω and exact values like 73.1 Ω — not stated on the slides (slide 8.13 only shows the plot).</li></ul></div></details>
+<!-- SLIDE-CHECK:END -->
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<nav class="nav"><div class="nav-inner">
+<span class="nav-brand">EXERCISE 13</span>
+<a href="#problem">Problem</a><a href="#theory">Theory</a><a href="#table">Master Table</a>
+<a href="#viz">Pattern Plotter</a><a href="#resistance">R_rad &amp; Efficiency</a><a href="#monopole">Monopole</a>
+<a href="#tips">Tips</a><a href="#calc">Calculator</a><a href="#twists">Twists</a>
+</div></nav>
+
+<div class="hero"><div class="container">
+<div class="tag">Field Theory &middot; Exercise 13 &middot; Finite-Length Dipoles</div>
+<h1>Exercise 13 &mdash; Finite-Length Dipole Antennas</h1>
+<p>Real dipoles have length. As l/&lambda; grows the pattern narrows, directivity rises, and eventually the main lobe splits. This exercise covers the standard dipole family &mdash; ideal, short, half-wave, full-wave &mdash; plus radiation resistance, efficiency and the quarter-wave monopole.</p>
+</div></div>
+
+<section id="problem"><div class="container">
+<div class="sec-head"><span class="bar"></span><h2>The Problem</h2></div>
+<div class="card">
+<div class="name">Typical setup</div>
+<div class="desc">A finite-length dipole of length l carries a sinusoidal current distribution and operates at frequency f. Given its electrical length l/&lambda;, wire radius a, and conductivity &sigma;, determine its radiation characteristics.</div>
+<div class="formula">Typical givens: l/&lambda; = 1/2 &nbsp;|&nbsp; f = 300 MHz &nbsp;|&nbsp; a = 1 mm &nbsp;|&nbsp; &sigma; = 5.8&times;10&#8311; S/m (copper)</div>
+<div class="name" style="margin-top:14px">Find</div>
+<div class="desc">
+(a) The HPBW and directivity from the slide table &nbsp;&middot;&nbsp;
+(b) The radiation resistance R_rad &nbsp;&middot;&nbsp;
+(c) The loss resistance R_L and radiation efficiency &epsilon;_rad &nbsp;&middot;&nbsp;
+(d) The gain G, and the far-field distance
+</div>
+</div>
+</div></section>
+
+<section id="theory"><div class="container">
+<div class="sec-head"><span class="bar"></span><h2>Theory &mdash; The Dipole Family</h2></div>
+<div class="card">
+<div class="name">Three regimes, three sets of formulas</div>
+<div class="tbl-wrap"><table>
+<tr><th>Type</th><th>Length</th><th>Current distribution</th><th>Pattern</th><th>D&#8320;</th></tr>
+<tr><td>Ideal (Hertzian)</td><td class="mono">&Delta;l &laquo; &lambda;</td><td>Uniform</td><td class="mono">sin&theta;</td><td class="mono">1.5 (1.76 dBi)</td></tr>
+<tr><td>Short dipole</td><td class="mono">l &lt; &lambda;/10</td><td>Triangular</td><td class="mono">sin&theta;</td><td class="mono">1.5 (1.76 dBi)</td></tr>
+<tr><td>Finite-length</td><td class="mono">l ~ &lambda;</td><td>Sinusoidal</td><td class="mono">see below</td><td class="mono">from table</td></tr>
+</table></div>
+<div class="note">Ideal and short dipoles share the same sin&theta; pattern and the same D&#8320;=1.5 &mdash; the different current distribution changes only the radiated POWER and radiation RESISTANCE, not the pattern shape.</div>
+</div>
+<div class="card">
+<div class="name">General finite-length dipole pattern</div>
+<div class="formula">F(&theta;) &prop; [cos(k(l/2)cos&theta;) &minus; cos(k l/2)] / sin&theta;</div>
+<div class="desc">This is the exact normalized pattern for a sinusoidal current distribution. Setting l&rarr;0 recovers sin&theta;. It's the source of every value in the HPBW/D&#8320; table below.</div>
+</div>
+<div class="card">
+<div class="name">Power and resistance formulas (exam sheet)</div>
+<div class="formula">Ideal: P_rad,i = (&pi;/3)&middot;Z&#8320;&middot;I&#8320;&sup2;&middot;(&Delta;l/&lambda;)&sup2; &nbsp;&nbsp;|&nbsp;&nbsp; R_rad,i = 80&pi;&sup2;(&Delta;l/&lambda;)&sup2;</div>
+<div class="formula">Short: P_rad,s = (&pi;/12)&middot;Z&#8320;&middot;I&#8320;&sup2;&middot;(l/&lambda;)&sup2; &nbsp;&nbsp;|&nbsp;&nbsp; R_rad,s = 20&pi;&sup2;(l/&lambda;)&sup2;</div>
+<div class="desc">Note the factor of 4: R_rad,s = R_rad,i/4 for the same length. The triangular current distribution has half the average current, and power goes as current squared.</div>
+<div class="formula">R_L,i &asymp; (l / 2&pi;a)&middot;&radic;(&omega;&mu;/2&sigma;) &nbsp;&nbsp;|&nbsp;&nbsp; R_L,s &asymp; (1/3)&middot;R_L,i</div>
+<div class="formula">&epsilon;_rad = R_rad / (R_rad + R_L) &nbsp;&nbsp;|&nbsp;&nbsp; G = &epsilon;_rad &middot; D&#8320;</div>
+</div>
+</div></section>
+
+<section id="table"><div class="container">
+<div class="sec-head"><span class="bar"></span><h2>The Master Table (Part 8, slide 10)</h2><span class="sec-sub">Memorize this &mdash; it's directly examinable</span></div>
+<div class="tbl-wrap"><table>
+<tr><th>l/&lambda;</th><th>&laquo; 1</th><th>1/4</th><th>1/2</th><th>3/4</th><th>1</th><th>5/4</th></tr>
+<tr><td class="mono">HPBW (&deg;)</td><td class="mono">90</td><td class="mono">87</td><td class="mono">78</td><td class="mono">64</td><td class="mono">47.8</td><td class="mono">32</td></tr>
+<tr><td class="mono">D&#8320; (linear)</td><td class="mono">1.5</td><td class="mono">1.53</td><td class="mono">1.64</td><td class="mono">1.88</td><td class="mono">2.41</td><td class="mono">3.28</td></tr>
+<tr><td class="mono">D&#8320; (dBi)</td><td class="mono">1.76</td><td class="mono">1.85</td><td class="mono">2.15</td><td class="mono">2.74</td><td class="mono">3.82</td><td class="mono">5.16</td></tr>
+</table></div>
+<div class="tip">Two anchors to memorize above all: <b>half-wave dipole (l/&lambda;=1/2): HPBW=78&deg;, D&#8320;=1.64 = 2.15 dBi</b> and <b>ideal dipole: D&#8320;=1.5 = 1.76 dBi</b>. Almost every dipole question starts from one of these.</div>
+<div class="card" style="margin-top:14px">
+<div class="name">The trend and why it reverses</div>
+<div class="desc">From l/&lambda;=0 up to about 1.25, longer means narrower and more directive &mdash; the current distribution spans more wavelengths so the radiation adds constructively over a longer aperture. Beyond roughly l/&lambda;&asymp;1.25 the current reverses direction along parts of the wire, producing destructive interference: the main lobe splits into multiple lobes and the on-axis directivity actually falls. That's why the table stops at 5/4.</div>
+</div>
+</div></section>
+
+<section id="viz"><div class="container">
+<div class="sec-head"><span class="bar"></span><h2>Pattern Plotter</h2><span class="sec-sub">Watch the lobe narrow, then split</span></div>
+<canvas id="dipCanvas" width="900" height="440"></canvas>
+<div class="controls-row">
+<label>l/&lambda; <input type="range" id="v-l" min="0.05" max="2" step="0.05" value="0.5"><span id="v-l-val">0.50</span></label>
+</div>
+<div class="result-box"><div class="rlabel">Live</div><div class="rval" id="viz-out">&mdash;</div></div>
+</div></section>
+
+<section id="resistance"><div class="container">
+<div class="sec-head"><span class="bar"></span><h2>Radiation Resistance, Loss &amp; Efficiency</h2></div>
+<div class="step"><div class="step-num">1</div><div class="step-content">
+<div class="stitle">Radiation resistance grows with the SQUARE of electrical length</div>
+<div class="desc">R_rad,i = 80&pi;&sup2;(&Delta;l/&lambda;)&sup2; &asymp; 790(&Delta;l/&lambda;)&sup2;. A very short antenna has a tiny R_rad &mdash; which is exactly why electrically small antennas are inefficient.</div>
+<div class="formula">&Delta;l/&lambda; = 0.01 &rarr; R_rad = 790(0.0001) = 0.079 &Omega; &nbsp;(tiny!)</div>
+<div class="formula">&Delta;l/&lambda; = 0.1 &rarr; R_rad = 790(0.01) = 7.9 &Omega;</div>
+</div></div>
+<div class="step"><div class="step-num">2</div><div class="step-content">
+<div class="stitle">Loss resistance comes from skin effect</div>
+<div class="desc">The &radic;(&omega;&mu;/2&sigma;) term is the surface resistance R_s. Because it grows as &radic;f while R_rad grows as f&sup2; (through (l/&lambda;)&sup2;), efficiency generally improves with frequency for a fixed physical length.</div>
+<div class="formula">R_s = &radic;(&omega;&mu;/2&sigma;) &nbsp;&nbsp;|&nbsp;&nbsp; R_L,i = (l/2&pi;a)&middot;R_s</div>
+</div></div>
+<div class="step"><div class="step-num">3</div><div class="step-content">
+<div class="stitle">Efficiency is the competition between them</div>
+<div class="formula">&epsilon;_rad = R_rad/(R_rad+R_L)</div>
+<div class="desc">If R_rad &#8811; R_L, efficiency &rarr; 100%. If they're comparable (electrically small antennas), efficiency collapses. A thicker wire (larger a) lowers R_L and helps.</div>
+</div></div>
+<div class="note">The classic exam story: an antenna at l/&lambda;=0.01 might have R_rad=0.079 &Omega; against R_L=1 &Omega;, giving &epsilon;_rad=7.3% &mdash; over 90% of the input power turned into heat. This is why "electrically small antennas are inefficient" is a standard conceptual answer.</div>
+</div></section>
+
+<section id="monopole"><div class="container">
+<div class="sec-head"><span class="bar"></span><h2>The Quarter-Wave Monopole</h2></div>
+<div class="card">
+<div class="name">Image theory: half the antenna, double the directivity</div>
+<div class="formula">F(&theta;) = cos(&pi;/2 &middot; cos&theta;) / sin&theta; &nbsp;&rarr;&nbsp; D&#8320; = 3.28 = 5.16 dBi</div>
+<div class="desc">A &lambda;/4 monopole over a perfect ground plane radiates only into the upper hemisphere. The ground plane's image makes it behave electrically like a &lambda;/2 dipole, but with all the power confined to half the space. Same total power into half the solid angle &rArr; exactly double the directivity of the half-wave dipole (1.64 &times; 2 = 3.28).</div>
+<div class="tbl-wrap"><table>
+<tr><th>Property</th><th>&lambda;/2 dipole</th><th>&lambda;/4 monopole</th><th>Relation</th></tr>
+<tr><td>D&#8320;</td><td class="mono">1.64 (2.15 dBi)</td><td class="mono">3.28 (5.16 dBi)</td><td class="mono">&times;2 (+3.01 dB)</td></tr>
+<tr><td>R_rad</td><td class="mono">~73 &Omega;</td><td class="mono">~36.5 &Omega;</td><td class="mono">&divide;2</td></tr>
+<tr><td>Physical length</td><td class="mono">&lambda;/2</td><td class="mono">&lambda;/4</td><td class="mono">&divide;2</td></tr>
+<tr><td>Coverage</td><td>Full sphere</td><td>Upper hemisphere</td><td>Half</td></tr>
+</table></div>
+<div class="tip">Memory hook: the monopole gets +3 dB of directivity and half the radiation resistance, for half the physical size &mdash; because the ground plane does the other half's job.</div>
+</div>
+</div></section>
+
+<section id="tips"><div class="container">
+<div class="sec-head"><span class="bar"></span><h2>Tips &amp; Tricks</h2></div>
+<div class="card"><ul class="tips">
+<li><b>Read l/&lambda; off the table first.</b> If the question gives a standard length (1/4, 1/2, 3/4, 1, 5/4), the HPBW and D&#8320; are table lookups &mdash; no integration needed.</li>
+<li><b>Ideal vs. short matters only for POWER, not pattern.</b> Both have sin&theta; and D&#8320;=1.5. Only R_rad and P_rad differ (factor of 4).</li>
+<li><b>R_rad,s = R_rad,i / 4</b> and <b>R_L,s = R_L,i / 3</b>. Two different factors &mdash; don't mix them up.</li>
+<li><b>l is the TOTAL length</b> of a dipole; each arm is l/2. In the pattern formula the term is k(l/2)cos&theta;, using the half-length. Getting this wrong doubles or halves your argument.</li>
+<li><b>Efficiency is a ratio of resistances</b>, never of powers or lengths. Compute both R's first, then divide.</li>
+<li><b>Far-field distance uses D = the antenna's largest dimension</b>, which for a dipole is its length l &mdash; not its directivity.</li>
+<li><b>Half-wave dipole R_rad &asymp; 73 &Omega;</b> is worth memorizing &mdash; it's why 75 &Omega; coax exists and why matching is easy for this length.</li>
+<li><b>Beyond l/&lambda; &asymp; 1.25 the pattern splits.</b> If a question asks about l/&lambda;=1.5 or 2, expect multiple lobes and a directivity that no longer follows the increasing trend.</li>
+<li><b>Thicker wire (bigger a) = lower R_L = better efficiency.</b> A standard "how would you improve this antenna" answer.</li>
+</ul></div>
+</div></section>
+
+<section id="calc"><div class="container">
+<div class="sec-head"><span class="bar"></span><h2>Live Calculator</h2></div>
+<div class="calc-panel"><div class="calc-grid">
+<div>
+<div class="calc-row"><label>l/&lambda;</label><input type="number" id="c-ll" value="0.5" step="0.01"></div>
+<div class="calc-row"><label>f (MHz)</label><input type="number" id="c-f" value="300"></div>
+<div class="calc-row"><label>wire radius a (mm)</label><input type="number" id="c-a" value="1" step="0.1"></div>
+<div class="calc-row"><label>&sigma; (MS/m)</label><input type="number" id="c-sig" value="58"></div>
+<div class="calc-row"><label>type
+<select id="c-type"><option value="s">Short (triangular)</option><option value="i">Ideal (uniform)</option></select></label></div>
+</div>
+<div>
+<div class="calc-out-row"><span>&lambda;</span><span id="o-lam">1.000 m</span></div>
+<div class="calc-out-row"><span>physical length l</span><span id="o-l">0.500 m</span></div>
+<div class="calc-out-row"><span>D&#8320; (table/interp)</span><span id="o-d0">1.64 (2.15 dBi)</span></div>
+<div class="calc-out-row"><span>HPBW (table/interp)</span><span id="o-hp">78.0&deg;</span></div>
+<div class="calc-out-row"><span>R_rad</span><span id="o-rrad">49.3 &Omega;</span></div>
+<div class="calc-out-row"><span>skin depth &delta;</span><span id="o-skin">3.81 &micro;m</span></div>
+<div class="calc-out-row"><span>R_L</span><span id="o-rl">0.362 &Omega;</span></div>
+<div class="calc-out-row"><span>&epsilon;_rad</span><span id="o-eff">99.3%</span></div>
+<div class="calc-out-row"><span>Gain G</span><span id="o-gain">1.63 (2.12 dBi)</span></div>
+<div class="calc-out-row"><span>far-field r_min</span><span id="o-ff">0.500 m</span></div>
+</div>
+</div></div>
+<div class="note" style="margin-top:10px">R_rad here uses the short-dipole formula 20&pi;&sup2;(l/&lambda;)&sup2; (or 80&pi;&sup2; for ideal). These are valid for l &laquo; &lambda;; for l/&lambda; near 1/2 the true value is ~73 &Omega; and must come from the slides, not this approximation.</div>
+</div></section>
+
+<section id="twists"><div class="container">
+<div class="sec-head"><span class="bar"></span><h2>Exam Twist Variants<span class="catcount" id="twistcount"></span></h2><span class="sec-sub">Click any card to reveal</span></div>
+<div class="twist-grid">
+
+<div class="twist-card"><div class="tcat">A &middot; Table lookup</div><div class="tq">"A dipole has l = 0.75&lambda;. State its HPBW and directivity in dBi."</div>
+<div class="tans">Straight from the table: HPBW = 64&deg;, D&#8320; = 1.88 = 10log(1.88) = 2.74 dBi.</div>
+<div class="thint">Pure table lookup. Know the table and this is free marks.</div></div>
+
+<div class="twist-card"><div class="tcat">A &middot; Table lookup</div><div class="tq">"Which standard dipole length gives HPBW closest to 50&deg;?"</div>
+<div class="tans">From the table, l/&lambda;=1 gives HPBW=47.8&deg; &mdash; the closest. (3/4 gives 64&deg;, 5/4 gives 32&deg;.)</div>
+<div class="thint">Reverse table lookup &mdash; scan the HPBW row instead of the length row.</div></div>
+
+<div class="twist-card"><div class="tcat">A &middot; Interpolation</div><div class="tq">"Estimate the directivity of a dipole with l = 0.6&lambda;."</div>
+<div class="tans">Between l/&lambda;=0.5 (D&#8320;=1.64) and 0.75 (D&#8320;=1.88). Linear interpolation: 1.64+(0.1/0.25)(1.88&minus;1.64)=1.64+0.4(0.24)=1.736 &asymp; 1.74 (2.40 dBi).</div>
+<div class="thint">Linear interpolation between table entries is acceptable when the question says "estimate."</div></div>
+
+<div class="twist-card"><div class="tcat">B &middot; Radiation resistance</div><div class="tq">"An ideal dipole has &Delta;l = &lambda;/20. Find R_rad."</div>
+<div class="tans">R_rad,i = 80&pi;&sup2;(&Delta;l/&lambda;)&sup2; = 80&pi;&sup2;(0.05)&sup2; = 789.6&times;0.0025 = 1.97 &Omega;.</div>
+<div class="thint">80&pi;&sup2; &asymp; 790. Memorize that number for speed.</div></div>
+
+<div class="twist-card"><div class="tcat">B &middot; Radiation resistance</div><div class="tq">"A short dipole of the same length &lambda;/20. Find R_rad and compare."</div>
+<div class="tans">R_rad,s = 20&pi;&sup2;(l/&lambda;)&sup2; = 197.4&times;0.0025 = 0.494 &Omega; &mdash; exactly one quarter of the ideal-dipole value (1.97 &Omega;).</div>
+<div class="thint">The factor 4 comes from the triangular current having half the average value (and power &prop; I&sup2;).</div></div>
+
+<div class="twist-card"><div class="tcat">B &middot; Reversed</div><div class="tq">"What length is needed for an ideal dipole to have R_rad = 50 &Omega;?"</div>
+<div class="tans">50 = 790(&Delta;l/&lambda;)&sup2; &rArr; (&Delta;l/&lambda;)&sup2; = 0.0633 &rArr; &Delta;l/&lambda; = 0.2516. But note: at &Delta;l/&lambda;&asymp;0.25 the "ideal dipole" assumption (&Delta;l&laquo;&lambda;) is already violated, so this formula is being pushed past its validity &mdash; worth stating in the answer.</div>
+<div class="thint">Always check whether the approximation you're inverting is still valid at the answer.</div></div>
+
+<div class="twist-card"><div class="tcat">C &middot; Efficiency</div><div class="tq">"A short dipole has R_rad = 0.5 &Omega; and R_L = 2 &Omega;. Find &epsilon;_rad and the gain if D&#8320;=1.5."</div>
+<div class="tans">&epsilon;_rad = 0.5/(0.5+2) = 0.2 = 20%. G = 0.2&times;1.5 = 0.3 = &minus;5.2 dBi. Note the gain is <b>negative in dBi</b> &mdash; the antenna radiates less than an isotropic radiator would with the same input power, because 80% is lost as heat.</div>
+<div class="thint">Negative dBi gain is entirely possible for lossy electrically-small antennas.</div></div>
+
+<div class="twist-card"><div class="tcat">C &middot; Efficiency</div><div class="tq">"How does doubling the wire radius affect efficiency?"</div>
+<div class="tans">R_L &prop; 1/a, so doubling a halves R_L. If originally R_rad=1 &Omega;, R_L=1 &Omega; (&epsilon;=50%), now R_L=0.5 &Omega; giving &epsilon;=1/1.5=66.7%. Radiation resistance is unaffected by wire radius.</div>
+<div class="thint">Thicker wire = less loss = better efficiency. R_rad doesn't care about radius.</div></div>
+
+<div class="twist-card"><div class="tcat">C &middot; Efficiency</div><div class="tq">"Why are electrically small antennas (l &laquo; &lambda;) inefficient?"</div>
+<div class="tans">R_rad &prop; (l/&lambda;)&sup2; collapses quadratically as the antenna shrinks, while R_L falls only linearly with length. So R_L comes to dominate R_rad, and &epsilon;_rad=R_rad/(R_rad+R_L) plummets. Almost all input power becomes heat rather than radiation.</div>
+<div class="thint">The quadratic-vs-linear scaling argument is the complete answer here.</div></div>
+
+<div class="twist-card"><div class="tcat">D &middot; Monopole</div><div class="tq">"Compare a &lambda;/4 monopole with a &lambda;/2 dipole in directivity and radiation resistance."</div>
+<div class="tans">Monopole: D&#8320;=3.28 (5.16 dBi), R_rad&asymp;36.5 &Omega;. Dipole: D&#8320;=1.64 (2.15 dBi), R_rad&asymp;73 &Omega;. The monopole has exactly double the directivity (+3.01 dB) and half the radiation resistance, at half the physical length.</div>
+<div class="thint">The "&times;2 D&#8320;, &divide;2 R_rad" pairing is the single most testable monopole fact.</div></div>
+
+<div class="twist-card"><div class="tcat">D &middot; Monopole</div><div class="tq">"Why does the monopole have double the directivity of the equivalent dipole?"</div>
+<div class="tans">The ground plane confines radiation to the upper hemisphere only. Directivity is D&#8320;=4&pi;/&Omega;_A, and halving the beam solid angle (hemisphere instead of full sphere) exactly doubles D&#8320;. The pattern SHAPE in the upper half is identical to the dipole's.</div>
+<div class="thint">Ties directly back to the Ex.10 solid-angle reasoning &mdash; a likely cross-exercise question.</div></div>
+
+<div class="twist-card"><div class="tcat">D &middot; Monopole</div><div class="tq">"A monopole must operate at 100 MHz. What physical height is needed, and what if the ground plane is imperfect?"</div>
+<div class="tans">&lambda;=c/f=3m, so height=&lambda;/4=0.75m. An imperfect (finite or lossy) ground plane degrades the image, lowering directivity below 3.28, distorting the pattern (tilting the main lobe upward), and adding ground loss resistance which reduces efficiency.</div>
+<div class="thint">Real ground planes are a favourite "what could go wrong" discussion point.</div></div>
+
+<div class="twist-card"><div class="tcat">E &middot; Pattern splitting</div><div class="tq">"What happens to the pattern when l/&lambda; = 1.5?"</div>
+<div class="tans">Beyond l/&lambda;&asymp;1.25 the current reverses phase along parts of the wire, so contributions interfere destructively at broadside. The main lobe splits into multiple lobes tilted away from &theta;=90&deg;, and the broadside directivity drops. The single-main-lobe trend of the table no longer applies.</div>
+<div class="thint">The table stops at 5/4 precisely because the behaviour changes character beyond it.</div></div>
+
+<div class="twist-card"><div class="tcat">E &middot; Pattern</div><div class="tq">"Show that the finite-length pattern formula reduces to sin&theta; for a very short dipole."</div>
+<div class="tans">F&prop;[cos(k(l/2)cos&theta;)&minus;cos(kl/2)]/sin&theta;. For small kl/2=x: cos(x cos&theta;)&asymp;1&minus;x&sup2;cos&sup2;&theta;/2 and cos(x)&asymp;1&minus;x&sup2;/2. Numerator &asymp; (x&sup2;/2)(1&minus;cos&sup2;&theta;) = (x&sup2;/2)sin&sup2;&theta;. Dividing by sin&theta; gives F &prop; sin&theta;. &check;</div>
+<div class="thint">A classic "show that" derivation using small-angle Taylor expansion of cosine.</div></div>
+
+<div class="twist-card"><div class="tcat">F &middot; Mixed with Ex.11</div><div class="tq">"Four half-wave dipoles form a &lambda;/2-spaced broadside array. Estimate total directivity."</div>
+<div class="tans">Array factor directivity: D_AF&asymp;2Nd/&lambda;=2&times;2=4. Element directivity 1.64. Product: D_total&asymp;1.64&times;4=6.56 (8.2 dBi).</div>
+<div class="thint">Element D&#8320; from Ex.13's table, array D&#8320; from Ex.11 &mdash; multiply in linear units.</div></div>
+
+<div class="twist-card"><div class="tcat">F &middot; Mixed with Ex.12</div><div class="tq">"A half-wave dipole (&epsilon;=95%) transmits 30 dBm at 900 MHz to an identical receive dipole 2 km away. Find P_r."</div>
+<div class="tans">D&#8320;=1.64=2.15 dBi. G=2.15+10log(0.95)=2.15&minus;0.22=1.93 dBi each. &lambda;=0.333m. L_fs=20log(4&pi;&times;2000/0.333)=20log(75469)=97.6 dB. P_r=30+1.93+1.93&minus;97.6=&minus;63.7 dBm.</div>
+<div class="thint">Dipole table &rarr; gain &rarr; Friis. Very likely combination.</div></div>
+
+<div class="twist-card"><div class="tcat">F &middot; Mixed with far-field</div><div class="tq">"A 1 m dipole operates at 150 MHz. Find l/&lambda;, its directivity, and the far-field distance."</div>
+<div class="tans">&lambda;=c/f=2m, so l/&lambda;=0.5 &mdash; a half-wave dipole. D&#8320;=1.64 (2.15 dBi), HPBW=78&deg;. Far field: r&gt;2D&sup2;/&lambda; with D=l=1m: r&gt;2(1)/2=1 m.</div>
+<div class="thint">D in the far-field formula is the physical length, NOT the directivity. Classic trap.</div></div>
+
+<div class="twist-card"><div class="tcat">G &middot; Frequency change</div><div class="tq">"A dipole is resonant (l=&lambda;/2) at 300 MHz. What is its electrical length at 600 MHz, and what happens to its pattern?"</div>
+<div class="tans">At 300 MHz, &lambda;=1m and l=0.5m. At 600 MHz, &lambda;=0.5m, so l/&lambda;=0.5/0.5=1 &mdash; now a full-wave dipole. Pattern narrows: HPBW drops from 78&deg; to 47.8&deg;, D&#8320; rises from 1.64 to 2.41 (3.82 dBi). The feed impedance also changes drastically, so matching is lost.</div>
+<div class="thint">Physical length fixed + frequency doubled = electrical length doubled. Then re-read the table.</div></div>
+
+<div class="twist-card"><div class="tcat">G &middot; Frequency change</div><div class="tq">"Over what frequency range does a 0.5 m dipole stay between l/&lambda;=0.25 and 0.75?"</div>
+<div class="tans">l/&lambda;=0.25 &rArr; &lambda;=2m &rArr; f=150 MHz. l/&lambda;=0.75 &rArr; &lambda;=0.667m &rArr; f=450 MHz. So the range is 150&ndash;450 MHz, over which D&#8320; varies from 1.53 to 1.88 &mdash; less than 1 dB of variation, showing dipoles are fairly broadband in PATTERN even though their IMPEDANCE is narrowband.</div>
+<div class="thint">Pattern bandwidth and impedance bandwidth are different things &mdash; a good conceptual distinction.</div></div>
+
+<div class="twist-card"><div class="tcat">H &middot; Power</div><div class="tq">"A short dipole with l/&lambda;=0.05 carries I&#8320;=2 A. Find the radiated power."</div>
+<div class="tans">P_rad,s=(&pi;/12)Z&#8320;I&#8320;&sup2;(l/&lambda;)&sup2;=(0.2618)(377)(4)(0.0025)=0.987 W. Cross-check via R_rad: R_rad,s=20&pi;&sup2;(0.05)&sup2;=0.4935 &Omega;, P=&frac12;I&#8320;&sup2;R_rad=&frac12;(4)(0.4935)=0.987 W &check;</div>
+<div class="thint">P=&frac12;I&sup2;R_rad is an excellent independent check on the P_rad formulas.</div></div>
+
+<div class="twist-card"><div class="tcat">H &middot; Power</div><div class="tq">"If R_L=1.5 &Omega; in the above case, how much power is lost as heat and what is the total input power?"</div>
+<div class="tans">P_loss=&frac12;I&#8320;&sup2;R_L=&frac12;(4)(1.5)=3.0 W. Total input=0.987+3.0=3.99 W. &epsilon;_rad=0.987/3.99=24.7% (matches R_rad/(R_rad+R_L)=0.4935/1.9935=24.8% &check;).</div>
+<div class="thint">Efficiency computed from powers must equal efficiency from resistances &mdash; use it as a cross-check.</div></div>
+
+<div class="twist-card"><div class="tcat">I &middot; Conceptual</div><div class="tq">"Why do ideal and short dipoles have the same directivity despite different current distributions?"</div>
+<div class="tans">Directivity depends only on the PATTERN SHAPE, and both produce the same sin&theta; far-field pattern (since both are electrically tiny, the phase across them is essentially constant regardless of amplitude taper). The current distribution changes how much total power is radiated for a given I&#8320; &mdash; hence different R_rad and P_rad &mdash; but not the shape of the pattern, hence identical D&#8320;=1.5.</div>
+<div class="thint">Directivity = shape. Resistance/power = amplitude. Separate these two ideas cleanly.</div></div>
+
+<div class="twist-card"><div class="tcat">I &middot; Conceptual</div><div class="tq">"Where does a dipole NOT radiate, and why?"</div>
+<div class="tans">Along its own axis (&theta;=0&deg; and 180&deg;), where sin&theta;=0. Physically, an observer on the axis looks straight down the line of current flow; the accelerating charges have no transverse component in that direction, and radiation from a linear current element is always transverse to the current.</div>
+<div class="thint">This axial null is inherited by every array built from dipoles &mdash; it's why Ex.9's pattern always has nulls at 0&deg;/180&deg;.</div></div>
+
+</div></div></section>
+
+<footer>Field Theory &middot; Exercise 13 &middot; Finite-Length Dipoles &middot; all formulas from Part 6/8 slides and the exam equation sheet</footer>
+
+<script>
+var tc=document.getElementById('twistcount');
+if(tc) tc.textContent = document.querySelectorAll('.twist-card').length + ' variants';
+document.querySelectorAll('.twist-card').forEach(function(c){
+  c.addEventListener('click',function(){c.classList.toggle('open');});
+});
+
+var cv=document.getElementById('dipCanvas'), c=cv.getContext('2d');
+function dipPattern(thetaDeg,lL){
+  var th=thetaDeg*Math.PI/180;
+  var k=2*Math.PI;
+  var s=Math.sin(th);
+  if(Math.abs(s)<1e-6) return 0;
+  var num=Math.cos(k*(lL/2)*Math.cos(th))-Math.cos(k*lL/2);
+  return Math.abs(num/s);
+}
+function draw(){
+  var lL=parseFloat(document.getElementById('v-l').value);
+  document.getElementById('v-l-val').textContent=lL.toFixed(2);
+  var W=cv.width,H=cv.height;c.clearRect(0,0,W,H);
+  // find max
+  var mx=0;
+  for(var d=0;d<=180;d+=0.25){var v=dipPattern(d,lL);if(v>mx)mx=v;}
+  if(mx<1e-9)mx=1;
+  // LEFT polar
+  var ox=W*0.26, oy=H/2, R=Math.min(H/2-45,W*0.21);
+  c.strokeStyle='rgba(255,255,255,0.08)';c.fillStyle='#7a8099';c.font='10.5px JetBrains Mono, monospace';
+  [0.25,0.5,0.75,1].forEach(function(f){c.beginPath();c.arc(ox,oy,R*f,0,2*Math.PI);c.stroke();});
+  for(var a=0;a<360;a+=30){var r=a*Math.PI/180;c.beginPath();c.moveTo(ox,oy);c.lineTo(ox+R*Math.sin(r),oy-R*Math.cos(r));c.stroke();}
+  c.fillText('0° (axis)',ox-22,oy-R-8);c.fillText('90°',ox+R+5,oy+4);
+  c.strokeStyle='#c97cf4';c.lineWidth=2.2;c.beginPath();
+  for(var d=0;d<=360;d+=0.5){
+    var dd=(d<=180)?d:360-d;
+    var v=dipPattern(dd,lL)/mx, th=d*Math.PI/180;
+    var x=ox+v*R*Math.sin(th),y=oy-v*R*Math.cos(th);
+    if(d===0)c.moveTo(x,y);else c.lineTo(x,y);
+  }
+  c.closePath();c.stroke();c.fillStyle='rgba(201,124,244,0.13)';c.fill();
+  // draw dipole rod
+  c.strokeStyle='#f0a83a';c.lineWidth=3;
+  var rodHalf=Math.min(R*0.55,lL*R*0.5);
+  c.beginPath();c.moveTo(ox,oy-rodHalf);c.lineTo(ox,oy+rodHalf);c.stroke();
+  // RIGHT cartesian
+  var pL=W*0.55,pT=28,pw=W*0.40,ph=H-90;
+  c.strokeStyle='rgba(255,255,255,0.07)';c.fillStyle='#7a8099';
+  for(var v2=0;v2<=1.001;v2+=0.25){var y=pT+(1-v2)*ph;c.beginPath();c.moveTo(pL,y);c.lineTo(pL+pw,y);c.stroke();c.fillText(v2.toFixed(2),pL-32,y+4);}
+  for(var dg=0;dg<=180;dg+=45){var x=pL+(dg/180)*pw;c.beginPath();c.moveTo(x,pT);c.lineTo(x,pT+ph);c.stroke();c.fillText(dg+'°',x-9,pT+ph+16);}
+  c.fillText('θ — normalized |F(θ)|',pL+pw/2-58,pT+ph+34);
+  c.strokeStyle='#3ecfaa';c.lineWidth=2;c.beginPath();
+  for(var dg=0;dg<=180;dg+=0.25){
+    var v=dipPattern(dg,lL)/mx;
+    var x=pL+(dg/180)*pw,y=pT+(1-v)*ph;
+    if(dg===0)c.moveTo(x,y);else c.lineTo(x,y);
+  }
+  c.stroke();
+  // HPBW estimate
+  var peakAng=90,pk=0;
+  for(var d=0;d<=180;d+=0.1){var v=dipPattern(d,lL);if(v>pk){pk=v;peakAng=d;}}
+  var half=pk/Math.SQRT2, lo=peakAng, hi=peakAng;
+  for(var d=peakAng;d>=0;d-=0.1){if(dipPattern(d,lL)<half){lo=d;break;}}
+  for(var d=peakAng;d<=180;d+=0.1){if(dipPattern(d,lL)<half){hi=d;break;}}
+  var hpbw=hi-lo;
+  var tbl={0.25:[87,1.53],0.5:[78,1.64],0.75:[64,1.88],1:[47.8,2.41],1.25:[32,3.28]};
+  var note='';
+  var key=lL.toFixed(2);
+  if(Math.abs(lL-0.25)<0.001)note=' | table: 87°, D₀=1.53';
+  else if(Math.abs(lL-0.5)<0.001)note=' | table: 78°, D₀=1.64';
+  else if(Math.abs(lL-0.75)<0.001)note=' | table: 64°, D₀=1.88';
+  else if(Math.abs(lL-1)<0.001)note=' | table: 47.8°, D₀=2.41';
+  else if(Math.abs(lL-1.25)<0.001)note=' | table: 32°, D₀=3.28';
+  var lobes=(lL>1.25)?' | MAIN LOBE SPLIT (l/λ>1.25)':'';
+  document.getElementById('viz-out').textContent='l/λ='+lL.toFixed(2)+' | peak at θ='+peakAng.toFixed(1)+'° | HPBW≈'+hpbw.toFixed(1)+'°'+note+lobes;
+}
+document.getElementById('v-l').addEventListener('input',draw);
+draw();
+
+var TBL=[[0.001,90,1.5],[0.25,87,1.53],[0.5,78,1.64],[0.75,64,1.88],[1,47.8,2.41],[1.25,32,3.28]];
+function interp(x){
+  if(x<=TBL[0][0])return[TBL[0][1],TBL[0][2]];
+  for(var i=0;i<TBL.length-1;i++){
+    if(x>=TBL[i][0]&&x<=TBL[i+1][0]){
+      var t=(x-TBL[i][0])/(TBL[i+1][0]-TBL[i][0]);
+      return[TBL[i][1]+t*(TBL[i+1][1]-TBL[i][1]),TBL[i][2]+t*(TBL[i+1][2]-TBL[i][2])];
+    }
+  }
+  return[TBL[TBL.length-1][1],TBL[TBL.length-1][2]];
+}
+function calcUpdate(){
+  var lL=parseFloat(document.getElementById('c-ll').value)||0.5;
+  var fMHz=parseFloat(document.getElementById('c-f').value)||300;
+  var a=(parseFloat(document.getElementById('c-a').value)||1)/1000;
+  var sig=(parseFloat(document.getElementById('c-sig').value)||58)*1e6;
+  var type=document.getElementById('c-type').value;
+  var f=fMHz*1e6, lam=3e8/f, l=lL*lam;
+  document.getElementById('o-lam').textContent=lam.toFixed(4)+' m';
+  document.getElementById('o-l').textContent=l.toFixed(4)+' m';
+  var iv=interp(lL);
+  document.getElementById('o-hp').textContent=iv[0].toFixed(1)+'°';
+  document.getElementById('o-d0').textContent=iv[1].toFixed(2)+' ('+(10*Math.log10(iv[1])).toFixed(2)+' dBi)';
+  var rrad=(type==='i')?80*Math.PI*Math.PI*lL*lL:20*Math.PI*Math.PI*lL*lL;
+  document.getElementById('o-rrad').textContent=rrad.toFixed(3)+' Ω';
+  var mu=4*Math.PI*1e-7, w=2*Math.PI*f;
+  var Rs=Math.sqrt(w*mu/(2*sig));
+  var skin=Math.sqrt(2/(w*mu*sig));
+  document.getElementById('o-skin').textContent=(skin*1e6).toFixed(2)+' µm';
+  var rli=(l/(2*Math.PI*a))*Rs;
+  var rl=(type==='i')?rli:rli/3;
+  document.getElementById('o-rl').textContent=rl.toFixed(4)+' Ω';
+  var eff=rrad/(rrad+rl);
+  document.getElementById('o-eff').textContent=(eff*100).toFixed(2)+'%';
+  var g=eff*iv[1];
+  document.getElementById('o-gain').textContent=g.toFixed(3)+' ('+(10*Math.log10(g)).toFixed(2)+' dBi)';
+  var ff=2*l*l/lam;
+  document.getElementById('o-ff').textContent=ff.toFixed(4)+' m';
+}
+document.querySelectorAll('.calc-panel input, .calc-panel select').forEach(function(e){e.addEventListener('input',calcUpdate);});
+calcUpdate();
+</script>
+
+
+
+
+
+
+
+
+
+
+
+<!-- TWIST-MODAL:BEGIN (generated by tools/inject_twists.py — edit tools/twist_solutions/*.js and re-run) -->
+<style>
+.twm-btn{display:inline-flex;align-items:center;gap:6px;margin-top:10px;padding:6px 12px;border-radius:999px;border:1px solid #2f6f66;
+  background:#0f2421;color:#7fe3d3;font:600 12.5px/1.2 system-ui,-apple-system,"Segoe UI",sans-serif;cursor:pointer;letter-spacing:.01em}
+.twm-btn:hover{background:#143430;border-color:#4fd1c5;color:#c9fff6}
+.twm-ov{position:fixed;inset:0;z-index:2147483000;background:rgba(4,7,11,.74);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);
+  display:none;align-items:center;justify-content:center;padding:2.5vh 2vw}
+.twm-ov.open{display:flex}
+.twm-box{width:min(1020px,96vw);max-height:95vh;display:flex;flex-direction:column;background:#11161e;color:#e3e9f1;border:1px solid #2c3644;
+  border-radius:16px;box-shadow:0 30px 80px rgba(0,0,0,.55);overflow:hidden;font:15px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+.twm-head{display:flex;align-items:flex-start;gap:12px;padding:16px 20px 14px;border-bottom:1px solid #2c3644;background:#141b25}
+.twm-head .twm-meta{flex:1;min-width:0}
+.twm-tag{font:600 11px/1.2 ui-monospace,"Cascadia Code",Consolas,monospace;letter-spacing:.1em;text-transform:uppercase;color:#ffb347}
+.twm-q{margin:6px 0 0;font-size:17px;font-weight:650;line-height:1.35;color:#f3f6fa}
+.twm-x{flex:none;width:36px;height:36px;border-radius:10px;border:1px solid #2c3644;background:#1a2230;color:#c3cdd9;font-size:20px;cursor:pointer;line-height:1}
+.twm-x:hover{background:#243042;color:#fff}
+.twm-body{padding:18px 22px 24px;overflow-y:auto;overscroll-behavior:contain}
+.twm-body h4{margin:18px 0 6px;font-size:14.5px;color:#ffcf8a;display:flex;gap:9px;align-items:baseline}
+.twm-body h4 .twm-n{flex:none;width:22px;height:22px;border-radius:50%;background:#ffb347;color:#11161e;font:700 12px/22px ui-monospace,monospace;text-align:center}
+.twm-body p{margin:6px 0;color:#d2dae4}
+.twm-given{background:#151d29;border:1px solid #2c3a4f;border-radius:10px;padding:10px 14px;margin:0 0 6px;color:#cfd9e6}
+.twm-given b:first-child{color:#8fb4ff}
+.twm-eq{font:14px/1.75 ui-monospace,"Cascadia Code",Consolas,monospace;background:#0c1118;border:1px solid #263142;border-left:3px solid #7aa2f7;
+  border-radius:8px;padding:9px 13px;margin:7px 0;overflow-x:auto;color:#dfe8f3;white-space:normal}
+.twm-res{font:600 15px/1.7 ui-monospace,"Cascadia Code",Consolas,monospace;background:#0e1d1c;border:1px solid #23504a;border-left:4px solid #4fd1c5;
+  border-radius:10px;padding:11px 14px;margin:16px 0 8px;color:#bff5ec}
+.twm-res::before{content:"RESULT";display:block;font:700 10.5px/1 system-ui,sans-serif;letter-spacing:.14em;color:#4fd1c5;margin-bottom:6px}
+.twm-note{background:#16201a;border:1px solid #2a4030;border-left:3px solid #8bd17c;border-radius:8px;padding:10px 13px;margin:12px 0 0;color:#cfe8c9;font-size:14px}
+.twm-note::before{content:"WHY / EXAM TIP";display:block;font:700 10.5px/1 system-ui,sans-serif;letter-spacing:.14em;color:#8bd17c;margin-bottom:6px}
+.twm-warn{background:#231b0f;border:1px solid #4a3a1c;border-left:3px solid #f0b13a;border-radius:8px;padding:10px 13px;margin:10px 0;color:#f1dcb3;font-size:14px}
+.twm-fix{background:#2a1418;border:1px solid #5a2a33;border-left:3px solid #ff5c7c;border-radius:8px;padding:10px 13px;margin:0 0 12px;color:#ffd3db;font-size:14px}
+.twm-fix::before{content:"CORRECTION TO THE SHORT ANSWER";display:block;font:700 10.5px/1 system-ui,sans-serif;letter-spacing:.14em;color:#ff8da1;margin-bottom:6px}
+.twm-fq{background:#101b2e;border:1px solid #2f4a78;border-left:4px solid #7aa2f7;border-radius:10px;padding:12px 15px;margin:0 0 6px;color:#dbe6f7;font-size:15px;line-height:1.65}
+.twm-fq::before{content:"FULL QUESTION (WITH THE TWIST)";display:block;font:700 10.5px/1 system-ui,sans-serif;letter-spacing:.14em;color:#7aa2f7;margin-bottom:8px}
+.twm-fq ol,.twm-fq ul{margin:6px 0 0;padding-left:22px}
+.twm-solhead{display:flex;align-items:center;gap:10px;margin:18px 0 4px;font:700 11px/1 system-ui,sans-serif;letter-spacing:.16em;color:#ffb347}
+.twm-solhead::after{content:"";flex:1;height:1px;background:#2c3644}
+.twm-clone{margin-top:4px}
+.twm-clone *{max-height:none!important}
+.twm-foot{display:flex;align-items:center;gap:10px;padding:10px 16px;border-top:1px solid #2c3644;background:#141b25;font:13px system-ui,sans-serif;color:#8b97a7}
+.twm-foot button{border:1px solid #2c3644;background:#1a2230;color:#d4dce7;border-radius:9px;padding:7px 13px;cursor:pointer;font:600 13px system-ui,sans-serif}
+.twm-foot button:hover:not(:disabled){background:#243042}
+.twm-foot button:disabled{opacity:.35;cursor:default}
+.twm-foot .twm-sp{flex:1}
+@media (max-width:640px){.twm-ov{padding:0}.twm-box{width:100vw;max-height:100vh;height:100vh;border-radius:0}.twm-body{padding:14px 14px 20px}}
+@media print{.twm-ov,.twm-btn{display:none!important}}
+</style>
+<script>
+(function(){
+  var CFG = {"card": "#twists .twist-card", "title": ".tq", "tag": ".tcat"};
+  var SOL = [
+{ g:'Dipole with l = 0.75&lambda;. Use the slide table.',
+  s:['§Table row l/&lambda; = 3/4','=HPBW = 64&deg; &nbsp;&nbsp; D<sub>0</sub> = 1.88',
+     '§dBi','=D<sub>0</sub> = 10log(1.88) = 2.74 dBi',
+     '§Compare with &lambda;/2','=HPBW 78&deg; &rarr; 64&deg;, D<sub>0</sub> 1.64 &rarr; 1.88 (+0.6 dB)'],
+  r:'HPBW = 64&deg;, D<sub>0</sub> = 1.88 (2.74 dBi)',
+  n:'Longer (up to 1.25&lambda;) = narrower and more directive.'},
+{ g:'Target HPBW &asymp; 50&deg;.',
+  s:['§Table','=l/&lambda;: 1/2 &rarr; 78&deg;, 3/4 &rarr; 64&deg;, 1 &rarr; 47.8&deg;, 5/4 &rarr; 32&deg;',
+     '§Closest','=|47.8 &minus; 50| = 2.2&deg; &rArr; l = &lambda; (full-wave dipole), D<sub>0</sub> = 2.41 (3.82 dBi)'],
+  r:'l = &lambda; (HPBW = 47.8&deg;)',
+  n:'For exactly 50&deg; you would interpolate: about l &asymp; 0.96&lambda;.'},
+{ g:'l = 0.6&lambda; (between table rows).',
+  s:['§Neighbouring rows','=0.5&lambda;: 1.64 &nbsp;&nbsp; 0.75&lambda;: 1.88',
+     '§Linear interpolation','=D<sub>0</sub> &asymp; 1.64 + (0.6 &minus; 0.5)/(0.75 &minus; 0.5)&middot;(1.88 &minus; 1.64) = 1.64 + 0.4&middot;0.24 = 1.736',
+     '§dBi','=10log(1.736) = 2.40 dBi',
+     '§HPBW the same way','=78 + 0.4&middot;(64 &minus; 78) = 72.4&deg;'],
+  r:'D<sub>0</sub> &asymp; 1.74 (2.4 dBi), HPBW &asymp; 72&deg;',
+  n:'Interpolation is an estimate; state it as "approximately".'},
+{ g:'Ideal (Hertzian) dipole, &Delta;l = &lambda;/20.',
+  s:['§Sheet formula','=R<sub>rad,i</sub> = 80&pi;&sup2;(&Delta;l/&lambda;)&sup2;',
+     '§Insert','=R<sub>rad,i</sub> = 789.6&middot;(0.05)&sup2; = 789.6&middot;0.0025 = 1.97 &Omega;'],
+  r:'R<sub>rad</sub> &asymp; 1.97 &Omega;',
+  n:'Compare with 73 &Omega; of a half-wave dipole: short antennas are very hard to match.'},
+{ g:'Short dipole (triangular current), l = &lambda;/20.',
+  s:['§Sheet formula','=R<sub>rad,s</sub> = 20&pi;&sup2;(l/&lambda;)&sup2; = 197.4&middot;0.0025 = 0.493 &Omega;',
+     '§Ratio to the ideal dipole','=0.493/1.974 = 1/4',
+     '§Why 1/4','=triangular current: average = I<sub>0</sub>/2 &rArr; radiated power &prop; (I<sub>0</sub>/2)&sup2; = I<sub>0</sub>&sup2;/4'],
+  r:'R<sub>rad,s</sub> &asymp; 0.49 &Omega; = R<sub>rad,i</sub>/4',
+  n:'The pattern (and D<sub>0</sub> = 1.5) is the same for both.'},
+{ g:'Ideal dipole with R<sub>rad</sub> = 50 &Omega;.',
+  s:['§Invert','=(&Delta;l/&lambda;)&sup2; = 50/(80&pi;&sup2;) = 50/789.6 = 0.0633',
+     '§Length','=&Delta;l/&lambda; = 0.2516 &asymp; &lambda;/4',
+     '!Validity: the ideal-dipole model needs &Delta;l &laquo; &lambda; (&lt; &lambda;/50). At &lambda;/4 it is far outside its range; the finite-dipole theory (sinusoidal current) gives only &asymp; 13 &Omega; at the feed of a &lambda;/4 dipole (6.7 &Omega; referred to the current maximum) &mdash; nowhere near 50 &Omega;. A dipole reaches &asymp; 50&hellip;73 &Omega; only around l &asymp; 0.45&hellip;0.5&lambda;.'],
+  r:'Formally &Delta;l &asymp; 0.25&lambda;, but the formula is no longer valid there &mdash; say so.',
+  n:'Checking the validity range of a model gives marks.'},
+{ g:'Short dipole: R<sub>rad</sub> = 0.5 &Omega;, R<sub>L</sub> = 2 &Omega;, D<sub>0</sub> = 1.5.',
+  s:['§Radiation efficiency','=&epsilon;<sub>rad</sub> = R<sub>rad</sub>/(R<sub>rad</sub> + R<sub>L</sub>) = 0.5/2.5 = 0.2',
+     '§Gain','=G = &epsilon;D<sub>0</sub> = 0.2&middot;1.5 = 0.3',
+     '§dBi','=10log(0.3) = &minus;5.2 dBi'],
+  r:'&epsilon; = 20 %, G = 0.3 (&minus;5.2 dBi)',
+  n:'Negative dBi gain is normal for small, lossy antennas: 80 % of the input power becomes heat.'},
+{ g:'Wire radius a doubled.',
+  s:['§Loss resistance (sheet)','=R<sub>L</sub> &asymp; (l/(2&pi;a))&middot;&radic;(&omega;&mu;/2&sigma;) &prop; 1/a &rArr; R<sub>L</sub> halves',
+     '§R<sub>rad</sub>','=depends only on l/&lambda; &rArr; unchanged',
+     '§Example R<sub>rad</sub> = R<sub>L</sub> = 1 &Omega;','=before: 1/2 = 50 % &nbsp;&nbsp; after: 1/(1 + 0.5) = 66.7 %'],
+  r:'R<sub>L</sub> &divide; 2, efficiency rises (50 % &rarr; 66.7 % in the example).',
+  n:'Thicker conductors have more surface for the skin-effect current &rArr; less loss.'},
+{ g:'Why are electrically small antennas inefficient?',
+  s:['§Radiation resistance','=R<sub>rad</sub> &prop; (l/&lambda;)&sup2; &mdash; falls quadratically',
+     '§Loss resistance','=R<sub>L</sub> &prop; l &mdash; falls only linearly',
+     '§Efficiency','=&epsilon; = R<sub>rad</sub>/(R<sub>rad</sub> + R<sub>L</sub>) &rarr; R<sub>rad</sub>/R<sub>L</sub> &prop; l &rarr; 0 as l &rarr; 0'],
+  r:'R<sub>rad</sub> shrinks faster than R<sub>L</sub>, so losses dominate.',
+  n:'This is exactly the professor&rsquo;s real Exercise 9 (car antenna, 1 MHz vs 20 MHz): the efficiency rises strongly with frequency.'},
+{ g:'&lambda;/4 monopole on a perfect ground vs &lambda;/2 dipole.',
+  s:['§Directivity','=monopole: 3.28 (5.16 dBi) &nbsp;&nbsp; dipole: 1.64 (2.15 dBi) &rArr; &times;2 = +3.01 dB',
+     '§Radiation resistance','=monopole &asymp; 36.5 &Omega; &nbsp;&nbsp; dipole &asymp; 73 &Omega; &rArr; &divide;2',
+     '§Length','=&lambda;/4 vs &lambda;/2 &rArr; &divide;2'],
+  r:'Monopole: twice the directivity, half the resistance, half the length.',
+  n:'Image theory: monopole + ground = dipole, but radiating only into the upper half-space.'},
+{ g:'Why does the monopole have double the directivity?',
+  s:['§Same pattern shape in the upper half','=F(&theta;) identical for 0 &le; &theta; &le; 90&deg;, zero below the ground',
+     '§Beam solid angle','=&Omega;<sub>A,mono</sub> = &Omega;<sub>A,dipole</sub>/2',
+     '§Directivity','=D<sub>0</sub> = 4&pi;/&Omega;<sub>A</sub> &rArr; doubled'],
+  r:'Half the solid angle &rArr; twice the directivity.',
+  n:'Same reasoning as the half-azimuth cone in Exercise 10.'},
+{ g:'Monopole at 100 MHz.',
+  s:['§Wavelength','=&lambda; = c/f = 3 m',
+     '§Height','=h = &lambda;/4 = 0.75 m',
+     '§Imperfect ground','A finite or lossy ground plane gives an imperfect image: the main lobe tilts upward, D drops below 3.28, and ground-loss resistance lowers the efficiency.'],
+  r:'h = 0.75 m; a real ground reduces directivity and efficiency.',
+  n:'Car roofs act as (imperfect) ground planes for vehicle monopoles.'},
+{ g:'l/&lambda; = 1.5.',
+  s:['§Current distribution','=sinusoidal current with a phase reversal every &lambda;/2 along the wire',
+     '§Broadside','=contributions from the reversed sections partially cancel at &theta; = 90&deg;',
+     '§Pattern','=F(&theta;) &prop; [cos(1.5&pi;cos&theta;) &minus; cos(1.5&pi;)]/sin&theta;; at &theta; = 90&deg;: [1 &minus; 0]/1 = 1, but larger lobes appear at oblique angles (&asymp; 45&deg;/135&deg;)'],
+  r:'The main lobe splits: the strongest radiation is tilted away from broadside; the table trend no longer holds.',
+  n:'That is why the table stops at l = 1.25&lambda;.'},
+{ g:'Show the finite-dipole pattern becomes sin&theta; for a very short dipole.',
+  s:['§Pattern','=F(&theta;) &prop; [cos(x cos&theta;) &minus; cos x]/sin&theta;, &nbsp; x = kl/2',
+     '§Taylor expansion for small x','=cos(x cos&theta;) &asymp; 1 &minus; x&sup2;cos&sup2;&theta;/2 &nbsp;&nbsp; cos x &asymp; 1 &minus; x&sup2;/2',
+     '§Numerator','=(x&sup2;/2)(1 &minus; cos&sup2;&theta;) = (x&sup2;/2)sin&sup2;&theta;',
+     '§Divide by sin&theta;','=F &prop; (x&sup2;/2)sin&theta; &prop; sin&theta; &check;'],
+  r:'F &rarr; sin&theta; as l &rarr; 0.',
+  n:'The amplitude factor x&sup2;/2 shows why short dipoles radiate so little power.'},
+{ g:'4 half-wave dipoles, &lambda;/2 spacing, broadside.',
+  s:['§AF directivity','=D<sub>AF</sub> &asymp; 2Nd/&lambda; = 2&middot;4&middot;0.5 = 4',
+     '§Element directivity','=1.64',
+     '§Product estimate','=D &asymp; 1.64&middot;4 = 6.56 &rArr; 8.2 dBi'],
+  r:'D &asymp; 6.6 (8.2 dBi)',
+  n:'Exact values depend on the orientation of the dipoles relative to the array axis.'},
+{ g:'TX and RX half-wave dipoles (&epsilon; = 95 %), P<sub>t</sub> = 30 dBm, f = 900 MHz, R = 2 km.',
+  s:['§Gain of each dipole','=G = 2.15 + 10log0.95 = 2.15 &minus; 0.22 = 1.93 dBi',
+     '§Path loss','=&lambda; = 0.333 m &nbsp; L<sub>fs</sub> = 20log(4&pi;&middot;2000/0.333) = 20log(75398) = 97.5 dB',
+     '§Friis','=P<sub>r</sub> = 30 + 1.93 + 1.93 &minus; 97.5 = &minus;63.7 dBm'],
+  r:'P<sub>r</sub> &asymp; &minus;63.7 dBm',
+  n:'Same antenna &rArr; same gain on both ends (reciprocity).'},
+{ g:'1 m dipole at 150 MHz.',
+  s:['§Electrical length','=&lambda; = 2 m &rArr; l/&lambda; = 0.5 &rArr; half-wave dipole',
+     '§Table','=D<sub>0</sub> = 1.64 (2.15 dBi), HPBW = 78&deg;',
+     '§Far field','=r &gt; 2D&sup2;/&lambda; = 2&middot;1/2 = 1 m, and r &raquo; &lambda; &rArr; practically a few metres'],
+  r:'l/&lambda; = 0.5, D<sub>0</sub> = 2.15 dBi, far field beyond &asymp; 1 m (better several &lambda;).',
+  n:'For antennas around &lambda; in size, check 2D&sup2;/&lambda; AND r &raquo; &lambda;.'},
+{ g:'Dipole resonant (l = &lambda;/2) at 300 MHz, used at 600 MHz.',
+  s:['§Physical length','=l = 0.5 m',
+     '§At 600 MHz','=&lambda; = 0.5 m &rArr; l/&lambda; = 1 (full-wave)',
+     '§Table','=HPBW 78&deg; &rarr; 47.8&deg;, D<sub>0</sub> 1.64 &rarr; 2.41 (3.82 dBi)',
+     '§Impedance','A full-wave dipole has a current minimum at the centre feed &rArr; very high input impedance &rArr; badly mismatched.'],
+  r:'Becomes a full-wave dipole: narrower, more directive pattern, but strong mismatch.',
+  n:'Pattern is broadband; impedance is not.'},
+{ g:'0.5 m dipole: frequency range for 0.25 &le; l/&lambda; &le; 0.75.',
+  s:['§l/&lambda; = 0.25','=&lambda; = 2 m &rArr; f = 150 MHz',
+     '§l/&lambda; = 0.75','=&lambda; = 0.667 m &rArr; f = 450 MHz',
+     '§Directivity over the band','=1.53 &hellip; 1.88 &rArr; 10log(1.88/1.53) = 0.9 dB variation'],
+  r:'150&ndash;450 MHz; D<sub>0</sub> changes by less than 1 dB.',
+  n:'f = c&middot;(l/&lambda;)/l.'},
+{ g:'Short dipole, l/&lambda; = 0.05, I<sub>0</sub> = 2 A.',
+  s:['§Sheet formula','=P<sub>rad,s</sub> = (&pi;/12)Z<sub>0</sub>I<sub>0</sub>&sup2;(l/&lambda;)&sup2;',
+     '§Insert','=P = 0.2618&middot;377&middot;4&middot;0.0025 = 0.987 W',
+     '§Cross-check via R<sub>rad</sub>','=R<sub>rad,s</sub> = 20&pi;&sup2;&middot;0.0025 = 0.4935 &Omega; &rArr; P = &frac12;I<sub>0</sub>&sup2;R<sub>rad</sub> = &frac12;&middot;4&middot;0.4935 = 0.987 W &check;'],
+  r:'P<sub>rad</sub> &asymp; 0.99 W',
+  n:'I<sub>0</sub> is the peak (amplitude) current, hence the factor &frac12;.'},
+{ g:'Same dipole with R<sub>L</sub> = 1.5 &Omega;.',
+  s:['§Loss power','=P<sub>loss</sub> = &frac12;I<sub>0</sub>&sup2;R<sub>L</sub> = &frac12;&middot;4&middot;1.5 = 3.0 W',
+     '§Input power','=P<sub>in</sub> = 0.987 + 3.0 = 3.99 W',
+     '§Efficiency','=&epsilon; = 0.987/3.99 = 24.7 % &nbsp;(= 0.4935/1.9935 &check;)'],
+  r:'P<sub>loss</sub> = 3.0 W, P<sub>in</sub> = 4.0 W, &epsilon; &asymp; 25 %',
+  n:'Both routes (powers or resistances) must agree.'},
+{ g:'Ideal vs short dipole: same D<sub>0</sub>?',
+  s:['§Directivity depends only on the pattern shape','=D<sub>0</sub> = 4&pi;/&int;&int;|F|&sup2;d&Omega;',
+     '§Both patterns','=electrically tiny &rArr; all current elements in phase &rArr; F = sin&theta; for both &rArr; D<sub>0</sub> = 1.5',
+     '§What differs','=total radiated power for a given I<sub>0</sub> (factor 4) &rArr; R<sub>rad</sub> differs'],
+  r:'Same shape &rArr; same D<sub>0</sub> = 1.5; only P<sub>rad</sub> and R<sub>rad</sub> differ.',
+  n:'Directivity = shape; radiation resistance = amount.'},
+{ g:'Where does a dipole not radiate?',
+  s:['§Pattern','=F = sin&theta; (or the finite-dipole formula) &rArr; F = 0 at &theta; = 0&deg;, 180&deg;',
+     '§Physics','The far field of a current element is transverse to the line of sight; looking along the wire there is no transverse current component.'],
+  r:'Along its own axis (&theta; = 0&deg; and 180&deg;).',
+  n:'This axial null is what cancels grating lobes in Exercise 9 and what kills the broadside beam for x-oriented dipoles in the x&ndash;y plane of Exercise 11.'}
+];
+  var QST = [
+"A finite-length dipole with sinusoidal current has the electrical length <b>l = 0.75&lambda;</b>. State its HPBW and its directivity in dBi (use the table from Part 8).",
+"Which of the standard dipole lengths in the Part 8 table gives a HPBW closest to <b>50&deg;</b>? Give its directivity.",
+"Estimate the directivity and the HPBW of a finite-length dipole with <b>l = 0.6&lambda;</b>.",
+"An ideal (Hertzian) dipole has the length <b>&Delta;l = &lambda;/20</b>. Calculate its radiation resistance.",
+"A <b>short dipole</b> (triangular current distribution) has the length l = &lambda;/20. Calculate its radiation resistance and compare it with the ideal dipole of the same length.",
+"What length would an ideal dipole need to have a radiation resistance of <b>R<sub>rad</sub> = 50 &Omega;</b>? Is the result valid?",
+"A short dipole has a radiation resistance of <b>R<sub>rad</sub> = 0.5 &Omega;</b> and a loss resistance of <b>R<sub>L</sub> = 2 &Omega;</b>. Calculate the radiation efficiency and the gain (D<sub>0</sub> = 1.5).",
+"How does <b>doubling the wire radius</b> a of a dipole affect its loss resistance, radiation resistance and radiation efficiency?",
+"Explain why electrically small antennas (l &laquo; &lambda;) are inefficient.",
+"Compare a <b>&lambda;/4 monopole</b> on a perfect ground plane with a <b>&lambda;/2 dipole</b> in terms of directivity, radiation resistance and physical length.",
+"Why does the &lambda;/4 monopole over a perfect ground plane have double the directivity of the corresponding &lambda;/2 dipole?",
+"A &lambda;/4 monopole must operate at <b>100 MHz</b>. What physical height is needed, and what happens if the ground plane is not perfect?",
+"What happens to the radiation pattern of a finite-length dipole when its length is <b>l = 1.5&lambda;</b>?",
+"Show that the finite-length dipole pattern F(&theta;) &prop; [cos(k(l/2)cos&theta;) &minus; cos(kl/2)]/sin&theta; reduces to sin&theta; for a very short dipole.",
+"Four half-wave dipoles form a broadside linear array with spacing &lambda;/2. Estimate the total directivity.",
+"A half-wave dipole with &epsilon;<sub>rad</sub> = 95 % transmits <b>30 dBm</b> at <b>900 MHz</b> to an identical receive dipole <b>2 km</b> away. Calculate the received power.",
+"A <b>1 m</b> long dipole operates at <b>150 MHz</b>. Find its electrical length l/&lambda;, its directivity and HPBW, and the far-field distance.",
+"A dipole is resonant (l = &lambda;/2) at <b>300 MHz</b>. What is its electrical length at <b>600 MHz</b>, and what happens to its pattern and impedance?",
+"Over which frequency range does a <b>0.5 m</b> dipole have an electrical length between l/&lambda; = 0.25 and 0.75? How much does its directivity vary over this range?",
+"A short dipole with <b>l/&lambda; = 0.05</b> carries the current amplitude <b>I<sub>0</sub> = 2 A</b>. Calculate the radiated power.",
+"The short dipole (l/&lambda; = 0.05, I<sub>0</sub> = 2 A) has a loss resistance of <b>R<sub>L</sub> = 1.5 &Omega;</b>. How much power is lost as heat, what is the total input power, and what is the radiation efficiency?",
+"Why do the ideal dipole and the short dipole have the same directivity although their current distributions differ?",
+"In which directions does a dipole not radiate, and why?"
+];
+  function ready(fn){ if(document.readyState!=='loading') setTimeout(fn,0); else document.addEventListener('DOMContentLoaded',function(){setTimeout(fn,0);}); }
+  function txt(el){ return el ? el.textContent.replace(/\s+/g,' ').trim() : ''; }
+
+  function render(sol){
+    if(!sol) return '';
+    var h='', n=0;
+    if(sol.fix) h+='<div class="twm-fix">'+sol.fix+'</div>';
+    if(sol.g) h+='<div class="twm-given"><b>Given:</b> '+sol.g+'</div>';
+    (sol.s||[]).forEach(function(line){
+      var c=line.charAt(0), rest=line.slice(1);
+      if(c==='§'){ n++; h+='<h4><span class="twm-n">'+n+'</span><span>'+rest+'</span></h4>'; }
+      else if(c==='='){ h+='<div class="twm-eq">'+rest+'</div>'; }
+      else if(c==='!'){ h+='<div class="twm-warn">'+rest+'</div>'; }
+      else { h+='<p>'+line+'</p>'; }
+    });
+    if(sol.r) h+='<div class="twm-res">'+sol.r+'</div>';
+    if(sol.n) h+='<div class="twm-note">'+sol.n+'</div>';
+    return h;
+  }
+
+  ready(function(){
+    var items=[];
+    if(CFG.mode==='pairs'){
+      // heading + answer block pairs inside a section (e.g. "Q1." h3 followed by a .note)
+      var start=document.querySelector(CFG.start);
+      for(var el=start?start.nextElementSibling:null; el && !el.matches(CFG.stop); el=el.nextElementSibling){
+        if(el.matches(CFG.q)){
+          var ans=el.nextElementSibling;
+          while(ans && !ans.matches(CFG.a) && !ans.matches(CFG.q) && !ans.matches(CFG.stop)) ans=ans.nextElementSibling;
+          if(ans && ans.matches(CFG.a)) items.push({card:ans, q:txt(el), clone:ans, tag:CFG.tagText||''});
+        }
+      }
+    } else {
+      document.querySelectorAll(CFG.card).forEach(function(c){
+        items.push({card:c, q:txt(c.querySelector(CFG.title)), tag:CFG.tag?txt(c.querySelector(CFG.tag)):'', clone:CFG.clone?c.querySelector(CFG.clone):null});
+      });
+    }
+    if(!items.length) return;
+
+    var ov=document.createElement('div'); ov.className='twm-ov'; ov.setAttribute('role','dialog'); ov.setAttribute('aria-modal','true');
+    ov.innerHTML='<div class="twm-box"><div class="twm-head"><div class="twm-meta"><div class="twm-tag"></div><div class="twm-q"></div></div>'+
+      '<button class="twm-x" type="button" aria-label="Close">&times;</button></div><div class="twm-body"></div>'+
+      '<div class="twm-foot"><button type="button" data-d="-1">&larr; Previous twist</button><span class="twm-pos"></span><span class="twm-sp"></span>'+
+      '<span>Esc to close</span><button type="button" data-d="1">Next twist &rarr;</button></div></div>';
+    document.body.appendChild(ov);
+    var cur=-1, tagEl=ov.querySelector('.twm-tag'), qEl=ov.querySelector('.twm-q'), body=ov.querySelector('.twm-body'), pos=ov.querySelector('.twm-pos');
+    var prevB=ov.querySelector('[data-d="-1"]'), nextB=ov.querySelector('[data-d="1"]'), lastFocus=null;
+
+    function show(i){
+      cur=i; var it=items[i], sol=SOL[i]||null;
+      tagEl.textContent=(CFG.label||'Twist')+' '+(i+1)+(it.tag?' · '+it.tag:'');
+      qEl.textContent=it.q;
+      var h='';
+      var fq=(QST[i]||'');
+      if(fq) h+='<div class="twm-fq">'+fq+'</div><div class="twm-solhead">SOLUTION</div>';
+      if(sol && sol.fix) h+='<div class="twm-fix">'+sol.fix+'</div>';
+      if(it.clone){
+        var cl=it.clone.cloneNode(true); cl.removeAttribute('id'); cl.style.display='block'; cl.classList.add('open');
+        cl.querySelectorAll('.twm-btn').forEach(function(b){b.remove();});
+        cl.querySelectorAll('[style*="display:none"],[style*="display: none"]').forEach(function(e){e.style.display='';});
+        h+='<div class="twm-clone">'+cl.outerHTML+'</div>';
+        if(sol){ var extra=Object.assign({},sol); delete extra.fix; h+=render(extra); }
+      } else {
+        h+= sol ? render(Object.assign({},sol,{fix:null})) : '<p>No extended solution yet.</p>';
+      }
+      body.innerHTML=h; body.scrollTop=0;
+      pos.textContent=(i+1)+' / '+items.length;
+      prevB.disabled=i===0; nextB.disabled=i===items.length-1;
+    }
+    function open(i){ lastFocus=document.activeElement; show(i); ov.classList.add('open'); document.documentElement.style.overflow='hidden'; ov.querySelector('.twm-x').focus(); }
+    function close(){ ov.classList.remove('open'); document.documentElement.style.overflow=''; if(lastFocus&&lastFocus.focus) lastFocus.focus(); }
+
+    items.forEach(function(it,i){
+      var b=document.createElement('button'); b.type='button'; b.className='twm-btn'; b.innerHTML='Full solution &#10530;';
+      b.addEventListener('click',function(e){ e.stopPropagation(); e.preventDefault(); open(i); });
+      if(CFG.mode==='pairs') it.card.appendChild(b);
+      else (CFG.btnIn ? (it.card.querySelector(CFG.btnIn)||it.card) : it.card).appendChild(b);
+    });
+    ov.addEventListener('click',function(e){ if(e.target===ov) close(); });
+    ov.querySelector('.twm-x').addEventListener('click',close);
+    prevB.addEventListener('click',function(){ if(cur>0) show(cur-1); });
+    nextB.addEventListener('click',function(){ if(cur<items.length-1) show(cur+1); });
+    document.addEventListener('keydown',function(e){
+      if(!ov.classList.contains('open')) return;
+      if(e.key==='Escape'){ e.preventDefault(); e.stopPropagation(); close(); }
+      else if(e.key==='ArrowRight' && cur<items.length-1){ e.stopPropagation(); show(cur+1); }
+      else if(e.key==='ArrowLeft' && cur>0){ e.stopPropagation(); show(cur-1); }
+      else e.stopPropagation();
+    },true);
+  });
+})();
+</script>
+<!-- TWIST-MODAL:END -->
+
+</body></html>

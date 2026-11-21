@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Coordinate Convention & the TE Equations</title>
+<style>
+:root{
+  --bg:#10151b;
+  --panel:#19202a;
+  --panel2:#212b37;
+  --ink:#e9eef3;
+  --muted:#94a1ae;
+  --line:#324050;
+  --x:#42a5f5;
+  --y:#f0716a;
+  --z:#39c08a;
+  --live:#39c08a;
+  --zero:#5b6672;
+  --accent:#7c6cf0;
+}
+*{box-sizing:border-box;}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Georgia","Times New Roman",serif;line-height:1.6;padding:24px 18px 60px;}
+.wrap{max-width:1080px;margin:0 auto;}
+h1{font-size:25px;font-weight:600;margin:0 0 4px;}
+.subt{color:var(--muted);font-size:15px;margin:0 0 22px;font-style:italic;}
+.layout{display:grid;grid-template-columns:1fr 1.05fr;gap:22px;}
+@media(max-width:880px){.layout{grid-template-columns:1fr;}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px 20px;}
+.card h2{font-size:13px;font-weight:600;margin:0 0 12px;letter-spacing:.5px;text-transform:uppercase;
+  color:var(--muted);font-family:"Helvetica Neue",Arial,sans-serif;}
+svg{width:100%;height:auto;display:block;}
+.row{display:flex;align-items:center;gap:12px;margin-bottom:14px;
+  font-family:"Helvetica Neue",Arial,sans-serif;font-size:14px;}
+.row .lab{width:120px;color:var(--muted);}
+.toggle{display:inline-flex;border:1px solid var(--line);border-radius:9px;overflow:hidden;flex:1;}
+.toggle button{flex:1;background:var(--panel2);color:var(--muted);border:none;padding:8px 10px;
+  cursor:pointer;transition:.15s;font-size:13px;font-family:"Helvetica Neue",Arial,sans-serif;}
+.toggle button.on{background:var(--accent);color:#fff;}
+.modebadge{font-family:"Helvetica Neue",Arial,sans-serif;font-size:13px;color:var(--muted);
+  background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:10px 13px;margin-top:6px;}
+.modebadge b{color:var(--live);}
+.eq{background:var(--panel2);border:1px solid var(--line);border-left:4px solid var(--line);
+  border-radius:8px;padding:11px 14px;margin-bottom:11px;
+  font-family:"Cambria Math","Georgia",serif;transition:.2s;}
+.eq.alive{border-left-color:var(--live);background:#1d2c25;}
+.eq.dead{opacity:.5;border-left-color:var(--zero);}
+.eq .name{font-size:18px;}
+.eq .body{font-size:15px;margin-top:3px;color:var(--ink);}
+.eq .tag{float:right;font-family:"Helvetica Neue",Arial,sans-serif;font-size:11px;padding:2px 9px;
+  border-radius:20px;letter-spacing:.5px;text-transform:uppercase;}
+.tag.live{background:rgba(57,192,138,.18);color:var(--live);}
+.tag.off{background:rgba(91,102,114,.25);color:var(--zero);}
+.frac{display:inline-block;text-align:center;vertical-align:middle;font-size:12px;margin:0 1px;}
+.frac .n{display:block;border-bottom:1px solid currentColor;padding:0 4px;}
+.frac .d{display:block;padding:0 4px;}
+.sub{vertical-align:sub;font-size:.72em;}
+.hl-x{color:var(--x);} .hl-y{color:var(--y);} .hl-z{color:var(--z);} .hl-zero{color:var(--zero);}
+.explain{grid-column:1/-1;background:var(--panel);border:1px solid var(--line);border-radius:14px;
+  padding:18px 22px;font-size:15px;}
+.explain code{background:var(--panel2);padding:1px 6px;border-radius:5px;
+  font-family:"Courier New",monospace;font-size:13px;color:var(--live);}
+.explain b{color:var(--ink);}
+.legend{display:flex;gap:16px;flex-wrap:wrap;margin-top:10px;
+  font-family:"Helvetica Neue",Arial,sans-serif;font-size:12px;color:var(--muted);}
+.legend span{display:inline-flex;align-items:center;gap:6px;}
+.dotnote{font-family:"Helvetica Neue",Arial,sans-serif;font-size:12.5px;color:var(--muted);margin:8px 0 0;}
+</style>
+</head>
+<body>
+<!-- SLIDE-CHECK:BEGIN -->
+<details open id="slide-check" style="max-width:1100px;margin:14px auto 6px;padding:12px 16px;border:1px solid #2f5f56;border-left:4px solid #5fd0bd;border-radius:12px;background:#0f1f1d;color:#d8efe9;font:14px/1.55 Inter,Segoe UI,system-ui,sans-serif;position:relative;z-index:2"><summary style="cursor:pointer;font-weight:700;color:#5fd0bd">✓ Slide check — which professor’s slides this page explains</summary><ul style="margin:8px 0 0;padding-left:20px"><li style="margin:3px 0"><a href="/page/lecture-3#s3-14" target="_top" style="color:#7fd9c8">3.14</a> TE / TM field pictures, <a href="/page/lecture-3#s3-16" target="_top" style="color:#7fd9c8">3.16</a> axis convention of the TM formulas</li></ul></details>
+<!-- SLIDE-CHECK:END -->
+
+
+
+
+
+
+
+
+
+
+<div class="wrap">
+  <h1>Coordinate convention &amp; the TE equations</h1>
+  <p class="subt">Flip the x-axis (⊗ into page ↔ ⊙ out of page) and choose which dimension (a or b) lies along each axis. Watch the fundamental mode and its surviving field components change.</p>
+
+  <div class="layout">
+
+    <!-- LEFT: axes + guide -->
+    <div class="card">
+      <h2>Axes &amp; guide orientation</h2>
+      <svg id="ax" viewBox="0 0 380 300" aria-label="coordinate axes">
+        <!-- z axis -->
+        <line x1="150" y1="200" x2="320" y2="200" stroke="var(--z)" stroke-width="3" marker-end="url(#az)"/>
+        <text id="lz" x="330" y="205" fill="var(--z)" font-size="20" font-family="Georgia" font-style="italic">z</text>
+        <!-- y axis -->
+        <line x1="150" y1="200" x2="150" y2="40" stroke="var(--y)" stroke-width="3" marker-end="url(#ay)"/>
+        <text id="ly" x="138" y="34" fill="var(--y)" font-size="20" font-family="Georgia" font-style="italic">y</text>
+        <!-- x symbol (dot or cross) -->
+        <g id="xsym"></g>
+        <text id="lx" x="118" y="218" fill="var(--x)" font-size="20" font-family="Georgia" font-style="italic">x</text>
+        <!-- dimension annotations -->
+        <text id="dimx" x="150" y="262" fill="var(--muted)" font-size="13" font-family="Helvetica,Arial" text-anchor="middle"></text>
+        <text id="dimy" x="252" y="120" fill="var(--muted)" font-size="13" font-family="Helvetica,Arial" text-anchor="middle"></text>
+        <defs>
+          <marker id="az" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M2 1L8 5L2 9" fill="none" stroke="var(--z)" stroke-width="1.6"/></marker>
+          <marker id="ay" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M2 1L8 5L2 9" fill="none" stroke="var(--y)" stroke-width="1.6"/></marker>
+        </defs>
+      </svg>
+      <p class="dotnote" id="xdesc"></p>
+      <div class="legend">
+        <span><i style="color:var(--x)">⊗</i>&nbsp;= axis into page &nbsp;&nbsp; <i style="color:var(--x)">⊙</i>&nbsp;= axis out of page</span>
+      </div>
+    </div>
+
+    <!-- RIGHT: controls + mode -->
+    <div class="card">
+      <h2>Controls</h2>
+      <div class="row">
+        <span class="lab">x-axis points</span>
+        <div class="toggle" id="dirTog">
+          <button data-v="in" class="on">⊗ into page</button>
+          <button data-v="out">⊙ out of page</button>
+        </div>
+      </div>
+      <div class="row">
+        <span class="lab">wide side a is along</span>
+        <div class="toggle" id="abTog">
+          <button data-v="x" class="on">x-axis</button>
+          <button data-v="y">y-axis</button>
+        </div>
+      </div>
+
+      <div class="modebadge" id="modeBadge"></div>
+
+      <h2 style="margin-top:20px;">Fundamental-mode field components</h2>
+      <div id="eqs"></div>
+    </div>
+
+    <div class="explain">
+      <p style="margin-top:0"><b>The x ⊗/⊙ flip alone changes nothing in the magnitudes.</b> It only sets the sign convention for the right-hand rule — physically the same wave, just whether +x is drawn into or out of the page. The phase term <code>e^(−j k_z z)</code> and the field shapes are untouched. (Watch: the equations don't change between ⊗ and ⊙.)</p>
+      <p><b>The a-vs-axis choice is the one that matters.</b> The cut-off is set by the <i>wide</i> dimension a. The lowest-cutoff mode always puts its single half-wave (<code>m=1</code>) along whichever axis carries <b>a</b>, and zero variation (<code>n=0</code>) along the short side b.</p>
+      <p>• If <b>a is along x</b> → mode is <b>TE₁₀</b>: <code>k_x=π/a</code>, <code>k_y=0</code>. Field varies in x, flat in y. Surviving: <span class="hl-y">E_y</span>, <span class="hl-x">H_x</span>, H_z. Dead: E_x, H_y (they need a y-gradient that isn't there).</p>
+      <p>• If <b>a is along y</b> → mode is <b>TE₀₁</b>: <code>k_x=0</code>, <code>k_y=π/a</code>. Now everything mirrors: field varies in y, flat in x. Surviving: <span class="hl-x">E_x</span>, <span class="hl-y">H_y</span>, H_z. Dead: E_y, H_x. <b>This is the exact mirror of your confusion</b> — now it's E_y that dies because there's no x-gradient.</p>
+    </div>
+
+  </div>
+</div>
+
+<script>
+(function(){
+  let dir="in";   // x into page
+  let aAlong="x"; // wide side along x
+
+  const xsym=document.getElementById('xsym');
+  const eqsBox=document.getElementById('eqs');
+  const badge=document.getElementById('modeBadge');
+
+  function drawX(){
+    const cx=150, cy=200, r=13;
+    let s=`<circle cx="${cx}" cy="${cy}" r="${r}" fill="#141b22" stroke="var(--x)" stroke-width="2.4"/>`;
+    if(dir==="in"){ // cross
+      const d=r*0.62;
+      s+=`<line x1="${cx-d}" y1="${cy-d}" x2="${cx+d}" y2="${cy+d}" stroke="var(--x)" stroke-width="2.4"/>`;
+      s+=`<line x1="${cx-d}" y1="${cy+d}" x2="${cx+d}" y2="${cy-d}" stroke="var(--x)" stroke-width="2.4"/>`;
+    }else{ // dot
+      s+=`<circle cx="${cx}" cy="${cy}" r="3.4" fill="var(--x)"/>`;
+    }
+    xsym.innerHTML=s;
+    document.getElementById('xdesc').innerHTML =
+      dir==="in"
+      ? 'x points <b style="color:var(--x)">into</b> the page (⊗). +x, +y, +z form a right-handed set as drawn.'
+      : 'x points <b style="color:var(--x)">out of</b> the page (⊙). The wave is identical — only the drawing convention flips.';
+  }
+
+  function frac(n,d){return `<span class="frac"><span class="n">${n}</span><span class="d">${d}</span></span>`;}
+
+  function buildEqs(){
+    // dimension labels on axes
+    document.getElementById('dimx').textContent = (aAlong==="x"?"a (wide)":"b (short)");
+    document.getElementById('dimy').textContent = (aAlong==="x"?"b (short)":"a (wide)");
+
+    let comps, mode, kxs, kys;
+    if(aAlong==="x"){
+      mode="TE₁₀";  kxs="π/a"; kys="0";
+      comps=[
+        {nm:'E<span class="sub">y</span>', body:'∝ &minus;'+frac('jk<span class="sub">x</span>','k<sub>c</sub>²')+'ωμH₀ · <span class="hl-x">sin(πx/a)</span> · <span class="hl-y">cos(0)</span>', live:true},
+        {nm:'H<span class="sub">x</span>', body:'∝ j'+frac('k<span class="sub">z</span>','k<sub>c</sub>²')+'k<span class="sub">x</span>H₀ · <span class="hl-x">sin(πx/a)</span> · <span class="hl-y">cos(0)</span>', live:true},
+        {nm:'H<span class="sub">z</span>', body:'∝ H₀ · <span class="hl-x">cos(πx/a)</span> · <span class="hl-y">cos(0)</span>', live:true},
+        {nm:'E<span class="sub">x</span>', body:'∝ j'+frac('k<span class="sub">y</span>','k<sub>c</sub>²')+'ωμH₀ · cos(πx/a) · <span class="hl-zero">sin(0)</span> &nbsp;<span class="hl-zero">[k<span class="sub">y</span>=0]</span>', dead:true},
+        {nm:'H<span class="sub">y</span>', body:'∝ j'+frac('k<span class="sub">y</span>','k<sub>c</sub>²')+'k<span class="sub">z</span>H₀ · cos(πx/a) · <span class="hl-zero">sin(0)</span> &nbsp;<span class="hl-zero">[k<span class="sub">y</span>=0]</span>', dead:true},
+        {nm:'E<span class="sub">z</span>', body:'= 0 &nbsp;<span class="hl-zero">(TE: no E along z)</span>', dead:true},
+      ];
+    }else{
+      mode="TE₀₁";  kxs="0"; kys="π/a";
+      comps=[
+        {nm:'E<span class="sub">x</span>', body:'∝ j'+frac('k<span class="sub">y</span>','k<sub>c</sub>²')+'ωμH₀ · <span class="hl-x">cos(0)</span> · <span class="hl-y">sin(πy/a)</span>', live:true},
+        {nm:'H<span class="sub">y</span>', body:'∝ j'+frac('k<span class="sub">y</span>','k<sub>c</sub>²')+'k<span class="sub">z</span>H₀ · <span class="hl-x">cos(0)</span> · <span class="hl-y">sin(πy/a)</span>', live:true},
+        {nm:'H<span class="sub">z</span>', body:'∝ H₀ · <span class="hl-x">cos(0)</span> · <span class="hl-y">cos(πy/a)</span>', live:true},
+        {nm:'E<span class="sub">y</span>', body:'∝ &minus;j'+frac('k<span class="sub">x</span>','k<sub>c</sub>²')+'ωμH₀ · <span class="hl-zero">sin(0)</span> · cos(πy/a) &nbsp;<span class="hl-zero">[k<span class="sub">x</span>=0]</span>', dead:true},
+        {nm:'H<span class="sub">x</span>', body:'∝ j'+frac('k<span class="sub">z</span>','k<sub>c</sub>²')+'k<span class="sub">x</span>H₀ · <span class="hl-zero">sin(0)</span> · cos(πy/a) &nbsp;<span class="hl-zero">[k<span class="sub">x</span>=0]</span>', dead:true},
+        {nm:'E<span class="sub">z</span>', body:'= 0 &nbsp;<span class="hl-zero">(TE: no E along z)</span>', dead:true},
+      ];
+    }
+
+    badge.innerHTML = `Fundamental mode: <b>${mode}</b> &nbsp;·&nbsp; k<sub>x</sub> = ${kxs} &nbsp;·&nbsp; k<sub>y</sub> = ${kys}`;
+
+    let html="";
+    for(const c of comps){
+      let cls="eq"+(c.dead?" dead":" alive");
+      let tag = c.dead?`<span class="tag off">= 0</span>`:`<span class="tag live">survives</span>`;
+      html+=`<div class="${cls}"><span class="name">${c.nm}</span>${tag}<div class="body">${c.body}</div></div>`;
+    }
+    eqsBox.innerHTML=html;
+  }
+
+  function update(){drawX();buildEqs();}
+
+  document.querySelectorAll('#dirTog button').forEach(b=>b.addEventListener('click',()=>{
+    document.querySelectorAll('#dirTog button').forEach(x=>x.classList.remove('on'));
+    b.classList.add('on'); dir=b.dataset.v; update();
+  }));
+  document.querySelectorAll('#abTog button').forEach(b=>b.addEventListener('click',()=>{
+    document.querySelectorAll('#abTog button').forEach(x=>x.classList.remove('on'));
+    b.classList.add('on'); aAlong=b.dataset.v; update();
+  }));
+
+  update();
+})();
+</script>
+</body>
+</html>

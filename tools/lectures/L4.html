@@ -1,0 +1,124 @@
+<header class="hero">
+  <div class="kick">Professor’s slides · Deck 4 · Part 4 Parallel Plate Waveguides · 23 slides · WS 2026/27</div>
+  <h1>Lecture 4 — Waveguides: the Parallel-Plate Guide</h1>
+  <p class="lede">Rectangular and dielectric waveguides, Maxwell’s equations in component form, and the parallel-plate guide step by step: TE modes (wave equation, standing wave across the gap, boundary condition ⇒ k<sub>x</sub> = mπ/b), field patterns and simulations, all field components, the dispersion relation and cut-off, and the TM modes including the TEM mode TM<sub>0</sub>. Every figure of the slides is shown inside its card.</p>
+  <div class="rule"><b>Geometry:</b> PEC plates at x = 0 and x = b, infinite in y and z, propagation along z. k<sub>x</sub> = transversal wave number, k<sub>z</sub> (= β) = longitudinal one.</div>
+</header>
+<nav class="toc"><a href="#intro">1 · Waveguides</a><a href="#te">2 · TE modes</a><a href="#tepat">3 · TE patterns &amp; fields</a><a href="#disp">4 · Dispersion &amp; cut-off</a><a href="#tm">5 · TM modes</a><a href="#use">Used in exercises</a><button type="button" id="allslides">Show all original slides</button></nav>
+
+<h2 class="sec" id="intro">1 · Waveguides and Maxwell’s equations</h2>
+
+<section class="sl" data-s="4.1"><div class="sl-h"><span class="sl-n">4.1</span><h3>Parallel plate waveguides</h3></div><p>Section title.</p></section>
+
+<section class="sl" data-s="4.2"><div class="sl-h"><span class="sl-n">4.2</span><h3>Rectangular (hollow) waveguides</h3></div>
+<ul><li>Among the first waveguides used for microwave transmission</li><li>Low loss (as compared to transmission lines / cables)</li><li>Can handle high power, easy to fabricate</li><li>Convenient incorporation with antennas</li><li>Applications: radar, satellite communication, sensing</li></ul>
+<p>Photos: commercial waveguide parts (source: pasternack.com).</p></section>
+
+<section class="sl" data-s="4.3"><div class="sl-h"><span class="sl-n">4.3</span><h3>Dielectric waveguides</h3></div>
+<ul><li>Optical communication systems</li><li>Sensing</li></ul>
+<p>Photos: an optical fibre (glass only) next to a fibreglass strand and a human hair; light guided along a bent fibre.</p></section>
+
+<section class="sl" data-s="4.4"><div class="sl-h"><span class="sl-n">4.4</span><h3>Recall Maxwell’s equations — six coupled equations</h3></div>
+<div class="eq">Faraday:  curl E(<span class="nvec">r</span>) = −jωμH(<span class="nvec">r</span>)  (∇ × E = −jωμH)        Ampère:  curl H(<span class="nvec">r</span>) = jωεE(<span class="nvec">r</span>)  (∇ × H = jωεE)</div>
+<div class="eq key">∂E<sub>z</sub>/∂y − ∂E<sub>y</sub>/∂z = −jωμH<sub>x</sub>        ∂H<sub>z</sub>/∂y − ∂H<sub>y</sub>/∂z = jωεE<sub>x</sub><br>∂E<sub>z</sub>/∂x − ∂E<sub>x</sub>/∂z = +jωμH<sub>y</sub>        ∂H<sub>z</sub>/∂x − ∂H<sub>x</sub>/∂z = −jωεE<sub>y</sub><br>∂E<sub>y</sub>/∂x − ∂E<sub>x</sub>/∂y = −jωμH<sub>z</sub>        ∂H<sub>y</sub>/∂x − ∂H<sub>x</sub>/∂y = jωεE<sub>z</sub></div>
+<p>“Set of six equations with nine correlations of field components must be solved!”</p></section>
+
+<section class="sl" data-s="4.5"><div class="sl-h"><span class="sl-n">4.5</span><h3>Parallel plate waveguide</h3></div>
+<ul><li>Two (exactly) parallel metallic plates, separated by a distance b</li><li>Infinite extent in z- and y-direction</li><li>Perfect electrical conductor (PEC)</li></ul>
+<p><b>Goal:</b> find the wave equation and its solution for this configuration.</p></section>
+
+<h2 class="sec" id="te">2 · TE waves — from Maxwell to the modes</h2>
+
+<section class="sl" data-s="4.6"><div class="sl-h"><span class="sl-n">4.6</span><h3>TE waves — Faraday’s and Ampère’s law</h3></div>
+<p>No electric field in z-direction; the E-field has no y-dependence; in general <span class="nvec">k</span> ≠ <span class="nvec">z</span>.</p>
+<div class="eq key">(1) ∂E<sub>z</sub>/∂y − ∂E<sub>y</sub>/∂z = −jωμH<sub>x</sub>        (4) ∂H<sub>z</sub>/∂y − ∂H<sub>y</sub>/∂z = jωεE<sub>x</sub><br>(2) ∂E<sub>z</sub>/∂x − ∂E<sub>x</sub>/∂z = +jωμH<sub>y</sub>        (5) ∂H<sub>z</sub>/∂x − ∂H<sub>x</sub>/∂z = −jωεE<sub>y</sub><br>(3) ∂E<sub>y</sub>/∂x − ∂E<sub>x</sub>/∂y = −jωμH<sub>z</sub>        (6) ∂H<sub>y</sub>/∂x − ∂H<sub>x</sub>/∂y = jωεE<sub>z</sub></div>
+<p>Left: Faraday’s law (1)–(3); right: Ampère’s law (4)–(6).</p></section>
+
+<section class="sl" data-s="4.7"><div class="sl-h"><span class="sl-n">4.7</span><h3>TE waves — the wave equation</h3></div>
+<div class="eq">from Eq. (1):  ∂²E<sub>y</sub>/∂z² = jωμ ∂H<sub>x</sub>/∂z        from Eq. (3):  ∂²E<sub>y</sub>/∂x² = −jωμ ∂H<sub>z</sub>/∂x<br>⇒  ∂²E<sub>y</sub>/∂x² + ∂²E<sub>y</sub>/∂z² = −jωμ (∂H<sub>z</sub>/∂x − ∂H<sub>x</sub>/∂z)</div>
+<div class="eq key">with Eq. (5):   ∂²E<sub>y</sub>/∂x² + ∂²E<sub>y</sub>/∂z² + ω²μεE<sub>y</sub> = 0    <span class="c">wave equation, TE wave</span></div></section>
+
+<section class="sl" data-s="4.8"><div class="sl-h"><span class="sl-n">4.8</span><h3>TE waves — separation of x and z</h3></div>
+<p>Approach for the z-dependence: e<sup>−jk<sub>z</sub>z</sup>; for the x-dependence: E<sub>y</sub>(x) ⇒ E<sub>y</sub>(x,z) = E<sub>y</sub>(x)e<sup>−jk<sub>z</sub>z</sup>. Resulting wave equation:</p>
+<div class="eq">∂²/∂x² E<sub>y</sub>(x)e<sup>−jk<sub>z</sub>z</sup> + ∂²/∂z² E<sub>y</sub>(x)e<sup>−jk<sub>z</sub>z</sup> + ω²μεE<sub>y</sub>(x)e<sup>−jk<sub>z</sub>z</sup> = 0<br>∂²/∂x² E<sub>y</sub>(x) − k<sub>z</sub>²E<sub>y</sub>(x) + ω²μεE<sub>y</sub>(x) = 0</div>
+<div class="eq key">∂²E<sub>y</sub>(x)/∂x² + k<sub>x</sub>²E<sub>y</sub>(x) = 0      with  k<sub>x</sub>² = ω²με − k<sub>z</sub>² = k² − k<sub>z</sub>²</div></section>
+
+<section class="sl" data-s="4.9"><div class="sl-h"><span class="sl-n">4.9</span><h3>Relationship between k, k<sub>x</sub> and k<sub>z</sub></h3></div>
+<div class="eq key">k = √(k<sub>x</sub>² + k<sub>z</sub>²)    <span class="c"><span class="nvec">k</span> = wave vector of the medium, <span class="nvec">k</span><sub>x</sub> = transversal wave vector, <span class="nvec">k</span><sub>z</sub> = longitudinal wave vector</span></div>
+<p>Intuitive picture of the propagating wave (ray optics): the guided wave is a plane wave with wave vector <span class="nvec">k</span> bouncing between the plates; <span class="nvec">k</span><sub>x</sub> flips at every reflection, <span class="nvec">k</span><sub>z</sub> carries the wave along the guide.</p></section>
+
+<section class="sl" data-s="4.10"><div class="sl-h"><span class="sl-n">4.10</span><h3>Boundary conditions — recap (general and PEC)</h3></div>
+<div class="tw"><table class="t"><tr><th>Boundary conditions</th><th>Boundary conditions, PEC surface</th></tr>
+<tr><td>E<sub>t2</sub> − E<sub>t1</sub> = 0,   <span class="nvec">n</span> × (<span class="nvec">E</span><sub>2</sub> − <span class="nvec">E</span><sub>1</sub>) = 0</td><td><span class="nvec">n</span> × (<span class="nvec">E</span><sub>1</sub>) = 0</td></tr>
+<tr><td>H<sub>t2</sub> − H<sub>t1</sub> = J<sub>s</sub>,   <span class="nvec">n</span> × (<span class="nvec">H</span><sub>2</sub> − <span class="nvec">H</span><sub>1</sub>) = <span class="nvec">J</span><sub>s</sub></td><td><span class="nvec">n</span> × (<span class="nvec">H</span><sub>1</sub>) = <span class="nvec">J</span><sub>s</sub></td></tr>
+<tr><td>D<sub>n2</sub> − D<sub>n1</sub> = 0,   <span class="nvec">n</span> · (<span class="nvec">D</span><sub>2</sub> − <span class="nvec">D</span><sub>1</sub>) = 0</td><td><span class="nvec">n</span> · (<span class="nvec">D</span><sub>1</sub>) = ρ<sub>s</sub></td></tr>
+<tr><td>B<sub>n2</sub> − B<sub>n1</sub> = 0,   <span class="nvec">n</span> · (<span class="nvec">B</span><sub>2</sub> − <span class="nvec">B</span><sub>1</sub>) = 0</td><td><span class="nvec">n</span> · (<span class="nvec">B</span><sub>1</sub>) = 0</td></tr></table></div>
+<p>The PEC column gives the surface current on a metal (<span class="nvec">J</span><sub>s</sub> = <span class="nvec">n</span> × <span class="nvec">H</span>) and the wall rules for every waveguide picture.</p></section>
+
+<section class="sl" data-s="4.11"><div class="sl-h"><span class="sl-n">4.11</span><h3>Standing wave across the gap and the boundary condition</h3></div>
+<p>The x-dependence of the electric field is a superposition of an upward and a downward propagating wave. Solution of the wave equation:</p>
+<div class="eq">E<sub>y</sub>(x) = A cos(k<sub>x</sub>x) + B sin(k<sub>x</sub>x)</div>
+<p>Boundary condition: E<sub>y</sub>(x) = 0 for x = 0, x = b and all y:</p>
+<div class="eq key">A = 0        k<sub>x</sub> = mπ/b,   m = 1, 2, 3 …    ← modes</div></section>
+
+<section class="sl" data-s="4.12"><div class="sl-h"><span class="sl-n">4.12</span><h3>TE modes — infinite set of solutions</h3></div>
+<div class="eq key">E<sub>y</sub>(x,z) = E<sub>0</sub> sin(mπx/b) e<sup>−jk<sub>z</sub>z</sup>,   m = 1, 2, 3 …</div>
+<p><b>Waveguide modes:</b> solutions of the wave equation in waveguides; a defined pattern for the electric and the magnetic field; these patterns propagate in the longitudinal direction; the total field inside a waveguide may be a superposition of different modes.</p></section>
+
+<h2 class="sec" id="tepat">3 · TE field patterns, simulations and all components</h2>
+
+<section class="sl ex" data-s="4.13"><div class="sl-h"><span class="sl-n">4.13</span><h3>Pattern of the E-field: TE<sub>1</sub> and TE<sub>2</sub></h3><span class="sl-tag">Example</span></div>
+<p>TE<sub>1</sub>: sin(πx/b) — one half-sine across the gap. TE<sub>2</sub>: sin(2πx/b) — two humps of opposite direction. The arrows point along ±y, drawn in the x–y cross-section (z into the page, ⊗). At z = π/k<sub>z</sub> all arrows are reversed.</p>
+<p>This is the sketch asked for in <a href="/page/new-exercise-5" target="_top">New Exercise 5.1c</a> (transverse E-field of all propagating modes).</p></section>
+
+<section class="sl" data-s="4.14"><div class="sl-h"><span class="sl-n">4.14</span><h3>Simulation: E-field of the fundamental TE mode</h3></div>
+<p><b>Electric field</b> for the fundamental <b>TE mode</b> of the parallel-plate waveguide (direction of propagation in z-direction), between the two PEC surfaces. Small deviations from a “perfect” TE<sub>1</sub> mode are due to artefacts in the simulation program.</p></section>
+
+<section class="sl" data-s="4.15"><div class="sl-h"><span class="sl-n">4.15</span><h3>Simulation: magnitude and direction of E</h3></div>
+<p>Magnitude (left) and direction (right) of the <b>E-field</b> as the TE wave propagates along the parallel-plate waveguide.</p></section>
+
+<section class="sl" data-s="4.16"><div class="sl-h"><span class="sl-n">4.16</span><h3>TE<sub>m</sub> — all field components</h3></div>
+<div class="eq key">E<sub>x</sub>(x,y,z) = 0      E<sub>y</sub>(x,y,z) = E<sub>0</sub> sin(mπx/b) e<sup>−jk<sub>z</sub>z</sup>      E<sub>z</sub>(x,y,z) = 0<br>H<sub>x</sub>(x,y,z) = −E<sub>0</sub> (k<sub>z</sub>/ωμ) sin(mπx/b) e<sup>−jk<sub>z</sub>z</sup>      H<sub>y</sub>(x,y,z) = 0      H<sub>z</sub>(x,y,z) = jE<sub>0</sub> (k<sub>x</sub>/ωμ) cos(mπx/b) e<sup>−jk<sub>z</sub>z</sup></div>
+<div class="warn">The TE<sub>0</sub> mode does not exist (E-field would vanish). The fundamental mode for a TE wave is the TE<sub>1</sub> mode.</div></section>
+
+<section class="sl" data-s="4.17"><div class="sl-h"><span class="sl-n">4.17</span><h3>Pattern of the H-field (TE<sub>1</sub>)</h3></div>
+<div class="eq">H<sub>x</sub> = −E<sub>0</sub> (k<sub>z</sub>/ωμ) sin(mπx/b) e<sup>−jk<sub>z</sub>z</sup>      H<sub>y</sub> = 0      H<sub>z</sub> = jE<sub>0</sub> (k<sub>x</sub>/ωμ) cos(mπx/b) e<sup>−jk<sub>z</sub>z</sup></div>
+<p>Side view (x–z plane, y out of the page): E points out of / into the page (⊙/⊗) and changes sign every π/k<sub>z</sub>; the magnetic field forms closed loops in the x–z plane between those E maxima (z = 0, π/k<sub>z</sub>, 2π/k<sub>z</sub>).</p></section>
+
+<section class="sl" data-s="4.18"><div class="sl-h"><span class="sl-n">4.18</span><h3>Simulation: magnitude and direction of H</h3></div>
+<p>Magnitude (left) and direction (right) of the <b>H-field</b> as the TE wave propagates along the parallel-plate waveguide — closed loops alternating along z.</p></section>
+
+<h2 class="sec" id="disp">4 · Dispersion relation and cut-off frequency</h2>
+
+<section class="sl" data-s="4.19"><div class="sl-h"><span class="sl-n">4.19</span><h3>Dispersion relation for the TE<sub>m</sub> modes and the cut-off frequency</h3></div>
+<div class="eq key">k<sub>z</sub> = √( ω²με − (mπ/b)² )</div>
+<p>k<sub>z</sub> becomes purely imaginary (the mode no longer propagates) if</p>
+<div class="eq key">ω<sub>c</sub> &lt; (1/√(με)) · (mπ/b)        f<sub>c,m</sub> = m / (2b√(με))    <span class="c">cut-off frequency for the TE<sub>m</sub> mode</span></div>
+<p>In air √(με) = 1/c ⇒ f<sub>c,m</sub> = m·c/(2b); with a dielectric f<sub>c,m</sub> = m·c/(2b√ε<sub>r</sub>) (μ ≈ μ<sub>0</sub>, slide 2.26). Below cut-off k<sub>z</sub> = −jα and the mode decays as e<sup>−αz</sup> (slide 2.27) — the attenuation asked for in <a href="/page/new-exercise-5" target="_top">New Exercise 5.2</a>.</p></section>
+
+<h2 class="sec" id="tm">5 · TM waves</h2>
+
+<section class="sl" data-s="4.20"><div class="sl-h"><span class="sl-n">4.20</span><h3>TM waves — wave equation and solutions</h3></div>
+<p>No magnetic field in z-direction; uniform waves in y-direction; in general <span class="nvec">k</span> ≠ <span class="nvec">z</span>. Applying Maxwell’s equations as before:</p>
+<div class="eq key">∂²H<sub>y</sub>/∂x² + ∂²H<sub>y</sub>/∂z² = −ω²μεH<sub>y</sub>    <span class="c">wave equation, TM waves</span><br>H<sub>y</sub>(x,z) = H<sub>0</sub> cos(mπx/b) e<sup>−jk<sub>z</sub>z</sup>,   m = 1, 2, 3 …</div></section>
+
+<section class="sl ex" data-s="4.21"><div class="sl-h"><span class="sl-n">4.21</span><h3>Pattern of the H-field: TM<sub>1</sub> and TM<sub>2</sub></h3><span class="sl-tag">Example</span></div>
+<p>TM<sub>1</sub>: cos(πx/b), TM<sub>2</sub>: cos(2πx/b) — H<sub>y</sub> is maximal at the plates (tangential H is allowed at a PEC), reversed after z = π/k<sub>z</sub>.</p></section>
+
+<section class="sl" data-s="4.22"><div class="sl-h"><span class="sl-n">4.22</span><h3>TM<sub>m</sub> — all field components and TM<sub>0</sub></h3></div>
+<div class="eq key">E<sub>x</sub>(x,y,z) = H<sub>0</sub> (k<sub>z</sub>/ωε) cos(mπx/b) e<sup>−jk<sub>z</sub>z</sup>      E<sub>y</sub>(x,y,z) = 0      E<sub>z</sub>(x,y,z) = H<sub>0</sub> (k<sub>x</sub>/ωε) sin(mπx/b) e<sup>−jk<sub>z</sub>z</sup>   <span class="c">(as printed)</span><br>H<sub>x</sub>(x,y,z) = 0      H<sub>y</sub>(x,y,z) = H<sub>0</sub> cos(mπx/b) e<sup>−jk<sub>z</sub>z</sup>      H<sub>z</sub>(x,y,z) = 0</div>
+<div class="eq">cut-off frequency for the TM<sub>m</sub> mode:  f<sub>c,m</sub> = m / (2b√(με))</div>
+<div class="note">The TM<sub>0</sub> mode <b>does</b> exist (TEM mode; k<sub>z</sub> = β). Its cut-off frequency is zero (it does always propagate). With m = 0 only E<sub>x</sub> and H<sub>y</sub> remain — a TEM wave between the plates (Lecture 2, slide 2.9). This is why <a href="/page/new-exercise-5" target="_top">New Exercise 5.2</a> speaks of “only TEM modes below 5 GHz”.</div></section>
+
+<section class="sl" data-s="4.23"><div class="sl-h"><span class="sl-n">4.23</span><h3>Pattern of the E-field (TM<sub>1</sub>)</h3></div>
+<div class="eq">E<sub>x</sub> = H<sub>0</sub> (β/ωε) cos(mπx/b) e<sup>−jk<sub>z</sub>z</sup>      E<sub>y</sub> = 0      E<sub>z</sub> = H<sub>0</sub> (k<sub>x</sub>/ωε) sin(mπx/b) e<sup>−jk<sub>z</sub>z</sup></div>
+<p>Side view: H is ⊙/⊗ along the plates; the electric field lines leave and enter the plates perpendicularly and form arcs in the x–z plane (z = 0, π/k<sub>z</sub>, 2π/k<sub>z</sub>).</p></section>
+
+<div class="use" id="use"><h2>Where Lecture 4 is used in the exercises</h2>
+<ul>
+<li><b>f<sub>c,m</sub> = m/(2b√(με)), TE<sub>0</sub> does not exist</b> (4.16, 4.19): <a href="/page/new-exercise-5" target="_top">New Exercise 5.1a, b, d</a> — b = 5 cm: 3 GHz and 3 TE modes at 10 GHz in air, 1.5 GHz and 6 modes with ε<sub>r</sub> = 4; old <a href="/page/exercise-4" target="_top">Exercise 4</a>.</li>
+<li><b>Field sketches</b> (4.13): New Exercise 5.1c and old Exercise 4c.</li>
+<li><b>TM<sub>0</sub> = TEM, cut-off of TM<sub>m</sub>, imaginary k<sub>z</sub></b> (4.19, 4.22): <a href="/page/new-exercise-5" target="_top">New Exercise 5.2</a> — plate spacing for TEM-only operation, TM<sub>3</sub> cut-off, TM<sub>4</sub> attenuation in dB.</li>
+<li><b>TE field components H<sub>x</sub>, H<sub>z</sub></b> (4.16) and the component form of Faraday’s law (4.4, 4.6): the magnetic field in old <a href="/page/exercise-7" target="_top">Exercise 7b</a>.</li>
+<li><b>PEC boundary conditions, surface current</b> (4.10): old <a href="/page/exercise-3" target="_top">Exercise 3a</a> and reading field pictures in Exercises 6/7.</li>
+</ul></div>

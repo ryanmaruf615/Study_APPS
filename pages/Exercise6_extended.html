@@ -1,0 +1,984 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Field Theory - Exercise 6 (Waveguide Modes)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Source+Serif+4:ital,wght@0,400;0,500;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#1c2024; --muted:#5b6470; --line:#dfe2e6;
+  --paper:#fbfaf7; --panel:#ffffff;
+  --accent:#1d4a72; --accent-soft:#eaf0f6;
+  --mcol:#b5562e;   /* m direction = orange */
+  --ncol:#2f6b4f;   /* n direction = green  */
+  --eqbg:#f4f5f3;
+  --good:#2f6b4f; --warn:#9a3324;
+}
+*{box-sizing:border-box; margin:0; padding:0;}
+html{scroll-behavior:smooth;}
+body{
+  background:var(--paper); color:var(--ink);
+  font-family:"Source Serif 4",Georgia,serif; font-size:18px; line-height:1.7;
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:880px; margin:0 auto; padding:56px 28px 100px;}
+.kicker{font-family:"JetBrains Mono",monospace; font-size:11.5px; letter-spacing:.2em;
+  text-transform:uppercase; color:var(--accent); margin-bottom:10px;}
+header.doc{border-bottom:2px solid var(--ink); padding-bottom:22px; margin-bottom:10px;}
+h1{font-family:"Fraunces",serif; font-weight:600; font-size:38px; line-height:1.1;
+  margin:6px 0 8px; letter-spacing:-.01em;}
+.sub{color:var(--muted); font-style:italic; font-size:17px; margin-top:4px;}
+h2{font-family:"Fraunces",serif; font-weight:600; font-size:24px; margin:52px 0 8px;
+  letter-spacing:-.01em; scroll-margin-top:20px;}
+.num{color:var(--accent); font-family:"JetBrains Mono",monospace; font-size:14px;
+  font-weight:500; margin-right:12px; vertical-align:2px;}
+h3{font-family:"Fraunces",serif; font-weight:600; font-size:19px; margin:28px 0 4px;}
+p{margin:12px 0;}
+.mono,.math,code{font-family:"JetBrains Mono",monospace; font-size:15px;}
+.eq{background:var(--eqbg); border-left:3px solid var(--accent); padding:14px 20px;
+  margin:18px 0; border-radius:0 6px 6px 0; font-family:"JetBrains Mono",monospace;
+  font-size:14.5px; line-height:2; overflow-x:auto; white-space:pre-wrap; word-break:break-word;}
+.note{border:1px solid var(--line); background:var(--panel); border-radius:8px;
+  padding:16px 20px; margin:20px 0; font-size:16.5px;}
+.note .lab{font-family:"JetBrains Mono",monospace; font-size:11px; letter-spacing:.16em;
+  text-transform:uppercase; color:var(--accent); display:block; margin-bottom:6px;}
+.why{border-left:3px solid var(--warn); background:#fdf6f3; border-radius:0 6px 6px 0;}
+.why .lab{color:var(--warn);}
+.result{border-left:3px solid var(--good); background:#f1f7f3; border-radius:0 6px 6px 0;}
+.result .lab{color:var(--good);}
+table{width:100%; border-collapse:collapse; margin:18px 0; font-size:15.5px;}
+th,td{text-align:left; padding:9px 12px; border-bottom:1px solid var(--line);}
+th{font-family:"JetBrains Mono",monospace; font-size:11.5px; letter-spacing:.08em;
+  text-transform:uppercase; color:var(--muted); font-weight:500;}
+tr:last-child td{border-bottom:none;}
+td.mono{font-family:"JetBrains Mono",monospace; font-size:13.5px;}
+caption{caption-side:bottom; color:var(--muted); font-size:13.5px; font-style:italic;
+  padding-top:10px; text-align:left;}
+nav.toc{font-family:"JetBrains Mono",monospace; font-size:12.5px; background:var(--accent-soft);
+  border-radius:8px; padding:16px 20px; margin:26px 0 10px; line-height:2.2;}
+nav.toc a{display:inline-block; margin-right:16px; text-decoration:none; color:var(--accent);}
+nav.toc a:hover{text-decoration:underline;}
+.pill{display:inline-block; font-family:"JetBrains Mono",monospace; font-size:11px;
+  background:var(--accent); color:#fff; padding:1px 8px; border-radius:20px; vertical-align:3px;}
+footer.doc{margin-top:60px; padding-top:20px; border-top:1px solid var(--line);
+  color:var(--muted); font-size:14px;}
+ul{padding-left:24px;} li{margin:5px 0;}
+::selection{background:#cfe0ee;}
+
+/* ---- simulator ---- */
+.sim{background:var(--panel); border:1px solid var(--line); border-radius:12px;
+  padding:22px; margin:24px 0;}
+.sim-top{display:flex; gap:26px; flex-wrap:wrap; align-items:flex-start;}
+.sim-canvas-col{flex:1 1 420px; min-width:300px;}
+.sim-controls{flex:1 1 280px; min-width:260px;}
+.ctrl{margin:14px 0;}
+.ctrl label{display:flex; justify-content:space-between; align-items:baseline;
+  font-family:"JetBrains Mono",monospace; font-size:13px; margin-bottom:6px;}
+.ctrl .val{font-size:20px; font-weight:500;}
+.mlabel .val{color:var(--mcol);} .nlabel .val{color:var(--ncol);}
+input[type=range]{width:100%; height:6px; -webkit-appearance:none; appearance:none;
+  border-radius:4px; outline:none; cursor:pointer;}
+input[type=range].m{background:linear-gradient(90deg,#f0d2c5,#b5562e);}
+input[type=range].n{background:linear-gradient(90deg,#cfe3d8,#2f6b4f);}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none; appearance:none;
+  width:20px; height:20px; border-radius:50%; background:#fff; border:3px solid var(--accent);
+  cursor:pointer; box-shadow:0 1px 4px rgba(0,0,0,.2);}
+input[type=range]::-moz-range-thumb{width:20px; height:20px; border-radius:50%;
+  background:#fff; border:3px solid var(--accent); cursor:pointer;}
+.toggle-row{display:flex; gap:8px; margin:10px 0;}
+.toggle-row button{flex:1; font-family:"JetBrains Mono",monospace; font-size:13px;
+  padding:8px 6px; border:1px solid var(--line); background:#fff; border-radius:7px;
+  cursor:pointer; color:var(--muted); transition:.15s;}
+.toggle-row button.active{background:var(--accent); color:#fff; border-color:var(--accent);}
+.modename{font-family:"Fraunces",serif; font-size:30px; font-weight:600; text-align:center;
+  margin:6px 0 2px;}
+.modesub{text-align:center; font-family:"JetBrains Mono",monospace; font-size:13px;
+  color:var(--muted); margin-bottom:8px;}
+.readout{background:var(--eqbg); border-radius:8px; padding:12px 14px; margin-top:14px;
+  font-family:"JetBrains Mono",monospace; font-size:13px; line-height:1.9;}
+.readout b{color:var(--accent);}
+.legend2{display:flex; gap:18px; flex-wrap:wrap; font-family:"JetBrains Mono",monospace;
+  font-size:12px; color:var(--muted); margin-top:10px; justify-content:center;}
+.legend2 .sw{display:inline-block; width:14px; height:3px; vertical-align:middle; margin-right:5px;}
+canvas{display:block; width:100%; height:auto; border-radius:8px;}
+.preset-row{display:flex; gap:8px; flex-wrap:wrap; margin-top:6px;}
+.preset-row button{font-family:"JetBrains Mono",monospace; font-size:12px; padding:6px 10px;
+  border:1px solid var(--accent); color:var(--accent); background:#fff; border-radius:20px; cursor:pointer;}
+.preset-row button:hover{background:var(--accent-soft);}
+.hint{font-size:14px; color:var(--muted); font-style:italic; margin-top:6px;}
+.warnbox{border-left:3px solid var(--warn); background:#fdf6f3; border-radius:0 6px 6px 0;
+  padding:10px 16px; margin-top:12px; font-size:14.5px;}
+</style>
+<!-- DARK-THEME:BEGIN (generated by tools/apply_dark_theme.py) -->
+<style>
+:root{
+  --ink:#e3e9f1; --muted:#97a3b1; --line:#2a3240;
+  --paper:#0d1117; --panel:#161b22;
+  --accent:#7aa2f7; --accent-soft:#18233a;
+  --eqbg:#10151d; --good:#4fd1a5; --warn:#ff8a7a;
+}
+html{background:#0d1117;}
+body{background:radial-gradient(1200px 600px at 80% -10%,#1a2433 0%,transparent 60%),#0d1117 !important;color:var(--ink);}
+.why,.warn-box,.warnbox{background:#241a17 !important;}
+.result{background:#10201a !important;}
+.pill{color:#0d1117 !important;}
+::selection{background:#2b4a7a;}
+a{color:var(--accent);}
+table th{color:var(--muted);}
+/* inline SVG diagrams drawn for a light page */
+svg [fill="#eef1f4"]{fill:#16202c;} svg [fill="#dde7f0"]{fill:#1f2b3a;}
+svg [fill="#1c2024"]{fill:#e3e9f1;} svg [stroke="#1c2024"]{stroke:#c9d2de;}
+svg [fill="#1d4a72"]{fill:#7aa2f7;} svg [stroke="#1d4a72"]{stroke:#7aa2f7;}
+svg [fill="#2f6b4f"]{fill:#4fd1a5;} svg [stroke="#2f6b4f"]{stroke:#4fd1a5;}
+svg [fill="#b5562e"]{fill:#f0905a;} svg [stroke="#b5562e"]{stroke:#f0905a;}
+svg [fill="#5b6470"]{fill:#9aa5b3;}
+svg [fill="#ffffff"],svg [fill="#fff"]{fill:#0d1117;}
+
+:root{--mcol:#f0905a; --ncol:#4fd1a5;}
+.toggle-row button{background:#1c2330 !important;color:var(--muted);}
+.toggle-row button.active{background:var(--accent) !important;color:#0d1117 !important;}
+.preset-row button{background:transparent !important;}
+.preset-row button:hover{background:var(--accent-soft) !important;}
+input[type=range].m{background:linear-gradient(90deg,#3a2418,#f0905a);}
+input[type=range].n{background:linear-gradient(90deg,#14302a,#4fd1a5);}
+input[type=range]::-webkit-slider-thumb{background:#0d1117 !important;}
+input[type=range]::-moz-range-thumb{background:#0d1117 !important;}
+</style>
+<script>
+(function(){
+  var MAP = {"#e5e8ec": "#253041", "#b0b8c4": "#4a5668", "#5b6470": "#9aa5b3", "#fff": "#0d1117", "#f3f5f3": "#121a26", "#1c2024": "#c9d2de", "#c4ccd2": "#3b4656", "#1d4a72": "#7aa2f7", "#2f6b4f": "#4fd1a5", "#b5562e": "#f0905a"};
+  var P = CanvasRenderingContext2D.prototype;
+  ['fillStyle','strokeStyle'].forEach(function(prop){
+    var d = Object.getOwnPropertyDescriptor(P, prop);
+    Object.defineProperty(P, prop, {configurable:true, get:function(){return d.get.call(this);},
+      set:function(v){ if(typeof v==='string'){ var k=v.trim().toLowerCase(); if(MAP[k]) v=MAP[k]; } d.set.call(this, v); }});
+  });
+})();
+</script>
+<!-- DARK-THEME:END -->
+</head>
+<body>
+<!-- SLIDE-CHECK:BEGIN -->
+<details open id="slide-check" style="max-width:1100px;margin:14px auto 6px;padding:12px 16px;border:1px solid #2f5f56;border-left:4px solid #5fd0bd;border-radius:12px;background:#0f1f1d;color:#d8efe9;font:14px/1.55 Inter,Segoe UI,system-ui,sans-serif;position:relative;z-index:2"><summary style="cursor:pointer;font-weight:700;color:#5fd0bd">✓ Slide check — the solution on this page uses only the professor’s slides</summary><ul style="margin:8px 0 0;padding-left:20px"><li style="margin:3px 0"><a href="/page/lecture-5#s5-12" target="_top" style="color:#7fd9c8">5.12</a> TE<sub>mn</sub> field components, <a href="/page/lecture-5#s5-13" target="_top" style="color:#7fd9c8">5.13</a> mode indices</li><li style="margin:3px 0"><a href="/page/lecture-5#s5-14" target="_top" style="color:#7fd9c8">5.14</a> field patterns</li><li style="margin:3px 0"><a href="/page/lecture-5#s5-18" target="_top" style="color:#7fd9c8">5.18</a> cut-off from k<sub>z</sub> = 0</li></ul></details>
+<!-- SLIDE-CHECK:END -->
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="wrap">
+
+<header class="doc">
+  <div class="kicker">Field Theory for Optical &amp; Microwave Systems &middot; Winter 2025/26</div>
+  <h1>Exercise 6 &mdash; Rectangular Waveguide Modes</h1>
+  <p class="sub">Assigning TE mode numbers to field patterns, computing cut-off frequencies, the TM
+  modes too, and an interactive simulator that shows exactly how m and n build every pattern the
+  professor uses.</p>
+</header>
+
+<nav class="toc">
+  <strong style="letter-spacing:.1em">CONTENTS &nbsp;&nbsp;</strong>
+  <a href="#orig">The question</a>
+  <a href="#idea">The big idea: m and n</a>
+  <a href="#sim">Live simulator</a>
+  <a href="#assign">Pattern assignment</a>
+  <a href="#fc">Cut-off frequencies</a>
+  <a href="#tm">TM modes</a>
+  <a href="#twist">Twisted questions</a>
+  <a href="#best">Best mode &amp; the a/b rule</a>
+  <a href="#summary">Summary</a>
+</nav>
+
+
+<!-- =============== ORIGINAL =============== -->
+<h2 id="orig"><span class="num">00</span>The original question</h2>
+<p>The mode patterns of the <strong>first 3 TE-modes</strong> of a rectangular waveguide are shown
+(the arrows are the transverse electric field). The dimensions are
+<span class="math">a = 1.07 cm</span> (wide side) and <span class="math">b = 0.43 cm</span> (short side).
+Assign the mode number to each pattern and determine the cut-off frequency of the 3 modes.</p>
+
+
+<!-- =============== THE BIG IDEA =============== -->
+<h2 id="idea"><span class="num">01</span>The big idea &mdash; what m and n actually mean</h2>
+
+<p>This is the one thing that unlocks every pattern your professor draws. Straight from the slide
+&ldquo;Rectangular waveguides: TE-wave&rdquo;:</p>
+
+<div class="note result">
+  <span class="lab">The rule that explains all patterns</span>
+  <b>m</b> = number of half-waves the field makes across the <b>wide</b> side
+  (the <b>a</b> / x-direction).<br>
+  <b>n</b> = number of half-waves the field makes across the <b>short</b> side
+  (the <b>b</b> / y-direction).
+</div>
+
+<p>A &ldquo;half-wave&rdquo; is one hump of a sine: it starts at zero on a metal wall, rises to a
+peak, and returns to zero at the opposite wall. Count the humps in each direction and you have read
+off the mode number directly. That is literally all the m,n labels mean &mdash; no memorisation
+of pictures required.</p>
+
+<div class="eq">m = 0:  no variation in x  (field flat across the wide side)
+m = 1:  one hump across the wide side          (half a sine)
+m = 2:  up-then-down across the wide side       (a full sine = two humps)
+m = 3:  three humps  ... and so on
+
+n = 0:  no variation in y  (field flat across the short side)
+n = 1:  one hump across the short side
+n = 2:  two humps across the short side ...</div>
+
+<p>The wavenumbers follow immediately (slide formula):</p>
+<div class="eq">kx = m*pi / a       (controls the x / a-direction shape)
+ky = n*pi / b       (controls the y / b-direction shape)</div>
+
+<div class="note">
+  <span class="lab">Why TE00 does not exist</span>
+  If both m=0 and n=0, the field has no variation anywhere, and the boundary conditions force
+  the whole field to vanish (slide: &ldquo;TE0 mode does not exist&rdquo;). So you always need
+  <strong>at least one</strong> of m, n to be non-zero. For TE modes m and n cannot both be zero;
+  exactly one being zero (like TE10 or TE01) is perfectly fine.
+</div>
+
+
+<!-- =============== SIMULATOR =============== -->
+<h2 id="sim"><span class="num">02</span>Live simulator &mdash; drag m and n, watch the pattern build</h2>
+
+<p>Move the two sliders. The orange slider sets <b>m</b> (humps across the wide side); the green
+slider sets <b>n</b> (humps across the short side). The dashed guide lines split the guide into
+the half-wave cells so you can <em>count</em> them. Use the <b>TE / TM</b> toggle to switch wave
+type &mdash; watch how the rules and the pattern shapes change. Toggle between the field arrows
+(what the exercise shows) and the colour map of field strength.</p>
+
+<div class="sim">
+  <div class="sim-top">
+    <div class="sim-canvas-col">
+      <div class="modename" id="modeName">TE10</div>
+      <div class="modesub" id="modeSub">m = 1 hump across width &middot; n = 0 (flat across height)</div>
+      <canvas id="wg" width="520" height="290"></canvas>
+      <div class="legend2">
+        <span><span class="sw" style="background:var(--mcol)"></span>m-direction lines (across width a)</span>
+        <span><span class="sw" style="background:var(--ncol)"></span>n-direction lines (across height b)</span>
+      </div>
+    </div>
+
+    <div class="sim-controls">
+      <div class="toggle-row" style="margin-bottom:14px;">
+        <button id="btnTE" class="active">TE mode</button>
+        <button id="btnTM">TM mode</button>
+      </div>
+
+      <div class="ctrl mlabel">
+        <label>m &mdash; humps across WIDE side (a / x)<span class="val" id="mVal">1</span></label>
+        <input type="range" class="m" id="mSlide" min="0" max="4" step="1" value="1">
+      </div>
+      <div class="ctrl nlabel">
+        <label>n &mdash; humps across SHORT side (b / y)<span class="val" id="nVal">0</span></label>
+        <input type="range" class="n" id="nSlide" min="0" max="3" step="1" value="0">
+      </div>
+
+      <div class="toggle-row">
+        <button id="btnArrows" class="active">Field arrows</button>
+        <button id="btnColor">Field strength</button>
+      </div>
+
+      <div class="hint" id="presetHint">Jump to the three exercise modes:</div>
+      <div class="preset-row" id="presetRow">
+        <button onclick="setMode(1,0)">TE10</button>
+        <button onclick="setMode(2,0)">TE20</button>
+        <button onclick="setMode(0,1)">TE01</button>
+        <button onclick="setMode(1,1)">TE11</button>
+      </div>
+
+      <div class="readout" id="readout"></div>
+      <div class="warnbox" id="warnbox" style="display:none;"></div>
+    </div>
+  </div>
+</div>
+
+<p class="hint">Note: the guide is drawn with the wide side <b>a</b> horizontal and the short side
+<b>b</b> vertical, and dimensions are to scale for a = 1.07 cm, b = 0.43 cm (so it is about 2.5x
+wider than tall, exactly like the exercise picture).</p>
+
+
+<!-- =============== ASSIGNMENT =============== -->
+<h2 id="assign"><span class="num">03</span>Assigning the three exercise patterns</h2>
+
+<p>Now we just count humps in each pattern and read off m and n. The patterns in the exercise are
+the three <em>lowest</em> TE modes (lowest cut-off frequencies), so we expect TE10, TE20 and TE01.</p>
+
+<table>
+  <tr><th>Exercise pattern</th><th>What you see</th><th>Count: m, n</th><th>Mode</th></tr>
+  <tr>
+    <td>Top-left</td>
+    <td>Arrows all the same direction, one single field bump filling the guide, strongest in the
+    middle and fading at the side walls. No reversal.</td>
+    <td class="mono">m=1, n=0</td>
+    <td class="mono"><b>TE10</b></td>
+  </tr>
+  <tr>
+    <td>Top-right</td>
+    <td>Arrows point one way in the left half and the opposite way in the right half, with a clear
+    zero-line down the middle. Two humps across the width.</td>
+    <td class="mono">m=2, n=0</td>
+    <td class="mono"><b>TE20</b></td>
+  </tr>
+  <tr>
+    <td>Bottom-left</td>
+    <td>The field now varies across the short (vertical) side instead of the long side &mdash;
+    one hump across the height.</td>
+    <td class="mono">m=0, n=1</td>
+    <td class="mono"><b>TE01</b></td>
+  </tr>
+</table>
+
+<div class="note result">
+  <span class="lab">Assignment</span>
+  Top-left = <b>TE10</b> &nbsp;|&nbsp; Top-right = <b>TE20</b> &nbsp;|&nbsp; Bottom-left = <b>TE01</b><br>
+  These are exactly the three lowest TE modes for this a, b. Use the simulator presets above to
+  see each one and confirm the hump count.
+</div>
+
+
+<!-- =============== CUTOFF =============== -->
+<h2 id="fc"><span class="num">04</span>Cut-off frequencies</h2>
+
+<p>The cut-off frequency is the lowest frequency at which a mode can propagate. Below it the mode is
+&ldquo;cut off&rdquo; (evanescent, k_z imaginary). From the exam equation sheet:</p>
+
+<div class="eq">f_c,mn = (1 / (2*pi*sqrt(mu*eps))) * sqrt( (m*pi/a)^2 + (n*pi/b)^2 )
+
+In vacuum (air-filled),  1/sqrt(mu*eps) = c = 3e8 m/s, so this simplifies to:
+
+f_c,mn = (c/2) * sqrt( (m/a)^2 + (n/b)^2 )</div>
+
+<p>With a = 1.07 cm = 0.0107 m and b = 0.43 cm = 0.0043 m:</p>
+
+<div class="eq">TE10:  f_c = (c/2)*sqrt((1/a)^2 + 0)   = c/(2a)
+            = 3e8 / (2 * 0.0107)      = 14.02 GHz
+
+TE20:  f_c = (c/2)*sqrt((2/a)^2 + 0)   = c/a
+            = 3e8 / 0.0107            = 28.04 GHz
+
+TE01:  f_c = (c/2)*sqrt(0 + (1/b)^2)   = c/(2b)
+            = 3e8 / (2 * 0.0043)      = 34.88 GHz</div>
+
+<table>
+  <tr><th>Mode</th><th>m, n</th><th>Formula</th><th>Cut-off frequency</th></tr>
+  <tr><td class="mono"><b>TE10</b> (fundamental)</td><td class="mono">1, 0</td><td class="mono">c/(2a)</td><td class="mono">14.02 GHz</td></tr>
+  <tr><td class="mono"><b>TE20</b></td><td class="mono">2, 0</td><td class="mono">c/a</td><td class="mono">28.04 GHz</td></tr>
+  <tr><td class="mono"><b>TE01</b></td><td class="mono">0, 1</td><td class="mono">c/(2b)</td><td class="mono">34.88 GHz</td></tr>
+  <caption>The three lowest TE modes for a = 1.07 cm, b = 0.43 cm (air-filled).</caption>
+</table>
+
+<div class="note result">
+  <span class="lab">Answer to Exercise 6</span>
+  Top-left = TE10 (14.02 GHz), Top-right = TE20 (28.04 GHz), Bottom-left = TE01 (34.88 GHz).
+</div>
+
+
+<!-- =============== TM MODES =============== -->
+<h2 id="tm"><span class="num">05</span>TM modes &mdash; the other wave type <span class="pill">ADDED</span></h2>
+
+<p>Everything so far was TE (transverse electric: no E-field along the guide, E<sub>z</sub> = 0).
+The waveguide also supports <strong>TM</strong> modes (transverse magnetic: no H-field along the
+guide, H<sub>z</sub> = 0). The exercise only shows TE, but the professor's slide grid includes TM
+too, so here is the full picture. Flip the simulator to <b>TM mode</b> to follow along.</p>
+
+<p>The m and n meaning is <em>identical</em> to TE &mdash; m counts half-waves across the wide side,
+n across the short side &mdash; and the cut-off formula is exactly the same:</p>
+
+<div class="eq">f_c,mn = (c/2) * sqrt( (m/a)^2 + (n/b)^2 )     same formula as TE</div>
+
+<p>So <b>TE<sub>mn</sub> and TM<sub>mn</sub> with the same indices share the same cut-off frequency</b>
+(they are &ldquo;degenerate&rdquo;). What differs is the field shape and, crucially, which modes are
+allowed to exist.</p>
+
+<div class="note why">
+  <span class="lab">The one big difference: TM needs BOTH m and n</span>
+  From the slide, the TM longitudinal field is
+  E<sub>z</sub> = E<sub>0</sub> &middot; sin(m&pi;x/a) &middot; sin(n&pi;y/b).
+  Notice it uses <b>sin</b> in <em>both</em> directions (TE used cos). A sine is zero at the start,
+  so:
+  <ul>
+    <li>If <b>m = 0</b> &rarr; sin(0) = 0 &rarr; whole field vanishes.</li>
+    <li>If <b>n = 0</b> &rarr; sin(0) = 0 &rarr; whole field vanishes.</li>
+  </ul>
+  Therefore <b>TM modes require m &ge; 1 AND n &ge; 1.</b> There is no TM10, no TM20, no TM01 &mdash;
+  the entire m=0 row and n=0 column are empty (you can see this directly on the professor's TM slide:
+  every cell with a zero index is marked &ldquo;E,H = 0&rdquo;). The lowest possible TM mode is
+  <b>TM11</b>.
+</div>
+
+<p>This is the direct contrast to your earlier &ldquo;if a or b has no value&rdquo; question:</p>
+
+<table>
+  <tr><th>Index situation</th><th>TE</th><th>TM</th></tr>
+  <tr><td>One index zero (e.g. m or n = 0)</td><td class="mono">allowed (TE10, TE01, ...)</td><td class="mono">forbidden &mdash; field vanishes</td></tr>
+  <tr><td>Both indices &ge; 1</td><td class="mono">allowed (TE11, TE21, ...)</td><td class="mono">allowed (TM11, TM21, ...)</td></tr>
+  <tr><td>Both indices zero</td><td class="mono">forbidden (TE00)</td><td class="mono">forbidden (TM00)</td></tr>
+  <caption>TE survives with a single index; TM always needs both. This is the key TE-vs-TM rule.</caption>
+</table>
+
+<h3>Lowest TM cut-off frequencies (a = 1.07 cm, b = 0.43 cm)</h3>
+<table>
+  <tr><th>Mode</th><th>m, n</th><th>Cut-off frequency</th><th>Note</th></tr>
+  <tr><td class="mono"><b>TM11</b></td><td class="mono">1, 1</td><td class="mono">37.60 GHz</td><td>lowest TM mode; same f_c as TE11</td></tr>
+  <tr><td class="mono"><b>TM21</b></td><td class="mono">2, 1</td><td class="mono">44.75 GHz</td><td>same f_c as TE21</td></tr>
+  <tr><td class="mono"><b>TM31</b></td><td class="mono">3, 1</td><td class="mono">54.64 GHz</td><td></td></tr>
+  <tr><td class="mono"><b>TM12</b></td><td class="mono">1, 2</td><td class="mono">71.16 GHz</td><td></td></tr>
+  <caption>TM modes start much higher than TE10 (14.02 GHz), so TE10 is always the overall fundamental.</caption>
+</table>
+
+<div class="note result">
+  <span class="lab">TM summary</span>
+  Same m,n counting, same cut-off formula as TE. The difference: <b>TM needs both m&ge;1 and n&ge;1</b>,
+  so the lowest TM mode is <b>TM11 at 37.60 GHz</b> &mdash; far above the fundamental TE10. This is
+  why the fundamental mode of any rectangular waveguide is always a TE mode, never TM.
+</div>
+
+
+<!-- =============== TWIST =============== -->
+<h2 id="twist"><span class="num">06</span>Twisted exam-style questions (with answers) <span class="pill">ADDED</span></h2>
+
+<p>These are the kinds of variations the professor can build from the same pattern grid. Try each
+in the simulator first, then check the answer.</p>
+
+<h3>Q1. Which mode is the fundamental (lowest cut-off)?</h3>
+<div class="note"><span class="lab">Answer</span>
+<b>TE10</b>, at 14.02 GHz. Because a &gt; b, putting the single half-wave across the <em>widest</em>
+dimension gives the lowest kx, hence the lowest cut-off. This is why real waveguides are built
+wider than they are tall: it makes TE10 sit cleanly below everything else.</div>
+
+<h3>Q2. A pattern shows the field flat along the width but one hump across the height. Which mode,
+and what is m, what is n?</h3>
+<div class="note"><span class="lab">Answer</span>
+Flat in x means <b>m = 0</b>; one hump in y means <b>n = 1</b>. That is <b>TE01</b>.
+So here &ldquo;a has no field variation&rdquo; (m=0) but &ldquo;b has variation&rdquo; (n=1).</div>
+
+<h3>Q3. A pattern reverses twice across the width and once across the height. Identify it and give
+its cut-off.</h3>
+<div class="note"><span class="lab">Answer</span>
+Two humps in x =&gt; m=2; one hump in y =&gt; n=1. Mode <b>TE21</b>.
+f_c = (c/2)*sqrt((2/a)^2+(1/b)^2) = (1.5e8)*sqrt((2/0.0107)^2+(1/0.0043)^2) = <b>44.76 GHz</b>.
+(Confirm the double-reversal in the simulator with m=2, n=1.)</div>
+
+<h3>Q4. The guide is operated at 20 GHz. Which of the three exercise modes can actually propagate?</h3>
+<div class="note"><span class="lab">Answer</span>
+A mode propagates only if the operating frequency is <em>above</em> its cut-off.
+At 20 GHz: TE10 (14.02 GHz) &lt; 20, so it <b>propagates</b>. TE20 (28.04) and TE01 (34.88) are both
+above 20 GHz, so they are <b>cut off</b> (evanescent). At 20 GHz the guide is single-mode &mdash;
+only TE10 travels.</div>
+
+<h3>Q5. Does a TM10 mode exist? What about TM11?</h3>
+<div class="note"><span class="lab">Answer</span>
+<b>TM10 does not exist.</b> TM modes use E<sub>z</sub> = E<sub>0</sub> sin(m&pi;x/a) sin(n&pi;y/b);
+with n=0 the second sine is zero, so the whole field vanishes. TM needs <b>both</b> m&ge;1 and n&ge;1.
+<b>TM11 does exist</b> (lowest TM mode), with f_c = 37.60 GHz.</div>
+
+<h3>Q6. TE11 and TM11 &mdash; what do they share and how do they differ?</h3>
+<div class="note"><span class="lab">Answer</span>
+They share the <b>same cut-off frequency</b> (37.60 GHz) because the cut-off formula depends only on
+m, n, a, b &mdash; not on the wave type. They are called <em>degenerate</em>. They <b>differ in field
+shape</b>: TE11 has E<sub>z</sub> = 0 (electric field purely transverse), TM11 has H<sub>z</sub> = 0
+(magnetic field purely transverse). Switch the simulator between TE and TM at m=1, n=1 to see the
+different arrow patterns at the same frequency.</div>
+
+
+<!-- =============== BEST MODE =============== -->
+<h2 id="best"><span class="num">07</span>Which mode is &ldquo;best&rdquo;? The a/b decision rule <span class="pill">ADDED</span></h2>
+
+<p>&ldquo;Best&rdquo; in waveguide design almost always means the <strong>fundamental mode</strong>:
+the one with the lowest cut-off, which gives the widest single-mode bandwidth (a band where only
+one mode exists, so the signal does not split into several modes travelling at different speeds).
+Which mode wins depends entirely on the shape ratio a/b. Here is the clean decision rule.</p>
+
+<div class="note result">
+  <span class="lab">The a vs b decision rule</span>
+  Compare the two simplest one-hump modes:<br>
+  &nbsp;&nbsp;TE10 uses only <b>a</b>: &nbsp; f_c = c/(2a)<br>
+  &nbsp;&nbsp;TE01 uses only <b>b</b>: &nbsp; f_c = c/(2b)<br><br>
+  A larger dimension gives a lower cut-off. So:
+  <ul>
+    <li>If <b>a &gt; b</b> (wider than tall) &rarr; <b>TE10</b> is the fundamental. (our case)</li>
+    <li>If <b>b &gt; a</b> (taller than wide) &rarr; <b>TE01</b> would be the fundamental instead.</li>
+    <li>If <b>a = b</b> (square) &rarr; TE10 and TE01 have the <em>same</em> cut-off &mdash; they are
+    degenerate, which is usually avoided in design because the two modes interfere.</li>
+  </ul>
+</div>
+
+<p>This directly answers the &ldquo;if a or b has no value, or both have value&rdquo; question:</p>
+
+<table>
+  <tr><th>Situation</th><th>Which mode is fundamental</th><th>Reason</th></tr>
+  <tr>
+    <td>Only <b>a</b> matters (n = 0, so b drops out)</td>
+    <td class="mono">TE m0 family (TE10, TE20...)</td>
+    <td>With n=0 the ky term vanishes; cut-off depends only on m and a: f_c = m&middot;c/(2a).</td>
+  </tr>
+  <tr>
+    <td>Only <b>b</b> matters (m = 0, so a drops out)</td>
+    <td class="mono">TE 0n family (TE01, TE02...)</td>
+    <td>With m=0 the kx term vanishes; cut-off depends only on n and b: f_c = n&middot;c/(2b).</td>
+  </tr>
+  <tr>
+    <td>Both <b>a and b</b> matter (m &ge; 1 and n &ge; 1)</td>
+    <td class="mono">TE11, TE21, ...</td>
+    <td>Both terms present: f_c = (c/2)&middot;sqrt((m/a)^2+(n/b)^2). These always sit higher than the
+    single-index modes, so they are never the fundamental.</td>
+  </tr>
+</table>
+
+<div class="note">
+  <span class="lab">For our waveguide (a = 1.07, b = 0.43, so a/b = 2.49)</span>
+  Best (fundamental) = <b>TE10</b> at 14.02 GHz. The next mode up is TE20 at 28.04 GHz, so the
+  single-mode band runs from <b>14.02 GHz to 28.04 GHz</b> &mdash; in that whole range, only TE10
+  exists, which is the clean operating window. Because a/b = 2.49 (less than 3), TE20 (28.0 GHz)
+  appears <em>before</em> TE01 (34.9 GHz); if the guide were even wider (a/b &gt; 2) TE20 always
+  beats TE01 to second place, exactly as we find here.
+</div>
+
+
+<!-- =============== SUMMARY =============== -->
+<h2 id="summary"><span class="num">08</span>Summary</h2>
+
+<table>
+  <tr><th>Quantity</th><th>Value</th></tr>
+  <tr><td>m means</td><td class="mono">half-waves across wide side a (x)</td></tr>
+  <tr><td>n means</td><td class="mono">half-waves across short side b (y)</td></tr>
+  <tr><td>Pattern top-left</td><td class="mono">TE10 &mdash; f_c = 14.02 GHz</td></tr>
+  <tr><td>Pattern top-right</td><td class="mono">TE20 &mdash; f_c = 28.04 GHz</td></tr>
+  <tr><td>Pattern bottom-left</td><td class="mono">TE01 &mdash; f_c = 34.88 GHz</td></tr>
+  <tr><td>Fundamental (best) mode</td><td class="mono">TE10 (because a &gt; b)</td></tr>
+  <tr><td>Single-mode band</td><td class="mono">14.02 to 28.04 GHz</td></tr>
+  <tr><td>Cut-off formula (vacuum)</td><td class="mono">f_c = (c/2)*sqrt((m/a)^2+(n/b)^2)</td></tr>
+  <tr><td>TE existence rule</td><td class="mono">need m&ge;1 OR n&ge;1 (TE00 forbidden)</td></tr>
+  <tr><td>TM existence rule</td><td class="mono">need m&ge;1 AND n&ge;1 (no TMm0 / TM0n)</td></tr>
+  <tr><td>Lowest TM mode</td><td class="mono">TM11 &mdash; f_c = 37.60 GHz</td></tr>
+  <tr><td>TEmn vs TMmn (same m,n)</td><td class="mono">same cut-off (degenerate), different field shape</td></tr>
+</table>
+
+<footer class="doc">
+  Solved using only the Waveguides 1 &amp; 2 lecture slides and the Exam-equations Winter 25/26 sheet
+  (cut-off frequency, kx = m*pi/a, ky = n*pi/b, dispersion relation).
+  Md Maruf Hossain &mdash; Field Theory for Optical and Microwave Systems.
+</footer>
+
+</div><!-- /wrap -->
+
+<script>
+const cv = document.getElementById('wg');
+const ctx = cv.getContext('2d');
+// physical aspect: a=1.07, b=0.43 -> width:height ~ 2.488
+const A = 1.07, B = 0.43;
+let m = 1, n = 0;
+let viewMode = 'arrows';
+let waveType = 'TE';
+const c0 = 3e8;
+const aM = 0.0107, bM = 0.0043;
+
+const MCOL = '#b5562e', NCOL = '#2f6b4f', ACC = '#1d4a72';
+
+function fc(m,n){ return (c0/2)*Math.sqrt((m/aM)**2 + (n/bM)**2)/1e9; }
+
+// Transverse field vector that we draw.
+// TE: we draw the transverse E-field (slide 11):
+//     Ex ~ cos(m pi x/a) sin(n pi y/b),  Ey ~ -sin(m pi x/a) cos(n pi y/b)
+// TM: we draw the transverse E-field (slide 23):
+//     Ex ~ cos(m pi x/a) sin(n pi y/b),  Ey ~ sin(m pi x/a) cos(n pi y/b)
+//     (TM requires m>=1 AND n>=1, else the field is identically zero)
+function field(xn, yn){ // xn,yn in [0,1]
+  const mx = m*Math.PI*xn, ny = n*Math.PI*yn;
+  let Ex = 0, Ey = 0;
+  if(waveType==='TE'){
+    Ex = (n===0)? 0 : (n) * Math.cos(mx) * Math.sin(ny);
+    Ey = (m===0)? 0 : -(m) * Math.sin(mx) * Math.cos(ny);
+  } else { // TM
+    if(m>=1 && n>=1){
+      Ex = (m) * Math.cos(mx) * Math.sin(ny);
+      Ey = (n) * Math.sin(mx) * Math.cos(ny);
+    } // else stays (0,0): TMm0 and TM0n do not exist
+  }
+  return {Ex, Ey};
+}
+
+function draw(){
+  const W = cv.width, H = cv.height;
+  ctx.clearRect(0,0,W,H);
+  const pad = 30;
+  const gw = W - 2*pad, gh = H - 2*pad;
+  const x0 = pad, y0 = pad;
+
+  // guide box
+  ctx.fillStyle = '#f3f5f3';
+  ctx.fillRect(x0, y0, gw, gh);
+  ctx.strokeStyle = '#1c2024'; ctx.lineWidth = 3;
+  ctx.strokeRect(x0, y0, gw, gh);
+
+  // ---- m-direction guide lines (vertical lines splitting the WIDTH into m cells) ----
+  if(m>=1){
+    ctx.strokeStyle = MCOL; ctx.lineWidth = 1.4; ctx.setLineDash([6,4]);
+    for(let i=1;i<m;i++){
+      const xx = x0 + gw*i/m;
+      ctx.beginPath(); ctx.moveTo(xx,y0); ctx.lineTo(xx,y0+gh); ctx.stroke();
+    }
+    ctx.setLineDash([]);
+  }
+  // ---- n-direction guide lines (horizontal lines splitting the HEIGHT into n cells) ----
+  if(n>=1){
+    ctx.strokeStyle = NCOL; ctx.lineWidth = 1.4; ctx.setLineDash([6,4]);
+    for(let j=1;j<n;j++){
+      const yy = y0 + gh*j/n;
+      ctx.beginPath(); ctx.moveTo(x0,yy); ctx.lineTo(x0+gw,yy); ctx.stroke();
+    }
+    ctx.setLineDash([]);
+  }
+
+  if(viewMode==='color'){
+    // field-strength heatmap
+    const res = 80;
+    for(let ix=0; ix<res; ix++){
+      for(let iy=0; iy<Math.round(res*gh/gw); iy++){
+        const xn = (ix+0.5)/res;
+        const yn = (iy+0.5)/Math.round(res*gh/gw);
+        const f = field(xn,yn);
+        const mag = Math.sqrt(f.Ex*f.Ex+f.Ey*f.Ey);
+        const norm = Math.min(1, mag/Math.max(m,n,1));
+        const r = Math.round(29 + norm*(181-29));
+        const g = Math.round(74 + norm*(86-74));
+        const bb = Math.round(114 - norm*70);
+        ctx.fillStyle = `rgb(${r},${g},${bb})`;
+        const px = x0 + xn*gw, py = y0 + yn*gh;
+        ctx.fillRect(px-gw/res/2, py-gh/(res*gh/gw)/2, gw/res+1, gh/(res*gh/gw)+1);
+      }
+    }
+    // redraw guide lines on top
+    drawGuideLines(x0,y0,gw,gh);
+    ctx.strokeStyle = '#1c2024'; ctx.lineWidth=3; ctx.strokeRect(x0,y0,gw,gh);
+  } else {
+    // arrows
+    const cols = 22, rows = Math.max(6, Math.round(22*gh/gw));
+    let maxmag = 0.0001;
+    for(let i=0;i<cols;i++)for(let j=0;j<rows;j++){
+      const f = field((i+0.5)/cols,(j+0.5)/rows);
+      const mg = Math.sqrt(f.Ex*f.Ex+f.Ey*f.Ey); if(mg>maxmag) maxmag=mg;
+    }
+    const cellw = gw/cols, cellh = gh/rows;
+    const scale = Math.min(cellw,cellh)*0.46;
+    for(let i=0;i<cols;i++){
+      for(let j=0;j<rows;j++){
+        const xn=(i+0.5)/cols, yn=(j+0.5)/rows;
+        const f = field(xn,yn);
+        const mg = Math.sqrt(f.Ex*f.Ex+f.Ey*f.Ey)/maxmag;
+        if(mg<0.04) { // draw a faint dot at nulls
+          ctx.fillStyle='#c4ccd2';
+          ctx.beginPath(); ctx.arc(x0+xn*gw, y0+yn*gh, 1.2,0,2*Math.PI); ctx.fill();
+          continue;
+        }
+        const cx = x0+xn*gw, cy = y0+yn*gh;
+        const ux = (f.Ex/(maxmag))*scale, uy = -(f.Ey/(maxmag))*scale; // canvas y down
+        // colour by strength: red strong -> light weak
+        const t = mg;
+        const r = Math.round(200 - t*30), g = Math.round(70 + (1-t)*120), b = Math.round(60 + (1-t)*120);
+        ctx.strokeStyle = `rgb(${r},${Math.max(0,g)},${Math.max(0,b)})`;
+        ctx.fillStyle = ctx.strokeStyle;
+        ctx.lineWidth = 1.6 + t*1.2;
+        arrow(cx-ux/2, cy-uy/2, cx+ux/2, cy+uy/2, 3+t*2);
+      }
+    }
+  }
+
+  // axis labels
+  ctx.fillStyle = MCOL; ctx.font='12px JetBrains Mono, monospace'; ctx.textAlign='center';
+  ctx.fillText('a  (wide side, x)  ->  counts m', x0+gw/2, y0+gh+22);
+  ctx.save();
+  ctx.fillStyle = NCOL; ctx.translate(x0-14, y0+gh/2); ctx.rotate(-Math.PI/2); ctx.textAlign='center';
+  ctx.fillText('b (short, y) -> counts n', 0, 0);
+  ctx.restore();
+}
+
+function drawGuideLines(x0,y0,gw,gh){
+  if(m>=1){ ctx.strokeStyle=MCOL; ctx.lineWidth=1.4; ctx.setLineDash([6,4]);
+    for(let i=1;i<m;i++){const xx=x0+gw*i/m; ctx.beginPath();ctx.moveTo(xx,y0);ctx.lineTo(xx,y0+gh);ctx.stroke();}
+    ctx.setLineDash([]); }
+  if(n>=1){ ctx.strokeStyle=NCOL; ctx.lineWidth=1.4; ctx.setLineDash([6,4]);
+    for(let j=1;j<n;j++){const yy=y0+gh*j/n; ctx.beginPath();ctx.moveTo(x0,yy);ctx.lineTo(x0+gw,yy);ctx.stroke();}
+    ctx.setLineDash([]); }
+}
+
+function arrow(x1,y1,x2,y2,head){
+  ctx.beginPath(); ctx.moveTo(x1,y1); ctx.lineTo(x2,y2); ctx.stroke();
+  const ang = Math.atan2(y2-y1, x2-x1);
+  ctx.beginPath();
+  ctx.moveTo(x2,y2);
+  ctx.lineTo(x2-head*Math.cos(ang-0.5), y2-head*Math.sin(ang-0.5));
+  ctx.lineTo(x2-head*Math.cos(ang+0.5), y2-head*Math.sin(ang+0.5));
+  ctx.closePath(); ctx.fill();
+}
+
+function update(){
+  document.getElementById('mVal').textContent = m;
+  document.getElementById('nVal').textContent = n;
+  document.getElementById('modeName').textContent = waveType+m+''+n;
+  const mtxt = m===0 ? 'flat across width' : (m+' hump'+(m>1?'s':'')+' across width');
+  const ntxt = n===0 ? 'flat across height' : (n+' hump'+(n>1?'s':'')+' across height');
+  document.getElementById('modeSub').textContent = 'm = '+mtxt+' \u00B7 n = '+ntxt;
+
+  const wb = document.getElementById('warnbox');
+  const ro = document.getElementById('readout');
+
+  // existence rules differ for TE vs TM
+  let exists = true, why = '';
+  if(waveType==='TE'){
+    if(m===0 && n===0){ exists=false;
+      why='<b>TE00 does not exist.</b> With m=0 and n=0 the field has no variation and the boundary conditions force E = H = 0. Pick at least one non-zero index.'; }
+  } else { // TM
+    if(m===0 || n===0){ exists=false;
+      why='<b>TM'+m+n+' does not exist.</b> TM modes need <b>both</b> m&ge;1 AND n&ge;1. With m=0 or n=0 the field Ez = E0&middot;sin('+m+'&pi;x/a)&middot;sin('+n+'&pi;y/b) has a zero factor, so Ez = 0 everywhere and the whole field vanishes. The lowest TM mode is TM11.'; }
+  }
+
+  if(!exists){
+    wb.style.display='block';
+    wb.innerHTML = why;
+    ro.innerHTML = 'No propagating field for '+waveType+m+n+'.';
+  } else {
+    wb.style.display='none';
+    const f = fc(m,n);
+    let role = '';
+    if(waveType==='TE' && m===1 && n===0) role = '  <- fundamental (best) mode';
+    if(waveType==='TM' && m===1 && n===1) role = '  <- lowest TM mode';
+    ro.innerHTML =
+      'Mode: <b>'+waveType+m+n+'</b>'+role+'<br>'+
+      'kx = m&pi;/a = '+m+'&pi;/a'+'<br>'+
+      'ky = n&pi;/b = '+n+'&pi;/b'+'<br>'+
+      'f_c = (c/2)&middot;sqrt(('+m+'/a)&sup2;+('+n+'/b)&sup2;)<br>'+
+      'f_c = <b>'+f.toFixed(2)+' GHz</b>';
+  }
+  draw();
+}
+
+function setMode(mm,nn){
+  m=mm; n=nn;
+  document.getElementById('mSlide').value=mm;
+  document.getElementById('nSlide').value=nn;
+  update();
+}
+
+function setWave(w){
+  waveType = w;
+  document.getElementById('btnTE').classList.toggle('active', w==='TE');
+  document.getElementById('btnTM').classList.toggle('active', w==='TM');
+  // swap presets + hint
+  const hint = document.getElementById('presetHint');
+  const row = document.getElementById('presetRow');
+  if(w==='TE'){
+    hint.textContent = 'Jump to the three exercise modes:';
+    row.innerHTML = '<button onclick="setMode(1,0)">TE10</button>'+
+                    '<button onclick="setMode(2,0)">TE20</button>'+
+                    '<button onclick="setMode(0,1)">TE01</button>'+
+                    '<button onclick="setMode(1,1)">TE11</button>';
+  } else {
+    hint.textContent = 'Jump to TM modes (need m>=1 and n>=1):';
+    row.innerHTML = '<button onclick="setMode(1,1)">TM11</button>'+
+                    '<button onclick="setMode(2,1)">TM21</button>'+
+                    '<button onclick="setMode(1,2)">TM12</button>'+
+                    '<button onclick="setMode(2,2)">TM22</button>';
+    // if current mode is invalid for TM, jump to TM11
+    if(m===0 || n===0){ setMode(1,1); return; }
+  }
+  update();
+}
+
+document.getElementById('mSlide').addEventListener('input', e=>{ m=+e.target.value; update(); });
+document.getElementById('nSlide').addEventListener('input', e=>{ n=+e.target.value; update(); });
+document.getElementById('btnArrows').addEventListener('click', function(){
+  viewMode='arrows'; this.classList.add('active'); document.getElementById('btnColor').classList.remove('active'); draw();
+});
+document.getElementById('btnColor').addEventListener('click', function(){
+  viewMode='color'; this.classList.add('active'); document.getElementById('btnArrows').classList.remove('active'); draw();
+});
+document.getElementById('btnTE').addEventListener('click', ()=>setWave('TE'));
+document.getElementById('btnTM').addEventListener('click', ()=>setWave('TM'));
+
+update();
+</script>
+
+
+
+
+
+
+
+
+
+
+
+<!-- TWIST-MODAL:BEGIN (generated by tools/inject_twists.py — edit tools/twist_solutions/*.js and re-run) -->
+<style>
+.twm-btn{display:inline-flex;align-items:center;gap:6px;margin-top:10px;padding:6px 12px;border-radius:999px;border:1px solid #2f6f66;
+  background:#0f2421;color:#7fe3d3;font:600 12.5px/1.2 system-ui,-apple-system,"Segoe UI",sans-serif;cursor:pointer;letter-spacing:.01em}
+.twm-btn:hover{background:#143430;border-color:#4fd1c5;color:#c9fff6}
+.twm-ov{position:fixed;inset:0;z-index:2147483000;background:rgba(4,7,11,.74);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);
+  display:none;align-items:center;justify-content:center;padding:2.5vh 2vw}
+.twm-ov.open{display:flex}
+.twm-box{width:min(1020px,96vw);max-height:95vh;display:flex;flex-direction:column;background:#11161e;color:#e3e9f1;border:1px solid #2c3644;
+  border-radius:16px;box-shadow:0 30px 80px rgba(0,0,0,.55);overflow:hidden;font:15px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+.twm-head{display:flex;align-items:flex-start;gap:12px;padding:16px 20px 14px;border-bottom:1px solid #2c3644;background:#141b25}
+.twm-head .twm-meta{flex:1;min-width:0}
+.twm-tag{font:600 11px/1.2 ui-monospace,"Cascadia Code",Consolas,monospace;letter-spacing:.1em;text-transform:uppercase;color:#ffb347}
+.twm-q{margin:6px 0 0;font-size:17px;font-weight:650;line-height:1.35;color:#f3f6fa}
+.twm-x{flex:none;width:36px;height:36px;border-radius:10px;border:1px solid #2c3644;background:#1a2230;color:#c3cdd9;font-size:20px;cursor:pointer;line-height:1}
+.twm-x:hover{background:#243042;color:#fff}
+.twm-body{padding:18px 22px 24px;overflow-y:auto;overscroll-behavior:contain}
+.twm-body h4{margin:18px 0 6px;font-size:14.5px;color:#ffcf8a;display:flex;gap:9px;align-items:baseline}
+.twm-body h4 .twm-n{flex:none;width:22px;height:22px;border-radius:50%;background:#ffb347;color:#11161e;font:700 12px/22px ui-monospace,monospace;text-align:center}
+.twm-body p{margin:6px 0;color:#d2dae4}
+.twm-given{background:#151d29;border:1px solid #2c3a4f;border-radius:10px;padding:10px 14px;margin:0 0 6px;color:#cfd9e6}
+.twm-given b:first-child{color:#8fb4ff}
+.twm-eq{font:14px/1.75 ui-monospace,"Cascadia Code",Consolas,monospace;background:#0c1118;border:1px solid #263142;border-left:3px solid #7aa2f7;
+  border-radius:8px;padding:9px 13px;margin:7px 0;overflow-x:auto;color:#dfe8f3;white-space:normal}
+.twm-res{font:600 15px/1.7 ui-monospace,"Cascadia Code",Consolas,monospace;background:#0e1d1c;border:1px solid #23504a;border-left:4px solid #4fd1c5;
+  border-radius:10px;padding:11px 14px;margin:16px 0 8px;color:#bff5ec}
+.twm-res::before{content:"RESULT";display:block;font:700 10.5px/1 system-ui,sans-serif;letter-spacing:.14em;color:#4fd1c5;margin-bottom:6px}
+.twm-note{background:#16201a;border:1px solid #2a4030;border-left:3px solid #8bd17c;border-radius:8px;padding:10px 13px;margin:12px 0 0;color:#cfe8c9;font-size:14px}
+.twm-note::before{content:"WHY / EXAM TIP";display:block;font:700 10.5px/1 system-ui,sans-serif;letter-spacing:.14em;color:#8bd17c;margin-bottom:6px}
+.twm-warn{background:#231b0f;border:1px solid #4a3a1c;border-left:3px solid #f0b13a;border-radius:8px;padding:10px 13px;margin:10px 0;color:#f1dcb3;font-size:14px}
+.twm-fix{background:#2a1418;border:1px solid #5a2a33;border-left:3px solid #ff5c7c;border-radius:8px;padding:10px 13px;margin:0 0 12px;color:#ffd3db;font-size:14px}
+.twm-fix::before{content:"CORRECTION TO THE SHORT ANSWER";display:block;font:700 10.5px/1 system-ui,sans-serif;letter-spacing:.14em;color:#ff8da1;margin-bottom:6px}
+.twm-fq{background:#101b2e;border:1px solid #2f4a78;border-left:4px solid #7aa2f7;border-radius:10px;padding:12px 15px;margin:0 0 6px;color:#dbe6f7;font-size:15px;line-height:1.65}
+.twm-fq::before{content:"FULL QUESTION (WITH THE TWIST)";display:block;font:700 10.5px/1 system-ui,sans-serif;letter-spacing:.14em;color:#7aa2f7;margin-bottom:8px}
+.twm-fq ol,.twm-fq ul{margin:6px 0 0;padding-left:22px}
+.twm-solhead{display:flex;align-items:center;gap:10px;margin:18px 0 4px;font:700 11px/1 system-ui,sans-serif;letter-spacing:.16em;color:#ffb347}
+.twm-solhead::after{content:"";flex:1;height:1px;background:#2c3644}
+.twm-clone{margin-top:4px}
+.twm-clone *{max-height:none!important}
+.twm-foot{display:flex;align-items:center;gap:10px;padding:10px 16px;border-top:1px solid #2c3644;background:#141b25;font:13px system-ui,sans-serif;color:#8b97a7}
+.twm-foot button{border:1px solid #2c3644;background:#1a2230;color:#d4dce7;border-radius:9px;padding:7px 13px;cursor:pointer;font:600 13px system-ui,sans-serif}
+.twm-foot button:hover:not(:disabled){background:#243042}
+.twm-foot button:disabled{opacity:.35;cursor:default}
+.twm-foot .twm-sp{flex:1}
+@media (max-width:640px){.twm-ov{padding:0}.twm-box{width:100vw;max-height:100vh;height:100vh;border-radius:0}.twm-body{padding:14px 14px 20px}}
+@media print{.twm-ov,.twm-btn{display:none!important}}
+</style>
+<script>
+(function(){
+  var CFG = {"mode": "pairs", "start": "h2#twist", "stop": "h2", "q": "h3", "a": ".note", "label": "Question"};
+  var SOL = [];
+  var QST = [
+"A rectangular waveguide with the dimensions a = 1.07 cm and b = 0.43 cm (air-filled, PEC walls) is given. Which mode is the fundamental mode (lowest cut-off frequency)? Calculate its cut-off frequency and explain why it is the lowest.",
+"In the same rectangular waveguide (a = 1.07 cm, b = 0.43 cm), a TE mode pattern shows a field that is constant along the width (x) but has one half-wave (one hump) across the height (y). Identify the mode numbers m and n and name the mode.",
+"In the same rectangular waveguide (a = 1.07 cm, b = 0.43 cm), a TE mode pattern reverses twice across the width and once across the height. Identify the mode and calculate its cut-off frequency.",
+"The rectangular waveguide (a = 1.07 cm, b = 0.43 cm) is operated at <b>f = 20 GHz</b>. Which of the three modes TE<sub>10</sub>, TE<sub>20</sub> and TE<sub>01</sub> can propagate? Is the guide single-mode at this frequency?",
+"For the rectangular waveguide (a = 1.07 cm, b = 0.43 cm): does a TM<sub>10</sub> mode exist? Does a TM<sub>11</sub> mode exist? If yes, give its cut-off frequency.",
+"Compare the TE<sub>11</sub> and the TM<sub>11</sub> modes of the rectangular waveguide (a = 1.07 cm, b = 0.43 cm): what do they have in common, and how do their fields differ?"
+];
+  function ready(fn){ if(document.readyState!=='loading') setTimeout(fn,0); else document.addEventListener('DOMContentLoaded',function(){setTimeout(fn,0);}); }
+  function txt(el){ return el ? el.textContent.replace(/\s+/g,' ').trim() : ''; }
+
+  function render(sol){
+    if(!sol) return '';
+    var h='', n=0;
+    if(sol.fix) h+='<div class="twm-fix">'+sol.fix+'</div>';
+    if(sol.g) h+='<div class="twm-given"><b>Given:</b> '+sol.g+'</div>';
+    (sol.s||[]).forEach(function(line){
+      var c=line.charAt(0), rest=line.slice(1);
+      if(c==='§'){ n++; h+='<h4><span class="twm-n">'+n+'</span><span>'+rest+'</span></h4>'; }
+      else if(c==='='){ h+='<div class="twm-eq">'+rest+'</div>'; }
+      else if(c==='!'){ h+='<div class="twm-warn">'+rest+'</div>'; }
+      else { h+='<p>'+line+'</p>'; }
+    });
+    if(sol.r) h+='<div class="twm-res">'+sol.r+'</div>';
+    if(sol.n) h+='<div class="twm-note">'+sol.n+'</div>';
+    return h;
+  }
+
+  ready(function(){
+    var items=[];
+    if(CFG.mode==='pairs'){
+      // heading + answer block pairs inside a section (e.g. "Q1." h3 followed by a .note)
+      var start=document.querySelector(CFG.start);
+      for(var el=start?start.nextElementSibling:null; el && !el.matches(CFG.stop); el=el.nextElementSibling){
+        if(el.matches(CFG.q)){
+          var ans=el.nextElementSibling;
+          while(ans && !ans.matches(CFG.a) && !ans.matches(CFG.q) && !ans.matches(CFG.stop)) ans=ans.nextElementSibling;
+          if(ans && ans.matches(CFG.a)) items.push({card:ans, q:txt(el), clone:ans, tag:CFG.tagText||''});
+        }
+      }
+    } else {
+      document.querySelectorAll(CFG.card).forEach(function(c){
+        items.push({card:c, q:txt(c.querySelector(CFG.title)), tag:CFG.tag?txt(c.querySelector(CFG.tag)):'', clone:CFG.clone?c.querySelector(CFG.clone):null});
+      });
+    }
+    if(!items.length) return;
+
+    var ov=document.createElement('div'); ov.className='twm-ov'; ov.setAttribute('role','dialog'); ov.setAttribute('aria-modal','true');
+    ov.innerHTML='<div class="twm-box"><div class="twm-head"><div class="twm-meta"><div class="twm-tag"></div><div class="twm-q"></div></div>'+
+      '<button class="twm-x" type="button" aria-label="Close">&times;</button></div><div class="twm-body"></div>'+
+      '<div class="twm-foot"><button type="button" data-d="-1">&larr; Previous twist</button><span class="twm-pos"></span><span class="twm-sp"></span>'+
+      '<span>Esc to close</span><button type="button" data-d="1">Next twist &rarr;</button></div></div>';
+    document.body.appendChild(ov);
+    var cur=-1, tagEl=ov.querySelector('.twm-tag'), qEl=ov.querySelector('.twm-q'), body=ov.querySelector('.twm-body'), pos=ov.querySelector('.twm-pos');
+    var prevB=ov.querySelector('[data-d="-1"]'), nextB=ov.querySelector('[data-d="1"]'), lastFocus=null;
+
+    function show(i){
+      cur=i; var it=items[i], sol=SOL[i]||null;
+      tagEl.textContent=(CFG.label||'Twist')+' '+(i+1)+(it.tag?' · '+it.tag:'');
+      qEl.textContent=it.q;
+      var h='';
+      var fq=(QST[i]||'');
+      if(fq) h+='<div class="twm-fq">'+fq+'</div><div class="twm-solhead">SOLUTION</div>';
+      if(sol && sol.fix) h+='<div class="twm-fix">'+sol.fix+'</div>';
+      if(it.clone){
+        var cl=it.clone.cloneNode(true); cl.removeAttribute('id'); cl.style.display='block'; cl.classList.add('open');
+        cl.querySelectorAll('.twm-btn').forEach(function(b){b.remove();});
+        cl.querySelectorAll('[style*="display:none"],[style*="display: none"]').forEach(function(e){e.style.display='';});
+        h+='<div class="twm-clone">'+cl.outerHTML+'</div>';
+        if(sol){ var extra=Object.assign({},sol); delete extra.fix; h+=render(extra); }
+      } else {
+        h+= sol ? render(Object.assign({},sol,{fix:null})) : '<p>No extended solution yet.</p>';
+      }
+      body.innerHTML=h; body.scrollTop=0;
+      pos.textContent=(i+1)+' / '+items.length;
+      prevB.disabled=i===0; nextB.disabled=i===items.length-1;
+    }
+    function open(i){ lastFocus=document.activeElement; show(i); ov.classList.add('open'); document.documentElement.style.overflow='hidden'; ov.querySelector('.twm-x').focus(); }
+    function close(){ ov.classList.remove('open'); document.documentElement.style.overflow=''; if(lastFocus&&lastFocus.focus) lastFocus.focus(); }
+
+    items.forEach(function(it,i){
+      var b=document.createElement('button'); b.type='button'; b.className='twm-btn'; b.innerHTML='Full solution &#10530;';
+      b.addEventListener('click',function(e){ e.stopPropagation(); e.preventDefault(); open(i); });
+      if(CFG.mode==='pairs') it.card.appendChild(b);
+      else (CFG.btnIn ? (it.card.querySelector(CFG.btnIn)||it.card) : it.card).appendChild(b);
+    });
+    ov.addEventListener('click',function(e){ if(e.target===ov) close(); });
+    ov.querySelector('.twm-x').addEventListener('click',close);
+    prevB.addEventListener('click',function(){ if(cur>0) show(cur-1); });
+    nextB.addEventListener('click',function(){ if(cur<items.length-1) show(cur+1); });
+    document.addEventListener('keydown',function(e){
+      if(!ov.classList.contains('open')) return;
+      if(e.key==='Escape'){ e.preventDefault(); e.stopPropagation(); close(); }
+      else if(e.key==='ArrowRight' && cur<items.length-1){ e.stopPropagation(); show(cur+1); }
+      else if(e.key==='ArrowLeft' && cur>0){ e.stopPropagation(); show(cur-1); }
+      else e.stopPropagation();
+    },true);
+  });
+})();
+</script>
+<!-- TWIST-MODAL:END -->
+
+</body>
+</html>

@@ -1,0 +1,163 @@
+<header class="hero">
+  <div class="kick">Professor’s slides · Deck 2 · Part 2 Plane Waves · 32 slides · WS 2026/27</div>
+  <h1>Lecture 2 — Electromagnetic Waves</h1>
+  <p class="lede">From Maxwell’s equations to the wave equation, plane (TEM) waves, the Poynting vector and its magnitude, the wave parameters Z, n, λ, v, k, α, β, polarization with the Jones vector, and waves in lossy media with the skin depth. Every figure of the slides is shown inside its card.</p>
+  <div class="rule"><b>Exam rule:</b> only these equations. Underlined symbols on the slides (<span class="nul">E</span>, <span class="nul">H</span>, <span class="nul">k</span>, <span class="nul">ε</span>) are complex quantities — written here as plain letters inside phasor equations.</div>
+</header>
+<nav class="toc"><a href="#weq">1 · Wave equation</a><a href="#tem">2 · TEM wave &amp; Poynting</a><a href="#par">3 · Wave parameters</a><a href="#pol">4 · Polarization</a><a href="#media">5 · Lossy media</a><a href="#use">Used in exercises</a><button type="button" id="allslides">Show all original slides</button></nav>
+
+<h2 class="sec" id="weq">1 · The wave equation</h2>
+
+<section class="sl" data-s="2.1"><div class="sl-h"><span class="sl-n">2.1</span><h3>Electromagnetic waves</h3></div><p>Section title.</p></section>
+
+<section class="sl" data-s="2.2"><div class="sl-h"><span class="sl-n">2.2</span><h3>EM waves in vacuum / free space</h3></div>
+<p>No charges and sources (J = 0, ρ = 0, ε<sub>r</sub> = 1, μ<sub>r</sub> = 1); linear, homogeneous and isotropic (LHI) medium. Maxwell’s equations simplify to:</p>
+<div class="eq key">Gauß (electric):  div <span class="nvec">E</span>(<span class="nvec">r</span>,t) = 0         Gauß (magnetic):  div <span class="nvec">H</span>(<span class="nvec">r</span>,t) = 0<br>Faraday:  curl <span class="nvec">E</span>(<span class="nvec">r</span>,t) = −μ<sub>0</sub> ∂<span class="nvec">H</span>(<span class="nvec">r</span>,t)/∂t         Ampère:  curl <span class="nvec">H</span>(<span class="nvec">r</span>,t) = ε<sub>0</sub> ∂<span class="nvec">E</span>(<span class="nvec">r</span>,t)/∂t</div></section>
+
+<section class="sl" data-s="2.3"><div class="sl-h"><span class="sl-n">2.3</span><h3>The wave equation</h3></div>
+<p>From Ampère’s and Faraday’s law we find the “wave equation” for the electric and magnetic field — a special case of the Helmholtz equation.</p>
+<div class="eq key">Δ<span class="nvec">E</span>(<span class="nvec">r</span>,t) = μ<sub>0</sub>ε<sub>0</sub> ∂²<span class="nvec">E</span>(<span class="nvec">r</span>,t)/∂t²<br>Δ<span class="nvec">H</span>(<span class="nvec">r</span>,t) = μ<sub>0</sub>ε<sub>0</sub> ∂²<span class="nvec">H</span>(<span class="nvec">r</span>,t)/∂t²</div>
+<p>Left side: spatial change. Right side: temporal change.</p></section>
+
+<section class="sl" data-s="2.4"><div class="sl-h"><span class="sl-n">2.4</span><h3>Sinusoidal time dependence (phasors)</h3></div>
+<p>For further analysis we consider a sinusoidal time dependence only (∂/∂t → jω). Maxwell’s equations become:</p>
+<div class="eq key">div E(<span class="nvec">r</span>) = 0         div H(<span class="nvec">r</span>) = 0<br>curl E(<span class="nvec">r</span>) = −jωμ<sub>0</sub>H(<span class="nvec">r</span>)         curl H(<span class="nvec">r</span>) = jωε<sub>0</sub>E(<span class="nvec">r</span>)</div>
+<div class="note">Note on the slide: “the electric and the magnetic field are complex quantities now!” — this is the form used in every exercise (e.g. Faraday H = −(1/jωμ)·curl E in New Exercise 3.2).</div></section>
+
+<section class="sl" data-s="2.5"><div class="sl-h"><span class="sl-n">2.5</span><h3>Three decoupled equations</h3></div>
+<div class="eq">arbitrary time dependence:  Δ<span class="nvec">E</span>(<span class="nvec">r</span>,t) − μ<sub>0</sub>ε<sub>0</sub> ∂²<span class="nvec">E</span>(<span class="nvec">r</span>,t)/∂t² = 0<br>sinusoidal time dependence:  ΔE(<span class="nvec">r</span>) + ω²μ<sub>0</sub>ε<sub>0</sub>E(<span class="nvec">r</span>) = 0</div>
+<div class="eq key">ΔE<sub>x</sub>(<span class="nvec">r</span>) + k²E<sub>x</sub>(<span class="nvec">r</span>) = 0     ΔE<sub>y</sub>(<span class="nvec">r</span>) + k²E<sub>y</sub>(<span class="nvec">r</span>) = 0     ΔE<sub>z</sub>(<span class="nvec">r</span>) + k²E<sub>z</sub>(<span class="nvec">r</span>) = 0      k² = ω²μ<sub>0</sub>ε<sub>0</sub></div></section>
+
+<section class="sl" data-s="2.6"><div class="sl-h"><span class="sl-n">2.6</span><h3>Solution: forward and backward wave</h3></div>
+<div class="eq">E<sub>x</sub>(<span class="nvec">r</span>) = E<sub>x1</sub> e<sup>−j<span class="nvec">k</span>•<span class="nvec">r</span></sup> (forward wave) + E<sub>x2</sub> e<sup>+j<span class="nvec">k</span>•<span class="nvec">r</span></sup> (backward wave)</div>
+<p><span class="nvec">k</span> = wave vector (defines the direction of propagation), <span class="nvec">r</span> = vector pointing to an arbitrary point in space. The forward wave as a single vector:</p>
+<div class="eq key">E(<span class="nvec">r</span>) = E<sub>0</sub> e<sup>−j(<span class="nvec">k</span>•<span class="nvec">r</span>)</sup>      E<sub>0</sub> = (E<sub>x0</sub>, E<sub>y0</sub>, E<sub>z0</sub>)      <span class="nvec">k</span> = (k<sub>x</sub>, k<sub>y</sub>, k<sub>z</sub>)</div>
+<p>This is why a wave going in +z is written e<sup>−jkz</sup> and the reflected wave (−z) e<sup>+jkz</sup>.</p></section>
+
+<section class="sl" data-s="2.7"><div class="sl-h"><span class="sl-n">2.7</span><h3>Conditions from Maxwell’s equations</h3></div>
+<p>The solution must fulfil all Maxwell equations at all times and points. With div E = 0, div H = 0 and E(<span class="nvec">r</span>) = E<sub>0</sub>e<sup>−j(k<sub>x</sub>x + k<sub>y</sub>y + k<sub>z</sub>z)</sup> it follows:</p>
+<div class="eq key">k<sub>x</sub>² + k<sub>y</sub>² + k<sub>z</sub>² = k²   <span class="c">(separation condition)</span><br>E<sub>0</sub> • <span class="nvec">k</span> = 0   <span class="c">E-field ⊥ direction of propagation</span><br>H<sub>0</sub> • <span class="nvec">k</span> = 0   <span class="c">H-field ⊥ direction of propagation</span></div>
+<p>The separation condition is the same relation used later for waveguides (k<sub>x</sub>² + k<sub>z</sub>² = k², Lecture 4).</p></section>
+
+<section class="sl" data-s="2.8"><div class="sl-h"><span class="sl-n">2.8</span><h3>E and H are orthogonal — TEM wave</h3></div>
+<div class="eq key">curl E(<span class="nvec">r</span>) = −jωμ<sub>0</sub>H(<span class="nvec">r</span>)      ∇ × E(<span class="nvec">r</span>) = −jωμ<sub>0</sub>H(<span class="nvec">r</span>)</div>
+<p>The cross product of two vectors is always orthogonal to both vectors ⇒ E ⊥ H. Hence an EM wave in free space has E ⊥ H and both ⊥ the direction of propagation ⇒ <b>plane or transverse electromagnetic (TEM) wave</b>.</p></section>
+
+<h2 class="sec" id="tem">2 · TEM wave and the Poynting vector</h2>
+
+<section class="sl" data-s="2.9"><div class="sl-h"><span class="sl-n">2.9</span><h3>Classification of EM waves: TEM</h3></div>
+<p>Transverse electromagnetic waves: <b>no field component in the direction of propagation (E<sub>z</sub>, H<sub>z</sub> = 0)</b>. Most textbooks draw E along x and H along y — but E and H may have both x- and y-components.</p></section>
+
+<section class="sl" data-s="2.10"><div class="sl-h"><span class="sl-n">2.10</span><h3>TEM wave</h3></div>
+<p>3-dimensional, infinite extent in all directions: planes of constant phase, each carrying the same E arrows.</p></section>
+
+<section class="sl" data-s="2.11"><div class="sl-h"><span class="sl-n">2.11</span><h3>Power flow: Poynting vector</h3></div>
+<p>The Poynting vector <span class="nvec">S</span> describes the energy flux density (the rate of energy transfer through a surface).</p>
+<div class="eq key"><span class="nvec">S</span>(r,t) = <span class="nvec">E</span>(r,t) × <span class="nvec">H</span>(r,t)   <span class="c">unit J/(s·m²) = W/m²</span><br>time-harmonic (complex) Poynting vector:  S(r) = ½ [E(r) × H*(r)]</div>
+<p>For a TEM wave in free space <span class="nvec">S</span> points along <span class="nvec">k</span>, the direction of propagation — use it to check the sign of H (E × H must point in the direction of travel).</p></section>
+
+<section class="sl" data-s="2.12"><div class="sl-h"><span class="sl-n">2.12</span><h3>Poynting vector: magnitude</h3></div>
+<p>Magnitude of the Poynting vector for an EM wave in vacuum, propagating in z-direction:</p>
+<div class="eq">E(z) = E<sub>0</sub>e<sup>−jk<sub>z</sub>z</sup> <span class="nvec">e</span><sub>x</sub>        H(z) = H<sub>0</sub>e<sup>−jk<sub>z</sub>z</sup> <span class="nvec">e</span><sub>y</sub><br>S = ½ [E<sub>0</sub>e<sup>−jk<sub>z</sub>z</sup> <span class="nvec">e</span><sub>x</sub> × H<sub>0</sub>e<sup>+jk<sub>z</sub>z</sup> <span class="nvec">e</span><sub>y</sub>] = ½ [E<sub>0</sub>e<sup>−jk<sub>z</sub>z</sup> H<sub>0</sub>e<sup>+jk<sub>z</sub>z</sup> <span class="nvec">e</span><sub>z</sub>]</div>
+<div class="eq key">|S| = ½ · |E<sub>0</sub>|² / Z<sub>0</sub></div>
+<p>The magnitude of the Poynting vector corresponds to the power density of an EM wave. (H<sub>0</sub> = E<sub>0</sub>/Z<sub>0</sub> from slide 2.15.)</p></section>
+
+<h2 class="sec" id="par">3 · Wave parameters</h2>
+
+<section class="sl" data-s="2.13"><div class="sl-h"><span class="sl-n">2.13</span><h3>Wave parameters — the list</h3></div>
+<p>Impedance Z · refractive index n · wavelength λ · velocity v · wave number k · attenuation constant α · phase constant β.</p></section>
+
+<section class="sl" data-s="2.14"><div class="sl-h"><span class="sl-n">2.14</span><h3>Wave parameters: TEM wave in free space</h3></div>
+<div class="eq key">|<span class="nvec">k</span>| = k = ω√(μ<sub>0</sub>ε<sub>0</sub>)   <span class="c">wave number</span>        k = 2π/λ<br>v<sub>p</sub> = ω/k = λf   <span class="c">phase velocity</span></div>
+<p><span class="nvec">k</span> = wave vector, defines the direction of propagation. The wavelength λ is the spatial distance between two neighbouring planes of equal phase at a fixed time; these planes travel with the phase velocity.</p></section>
+
+<section class="sl" data-s="2.15"><div class="sl-h"><span class="sl-n">2.15</span><h3>Wave parameters: impedance</h3></div>
+<p>The impedance Z of a wave is the ratio of the magnitudes of <span class="nvec">E</span> and <span class="nvec">H</span>. Applying Maxwell’s equations:</p>
+<div class="eq key">Z = E/H        Z = √(μ/ε) = √(μ<sub>0</sub>μ<sub>r</sub> / (ε<sub>0</sub>ε<sub>r</sub>))        Z<sub>0</sub> = √(μ<sub>0</sub>/ε<sub>0</sub>) = 376,73 Ω   <span class="c">vacuum impedance</span></div></section>
+
+<section class="sl ex" data-s="2.16"><div class="sl-h"><span class="sl-n">2.16</span><h3>Wave parameters: (phase) velocity — the speed of light</h3><span class="sl-tag">Example</span></div>
+<p>Compare the EM wave equation Δ<span class="nvec">E</span> = μ<sub>0</sub>ε<sub>0</sub> ∂²<span class="nvec">E</span>/∂t² with the general wave equation ΔΥ = (1/v²)·∂²Υ/∂t² (v = speed of the wave):</p>
+<div class="eq key">v = 1/√(μ<sub>0</sub>ε<sub>0</sub>)</div>
+<div class="eq">μ<sub>0</sub> = 1,2566·10<sup>−6</sup> N/A²,  ε<sub>0</sub> = 8,8541·10<sup>−12</sup> As/Vm  ⇒  v<sub>0</sub> = 299 798 365 m/s  <span class="c">(as printed; ≈ 3·10<sup>8</sup> m/s)</span></div>
+<p>“Surprise: EM waves propagate with the speed of light in vacuum.”</p></section>
+
+<section class="sl" data-s="2.17"><div class="sl-h"><span class="sl-n">2.17</span><h3>Wave parameters: refractive index n</h3></div>
+<p>Lossless, linear material:</p>
+<div class="eq key">v = 1/√(με) = 1/√(μ<sub>0</sub>μ<sub>r</sub>ε<sub>0</sub>ε<sub>r</sub>) = (1/√(μ<sub>0</sub>ε<sub>0</sub>))·(1/n)<br>n = √(μ<sub>r</sub>ε<sub>r</sub>)        v = v<sub>0</sub>/n        λ<sub>1</sub> = λ<sub>0</sub>/n<sub>1</sub>,  λ<sub>2</sub> = λ<sub>0</sub>/n<sub>2</sub></div>
+<div class="warn">“Note: the frequency does never change in a linear material!” — only λ and v change at an interface (figure: shorter waves in n<sub>2</sub> &gt; n<sub>1</sub>).</div></section>
+
+<h2 class="sec" id="pol">4 · Polarization</h2>
+
+<section class="sl" data-s="2.18"><div class="sl-h"><span class="sl-n">2.18</span><h3>Polarization and the Jones vector</h3></div>
+<p>Polarization describes the direction of the time-varying electric field (the plane in which the E-field is oscillating). A TEM wave travelling in +z can be decomposed at all times and for every point into an x- and a y-component:</p>
+<div class="eq key">E(z,t) = E<sub>0</sub> e<sup>−jkz</sup> e<sup>−jωt</sup> = E<sub>0</sub> (<span class="nvec">e</span><sub>x</sub>, <span class="nvec">e</span><sub>y</sub>)<sup>T</sup> e<sup>−jkz</sup> e<sup>−jωt</sup>      <span class="c">(<span class="nvec">e</span><sub>x</sub>, <span class="nvec">e</span><sub>y</sub>) = Jones vector</span></div></section>
+
+<section class="sl" data-s="2.19"><div class="sl-h"><span class="sl-n">2.19</span><h3>Linear polarization</h3></div>
+<div class="eq">x-polarized (oscillation in xz-plane):  E(z,t) = E<sub>0</sub> (1, 0)<sup>T</sup> e<sup>−jkz</sup>e<sup>−jωt</sup><br>y-polarized (oscillation in yz-plane):  E(z,t) = E<sub>0</sub> (0, 1)<sup>T</sup> e<sup>−jkz</sup>e<sup>−jωt</sup><br>tilted by φ:  E(z,t) = E<sub>0</sub> (cos φ, sin φ)<sup>T</sup> e<sup>−jkz</sup>e<sup>−jωt</sup></div></section>
+
+<section class="sl" data-s="2.20"><div class="sl-h"><span class="sl-n">2.20</span><h3>Circular polarization</h3></div>
+<div class="eq key">Righthand circular (clockwise rotation):  E(z,t) = E<sub>0</sub> (1/√2) (1, −j)<sup>T</sup> e<sup>−jkz</sup>e<sup>−jωt</sup><br>Lefthand circular (counterclockwise rotation):  E(z,t) = E<sub>0</sub> (1/√2) (1, j)<sup>T</sup> e<sup>−jkz</sup>e<sup>−jωt</sup></div>
+<div class="note">Name the polarization from the Jones vector exactly like here: (1, j) ⇒ left-hand circular. The slide writes the time factor e<sup>−jωt</sup>; the exercises use e<sup>+jωt</sup> (slide 2.30), so in a real-valued field the sense of “clockwise” reverses — always go by the Jones vector. New Exercise 3.3 / 3.4 use exactly these two Jones vectors.</div></section>
+
+<section class="sl" data-s="2.21"><div class="sl-h"><span class="sl-n">2.21</span><h3>Elliptical polarization</h3></div>
+<p>The most general case of polarization; linear and circular polarization are special cases of elliptical polarization.</p>
+<div class="eq">E(z,t) = (E<sub>x</sub>, E<sub>y</sub>)<sup>T</sup> ∘ (1, −j)<sup>T</sup> e<sup>−jkz</sup>e<sup>−jωt</sup>      E<sub>x</sub> ≠ E<sub>y</sub></div></section>
+
+<h2 class="sec" id="media">5 · Waves in lossy media</h2>
+
+<section class="sl" data-s="2.22"><div class="sl-h"><span class="sl-n">2.22</span><h3>Waves in lossy media</h3></div><p>Section title.</p></section>
+
+<section class="sl" data-s="2.23"><div class="sl-h"><span class="sl-n">2.23</span><h3>Lossy media — complex permittivity (back to Ampère’s law)</h3></div>
+<div class="eq key">curl H(<span class="nvec">r</span>) = J(<span class="nvec">r</span>) + jωεE(<span class="nvec">r</span>) = σE(<span class="nvec">r</span>) + jωεE(<span class="nvec">r</span>) = jω<span class="nul">ε</span>E(<span class="nvec">r</span>)       <span class="nul">ε</span> = ε + σ/(jω) = ε<sub>0</sub>ε<sub>r</sub> + σ/(jω)</div>
+<p>The electric properties of a material can be described by a complex permittivity <span class="nul">ε</span>, or by a real permittivity ε and a real conductivity σ. <b>Both quantities depend on frequency / wavelength!</b></p></section>
+
+<section class="sl ex" data-s="2.24"><div class="sl-h"><span class="sl-n">2.24</span><h3>Lossy media — measured materials at 60 GHz</h3><span class="sl-tag">Example</span></div>
+<p>Table of ε′, ε″ and σ at 60 GHz for building materials (brick, concrete, wood, plasterboard, glass, …) — Pinhasi, Yahalom, Petnev, IEEE COMCAS 2008. Example: concrete (one year) ε′ = 6.4954, ε″ = 0.4284.</p>
+<div class="warn">On the slide: “Don’t use the term ‘dielectric constant’!” — the permittivity is not constant, it depends on frequency.</div></section>
+
+<section class="sl ex" data-s="2.25"><div class="sl-h"><span class="sl-n">2.25</span><h3>Permittivity of α-lactose monohydrate</h3><span class="sl-tag">Example</span></div>
+<p>Measured ε<sub>1</sub> (real) and ε<sub>2</sub> (imaginary) from 0 to 1.8 THz (Roggenbuck et al., New J. Phys. 12, 2010): sharp absorption resonances at ≈ 0.53 THz and ≈ 1.37 THz, where ε<sub>2</sub> peaks and ε<sub>1</sub> jumps.</p></section>
+
+<section class="sl" data-s="2.26"><div class="sl-h"><span class="sl-n">2.26</span><h3>Complex permeability — but μ ≈ μ<sub>0</sub></h3></div>
+<div class="eq"><span class="nul">μ</span> = μ′ + jμ″</div>
+<p>Almost all materials used for microwave and optical transmission systems are dielectrics (e.g. SiO<sub>2</sub>) or non-magnetic metals (gold, copper, aluminium, silver); their permeability is close to the vacuum permeability.</p>
+<div class="eq key"><span class="nul">μ</span> ≈ μ<sub>0</sub>   <span class="c">“we consider μ ≈ μ<sub>0</sub> for this lecture”</span></div></section>
+
+<section class="sl" data-s="2.27"><div class="sl-h"><span class="sl-n">2.27</span><h3>Complex wave number: attenuation α and phase β</h3></div>
+<div class="eq"><span class="nul">k</span> = k′ − jk″:   E(z) = E<sub>0</sub>e<sup>−j<span class="nul">k</span>z</sup> = E<sub>0</sub>e<sup>−j(k′ − jk″)z</sup> = E<sub>0</sub>e<sup>−k″z</sup>e<sup>−jk′z</sup></div>
+<p>Written with the attenuation constant α and the phase constant β (β = k for a TEM wave):</p>
+<div class="eq key">E(z) = E<sub>0</sub> e<sup>−αz</sup> e<sup>−jβz</sup>        <span class="nul">k</span> = β − jα</div>
+<p>The same rule gives the decay of a waveguide mode below cut-off: an imaginary k<sub>z</sub> = −jα (slides 4.19, 5.17) means E ∝ e<sup>−αz</sup> — used in New Exercise 5.2.</p></section>
+
+<section class="sl" data-s="2.28"><div class="sl-h"><span class="sl-n">2.28</span><h3>α and β for a lossy material (general formulas)</h3></div>
+<div class="eq key">α = ω √(με/2) · √( √(1 + (σ/ωε)²) − 1 )   <span class="c">loss information</span><br>β = ω √(με/2) · √( √(1 + (σ/ωε)²) + 1 )   <span class="c">phase information</span></div>
+<p>Valid for <b>every</b> material.</p></section>
+
+<section class="sl" data-s="2.29"><div class="sl-h"><span class="sl-n">2.29</span><h3>Three limiting cases</h3></div>
+<div class="tw"><table class="t"><tr><th>Case</th><th>Condition</th><th>α</th><th>β</th><th>Meaning</th></tr>
+<tr><td>Lossless dielectric</td><td>σ = 0</td><td>0</td><td>ω√(με)</td><td>no attenuation; good approximation for dielectrics</td></tr>
+<tr><td>Good conductor</td><td>σ ≫ ωε</td><td>≈ √(ωμσ/2)</td><td>≈ √(ωμσ/2)</td><td>strong attenuation</td></tr>
+<tr><td>Perfect conductor</td><td>σ = ∞</td><td>∞</td><td>∞</td><td>not physical; good approximation for conductors</td></tr></table></div>
+<div class="warn">These are the only shortcuts on the slides. If σ is not ≫ ωε, use the general formula of slide 2.28 — there is no separate “low-loss” formula in this course.</div></section>
+
+<section class="sl" data-s="2.30"><div class="sl-h"><span class="sl-n">2.30</span><h3>Waves in lossy media — physical picture of α and β</h3></div>
+<p>The field oscillates with e<sup>−jβz</sup> (period λ, β = 2π/λ) inside a decaying envelope e<sup>−αz</sup>; at z = 1/α the amplitude has dropped to E<sub>0</sub>/e. Thus a time-harmonic TEM wave at every point z and for any time t can be written as:</p>
+<div class="eq key">E(z,t) = E<sub>0</sub> e<sup>−αz</sup> e<sup>−jβz</sup> e<sup>jωt</sup>        β = 2π/λ</div></section>
+
+<section class="sl" data-s="2.31"><div class="sl-h"><span class="sl-n">2.31</span><h3>Waves in lossy media — animation</h3></div>
+<p>Animated wave on a lossy transmission line (Z0 = 67 + 30j Ω, open end, 4 wavelengths): a sinusoidal wave propagates down the line and decays. Source: propagation.gatech.edu (animated transmission lines).</p></section>
+
+<section class="sl" data-s="2.32"><div class="sl-h"><span class="sl-n">2.32</span><h3>Skin effect and skin depth</h3></div>
+<div class="eq key">δ = 1/α        δ = √(2/(ωμσ)) = 1/√(πfμσ)   <span class="c">(good conductor)</span></div>
+<p><b>Skin effect:</b> increase of a conductor’s resistance with frequency, since the current is confined close to its surface ⇒ allows for hollow waveguides.</p>
+<div class="note">δ = 1/α holds always; the right-hand form uses the good-conductor α of slide 2.29. New Exercise 3.5 (copper wall, 3δ thick) uses exactly this. The same skin effect gives the sheet resistance R<sub>s</sub> = 1/(σδ) of the waveguide walls (slide 5.26) and of antennas (Lecture 7, slide 7.4).</div></section>
+
+<div class="use" id="use"><h2>Where Lecture 2 is used in the exercises</h2>
+<ul>
+<li><b>Wave number, λ, Z, v<sub>p</sub></b> (2.14–2.17): <a href="/page/new-exercise-3" target="_top">New Exercise 3.1</a> — 20 MHz in ε<sub>r</sub> = 9.</li>
+<li><b>Faraday in phasor form, Z = √(μ/ε)</b> (2.4, 2.8, 2.15): <a href="/page/new-exercise-3" target="_top">New Exercise 3.2</a> (E from a given H), old <a href="/page/exercise-2" target="_top">Exercise 2b</a>, <a href="/page/exercise-3" target="_top">3a</a>, <a href="/page/exercise-7" target="_top">7b</a>.</li>
+<li><b>Jones vector, circular / linear polarization</b> (2.18–2.21): <a href="/page/new-exercise-3" target="_top">New Exercise 3.3, 3.4</a>; old <a href="/page/exercise-2" target="_top">Exercise 2a</a> — (1, j) ⇒ left-hand circular.</li>
+<li><b>Forward / backward wave e<sup>∓jkz</sup></b> (2.6): incident and reflected waves in New Exercise 4 and old Exercises 2, 3, 5.</li>
+<li><b>Skin depth δ = 1/√(πfμσ)</b> (2.29, 2.32): <a href="/page/new-exercise-3" target="_top">New Exercise 3.5</a> — microwave-oven wall; old <a href="/page/exercise-3" target="_top">Exercise 3b(b)</a> with the general α of slide 2.28.</li>
+<li><b>μ ≈ μ<sub>0</sub></b> (2.26): used for every material in the exercises.</li>
+</ul></div>

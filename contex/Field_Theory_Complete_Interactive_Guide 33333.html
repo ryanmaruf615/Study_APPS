@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Field Theory — Complete Interactive Exam Guide</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#0d1117;--bg2:#161b22;--bg3:#21262d;--bg4:#0a0e14;
+  --border:#30363d;--border2:#444c56;
+  --teal:#1D9E75;--teal2:#5dcaa5;--teal3:rgba(29,158,117,0.14);--teal4:rgba(29,158,117,0.06);
+  --blue:#378add;--blue2:#85b7eb;--blue3:rgba(55,138,221,0.13);
+  --coral:#D85A30;--coral2:#f0997b;--coral3:rgba(216,90,48,0.13);
+  --red:#E24B4A;--red2:rgba(226,75,74,0.13);
+  --amber:#EF9F27;--amber2:rgba(239,159,39,0.13);
+  --purple:#8b5cf6;--purple2:rgba(139,92,246,0.13);
+  --text:#e6edf3;--text2:#8b949e;--text3:#484f58;--text4:#c9d1d9;
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;line-height:1.6;font-size:15px;overflow-x:hidden}
+h1{font-size:2.2rem;font-weight:700;line-height:1.2}
+h2{font-size:1.25rem;font-weight:600;color:var(--text);margin-bottom:16px;display:flex;align-items:center;gap:10px}
+h2 .bar{width:4px;height:22px;background:var(--teal);border-radius:2px;flex-shrink:0}
+h3{font-size:0.97rem;font-weight:600;color:var(--text);margin-bottom:8px}
+p{color:var(--text2);margin-bottom:8px;font-size:0.9rem;line-height:1.65}
+code{font-family:'Courier New',monospace;font-size:0.85rem;background:var(--bg3);padding:1px 5px;border-radius:4px;color:var(--text4)}
+sup{font-size:0.7em;vertical-align:super}sub{font-size:0.7em;vertical-align:sub}
+.container{max-width:1000px;margin:0 auto;padding:0 22px}
+section{padding:52px 0;border-bottom:1px solid var(--border)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+@media(max-width:760px){.grid2,.grid3{grid-template-columns:1fr}.grid4{grid-template-columns:1fr 1fr}}
+.card{background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:20px}
+.card-sm{background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:14px}
+.eq{background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:14px 18px;font-family:'Courier New',monospace;font-size:0.85rem;color:var(--text2);margin:12px 0;line-height:2.1}
+.eq strong{color:var(--text4)}
+.eq em{color:var(--teal2);font-style:normal}
+.eq .hl{color:var(--amber);font-weight:700}
+.eq .blu{color:var(--blue2)}.eq .grn{color:var(--teal2)}.eq .red{color:var(--coral2)}
+.tag{display:inline-block;background:var(--teal3);color:var(--teal2);border:1px solid rgba(29,158,117,.35);border-radius:6px;padding:2px 10px;font-size:0.73rem;font-weight:700;text-transform:uppercase;letter-spacing:.07em;margin-bottom:10px}
+.badge{display:inline-block;border-radius:12px;padding:2px 10px;font-size:0.74rem;font-weight:700}
+.b-te{background:var(--teal3);color:var(--teal2);border:1px solid rgba(29,158,117,.35)}
+.b-bl{background:var(--blue3);color:var(--blue2);border:1px solid rgba(55,138,221,.35)}
+.b-am{background:var(--amber2);color:var(--amber);border:1px solid rgba(239,159,39,.35)}
+.b-co{background:var(--coral3);color:var(--coral2);border:1px solid rgba(216,90,48,.35)}
+.b-pu{background:var(--purple2);color:#b39df5;border:1px solid rgba(139,92,246,.35)}
+.warn-box{background:rgba(239,159,39,0.08);border:1px solid rgba(239,159,39,.3);border-radius:8px;padding:12px 16px;margin:12px 0;font-size:0.85rem;color:var(--amber);line-height:1.6}
+.info-box{background:var(--teal3);border:1px solid rgba(29,158,117,.3);border-radius:8px;padding:12px 16px;margin:12px 0;font-size:0.85rem;color:var(--teal2);line-height:1.6}
+.mt8{margin-top:8px}.mt12{margin-top:12px}.mt16{margin-top:16px}.mt24{margin-top:24px}
+.nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(13,17,23,0.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--border);height:48px;display:flex;align-items:center}
+.nav-inner{display:flex;align-items:center;gap:4px;width:100%;max-width:1000px;margin:0 auto;padding:0 22px;overflow-x:auto}
+.nav a{color:var(--text3);font-size:0.78rem;padding:4px 10px;border-radius:6px;white-space:nowrap;text-decoration:none;transition:all .18s}
+.nav a:hover,.nav a.active{color:var(--teal);background:var(--teal4)}
+.nav-brand{font-size:0.82rem;font-weight:600;color:var(--text2);margin-right:12px;white-space:nowrap;border-right:1px solid var(--border);padding-right:14px}
+.hero{padding:92px 0 52px;text-align:center;background:radial-gradient(ellipse at 50% 0%,rgba(29,158,117,0.08) 0%,transparent 65%)}
+.hero h1{background:linear-gradient(100deg,var(--teal2) 0%,var(--blue2) 60%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:12px}
+.hero p{font-size:1rem;max-width:600px;margin:0 auto 24px;color:var(--text2)}
+.pill-row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.pill{background:var(--bg2);border:1px solid var(--border);color:var(--text2);padding:5px 14px;border-radius:20px;font-size:0.8rem;transition:all .2s;cursor:pointer;text-decoration:none}
+.pill:hover{border-color:var(--teal);color:var(--teal)}
+.pick-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.pick-btn{background:var(--bg3);border:1.5px solid var(--border);color:var(--text2);padding:6px 14px;border-radius:8px;cursor:pointer;font-size:0.82rem;transition:all .18s;font-family:inherit}
+.pick-btn:hover{border-color:var(--border2);color:var(--text)}
+.pick-btn.sel{border-color:var(--teal);color:var(--teal2);background:var(--teal3)}
+.ctrl{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin-top:14px}
+.ctrl label{font-size:0.82rem;color:var(--text2);display:flex;align-items:center;gap:8px}
+.ctrl input[type=range]{accent-color:var(--teal);width:120px;cursor:pointer}
+.ctrl .vlabel{color:var(--teal2);font-weight:700;font-family:monospace;min-width:42px;display:inline-block}
+.sim-btn{background:var(--bg3);border:1px solid var(--border);color:var(--text);padding:5px 12px;border-radius:7px;font-family:inherit;font-size:0.82rem;cursor:pointer;transition:border-color .2s}
+.sim-btn:hover{border-color:var(--teal);color:var(--teal)}
+.metric{background:var(--bg3);border:1px solid var(--border);border-radius:10px;padding:12px 10px;text-align:center}
+.metric .ml{font-size:0.72rem;color:var(--text2);margin-bottom:4px}
+.metric .mv{font-size:1.15rem;font-weight:700;color:var(--teal2);font-family:monospace}
+canvas{display:block;width:100%;border-radius:8px;background:#0a0e14}
+.sum-table{width:100%;border-collapse:collapse;font-size:0.8rem;margin-top:8px}
+.sum-table th{background:var(--bg3);padding:9px 10px;text-align:left;font-weight:600;border-bottom:1px solid var(--border);color:var(--text);white-space:nowrap}
+.sum-table td{padding:8px 10px;border-bottom:1px solid rgba(48,54,61,.5);color:var(--text2);font-family:monospace;vertical-align:top;line-height:1.7}
+.sum-table tr:last-child td{border-bottom:none}
+.sum-table .grn{color:var(--teal2)}.sum-table .blu{color:var(--blue2)}.sum-table .org{color:var(--coral2)}.sum-table .amb{color:var(--amber)}
+.live-math{background:var(--bg4);border:1px solid var(--border);border-radius:8px;padding:14px 16px;margin-top:14px;font-family:monospace;font-size:0.82rem;line-height:1.9;color:var(--text2)}
+.live-math .step{color:var(--text3);font-size:0.72rem}
+.live-math .res{color:var(--teal2);font-weight:700}
+</style>
+</head>
+<body>
+<nav class="nav">
+  <div class="nav-inner">
+    <span class="nav-brand">Field Theory</span>
+    <a href="#ex8">Ex8 Dipoles</a>
+    <a href="#ex9">Ex9 Double Dipole</a>
+    <a href="#ex10">Ex10 Cone</a>
+    <a href="#ex11">Ex11 Array</a>
+    <a href="#ex12">Ex12 Link Budget</a>
+    <a href="#ex14">Ex14 Measurement</a>
+    <a href="#ex15">Ex15 Aperture</a>
+    <a href="#formulas">Formulas</a>
+    <a href="#symbols">Symbols</a>
+  </div>
+</nav>
+
+<div class="hero">
+  <div class="container">
+    <div class="tag">Field Theory · Antenna &amp; Microwave</div>
+    <h1>Complete Interactive Exam Guide</h1>
+    <p>Exercises 8, 9, 10, 11, 12, 14, 15 · Interactive polar &amp; Cartesian radiation patterns · live array factor, link budget, cone directivity and aperture calculators · every formula from the professor's slides</p>
+    <div class="pill-row">
+      <a class="pill" href="#ex8">Dipole Patterns</a>
+      <a class="pill" href="#ex11">Array Factor</a>
+      <a class="pill" href="#ex12">Link Budget</a>
+      <a class="pill" href="#ex10">Cone Directivity</a>
+      <a class="pill" href="#ex15">Aperture</a>
+      <a class="pill" href="#formulas">Formula Sheet</a>
+    </div>
+  </div>
+</div>
+
+<!-- ════ EXERCISE 8 — DIPOLE RADIATION PATTERNS ════ -->
+<section id="ex8">
+<div class="container">
+  <h2><span class="bar"></span>Exercise 8 — Radiation patterns of finite-length dipoles</h2>
+  <p>The normalized power pattern |F(θ)|² of a dipole depends on its length l/λ. As the dipole gets longer, the main lobe narrows, then splits into multiple lobes. Pick a dipole length below and watch the polar pattern, the Cartesian (degree-axis) pattern, and the formula update live.</p>
+
+  <div class="info-box">📐 <strong>Patterns from Part 8, slide 8:</strong> Ideal dipole |F|²=sin²θ · λ/2 dipole |F|²=[cos(π/2·cosθ)/sinθ]² · λ dipole |F|²=[(1+cos(π·cosθ))/sinθ]²</div>
+
+  <div class="card mt16">
+    <div class="pick-row" id="dipPick">
+      <button class="pick-btn sel" onclick="setDip('ideal',this)">Ideal dipole (l≪λ)</button>
+      <button class="pick-btn" onclick="setDip('half',this)">λ/2 dipole</button>
+      <button class="pick-btn" onclick="setDip('full',this)">λ dipole</button>
+      <button class="pick-btn" onclick="setDip('3half',this)">3λ/2 dipole</button>
+    </div>
+
+    <div class="grid2 mt16">
+      <div>
+        <h3 style="text-align:center;color:var(--teal2)">Polar pattern (θ in degrees)</h3>
+        <canvas id="dipPolar" height="340"></canvas>
+      </div>
+      <div>
+        <h3 style="text-align:center;color:var(--blue2)">Cartesian pattern |F(θ)|² vs θ</h3>
+        <canvas id="dipCart" height="340"></canvas>
+      </div>
+    </div>
+
+    <div class="eq mt16" id="dipFormula"></div>
+
+    <div class="grid4 mt16">
+      <div class="metric"><div class="ml">HPBW</div><div class="mv" id="dipHPBW">90°</div></div>
+      <div class="metric"><div class="ml">Directivity D₀</div><div class="mv" id="dipD0">1.5</div></div>
+      <div class="metric"><div class="ml">D₀ in dBi</div><div class="mv" id="dipD0dB">1.76</div></div>
+      <div class="metric"><div class="ml"># Main lobes</div><div class="mv" id="dipLobes">2</div></div>
+    </div>
+  </div>
+
+  <div class="card-sm mt16">
+    <h3>Radiated power &amp; radiation resistance (from exam sheet)</h3>
+    <div class="eq">
+      Ideal dipole:  <em>P<sub>rad,i</sub> = (π/3)·Z₀·I₀²·(Δl/λ)²</em>  ·  <em>R<sub>rad,i</sub> = 80π²·(Δl/λ)²</em><br>
+      Short dipole:  <em>P<sub>rad,s</sub> = (π/12)·Z₀·I₀²·(l/λ)²</em>  ·  <em>R<sub>rad,s</sub> = 20π²·(l/λ)²</em>
+    </div>
+    <p>Use these when the exam asks for radiated power or radiation resistance instead of just the pattern shape.</p>
+  </div>
+</div>
+</section>
+
+<!-- ════ EXERCISE 9 — DOUBLE DIPOLE ════ -->
+<section id="ex9">
+<div class="container">
+  <h2><span class="bar"></span>Exercise 9 — Double dipole pattern &amp; nulls</h2>
+  <p>Two ideal dipoles separated by distance d produce a combined field pattern. The total pattern is the dipole element pattern (sinθ) times the array factor cos(kd/2·cosθ). Drag the spacing slider to see how the nulls move.</p>
+
+  <div class="info-box">📐 <strong>Part 7, slide 14:</strong> E<sub>tot</sub> = 2E·(e<sup>−jkr</sup>/r)·sinθ·cos(kd/2·cosθ) · Pattern F(θ)=sinθ·cos(kd/2·cosθ)</div>
+
+  <div class="card mt16">
+    <div class="ctrl">
+      <label>Spacing d: <input type="range" id="ddSpacing" min="25" max="200" value="50" oninput="drawDouble()"> <span class="vlabel" id="ddSpacingL">0.50λ</span></label>
+      <button class="sim-btn" onclick="toggleDDanim()">⏸ Pause rotation</button>
+    </div>
+    <div class="grid2 mt16">
+      <div>
+        <h3 style="text-align:center;color:var(--teal2)">Total pattern (polar)</h3>
+        <canvas id="ddPolar" height="340"></canvas>
+      </div>
+      <div>
+        <h3 style="text-align:center;color:var(--coral2)">Element × Array factor</h3>
+        <canvas id="ddCart" height="340"></canvas>
+      </div>
+    </div>
+    <div class="live-math mt16" id="ddMath"></div>
+  </div>
+</div>
+</section>
+
+<!-- ════ EXERCISE 10 — CONE DIRECTIVITY ════ -->
+<section id="ex10">
+<div class="container">
+  <h2><span class="bar"></span>Exercise 10 — Conical pattern directivity</h2>
+  <p>An antenna that radiates uniformly inside a cone of half-angle θ<sub>c</sub> (and nothing outside) has directivity D₀ = 2/(1−cosθ<sub>c</sub>). Drag the cone-angle slider to see the beam, the −3 dB markers, and the full step-by-step math update.</p>
+
+  <div class="info-box">📐 <strong>Exam sheet:</strong> D₀ = 4π / ∫∫|F|²sinθ dθ dφ → for a uniform cone this becomes D₀ = 2/(1−cosθ<sub>c</sub>). Small angle: D₀ ≈ 4/θ<sub>c</sub>²(rad).</div>
+
+  <div class="card mt16">
+    <div class="ctrl">
+      <label>Cone half-angle θ<sub>c</sub>: <input type="range" id="coneAng" min="5" max="90" value="45" oninput="drawCone()"> <span class="vlabel" id="coneAngL">45°</span></label>
+    </div>
+    <div class="grid2 mt16">
+      <div>
+        <h3 style="text-align:center;color:var(--teal2)">Cone pattern (polar, degrees)</h3>
+        <canvas id="conePolar" height="340"></canvas>
+      </div>
+      <div>
+        <h3 style="text-align:center;color:var(--blue2)">Cartesian view + cone edges</h3>
+        <canvas id="coneCart" height="340"></canvas>
+      </div>
+    </div>
+    <div class="grid4 mt16">
+      <div class="metric"><div class="ml">θ<sub>c</sub></div><div class="mv" id="cmAng">45°</div></div>
+      <div class="metric"><div class="ml">cosθ<sub>c</sub></div><div class="mv" id="cmCos">0.707</div></div>
+      <div class="metric"><div class="ml">D₀ (linear)</div><div class="mv" id="cmD0">6.83</div></div>
+      <div class="metric"><div class="ml">D₀ (dBi)</div><div class="mv" id="cmD0dB">8.34</div></div>
+    </div>
+    <div class="live-math mt16" id="coneMath"></div>
+  </div>
+</div>
+</section>
+
+<!-- ════ EXERCISE 11 — ARRAY FACTOR ════ -->
+<section id="ex11">
+<div class="container">
+  <h2><span class="bar"></span>Exercise 11 — Linear array factor</h2>
+  <p>A uniform linear array of N isotropic elements spaced d apart. The normalized array factor controls the beam shape. Adjust N, spacing d, and progressive phase α to steer and shape the beam — watch the polar pattern, side-lobe level and HPBW change.</p>
+
+  <div class="info-box">📐 <strong>Exam sheet:</strong> AF = (1/N)·sin(N/2·[kd·cosθ+α]) / sin(½·[kd·cosθ+α]) · SLL = 20log[(1/N)/sin(3π/2N)] · HPBW ≈ 0.886λ/(Nd) · D₀ ≈ 2Nd/λ</div>
+
+  <div class="card mt16">
+    <div class="ctrl">
+      <label>Elements N: <input type="range" id="afN" min="2" max="12" value="4" oninput="drawArray()"> <span class="vlabel" id="afNL">4</span></label>
+      <label>Spacing d: <input type="range" id="afD" min="25" max="100" value="50" oninput="drawArray()"> <span class="vlabel" id="afDL">0.50λ</span></label>
+      <label>Phase α: <input type="range" id="afA" min="-180" max="180" value="0" oninput="drawArray()"> <span class="vlabel" id="afAL">0°</span></label>
+    </div>
+    <div class="grid2 mt16">
+      <div>
+        <h3 style="text-align:center;color:var(--teal2)">Array factor (polar)</h3>
+        <canvas id="afPolar" height="340"></canvas>
+      </div>
+      <div>
+        <h3 style="text-align:center;color:var(--blue2)">|AF| vs θ (Cartesian, dB)</h3>
+        <canvas id="afCart" height="340"></canvas>
+      </div>
+    </div>
+    <div class="grid4 mt16">
+      <div class="metric"><div class="ml">Main lobe θ</div><div class="mv" id="afMain">90°</div></div>
+      <div class="metric"><div class="ml">SLL</div><div class="mv" id="afSLL">−11.3 dB</div></div>
+      <div class="metric"><div class="ml">HPBW (≫λ)</div><div class="mv" id="afHPBW">25.4°</div></div>
+      <div class="metric"><div class="ml">D₀ ≈ 2Nd/λ</div><div class="mv" id="afD0">4.0</div></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ════ EXERCISE 12 — LINK BUDGET ════ -->
+<section id="ex12">
+<div class="container">
+  <h2><span class="bar"></span>Exercise 12 — Cellular link budget (Friis)</h2>
+  <p>A line-of-sight link from base station to mobile. Adjust transmit power, gains, frequency and distance to see the received power, free-space loss and maximum range update live. This is a pure dB add/subtract problem.</p>
+
+  <div class="info-box">📐 <strong>Exam sheet:</strong> P<sub>R</sub>(dBm) = P<sub>T</sub> + G<sub>T</sub> + G<sub>R</sub> − α<sub>f</sub> · α<sub>f</sub> = 20log(4πr/λ) · dBm→mW: P(mW)=10<sup>P/10</sup></div>
+
+  <div class="card mt16">
+    <div class="ctrl">
+      <label>P<sub>T</sub> (dBm): <input type="range" id="lbPT" min="0" max="50" value="42" oninput="drawLink()"> <span class="vlabel" id="lbPTL">42</span></label>
+      <label>G<sub>T</sub> (dB): <input type="range" id="lbGT" min="0" max="40" value="10" oninput="drawLink()"> <span class="vlabel" id="lbGTL">10</span></label>
+      <label>G<sub>R</sub> (dB): <input type="range" id="lbGR" min="0" max="40" value="2" oninput="drawLink()"> <span class="vlabel" id="lbGRL">2</span></label>
+    </div>
+    <div class="ctrl">
+      <label>Frequency: <input type="range" id="lbF" min="1" max="20" value="1" oninput="drawLink()"> <span class="vlabel" id="lbFL">1 GHz</span></label>
+      <label>Distance r: <input type="range" id="lbR" min="10" max="5000" value="1000" oninput="drawLink()"> <span class="vlabel" id="lbRL">1000 m</span></label>
+    </div>
+    <canvas id="lbCanvas" height="220" class="mt16"></canvas>
+    <div class="grid4 mt16">
+      <div class="metric"><div class="ml">Free-space loss α<sub>f</sub></div><div class="mv" id="lbAf">92.4 dB</div></div>
+      <div class="metric"><div class="ml">P<sub>R</sub> received</div><div class="mv" id="lbPR">−38 dBm</div></div>
+      <div class="metric"><div class="ml">P<sub>R</sub> in mW</div><div class="mv" id="lbPRmW">0.16 µW</div></div>
+      <div class="metric"><div class="ml">Max range (−80dBm)</div><div class="mv" id="lbMaxR">7.9 km</div></div>
+    </div>
+    <div class="live-math mt16" id="lbMath"></div>
+  </div>
+</div>
+</section>
+
+<!-- ════ EXERCISE 14 — ANTENNA MEASUREMENT ════ -->
+<section id="ex14">
+<div class="container">
+  <h2><span class="bar"></span>Exercise 14 — Antenna measurement (effective area)</h2>
+  <p>Measuring antenna gain in an anechoic chamber. The effective area links gain to physical aperture. Adjust the dish diameter, frequency and aperture efficiency to see how gain, effective area and far-field distance change.</p>
+
+  <div class="info-box">📐 <strong>Exam sheet:</strong> a<sub>e</sub> = λ²G/(4π) · Far field r &gt; 2D²/λ · ε<sub>ap</sub> = a<sub>e</sub>/A<sub>phys</sub> · A<sub>phys</sub> = πD²/4</div>
+
+  <div class="card mt16">
+    <div class="ctrl">
+      <label>Diameter D: <input type="range" id="amD" min="50" max="1000" value="250" oninput="drawMeas()"> <span class="vlabel" id="amDL">250 mm</span></label>
+      <label>Frequency: <input type="range" id="amF" min="1" max="40" value="10" oninput="drawMeas()"> <span class="vlabel" id="amFL">10 GHz</span></label>
+      <label>ε<sub>ap</sub>: <input type="range" id="amE" min="30" max="100" value="58" oninput="drawMeas()"> <span class="vlabel" id="amEL">0.58</span></label>
+    </div>
+    <canvas id="amCanvas" height="240" class="mt16"></canvas>
+    <div class="grid4 mt16">
+      <div class="metric"><div class="ml">Wavelength λ</div><div class="mv" id="amLam">30 mm</div></div>
+      <div class="metric"><div class="ml">Gain G</div><div class="mv" id="amG">26.0 dBi</div></div>
+      <div class="metric"><div class="ml">Effective area a<sub>e</sub></div><div class="mv" id="amAe">286 cm²</div></div>
+      <div class="metric"><div class="ml">Far field r&gt;</div><div class="mv" id="amFF">4.17 m</div></div>
+    </div>
+    <div class="live-math mt16" id="amMath"></div>
+  </div>
+</div>
+</section>
+
+<!-- ════ EXERCISE 15 — RECTANGULAR APERTURE ════ -->
+<section id="ex15">
+<div class="container">
+  <h2><span class="bar"></span>Exercise 15 — Rectangular aperture antenna</h2>
+  <p>A rectangular aperture produces a sinc-shaped beam. Adjust the two dimensions and the amplitude distribution to see directivity, HPBW and FNBW in each plane. Larger aperture = narrower beam.</p>
+
+  <div class="info-box">📐 <strong>Part 8 slide 14 + 31:</strong> D₀ = π·D<sub>x</sub>·D<sub>y</sub>, D<sub>x</sub>=c·2l<sub>x</sub>/λ · Uniform: HPBW=50.8°·λ/l, FNBW=114.6°·λ/l, SLL=−13.2dB · c: uniform=1, cosine=0.81, cos²=0.667</div>
+
+  <div class="card mt16">
+    <div class="pick-row" id="apDist">
+      <button class="pick-btn sel" onclick="setDist('uniform',this)">Uniform (c=1)</button>
+      <button class="pick-btn" onclick="setDist('triangular',this)">Triangular (0.75)</button>
+      <button class="pick-btn" onclick="setDist('cosine',this)">Cosine (0.81)</button>
+      <button class="pick-btn" onclick="setDist('cos2',this)">Cosine² (0.667)</button>
+    </div>
+    <div class="ctrl">
+      <label>l<sub>x</sub>: <input type="range" id="apLx" min="10" max="200" value="40" oninput="drawAper()"> <span class="vlabel" id="apLxL">4.0λ</span></label>
+      <label>l<sub>y</sub>: <input type="range" id="apLy" min="10" max="200" value="40" oninput="drawAper()"> <span class="vlabel" id="apLyL">4.0λ</span></label>
+    </div>
+    <div class="grid2 mt16">
+      <div>
+        <h3 style="text-align:center;color:var(--teal2)">sinc pattern (x-plane, dB)</h3>
+        <canvas id="apCart" height="340"></canvas>
+      </div>
+      <div>
+        <h3 style="text-align:center;color:var(--blue2)">Beam footprint (HPBW ellipse)</h3>
+        <canvas id="apFoot" height="340"></canvas>
+      </div>
+    </div>
+    <div class="grid4 mt16">
+      <div class="metric"><div class="ml">D₀ (dBi)</div><div class="mv" id="apD0">23.0</div></div>
+      <div class="metric"><div class="ml">HPBW<sub>x</sub></div><div class="mv" id="apHx">12.7°</div></div>
+      <div class="metric"><div class="ml">HPBW<sub>y</sub></div><div class="mv" id="apHy">12.7°</div></div>
+      <div class="metric"><div class="ml">SLL</div><div class="mv" id="apSLL">−13.2 dB</div></div>
+    </div>
+    <div class="live-math mt16" id="apMath"></div>
+  </div>
+</div>
+</section>
+
+<!-- ════ FORMULA SHEET ════ -->
+<section id="formulas">
+<div class="container">
+  <h2><span class="bar"></span>Master formula sheet</h2>
+  <p>Every formula here is taken directly from the professor's exam equation sheet and lecture slides. The exam will never require anything outside this set.</p>
+
+  <div class="grid2 mt16">
+    <div class="card-sm">
+      <span class="badge b-te">Directivity &amp; gain</span>
+      <div class="eq mt8">
+        D₀ = <span class="grn">4π / ∫∫|F|²sinθ dθ dφ</span><br>
+        Cone:  D₀ = <span class="hl">2/(1−cosθ<sub>c</sub>)</span><br>
+        cosⁿθ:  D₀ = 2(2n+1)<br>
+        G = <span class="blu">ε<sub>rad</sub>·D₀</span><br>
+        D₀(dBi) = 10·log(D₀)
+      </div>
+    </div>
+    <div class="card-sm">
+      <span class="badge b-bl">Link budget (Friis)</span>
+      <div class="eq mt8">
+        P<sub>R</sub> = <span class="grn">P<sub>T</sub>+G<sub>T</sub>+G<sub>R</sub>−α<sub>f</sub></span><br>
+        α<sub>f</sub> = <span class="hl">20log(4πr/λ)</span><br>
+        a<sub>e</sub> = λ²G/(4π)<br>
+        P(mW) = 10<sup>P(dBm)/10</sup><br>
+        2× distance → +6 dB α<sub>f</sub>
+      </div>
+    </div>
+    <div class="card-sm">
+      <span class="badge b-co">Linear array</span>
+      <div class="eq mt8">
+        AF = <span class="grn">(1/N)·sin(Nψ/2)/sin(ψ/2)</span><br>
+        ψ = kd·cosθ + α<br>
+        SLL = 20log[(1/N)/sin(3π/2N)]<br>
+        HPBW ≈ <span class="hl">0.886λ/(Nd)</span><br>
+        D₀ ≈ 2Nd/λ
+      </div>
+    </div>
+    <div class="card-sm">
+      <span class="badge b-am">Rectangular aperture</span>
+      <div class="eq mt8">
+        D₀ = <span class="grn">π·D<sub>x</sub>·D<sub>y</sub></span><br>
+        D<sub>x</sub> = c<sub>x</sub>·2l<sub>x</sub>/λ<br>
+        HPBW = <span class="hl">50.8°·λ/l</span> (uniform)<br>
+        FNBW = 114.6°·λ/l (uniform)<br>
+        ε<sub>ap</sub> = c<sub>x</sub>·c<sub>y</sub>
+      </div>
+    </div>
+    <div class="card-sm">
+      <span class="badge b-pu">Dipoles</span>
+      <div class="eq mt8">
+        Ideal: |F|²=<span class="grn">sin²θ</span>, D₀=1.5<br>
+        λ/2: |F|²=[cos(π/2·cosθ)/sinθ]²<br>
+        λ: |F|²=[(1+cos(π·cosθ))/sinθ]²<br>
+        R<sub>rad,i</sub>=80π²(Δl/λ)²<br>
+        R<sub>rad,s</sub>=20π²(l/λ)²
+      </div>
+    </div>
+    <div class="card-sm">
+      <span class="badge b-te">Far field &amp; double dipole</span>
+      <div class="eq mt8">
+        Far field: r &gt; <span class="hl">2D²/λ</span><br>
+        E<sub>tot</sub>=2E·sinθ·cos(kd/2·cosθ)<br>
+        Nulls: sinθ=0 → θ=0°,180°<br>
+        + cos term = 0<br>
+        k = 2π/λ
+      </div>
+    </div>
+  </div>
+
+  <div class="card mt24">
+    <h3>Line-source distribution table (Part 8, slide 14)</h3>
+    <table class="sum-table">
+      <thead><tr><th>Distribution</th><th>c factor</th><th>HPBW (°)</th><th>FNBW (°)</th><th>SLL (dB)</th><th>ε<sub>ap</sub></th></tr></thead>
+      <tbody>
+        <tr><td class="grn">Uniform</td><td>1.0</td><td>50.8·λ/l</td><td>114.6·λ/l</td><td>−13.2</td><td>1.00</td></tr>
+        <tr><td class="amb">Triangular</td><td>0.75</td><td>73.4·λ/l</td><td>229.2·λ/l</td><td>−26.4</td><td>0.563</td></tr>
+        <tr><td class="blu">Cosine</td><td>0.81</td><td>68.1·λ/l</td><td>171.9·λ/l</td><td>−23.2</td><td>0.656</td></tr>
+        <tr><td class="org">Cosine²</td><td>0.667</td><td>83.1·λ/l</td><td>229.2·λ/l</td><td>−31.5</td><td>0.445</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card mt16">
+    <h3>Cone directivity quick reference (Exercise 10)</h3>
+    <table class="sum-table">
+      <thead><tr><th>θ<sub>c</sub></th><th>10°</th><th>20°</th><th>30°</th><th>45°</th><th>60°</th><th>90°</th></tr></thead>
+      <tbody>
+        <tr><td class="grn">D₀ linear</td><td>131.6</td><td>33.2</td><td>14.9</td><td>6.83</td><td>4.0</td><td>2.0</td></tr>
+        <tr><td class="blu">D₀ dBi</td><td>21.2</td><td>15.2</td><td>11.7</td><td>8.34</td><td>6.02</td><td>3.01</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+</section>
+
+<!-- ════ SYMBOL GLOSSARY ════ -->
+<section id="symbols" style="border-bottom:none">
+<div class="container">
+  <h2><span class="bar"></span>Symbol glossary</h2>
+  <table class="sum-table mt8">
+    <thead><tr><th>Symbol</th><th>Name</th><th>Meaning</th></tr></thead>
+    <tbody>
+      <tr><td class="grn">θ, φ</td><td>polar / azimuth angle</td><td>θ from z-axis, φ in x-y plane</td></tr>
+      <tr><td class="grn">F(θ,φ)</td><td>normalized field pattern</td><td>F = E(θ,φ)/E₀, equals 1 at peak</td></tr>
+      <tr><td class="grn">D₀</td><td>maximum directivity</td><td>4π / beam solid angle</td></tr>
+      <tr><td class="grn">G</td><td>antenna gain</td><td>G = ε<sub>rad</sub>·D₀</td></tr>
+      <tr><td class="grn">ε<sub>rad</sub></td><td>radiation efficiency</td><td>R<sub>rad</sub>/(R<sub>rad</sub>+R<sub>L</sub>)</td></tr>
+      <tr><td class="blu">θ<sub>c</sub></td><td>cone half-angle</td><td>half-angle of conical pattern (Ex10)</td></tr>
+      <tr><td class="blu">AF</td><td>array factor</td><td>combined pattern of array (Ex11)</td></tr>
+      <tr><td class="blu">N, d, α</td><td>array params</td><td>element count, spacing, progressive phase</td></tr>
+      <tr><td class="blu">ψ</td><td>phase parameter</td><td>ψ = kd·cosθ + α</td></tr>
+      <tr><td class="blu">SLL</td><td>side lobe level</td><td>first side lobe vs main beam (dB)</td></tr>
+      <tr><td class="amb">P<sub>T</sub>, P<sub>R</sub></td><td>transmit / receive power</td><td>dBm or W (Ex12)</td></tr>
+      <tr><td class="amb">α<sub>f</sub></td><td>free-space loss</td><td>20log(4πr/λ) in dB</td></tr>
+      <tr><td class="amb">a<sub>e</sub>, A<sub>phys</sub></td><td>effective / physical area</td><td>a<sub>e</sub>=λ²G/4π (Ex14)</td></tr>
+      <tr><td class="amb">ε<sub>ap</sub></td><td>aperture efficiency</td><td>a<sub>e</sub>/A<sub>phys</sub> = c<sub>x</sub>·c<sub>y</sub></td></tr>
+      <tr><td class="org">l<sub>x</sub>, l<sub>y</sub></td><td>aperture dimensions</td><td>width &amp; height (Ex15)</td></tr>
+      <tr><td class="org">c<sub>x</sub>, c<sub>y</sub></td><td>distribution constants</td><td>uniform=1, cos=0.81, cos²=0.667</td></tr>
+      <tr><td class="org">λ, k</td><td>wavelength, wavenumber</td><td>λ=c/f, k=2π/λ</td></tr>
+      <tr><td class="org">HPBW, FNBW</td><td>beamwidths</td><td>half-power &amp; first-null beamwidth</td></tr>
+    </tbody>
+  </table>
+  <div class="warn-box mt24">⚠ <strong>Exam reminder:</strong> Always (1) compute λ=c/f first, (2) convert dB↔linear before plugging into a<sub>e</sub> or AF formulas, (3) use |F|² (power) not F (field) in the directivity integral, (4) check far-field r&gt;2D²/λ before using Friis, (5) the professor never asks anything unsolvable with the equation sheet.</div>
+  <p style="text-align:center;margin-top:32px;color:var(--text3)">Field Theory — Antenna &amp; Microwave Systems · Interactive study guide · All formulas from lecture slides &amp; exam equation sheet</p>
+</div>
+</section>
+
+<script>
+const TAU=Math.PI*2, D2R=Math.PI/180, R2D=180/Math.PI;
+function rc(id){const c=document.getElementById(id);const r=c.getBoundingClientRect();if(r.width>0){c.width=Math.floor(r.width);}return c;}
+function clamp(v,a,b){return Math.max(a,Math.min(b,v));}
+
+/* ============ POLAR PLOT HELPER ============
+   Draws a polar radiation pattern. fn(thetaDeg) returns normalized amplitude 0..1.
+   theta measured from +z (straight up), sweeping full 360. */
+function polarPlot(ctx,W,H,fn,color,opts){
+  opts=opts||{};
+  const cx=W/2, cy=H/2, R=Math.min(W,H)/2-26;
+  ctx.fillStyle='#0a0e14'; ctx.fillRect(0,0,W,H);
+  // rings
+  ctx.strokeStyle='rgba(48,54,61,0.5)'; ctx.lineWidth=0.5; ctx.font='9px monospace'; ctx.fillStyle='#484f58';
+  for(let i=1;i<=4;i++){ctx.beginPath();ctx.arc(cx,cy,R*i/4,0,TAU);ctx.stroke();}
+  // angle spokes every 30
+  for(let a=0;a<360;a+=30){
+    const rad=(a-90)*D2R;
+    ctx.beginPath();ctx.moveTo(cx,cy);ctx.lineTo(cx+R*Math.cos(rad),cy+R*Math.sin(rad));ctx.stroke();
+    const lx=cx+(R+14)*Math.cos(rad), ly=cy+(R+14)*Math.sin(rad);
+    ctx.fillText(a+'°',lx-8,ly+3);
+  }
+  // pattern: theta is the angle from +z (up). We plot point at screen angle = theta measured from top.
+  ctx.beginPath(); ctx.strokeStyle=color; ctx.lineWidth=2;
+  let first=true;
+  for(let t=0;t<=360;t+=1){
+    const amp=clamp(fn(t),0,1);
+    const rad=(t-90)*D2R; // 0deg at top
+    const rr=amp*R;
+    const x=cx+rr*Math.cos(rad), y=cy+rr*Math.sin(rad);
+    if(first){ctx.moveTo(x,y);first=false;}else{ctx.lineTo(x,y);}
+  }
+  ctx.closePath(); ctx.stroke();
+  if(opts.fill){ctx.fillStyle=opts.fill;ctx.fill();}
+}
+
+/* ============ CARTESIAN PLOT HELPER ============ */
+function cartPlot(ctx,W,H,fn,color,opts){
+  opts=opts||{};
+  const ml=42,mr=16,mt=16,mb=30;
+  const pw=W-ml-mr, ph=H-mt-mb;
+  ctx.fillStyle='#0a0e14'; ctx.fillRect(0,0,W,H);
+  ctx.strokeStyle='rgba(48,54,61,0.5)';ctx.lineWidth=0.5;ctx.fillStyle='#484f58';ctx.font='9px monospace';
+  // grid
+  for(let i=0;i<=4;i++){const y=mt+ph*i/4;ctx.beginPath();ctx.moveTo(ml,y);ctx.lineTo(ml+pw,y);ctx.stroke();
+    const v=opts.dB?(-i*opts.dBmax/4).toFixed(0):(1-i/4).toFixed(2);ctx.fillText(v,6,y+3);}
+  for(let a=0;a<=180;a+=30){const x=ml+pw*a/180;ctx.beginPath();ctx.moveTo(x,mt);ctx.lineTo(x,mt+ph);ctx.stroke();ctx.fillText(a+'°',x-8,H-8);}
+  // axes
+  ctx.strokeStyle='#444c56';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(ml,mt);ctx.lineTo(ml,mt+ph);ctx.lineTo(ml+pw,mt+ph);ctx.stroke();
+  // curve
+  ctx.beginPath();ctx.strokeStyle=color;ctx.lineWidth=2;let first=true;
+  for(let a=0;a<=180;a+=0.5){
+    let v=fn(a);
+    let yv;
+    if(opts.dB){const dbv=20*Math.log10(Math.max(v,1e-6));yv=clamp(-dbv/opts.dBmax,0,1);}
+    else{yv=1-clamp(v,0,1);}
+    const x=ml+pw*a/180, y=mt+ph*yv;
+    if(first){ctx.moveTo(x,y);first=false;}else{ctx.lineTo(x,y);}
+  }
+  ctx.stroke();
+  // hpbw marker line
+  if(opts.hpbwLine!==undefined){
+    const y=mt+ph*(opts.dB?clamp(3/opts.dBmax,0,1):1-0.707);
+    ctx.strokeStyle='rgba(133,183,235,0.6)';ctx.lineWidth=1;ctx.setLineDash([5,4]);
+    ctx.beginPath();ctx.moveTo(ml,y);ctx.lineTo(ml+pw,y);ctx.stroke();ctx.setLineDash([]);
+    ctx.fillStyle='#85b7eb';ctx.fillText(opts.dB?'−3dB':'−3dB (0.707)',ml+pw-78,y-4);
+  }
+}
+
+/* ════════════ EX8 — DIPOLE PATTERNS ════════════ */
+let dipType='ideal';
+const dipFns={
+  ideal:t=>{const s=Math.sin(t*D2R);return s*s;},
+  half:t=>{const s=Math.sin(t*D2R);if(Math.abs(s)<1e-4)return 0;const n=Math.cos(Math.PI/2*Math.cos(t*D2R));return (n/s)*(n/s);},
+  full:t=>{const s=Math.sin(t*D2R);if(Math.abs(s)<1e-4)return 0;const n=1+Math.cos(Math.PI*Math.cos(t*D2R));return (n/(2*s))*(n/(2*s));},
+  '3half':t=>{const s=Math.sin(t*D2R);if(Math.abs(s)<1e-4)return 0;const n=Math.cos(3*Math.PI/2*Math.cos(t*D2R));return (n/s)*(n/s);}
+};
+const dipInfo={
+  ideal:{f:'<em>|F(θ)|² = sin²θ</em>  ·  ideal / Hertzian dipole (l≪λ)',hpbw:'90°',d0:'1.5',d0db:'1.76',lobes:'2'},
+  half:{f:'<em>|F(θ)|² = [cos(π/2·cosθ) / sinθ]²</em>  ·  half-wave λ/2 dipole',hpbw:'78°',d0:'1.64',d0db:'2.15',lobes:'2'},
+  full:{f:'<em>|F(θ)|² = [(1+cos(π·cosθ)) / sinθ]²</em>  ·  full-wave λ dipole',hpbw:'47.8°',d0:'2.41',d0db:'3.82',lobes:'2'},
+  '3half':{f:'<em>|F(θ)|² = [cos(3π/2·cosθ) / sinθ]²</em>  ·  3λ/2 dipole (multi-lobe)',hpbw:'~32°',d0:'3.28',d0db:'5.16',lobes:'6'}
+};
+function setDip(t,btn){dipType=t;document.querySelectorAll('#dipPick .pick-btn').forEach(b=>b.classList.remove('sel'));btn.classList.add('sel');drawDip();}
+function drawDip(){
+  const fn=dipFns[dipType];
+  const pc=rc('dipPolar'),pctx=pc.getContext('2d');polarPlot(pctx,pc.width,pc.height,t=>Math.sqrt(fn(t)),'#5dcaa5',{fill:'rgba(29,158,117,0.12)'});
+  const cc=rc('dipCart'),cctx=cc.getContext('2d');cartPlot(cctx,cc.width,cc.height,fn,'#85b7eb',{hpbwLine:true});
+  const inf=dipInfo[dipType];
+  document.getElementById('dipFormula').innerHTML=inf.f;
+  document.getElementById('dipHPBW').textContent=inf.hpbw;
+  document.getElementById('dipD0').textContent=inf.d0;
+  document.getElementById('dipD0dB').textContent=inf.d0db;
+  document.getElementById('dipLobes').textContent=inf.lobes;
+}
+
+/* ════════════ EX9 — DOUBLE DIPOLE ════════════ */
+let ddAnim=true, ddT=0, ddRaf;
+function ddFn(dLam){const kd2=Math.PI*dLam;return t=>{const s=Math.sin(t*D2R);const arr=Math.cos(kd2*Math.cos(t*D2R));return Math.abs(s*arr);};}
+function toggleDDanim(){ddAnim=!ddAnim;event.target.textContent=ddAnim?'⏸ Pause rotation':'▶ Play rotation';}
+function drawDouble(){
+  const dLam=document.getElementById('ddSpacing').value/100;
+  document.getElementById('ddSpacingL').textContent=dLam.toFixed(2)+'λ';
+  const fn=ddFn(dLam);
+  const pc=rc('ddPolar'),pctx=pc.getContext('2d');polarPlot(pctx,pc.width,pc.height,fn,'#5dcaa5',{fill:'rgba(29,158,117,0.12)'});
+  const cc=rc('ddCart'),cctx=cc.getContext('2d');
+  // draw element pattern, array factor, total
+  const W=cc.width,H=cc.height,ml=42,mr=16,mt=16,mb=30,pw=W-ml-mr,ph=H-mt-mb;
+  cctx.fillStyle='#0a0e14';cctx.fillRect(0,0,W,H);
+  cctx.strokeStyle='rgba(48,54,61,0.5)';cctx.lineWidth=0.5;cctx.fillStyle='#484f58';cctx.font='9px monospace';
+  for(let i=0;i<=4;i++){const y=mt+ph*i/4;cctx.beginPath();cctx.moveTo(ml,y);cctx.lineTo(ml+pw,y);cctx.stroke();cctx.fillText((1-i/4).toFixed(2),6,y+3);}
+  for(let a=0;a<=180;a+=30){const x=ml+pw*a/180;cctx.beginPath();cctx.moveTo(x,mt);cctx.lineTo(x,mt+ph);cctx.stroke();cctx.fillText(a+'°',x-8,H-8);}
+  const kd2=Math.PI*dLam;
+  function curve(g,col,lw){cctx.beginPath();cctx.strokeStyle=col;cctx.lineWidth=lw;let f=true;for(let a=0;a<=180;a+=0.5){const v=clamp(g(a),0,1);const x=ml+pw*a/180,y=mt+ph*(1-v);if(f){cctx.moveTo(x,y);f=false;}else cctx.lineTo(x,y);}cctx.stroke();}
+  curve(a=>Math.abs(Math.sin(a*D2R)),'rgba(133,183,235,0.5)',1.3); // element
+  curve(a=>Math.abs(Math.cos(kd2*Math.cos(a*D2R))),'rgba(239,159,39,0.6)',1.3); // AF
+  curve(a=>fn(a),'#f0997b',2.2); // total
+  cctx.font='10px sans-serif';
+  cctx.fillStyle='rgba(133,183,235,0.8)';cctx.fillText('sinθ (element)',ml+6,mt+14);
+  cctx.fillStyle='rgba(239,159,39,0.9)';cctx.fillText('cos(kd/2·cosθ) (AF)',ml+6,mt+28);
+  cctx.fillStyle='#f0997b';cctx.fillText('total',ml+6,mt+42);
+  // nulls
+  const nulls=[];nulls.push('θ=0°, 180° (from sinθ)');
+  // cos null: kd2*cosθ = π/2 → cosθ = π/(2·kd2)=1/(2dLam)
+  const c1=1/(2*dLam);
+  if(c1<=1){const th=Math.acos(c1)*R2D;nulls.push('θ='+th.toFixed(1)+'°, '+(180-th).toFixed(1)+'° (from cos)');}
+  document.getElementById('ddMath').innerHTML=
+    '<span class="step">Pattern</span>  F(θ) = sinθ · cos('+(dLam).toFixed(2)+'π·cosθ)<br>'+
+    '<span class="step">Spacing</span>  d = '+dLam.toFixed(2)+'λ → kd/2 = '+(kd2).toFixed(3)+' rad<br>'+
+    '<span class="step">Nulls</span>  <span class="res">'+nulls.join('  ·  ')+'</span>';
+}
+
+/* ════════════ EX10 — CONE ════════════ */
+function drawCone(){
+  const tc=+document.getElementById('coneAng').value;
+  document.getElementById('coneAngL').textContent=tc+'°';
+  // cone pattern: F=1 for theta<tc OR theta>(180-tc)? No — single cone around +z: F=1 for 0<=theta<=tc
+  const fn=t=>{let tt=t>180?360-t:t;return tt<=tc?1:0;};
+  const pc=rc('conePolar'),pctx=pc.getContext('2d');
+  // smooth a touch for visual
+  polarPlot(pctx,pc.width,pc.height,t=>{let tt=t>180?360-t:t;return tt<=tc?1:(tt<=tc+2?(tc+2-tt)/2:0);},'#5dcaa5',{fill:'rgba(29,158,117,0.16)'});
+  const cc=rc('coneCart'),cctx=cc.getContext('2d');
+  const W=cc.width,H=cc.height,ml=42,mr=16,mt=16,mb=30,pw=W-ml-mr,ph=H-mt-mb;
+  cctx.fillStyle='#0a0e14';cctx.fillRect(0,0,W,H);
+  cctx.strokeStyle='rgba(48,54,61,0.5)';cctx.lineWidth=0.5;cctx.fillStyle='#484f58';cctx.font='9px monospace';
+  for(let i=0;i<=4;i++){const y=mt+ph*i/4;cctx.beginPath();cctx.moveTo(ml,y);cctx.lineTo(ml+pw,y);cctx.stroke();cctx.fillText((1-i/4).toFixed(2),6,y+3);}
+  for(let a=0;a<=180;a+=30){const x=ml+pw*a/180;cctx.beginPath();cctx.moveTo(x,mt);cctx.lineTo(x,mt+ph);cctx.stroke();cctx.fillText(a+'°',x-8,H-8);}
+  // step function
+  cctx.beginPath();cctx.strokeStyle='#85b7eb';cctx.lineWidth=2.2;
+  cctx.moveTo(ml,mt);cctx.lineTo(ml+pw*tc/180,mt);cctx.lineTo(ml+pw*tc/180,mt+ph);cctx.stroke();
+  // cone edge marker
+  cctx.strokeStyle='rgba(226,75,74,0.7)';cctx.lineWidth=1;cctx.setLineDash([4,3]);
+  cctx.beginPath();cctx.moveTo(ml+pw*tc/180,mt);cctx.lineTo(ml+pw*tc/180,mt+ph);cctx.stroke();cctx.setLineDash([]);
+  cctx.fillStyle='#f0997b';cctx.font='10px sans-serif';cctx.fillText('θc='+tc+'°',ml+pw*tc/180+4,mt+ph-8);
+  const cosV=Math.cos(tc*D2R), denom=1-cosV, d0=2/denom, d0db=10*Math.log10(d0);
+  document.getElementById('cmAng').textContent=tc+'°';
+  document.getElementById('cmCos').textContent=cosV.toFixed(4);
+  document.getElementById('cmD0').textContent=d0.toFixed(2);
+  document.getElementById('cmD0dB').textContent=d0db.toFixed(2);
+  document.getElementById('coneMath').innerHTML=
+    '<span class="step">Step 1</span> cos('+tc+'°) = '+cosV.toFixed(4)+'<br>'+
+    '<span class="step">Step 2</span> 1 − cosθc = '+denom.toFixed(4)+'<br>'+
+    '<span class="step">Step 3</span> D₀ = 2 / '+denom.toFixed(4)+' = <span class="res">'+d0.toFixed(3)+'</span><br>'+
+    '<span class="step">Step 4</span> D₀(dBi) = 10·log('+d0.toFixed(2)+') = <span class="res">'+d0db.toFixed(2)+' dBi</span>';
+}
+
+/* ════════════ EX11 — ARRAY FACTOR ════════════ */
+function afFn(N,dLam,aDeg){const a=aDeg*D2R, kd=TAU*dLam;return t=>{const psi=kd*Math.cos(t*D2R)+a;const den=Math.sin(psi/2);if(Math.abs(den)<1e-6)return 1;return Math.abs(Math.sin(N*psi/2)/(N*den));};}
+function drawArray(){
+  const N=+document.getElementById('afN').value, dLam=document.getElementById('afD').value/100, aDeg=+document.getElementById('afA').value;
+  document.getElementById('afNL').textContent=N;
+  document.getElementById('afDL').textContent=dLam.toFixed(2)+'λ';
+  document.getElementById('afAL').textContent=aDeg+'°';
+  const fn=afFn(N,dLam,aDeg);
+  const pc=rc('afPolar'),pctx=pc.getContext('2d');polarPlot(pctx,pc.width,pc.height,fn,'#5dcaa5',{fill:'rgba(29,158,117,0.10)'});
+  const cc=rc('afCart'),cctx=cc.getContext('2d');cartPlot(cctx,cc.width,cc.height,fn,'#85b7eb',{dB:true,dBmax:40});
+  // metrics
+  // main lobe: psi=0 -> cos(theta)=-a/(kd)
+  const kd=TAU*dLam, ratio=-(aDeg*D2R)/kd;
+  let mainTh = Math.abs(ratio)<=1 ? Math.acos(ratio)*R2D : 90;
+  const sll = 20*Math.log10((1/N)/Math.sin(3*Math.PI/(2*N)));
+  const Nd=N*dLam;
+  const hpbw=0.886/Nd*R2D;
+  const d0=2*Nd;
+  document.getElementById('afMain').textContent=mainTh.toFixed(0)+'°';
+  document.getElementById('afSLL').textContent=sll.toFixed(1)+' dB';
+  document.getElementById('afHPBW').textContent=Nd>3?hpbw.toFixed(1)+'°':'—';
+  document.getElementById('afD0').textContent=d0.toFixed(1);
+}
+
+/* ════════════ EX12 — LINK BUDGET ════════════ */
+function drawLink(){
+  const PT=+document.getElementById('lbPT').value, GT=+document.getElementById('lbGT').value, GR=+document.getElementById('lbGR').value;
+  const fGHz=+document.getElementById('lbF').value, r=+document.getElementById('lbR').value;
+  document.getElementById('lbPTL').textContent=PT;document.getElementById('lbGTL').textContent=GT;document.getElementById('lbGRL').textContent=GR;
+  document.getElementById('lbFL').textContent=fGHz+' GHz';document.getElementById('lbRL').textContent=r+' m';
+  const lam=3e8/(fGHz*1e9);
+  const af=20*Math.log10(4*Math.PI*r/lam);
+  const PR=PT+GT+GR-af;
+  const PRmW=Math.pow(10,PR/10);
+  // max range for -80dBm: af_max = PT+GT+GR+80; r=lam*10^(af/20)/(4pi)
+  const afMax=PT+GT+GR+80;
+  const rMax=lam*Math.pow(10,afMax/20)/(4*Math.PI);
+  document.getElementById('lbAf').textContent=af.toFixed(1)+' dB';
+  document.getElementById('lbPR').textContent=PR.toFixed(1)+' dBm';
+  let mwStr;
+  if(PRmW>=1)mwStr=PRmW.toFixed(2)+' mW';
+  else if(PRmW>=1e-3)mwStr=(PRmW*1e3).toFixed(2)+' µW';
+  else mwStr=(PRmW*1e6).toFixed(2)+' nW';
+  document.getElementById('lbPRmW').textContent=mwStr;
+  document.getElementById('lbMaxR').textContent=rMax>1000?(rMax/1000).toFixed(1)+' km':rMax.toFixed(0)+' m';
+  // bar chart of budget
+  const cc=rc('lbCanvas'),ctx=cc.getContext('2d'),W=cc.width,H=cc.height;
+  ctx.fillStyle='#0a0e14';ctx.fillRect(0,0,W,H);
+  const items=[['P_T',PT,'#5dcaa5'],['+G_T',GT,'#85b7eb'],['+G_R',GR,'#b39df5'],['−α_f',-af,'#f0997b'],['=P_R',PR,'#EF9F27']];
+  const maxV=Math.max(PT+GT+GR,Math.abs(af))+10;
+  const bw=W/items.length*0.55, gap=W/items.length;
+  const zeroY=H*0.5;
+  ctx.strokeStyle='#444c56';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(0,zeroY);ctx.lineTo(W,zeroY);ctx.stroke();
+  items.forEach((it,i)=>{
+    const cx=gap*i+gap/2;
+    const h=it[1]/maxV*(H*0.4);
+    ctx.fillStyle=it[2];
+    ctx.fillRect(cx-bw/2,zeroY-Math.max(h,0),bw,Math.abs(h));
+    ctx.fillStyle='#c9d1d9';ctx.font='11px monospace';ctx.textAlign='center';
+    ctx.fillText(it[0],cx,h>=0?zeroY-h-6:zeroY-h+16);
+    ctx.fillText(it[1].toFixed(0),cx,h>=0?zeroY-h-20:zeroY-h+30);
+  });
+  ctx.textAlign='left';
+  document.getElementById('lbMath').innerHTML=
+    '<span class="step">λ</span> = c/f = '+(lam*1000).toFixed(1)+' mm<br>'+
+    '<span class="step">α_f</span> = 20log(4π·'+r+'/λ) = '+af.toFixed(1)+' dB<br>'+
+    '<span class="step">P_R</span> = '+PT+'+'+GT+'+'+GR+'−'+af.toFixed(1)+' = <span class="res">'+PR.toFixed(1)+' dBm</span>';
+}
+
+/* ════════════ EX14 — MEASUREMENT ════════════ */
+function drawMeas(){
+  const Dmm=+document.getElementById('amD').value, fGHz=+document.getElementById('amF').value, eap=document.getElementById('amE').value/100;
+  document.getElementById('amDL').textContent=Dmm+' mm';document.getElementById('amFL').textContent=fGHz+' GHz';document.getElementById('amEL').textContent=eap.toFixed(2);
+  const lam=3e8/(fGHz*1e9), D=Dmm/1000;
+  const Aphys=Math.PI*D*D/4;
+  const Glin=eap*Math.pow(Math.PI*D/lam,2);
+  const Gdb=10*Math.log10(Glin);
+  const ae=lam*lam*Glin/(4*Math.PI);
+  const ff=2*D*D/lam;
+  document.getElementById('amLam').textContent=(lam*1000).toFixed(1)+' mm';
+  document.getElementById('amG').textContent=Gdb.toFixed(1)+' dBi';
+  document.getElementById('amAe').textContent=(ae*1e4).toFixed(0)+' cm²';
+  document.getElementById('amFF').textContent=ff.toFixed(2)+' m';
+  // draw dish + far field zone
+  const cc=rc('amCanvas'),ctx=cc.getContext('2d'),W=cc.width,H=cc.height;
+  ctx.fillStyle='#0a0e14';ctx.fillRect(0,0,W,H);
+  const cy=H/2;
+  // tx on left
+  ctx.fillStyle='#5dcaa5';ctx.beginPath();ctx.moveTo(40,cy-12);ctx.lineTo(64,cy-22);ctx.lineTo(64,cy+22);ctx.lineTo(40,cy+12);ctx.closePath();ctx.fill();
+  ctx.fillStyle='#8b949e';ctx.font='10px sans-serif';ctx.fillText('Tx (G_T)',34,cy+38);
+  // distance line
+  ctx.strokeStyle='#444c56';ctx.lineWidth=1;ctx.setLineDash([5,4]);ctx.beginPath();ctx.moveTo(64,cy);ctx.lineTo(W-90,cy);ctx.stroke();ctx.setLineDash([]);
+  // far field threshold marker
+  const ffFrac=clamp(ff/(ff*1.6),0,0.85); // visual
+  const ffx=64+(W-160-64)*0.5;
+  ctx.strokeStyle='rgba(239,159,39,0.6)';ctx.beginPath();ctx.moveTo(ffx,cy-50);ctx.lineTo(ffx,cy+50);ctx.stroke();
+  ctx.fillStyle='#EF9F27';ctx.fillText('far field starts r>'+ff.toFixed(2)+'m',ffx-30,cy-58);
+  // rx dish on right, size scaled
+  const dishR=clamp(14+Dmm/30,16,60);
+  ctx.strokeStyle='#85b7eb';ctx.lineWidth=3;ctx.beginPath();ctx.arc(W-70,cy,dishR,Math.PI*0.5,Math.PI*1.5);ctx.stroke();
+  ctx.fillStyle='#85b7eb';ctx.fillText('Rx dish D='+Dmm+'mm',W-150,cy+dishR+22);
+  document.getElementById('amMath').innerHTML=
+    '<span class="step">λ</span> = '+(lam*1000).toFixed(1)+' mm  ·  D = '+(D).toFixed(3)+' m<br>'+
+    '<span class="step">G</span> = ε_ap·(πD/λ)² = '+eap.toFixed(2)+'·'+(Math.pow(Math.PI*D/lam,2)).toFixed(0)+' = '+Glin.toFixed(0)+' = <span class="res">'+Gdb.toFixed(1)+' dBi</span><br>'+
+    '<span class="step">a_e</span> = λ²G/(4π) = <span class="res">'+(ae*1e4).toFixed(0)+' cm²</span>  ·  A_phys = '+(Aphys*1e4).toFixed(0)+' cm²<br>'+
+    '<span class="step">far field</span> r > 2D²/λ = <span class="res">'+ff.toFixed(2)+' m</span>';
+}
+
+/* ════════════ EX15 — APERTURE ════════════ */
+let apDist='uniform';
+const cFac={uniform:1,triangular:0.75,cosine:0.81,cos2:0.667};
+const hpbwC={uniform:50.8,triangular:73.4,cosine:68.1,cos2:83.1};
+const fnbwC={uniform:114.6,triangular:229.2,cosine:171.9,cos2:229.2};
+const sllC={uniform:-13.2,triangular:-26.4,cosine:-23.2,cos2:-31.5};
+function setDist(d,btn){apDist=d;document.querySelectorAll('#apDist .pick-btn').forEach(b=>b.classList.remove('sel'));btn.classList.add('sel');drawAper();}
+function drawAper(){
+  const lx=document.getElementById('apLx').value/10, ly=document.getElementById('apLy').value/10;
+  document.getElementById('apLxL').textContent=lx.toFixed(1)+'λ';
+  document.getElementById('apLyL').textContent=ly.toFixed(1)+'λ';
+  const c=cFac[apDist];
+  const Dx=c*2*lx, Dy=c*2*ly, D0=Math.PI*Dx*Dy, D0db=10*Math.log10(D0);
+  const hx=hpbwC[apDist]/lx, hy=hpbwC[apDist]/ly;
+  // sinc cartesian (x-plane): array of uniform line source: |sin(u)/u|, u=pi*lx*sin(theta-90)/... approximate using broadside
+  const cc=rc('apCart'),cctx=cc.getContext('2d');
+  cartPlot(cctx,cc.width,cc.height,a=>{const th=(a-90)*D2R;const u=Math.PI*lx*Math.sin(th);if(Math.abs(u)<1e-4)return 1;return Math.abs(Math.sin(u)/u);},'#85b7eb',{dB:true,dBmax:40});
+  // footprint ellipse
+  const fc=rc('apFoot'),fctx=fc.getContext('2d'),W=fc.width,H=fc.height;
+  fctx.fillStyle='#0a0e14';fctx.fillRect(0,0,W,H);
+  const cx=W/2,cyy=H/2;
+  fctx.strokeStyle='rgba(48,54,61,0.5)';fctx.lineWidth=0.5;
+  for(let i=1;i<=3;i++){fctx.beginPath();fctx.ellipse(cx,cyy,40*i,40*i,0,0,TAU);fctx.stroke();}
+  fctx.strokeStyle='#5dcaa5';fctx.lineWidth=2;fctx.fillStyle='rgba(29,158,117,0.15)';
+  const rx=clamp(hx*4,10,W/2-20), ry=clamp(hy*4,10,H/2-20);
+  fctx.beginPath();fctx.ellipse(cx,cyy,rx,ry,0,0,TAU);fctx.fill();fctx.stroke();
+  fctx.fillStyle='#8b949e';fctx.font='10px monospace';fctx.textAlign='center';
+  fctx.fillText('HPBWx='+hx.toFixed(1)+'°',cx,cyy-ry-8);
+  fctx.fillText('HPBWy='+hy.toFixed(1)+'°',cx+rx+2,cyy);
+  fctx.textAlign='left';
+  document.getElementById('apD0').textContent=D0db.toFixed(1);
+  document.getElementById('apHx').textContent=hx.toFixed(1)+'°';
+  document.getElementById('apHy').textContent=hy.toFixed(1)+'°';
+  document.getElementById('apSLL').textContent=sllC[apDist]+' dB';
+  document.getElementById('apMath').innerHTML=
+    '<span class="step">c factor</span> = '+c+' ('+apDist+')<br>'+
+    '<span class="step">Dx</span> = '+c+'·2·'+lx.toFixed(1)+' = '+Dx.toFixed(2)+'  ·  Dy = '+Dy.toFixed(2)+'<br>'+
+    '<span class="step">D₀</span> = π·Dx·Dy = <span class="res">'+D0.toFixed(1)+' = '+D0db.toFixed(1)+' dBi</span><br>'+
+    '<span class="step">HPBW</span> = '+hpbwC[apDist]+'·λ/l → x:<span class="res">'+hx.toFixed(1)+'°</span> y:<span class="res">'+hy.toFixed(1)+'°</span>';
+}
+
+/* ════════════ ANIMATION LOOP + INIT ════════════ */
+function loop(){
+  if(ddAnim){ddT+=0.02;}
+  ddRaf=requestAnimationFrame(loop);
+}
+function initAll(){
+  drawDip();drawDouble();drawCone();drawArray();drawLink();drawMeas();drawAper();
+}
+window.addEventListener('resize',()=>{setTimeout(initAll,80);});
+setTimeout(initAll,150);
+
+/* nav active */
+const secs=['ex8','ex9','ex10','ex11','ex12','ex14','ex15','formulas','symbols'];
+window.addEventListener('scroll',()=>{
+  let cur=secs[0];
+  secs.forEach(id=>{const el=document.getElementById(id);if(el&&el.getBoundingClientRect().top<120)cur=id;});
+  document.querySelectorAll('.nav a').forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+cur));
+});
+</script>
+</body>
+</html>

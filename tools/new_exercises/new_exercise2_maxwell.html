@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Field Theory &mdash; New Exercise 2: Maxwell’s Equations</title>
+@@CSS@@
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <p class="kicker">Field Theory &middot; New exercise sheet #2 &middot; Winter 2026/27</p>
+    <h1>Maxwell’s <em>equations</em></h1>
+    <p class="lede">Six statements checked against the four Maxwell equations, divergence and curl read from field pictures, why div curl and the electrostatic curl vanish, charge conservation, Gauß’s law for a charged hollow sphere and Ampère’s law for conductors and insulators — all with Lecture 1 (and slide 2.29).</p>
+  </header>
+  <nav class="tabs">
+    <button data-tab="sheet" class="active">Sheet</button>
+    <button data-tab="q1">2.1 &middot; true / false</button>
+    <button data-tab="q2">2.2 &middot; div from pictures</button>
+    <button data-tab="q3">2.3 &middot; div curl = 0</button>
+    <button data-tab="q4">2.4 &middot; electrostatic curl</button>
+    <button data-tab="q5">2.5 &middot; swirl picture</button>
+    <button data-tab="q6">2.6 &middot; div &amp; curl</button>
+    <button data-tab="q7">2.7 &middot; charge conservation</button>
+    <button data-tab="q8">2.8 &middot; hollow sphere</button>
+    <button data-tab="q9">2.9 &middot; Ampère</button>
+    <button data-tab="exp">Field explorer</button>
+    <button data-tab="tw">Twists</button>
+    <button data-tab="sum">&check; Summary</button>
+  </nav>
+
+  <section class="panel show" id="tab-sheet"><div class="card">
+    <h2>The exercise sheet</h2>
+    <p class="muted">Exercise #2: Maxwell’s equations (2 pages).</p>
+    @@SHEET:2@@
+    <div class="note">Reference — the four equations of slide 1.55 (integral forms: slides 1.21, 1.24, 1.39, 1.47, 1.50):<br>
+      Gauß (electric) div <span class="nvec">D</span> = ρ &nbsp;·&nbsp; Gauß (magnetic) div <span class="nvec">B</span> = 0 &nbsp;·&nbsp; Faraday curl <span class="nvec">E</span> = −∂<span class="nvec">B</span>/∂t &nbsp;·&nbsp; Ampère curl <span class="nvec">H</span> = <span class="nvec">J</span> + ∂<span class="nvec">D</span>/∂t</div>
+  </div></section>
+
+  <section class="panel" id="tab-q1"><div class="card">
+    <div class="qbox"><h3>2.1 &mdash; Are the statements correct or wrong? Which Maxwell equation confirms or falsifies them?</h3></div>
+    <div class="tw"><table class="t tf"><tr><th>verdict</th><th>statement</th><th>Maxwell equation and reasoning</th></tr>
+      <tr><td><span class="ans no">✗ wrong</span></td><td>A static magnetic field can generate a static electric field.</td><td><b>Faraday</b> curl E = −∂B/∂t (slide 1.47). Static B ⇒ ∂B/∂t = 0 ⇒ nothing is induced. For static fields slide 1.57 gives curl E = 0: E and B are decoupled.</td></tr>
+      <tr><td><span class="ans ok">✓ correct</span></td><td>A static electric field can exist without the presence of a magnetic field.</td><td><b>Gauß (electric)</b> div D = ρ (slide 1.24): charges alone create E. In the static case (slide 1.57) no equation links E to H — a capacitor (slide 1.36) has E and no H.</td></tr>
+      <tr><td><span class="ans ok">✓ correct</span></td><td>A steady state current will generate a magnetic field.</td><td><b>Ampère</b> curl H = J (static, slide 1.57); integral form I = ∮H·ds (slide 1.53): a conductor with current I is surrounded by H.</td></tr>
+      <tr><td><span class="ans no">✗ wrong</span></td><td>Inside a region with no electric charge, the electric field is zero.</td><td><b>Gauß (electric)</b>: ρ = 0 only gives div D = 0 — no net flux out of the region, field lines pass <i>through</i> it. Example: between capacitor plates there is no charge but E ≠ 0 (slide 1.36); a plane wave in free space has div E = 0 and E ≠ 0 (slide 2.2).</td></tr>
+      <tr><td><span class="ans no">✗ wrong</span></td><td>A volume with zero net magnetic flux must have zero magnetic field everywhere inside.</td><td><b>Gauß (magnetic)</b> ∯B·dS = 0 holds for <i>every</i> closed surface (slides 1.39, 1.40) — flux lines are closed, as many enter as leave. B inside can be large (e.g. inside a coil).</td></tr>
+      <tr><td><span class="ans no">✗ wrong</span></td><td>A conducting coil will always have a current induced in it whenever it is placed inside a magnetic field.</td><td><b>Faraday</b> V = −∬∂B/∂t·dS (slide 1.48): only a <i>change</i> of the flux through the coil induces a voltage. A coil at rest in a constant B gets no current.</td></tr>
+    </table></div>
+  </div></section>
+
+  <section class="panel" id="tab-q2"><div class="grid">
+    <div class="card">
+      <div class="qbox"><h3>2.2 &mdash; Consider the following electric fields. Which statements are correct?</h3><p>For each picture: div <span class="nvec">E</span> &gt; 0, div <span class="nvec">E</span> &lt; 0 or div <span class="nvec">E</span> = 0?</p></div>
+      @@FIG:fields22@@<p class="figcap">sheet figure 2.2 — left, middle, right</p>
+      <div class="steps">
+        <div class="step"><h4>Meaning of div (slides 1.24, 1.26, 1.28)</h4><p>div D = ρ: the divergence is the net flux <i>out of</i> a tiny volume. Field lines start at positive charges and end at negative charges (slide 1.26).</p></div>
+        <div class="step"><h4>Left: all arrows point <b>into</b> the point</h4><div class="eqline res">div E &lt; 0 &nbsp; <span class="c">(a sink — a negative charge, ρ &lt; 0)</span></div></div>
+        <div class="step"><h4>Middle: all arrows point <b>away</b> from the point</h4><div class="eqline res">div E &gt; 0 &nbsp; <span class="c">(a source — a positive charge, ρ &gt; 0)</span></div></div>
+        <div class="step"><h4>Right: parallel arrows of equal length</h4><div class="eqline res">div E = 0 &nbsp; <span class="c">(what flows into any small box also flows out — like between capacitor plates, slide 1.36)</span></div></div>
+      </div>
+    </div>
+    <div class="card"><h3>Draw a box and count</h3><p>Put a small closed surface around the point (Gauß, slide 1.35: Q = ∯D·dS):</p>
+      <ul><li>more lines leaving than entering ⇒ positive enclosed charge ⇒ div &gt; 0</li><li>more entering than leaving ⇒ div &lt; 0</li><li>as many entering as leaving ⇒ div = 0</li></ul>
+      <div class="note">Exam trap: “the arrows are long” does not mean div &gt; 0. Only the <i>change</i> of the field across a small box counts.</div></div>
+  </div></section>
+
+  <section class="panel" id="tab-q3"><div class="card">
+    <div class="qbox"><h3>2.3 &mdash; Explain, using an electric field, why the divergence of the curl is always zero.</h3></div>
+    <div class="steps">
+      <div class="step"><h4>Start from Faraday’s law (slide 1.47 / 1.55)</h4><div class="eqline">curl E = −∂B/∂t</div></div>
+      <div class="step"><h4>Take the divergence of both sides</h4><div class="eqline">div(curl E) = −∂/∂t (div B)</div><p>The order of div and ∂/∂t can be swapped (space and time derivatives are independent).</p></div>
+      <div class="step"><h4>Gauß’s law for magnetism (slide 1.39)</h4><div class="eqline">div B = 0 &nbsp; ⇒ &nbsp; div(curl E) = −∂/∂t (0)</div><div class="eqline res">div(curl E) = 0</div></div>
+      <div class="step"><h4>Mathematically (New Exercise 1.2) and in a picture</h4><p>With Nabla (slide 1.55) the terms of ∇•(∇ × E) cancel in pairs. Picture: the curl of a field (here −∂B/∂t) is a field of closed loops — like the magnetic flux lines of slide 1.40. Closed loops never start or end, so they have no source: their divergence is zero.</p></div>
+    </div>
+  </div></section>
+
+  <section class="panel" id="tab-q4"><div class="card">
+    <div class="qbox"><h3>2.4 &mdash; Explain why the curl of an electrostatic field is zero.</h3></div>
+    <div class="steps">
+      <div class="step"><h4>Faraday’s law (slide 1.47)</h4><div class="eqline">curl E(r,t) = −∂B(r,t)/∂t</div></div>
+      <div class="step"><h4>Electrostatic = nothing changes in time</h4><div class="eqline">∂B/∂t = 0 &nbsp; ⇒ &nbsp; curl E = 0 &nbsp; <span class="c">(slide 1.57: Maxwell’s equations for static fields)</span></div></div>
+      <div class="step"><h4>Integral form (slides 1.47, 1.48)</h4><div class="eqline res">∮E•dl = 0 &nbsp; — the voltage around any closed path is zero</div>
+        <p>A test charge carried once around a loop gets back exactly the energy it had: the field has an electric potential φ<sub>E</sub> (slide 1.18), E = −grad φ<sub>E</sub>, and curl grad ≡ 0 (New Exercise 1.2). Its field lines start on + and end on − charges (slide 1.38) — they never close on themselves.</p></div>
+    </div>
+  </div></section>
+
+  <section class="panel" id="tab-q5"><div class="grid">
+    <div class="card">
+      <div class="qbox"><h3>2.5 &mdash; Does the following picture show an electrostatic field? Justify your answer.</h3></div>
+      @@FIG:curl25@@<p class="figcap">sheet figure 2.5</p>
+      <div class="steps">
+        <div class="step"><h4>Read the picture</h4><p>The arrows run around the centre in closed circles; nothing starts or ends at the dot.</p></div>
+        <div class="step"><h4>Integral around one circle</h4><div class="eqline">∮E•dl = |E| · 2πr ≠ 0 &nbsp; (E is everywhere parallel to dl)</div></div>
+        <div class="step"><h4>Compare with the electrostatic condition (New 2.4, slide 1.57)</h4><div class="eqline res">curl E ≠ 0 ⇒ <b>not</b> an electrostatic field</div>
+          <p>Electrostatic field lines begin and end on charges (slides 1.26, 1.38). A circulating E needs a changing magnetic flux through the circle (Faraday, slides 1.47/1.48) — it is an <i>induced</i> field.</p></div>
+      </div>
+    </div>
+    <div class="card"><h3>Explorer</h3><p class="muted">The same swirl field — click to measure div and curl.</p><svg id="q5svg"></svg><div class="out" id="q5out"></div></div>
+  </div></section>
+
+  <section class="panel" id="tab-q6"><div class="card">
+    <div class="qbox"><h3>2.6 &mdash; Consider the following electric fields. Which statements are correct?</h3><p>Left (swirl) and right (uniform): div <span class="nvec">E</span> &gt; 0 &nbsp;·&nbsp; curl <span class="nvec">E</span> = 0 &nbsp;·&nbsp; curl <span class="nvec">E</span> ≠ 0</p></div>
+    @@FIG:fields26@@<p class="figcap">sheet figure 2.6</p>
+    <div class="tw"><table class="t tf"><tr><th></th><th>left: swirl</th><th>right: uniform</th></tr>
+      <tr><td class="m">div E &gt; 0</td><td><span class="ans no">✗</span> no source: every arrow that enters a small box leaves it again ⇒ div E = 0</td><td><span class="ans no">✗</span> parallel, equal arrows ⇒ div E = 0</td></tr>
+      <tr><td class="m">curl E = 0</td><td><span class="ans no">✗</span> ∮E·dl ≠ 0 around the centre</td><td><span class="ans ok">✓</span> ∮E·dl = 0 for every loop (up and down parts cancel)</td></tr>
+      <tr><td class="m">curl E ≠ 0</td><td><span class="ans ok">✓</span></td><td><span class="ans no">✗</span></td></tr></table></div>
+    <div class="note">Correct: <b>left — curl E ≠ 0</b>; <b>right — curl E = 0</b>. Neither picture has div E &gt; 0. The right one could be an electrostatic field (e.g. inside a plate capacitor, slide 1.36); the left one cannot (New 2.5).</div>
+  </div></section>
+
+  <section class="panel" id="tab-q7"><div class="card">
+    <div class="qbox"><h3>2.7 &mdash; Prove the conservation of charges ∂ρ/∂t + div J = 0 using Maxwell’s equations.</h3></div>
+    <div class="steps">
+      <div class="step"><h4>Ampère’s law (slide 1.50)</h4><div class="eqline">curl H = J + ∂D/∂t</div></div>
+      <div class="step"><h4>Take the divergence of both sides</h4><div class="eqline">div(curl H) = div J + ∂/∂t (div D)</div></div>
+      <div class="step"><h4>Left side: div curl ≡ 0 (New 1.2 / 2.3)</h4><div class="eqline">0 = div J + ∂/∂t (div D)</div></div>
+      <div class="step"><h4>Gauß’s law (slide 1.24): div D = ρ</h4><div class="eqline res">∂ρ/∂t + div J = 0 &nbsp; ∎</div>
+        <p>Meaning: if current flows out of a volume (div J &gt; 0), the charge inside decreases (∂ρ/∂t &lt; 0). Without the displacement current ∂D/∂t (slide 1.54) this would not work — that is why Maxwell added it.</p></div>
+    </div>
+  </div></section>
+
+  <section class="panel" id="tab-q8"><div class="grid">
+    <div class="card">
+      <div class="qbox"><h3>2.8 &mdash; Charged hollow sphere</h3><p>A hollow sphere with radius R carries the total charge Q. Calculate the electric field inside and outside of the sphere using Gauß’s law, if the hollow sphere is surrounded by a LHI material.</p></div>
+      @@FIG:sphere28@@<p class="figcap">sheet figure 2.8</p>
+    </div>
+    <div class="card">
+      <div class="steps">
+        <div class="step"><h4>Gauß’s law (slides 1.24, 1.35)</h4><div class="eqline">∯<sub>S</sub> D•dS = Q<sub>enclosed</sub></div><p>Choose a spherical surface of radius r around the centre. By symmetry D points radially (<span class="nvec">e</span><sub>r</sub>) and has the same size everywhere on it ⇒ ∯D•dS = D·4πr² (sphere surface, slide 6.17).</p></div>
+        <div class="step"><h4>Inside, r &lt; R</h4><div class="eqline">Q<sub>enclosed</sub> = 0 (all charge sits on the shell) ⇒ D·4πr² = 0</div><div class="eqline res">E = 0, D = 0 for r &lt; R</div></div>
+        <div class="step"><h4>Outside, r &gt; R</h4><div class="eqline">D·4πr² = Q ⇒ D = Q/(4πr²) <span class="nvec">e</span><sub>r</sub> &nbsp; <span class="c">(slide 1.36: single charge)</span></div>
+          <div class="eqline">LHI material: D = εE = ε<sub>0</sub>ε<sub>r</sub>E &nbsp; <span class="c">(slides 1.31, 1.32)</span></div>
+          <div class="eqline res">E = Q/(4π ε<sub>0</sub> ε<sub>r</sub> r²) <span class="nvec">e</span><sub>r</sub> for r &gt; R</div></div>
+        <div class="step"><h4>Check</h4><p>Outside, the shell acts like a point charge Q at the centre (Coulomb, slide 1.25). D does not depend on the material, E is reduced by ε<sub>r</sub> (slide 1.34: “electric field does decrease with increase of the permittivity, D remains constant”). E jumps from 0 to Q/(4πε<sub>0</sub>ε<sub>r</sub>R²) at r = R because of the surface charge.</p></div>
+      </div>
+    </div>
+  </div></section>
+
+  <section class="panel" id="tab-q9"><div class="card">
+    <div class="qbox"><h3>2.9 &mdash; How can the general form of Ampère’s law be simplified i) in case of a good conductor and ii) in case of a non-conductive material?</h3></div>
+    <div class="steps">
+      <div class="step"><h4>General form (slides 1.50, 1.52, 1.54, 2.23)</h4><div class="eqline">curl H = J + ∂D/∂t = σE + ε ∂E/∂t &nbsp; → phasor: curl H = σE + jωεE</div><p>Conduction current σE (free charges, slide 1.52) plus displacement current ∂D/∂t (bound charges, slide 1.54).</p></div>
+      <div class="step"><h4>i) Good conductor: σ ≫ ωε (slide 2.29)</h4><div class="eqline res">curl H ≈ J = σE</div><p>The displacement current is negligible compared with the conduction current.</p></div>
+      <div class="step"><h4>ii) Non-conductive material (dielectric): σ = 0 (slide 2.29 “lossless dielectric”)</h4><div class="eqline res">curl H = ∂D/∂t = ε ∂E/∂t &nbsp; (phasor: jωεE)</div><p>No free charges can move, only the displacement current is left — exactly the free-space Ampère law of slides 1.58 / 2.2 with ε<sub>0</sub> → ε.</p></div>
+    </div>
+  </div></section>
+
+  <section class="panel" id="tab-exp"><div class="grid">
+    <div class="card"><h2>Field explorer — the pictures of 2.2, 2.5, 2.6</h2>
+      <div class="ctlrow"><label>field <select id="e2sel"><option value="sink">2.2 left: sink (−r)</option><option value="src">2.2 middle: source (+r)</option><option value="uni">2.2 / 2.6 right: uniform</option><option value="swirl" selected>2.5 / 2.6 left: swirl</option><option value="mix">source + swirl</option></select></label></div>
+      <p class="muted">Click on the plot to measure div E and (curl E)<sub>z</sub> at that point (numerical derivatives, slide 1.55).</p>
+      <div class="out" id="e2out"></div>
+      <div class="note">Read it like this: div ≠ 0 ⇒ charges (Gauß, slide 1.24) · curl ≠ 0 ⇒ a changing B (Faraday, slide 1.47) — impossible for an electrostatic field.</div></div>
+    <div class="card"><svg id="e2svg"></svg></div>
+  </div></section>
+
+  <section class="panel" id="tab-tw"><div class="card"><h2>Professor twists</h2><div class="twists">
+    <div class="twist"><div class="num">TWIST 1</div><h4>Solid charged sphere</h4><p>The charge Q is now spread evenly through the whole sphere (ρ = const). Find E inside.</p>
+      <button class="solbtn">Show solution ▾</button><div class="solbox"><div class="solline">Q<sub>enc</sub>(r) = Q·r³/R³ (volume ratio, slide 1.35)</div><div class="solline">D·4πr² = Q r³/R³ ⇒ D = Q r/(4πR³)</div><div class="solline">E = Q r/(4π ε R³) — grows linearly, equals the outside value at r = R.</div></div><div class="from">slides 1.24, 1.31, 1.35</div></div>
+    <div class="twist"><div class="num">TWIST 2</div><h4>Numbers for 2.8</h4><p>Q = 1 nC, R = 10 cm, surrounding material ε<sub>r</sub> = 4. E just outside the shell?</p>
+      <button class="solbtn">Show solution ▾</button><div class="solbox"><div class="solline">E = 10⁻⁹/(4π·8.8541·10⁻¹²·4·0.1²) = 224.7 V/m</div><div class="solline">in vacuum it would be 4× larger: 898.8 V/m; inside: 0.</div></div><div class="from">slides 1.32, 1.36</div></div>
+    <div class="twist"><div class="num">TWIST 3</div><h4>Is (x, −y, 0) electrostatic?</h4><p>Check div and curl.</p>
+      <button class="solbtn">Show solution ▾</button><div class="solbox"><div class="solline">div = 1 − 1 = 0, curl<sub>z</sub> = ∂(−y)/∂x − ∂x/∂y = 0</div><div class="solline">curl E = 0 ⇒ can be electrostatic (in a charge-free region, since div = 0).</div></div><div class="from">slides 1.55, 1.57</div></div>
+    <div class="twist"><div class="num">TWIST 4</div><h4>Copper at 1 MHz — which Ampère?</h4><p>σ = 5.8·10⁷ S/m, ε ≈ ε<sub>0</sub>. Decide with slide 2.29.</p>
+      <button class="solbtn">Show solution ▾</button><div class="solbox"><div class="solline">ωε<sub>0</sub> = 2π·10⁶·8.854·10⁻¹² = 5.6·10⁻⁵ S/m</div><div class="solline">σ/(ωε) ≈ 10¹² ≫ 1 ⇒ good conductor ⇒ curl H ≈ σE.</div></div><div class="from">slide 2.29</div></div>
+    <div class="twist"><div class="num">TWIST 5</div><h4>Moving magnet</h4><p>A magnet is pushed into a coil. Current — yes or no? And when it stops?</p>
+      <button class="solbtn">Show solution ▾</button><div class="solbox"><div class="solline">While moving: the flux through the coil changes ⇒ V = −∬∂B/∂t·dS ≠ 0 ⇒ current.</div><div class="solline">At rest: ∂B/∂t = 0 ⇒ no voltage, no current (statement 6 of 2.1).</div></div><div class="from">slides 1.47, 1.48</div></div>
+  </div></div></section>
+
+  <section class="panel" id="tab-sum"><div class="card"><h2>Summary</h2><div class="tw"><table class="t">
+    <tr><th>task</th><th>result</th></tr>
+    <tr><td>2.1</td><td class="m">wrong · correct · correct · wrong · wrong · wrong (Faraday · Gauß el. · Ampère · Gauß el. · Gauß mag. · Faraday)</td></tr>
+    <tr><td>2.2</td><td class="m">left div E &lt; 0 · middle div E &gt; 0 · right div E = 0</td></tr>
+    <tr><td>2.3</td><td class="m">div curl E = −∂(div B)/∂t = 0</td></tr>
+    <tr><td>2.4</td><td class="m">static ⇒ ∂B/∂t = 0 ⇒ curl E = 0, ∮E·dl = 0</td></tr>
+    <tr><td>2.5</td><td class="m">no — closed field lines, curl E ≠ 0</td></tr>
+    <tr><td>2.6</td><td class="m">left: curl E ≠ 0 · right: curl E = 0 · div E &gt; 0 for neither</td></tr>
+    <tr><td>2.7</td><td class="m">div of Ampère + Gauß ⇒ ∂ρ/∂t + div J = 0</td></tr>
+    <tr><td>2.8</td><td class="m">r &lt; R: E = 0 · r &gt; R: E = Q/(4πε<sub>0</sub>ε<sub>r</sub>r²) e<sub>r</sub></td></tr>
+    <tr><td>2.9</td><td class="m">good conductor: curl H ≈ σE · insulator: curl H = ε∂E/∂t</td></tr>
+  </table></div></div></section>
+  <footer>New Exercise #2 (WS 2026/27) · solved with the professor’s slides 1.24–1.26, 1.31–1.36, 1.39–1.40, 1.47–1.58 and 2.23/2.29.</footer>
+</div>
+<script>
+@@JS@@
+(function(){
+  const $=(i)=>document.getElementById(i);
+  const FIELDS={sink:(x,y)=>[-x,-y],src:(x,y)=>[x,y],uni:(x,y)=>[0,1],swirl:(x,y)=>{const r=Math.hypot(x,y)||1e-9;return[-y/r,x/r];},mix:(x,y)=>[x-y,y+x]};
+  const show=(out)=>({x,y,div,curl})=>{out.innerHTML=`point (${x.toFixed(2)}, ${y.toFixed(2)})<br>div E = <b>${fmtN(div)}</b> ${Math.abs(div)<1e-6?'(no source)':div>0?'(source, ρ &gt; 0)':'(sink, ρ &lt; 0)'}<br>(curl E)<sub>z</sub> = <b>${fmtN(curl)}</b> ${Math.abs(curl)<1e-6?'⇒ could be electrostatic':'⇒ not electrostatic'}`;};
+  function d2(){fieldPlot($('e2svg'),FIELDS[$('e2sel').value],{onProbe:show($('e2out')),norm:$('e2sel').value!=='mix'&&$('e2sel').value!=='sink'&&$('e2sel').value!=='src'});}
+  $('e2sel').addEventListener('input',d2); d2();
+  fieldPlot($('q5svg'),FIELDS.swirl,{onProbe:show($('q5out')),norm:true,px:0.8,py:0});
+})();
+</script>
+</body>
+</html>

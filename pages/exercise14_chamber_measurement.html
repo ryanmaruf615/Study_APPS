@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Field Theory &mdash; Exercise 14 Interactive</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,800&family=Spline+Sans+Mono:wght@400;500;600&family=Spline+Sans:wght@400;500;600;700&display=swap');
+  :root{--bg:#0d1117;--panel:#161b22;--panel-2:#1c2330;--ink:#e8edf4;--muted:#8b97a7;--line:#2a3240;
+    --e:#5b8cff;--h:#ff5c5c;--acc:#5fd0bd;--gold:#ffb347;--eq:#7aa2f7;--inc:#5b8cff;--ref:#ff8a5c;--tra:#5fd0bd}
+  *{box-sizing:border-box}
+  body{margin:0;background:radial-gradient(1200px 600px at 80% -10%, #1a2433 0%, transparent 60%), var(--bg);color:var(--ink);font-family:'Spline Sans',system-ui,sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1180px;margin:0 auto;padding:34px 22px 80px}
+  header.hero{border-bottom:1px solid var(--line);padding-bottom:24px;margin-bottom:8px}
+  .kicker{font-family:'Spline Sans Mono',monospace;font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--acc);margin:0 0 10px}
+  h1{font-family:'Fraunces',serif;font-weight:800;font-size:clamp(30px,5vw,52px);line-height:1.02;margin:0 0 12px;letter-spacing:-.01em}
+  h1 em{font-style:italic;color:var(--acc)}
+  .lede{color:var(--muted);max-width:800px;font-size:16.5px;margin:0}
+  nav.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:30px 0 22px}
+  nav.tabs button{font-family:'Spline Sans Mono',monospace;font-size:13px;background:var(--panel);color:var(--muted);border:1px solid var(--line);padding:10px 16px;border-radius:10px;cursor:pointer;transition:.18s;letter-spacing:.02em}
+  nav.tabs button:hover{color:var(--ink);border-color:#3a4658}
+  nav.tabs button.active{background:linear-gradient(180deg,#243042,#1a2230);color:var(--ink);border-color:var(--acc);box-shadow:0 0 0 1px var(--acc) inset,0 6px 18px -10px var(--acc)}
+  .panel{display:none;animation:fade .35s ease}.panel.show{display:block}
+  @keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  .grid{display:grid;grid-template-columns:1.05fr .95fr;gap:22px;align-items:start}
+  @media(max-width:880px){.grid{grid-template-columns:1fr}}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px 22px}
+  .stack>.card+.card{margin-top:22px}
+  .card h2{font-family:'Fraunces',serif;font-weight:600;font-size:22px;margin:0 0 4px}
+  .card h3{font-size:15px;margin:18px 0 8px;color:var(--acc);font-family:'Spline Sans Mono',monospace;letter-spacing:.03em;text-transform:uppercase;font-weight:500}
+  .card p,.card li{color:#cdd6e2;font-size:15px}
+  .card p{margin:8px 0}
+  .muted{color:var(--muted)}
+  svg{display:block;width:100%;height:auto;border-radius:12px;background:#0a0e14;border:1px solid var(--line)}
+  .controls{display:flex;flex-direction:column;gap:14px;margin-top:14px}
+  .ctrl label{display:flex;justify-content:space-between;font-size:13.5px;font-family:'Spline Sans Mono',monospace;color:var(--muted);margin-bottom:6px}
+  .ctrl label b{color:var(--ink);font-weight:600}
+  input[type=range]{width:100%;-webkit-appearance:none;height:5px;border-radius:5px;background:var(--line);outline:none}
+  input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;background:var(--acc);cursor:pointer;border:3px solid #0d1117;box-shadow:0 0 0 1px var(--acc)}
+  input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:var(--acc);cursor:pointer;border:3px solid #0d1117}
+  .readout{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+  .stat{background:var(--panel-2);border:1px solid var(--line);border-radius:10px;padding:11px 13px}
+  .stat .k{font-size:11.5px;color:var(--muted);font-family:'Spline Sans Mono',monospace}
+  .stat .v{font-size:18px;font-family:'Spline Sans Mono',monospace;margin-top:3px;font-weight:600}
+  .eqline{font-family:'Spline Sans Mono',monospace;background:#10151d;border:1px solid var(--line);border-left:3px solid var(--eq);border-radius:8px;padding:11px 14px;margin:10px 0;font-size:14.2px;color:#dbe5f0;overflow-x:auto;line-height:1.75}
+  .eqline .c{color:var(--muted)}
+  .eqline.res{border-left-color:var(--acc);background:#0f1b1b}
+  .steps{counter-reset:s}
+  .step{counter-increment:s;position:relative;padding-left:34px;margin:16px 0}
+  .step::before{content:counter(s);position:absolute;left:0;top:1px;width:24px;height:24px;border-radius:50%;background:var(--acc);color:#0d1117;font-weight:700;font-size:13px;display:grid;place-items:center;font-family:'Spline Sans Mono',monospace}
+  .step h4{margin:0 0 4px;font-size:15px}
+  .note{background:#16201a;border:1px solid #2a4030;border-left:3px solid var(--acc);border-radius:8px;padding:11px 14px;font-size:13.8px;color:#bfe3da;margin:14px 0}
+  .warn{background:#221b10;border:1px solid #4a3a1c;border-left:3px solid var(--gold);border-radius:8px;padding:11px 14px;font-size:13.8px;color:#f1dcb3;margin:14px 0}
+  .fix{background:#2a1418;border:1px solid #5a2a33;border-left:3px solid #ff5c7c;border-radius:8px;padding:11px 14px;font-size:13.8px;color:#ffd3db;margin:14px 0}
+  .legend{display:flex;gap:16px;flex-wrap:wrap;margin:12px 0 4px;font-size:13px;font-family:'Spline Sans Mono',monospace}
+  .legend span{display:flex;align-items:center;gap:7px;color:var(--muted)}
+  .dot{width:11px;height:11px;border-radius:3px;display:inline-block}
+  table.t{width:100%;border-collapse:collapse;font-size:14px;margin:10px 0}
+  table.t th,table.t td{border-bottom:1px solid var(--line);padding:8px 9px;text-align:left;vertical-align:top}
+  table.t th{font-family:'Spline Sans Mono',monospace;font-size:11.5px;letter-spacing:.06em;color:var(--muted);font-weight:500}
+  table.t td.m{font-family:'Spline Sans Mono',monospace;color:#dbe5f0}
+  .tw{overflow-x:auto}
+  .twists{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;margin-top:6px}
+  .twist{background:linear-gradient(180deg,var(--panel),#13181f);border:1px solid var(--line);border-radius:14px;padding:18px 19px;transition:.2s;position:relative;overflow:hidden}
+  .twist:hover{border-color:#3a4658;transform:translateY(-2px)}
+  .twist .num{font-family:'Spline Sans Mono',monospace;font-size:12px;color:var(--acc);letter-spacing:.1em}
+  .twist h4{font-family:'Fraunces',serif;font-size:18.5px;margin:6px 0 8px;font-weight:600;line-height:1.2}
+  .twist p{font-size:13.8px;color:#bcc7d4;margin:7px 0}
+  .twist .eq{font-family:'Spline Sans Mono',monospace;font-size:12.6px;color:var(--eq);background:#10151d;border-radius:7px;padding:8px 10px;margin-top:10px;border:1px solid var(--line);white-space:normal;word-break:break-word}
+  .twist .from{font-size:11.5px;color:var(--muted);margin-top:9px;font-family:'Spline Sans Mono',monospace}
+  .solbtn{margin-top:11px;font-family:'Spline Sans Mono',monospace;font-size:12px;background:#13201e;color:var(--acc);border:1px solid #2a4a44;padding:7px 13px;border-radius:8px;cursor:pointer;transition:.15s;width:100%;text-align:left}
+  .solbtn:hover{background:#15282e;border-color:var(--acc)}
+  .solbox{display:none;margin-top:10px;padding:12px 14px;background:#0c1418;border:1px solid #243b36;border-left:3px solid var(--acc);border-radius:8px}
+  .solbox.open{display:block;animation:fade .25s ease}
+  .solline{font-family:'Spline Sans Mono',monospace;font-size:12.8px;color:#cfe4dd;margin:5px 0;line-height:1.45}
+  .difficulty{position:absolute;top:14px;right:14px;display:flex;gap:3px}
+  .difficulty i{width:6px;height:6px;border-radius:50%;background:var(--line)}.difficulty i.f{background:var(--acc)}
+  .vec{display:inline-flex;align-items:center;gap:4px;font-family:'Spline Sans Mono',monospace;vertical-align:middle}
+  .vec .col{display:inline-flex;flex-direction:column;text-align:right;line-height:1.35;border-left:2px solid var(--acc);border-right:2px solid var(--acc);border-radius:6px;padding:2px 8px}
+  footer{margin-top:46px;padding-top:20px;border-top:1px solid var(--line);color:var(--muted);font-size:13px;font-family:'Spline Sans Mono',monospace}
+</style>
+</head>
+<body>
+<!-- SLIDE-CHECK:BEGIN -->
+<details open id="slide-check" style="max-width:1100px;margin:14px auto 6px;padding:12px 16px;border:1px solid #2f5f56;border-left:4px solid #5fd0bd;border-radius:12px;background:#0f1f1d;color:#d8efe9;font:14px/1.55 Inter,Segoe UI,system-ui,sans-serif;position:relative;z-index:2"><summary style="cursor:pointer;font-weight:700;color:#5fd0bd">✓ Slide check — the solution on this page uses only the professor’s slides</summary><ul style="margin:8px 0 0;padding-left:20px"><li style="margin:3px 0"><a href="/page/lecture-6#s6-24" target="_top" style="color:#7fd9c8">6.24</a> far field r &gt; 2D²/λ (D = 250 mm receiver)</li><li style="margin:3px 0"><a href="/page/lecture-7#s7-42" target="_top" style="color:#7fd9c8">7.42</a> α<sub>f</sub>[dB] = 20 log(4πr/λ), <a href="/page/lecture-7#s7-43" target="_top" style="color:#7fd9c8">7.43</a> P<sub>R</sub>(dBm) = P<sub>T</sub> + G<sub>T</sub> + G<sub>R</sub> − α<sub>f</sub></li><li style="margin:3px 0"><a href="/page/lecture-7#s7-40" target="_top" style="color:#7fd9c8">7.40</a> a<sub>e</sub> = λ²G/4π</li><li style="margin:3px 0">ε<sub>ap</sub> = A<sub>e</sub>/A<sub>phys</sub> — defined in the exercise text (part d)</li></ul><div style="margin-top:10px;padding:8px 12px;border-radius:9px;background:#2a1d0c;border:1px solid #5a4318;color:#f3dcae"><b>Not on the slides — background only, do not use as the exam method:</b><ul style="margin:6px 0 0;padding-left:20px"><li style="margin:3px 0">Phase-error criterion Δ = D²/(8r) and the 22.5° (λ/16) limit in the twists — not on the slides; the slides only give the region boundaries (slides 6.22–6.24).</li></ul></div></details>
+<!-- SLIDE-CHECK:END -->
+
+
+
+<div class="wrap">
+  <header class="hero">
+    <p class="kicker">Field Theory &middot; Exercise 14 &middot; Measurement in an anechoic chamber</p>
+    <h1>Measure the gain, <em>then the aperture</em></h1>
+    <p class="lede">P<sub>T</sub> = 10 dBm, G<sub>T</sub> = 16.4 dB, r = 5 m, receiver diameter 250 mm, f = 10 GHz, measured P<sub>R</sub> = &minus;14 dBm. Prove the far-field condition, find the receiver gain, both effective areas and the aperture efficiency.</p>
+  </header>
+  <nav class="tabs">
+    <button data-tab="q" class="active">Question</button>
+    <button data-tab="a">a &middot; Far field</button>
+    <button data-tab="b">b &middot; Receiver gain</button>
+    <button data-tab="c">c &middot; Effective areas</button>
+    <button data-tab="d">d &middot; Aperture efficiency</button>
+    <button data-tab="calc">Measurement calculator</button>
+    <button data-tab="twist">&#8635; Twisted questions</button>
+    <button data-tab="sum">&check; Summary</button>
+  </nav>
+
+  <section class="panel show" id="tab-q">
+    <div class="grid">
+      <div class="card">
+        <h2>The original question (Exercise 14)</h2>
+        <p>Consider a measurement setup in an anechoic chamber. Transmitter power: <b>10 dBm</b>. Transmitter gain: <b>16.4 dB</b>. Distance: <b>r = 5 m</b>. Diameter receiver: <b>250 mm</b>. Frequency: <b>10 GHz</b>.</p>
+        <ol type="a">
+          <li>Give an expression for the far field and prove that the measurement setup fulfils the far-field condition.</li>
+          <li>The measured power at the receiver is <b>&minus;14 dBm</b>. Determine the gain of the receiver antenna.</li>
+          <li>Calculate the effective area of the transmitting and receiving antenna.</li>
+          <li>The relation between the physical aperture A and the effective aperture is called the aperture efficiency &epsilon;<sub>ap</sub>. Calculate &epsilon;<sub>ap</sub> for the receiving antenna.</li>
+        </ol>
+      </div>
+      <div class="card"><h3>The setup</h3><svg id="setSvg" viewBox="0 0 440 220"></svg></div>
+    </div>
+  </section>
+
+  <section class="panel" id="tab-a">
+    <div class="grid">
+      <div class="card">
+        <h2>Part (a) &mdash; far-field condition</h2>
+        <div class="eqline">far field (Fraunhofer region): r &gt; 2D&sup2;/&lambda; &nbsp; (and r &raquo; D, r &raquo; &lambda;), D = largest dimension of the antenna</div>
+        <div class="steps">
+          <div class="step"><h4>Wavelength</h4><div class="eqline">&lambda; = c/f = 3&middot;10<sup>8</sup>/10<sup>10</sup> = 0.03 m</div></div>
+          <div class="step"><h4>Far-field distance of the receiver (D = 0.25 m)</h4><div class="eqline">r<sub>ff</sub> = 2&middot;0.25&sup2;/0.03 = 0.125/0.03 = 4.17 m</div></div>
+          <div class="step"><h4>Compare</h4><div class="eqline res">r = 5 m &gt; 4.17 m &check; &nbsp; r &raquo; &lambda; (167&lambda;) &check; &nbsp; r &raquo; D (20D) &check; &rArr; far-field condition fulfilled</div></div>
+        </div>
+        <div class="note">Meaning of 2D&sup2;/&lambda;: at this distance the spherical wave front deviates from a plane by at most &lambda;/16 over the aperture (phase error &pi;/8 = 22.5&deg;), so the measured gain and pattern are correct.</div>
+      </div>
+      <div class="card"><h3>Phase error across the aperture vs distance</h3><svg id="ffSvg" viewBox="0 0 440 260"></svg></div>
+    </div>
+  </section>
+
+  <section class="panel" id="tab-b">
+    <div class="grid">
+      <div class="card">
+        <h2>Part (b) &mdash; gain of the receiving antenna</h2>
+        <div class="steps">
+          <div class="step"><h4>Friis in dB, solved for G<sub>R</sub></h4><div class="eqline">P<sub>R</sub> = P<sub>T</sub> + G<sub>T</sub> + G<sub>R</sub> &minus; L<sub>fs</sub> &nbsp;&rArr;&nbsp; G<sub>R</sub> = P<sub>R</sub> &minus; P<sub>T</sub> &minus; G<sub>T</sub> + L<sub>fs</sub></div></div>
+          <div class="step"><h4>Free-space loss</h4><div class="eqline">L<sub>fs</sub> = 20log(4&pi;r/&lambda;) = 20log(4&pi;&middot;5/0.03) = 20log(2094.4) = 66.42 dB</div></div>
+          <div class="step"><h4>Insert</h4><div class="eqline res">G<sub>R</sub> = &minus;14 &minus; 10 &minus; 16.4 + 66.42 = <b>26.0 dB</b> &nbsp;&rArr;&nbsp; linear G<sub>R</sub> = 10<sup>2.602</sup> &asymp; <b>400</b></div></div>
+        </div>
+        <div class="note">Linear check: P<sub>R</sub> = P<sub>T</sub>G<sub>T</sub>G<sub>R</sub>(&lambda;/4&pi;r)&sup2; = 10 mW&middot;43.65&middot;400&middot;(0.03/62.83)&sup2; = 0.0398 mW = &minus;14.0 dBm &check;</div>
+      </div>
+      <div class="card"><h3>Link budget waterfall</h3><svg id="wfSvg" viewBox="0 0 440 260"></svg></div>
+    </div>
+  </section>
+
+  <section class="panel" id="tab-c">
+    <div class="grid">
+      <div class="card">
+        <h2>Part (c) &mdash; effective areas</h2>
+        <div class="eqline">A<sub>e</sub> = &lambda;&sup2;G/(4&pi;) &nbsp;&nbsp; &lambda;&sup2;/(4&pi;) = 0.0009/12.566 = 7.162&middot;10<sup>&minus;5</sup> m&sup2;</div>
+        <div class="steps">
+          <div class="step"><h4>Transmitting antenna</h4><div class="eqline">G<sub>T</sub> = 10<sup>1.64</sup> = 43.65 &nbsp;&rArr;&nbsp; A<sub>e,T</sub> = 43.65&middot;7.162&middot;10<sup>&minus;5</sup> = <b>3.13&middot;10<sup>&minus;3</sup> m&sup2;</b> (31.3 cm&sup2;)</div></div>
+          <div class="step"><h4>Receiving antenna</h4><div class="eqline">G<sub>R</sub> = 400 &nbsp;&rArr;&nbsp; A<sub>e,R</sub> = 400&middot;7.162&middot;10<sup>&minus;5</sup> = <b>2.87&middot;10<sup>&minus;2</sup> m&sup2;</b> (286.5 cm&sup2;)</div></div>
+        </div>
+        <div class="note">The effective area is the &ldquo;catching area&rdquo;: P<sub>R</sub> = S&middot;A<sub>e,R</sub>, with the power density S = P<sub>T</sub>G<sub>T</sub>/(4&pi;r&sup2;) = 10<sup>&minus;2</sup>&middot;43.65/(314.2) = 1.39 mW/m&sup2; &rArr; P<sub>R</sub> = 1.39&middot;0.0287 = 0.0398 mW &check;</div>
+      </div>
+      <div class="card"><h3>Physical vs effective area (receiver)</h3><svg id="aeSvg" viewBox="0 0 440 260"></svg></div>
+    </div>
+  </section>
+
+  <section class="panel" id="tab-d">
+    <div class="grid">
+      <div class="card">
+        <h2>Part (d) &mdash; aperture efficiency of the receiver</h2>
+        <div class="steps">
+          <div class="step"><h4>Physical aperture (circular, D = 0.25 m)</h4><div class="eqline">A = &pi;(D/2)&sup2; = &pi;&middot;0.125&sup2; = 0.0491 m&sup2;</div></div>
+          <div class="step"><h4>Aperture efficiency</h4><div class="eqline res">&epsilon;<sub>ap</sub> = A<sub>e,R</sub>/A = 0.0287/0.0491 = <b>0.584 = 58.4 %</b></div></div>
+        </div>
+        <div class="note">Typical for a reflector or horn (50&ndash;70 %): tapered illumination, spill-over and blockage keep it below 100 %. A uniformly illuminated, lossless aperture would reach 100 % (G = 4&pi;A/&lambda;&sup2; = 685 = 28.4 dBi).</div>
+      </div>
+      <div class="card"><div class="readout" id="dOut"></div></div>
+    </div>
+  </section>
+
+  <section class="panel" id="tab-calc">
+    <div class="grid">
+      <div class="card">
+        <h2>Measurement calculator</h2>
+        <div class="controls">
+          <div class="ctrl"><label><span>P<sub>T</sub></span> <b id="ptO">10 dBm</b></label><input type="range" id="ptR" min="-10" max="30" step="0.5" value="10"></div>
+          <div class="ctrl"><label><span>G<sub>T</sub></span> <b id="gtO">16.4 dB</b></label><input type="range" id="gtR" min="0" max="30" step="0.1" value="16.4"></div>
+          <div class="ctrl"><label><span>distance r</span> <b id="rO">5 m</b></label><input type="range" id="rR" min="1" max="20" step="0.1" value="5"></div>
+          <div class="ctrl"><label><span>receiver diameter D</span> <b id="dO">250 mm</b></label><input type="range" id="dR" min="50" max="800" step="5" value="250"></div>
+          <div class="ctrl"><label><span>frequency</span> <b id="fO">10 GHz</b></label><input type="range" id="fR" min="1" max="40" step="0.5" value="10"></div>
+          <div class="ctrl"><label><span>measured P<sub>R</sub></span> <b id="prO">-14 dBm</b></label><input type="range" id="prR" min="-60" max="10" step="0.5" value="-14"></div>
+        </div>
+      </div>
+      <div class="card"><div class="readout" id="calcOut"></div></div>
+    </div>
+  </section>
+
+  <section class="panel" id="tab-twist">
+    <div class="card" style="margin-bottom:18px"><h2>Twisted questions &mdash; how the professor can re-pose Exercise 14</h2><p>Knobs: distance (far-field check), frequency, antenna size, measured power, reversed questions and measurement errors.</p></div>
+    <div class="twists" id="twistGrid"></div>
+  </section>
+
+  <section class="panel" id="tab-sum">
+    <div class="card"><h2>Summary</h2><div class="tw"><table class="t">
+      <tr><th>part</th><th>result</th></tr>
+      <tr><td>a</td><td class="m">r<sub>ff</sub> = 2D&sup2;/&lambda; = 4.17 m &lt; 5 m &check;</td></tr>
+      <tr><td>b</td><td class="m">L<sub>fs</sub> = 66.42 dB, G<sub>R</sub> = 26.0 dB (&asymp; 400)</td></tr>
+      <tr><td>c</td><td class="m">A<sub>e,T</sub> = 31.3 cm&sup2;, A<sub>e,R</sub> = 286.5 cm&sup2;</td></tr>
+      <tr><td>d</td><td class="m">&epsilon;<sub>ap</sub> = 0.0287/0.0491 = 58.4 %</td></tr>
+    </table></div></div>
+  </section>
+  <footer>Exercise 14 as given on the professor&rsquo;s sheet &middot; Friis, A<sub>e</sub> = &lambda;&sup2;G/4&pi;, far-field distance from the Winter 25/26 exam sheet &middot; the general measurement guide is kept as a topic guide.</footer>
+</div>
+<script>
+const tabs=document.querySelectorAll('nav.tabs button'),panels=document.querySelectorAll('.panel');
+tabs.forEach(b=>b.addEventListener('click',()=>{tabs.forEach(x=>x.classList.remove('active'));panels.forEach(p=>p.classList.remove('show'));b.classList.add('active');document.getElementById('tab-'+b.dataset.tab).classList.add('show');}));
+const NS='http://www.w3.org/2000/svg';
+function el(t,a,x){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(x!=null)e.textContent=x;return e;}
+function clr(s){while(s.firstChild)s.removeChild(s.firstChild);}
+function arr(s,x1,y1,x2,y2,c,w,op){if(Math.hypot(x2-x1,y2-y1)<1.5)return;s.appendChild(el('line',{x1,y1,x2,y2,stroke:c,'stroke-width':w||2,opacity:op??1,'stroke-linecap':'round'}));const a=Math.atan2(y2-y1,x2-x1),h=7;s.appendChild(el('polygon',{points:`${x2},${y2} ${x2-h*Math.cos(a-.45)},${y2-h*Math.sin(a-.45)} ${x2-h*Math.cos(a+.45)},${y2-h*Math.sin(a+.45)}`,fill:c,opacity:op??1}));}
+function txt(s,x,y,t,c,sz,anc){s.appendChild(el('text',{x,y,fill:c||'#8b97a7','font-size':sz||12,'font-family':'monospace','text-anchor':anc||'start'},t));}
+
+const C={e:'#5b8cff',h:'#ff5c5c',acc:'#5fd0bd',muted:'#8b97a7',line:'#2a3240',gold:'#ffb347'};
+(function(){const s=document.getElementById('setSvg');for(let i=0;i<22;i++){s.appendChild(el('polygon',{points:`${10+i*20},210 ${20+i*20},190 ${30+i*20},210`,fill:'#2a3240'}));s.appendChild(el('polygon',{points:`${10+i*20},10 ${20+i*20},30 ${30+i*20},10`,fill:'#2a3240'}));}
+  s.appendChild(el('rect',{x:40,y:80,width:60,height:50,rx:6,fill:'#1c2330',stroke:C.e}));txt(s,70,104,'TX',C.e,13,'middle');txt(s,70,122,'16.4 dB',C.muted,10,'middle');
+  s.appendChild(el('path',{d:'M 360 60 Q 330 105 360 150',fill:'none',stroke:C.acc,'stroke-width':4}));txt(s,372,104,'RX',C.acc,13);txt(s,372,122,'D = 250 mm',C.muted,10);
+  arr(s,110,105,330,105,C.gold,1.6);txt(s,220,96,'r = 5 m, f = 10 GHz',C.gold,12,'middle');txt(s,70,150,'P_T = 10 dBm',C.muted,11,'middle');txt(s,372,140,'P_R = -14 dBm',C.muted,11);})();
+(function(){const s=document.getElementById('ffSvg');const X0=50,X1=428,Y0=14,Y1=230,D=0.25,lam=0.03;const ph=r=>(D*D/(8*r))/lam*360; // max path difference D^2/(8r)
+  const xs=r=>X0+(r-1)/(10-1)*(X1-X0),ys=p=>Y1-p/90*(Y1-Y0);
+  for(let p=0;p<=90;p+=22.5){s.appendChild(el('line',{x1:X0,y1:ys(p),x2:X1,y2:ys(p),stroke:C.line,'stroke-width':.6}));txt(s,X0-5,ys(p)+4,p+'°',C.muted,10,'end');}
+  for(let r=1;r<=10;r++)txt(s,xs(r),Y1+16,r+' m',C.muted,10,'middle');
+  let d='';for(let i=0;i<=200;i++){const r=1+9*i/200;d+=(i?'L':'M')+xs(r).toFixed(1)+','+ys(Math.min(90,ph(r))).toFixed(1)+' ';}s.appendChild(el('path',{d,fill:'none',stroke:C.acc,'stroke-width':2.4}));
+  s.appendChild(el('line',{x1:X0,y1:ys(22.5),x2:X1,y2:ys(22.5),stroke:C.h,'stroke-dasharray':'5 4'}));txt(s,X1-4,ys(22.5)-6,'22.5° limit (π/8)',C.h,11,'end');
+  s.appendChild(el('line',{x1:xs(4.17),y1:Y0,x2:xs(4.17),y2:Y1,stroke:C.gold,'stroke-dasharray':'3 3'}));txt(s,xs(4.17)+4,Y0+12,'2D²/λ = 4.17 m',C.gold,11);
+  s.appendChild(el('circle',{cx:xs(5),cy:ys(ph(5)),r:5,fill:'#e8edf4'}));txt(s,xs(5)+8,ys(ph(5))-6,'r = 5 m: '+ph(5).toFixed(1)+'°','#e8edf4',11);})();
+(function(){const s=document.getElementById('wfSvg');const steps=[['P_T',10],['+G_T',16.4],['−L_fs',-66.42],['+G_R',26.02]];let acc=0;const ys=v=>130-v*1.6;
+  s.appendChild(el('line',{x1:20,y1:ys(0),x2:420,y2:ys(0),stroke:C.line}));
+  steps.forEach(([t,v],i)=>{const a=acc,b=acc+v;acc=b;const x=40+i*95;s.appendChild(el('rect',{x,y:Math.min(ys(a),ys(b)),width:60,height:Math.abs(ys(a)-ys(b)),fill:v>=0?'rgba(95,208,189,.6)':'rgba(255,92,92,.6)'}));txt(s,x+30,250,t,'#e8edf4',12,'middle');txt(s,x+30,Math.min(ys(a),ys(b))-4,(v>0?'+':'')+v.toFixed(1),C.muted,10,'middle');});
+  txt(s,420,ys(-14)-6,'P_R = -14 dBm',C.gold,12,'end');s.appendChild(el('line',{x1:20,y1:ys(-14),x2:420,y2:ys(-14),stroke:C.gold,'stroke-dasharray':'4 4'}));})();
+(function(){const s=document.getElementById('aeSvg');const cx=150,cy=130,R=100,Ra=R*Math.sqrt(0.584);
+  s.appendChild(el('circle',{cx,cy,r:R,fill:'rgba(139,151,167,.2)',stroke:C.muted}));s.appendChild(el('circle',{cx,cy,r:Ra,fill:'rgba(95,208,189,.55)',stroke:C.acc}));
+  txt(s,270,100,'physical A = 491 cm²',C.muted,13);txt(s,270,125,'effective A_e = 287 cm²',C.acc,13);txt(s,270,150,'ε_ap = 58.4 %','#e8edf4',14);})();
+document.getElementById('dOut').innerHTML=[['A (physical)','0.0491 m²'],['A_e,R','0.0287 m²'],['ε_ap','58.4 %'],['G if ε_ap = 100 %','685 (28.4 dBi)']].map(([k,v])=>`<div class="stat"><div class="k">${k}</div><div class="v">${v}</div></div>`).join('');
+function calc(){const pt=+ptR.value,gt=+gtR.value,r=+rR.value,D=+dR.value/1000,f=+fR.value*1e9,pr=+prR.value,lam=3e8/f;
+  ptO.textContent=pt+' dBm';gtO.textContent=gt+' dB';rO.textContent=r+' m';dO.textContent=Math.round(D*1000)+' mm';fO.textContent=f/1e9+' GHz';prO.textContent=pr+' dBm';
+  const rff=2*D*D/lam,L=20*Math.log10(4*Math.PI*r/lam),gr=pr-pt-gt+L,G=Math.pow(10,gr/10),ae=lam*lam*G/(4*Math.PI),ap=Math.PI*D*D/4;
+  document.getElementById('calcOut').innerHTML=[['far field 2D²/λ',rff.toFixed(2)+' m '+(r>rff?'✓':'✗ too close')],['L_fs',L.toFixed(2)+' dB'],['G_R',gr.toFixed(2)+' dB'],['A_e,R',(ae*1e4).toFixed(1)+' cm²'],['ε_ap',(ae/ap*100).toFixed(1)+' %'],['A_e,T',(lam*lam*Math.pow(10,gt/10)/(4*Math.PI)*1e4).toFixed(1)+' cm²']].map(([k,v])=>`<div class="stat"><div class="k">${k}</div><div class="v" style="font-size:15px">${v}</div></div>`).join('');}
+const ptR=document.getElementById('ptR'),gtR=document.getElementById('gtR'),rR=document.getElementById('rR'),dR=document.getElementById('dR'),fR=document.getElementById('fR'),prR=document.getElementById('prR');
+const ptO=document.getElementById('ptO'),gtO=document.getElementById('gtO'),rO=document.getElementById('rO'),dO=document.getElementById('dO'),fO=document.getElementById('fO'),prO=document.getElementById('prO');
+[ptR,gtR,rR,dR,fR,prR].forEach(x=>x.addEventListener('input',calc));calc();
+const twists=[
+ {n:'V1',d:1,k:'distance',t:'Chamber only 3 m long',p:'Same antennas, r = 3 m. Far field?',eq:'r<sub>ff</sub> = 4.17 m',sol:['3 m &lt; 4.17 m &rArr; NOT far field','phase error across the dish &gt; 22.5&deg;','gain would be under-estimated']},
+ {n:'V2',d:2,k:'frequency',t:'Same set-up at 20 GHz',p:'r = 5 m, D = 250 mm, f = 20 GHz.',eq:'r<sub>ff</sub> = 2D&sup2;/&lambda; &prop; f',sol:['&lambda; = 1.5 cm &rArr; r<sub>ff</sub> = 8.33 m','5 m &lt; 8.33 m &rArr; far field violated','need r &gt; 8.33 m (or a compact range)']},
+ {n:'V3',d:2,k:'measured power',t:'P<sub>R</sub> = &minus;20 dBm',p:'All else as in Exercise 14.',eq:'G<sub>R</sub> = P<sub>R</sub> &minus; P<sub>T</sub> &minus; G<sub>T</sub> + L<sub>fs</sub>',sol:['G<sub>R</sub> = &minus;20 &minus; 10 &minus; 16.4 + 66.42 = 20.0 dB','A<sub>e,R</sub> = 100&middot;7.16&middot;10<sup>&minus;5</sup> = 71.6 cm&sup2;','&epsilon;<sub>ap</sub> = 14.6 %']},
+ {n:'V4',d:2,k:'reverse',t:'What P<sub>R</sub> for &epsilon;<sub>ap</sub> = 70 %?',p:'Expected received power if the dish had 70 % aperture efficiency.',eq:'G = 4&pi;&epsilon;<sub>ap</sub>A/&lambda;&sup2;',sol:['G = 0.7&middot;685 = 480 = 26.8 dB','P<sub>R</sub> = 10 + 16.4 + 26.8 &minus; 66.42 = &minus;13.2 dBm','0.8 dB more than measured']},
+ {n:'V5',d:2,k:'TX aperture',t:'Size of the transmit horn',p:'If the TX horn has &epsilon;<sub>ap</sub> = 60 %, how large is its physical aperture?',eq:'A = A<sub>e,T</sub>/&epsilon;<sub>ap</sub>',sol:['A = 31.3/0.6 = 52.1 cm&sup2;','e.g. a 7.2 cm &times; 7.2 cm horn mouth','its far field: 2D&sup2;/&lambda; with D = diagonal &asymp; 0.1 m &rArr; 0.69 m &check;']},
+ {n:'V6',d:3,k:'error',t:'Cable loss of 1.5 dB not calibrated',p:'The &minus;14 dBm reading already includes 1.5 dB cable loss. Correct G<sub>R</sub> and &epsilon;<sub>ap</sub>.',eq:'P<sub>R,true</sub> = &minus;14 + 1.5',sol:['G<sub>R</sub> = 26.0 + 1.5 = 27.5 dB (565)','A<sub>e,R</sub> = 404.7 cm&sup2;','&epsilon;<sub>ap</sub> = 82.4 %']},
+];
+const grid=document.getElementById('twistGrid');
+twists.forEach((t,idx)=>{const c=document.createElement('div');c.className='twist';let d='';for(let i=0;i<3;i++)d+='<i class="'+(i<t.d?'f':'')+'"></i>';
+  c.innerHTML='<div class="difficulty">'+d+'</div><div class="num">'+t.n+' &middot; '+t.k+'</div><h4>'+t.t+'</h4><p>'+t.p+'</p><div class="eq">'+t.eq+'</div><button class="solbtn" data-i="'+idx+'">Show solution &#9662;</button><div class="solbox" id="sol'+idx+'">'+t.sol.map(l=>'<div class="solline">'+l+'</div>').join('')+'</div>';grid.appendChild(c);});
+document.querySelectorAll('.solbtn').forEach(b=>b.addEventListener('click',function(){const box=document.getElementById('sol'+this.dataset.i);const o=box.classList.toggle('open');this.innerHTML=o?'Hide solution &#9652;':'Show solution &#9662;';}));
+</script>
+<!-- TWIST-MODAL:BEGIN (generated by tools/inject_twists.py — edit tools/twist_solutions/*.js and re-run) -->
+<style>
+.twm-btn{display:inline-flex;align-items:center;gap:6px;margin-top:10px;padding:6px 12px;border-radius:999px;border:1px solid #2f6f66;
+  background:#0f2421;color:#7fe3d3;font:600 12.5px/1.2 system-ui,-apple-system,"Segoe UI",sans-serif;cursor:pointer;letter-spacing:.01em}
+.twm-btn:hover{background:#143430;border-color:#4fd1c5;color:#c9fff6}
+.twm-ov{position:fixed;inset:0;z-index:2147483000;background:rgba(4,7,11,.74);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);
+  display:none;align-items:center;justify-content:center;padding:2.5vh 2vw}
+.twm-ov.open{display:flex}
+.twm-box{width:min(1020px,96vw);max-height:95vh;display:flex;flex-direction:column;background:#11161e;color:#e3e9f1;border:1px solid #2c3644;
+  border-radius:16px;box-shadow:0 30px 80px rgba(0,0,0,.55);overflow:hidden;font:15px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+.twm-head{display:flex;align-items:flex-start;gap:12px;padding:16px 20px 14px;border-bottom:1px solid #2c3644;background:#141b25}
+.twm-head .twm-meta{flex:1;min-width:0}
+.twm-tag{font:600 11px/1.2 ui-monospace,"Cascadia Code",Consolas,monospace;letter-spacing:.1em;text-transform:uppercase;color:#ffb347}
+.twm-q{margin:6px 0 0;font-size:17px;font-weight:650;line-height:1.35;color:#f3f6fa}
+.twm-x{flex:none;width:36px;height:36px;border-radius:10px;border:1px solid #2c3644;background:#1a2230;color:#c3cdd9;font-size:20px;cursor:pointer;line-height:1}
+.twm-x:hover{background:#243042;color:#fff}
+.twm-body{padding:18px 22px 24px;overflow-y:auto;overscroll-behavior:contain}
+.twm-body h4{margin:18px 0 6px;font-size:14.5px;color:#ffcf8a;display:flex;gap:9px;align-items:baseline}
+.twm-body h4 .twm-n{flex:none;width:22px;height:22px;border-radius:50%;background:#ffb347;color:#11161e;font:700 12px/22px ui-monospace,monospace;text-align:center}
+.twm-body p{margin:6px 0;color:#d2dae4}
+.twm-given{background:#151d29;border:1px solid #2c3a4f;border-radius:10px;padding:10px 14px;margin:0 0 6px;color:#cfd9e6}
+.twm-given b:first-child{color:#8fb4ff}
+.twm-eq{font:14px/1.75 ui-monospace,"Cascadia Code",Consolas,monospace;background:#0c1118;border:1px solid #263142;border-left:3px solid #7aa2f7;
+  border-radius:8px;padding:9px 13px;margin:7px 0;overflow-x:auto;color:#dfe8f3;white-space:normal}
+.twm-res{font:600 15px/1.7 ui-monospace,"Cascadia Code",Consolas,monospace;background:#0e1d1c;border:1px solid #23504a;border-left:4px solid #4fd1c5;
+  border-radius:10px;padding:11px 14px;margin:16px 0 8px;color:#bff5ec}
+.twm-res::before{content:"RESULT";display:block;font:700 10.5px/1 system-ui,sans-serif;letter-spacing:.14em;color:#4fd1c5;margin-bottom:6px}
+.twm-note{background:#16201a;border:1px solid #2a4030;border-left:3px solid #8bd17c;border-radius:8px;padding:10px 13px;margin:12px 0 0;color:#cfe8c9;font-size:14px}
+.twm-note::before{content:"WHY / EXAM TIP";display:block;font:700 10.5px/1 system-ui,sans-serif;letter-spacing:.14em;color:#8bd17c;margin-bottom:6px}
+.twm-warn{background:#231b0f;border:1px solid #4a3a1c;border-left:3px solid #f0b13a;border-radius:8px;padding:10px 13px;margin:10px 0;color:#f1dcb3;font-size:14px}
+.twm-fix{background:#2a1418;border:1px solid #5a2a33;border-left:3px solid #ff5c7c;border-radius:8px;padding:10px 13px;margin:0 0 12px;color:#ffd3db;font-size:14px}
+.twm-fix::before{content:"CORRECTION TO THE SHORT ANSWER";display:block;font:700 10.5px/1 system-ui,sans-serif;letter-spacing:.14em;color:#ff8da1;margin-bottom:6px}
+.twm-fq{background:#101b2e;border:1px solid #2f4a78;border-left:4px solid #7aa2f7;border-radius:10px;padding:12px 15px;margin:0 0 6px;color:#dbe6f7;font-size:15px;line-height:1.65}
+.twm-fq::before{content:"FULL QUESTION (WITH THE TWIST)";display:block;font:700 10.5px/1 system-ui,sans-serif;letter-spacing:.14em;color:#7aa2f7;margin-bottom:8px}
+.twm-fq ol,.twm-fq ul{margin:6px 0 0;padding-left:22px}
+.twm-solhead{display:flex;align-items:center;gap:10px;margin:18px 0 4px;font:700 11px/1 system-ui,sans-serif;letter-spacing:.16em;color:#ffb347}
+.twm-solhead::after{content:"";flex:1;height:1px;background:#2c3644}
+.twm-clone{margin-top:4px}
+.twm-clone *{max-height:none!important}
+.twm-foot{display:flex;align-items:center;gap:10px;padding:10px 16px;border-top:1px solid #2c3644;background:#141b25;font:13px system-ui,sans-serif;color:#8b97a7}
+.twm-foot button{border:1px solid #2c3644;background:#1a2230;color:#d4dce7;border-radius:9px;padding:7px 13px;cursor:pointer;font:600 13px system-ui,sans-serif}
+.twm-foot button:hover:not(:disabled){background:#243042}
+.twm-foot button:disabled{opacity:.35;cursor:default}
+.twm-foot .twm-sp{flex:1}
+@media (max-width:640px){.twm-ov{padding:0}.twm-box{width:100vw;max-height:100vh;height:100vh;border-radius:0}.twm-body{padding:14px 14px 20px}}
+@media print{.twm-ov,.twm-btn{display:none!important}}
+</style>
+<script>
+(function(){
+  var CFG = {"card": "#twistGrid .twist", "title": "h4", "tag": ".num"};
+  var SOL = [
+{ s:['§Far-field distance','=r<sub>ff</sub> = 2D&sup2;/&lambda; = 2&middot;0.25&sup2;/0.03 = 4.17 m','§Compare','=3 m &lt; 4.17 m &rArr; NOT fulfilled','§Phase error across the aperture','=&Delta; = D&sup2;/(8r) = 0.0625/24 = 2.6 mm = 0.087&lambda; &rArr; 31&deg; &gt; 22.5&deg;'], r:'Not far field: the curved wave front makes the measured gain too low and fills in the nulls.', n:'Remedies: a longer range, a compact range (reflector), or near-field scanning.'},
+{ s:['§Wavelength','=&lambda; = 3&middot;10<sup>8</sup>/2&middot;10<sup>10</sup> = 0.015 m','§Far-field distance','=r<sub>ff</sub> = 2&middot;0.0625/0.015 = 8.33 m','§Compare','=5 m &lt; 8.33 m &rArr; NOT fulfilled'], r:'At 20 GHz the chamber is too short (it needs more than 8.33 m).', n:'r<sub>ff</sub> is proportional to f: doubling f doubles the required distance.'},
+{ s:['§Gain','=G<sub>R</sub> = &minus;20 &minus; 10 &minus; 16.4 + 66.42 = 20.0 dB = 100','§Effective area','=A<sub>e,R</sub> = &lambda;&sup2;G/(4&pi;) = 100&middot;7.162&middot;10<sup>&minus;5</sup> = 7.16&middot;10<sup>&minus;3</sup> m&sup2;','§Aperture efficiency','=&epsilon;<sub>ap</sub> = 7.16&middot;10<sup>&minus;3</sup>/0.0491 = 14.6 %'], r:'G<sub>R</sub> = 20 dB, A<sub>e</sub> = 71.6 cm&sup2;, &epsilon;<sub>ap</sub> = 14.6 %.', n:'Such a low efficiency for a dish would point to a defect or a measurement error.'},
+{ s:['§Maximum gain of the aperture','=G<sub>max</sub> = 4&pi;A/&lambda;&sup2; = 12.566&middot;0.0491/0.0009 = 685','§With 70 %','=G = 0.7&middot;685 = 480 &rArr; 26.81 dB','§Received power','=P<sub>R</sub> = 10 + 16.4 + 26.81 &minus; 66.42 = &minus;13.2 dBm'], r:'P<sub>R</sub> &asymp; &minus;13.2 dBm (0.8 dB more than measured).', n:'The measured &minus;14 dBm corresponds to 58.4 %.'},
+{ s:['§Effective area','=A<sub>e,T</sub> = &lambda;&sup2;G<sub>T</sub>/(4&pi;) = 0.0009&middot;43.65/12.566 = 31.3 cm&sup2;','§Physical area','=A = A<sub>e,T</sub>/0.6 = 52.1 cm&sup2; (e.g. a 7.2 cm &times; 7.2 cm horn mouth)','§Its far-field distance','=diagonal &asymp; 10.2 cm &rArr; 2D&sup2;/&lambda; = 2&middot;0.0104/0.03 = 0.69 m, far below 5 m'], r:'A &asymp; 52 cm&sup2;; the larger receiver (4.17 m) sets the far-field requirement.', n:'Always use the larger of the two antennas in 2D&sup2;/&lambda;.'},
+{ s:['§True received power','=P<sub>R,true</sub> = &minus;14 + 1.5 = &minus;12.5 dBm','§Gain','=G<sub>R</sub> = &minus;12.5 &minus; 10 &minus; 16.4 + 66.42 = 27.52 dB = 565','§Effective area and efficiency','=A<sub>e,R</sub> = 565&middot;7.162&middot;10<sup>&minus;5</sup> = 0.0405 m&sup2; &nbsp; &epsilon;<sub>ap</sub> = 0.0405/0.0491 = 82.4 %'], r:'G<sub>R</sub> = 27.5 dB, A<sub>e</sub> = 405 cm&sup2;, &epsilon;<sub>ap</sub> = 82.4 %.', n:'Un-calibrated losses always make the antenna look worse than it is.'}
+];
+  var QST = [
+"The measurement of Exercise 14 (receiver diameter 250 mm, f = 10 GHz) is done in a shorter chamber with <b>r = 3 m</b>. Is the far-field condition fulfilled? What happens to the measured gain?",
+"The setup of Exercise 14 (r = 5 m, receiver diameter 250 mm) is used at <b>f = 20 GHz</b>. Check the far-field condition.",
+"In the setup of Exercise 14 (P<sub>T</sub> = 10 dBm, G<sub>T</sub> = 16.4 dB, r = 5 m, f = 10 GHz, D = 250 mm) the measured power is <b>&minus;20 dBm</b>. Determine the receiver gain, its effective area and its aperture efficiency.",
+"Which received power would you expect in the setup of Exercise 14 if the 250 mm receiver had an aperture efficiency of <b>70 %</b>?",
+"The transmit horn of Exercise 14 (G<sub>T</sub> = 16.4 dB at 10 GHz) has an aperture efficiency of <b>60 %</b>. How large is its physical aperture? Does it limit the far-field distance?",
+"The &minus;14 dBm of Exercise 14 was read without calibrating a <b>1.5 dB cable loss</b> in the receive path. Correct the receiver gain, the effective area and the aperture efficiency."
+];
+  function ready(fn){ if(document.readyState!=='loading') setTimeout(fn,0); else document.addEventListener('DOMContentLoaded',function(){setTimeout(fn,0);}); }
+  function txt(el){ return el ? el.textContent.replace(/\s+/g,' ').trim() : ''; }
+
+  function render(sol){
+    if(!sol) return '';
+    var h='', n=0;
+    if(sol.fix) h+='<div class="twm-fix">'+sol.fix+'</div>';
+    if(sol.g) h+='<div class="twm-given"><b>Given:</b> '+sol.g+'</div>';
+    (sol.s||[]).forEach(function(line){
+      var c=line.charAt(0), rest=line.slice(1);
+      if(c==='§'){ n++; h+='<h4><span class="twm-n">'+n+'</span><span>'+rest+'</span></h4>'; }
+      else if(c==='='){ h+='<div class="twm-eq">'+rest+'</div>'; }
+      else if(c==='!'){ h+='<div class="twm-warn">'+rest+'</div>'; }
+      else { h+='<p>'+line+'</p>'; }
+    });
+    if(sol.r) h+='<div class="twm-res">'+sol.r+'</div>';
+    if(sol.n) h+='<div class="twm-note">'+sol.n+'</div>';
+    return h;
+  }
+
+  ready(function(){
+    var items=[];
+    if(CFG.mode==='pairs'){
+      // heading + answer block pairs inside a section (e.g. "Q1." h3 followed by a .note)
+      var start=document.querySelector(CFG.start);
+      for(var el=start?start.nextElementSibling:null; el && !el.matches(CFG.stop); el=el.nextElementSibling){
+        if(el.matches(CFG.q)){
+          var ans=el.nextElementSibling;
+          while(ans && !ans.matches(CFG.a) && !ans.matches(CFG.q) && !ans.matches(CFG.stop)) ans=ans.nextElementSibling;
+          if(ans && ans.matches(CFG.a)) items.push({card:ans, q:txt(el), clone:ans, tag:CFG.tagText||''});
+        }
+      }
+    } else {
+      document.querySelectorAll(CFG.card).forEach(function(c){
+        items.push({card:c, q:txt(c.querySelector(CFG.title)), tag:CFG.tag?txt(c.querySelector(CFG.tag)):'', clone:CFG.clone?c.querySelector(CFG.clone):null});
+      });
+    }
+    if(!items.length) return;
+
+    var ov=document.createElement('div'); ov.className='twm-ov'; ov.setAttribute('role','dialog'); ov.setAttribute('aria-modal','true');
+    ov.innerHTML='<div class="twm-box"><div class="twm-head"><div class="twm-meta"><div class="twm-tag"></div><div class="twm-q"></div></div>'+
+      '<button class="twm-x" type="button" aria-label="Close">&times;</button></div><div class="twm-body"></div>'+
+      '<div class="twm-foot"><button type="button" data-d="-1">&larr; Previous twist</button><span class="twm-pos"></span><span class="twm-sp"></span>'+
+      '<span>Esc to close</span><button type="button" data-d="1">Next twist &rarr;</button></div></div>';
+    document.body.appendChild(ov);
+    var cur=-1, tagEl=ov.querySelector('.twm-tag'), qEl=ov.querySelector('.twm-q'), body=ov.querySelector('.twm-body'), pos=ov.querySelector('.twm-pos');
+    var prevB=ov.querySelector('[data-d="-1"]'), nextB=ov.querySelector('[data-d="1"]'), lastFocus=null;
+
+    function show(i){
+      cur=i; var it=items[i], sol=SOL[i]||null;
+      tagEl.textContent=(CFG.label||'Twist')+' '+(i+1)+(it.tag?' · '+it.tag:'');
+      qEl.textContent=it.q;
+      var h='';
+      var fq=(QST[i]||'');
+      if(fq) h+='<div class="twm-fq">'+fq+'</div><div class="twm-solhead">SOLUTION</div>';
+      if(sol && sol.fix) h+='<div class="twm-fix">'+sol.fix+'</div>';
+      if(it.clone){
+        var cl=it.clone.cloneNode(true); cl.removeAttribute('id'); cl.style.display='block'; cl.classList.add('open');
+        cl.querySelectorAll('.twm-btn').forEach(function(b){b.remove();});
+        cl.querySelectorAll('[style*="display:none"],[style*="display: none"]').forEach(function(e){e.style.display='';});
+        h+='<div class="twm-clone">'+cl.outerHTML+'</div>';
+        if(sol){ var extra=Object.assign({},sol); delete extra.fix; h+=render(extra); }
+      } else {
+        h+= sol ? render(Object.assign({},sol,{fix:null})) : '<p>No extended solution yet.</p>';
+      }
+      body.innerHTML=h; body.scrollTop=0;
+      pos.textContent=(i+1)+' / '+items.length;
+      prevB.disabled=i===0; nextB.disabled=i===items.length-1;
+    }
+    function open(i){ lastFocus=document.activeElement; show(i); ov.classList.add('open'); document.documentElement.style.overflow='hidden'; ov.querySelector('.twm-x').focus(); }
+    function close(){ ov.classList.remove('open'); document.documentElement.style.overflow=''; if(lastFocus&&lastFocus.focus) lastFocus.focus(); }
+
+    items.forEach(function(it,i){
+      var b=document.createElement('button'); b.type='button'; b.className='twm-btn'; b.innerHTML='Full solution &#10530;';
+      b.addEventListener('click',function(e){ e.stopPropagation(); e.preventDefault(); open(i); });
+      if(CFG.mode==='pairs') it.card.appendChild(b);
+      else (CFG.btnIn ? (it.card.querySelector(CFG.btnIn)||it.card) : it.card).appendChild(b);
+    });
+    ov.addEventListener('click',function(e){ if(e.target===ov) close(); });
+    ov.querySelector('.twm-x').addEventListener('click',close);
+    prevB.addEventListener('click',function(){ if(cur>0) show(cur-1); });
+    nextB.addEventListener('click',function(){ if(cur<items.length-1) show(cur+1); });
+    document.addEventListener('keydown',function(e){
+      if(!ov.classList.contains('open')) return;
+      if(e.key==='Escape'){ e.preventDefault(); e.stopPropagation(); close(); }
+      else if(e.key==='ArrowRight' && cur<items.length-1){ e.stopPropagation(); show(cur+1); }
+      else if(e.key==='ArrowLeft' && cur>0){ e.stopPropagation(); show(cur-1); }
+      else e.stopPropagation();
+    },true);
+  });
+})();
+</script>
+<!-- TWIST-MODAL:END -->
+
+</body>
+</html>

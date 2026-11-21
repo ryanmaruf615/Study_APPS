@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Exercise 8 — Parabolic Reflector Antenna Complete Study Guide</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Syne:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0a0c10;--bg2:#111318;--bg3:#181c24;--bg4:#1e2330;
+  --border:rgba(255,255,255,0.07);--border2:rgba(255,255,255,0.14);
+  --text:#e8eaf0;--text2:#c2c6d6;--text3:#9096ac;--muted:#7a8099;--dim:#3d4460;
+  --blue:#5b8df6;--blue2:#8fb2ff;--green:#3ecfaa;--teal2:#5fe3c0;--orange:#f0854a;
+  --purple:#c97cf4;--yellow:#f5c842;--red:#f0554a;--amber:#f0a83a;
+  --mono:'JetBrains Mono',monospace;--sans:'Syne',sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);font-size:14px;line-height:1.65}
+.container{max-width:1100px;margin:0 auto;padding:0 24px}
+.nav{background:rgba(10,12,16,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--border2);position:sticky;top:0;z-index:300}
+.nav-inner{max-width:1100px;margin:0 auto;padding:0 24px;display:flex;align-items:center;gap:4px;height:52px;overflow-x:auto;scrollbar-width:none}
+.nav-inner::-webkit-scrollbar{display:none}
+.nav-brand{font-family:var(--mono);font-weight:700;font-size:12px;color:var(--teal2);letter-spacing:.04em;padding-right:16px;border-right:1px solid var(--border2);margin-right:8px;flex-shrink:0}
+.nav a{color:var(--muted);text-decoration:none;font-size:11.5px;font-weight:500;padding:6px 10px;border-radius:6px;white-space:nowrap;font-family:var(--mono);transition:all .15s;flex-shrink:0}
+.nav a:hover{color:var(--text);background:var(--bg3)}
+.hero{padding:52px 0 36px;border-bottom:1px solid var(--border)}
+.tag{display:inline-block;font-family:var(--mono);font-size:11px;color:var(--orange);background:rgba(240,133,74,.1);border:1px solid rgba(240,133,74,.3);padding:4px 12px;border-radius:20px;margin-bottom:18px}
+h1{font-size:2.1rem;font-weight:800;letter-spacing:-.02em;margin-bottom:12px}
+.hero p{color:var(--text3);font-size:14.5px;max-width:680px}
+section{padding:40px 0;border-bottom:1px solid var(--border)}
+.sec-head{display:flex;align-items:baseline;gap:12px;margin-bottom:20px;flex-wrap:wrap}
+.bar{width:4px;height:22px;background:linear-gradient(var(--orange),var(--yellow));border-radius:2px;display:inline-block}
+h2{font-size:1.4rem;font-weight:700;letter-spacing:-.01em}
+.sec-sub{color:var(--muted);font-size:12px;font-family:var(--mono)}
+.card{background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:18px 20px;margin-bottom:14px}
+.card .name{font-weight:700;font-size:14.5px;margin-bottom:8px;color:var(--text)}
+.formula{font-family:var(--mono);background:var(--bg4);border-radius:7px;padding:12px 14px;margin:10px 0;font-size:13.5px;color:var(--blue2);overflow-x:auto}
+.desc{color:var(--text3);font-size:13px;line-height:1.6}
+.note{color:var(--amber);font-size:12px;margin-top:8px;font-family:var(--mono)}
+.step{display:flex;gap:14px;margin-bottom:18px}
+.step-num{flex-shrink:0;width:30px;height:30px;border-radius:8px;background:var(--bg4);border:1px solid var(--border2);display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-weight:700;color:var(--orange);font-size:13px}
+.step-content{flex:1}
+.step-content .stitle{font-weight:700;margin-bottom:4px;font-size:13.5px}
+.result-box{background:rgba(62,207,170,.08);border:1px solid rgba(62,207,170,.3);border-radius:10px;padding:14px 18px;margin-top:10px}
+.result-box .rlabel{font-family:var(--mono);font-size:10.5px;color:var(--teal2);text-transform:uppercase;letter-spacing:.05em;margin-bottom:4px}
+.result-box .rval{font-family:var(--mono);font-size:15px;color:var(--text);font-weight:700}
+canvas{width:100%;background:var(--bg2);border:1px solid var(--border2);border-radius:12px;display:block}
+.calc-panel{background:var(--bg2);border:1px solid var(--border2);border-radius:14px;padding:22px;margin-top:16px}
+.calc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.calc-row{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.calc-row label{font-size:11.5px;color:var(--text3);width:110px;flex-shrink:0;font-family:var(--mono)}
+.calc-row input{flex:1;background:var(--bg4);border:1px solid var(--border2);border-radius:6px;padding:7px 10px;color:var(--text);font-family:var(--mono);font-size:12.5px}
+.calc-out-row{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--border);font-family:var(--mono);font-size:13px}
+.calc-out-row span:first-child{color:var(--muted)}
+.calc-out-row span:last-child{color:var(--teal2);font-weight:700}
+.twist-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.twist-card{background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:16px;cursor:pointer;transition:border .15s}
+.twist-card:hover{border-color:var(--orange)}
+.twist-card .tcat{font-family:var(--mono);font-size:10px;color:var(--orange);text-transform:uppercase;margin-bottom:6px}
+.twist-card .tq{font-size:13px;font-weight:600;margin-bottom:8px}
+.twist-card .tans{font-size:12px;color:var(--text3);max-height:0;overflow:hidden;transition:max-height .25s}
+.twist-card.open .tans{max-height:400px;margin-top:8px}
+.twist-card .thint{font-family:var(--mono);font-size:10.5px;color:var(--dim)}
+.rule-box{background:linear-gradient(135deg,rgba(240,133,74,.08),rgba(245,200,66,.05));border:1px solid rgba(240,133,74,.25);border-radius:14px;padding:20px 22px}
+.rule-box li{margin-bottom:9px;padding-left:20px;position:relative;color:var(--text2);font-size:13px}
+.rule-box li::before{content:'▸';position:absolute;left:0;color:var(--orange)}
+.controls-row{display:flex;gap:16px;flex-wrap:wrap;margin-top:14px;align-items:center}
+.controls-row label{font-family:var(--mono);font-size:11.5px;color:var(--text3);display:flex;align-items:center;gap:6px}
+.controls-row input[type=range]{width:130px}
+footer{padding:30px 0;text-align:center;color:var(--dim);font-family:var(--mono);font-size:11px}
+</style>
+</head>
+<body>
+<!-- SLIDE-CHECK:BEGIN -->
+<details open id="slide-check" style="max-width:1100px;margin:14px auto 6px;padding:12px 16px;border:1px solid #2f5f56;border-left:4px solid #5fd0bd;border-radius:12px;background:#0f1f1d;color:#d8efe9;font:14px/1.55 Inter,Segoe UI,system-ui,sans-serif;position:relative;z-index:2"><summary style="cursor:pointer;font-weight:700;color:#5fd0bd">✓ Slide check — the solution on this page uses only the professor’s slides</summary><ul style="margin:8px 0 0;padding-left:20px"><li style="margin:3px 0"><a href="/page/lecture-6#s6-31" target="_top" style="color:#7fd9c8">6.31</a> reading the pattern: main lobe, side lobes, SLL in dB</li><li style="margin:3px 0"><a href="/page/lecture-6#s6-32" target="_top" style="color:#7fd9c8">6.32</a> HPBW = angle between the −3 dB directions</li><li style="margin:3px 0"><a href="/page/lecture-6#s6-36" target="_top" style="color:#7fd9c8">6.36</a> D₀ = 4π / ∫∫|F|² sin θ dθ dφ (cone: F = 1 inside)</li><li style="margin:3px 0"><a href="/page/lecture-6#s6-37" target="_top" style="color:#7fd9c8">6.37</a> D(dB) = 10 log D</li><li style="margin:3px 0"><a href="/page/lecture-6#s6-38" target="_top" style="color:#7fd9c8">6.38</a> G = ε<sub>rad</sub>·D</li><li style="margin:3px 0"><a href="/page/lecture-6#s6-24" target="_top" style="color:#7fd9c8">6.24</a> far field r &gt; 2D²/λ</li></ul><div style="margin-top:10px;padding:8px 12px;border-radius:9px;background:#2a1d0c;border:1px solid #5a4318;color:#f3dcae"><b>Not on the slides — background only, do not use as the exam method:</b><ul style="margin:6px 0 0;padding-left:20px"><li style="margin:3px 0">Interpretation of the cone: the project uses θ ≤ HPBW/2 = 5° (D₀ ≈ 525, 27.2 dBi) because θ is measured from the beam axis. Slide 6.32 names the full HPBW “θ<sub>−3dB</sub>”; read literally as θ ≤ 10° the result would be D₀ ≈ 132 (21.2 dBi) — state your choice in the exam. Slide 8.31 (directivity from measured beamwidths, 38571/(10°·10°) ≈ 386 = 25.9 dB) supports the half-angle reading.</li></ul></div></details>
+<!-- SLIDE-CHECK:END -->
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<nav class="nav">
+  <div class="nav-inner">
+    <span class="nav-brand">EXERCISE 8</span>
+    <a href="#problem">Problem</a><a href="#graph">Graph</a><a href="#parta">Part a</a>
+    <a href="#partb">Part b</a><a href="#partc">Part c</a><a href="#partd">Part d</a>
+    <a href="#conv">Deg&harr;Rad</a><a href="#calc">Calculator</a><a href="#twists">Twists</a>
+  </div>
+</nav>
+
+<div class="hero">
+  <div class="container">
+    <div class="tag">Field Theory &middot; Exercise 8 &middot; Parabolic Reflector Antenna</div>
+    <h1>Exercise 8 — Parabolic Reflector, Complete Guide</h1>
+    <p>A measured radiation pattern (dBm vs. angle) from a parabolic reflector antenna. Four parts: read HPBW &amp; SLL off the graph, compute directivity with the cone approximation, apply radiation efficiency for gain, and find the far-field distance. Every formula below traces back to Part 6/8 slides and the exam equation sheet.</p>
+  </div>
+</div>
+
+<!-- PROBLEM STATEMENT -->
+<section id="problem"><div class="container">
+  <div class="sec-head"><span class="bar"></span><h2>The Problem</h2></div>
+  <div class="card">
+    <div class="name">Given</div>
+    <div class="desc">
+      A parabolic reflector antenna of diameter D = 0.25 m operates at f = 10 GHz. Its measured radiation pattern (power in dBm vs. angle &theta;) shows a peak of &minus;14 dBm at boresight, dropping to a first side lobe level of &minus;28 dBm, with a half-power beamwidth of 10&deg; read directly off the graph.
+    </div>
+    <div class="formula">Peak = &minus;14 dBm &nbsp;|&nbsp; HPBW = 10&deg; &nbsp;|&nbsp; Side lobe peak = &minus;28 dBm &nbsp;|&nbsp; &epsilon;_rad = 62% &nbsp;|&nbsp; D = 0.25 m &nbsp;|&nbsp; f = 10 GHz</div>
+    <div class="name" style="margin-top:14px">Find</div>
+    <div class="desc">
+      (a) HPBW and SLL directly from the graph &nbsp;&middot;&nbsp; (b) Directivity D&#8320; using the cone approximation &nbsp;&middot;&nbsp; (c) Gain G given the radiation efficiency &nbsp;&middot;&nbsp; (d) The far-field distance of this antenna
+    </div>
+  </div>
+</div></section>
+
+<!-- ANIMATED GRAPH -->
+<section id="graph"><div class="container">
+  <div class="sec-head"><span class="bar"></span><h2>The Measured Pattern (Live Reproduction)</h2><span class="sec-sub">dBm vs. angle</span></div>
+  <div class="card">
+    <div class="desc">This reproduces the graph from your professor's slide: peak marked at boresight, the &minus;3 dB line used to read HPBW, and the first side lobe used to read SLL. Drag the sliders — everything below (Part a, b, c, d) recalculates live from these same numbers.</div>
+    <canvas id="patternCanvas" width="900" height="420"></canvas>
+    <div class="controls-row">
+      <label>Peak (dBm) <input type="range" id="g-peak" min="-30" max="0" step="1" value="-14"><span id="g-peak-val">-14</span></label>
+      <label>HPBW (&deg;) <input type="range" id="g-hpbw" min="4" max="30" step="0.5" value="10"><span id="g-hpbw-val">10</span></label>
+      <label>Side lobe (dBm) <input type="range" id="g-sl" min="-40" max="-10" step="1" value="-28"><span id="g-sl-val">-28</span></label>
+    </div>
+  </div>
+</div></section>
+
+<!-- PART A -->
+<section id="parta"><div class="container">
+  <div class="sec-head"><span class="bar"></span><h2>Part a) — Reading HPBW and SLL off the graph</h2></div>
+  <div class="step">
+    <div class="step-num">1</div>
+    <div class="step-content">
+      <div class="stitle">Find the &minus;3 dB level</div>
+      <div class="desc">The &minus;3 dB point is always <b>3 dB below the peak</b> &mdash; regardless of what absolute dBm value the peak sits at. Here: &minus;14 dBm &minus; 3 dB = &minus;17 dBm.</div>
+      <div class="formula">Peak &minus; 3 dB = &minus;14 &minus; 3 = &minus;17 dBm</div>
+    </div>
+  </div>
+  <div class="step">
+    <div class="step-num">2</div>
+    <div class="step-content">
+      <div class="stitle">Read the angular width at that level</div>
+      <div class="desc">Draw a horizontal line at &minus;17 dBm across the main lobe. The angular distance between where that line crosses the pattern on each side <i>is</i> the HPBW. From the graph: HPBW = 10&deg;.</div>
+    </div>
+  </div>
+  <div class="step">
+    <div class="step-num">3</div>
+    <div class="step-content">
+      <div class="stitle">Compute SLL as a difference</div>
+      <div class="desc">SLL is always <b>(side lobe peak) &minus; (main lobe peak)</b> &mdash; a difference, so it comes out negative.</div>
+      <div class="formula">SLL = &minus;28 &minus; (&minus;14) = &minus;14 dB</div>
+    </div>
+  </div>
+  <div class="result-box"><div class="rlabel">Result</div><div class="rval" id="parta-result">HPBW = 10&deg; &nbsp;|&nbsp; SLL = &minus;14 dB</div></div>
+</div></section>
+
+<!-- PART B -->
+<section id="partb"><div class="container">
+  <div class="sec-head"><span class="bar"></span><h2>Part b) — Directivity via the Cone Approximation</h2></div>
+  <div class="card">
+    <div class="name">Why the cone approximation?</div>
+    <div class="desc">The general directivity formula from the exam sheet is D&#8320; = 4&pi; / &int;&int;|F(&theta;,&phi;)|&sup2; sin&theta; d&theta;d&phi;. A parabolic reflector produces a narrow, roughly-symmetric pencil beam. The cone approximation replaces the real pattern with an idealized one: F=1 (full power) everywhere <i>inside</i> a cone of half-angle &theta;<sub>3dB</sub>, and F=0 (no power) outside it. This makes the integral solvable in closed form.</div>
+  </div>
+  <div class="step">
+    <div class="step-num">1</div>
+    <div class="step-content">
+      <div class="stitle">Set up the integral with F=1 inside the cone, F=0 outside</div>
+      <div class="formula">D&#8320; = 4&pi; / &int;&#8320;<sup>2&pi;</sup>&int;&#8320;<sup>&theta;3dB</sup> sin&theta; d&theta; d&phi;</div>
+    </div>
+  </div>
+  <div class="step">
+    <div class="step-num">2</div>
+    <div class="step-content">
+      <div class="stitle">Evaluate the integral</div>
+      <div class="desc">&int;&#8320;<sup>2&pi;</sup>d&phi; = 2&pi;. &int;&#8320;<sup>&theta;3dB</sup> sin&theta; d&theta; = 1 &minus; cos&theta;<sub>3dB</sub>.</div>
+      <div class="formula">D&#8320; = 4&pi; / [2&pi;(1 &minus; cos&theta;<sub>3dB</sub>)] = 2 / (1 &minus; cos&theta;<sub>3dB</sub>)</div>
+    </div>
+  </div>
+  <div class="step">
+    <div class="step-num">3</div>
+    <div class="step-content">
+      <div class="stitle">Use the half-angle, not the full HPBW</div>
+      <div class="desc">HPBW = 10&deg; is the <b>full</b> beamwidth (both sides of boresight). The cone's half-angle &theta;<sub>3dB</sub> is half of that: 10&deg;/2 = 5&deg; = 0.0873 rad.</div>
+      <div class="note">Common mistake: plugging the full HPBW into the formula instead of half of it. Always halve first.</div>
+    </div>
+  </div>
+  <div class="step">
+    <div class="step-num">4</div>
+    <div class="step-content">
+      <div class="stitle">Compute D&#8320;</div>
+      <div class="formula">D&#8320; = 2 / (1 &minus; cos5&deg;) = 2 / (1 &minus; 0.99619) = 2 / 0.00381 &asymp; 525</div>
+      <div class="formula">D&#8320;(dBi) = 10&middot;log&#8320;&#8320;(525) = 27.2 dBi</div>
+    </div>
+  </div>
+  <div class="result-box"><div class="rlabel">Result</div><div class="rval" id="partb-result">D&#8320; &asymp; 525 (27.2 dBi)</div></div>
+</div></section>
+
+<!-- PART C -->
+<section id="partc"><div class="container">
+  <div class="sec-head"><span class="bar"></span><h2>Part c) — Gain from Radiation Efficiency</h2></div>
+  <div class="step">
+    <div class="step-num">1</div>
+    <div class="step-content">
+      <div class="stitle">Apply G = &epsilon;_rad &middot; D&#8320;</div>
+      <div class="formula">G = 0.62 &times; 525 &asymp; 325</div>
+    </div>
+  </div>
+  <div class="step">
+    <div class="step-num">2</div>
+    <div class="step-content">
+      <div class="stitle">Convert to dBi (shortcut: add the dB of efficiency)</div>
+      <div class="desc">Instead of recomputing 10&middot;log&#8320;&#8320;(325) from scratch, use: G(dBi) = D&#8320;(dBi) + 10&middot;log&#8320;&#8320;(&epsilon;_rad).</div>
+      <div class="formula">G(dBi) = 27.2 + 10&middot;log&#8320;&#8320;(0.62) = 27.2 &minus; 2.08 = 25.1 dBi</div>
+    </div>
+  </div>
+  <div class="result-box"><div class="rlabel">Result</div><div class="rval" id="partc-result">G &asymp; 325 (25.1 dBi)</div></div>
+</div></section>
+
+<!-- PART D -->
+<section id="partd"><div class="container">
+  <div class="sec-head"><span class="bar"></span><h2>Part d) — Far-Field Distance</h2></div>
+  <div class="step">
+    <div class="step-num">1</div>
+    <div class="step-content">
+      <div class="stitle">Compute the wavelength</div>
+      <div class="formula">&lambda; = c/f = 3&times;10&#8312; / 10&times;10&#8313; = 0.03 m</div>
+    </div>
+  </div>
+  <div class="step">
+    <div class="step-num">2</div>
+    <div class="step-content">
+      <div class="stitle">Apply the far-field distance formula</div>
+      <div class="formula">r &gt; 2D&sup2;/&lambda; = 2(0.25)&sup2; / 0.03 = 0.125 / 0.03 &asymp; 4.17 m</div>
+      <div class="desc">D here is the reflector's physical diameter (0.25 m) &mdash; not the directivity from Part b. Don't confuse the two D's.</div>
+    </div>
+  </div>
+  <div class="result-box"><div class="rlabel">Result</div><div class="rval" id="partd-result">r_min &asymp; 4.17 m</div></div>
+</div></section>
+
+<!-- DEG <-> RAD GUIDE -->
+<section id="conv"><div class="container">
+  <div class="sec-head"><span class="bar"></span><h2>When Do You Convert Degrees &rarr; Radians?</h2><span class="sec-sub">The rule that decides every twist on this</span></div>
+  <div class="card">
+    <div class="name">The rule</div>
+    <div class="desc">Convert to radians the moment an angle is about to enter a trig function <i>inside a formula derived from calculus</i> (an integral, or anything that came from one) &mdash; not when it's just being reported or compared as a number.</div>
+  </div>
+  <div class="twist-grid">
+    <div class="card" style="margin:0">
+      <div class="name">&#10003; Convert to radians</div>
+      <div class="desc">&bull; Before plugging &theta;<sub>3dB</sub> into cos&theta;<sub>3dB</sub> in the cone directivity formula<br>&bull; Before plugging &theta; or &alpha; into cos&theta; inside AF = (1/N)sin(N&psi;/2)/sin(&psi;/2)<br>&bull; Before using &theta;_HPBW inside &theta;_HPBW &asymp; 0.886&lambda;/(Nd) if that formula's derivation assumed radians<br>&bull; Any time you differentiate or integrate an angle</div>
+    </div>
+    <div class="card" style="margin:0">
+      <div class="name">&#10007; Leave in degrees</div>
+      <div class="desc">&bull; Reading HPBW or SLL straight off a graph<br>&bull; Reporting a final beamwidth, steering angle, or null position as the answer<br>&bull; Comparing two angles' sizes (e.g. "is 10&deg; bigger than the FNBW?")<br>&bull; Using the empirical formula D&#8320;&asymp;38571/(HPBW_x&middot;HPBW_y) &mdash; this one is defined to accept degrees directly</div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="name">Worked check for this exercise</div>
+    <div class="desc">HPBW = 10&deg; is read straight off the graph &mdash; no conversion needed yet. It's only once you take the half-angle (5&deg;) and need cos(5&deg;) inside the D&#8320; formula that you convert: 5&deg; &times; &pi;/180 = 0.0873 rad, then cos(0.0873) = 0.99619.</div>
+  </div>
+</div></section>
+
+<!-- LIVE CALCULATOR -->
+<section id="calc"><div class="container">
+  <div class="sec-head"><span class="bar"></span><h2>Live Calculator</h2><span class="sec-sub">Change any input, everything recalculates</span></div>
+  <div class="calc-panel">
+    <div class="calc-grid">
+      <div>
+        <div class="calc-row"><label>Peak (dBm)</label><input type="number" id="c-peak" value="-14"></div>
+        <div class="calc-row"><label>HPBW (deg)</label><input type="number" id="c-hpbw" value="10"></div>
+        <div class="calc-row"><label>Side lobe (dBm)</label><input type="number" id="c-sl" value="-28"></div>
+        <div class="calc-row"><label>&epsilon;_rad (%)</label><input type="number" id="c-eff" value="62"></div>
+        <div class="calc-row"><label>D (m)</label><input type="number" id="c-D" value="0.25"></div>
+        <div class="calc-row"><label>f (GHz)</label><input type="number" id="c-f" value="10"></div>
+      </div>
+      <div>
+        <div class="calc-out-row"><span>&minus;3dB level</span><span id="c-3db">-17.0 dBm</span></div>
+        <div class="calc-out-row"><span>SLL</span><span id="c-sll">-14.0 dB</span></div>
+        <div class="calc-out-row"><span>Half-angle &theta;<sub>3dB</sub></span><span id="c-half">5.0&deg; = 0.0873 rad</span></div>
+        <div class="calc-out-row"><span>D&#8320; (linear)</span><span id="c-d0">525.5</span></div>
+        <div class="calc-out-row"><span>D&#8320; (dBi)</span><span id="c-d0db">27.21 dBi</span></div>
+        <div class="calc-out-row"><span>Gain</span><span id="c-gain">325.8 = 25.13 dBi</span></div>
+        <div class="calc-out-row"><span>&lambda;</span><span id="c-lam">0.0300 m</span></div>
+        <div class="calc-out-row"><span>Far-field r_min</span><span id="c-rff">4.167 m</span></div>
+        <div class="calc-out-row"><span>D/&lambda;</span><span id="c-dl">8.33</span></div>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<!-- TWISTS -->
+<section id="twists"><div class="container">
+  <div class="sec-head"><span class="bar"></span><h2>Exam Twist Variants</h2><span class="sec-sub">Click any card to reveal the answer</span></div>
+  <div class="twist-grid" id="twistgrid">
+
+    <div class="twist-card"><div class="tcat">Category A &middot; Different numbers</div>
+      <div class="tq">"If the measured HPBW were 8&deg; instead of 10&deg;, what's the new D&#8320;?"</div>
+      <div class="tans">Half-angle = 4&deg; = 0.0698 rad. D&#8320; = 2/(1&minus;cos4&deg;) = 2/0.00244 &asymp; 820 (29.1 dBi). Narrower beam &rarr; higher directivity, as expected.</div>
+      <div class="thint">Same formula, just re-solve with the new half-angle.</div>
+    </div>
+
+    <div class="twist-card"><div class="tcat">Category A &middot; Different numbers</div>
+      <div class="tq">"Peak is &minus;10 dBm and the &minus;3dB crossing reads &minus;13 dBm at &plusmn;7.5&deg; from boresight. Find HPBW."</div>
+      <div class="tans">HPBW is the <i>full</i> width between the two &minus;3dB crossings: 7.5&deg; on each side &rarr; HPBW = 15&deg;. (Peak &minus;13 dBm checks out: &minus;10&minus;3=&minus;13 &check;)</div>
+      <div class="thint">Full width = 2 &times; the half-width given from boresight.</div>
+    </div>
+
+    <div class="twist-card"><div class="tcat">Category B &middot; Reversed question</div>
+      <div class="tq">"Given D&#8320; = 700, find the HPBW the cone approximation implies."</div>
+      <div class="tans">700 = 2/(1&minus;cos&theta;<sub>3dB</sub>) &rArr; 1&minus;cos&theta;<sub>3dB</sub> = 2/700 = 0.002857 &rArr; cos&theta;<sub>3dB</sub>=0.99714 &rArr; &theta;<sub>3dB</sub>=4.33&deg;. Full HPBW = 2&times;4.33&deg; = 8.66&deg;.</div>
+      <div class="thint">Invert the cone formula for &theta;<sub>3dB</sub>, then double for full HPBW.</div>
+    </div>
+
+    <div class="twist-card"><div class="tcat">Category C &middot; Units twist</div>
+      <div class="tq">"Peak is given as 200 mW (not dBm). What's the &minus;3dB power level in mW?"</div>
+      <div class="tans">&minus;3 dB is a factor of 10^(-3/10) &asymp; 0.501 in linear power. 200 mW &times; 0.501 &asymp; 100.2 mW &mdash; half the peak power, exactly matching "half-power beamwidth" by name.</div>
+      <div class="thint">-3dB always means "half the power," in any unit.</div>
+    </div>
+
+    <div class="twist-card"><div class="tcat">Category D &middot; Efficiency twist</div>
+      <div class="tq">"If &epsilon;_rad were 100% (lossless), how much would gain differ from directivity?"</div>
+      <div class="tans">G = D&#8320; exactly when &epsilon;_rad = 1. In dB: G(dBi) = D&#8320;(dBi) + 10log(1) = D&#8320;(dBi) + 0. No difference &mdash; gain equals directivity for a lossless antenna.</div>
+      <div class="thint">10&middot;log&#8320;&#8320;(1) = 0.</div>
+    </div>
+
+    <div class="twist-card"><div class="tcat">Category D &middot; Efficiency twist</div>
+      <div class="tq">"What &epsilon;_rad would be needed for G = 300 (given D&#8320;=525)?"</div>
+      <div class="tans">&epsilon;_rad = G/D&#8320; = 300/525 = 0.571 = 57.1%.</div>
+      <div class="thint">Just rearrange G=&epsilon;_rad&middot;D&#8320;.</div>
+    </div>
+
+    <div class="twist-card"><div class="tcat">Category E &middot; Far-field twist</div>
+      <div class="tq">"A receiver sits 3 m away. Is it in the far field of this antenna?"</div>
+      <div class="tans">r_min = 4.17 m (computed in Part d). Since 3 m &lt; 4.17 m, the receiver is <b>inside</b> the near/transition region &mdash; NOT in the far field. The measured pattern would not be valid at that distance.</div>
+      <div class="thint">Compute r_min, then compare against the given distance &mdash; this is the "answer mode 2" for far-field questions.</div>
+    </div>
+
+    <div class="twist-card"><div class="tcat">Category E &middot; Far-field twist</div>
+      <div class="tq">"At what frequency would the far-field distance become exactly 10 m (keeping D=0.25m)?"</div>
+      <div class="tans">10 = 2(0.25)&sup2;/&lambda; &rArr; &lambda; = 0.0125 m &rArr; f = c/&lambda; = 3&times;10&#8312;/0.0125 = 24 GHz.</div>
+      <div class="thint">Rearrange r=2D&sup2;/&lambda; for &lambda;, then &lambda;=c/f for f.</div>
+    </div>
+
+    <div class="twist-card"><div class="tcat">Category F &middot; Diameter twist</div>
+      <div class="tq">"If the reflector diameter doubles to 0.5 m (same f), how does far-field distance change?"</div>
+      <div class="tans">r &prop; D&sup2;, so doubling D quadruples r_min: 4.17 m &times; 4 = 16.67 m.</div>
+      <div class="thint">Far-field distance scales with the <i>square</i> of the diameter, not linearly.</div>
+    </div>
+
+    <div class="twist-card"><div class="tcat">Category G &middot; SLL sanity check</div>
+      <div class="tq">"The graph shows the side lobe at &minus;29 dBm and peak at &minus;20 dBm instead. Find SLL."</div>
+      <div class="tans">SLL = &minus;29 &minus; (&minus;20) = &minus;9 dB. Always peak-referenced; a smaller gap here means a comparatively larger (worse) side lobe.</div>
+      <div class="thint">SLL is a subtraction, and only ever reported relative to the main lobe.</div>
+    </div>
+
+  </div>
+</div></section>
+
+<footer>Field Theory &middot; Exercise 8 &middot; Parabolic Reflector Antenna &middot; content derived strictly from Part 6/8 slides and the exam equation sheet</footer>
+
+<script>
+// ===== TWIST CARD TOGGLES =====
+document.querySelectorAll('.twist-card').forEach(function(card){
+  card.addEventListener('click', function(){ card.classList.toggle('open'); });
+});
+
+// ===== ANIMATED PATTERN GRAPH (dBm vs angle) =====
+var canvas = document.getElementById('patternCanvas');
+var ctx = canvas.getContext('2d');
+var W = canvas.width, H = canvas.height;
+var padL = 60, padR = 30, padT = 30, padB = 50;
+var plotW = W - padL - padR, plotH = H - padT - padB;
+var yMin = -40, yMax = 0; // dBm range
+var xMin = -40, xMax = 40; // degrees range
+
+function xToPx(deg){ return padL + (deg - xMin)/(xMax-xMin) * plotW; }
+function yToPx(dbm){ return padT + (yMax - dbm)/(yMax-yMin) * plotH; }
+
+// Simple synthetic pattern generator for visualization: narrow main lobe (Gaussian-ish)
+// shaped to match a given peak/HPBW, plus a side-lobe bump matched to given side-lobe level.
+function patternValue(deg, peak, hpbwDeg, sl){
+  var halfHp = hpbwDeg/2;
+  // Gaussian main lobe calibrated so that value(halfHp) = peak - 3
+  var sigma = halfHp / Math.sqrt(2*Math.LN2);
+  var main = peak - 3*Math.pow(deg/halfHp,2)*Math.LN2/Math.LN2; // will replace with proper gaussian below
+  var gaussMain = peak - (deg*deg)/(2*sigma*sigma) * (2*Math.LN2); // recalibrate
+  // proper gaussian: peak * exp(-(deg^2)/(2 sigma^2)) in LINEAR power is complex in dB; approximate directly in dB domain:
+  var mainDb = peak - 3 * Math.pow(deg/halfHp, 2);
+  // side lobes: place bumps beyond ~1.6x HPBW on both sides
+  var slPos = halfHp * 2.6;
+  var slWidth = halfHp * 0.9;
+  var slBumpL = sl - 3*Math.pow((deg+slPos)/slWidth,2);
+  var slBumpR = sl - 3*Math.pow((deg-slPos)/slWidth,2);
+  var floor = yMin;
+  return Math.max(mainDb, slBumpL, slBumpR, floor);
+}
+
+function drawGraph(peak, hpbwDeg, sl){
+  ctx.clearRect(0,0,W,H);
+  // grid
+  ctx.strokeStyle = 'rgba(255,255,255,0.07)';
+  ctx.lineWidth = 1;
+  ctx.font = '11px JetBrains Mono, monospace';
+  ctx.fillStyle = '#7a8099';
+  for(var db=yMin; db<=yMax; db+=5){
+    var y = yToPx(db);
+    ctx.beginPath(); ctx.moveTo(padL,y); ctx.lineTo(W-padR,y); ctx.stroke();
+    ctx.fillText(db+' dBm', 6, y+4);
+  }
+  for(var deg=xMin; deg<=xMax; deg+=10){
+    var x = xToPx(deg);
+    ctx.beginPath(); ctx.moveTo(x,padT); ctx.lineTo(x,H-padB); ctx.stroke();
+    ctx.fillText(deg+'°', x-10, H-padB+18);
+  }
+  ctx.fillStyle = '#9096ac';
+  ctx.fillText('Angle θ (degrees)', W/2-40, H-10);
+
+  // pattern curve
+  ctx.strokeStyle = '#5b8df6';
+  ctx.lineWidth = 2.4;
+  ctx.beginPath();
+  for(var d=xMin; d<=xMax; d+=0.5){
+    var v = patternValue(d, peak, hpbwDeg, sl);
+    var px = xToPx(d), py = yToPx(v);
+    if(d===xMin) ctx.moveTo(px,py); else ctx.lineTo(px,py);
+  }
+  ctx.stroke();
+
+  // peak marker
+  var peakPx = xToPx(0), peakPy = yToPx(peak);
+  ctx.fillStyle = '#3ecfaa';
+  ctx.beginPath(); ctx.arc(peakPx, peakPy, 5, 0, 7); ctx.fill();
+  ctx.fillStyle = '#3ecfaa';
+  ctx.fillText('peak '+peak.toFixed(0)+' dBm', peakPx+8, peakPy-8);
+
+  // -3dB line
+  var m3 = peak - 3;
+  var m3Py = yToPx(m3);
+  ctx.strokeStyle = 'rgba(62,207,170,0.6)';
+  ctx.setLineDash([5,4]);
+  ctx.lineWidth = 1.4;
+  ctx.beginPath(); ctx.moveTo(padL, m3Py); ctx.lineTo(W-padR, m3Py); ctx.stroke();
+  ctx.setLineDash([]);
+  ctx.fillStyle = '#5fe3c0';
+  ctx.fillText('-3dB = '+m3.toFixed(1)+' dBm', padL+6, m3Py-6);
+
+  // HPBW bracket
+  var halfHp = hpbwDeg/2;
+  var xL = xToPx(-halfHp), xR = xToPx(halfHp);
+  ctx.strokeStyle = '#f0a83a';
+  ctx.lineWidth = 1.6;
+  ctx.beginPath();
+  ctx.moveTo(xL, m3Py+14); ctx.lineTo(xL, m3Py-14);
+  ctx.moveTo(xL, m3Py); ctx.lineTo(xR, m3Py);
+  ctx.moveTo(xR, m3Py+14); ctx.lineTo(xR, m3Py-14);
+  ctx.stroke();
+  ctx.fillStyle = '#f0a83a';
+  ctx.fillText('HPBW = '+hpbwDeg.toFixed(1)+'°', (xL+xR)/2-30, m3Py+30);
+
+  // side lobe markers
+  var slPos = halfHp*2.6;
+  [-1,1].forEach(function(sign){
+    var sx = xToPx(sign*slPos);
+    var sy = yToPx(sl);
+    ctx.fillStyle = '#f0554a';
+    ctx.beginPath(); ctx.arc(sx, sy, 4, 0, 7); ctx.fill();
+  });
+  ctx.fillStyle = '#f0554a';
+  ctx.fillText('side lobe '+sl.toFixed(0)+' dBm  (SLL='+(sl-peak).toFixed(1)+' dB)', xToPx(slPos)+8, yToPx(sl)-8);
+}
+
+function updateGraph(){
+  var peak = parseFloat(document.getElementById('g-peak').value);
+  var hpbw = parseFloat(document.getElementById('g-hpbw').value);
+  var sl = parseFloat(document.getElementById('g-sl').value);
+  document.getElementById('g-peak-val').textContent = peak;
+  document.getElementById('g-hpbw-val').textContent = hpbw;
+  document.getElementById('g-sl-val').textContent = sl;
+  drawGraph(peak, hpbw, sl);
+  // sync into part a/b/c results live
+  syncFromGraph(peak, hpbw, sl);
+}
+['g-peak','g-hpbw','g-sl'].forEach(function(id){
+  document.getElementById(id).addEventListener('input', updateGraph);
+});
+
+function syncFromGraph(peak, hpbw, sl){
+  document.getElementById('parta-result').textContent = 'HPBW = '+hpbw.toFixed(1)+'° | SLL = '+(sl-peak).toFixed(1)+' dB';
+  var halfRad = (hpbw/2)*Math.PI/180;
+  var d0 = 2/(1-Math.cos(halfRad));
+  document.getElementById('partb-result').textContent = 'D₀ ≈ '+d0.toFixed(1)+' ('+(10*Math.log10(d0)).toFixed(1)+' dBi)';
+  var eff = parseFloat(document.getElementById('c-eff') ? document.getElementById('c-eff').value : 62)/100 || 0.62;
+  var g = eff*d0;
+  document.getElementById('partc-result').textContent = 'G ≈ '+g.toFixed(1)+' ('+(10*Math.log10(g)).toFixed(1)+' dBi)';
+  // also push into calculator fields for consistency
+  document.getElementById('c-peak').value = peak;
+  document.getElementById('c-hpbw').value = hpbw;
+  document.getElementById('c-sl').value = sl;
+  calcAll();
+}
+
+// ===== FULL CALCULATOR =====
+function calcAll(){
+  var peak = parseFloat(document.getElementById('c-peak').value)||-14;
+  var hpbw = parseFloat(document.getElementById('c-hpbw').value)||10;
+  var sl   = parseFloat(document.getElementById('c-sl').value)||-28;
+  var eff  = (parseFloat(document.getElementById('c-eff').value)||62)/100;
+  var D    = parseFloat(document.getElementById('c-D').value)||0.25;
+  var f    = parseFloat(document.getElementById('c-f').value)||10;
+
+  document.getElementById('c-3db').textContent = (peak-3).toFixed(1)+' dBm';
+  document.getElementById('c-sll').textContent = (sl-peak).toFixed(1)+' dB';
+
+  var half_deg = hpbw/2;
+  var half_rad = half_deg*Math.PI/180;
+  var D0 = 2/(1-Math.cos(half_rad));
+  document.getElementById('c-half').textContent = half_deg.toFixed(1)+'° = '+half_rad.toFixed(4)+' rad';
+  document.getElementById('c-d0').textContent = D0.toFixed(1);
+  document.getElementById('c-d0db').textContent = (10*Math.log10(D0)).toFixed(2)+' dBi';
+  var G = eff*D0;
+  document.getElementById('c-gain').textContent = G.toFixed(1)+' = '+(10*Math.log10(G)).toFixed(2)+' dBi';
+
+  var lam = 0.3/f;
+  document.getElementById('c-lam').textContent = lam.toFixed(4)+' m';
+  var rff = 2*D*D/lam;
+  document.getElementById('c-rff').textContent = rff.toFixed(3)+' m';
+  document.getElementById('c-dl').textContent = (D/lam).toFixed(2);
+
+  document.getElementById('partd-result').textContent = 'r_min ≈ '+rff.toFixed(2)+' m';
+}
+document.querySelectorAll('.calc-panel input[type=number]').forEach(function(el){el.addEventListener('input',calcAll);});
+
+// init
+updateGraph();
+calcAll();
+</script>
+
+
+
+
+
+
+
+
+
+
+
+<!-- TWIST-MODAL:BEGIN (generated by tools/inject_twists.py — edit tools/twist_solutions/*.js and re-run) -->
+<style>
+.twm-btn{display:inline-flex;align-items:center;gap:6px;margin-top:10px;padding:6px 12px;border-radius:999px;border:1px solid #2f6f66;
+  background:#0f2421;color:#7fe3d3;font:600 12.5px/1.2 system-ui,-apple-system,"Segoe UI",sans-serif;cursor:pointer;letter-spacing:.01em}
+.twm-btn:hover{background:#143430;border-color:#4fd1c5;color:#c9fff6}
+.twm-ov{position:fixed;inset:0;z-index:2147483000;background:rgba(4,7,11,.74);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);
+  display:none;align-items:center;justify-content:center;padding:2.5vh 2vw}
+.twm-ov.open{display:flex}
+.twm-box{width:min(1020px,96vw);max-height:95vh;display:flex;flex-direction:column;background:#11161e;color:#e3e9f1;border:1px solid #2c3644;
+  border-radius:16px;box-shadow:0 30px 80px rgba(0,0,0,.55);overflow:hidden;font:15px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+.twm-head{display:flex;align-items:flex-start;gap:12px;padding:16px 20px 14px;border-bottom:1px solid #2c3644;background:#141b25}
+.twm-head .twm-meta{flex:1;min-width:0}
+.twm-tag{font:600 11px/1.2 ui-monospace,"Cascadia Code",Consolas,monospace;letter-spacing:.1em;text-transform:uppercase;color:#ffb347}
+.twm-q{margin:6px 0 0;font-size:17px;font-weight:650;line-height:1.35;color:#f3f6fa}
+.twm-x{flex:none;width:36px;height:36px;border-radius:10px;border:1px solid #2c3644;background:#1a2230;color:#c3cdd9;font-size:20px;cursor:pointer;line-height:1}
+.twm-x:hover{background:#243042;color:#fff}
+.twm-body{padding:18px 22px 24px;overflow-y:auto;overscroll-behavior:contain}
+.twm-body h4{margin:18px 0 6px;font-size:14.5px;color:#ffcf8a;display:flex;gap:9px;align-items:baseline}
+.twm-body h4 .twm-n{flex:none;width:22px;height:22px;border-radius:50%;background:#ffb347;color:#11161e;font:700 12px/22px ui-monospace,monospace;text-align:center}
+.twm-body p{margin:6px 0;color:#d2dae4}
+.twm-given{background:#151d29;border:1px solid #2c3a4f;border-radius:10px;padding:10px 14px;margin:0 0 6px;color:#cfd9e6}
+.twm-given b:first-child{color:#8fb4ff}
+.twm-eq{font:14px/1.75 ui-monospace,"Cascadia Code",Consolas,monospace;background:#0c1118;border:1px solid #263142;border-left:3px solid #7aa2f7;
+  border-radius:8px;padding:9px 13px;margin:7px 0;overflow-x:auto;color:#dfe8f3;white-space:normal}
+.twm-res{font:600 15px/1.7 ui-monospace,"Cascadia Code",Consolas,monospace;background:#0e1d1c;border:1px solid #23504a;border-left:4px solid #4fd1c5;
+  border-radius:10px;padding:11px 14px;margin:16px 0 8px;color:#bff5ec}
+.twm-res::before{content:"RESULT";display:block;font:700 10.5px/1 system-ui,sans-serif;letter-spacing:.14em;color:#4fd1c5;margin-bottom:6px}
+.twm-note{background:#16201a;border:1px solid #2a4030;border-left:3px solid #8bd17c;border-radius:8px;padding:10px 13px;margin:12px 0 0;color:#cfe8c9;font-size:14px}
+.twm-note::before{content:"WHY / EXAM TIP";display:block;font:700 10.5px/1 system-ui,sans-serif;letter-spacing:.14em;color:#8bd17c;margin-bottom:6px}
+.twm-warn{background:#231b0f;border:1px solid #4a3a1c;border-left:3px solid #f0b13a;border-radius:8px;padding:10px 13px;margin:10px 0;color:#f1dcb3;font-size:14px}
+.twm-fix{background:#2a1418;border:1px solid #5a2a33;border-left:3px solid #ff5c7c;border-radius:8px;padding:10px 13px;margin:0 0 12px;color:#ffd3db;font-size:14px}
+.twm-fix::before{content:"CORRECTION TO THE SHORT ANSWER";display:block;font:700 10.5px/1 system-ui,sans-serif;letter-spacing:.14em;color:#ff8da1;margin-bottom:6px}
+.twm-fq{background:#101b2e;border:1px solid #2f4a78;border-left:4px solid #7aa2f7;border-radius:10px;padding:12px 15px;margin:0 0 6px;color:#dbe6f7;font-size:15px;line-height:1.65}
+.twm-fq::before{content:"FULL QUESTION (WITH THE TWIST)";display:block;font:700 10.5px/1 system-ui,sans-serif;letter-spacing:.14em;color:#7aa2f7;margin-bottom:8px}
+.twm-fq ol,.twm-fq ul{margin:6px 0 0;padding-left:22px}
+.twm-solhead{display:flex;align-items:center;gap:10px;margin:18px 0 4px;font:700 11px/1 system-ui,sans-serif;letter-spacing:.16em;color:#ffb347}
+.twm-solhead::after{content:"";flex:1;height:1px;background:#2c3644}
+.twm-clone{margin-top:4px}
+.twm-clone *{max-height:none!important}
+.twm-foot{display:flex;align-items:center;gap:10px;padding:10px 16px;border-top:1px solid #2c3644;background:#141b25;font:13px system-ui,sans-serif;color:#8b97a7}
+.twm-foot button{border:1px solid #2c3644;background:#1a2230;color:#d4dce7;border-radius:9px;padding:7px 13px;cursor:pointer;font:600 13px system-ui,sans-serif}
+.twm-foot button:hover:not(:disabled){background:#243042}
+.twm-foot button:disabled{opacity:.35;cursor:default}
+.twm-foot .twm-sp{flex:1}
+@media (max-width:640px){.twm-ov{padding:0}.twm-box{width:100vw;max-height:100vh;height:100vh;border-radius:0}.twm-body{padding:14px 14px 20px}}
+@media print{.twm-ov,.twm-btn{display:none!important}}
+</style>
+<script>
+(function(){
+  var CFG = {"card": "#twists .twist-card", "title": ".tq", "tag": ".tcat"};
+  var SOL = [
+{ g:'Measured HPBW = 8&deg; (instead of 10&deg;). Cone approximation, &epsilon;<sub>rad</sub> = 62 % as before.',
+  s:['§Half-angle of the cone','=&theta;<sub>3dB</sub> = HPBW/2 = 4&deg; = 0.0698 rad',
+     '§Cone-approximation directivity (F = 1 inside the cone)','=D<sub>0</sub> = 2/(1 &minus; cos&theta;<sub>3dB</sub>) = 2/(1 &minus; cos4&deg;) = 2/(1 &minus; 0.997564) = 2/0.002436 = 821',
+     '§In dBi','=D<sub>0</sub> = 10log<sub>10</sub>(821) = 29.14 dBi',
+     '§Gain with the same efficiency','=G = &epsilon;<sub>rad</sub>D<sub>0</sub> = 0.62&middot;821 = 509 &nbsp;&rArr;&nbsp; 27.07 dBi'],
+  r:'D<sub>0</sub> &asymp; 821 (29.1 dBi), G &asymp; 509 (27.1 dBi)',
+  n:'For narrow beams D<sub>0</sub> &prop; 1/&theta;&sup2;: (10/8)&sup2; = 1.56 &rArr; 525.6&middot;1.56 = 821 &check;, i.e. +1.94 dB. Keep 6 digits of cos&theta; &mdash; 1 &minus; cos&theta; is a small difference.'},
+{ g:'Peak &minus;10 dBm; the &minus;3 dB level (&minus;13 dBm) is crossed at &plusmn;7.5&deg; from boresight.',
+  s:['§Check the &minus;3 dB level','=P<sub>&minus;3dB</sub> = P<sub>peak</sub> &minus; 3 dB = &minus;10 &minus; 3 = &minus;13 dBm &check;',
+     '§HPBW = full angular width between the two crossings','=HPBW = 7.5&deg; &minus; (&minus;7.5&deg;) = 15&deg;',
+     '§Bonus: directivity (cone approximation)','=&theta;<sub>3dB</sub> = 7.5&deg; &rArr; D<sub>0</sub> = 2/(1 &minus; cos7.5&deg;) = 2/0.008555 = 233.8 = 23.7 dBi'],
+  r:'HPBW = 15&deg; (D<sub>0</sub> &asymp; 234 = 23.7 dBi)',
+  n:'Trap: do not report 7.5&deg; &mdash; that is the half-angle &theta;<sub>3dB</sub>, which is what goes into the cone formula. HPBW is always the full width.'},
+{ g:'D<sub>0</sub> = 700, cone approximation. Find the HPBW.',
+  s:['§Invert the cone formula','=D<sub>0</sub> = 2/(1 &minus; cos&theta;<sub>3dB</sub>) &rArr; 1 &minus; cos&theta;<sub>3dB</sub> = 2/D<sub>0</sub> = 2/700 = 0.0028571',
+     '§Solve for the angle','=cos&theta;<sub>3dB</sub> = 0.9971429 &rArr; &theta;<sub>3dB</sub> = arccos(0.9971429) = 4.33&deg;',
+     '§Full beamwidth','=HPBW = 2&theta;<sub>3dB</sub> = 8.66&deg;',
+     '§Check','=2/(1 &minus; cos4.33&deg;) = 2/0.002854 = 700.7 &check;'],
+  r:'HPBW &asymp; 8.7&deg; (&theta;<sub>3dB</sub> = 4.33&deg;)',
+  n:'Small-angle shortcut: 1 &minus; cos&theta; &asymp; &theta;&sup2;/2 &rArr; &theta; &asymp; 2/&radic;D<sub>0</sub> rad = 2/26.46 = 0.0756 rad = 4.33&deg;. Good for checking.'},
+{ g:'Peak power given in linear units: 200 mW.',
+  s:['§Convert to dBm','=P = 10log<sub>10</sub>(200 mW / 1 mW) = 23.01 dBm',
+     '§Subtract 3 dB','=P<sub>&minus;3dB</sub> = 23.01 &minus; 3 = 20.01 dBm',
+     '§Back to linear','=P<sub>&minus;3dB</sub> = 10<sup>20.01/10</sup> mW = 100.2 mW &nbsp;(= 200&middot;10<sup>&minus;0.3</sup> = 200&middot;0.501)'],
+  r:'&asymp; 100 mW &mdash; half the peak power',
+  n:'"&minus;3 dB" = factor 0.501 in power (and 0.708 in field amplitude). That is why HPBW is called half-POWER beamwidth.'},
+{ g:'&epsilon;<sub>rad</sub> = 100 %, D<sub>0</sub> = 525.6 (27.21 dBi) from the 10&deg; beam.',
+  s:['§Gain definition','=G = &epsilon;<sub>rad</sub>&middot;D<sub>0</sub>',
+     '§Lossless','=G = 1&middot;525.6 = 525.6 &nbsp;&rArr;&nbsp; G(dBi) = D<sub>0</sub>(dBi) + 10log(1) = 27.21 dBi',
+     '§Compare with the original 62 %','=G<sub>62%</sub> = 27.21 + 10log(0.62) = 27.21 &minus; 2.08 = 25.13 dBi &nbsp;&rArr; difference 2.08 dB'],
+  r:'G = D<sub>0</sub> = 27.2 dBi (2.08 dB more than with 62 % efficiency)',
+  n:'Gain can never exceed directivity: 0 &le; &epsilon;<sub>rad</sub> &le; 1 &rArr; G &le; D<sub>0</sub>.'},
+{ g:'D<sub>0</sub> = 525 (from the 10&deg; cone), target G = 300.',
+  s:['§Rearrange G = &epsilon;D<sub>0</sub>','=&epsilon;<sub>rad</sub> = G/D<sub>0</sub> = 300/525 = 0.571',
+     '§In dB form (alternative)','=G(dBi) &minus; D<sub>0</sub>(dBi) = 24.77 &minus; 27.20 = &minus;2.43 dB &rArr; &epsilon; = 10<sup>&minus;0.243</sup> = 0.571'],
+  r:'&epsilon;<sub>rad</sub> = 57.1 %',
+  n:'Always divide in linear units, or subtract in dB &mdash; never divide dB values.'},
+{ g:'Dish D = 0.25 m at 10 GHz (&lambda; = 3 cm); receiver at 3 m.',
+  s:['§Far-field (Fraunhofer) distance','=r<sub>ff</sub> = 2D&sup2;/&lambda; = 2&middot;0.25&sup2;/0.03 = 0.125/0.03 = 4.17 m',
+     '§Compare','=3 m &lt; 4.17 m &rArr; NOT in the far field',
+     '§Consequence','The wavefront is still noticeably curved over the dish (phase error &gt; &pi;/8 = 22.5&deg;): measured pattern broadened, nulls filled in, gain under-estimated.'],
+  r:'No &mdash; the receiver must be at least 4.17 m away.',
+  n:'The 2D&sup2;/&lambda; criterion corresponds to a maximum phase error of 22.5&deg; across the aperture.'},
+{ g:'Keep D = 0.25 m, want r<sub>ff</sub> = 10 m.',
+  s:['§Rearrange r = 2D&sup2;/&lambda;','=&lambda; = 2D&sup2;/r = 2&middot;0.0625/10 = 0.0125 m',
+     '§Frequency','=f = c/&lambda; = 3&middot;10<sup>8</sup>/0.0125 = 2.4&middot;10<sup>10</sup> Hz = 24 GHz',
+     '§Check via proportionality','=r<sub>ff</sub> &prop; f: 4.17 m &rarr; 10 m is &times;2.4 &rArr; f = 10 GHz&middot;2.4 = 24 GHz &check;'],
+  r:'f = 24 GHz',
+  n:'Higher frequency &rArr; shorter &lambda; &rArr; LONGER far-field distance (the dish is electrically larger).'},
+{ g:'D doubles from 0.25 m to 0.5 m, f = 10 GHz unchanged.',
+  s:['§Far-field distance','=r<sub>ff</sub> = 2&middot;0.5&sup2;/0.03 = 0.5/0.03 = 16.67 m',
+     '§Scaling','=r<sub>ff</sub> &prop; D&sup2; &rArr; &times;2&sup2; = &times;4 &rArr; 4.17 m &times; 4 = 16.67 m &check;'],
+  r:'r<sub>ff</sub> = 16.7 m (four times larger)',
+  n:'Bonus: a larger dish also has a narrower beam (HPBW &prop; &lambda;/D) &rArr; about 4&times; the directivity (+6 dB).'},
+{ g:'Graph: peak at &minus;20 dBm, first side lobe at &minus;29 dBm.',
+  s:['§SLL is always relative to the main-beam peak','=SLL = P<sub>side lobe</sub> &minus; P<sub>peak</sub> = &minus;29 dBm &minus; (&minus;20 dBm) = &minus;9 dB',
+     '§Linear','=10<sup>&minus;0.9</sup> = 0.126 in power (0.355 in field)'],
+  r:'SLL = &minus;9 dB',
+  n:'dBm &minus; dBm = dB (a ratio). &minus;9 dB is a much worse (higher) side lobe than the original &minus;14 dB (&minus;28 dBm side lobe vs &minus;14 dBm peak).'}
+];
+  var QST = [
+"The measured radiation pattern of a parabolic reflector antenna now shows a half-power beamwidth of <b>HPBW = 8&deg;</b> (instead of 10&deg;). Calculate the directivity D<sub>0</sub> (in dB) using the approximation F(&theta;, &phi;) = 1 for &theta; &le; &theta;<sub>3dB</sub> and 0 elsewhere, and the gain for a radiation efficiency &epsilon;<sub>rad</sub> = 62 %.",
+"The measured radiation pattern of a parabolic reflector antenna has its peak at <b>&minus;10 dBm</b> at &theta; = 0&deg;, and the pattern crosses <b>&minus;13 dBm</b> at &theta; = &plusmn;7.5&deg;. Determine the HPBW and the directivity with the cone approximation F = 1 for &theta; &le; &theta;<sub>3dB</sub>.",
+"A parabolic reflector antenna has a directivity of <b>D<sub>0</sub> = 700</b>, calculated with the approximation F(&theta;, &phi;) = 1 for &theta; &le; &theta;<sub>3dB</sub> and 0 elsewhere. Which half-power beamwidth does this directivity correspond to?",
+"In the measured pattern of the parabolic reflector the peak power is given in linear units: <b>P<sub>peak</sub> = 200 mW</b>. At which power level (in mW and dBm) must the half-power beamwidth be read off?",
+"The parabolic reflector of Exercise 8 (HPBW = 10&deg;, D<sub>0</sub> from the cone approximation) is assumed to be <b>lossless</b> (&epsilon;<sub>rad</sub> = 100 %). Calculate its gain and compare it with the gain for &epsilon;<sub>rad</sub> = 62 %.",
+"The parabolic reflector of Exercise 8 has D<sub>0</sub> = 525 (HPBW = 10&deg;, cone approximation). Which radiation efficiency &epsilon;<sub>rad</sub> is needed to obtain a gain of <b>G = 300</b>?",
+"The parabolic reflector of Exercise 8 has a diameter D = 0.25 m and operates at f = 10 GHz. A receiver is placed at a distance of <b>3 m</b>. Is the receiver in the far field of the antenna? What happens to a pattern measured at this distance?",
+"The parabolic reflector of Exercise 8 keeps its diameter D = 0.25 m. At which frequency would its far-field distance be exactly <b>10 m</b>?",
+"The diameter of the parabolic reflector of Exercise 8 is doubled to <b>D = 0.5 m</b> (f = 10 GHz unchanged). How does the far-field distance change?",
+"The measured pattern of a parabolic reflector antenna now shows the main-beam peak at <b>&minus;20 dBm</b> and the first side lobe at <b>&minus;29 dBm</b>. Determine the side-lobe level SLL."
+];
+  function ready(fn){ if(document.readyState!=='loading') setTimeout(fn,0); else document.addEventListener('DOMContentLoaded',function(){setTimeout(fn,0);}); }
+  function txt(el){ return el ? el.textContent.replace(/\s+/g,' ').trim() : ''; }
+
+  function render(sol){
+    if(!sol) return '';
+    var h='', n=0;
+    if(sol.fix) h+='<div class="twm-fix">'+sol.fix+'</div>';
+    if(sol.g) h+='<div class="twm-given"><b>Given:</b> '+sol.g+'</div>';
+    (sol.s||[]).forEach(function(line){
+      var c=line.charAt(0), rest=line.slice(1);
+      if(c==='§'){ n++; h+='<h4><span class="twm-n">'+n+'</span><span>'+rest+'</span></h4>'; }
+      else if(c==='='){ h+='<div class="twm-eq">'+rest+'</div>'; }
+      else if(c==='!'){ h+='<div class="twm-warn">'+rest+'</div>'; }
+      else { h+='<p>'+line+'</p>'; }
+    });
+    if(sol.r) h+='<div class="twm-res">'+sol.r+'</div>';
+    if(sol.n) h+='<div class="twm-note">'+sol.n+'</div>';
+    return h;
+  }
+
+  ready(function(){
+    var items=[];
+    if(CFG.mode==='pairs'){
+      // heading + answer block pairs inside a section (e.g. "Q1." h3 followed by a .note)
+      var start=document.querySelector(CFG.start);
+      for(var el=start?start.nextElementSibling:null; el && !el.matches(CFG.stop); el=el.nextElementSibling){
+        if(el.matches(CFG.q)){
+          var ans=el.nextElementSibling;
+          while(ans && !ans.matches(CFG.a) && !ans.matches(CFG.q) && !ans.matches(CFG.stop)) ans=ans.nextElementSibling;
+          if(ans && ans.matches(CFG.a)) items.push({card:ans, q:txt(el), clone:ans, tag:CFG.tagText||''});
+        }
+      }
+    } else {
+      document.querySelectorAll(CFG.card).forEach(function(c){
+        items.push({card:c, q:txt(c.querySelector(CFG.title)), tag:CFG.tag?txt(c.querySelector(CFG.tag)):'', clone:CFG.clone?c.querySelector(CFG.clone):null});
+      });
+    }
+    if(!items.length) return;
+
+    var ov=document.createElement('div'); ov.className='twm-ov'; ov.setAttribute('role','dialog'); ov.setAttribute('aria-modal','true');
+    ov.innerHTML='<div class="twm-box"><div class="twm-head"><div class="twm-meta"><div class="twm-tag"></div><div class="twm-q"></div></div>'+
+      '<button class="twm-x" type="button" aria-label="Close">&times;</button></div><div class="twm-body"></div>'+
+      '<div class="twm-foot"><button type="button" data-d="-1">&larr; Previous twist</button><span class="twm-pos"></span><span class="twm-sp"></span>'+
+      '<span>Esc to close</span><button type="button" data-d="1">Next twist &rarr;</button></div></div>';
+    document.body.appendChild(ov);
+    var cur=-1, tagEl=ov.querySelector('.twm-tag'), qEl=ov.querySelector('.twm-q'), body=ov.querySelector('.twm-body'), pos=ov.querySelector('.twm-pos');
+    var prevB=ov.querySelector('[data-d="-1"]'), nextB=ov.querySelector('[data-d="1"]'), lastFocus=null;
+
+    function show(i){
+      cur=i; var it=items[i], sol=SOL[i]||null;
+      tagEl.textContent=(CFG.label||'Twist')+' '+(i+1)+(it.tag?' · '+it.tag:'');
+      qEl.textContent=it.q;
+      var h='';
+      var fq=(QST[i]||'');
+      if(fq) h+='<div class="twm-fq">'+fq+'</div><div class="twm-solhead">SOLUTION</div>';
+      if(sol && sol.fix) h+='<div class="twm-fix">'+sol.fix+'</div>';
+      if(it.clone){
+        var cl=it.clone.cloneNode(true); cl.removeAttribute('id'); cl.style.display='block'; cl.classList.add('open');
+        cl.querySelectorAll('.twm-btn').forEach(function(b){b.remove();});
+        cl.querySelectorAll('[style*="display:none"],[style*="display: none"]').forEach(function(e){e.style.display='';});
+        h+='<div class="twm-clone">'+cl.outerHTML+'</div>';
+        if(sol){ var extra=Object.assign({},sol); delete extra.fix; h+=render(extra); }
+      } else {
+        h+= sol ? render(Object.assign({},sol,{fix:null})) : '<p>No extended solution yet.</p>';
+      }
+      body.innerHTML=h; body.scrollTop=0;
+      pos.textContent=(i+1)+' / '+items.length;
+      prevB.disabled=i===0; nextB.disabled=i===items.length-1;
+    }
+    function open(i){ lastFocus=document.activeElement; show(i); ov.classList.add('open'); document.documentElement.style.overflow='hidden'; ov.querySelector('.twm-x').focus(); }
+    function close(){ ov.classList.remove('open'); document.documentElement.style.overflow=''; if(lastFocus&&lastFocus.focus) lastFocus.focus(); }
+
+    items.forEach(function(it,i){
+      var b=document.createElement('button'); b.type='button'; b.className='twm-btn'; b.innerHTML='Full solution &#10530;';
+      b.addEventListener('click',function(e){ e.stopPropagation(); e.preventDefault(); open(i); });
+      if(CFG.mode==='pairs') it.card.appendChild(b);
+      else (CFG.btnIn ? (it.card.querySelector(CFG.btnIn)||it.card) : it.card).appendChild(b);
+    });
+    ov.addEventListener('click',function(e){ if(e.target===ov) close(); });
+    ov.querySelector('.twm-x').addEventListener('click',close);
+    prevB.addEventListener('click',function(){ if(cur>0) show(cur-1); });
+    nextB.addEventListener('click',function(){ if(cur<items.length-1) show(cur+1); });
+    document.addEventListener('keydown',function(e){
+      if(!ov.classList.contains('open')) return;
+      if(e.key==='Escape'){ e.preventDefault(); e.stopPropagation(); close(); }
+      else if(e.key==='ArrowRight' && cur<items.length-1){ e.stopPropagation(); show(cur+1); }
+      else if(e.key==='ArrowLeft' && cur>0){ e.stopPropagation(); show(cur-1); }
+      else e.stopPropagation();
+    },true);
+  });
+})();
+</script>
+<!-- TWIST-MODAL:END -->
+
+</body>
+</html>

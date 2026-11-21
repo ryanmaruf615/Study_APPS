@@ -1,0 +1,914 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Field Theory — Symbols & Notation Glossary</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Syne:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0b0d12;--bg2:#13161e;--bg3:#1a1e28;--bg4:#222736;
+  --border:rgba(255,255,255,0.06);--border2:rgba(255,255,255,0.12);
+  --text:#e6e9f2;--muted:#6b738f;--dim:#3d4460;
+  --blue:#5b8df6;--green:#3ecfaa;--orange:#f0854a;--purple:#b07cf8;
+  --yellow:#f5c842;--red:#f0554a;--pink:#e878b8;
+  --mono:'JetBrains Mono',monospace;
+  --sans:'Syne',sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);font-size:14px;line-height:1.6}
+
+/* ─── HEADER ─── */
+.hdr{
+  background:var(--bg2);border-bottom:1px solid var(--border2);
+  padding:0;display:flex;align-items:stretch;position:sticky;top:0;z-index:99
+}
+.hdr-brand{padding:14px 24px;border-right:1px solid var(--border2)}
+.hdr-brand .t1{font-size:16px;font-weight:800;letter-spacing:-.02em}
+.hdr-brand .t2{font-size:11px;color:var(--muted);font-family:var(--mono)}
+.hdr-nav{display:flex;align-items:center;gap:2px;padding:0 14px;overflow-x:auto;flex:1}
+.hdr-nav a{color:var(--muted);text-decoration:none;font-size:12px;font-weight:500;
+  padding:5px 11px;border-radius:6px;white-space:nowrap;font-family:var(--mono);transition:all .15s}
+.hdr-nav a:hover{color:var(--text);background:var(--bg3)}
+.hdr-pill{padding:14px 18px;border-left:1px solid var(--border2);margin-left:auto;display:flex;align-items:center}
+.pill{font-size:10px;font-family:var(--mono);padding:3px 10px;border-radius:20px;
+  background:rgba(91,141,246,.12);color:var(--blue);border:1px solid rgba(91,141,246,.3)}
+
+/* ─── LAYOUT ─── */
+.wrap{max-width:1300px;margin:0 auto;padding:32px 22px 80px}
+
+/* search bar */
+.search-wrap{margin-bottom:28px;position:relative}
+.search-wrap input{
+  width:100%;background:var(--bg2);border:1px solid var(--border2);
+  border-radius:10px;color:var(--text);font-family:var(--mono);font-size:14px;
+  padding:12px 16px 12px 42px;outline:none;transition:border-color .2s
+}
+.search-wrap input:focus{border-color:var(--blue)}
+.search-wrap .ico{position:absolute;left:14px;top:50%;transform:translateY(-50%);
+  color:var(--muted);font-size:16px;pointer-events:none}
+#search-count{font-size:12px;color:var(--muted);font-family:var(--mono);margin-top:6px;padding-left:4px}
+
+/* section header */
+.sec-hdr{display:flex;align-items:center;gap:12px;margin-bottom:14px;margin-top:32px}
+.sec-num{font-size:10px;font-family:var(--mono);color:var(--muted);letter-spacing:.1em;text-transform:uppercase}
+.sec-title{font-size:18px;font-weight:700}
+.sec-line{flex:1;height:1px;background:var(--border)}
+
+/* symbol grid */
+.sym-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:10px}
+
+/* symbol card */
+.sym-card{
+  background:var(--bg2);border:1px solid var(--border);border-radius:10px;
+  padding:14px 16px;display:flex;gap:14px;align-items:flex-start;
+  transition:border-color .2s;cursor:default
+}
+.sym-card:hover{border-color:var(--border2)}
+.sym-card.hidden{display:none}
+
+/* left badge */
+.sym-badge{
+  min-width:54px;height:54px;border-radius:8px;display:flex;align-items:center;
+  justify-content:center;font-family:var(--mono);font-size:20px;font-weight:700;
+  flex-shrink:0;line-height:1
+}
+.c-blue{background:rgba(91,141,246,.12);color:var(--blue);border:1px solid rgba(91,141,246,.2)}
+.c-green{background:rgba(62,207,170,.10);color:var(--green);border:1px solid rgba(62,207,170,.2)}
+.c-orange{background:rgba(240,133,74,.10);color:var(--orange);border:1px solid rgba(240,133,74,.2)}
+.c-purple{background:rgba(176,124,248,.10);color:var(--purple);border:1px solid rgba(176,124,248,.2)}
+.c-yellow{background:rgba(245,200,66,.10);color:var(--yellow);border:1px solid rgba(245,200,66,.2)}
+.c-red{background:rgba(240,85,74,.10);color:var(--red);border:1px solid rgba(240,85,74,.2)}
+.c-pink{background:rgba(232,120,184,.10);color:var(--pink);border:1px solid rgba(232,120,184,.2)}
+.c-dim{background:var(--bg3);color:var(--text);border:1px solid var(--border2)}
+
+/* right content */
+.sym-body{}
+.sym-name{font-size:14px;font-weight:700;margin-bottom:2px;color:var(--text)}
+.sym-unit{font-size:11px;font-family:var(--mono);color:var(--yellow);margin-bottom:4px}
+.sym-desc{font-size:12px;color:var(--muted);line-height:1.55}
+.sym-eq{font-family:var(--mono);font-size:11px;background:var(--bg3);
+  border-left:2px solid var(--dim);border-radius:0 4px 4px 0;
+  padding:3px 8px;margin-top:5px;color:var(--text)}
+.sym-tag{
+  display:inline-block;font-size:10px;font-family:var(--mono);
+  padding:1px 7px;border-radius:10px;margin-top:5px;margin-right:3px
+}
+.tag-blue{background:rgba(91,141,246,.12);color:var(--blue)}
+.tag-green{background:rgba(62,207,170,.10);color:var(--green)}
+.tag-orange{background:rgba(240,133,74,.10);color:var(--orange)}
+.tag-purple{background:rgba(176,124,248,.10);color:var(--purple)}
+.tag-yellow{background:rgba(245,200,66,.10);color:var(--yellow)}
+.tag-red{background:rgba(240,85,74,.10);color:var(--red)}
+
+/* greek table */
+.greek-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px}
+.greek-row{
+  background:var(--bg2);border:1px solid var(--border);border-radius:8px;
+  padding:10px 14px;display:flex;align-items:center;gap:12px
+}
+.greek-sym{font-size:22px;font-family:var(--mono);min-width:30px;color:var(--blue)}
+.greek-name{font-size:12px;font-weight:500}
+.greek-use{font-size:11px;color:var(--muted);font-family:var(--mono)}
+
+/* abbrev table */
+.abbrev-table{width:100%;border-collapse:collapse;font-size:13px}
+.abbrev-table th{background:var(--bg3);color:var(--muted);padding:8px 12px;
+  text-align:left;font-weight:500;border:1px solid var(--border);font-family:var(--mono);font-size:11px}
+.abbrev-table td{padding:8px 12px;border:1px solid var(--border)}
+.abbrev-table tr:hover td{background:rgba(255,255,255,.015)}
+.abbrev-table .abbr{font-family:var(--mono);font-weight:700;color:var(--blue)}
+.abbrev-table .full{color:var(--text)}
+.abbrev-table .unit{font-family:var(--mono);font-size:12px;color:var(--yellow)}
+.abbrev-table .note{font-size:12px;color:var(--muted)}
+
+/* unit table */
+.unit-box{background:var(--bg2);border:1px solid var(--border);border-radius:10px;overflow:hidden}
+
+/* constants */
+.const-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:10px}
+.const-card{background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:14px 16px}
+.const-sym{font-family:var(--mono);font-size:18px;font-weight:700;color:var(--orange);margin-bottom:4px}
+.const-name{font-size:13px;color:var(--muted);margin-bottom:6px}
+.const-val{font-family:var(--mono);font-size:13px;background:var(--bg3);
+  border-left:2px solid var(--orange);border-radius:0 5px 5px 0;padding:4px 10px;color:var(--text)}
+
+/* no-results */
+#no-results{display:none;text-align:center;padding:48px;color:var(--muted);font-family:var(--mono);font-size:14px}
+
+@media(max-width:600px){.sym-grid{grid-template-columns:1fr}.greek-grid{grid-template-columns:1fr 1fr}}
+@media print{
+  body{background:white;color:black;font-size:11px}
+  .hdr{background:white;border-bottom:2px solid #333;position:relative}
+  .hdr-nav,.search-wrap{display:none}
+  .sym-card,.greek-row,.const-card{background:white;border:1px solid #ccc}
+  .sym-badge{background:#eee!important;color:#333!important;border:1px solid #ccc!important}
+  .sym-desc,.greek-use,.const-name{color:#555}
+  .sym-eq,.const-val{background:#f5f5f5;color:black}
+}
+</style>
+</head>
+<body>
+
+<header class="hdr">
+  <div class="hdr-brand">
+    <div class="t1">Field Theory</div>
+    <div class="t2">Symbols &amp; Notation Glossary</div>
+  </div>
+  <nav class="hdr-nav">
+    <a href="#constants">Constants</a>
+    <a href="#greek">Greek Letters</a>
+    <a href="#antenna">Antenna</a>
+    <a href="#array">Arrays</a>
+    <a href="#waves">Waves</a>
+    <a href="#abbrev">Abbreviations</a>
+    <a href="#units">Units</a>
+    <a href="#trig">Trig IDs</a>
+  </nav>
+  <div class="hdr-pill"><span class="pill">Prof. Slides Only</span></div>
+</header>
+
+<main class="wrap">
+
+  <!-- SEARCH -->
+  <div class="search-wrap">
+    <span class="ico">⌕</span>
+    <input type="text" id="search" placeholder="Search symbol, name, unit, or description…" autocomplete="off">
+    <div id="search-count"></div>
+  </div>
+  <div id="no-results">No symbols found. Try a different keyword.</div>
+
+  <!-- ═══════════════════════════════════════════════ -->
+  <!-- SECTION 1: NATURAL CONSTANTS                   -->
+  <!-- ═══════════════════════════════════════════════ -->
+  <section id="constants">
+    <div class="sec-hdr">
+      <span class="sec-num">01</span>
+      <h2 class="sec-title">Natural Constants</h2>
+      <div class="sec-line"></div>
+    </div>
+    <div class="const-grid">
+      <div class="const-card">
+        <div class="const-sym">c</div>
+        <div class="const-name">Speed of light (free space)</div>
+        <div class="const-val">3 × 10⁸ m/s</div>
+      </div>
+      <div class="const-card">
+        <div class="const-sym">ε₀</div>
+        <div class="const-name">Vacuum permittivity</div>
+        <div class="const-val">8.854 × 10⁻¹² As/Vm  (F/m)</div>
+      </div>
+      <div class="const-card">
+        <div class="const-sym">μ₀</div>
+        <div class="const-name">Vacuum permeability</div>
+        <div class="const-val">1.256 × 10⁻⁶ N/A²  (H/m)</div>
+      </div>
+      <div class="const-card">
+        <div class="const-sym">Z₀</div>
+        <div class="const-name">Wave impedance of free space</div>
+        <div class="const-val">≈ 377 Ω = √(μ₀/ε₀)</div>
+      </div>
+      <div class="const-card">
+        <div class="const-sym">k_B</div>
+        <div class="const-name">Boltzmann's constant</div>
+        <div class="const-val">1.3806 × 10⁻²³ J/K</div>
+      </div>
+      <div class="const-card">
+        <div class="const-sym">h</div>
+        <div class="const-name">Planck's constant</div>
+        <div class="const-val">6.626 × 10⁻³⁴ Js</div>
+      </div>
+      <div class="const-card">
+        <div class="const-sym">e</div>
+        <div class="const-name">Elementary charge</div>
+        <div class="const-val">1.602 × 10⁻¹⁹ C</div>
+      </div>
+      <div class="const-card">
+        <div class="const-sym">π</div>
+        <div class="const-name">Pi</div>
+        <div class="const-val">3.14159265…</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════ -->
+  <!-- SECTION 2: GREEK LETTERS                        -->
+  <!-- ═══════════════════════════════════════════════ -->
+  <section id="greek">
+    <div class="sec-hdr">
+      <span class="sec-num">02</span>
+      <h2 class="sec-title">Greek Letters Used in This Course</h2>
+      <div class="sec-line"></div>
+    </div>
+    <div class="greek-grid">
+      <div class="greek-row"><span class="greek-sym">α</span><div><div class="greek-name">Alpha</div><div class="greek-use">attenuation constant · progressive phase shift (arrays)</div></div></div>
+      <div class="greek-row"><span class="greek-sym">β</span><div><div class="greek-name">Beta</div><div class="greek-use">phase constant (propagation)</div></div></div>
+      <div class="greek-row"><span class="greek-sym">γ</span><div><div class="greek-name">Gamma</div><div class="greek-use">propagation constant γ = α + jβ</div></div></div>
+      <div class="greek-row"><span class="greek-sym">δ</span><div><div class="greek-name">Delta (small)</div><div class="greek-use">skin depth δ = √(2/ωμσ)</div></div></div>
+      <div class="greek-row"><span class="greek-sym">Δ</span><div><div class="greek-name">Delta (cap)</div><div class="greek-use">Δl = infinitesimal dipole length</div></div></div>
+      <div class="greek-row"><span class="greek-sym">ε</span><div><div class="greek-name">Epsilon</div><div class="greek-use">permittivity ε = ε₀εᵣ · efficiency ε_rad, ε_tot</div></div></div>
+      <div class="greek-row"><span class="greek-sym">ε₀</span><div><div class="greek-name">Epsilon nought</div><div class="greek-use">vacuum permittivity (8.854 × 10⁻¹² F/m)</div></div></div>
+      <div class="greek-row"><span class="greek-sym">εᵣ</span><div><div class="greek-name">Epsilon r</div><div class="greek-use">relative permittivity (dielectric constant)</div></div></div>
+      <div class="greek-row"><span class="greek-sym">η</span><div><div class="greek-name">Eta</div><div class="greek-use">wave impedance η = √(μ/ε)</div></div></div>
+      <div class="greek-row"><span class="greek-sym">θ</span><div><div class="greek-name">Theta</div><div class="greek-use">elevation angle (0°=z-axis, 90°=xy-plane)</div></div></div>
+      <div class="greek-row"><span class="greek-sym">λ</span><div><div class="greek-name">Lambda</div><div class="greek-use">wavelength λ = c/f [meters]</div></div></div>
+      <div class="greek-row"><span class="greek-sym">μ</span><div><div class="greek-name">Mu</div><div class="greek-use">permeability μ = μ₀μᵣ</div></div></div>
+      <div class="greek-row"><span class="greek-sym">μ₀</span><div><div class="greek-name">Mu nought</div><div class="greek-use">vacuum permeability (1.256 × 10⁻⁶ H/m)</div></div></div>
+      <div class="greek-row"><span class="greek-sym">ρ</span><div><div class="greek-name">Rho</div><div class="greek-use">charge density [C/m³]</div></div></div>
+      <div class="greek-row"><span class="greek-sym">σ</span><div><div class="greek-name">Sigma</div><div class="greek-use">electrical conductivity [S/m]</div></div></div>
+      <div class="greek-row"><span class="greek-sym">φ</span><div><div class="greek-name">Phi (small)</div><div class="greek-use">azimuth angle (rotation in xy-plane)</div></div></div>
+      <div class="greek-row"><span class="greek-sym">Φ</span><div><div class="greek-name">Phi (cap)</div><div class="greek-use">scalar potential · phase</div></div></div>
+      <div class="greek-row"><span class="greek-sym">ψ</span><div><div class="greek-name">Psi</div><div class="greek-use">array phase parameter ψ = kd·cosθ + α</div></div></div>
+      <div class="greek-row"><span class="greek-sym">ω</span><div><div class="greek-name">Omega (small)</div><div class="greek-use">angular frequency ω = 2πf [rad/s]</div></div></div>
+      <div class="greek-row"><span class="greek-sym">Ω</span><div><div class="greek-name">Omega (cap)</div><div class="greek-use">unit of resistance / impedance [Ohms]</div></div></div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════ -->
+  <!-- SECTION 3: ANTENNA SYMBOLS                      -->
+  <!-- ═══════════════════════════════════════════════ -->
+  <section id="antenna">
+    <div class="sec-hdr">
+      <span class="sec-num">03</span>
+      <h2 class="sec-title">Antenna Symbols</h2>
+      <div class="sec-line"></div>
+    </div>
+    <div class="sym-grid" id="sym-antenna">
+
+      <div class="sym-card" data-tags="hpbw half power beamwidth angle degrees">
+        <div class="sym-badge c-blue">θ<sub style="font-size:11px">HPBW</sub></div>
+        <div class="sym-body">
+          <div class="sym-name">Half Power Beamwidth</div>
+          <div class="sym-unit">unit: degrees [°] or radians [rad]</div>
+          <div class="sym-desc">Angular width of the main lobe between the two points where the power drops to half (−3 dB) of the peak. Smaller = more focused beam.</div>
+          <div class="sym-eq">θ_HPBW ≈ 0.886 · λ/(N·d)  [rad]   (for Nd ≫ λ)</div>
+          <span class="sym-tag tag-blue">antenna pattern</span>
+          <span class="sym-tag tag-green">key exam formula</span>
+        </div>
+      </div>
+
+      <div class="sym-card" data-tags="fnbw first null beamwidth">
+        <div class="sym-badge c-blue">θ<sub style="font-size:11px">FNBW</sub></div>
+        <div class="sym-body">
+          <div class="sym-name">First Null Beamwidth</div>
+          <div class="sym-unit">unit: degrees [°] or radians [rad]</div>
+          <div class="sym-desc">Angular width between the first nulls on either side of the main lobe. Approx. twice the HPBW.</div>
+          <div class="sym-eq">θ_HPBW ≈ θ_FNBW / 2</div>
+          <span class="sym-tag tag-blue">antenna pattern</span>
+        </div>
+      </div>
+
+      <div class="sym-card" data-tags="directivity D0 gain pattern">
+        <div class="sym-badge c-green">D₀</div>
+        <div class="sym-body">
+          <div class="sym-name">Directivity (maximum)</div>
+          <div class="sym-unit">unit: dimensionless or dBi</div>
+          <div class="sym-desc">Ratio of the antenna's maximum radiation intensity to that of an isotropic radiator with the same total radiated power.</div>
+          <div class="sym-eq">D₀ = 4π / ∫∫|F(θ,φ)|²sinθ dθ dφ</div>
+          <div class="sym-eq">D₀ ≈ 2·N·d/λ  (large uniform array)</div>
+          <span class="sym-tag tag-green">performance</span>
+        </div>
+      </div>
+
+      <div class="sym-card" data-tags="gain G efficiency directivity">
+        <div class="sym-badge c-green">G</div>
+        <div class="sym-body">
+          <div class="sym-name">Antenna Gain</div>
+          <div class="sym-unit">unit: dimensionless or dBi</div>
+          <div class="sym-desc">Directivity reduced by the antenna's radiation efficiency. Accounts for ohmic and mismatch losses.</div>
+          <div class="sym-eq">G = ε_rad · D₀</div>
+          <span class="sym-tag tag-green">performance</span>
+          <span class="sym-tag tag-orange">≠ Directivity</span>
+        </div>
+      </div>
+
+      <div class="sym-card" data-tags="radiation efficiency epsilon rad losses">
+        <div class="sym-badge c-orange">ε<sub style="font-size:11px">rad</sub></div>
+        <div class="sym-body">
+          <div class="sym-name">Radiation Efficiency</div>
+          <div class="sym-unit">unit: dimensionless (0 to 1)</div>
+          <div class="sym-desc">Fraction of input power that is actually radiated. Reduced by ohmic (resistive) losses in the antenna conductor.</div>
+          <div class="sym-eq">ε_rad = R_rad / (R_rad + R_L) = P_rad / P_in</div>
+          <span class="sym-tag tag-orange">efficiency</span>
+        </div>
+      </div>
+
+      <div class="sym-card" data-tags="total efficiency epsilon conduction dielectric reflection">
+        <div class="sym-badge c-orange">ε<sub style="font-size:11px">tot</sub></div>
+        <div class="sym-body">
+          <div class="sym-name">Total Efficiency</div>
+          <div class="sym-unit">unit: dimensionless (0 to 1)</div>
+          <div class="sym-desc">Combines all loss mechanisms: conduction (ε_c), dielectric (ε_d), and impedance mismatch reflection (ε_r).</div>
+          <div class="sym-eq">ε_tot = ε_c · ε_d · ε_r</div>
+          <div class="sym-eq">ε_r = 1 − |Γ|²  (reflection efficiency)</div>
+          <span class="sym-tag tag-orange">efficiency</span>
+        </div>
+      </div>
+
+      <div class="sym-card" data-tags="normalized pattern F theta phi field strength">
+        <div class="sym-badge c-blue">F(θ,φ)</div>
+        <div class="sym-body">
+          <div class="sym-name">Normalized Field Pattern</div>
+          <div class="sym-unit">unit: dimensionless (0 to 1)</div>
+          <div class="sym-desc">The antenna's radiation pattern normalized to its maximum value. Used to show directional behaviour without magnitude.</div>
+          <div class="sym-eq">F(θ,φ) = E(θ,φ) / E₀</div>
+          <div class="sym-eq">Hertzian/short dipole:  F(θ) = sinθ</div>
+          <span class="sym-tag tag-blue">pattern</span>
+        </div>
+      </div>
+
+      <div class="sym-card" data-tags="radiation resistance R_rad power radiated ohm">
+        <div class="sym-badge c-red">R<sub style="font-size:11px">rad</sub></div>
+        <div class="sym-body">
+          <div class="sym-name">Radiation Resistance</div>
+          <div class="sym-unit">unit: Ohms [Ω]</div>
+          <div class="sym-desc">Equivalent resistance that dissipates power equal to the radiated power. Higher = more efficient radiator.</div>
+          <div class="sym-eq">R_rad,ideal = 80π²(Δl/λ)²  [Ω]</div>
+          <div class="sym-eq">R_rad,short = 20π²(l/λ)²   [Ω]</div>
+          <span class="sym-tag tag-red">impedance</span>
+        </div>
+      </div>
+
+      <div class="sym-card" data-tags="loss resistance R_L ohmic losses">
+        <div class="sym-badge c-red">R<sub style="font-size:11px">L</sub></div>
+        <div class="sym-body">
+          <div class="sym-name">Loss (Ohmic) Resistance</div>
+          <div class="sym-unit">unit: Ohms [Ω]</div>
+          <div class="sym-desc">Resistance due to conductor losses (skin effect). Represents power lost as heat, not radiated.</div>
+          <div class="sym-eq">R_L,ideal = l/(2πa) · √(ωμ/2σ)</div>
+          <div class="sym-eq">R_L,short = (1/3) · R_L,ideal</div>
+          <span class="sym-tag tag-red">impedance</span>
+        </div>
+      </div>
+
+      <div class="sym-card" data-tags="input impedance Z_A antenna reactance">
+        <div class="sym-badge c-red">Z<sub style="font-size:11px">A</sub></div>
+        <div class="sym-body">
+          <div class="sym-name">Antenna Input Impedance</div>
+          <div class="sym-unit">unit: Ohms [Ω]</div>
+          <div class="sym-desc">Complex impedance at the antenna feed terminals. Real part = R_rad + R_L. Imaginary part = reactance from near-field energy storage.</div>
+          <div class="sym-eq">Z_A = R_A + jX_A = (R_rad + R_L) + jX_A</div>
+          <span class="sym-tag tag-red">impedance</span>
+        </div>
+      </div>
+
+      <div class="sym-card" data-tags="reflection coefficient Gamma mismatch">
+        <div class="sym-badge c-purple">Γ</div>
+        <div class="sym-body">
+          <div class="sym-name">Reflection Coefficient</div>
+          <div class="sym-unit">unit: dimensionless (complex)</div>
+          <div class="sym-desc">Ratio of reflected to incident wave amplitude at the feed. Zero means perfect impedance matching.</div>
+          <div class="sym-eq">Γ = (Z_in − Z₀) / (Z_in + Z₀)</div>
+          <div class="sym-eq">ε_r = 1 − |Γ|²</div>
+          <span class="sym-tag tag-purple">impedance matching</span>
+        </div>
+      </div>
+
+      <div class="sym-card" data-tags="effective area aperture a_e lambda">
+        <div class="sym-badge c-green">a<sub style="font-size:11px">e</sub></div>
+        <div class="sym-body">
+          <div class="sym-name">Effective Aperture Area</div>
+          <div class="sym-unit">unit: m²</div>
+          <div class="sym-desc">The effective area that captures incoming power. Relates gain to received power from an incident plane wave.</div>
+          <div class="sym-eq">a_e = (λ²/4π) · G</div>
+          <div class="sym-eq">P_received = S_av · a_e</div>
+          <span class="sym-tag tag-green">receiving antenna</span>
+        </div>
+      </div>
+
+      <div class="sym-card" data-tags="radiated power P_rad watt">
+        <div class="sym-badge c-yellow">P<sub style="font-size:11px">rad</sub></div>
+        <div class="sym-body">
+          <div class="sym-name">Radiated Power</div>
+          <div class="sym-unit">unit: Watts [W]</div>
+          <div class="sym-desc">Total electromagnetic power radiated by the antenna into free space.</div>
+          <div class="sym-eq">P_rad,ideal = (π/3)·Z₀·I₀²·(Δl/λ)²</div>
+          <div class="sym-eq">P_rad,short = (π/12)·Z₀·I₀²·(l/λ)²</div>
+          <span class="sym-tag tag-yellow">power</span>
+        </div>
+      </div>
+
+      <div class="sym-card" data-tags="E field electric far-field theta">
+        <div class="sym-badge c-blue">E<sub style="font-size:11px">ff</sub></div>
+        <div class="sym-body">
+          <div class="sym-name">Far-field Electric Field</div>
+          <div class="sym-unit">unit: V/m</div>
+          <div class="sym-desc">The electric field component in the far-field region (r ≫ λ). Decays as 1/r. Polarized in the θ-direction for a dipole.</div>
+          <div class="sym-eq">E_ff = jZ₀·kI₀Δl/(4π) · e⁻ʲᵏʳ/r · sinθ</div>
+          <span class="sym-tag tag-blue">fields</span>
+          <span class="sym-tag tag-blue">θ-polarized</span>
+        </div>
+      </div>
+
+      <div class="sym-card" data-tags="H field magnetic far-field phi">
+        <div class="sym-badge c-blue">H<sub style="font-size:11px">ff</sub></div>
+        <div class="sym-body">
+          <div class="sym-name">Far-field Magnetic Field</div>
+          <div class="sym-unit">unit: A/m</div>
+          <div class="sym-desc">The magnetic field in the far-field. Always perpendicular to E-field. Related by wave impedance Z₀.</div>
+          <div class="sym-eq">H_ff = E_ff / Z₀ &nbsp; (φ-direction)</div>
+          <span class="sym-tag tag-blue">fields</span>
+          <span class="sym-tag tag-blue">φ-polarized</span>
+        </div>
+      </div>
+
+      <div class="sym-card" data-tags="SLL side lobe level dB">
+        <div class="sym-badge c-red">SLL</div>
+        <div class="sym-body">
+          <div class="sym-name">Side Lobe Level</div>
+          <div class="sym-unit">unit: dB (always negative for side lobes)</div>
+          <div class="sym-desc">Amplitude of the first side lobe relative to the main lobe peak. More negative = weaker side lobes = better.</div>
+          <div class="sym-eq">SLL = 20·log[1/(N·sin(3π/2N))]  [dB]</div>
+          <span class="sym-tag tag-red">array pattern</span>
+        </div>
+      </div>
+
+      <div class="sym-card" data-tags="far field region distance D lambda Fraunhofer">
+        <div class="sym-badge c-dim">r<sub style="font-size:11px">ff</sub></div>
+        <div class="sym-body">
+          <div class="sym-name">Far-field Distance</div>
+          <div class="sym-unit">unit: meters [m]</div>
+          <div class="sym-desc">Minimum distance from the antenna where the radiation pattern is independent of distance (Fraunhofer condition).</div>
+          <div class="sym-eq">r > 2D² / λ</div>
+          <div class="sym-desc" style="margin-top:5px">D = largest dimension of the antenna, λ = wavelength</div>
+          <span class="sym-tag tag-yellow">geometry</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════ -->
+  <!-- SECTION 4: ARRAY SYMBOLS                        -->
+  <!-- ═══════════════════════════════════════════════ -->
+  <section id="array">
+    <div class="sec-hdr">
+      <span class="sec-num">04</span>
+      <h2 class="sec-title">Array Symbols</h2>
+      <div class="sec-line"></div>
+    </div>
+    <div class="sym-grid" id="sym-array">
+
+      <div class="sym-card" data-tags="array factor AF normalized pattern">
+        <div class="sym-badge c-blue">AF</div>
+        <div class="sym-body">
+          <div class="sym-name">Array Factor</div>
+          <div class="sym-unit">unit: dimensionless (normalized 0 to 1)</div>
+          <div class="sym-desc">Describes how N identical elements combine in space. Independent of element type — depends only on geometry, spacing, and phase shifts.</div>
+          <div class="sym-eq">AF = (1/N) · sin(Nψ/2) / sin(ψ/2)</div>
+          <span class="sym-tag tag-blue">array</span>
+          <span class="sym-tag tag-green">key formula</span>
+        </div>
+      </div>
+
+      <div class="sym-card" data-tags="psi phase parameter array spacing angle">
+        <div class="sym-badge c-purple">ψ</div>
+        <div class="sym-body">
+          <div class="sym-name">Array Phase Parameter</div>
+          <div class="sym-unit">unit: radians [rad]</div>
+          <div class="sym-desc">Combined phase shift between adjacent elements due to geometry (path length difference kd·cosθ) and applied phase shift α.</div>
+          <div class="sym-eq">ψ = k·d·cosθ + α</div>
+          <span class="sym-tag tag-purple">array</span>
+        </div>
+      </div>
+
+      <div class="sym-card" data-tags="N number of elements array">
+        <div class="sym-badge c-green">N</div>
+        <div class="sym-body">
+          <div class="sym-name">Number of Array Elements</div>
+          <div class="sym-unit">unit: dimensionless integer</div>
+          <div class="sym-desc">Total count of radiating elements in the array. Increasing N narrows the beam, reduces SLL, and increases directivity.</div>
+          <div class="sym-eq">D₀ ≈ N  (for d=λ/2, broadside)</div>
+          <span class="sym-tag tag-green">array design</span>
+        </div>
+      </div>
+
+      <div class="sym-card" data-tags="d spacing element distance lambda">
+        <div class="sym-badge c-green">d</div>
+        <div class="sym-body">
+          <div class="sym-name">Element Spacing</div>
+          <div class="sym-unit">unit: meters [m], often expressed as λ/2</div>
+          <div class="sym-desc">Distance between adjacent array elements. Most common choice is d = λ/2 to avoid grating lobes while maximizing aperture.</div>
+          <div class="sym-eq">d = λ/2  →  no grating lobes (broadside)</div>
+          <div class="sym-eq">d = λ   →  grating lobes at θ = 0°, 180°</div>
+          <span class="sym-tag tag-green">geometry</span>
+        </div>
+      </div>
+
+      <div class="sym-card" data-tags="alpha progressive phase shift steering beam">
+        <div class="sym-badge c-orange">α</div>
+        <div class="sym-body">
+          <div class="sym-name">Progressive Phase Shift</div>
+          <div class="sym-unit">unit: radians [rad]</div>
+          <div class="sym-desc">Phase applied progressively between elements to electronically steer the main beam. α = 0 gives broadside beam at θ = 90°.</div>
+          <div class="sym-eq">α = −k·d·cosθ₀  (steer to θ₀)</div>
+          <div class="sym-eq">α = 0  →  broadside (θ = 90°)</div>
+          <div class="sym-eq">α = −kd  →  endfire (θ = 0°)</div>
+          <span class="sym-tag tag-orange">beam steering</span>
+        </div>
+      </div>
+
+      <div class="sym-card" data-tags="theta_m main beam direction maximum">
+        <div class="sym-badge c-blue">θ<sub style="font-size:11px">m</sub></div>
+        <div class="sym-body">
+          <div class="sym-name">Main Beam Direction</div>
+          <div class="sym-unit">unit: degrees [°] or radians [rad]</div>
+          <div class="sym-desc">The elevation angle where the array factor reaches its maximum. Set by the progressive phase shift α.</div>
+          <div class="sym-eq">θ_m = cos⁻¹(λ·α / 2π·d)</div>
+          <span class="sym-tag tag-blue">pattern</span>
+        </div>
+      </div>
+
+      <div class="sym-card" data-tags="theta_n null position array factor zero">
+        <div class="sym-badge c-blue">θ<sub style="font-size:11px">n</sub></div>
+        <div class="sym-body">
+          <div class="sym-name">Null Positions</div>
+          <div class="sym-unit">unit: degrees [°] or radians [rad]</div>
+          <div class="sym-desc">Angles where the array factor equals zero. N elements produce N−1 nulls between 0° and 180°.</div>
+          <div class="sym-eq">θ_n = cos⁻¹(−α/(kd) ± nλ/(Nd))</div>
+          <div class="sym-desc" style="margin-top:4px">n = 1, 2, 3… (integer, not multiples of N)</div>
+          <span class="sym-tag tag-blue">pattern</span>
+        </div>
+      </div>
+
+      <div class="sym-card" data-tags="I_n current amplitude excitation element">
+        <div class="sym-badge c-yellow">I<sub style="font-size:11px">n</sub></div>
+        <div class="sym-body">
+          <div class="sym-name">Element Excitation Current</div>
+          <div class="sym-unit">unit: Amperes [A]</div>
+          <div class="sym-desc">Current amplitude feeding the n-th element. For uniform arrays, all I_n = I = constant. Tapering I_n reduces SLL.</div>
+          <div class="sym-eq">Uniform: I₀ = I₁ = … = I_N₋₁</div>
+          <div class="sym-eq">Tapered [1,2,2,1] → SLL ≈ −20 dB</div>
+          <span class="sym-tag tag-yellow">excitation</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════ -->
+  <!-- SECTION 5: WAVE PROPAGATION SYMBOLS             -->
+  <!-- ═══════════════════════════════════════════════ -->
+  <section id="waves">
+    <div class="sec-hdr">
+      <span class="sec-num">05</span>
+      <h2 class="sec-title">Wave Propagation Symbols</h2>
+      <div class="sec-line"></div>
+    </div>
+    <div class="sym-grid" id="sym-waves">
+
+      <div class="sym-card" data-tags="wavelength lambda meters frequency">
+        <div class="sym-badge c-green">λ</div>
+        <div class="sym-body">
+          <div class="sym-name">Wavelength</div>
+          <div class="sym-unit">unit: meters [m]</div>
+          <div class="sym-desc">Spatial period of the electromagnetic wave. The most fundamental scaling parameter in antenna design.</div>
+          <div class="sym-eq">λ = c / f = 3×10⁸ / f</div>
+          <div class="sym-eq">At 1 GHz: λ = 0.30 m = 30 cm</div>
+          <span class="sym-tag tag-green">fundamental</span>
+        </div>
+      </div>
+
+      <div class="sym-card" data-tags="frequency f hertz GHz oscillation">
+        <div class="sym-badge c-green">f</div>
+        <div class="sym-body">
+          <div class="sym-name">Frequency</div>
+          <div class="sym-unit">unit: Hertz [Hz], GHz = 10⁹ Hz</div>
+          <div class="sym-desc">Number of oscillation cycles per second. Determines wavelength and all frequency-dependent antenna parameters.</div>
+          <div class="sym-eq">f = c / λ = 1 / T</div>
+          <span class="sym-tag tag-green">fundamental</span>
+        </div>
+      </div>
+
+      <div class="sym-card" data-tags="wave number k 2pi lambda rad/m">
+        <div class="sym-badge c-blue">k</div>
+        <div class="sym-body">
+          <div class="sym-name">Wave Number (Propagation Constant)</div>
+          <div class="sym-unit">unit: rad/m</div>
+          <div class="sym-desc">Spatial frequency of the wave. Appears in all phase calculations — how much phase accumulates per meter of travel.</div>
+          <div class="sym-eq">k = 2π / λ = ω√(με) = ω/c</div>
+          <span class="sym-tag tag-blue">propagation</span>
+        </div>
+      </div>
+
+      <div class="sym-card" data-tags="omega angular frequency rad/s 2pi f">
+        <div class="sym-badge c-blue">ω</div>
+        <div class="sym-body">
+          <div class="sym-name">Angular Frequency</div>
+          <div class="sym-unit">unit: rad/s</div>
+          <div class="sym-desc">Time-domain oscillation rate. Appears in Maxwell's equations and all time-harmonic field expressions.</div>
+          <div class="sym-eq">ω = 2πf</div>
+          <span class="sym-tag tag-blue">propagation</span>
+        </div>
+      </div>
+
+      <div class="sym-card" data-tags="wave impedance Z0 eta medium">
+        <div class="sym-badge c-orange">Z₀ / η</div>
+        <div class="sym-body">
+          <div class="sym-name">Wave Impedance of Medium</div>
+          <div class="sym-unit">unit: Ohms [Ω]</div>
+          <div class="sym-desc">Ratio of electric to magnetic field amplitude in a plane wave. For free space Z₀ ≈ 377 Ω.</div>
+          <div class="sym-eq">Z = η = √(μ/ε)</div>
+          <div class="sym-eq">Z₀ = √(μ₀/ε₀) ≈ 377 Ω (free space)</div>
+          <span class="sym-tag tag-orange">media</span>
+        </div>
+      </div>
+
+      <div class="sym-card" data-tags="skin depth delta conductor attenuation">
+        <div class="sym-badge c-purple">δ</div>
+        <div class="sym-body">
+          <div class="sym-name">Skin Depth</div>
+          <div class="sym-unit">unit: meters [m]</div>
+          <div class="sym-desc">Depth at which the wave amplitude decays to 1/e (≈37%) in a conductor. Determines effective conductor cross-section at high frequencies.</div>
+          <div class="sym-eq">δ = √(2 / ωμσ)</div>
+          <span class="sym-tag tag-purple">conductor</span>
+        </div>
+      </div>
+
+      <div class="sym-card" data-tags="attenuation constant alpha Np/m loss">
+        <div class="sym-badge c-red">α</div>
+        <div class="sym-body">
+          <div class="sym-name">Attenuation Constant</div>
+          <div class="sym-unit">unit: Np/m (nepers per meter)</div>
+          <div class="sym-desc">Describes amplitude decay of wave per unit distance. Not to be confused with array phase shift α (context determines meaning).</div>
+          <div class="sym-eq">α = ω√(με/2) · (√(1+(σ/ωε)²) − 1)^½</div>
+          <span class="sym-tag tag-red">propagation</span>
+        </div>
+      </div>
+
+      <div class="sym-card" data-tags="phase constant beta rad/m propagation">
+        <div class="sym-badge c-blue">β</div>
+        <div class="sym-body">
+          <div class="sym-name">Phase Constant</div>
+          <div class="sym-unit">unit: rad/m</div>
+          <div class="sym-desc">Rate of phase change per unit distance. In lossless media β = k = 2π/λ. In lossy media β ≠ k.</div>
+          <div class="sym-eq">β = ω√(με/2) · (√(1+(σ/ωε)²) + 1)^½</div>
+          <span class="sym-tag tag-blue">propagation</span>
+        </div>
+      </div>
+
+      <div class="sym-card" data-tags="refractive index n epsilon_r mu_r medium">
+        <div class="sym-badge c-green">n</div>
+        <div class="sym-body">
+          <div class="sym-name">Refractive Index</div>
+          <div class="sym-unit">unit: dimensionless</div>
+          <div class="sym-desc">Ratio of speed of light in vacuum to that in the medium. Determines wave slowdown in dielectric materials.</div>
+          <div class="sym-eq">n = √(μᵣ · εᵣ)</div>
+          <span class="sym-tag tag-green">media</span>
+        </div>
+      </div>
+
+      <div class="sym-card" data-tags="permittivity epsilon dielectric constant material">
+        <div class="sym-badge c-orange">ε</div>
+        <div class="sym-body">
+          <div class="sym-name">Permittivity</div>
+          <div class="sym-unit">unit: F/m (Farads per meter)</div>
+          <div class="sym-desc">Material property describing how it polarizes in an electric field. Determines wave speed and impedance in a medium.</div>
+          <div class="sym-eq">ε = ε₀ · εᵣ + σ/(jω)</div>
+          <div class="sym-eq">ε₀ = 8.854 × 10⁻¹² F/m</div>
+          <span class="sym-tag tag-orange">material</span>
+        </div>
+      </div>
+
+      <div class="sym-card" data-tags="permeability mu magnetic material">
+        <div class="sym-badge c-orange">μ</div>
+        <div class="sym-body">
+          <div class="sym-name">Permeability</div>
+          <div class="sym-unit">unit: H/m (Henries per meter)</div>
+          <div class="sym-desc">Material property for magnetic polarization. For most antenna materials μᵣ = 1 (non-magnetic).</div>
+          <div class="sym-eq">μ = μ₀ · μᵣ</div>
+          <div class="sym-eq">μ₀ = 1.256 × 10⁻⁶ H/m</div>
+          <span class="sym-tag tag-orange">material</span>
+        </div>
+      </div>
+
+      <div class="sym-card" data-tags="free space loss alpha_f path loss dB Friis">
+        <div class="sym-badge c-red">α<sub style="font-size:11px">f</sub></div>
+        <div class="sym-body">
+          <div class="sym-name">Free Space Path Loss</div>
+          <div class="sym-unit">unit: dB</div>
+          <div class="sym-desc">Power loss due to geometric spreading of the spherical wave over distance r. Not a material loss — it's geometric dilution.</div>
+          <div class="sym-eq">α_f(dB) = 20·log₁₀(4πr/λ)</div>
+          <span class="sym-tag tag-red">link budget</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════ -->
+  <!-- SECTION 6: ABBREVIATIONS TABLE                  -->
+  <!-- ═══════════════════════════════════════════════ -->
+  <section id="abbrev">
+    <div class="sec-hdr">
+      <span class="sec-num">06</span>
+      <h2 class="sec-title">Abbreviations</h2>
+      <div class="sec-line"></div>
+    </div>
+    <div class="unit-box">
+      <table class="abbrev-table">
+        <thead>
+          <tr><th>Abbr.</th><th>Full Name</th><th>Unit / Value</th><th>Notes</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="abbr">HPBW</td><td class="full">Half Power Beam Width</td><td class="unit">° or rad</td><td class="note">Angle where power = 0.5 × peak (−3 dB point)</td></tr>
+          <tr><td class="abbr">FNBW</td><td class="full">First Null Beam Width</td><td class="unit">° or rad</td><td class="note">≈ 2 × HPBW</td></tr>
+          <tr><td class="abbr">SLL</td><td class="full">Side Lobe Level</td><td class="unit">dB</td><td class="note">First sidelobe relative to main lobe</td></tr>
+          <tr><td class="abbr">AF</td><td class="full">Array Factor</td><td class="unit">—</td><td class="note">Geometry-only radiation pattern</td></tr>
+          <tr><td class="abbr">EF</td><td class="full">Element Factor</td><td class="unit">—</td><td class="note">Single element radiation pattern</td></tr>
+          <tr><td class="abbr">TEM</td><td class="full">Transverse Electromagnetic</td><td class="unit">—</td><td class="note">Wave with E⊥H⊥propagation direction</td></tr>
+          <tr><td class="abbr">TE</td><td class="full">Transverse Electric</td><td class="unit">—</td><td class="note">No E-field in propagation direction (waveguides)</td></tr>
+          <tr><td class="abbr">TM</td><td class="full">Transverse Magnetic</td><td class="unit">—</td><td class="note">No H-field in propagation direction (waveguides)</td></tr>
+          <tr><td class="abbr">PEC</td><td class="full">Perfect Electric Conductor</td><td class="unit">σ = ∞</td><td class="note">Used in image theory (ground plane)</td></tr>
+          <tr><td class="abbr">SNR</td><td class="full">Signal-to-Noise Ratio</td><td class="unit">dB</td><td class="note">P_signal / P_noise</td></tr>
+          <tr><td class="abbr">dBi</td><td class="full">Decibels relative to Isotropic</td><td class="unit">dB</td><td class="note">Gain/directivity referenced to isotropic antenna</td></tr>
+          <tr><td class="abbr">dBm</td><td class="full">Decibels relative to 1 milliwatt</td><td class="unit">dBm</td><td class="note">P(dBm) = 10·log₁₀(P[mW])</td></tr>
+          <tr><td class="abbr">SF</td><td class="full">Space Factor</td><td class="unit">—</td><td class="note">Phase integral over current distribution</td></tr>
+          <tr><td class="abbr">DOF</td><td class="full">Degrees of Freedom</td><td class="unit">—</td><td class="note">N−1 nulls placeable with N elements</td></tr>
+          <tr><td class="abbr">2D/3D</td><td class="full">Two/Three Dimensional</td><td class="unit">—</td><td class="note">Planar vs. volumetric array configurations</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════ -->
+  <!-- SECTION 7: UNITS REFERENCE                      -->
+  <!-- ═══════════════════════════════════════════════ -->
+  <section id="units">
+    <div class="sec-hdr">
+      <span class="sec-num">07</span>
+      <h2 class="sec-title">Units Reference</h2>
+      <div class="sec-line"></div>
+    </div>
+    <div class="unit-box">
+      <table class="abbrev-table">
+        <thead>
+          <tr><th>Quantity</th><th>Symbol</th><th>SI Unit</th><th>Common in this course</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="full">Speed of light</td><td class="abbr">c</td><td class="unit">m/s</td><td class="note">3 × 10⁸ m/s (memorize!)</td></tr>
+          <tr><td class="full">Wavelength</td><td class="abbr">λ</td><td class="unit">m</td><td class="note">Often given as cm or mm at microwave frequencies</td></tr>
+          <tr><td class="full">Frequency</td><td class="abbr">f</td><td class="unit">Hz</td><td class="note">GHz = 10⁹ Hz for microwave</td></tr>
+          <tr><td class="full">Angle (HPBW, θ, φ)</td><td class="abbr">θ, φ</td><td class="unit">rad</td><td class="note">Formulas give radians — convert to ° with ×180/π</td></tr>
+          <tr><td class="full">Electric field</td><td class="abbr">E</td><td class="unit">V/m</td><td class="note">Far field decays as 1/r</td></tr>
+          <tr><td class="full">Magnetic field</td><td class="abbr">H</td><td class="unit">A/m</td><td class="note">H = E/Z₀ in far field</td></tr>
+          <tr><td class="full">Power density</td><td class="abbr">S</td><td class="unit">W/m²</td><td class="note">Poynting vector magnitude</td></tr>
+          <tr><td class="full">Power</td><td class="abbr">P</td><td class="unit">W</td><td class="note">Often dBm in link budget (0 dBm = 1 mW)</td></tr>
+          <tr><td class="full">Impedance / Resistance</td><td class="abbr">Z, R</td><td class="unit">Ω</td><td class="note">Z₀ = 50 Ω (coax) or 377 Ω (free space)</td></tr>
+          <tr><td class="full">Effective area</td><td class="abbr">a_e</td><td class="unit">m²</td><td class="note">a_e = λ²G/(4π)</td></tr>
+          <tr><td class="full">Directivity / Gain</td><td class="abbr">D, G</td><td class="unit">— (linear) or dBi</td><td class="note">Isotropic = 1 linear = 0 dBi</td></tr>
+          <tr><td class="full">Current</td><td class="abbr">I</td><td class="unit">A</td><td class="note">I₀ = peak current amplitude</td></tr>
+          <tr><td class="full">Skin depth</td><td class="abbr">δ</td><td class="unit">m</td><td class="note">μm range at GHz frequencies in copper</td></tr>
+          <tr><td class="full">Conductivity</td><td class="abbr">σ</td><td class="unit">S/m</td><td class="note">Copper: σ ≈ 5.8 × 10⁷ S/m</td></tr>
+          <tr><td class="full">Temperature</td><td class="abbr">T_E</td><td class="unit">K</td><td class="note">Room temperature ≈ 290 K for noise calc.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════ -->
+  <!-- SECTION 8: TRIG IDENTITIES                      -->
+  <!-- ═══════════════════════════════════════════════ -->
+  <section id="trig">
+    <div class="sec-hdr">
+      <span class="sec-num">08</span>
+      <h2 class="sec-title">Trigonometric Identities (from Exam Sheet)</h2>
+      <div class="sec-line"></div>
+    </div>
+    <div class="sym-grid">
+
+      <div class="sym-card" data-tags="sin addition formula trig identity">
+        <div class="sym-badge c-blue">sin±</div>
+        <div class="sym-body">
+          <div class="sym-name">Sine Addition Formulas</div>
+          <div class="sym-unit">from professor's exam equations sheet</div>
+          <div class="sym-eq">sin(a+b) = sinа·cosb + cosа·sinb</div>
+          <div class="sym-eq">sin(a−b) = sinа·cosb − cosа·sinb</div>
+        </div>
+      </div>
+
+      <div class="sym-card" data-tags="cos addition formula trig identity">
+        <div class="sym-badge c-blue">cos±</div>
+        <div class="sym-body">
+          <div class="sym-name">Cosine Addition Formulas</div>
+          <div class="sym-unit">from professor's exam equations sheet</div>
+          <div class="sym-eq">cos(a+b) = cosа·cosb − sinа·sinb</div>
+          <div class="sym-eq">cos(a−b) = cosа·cosb + sinа·sinb</div>
+        </div>
+      </div>
+
+      <div class="sym-card" data-tags="double angle sin2x cos2x identity">
+        <div class="sym-badge c-purple">2x</div>
+        <div class="sym-body">
+          <div class="sym-name">Double Angle Formulas</div>
+          <div class="sym-unit">from professor's exam equations sheet</div>
+          <div class="sym-eq">sin(2x) = 2·sinx·cosx</div>
+          <div class="sym-eq">cos(2x) = 1 − 2·sin²x</div>
+        </div>
+      </div>
+
+      <div class="sym-card" data-tags="cofunction sin cos pi/2 complementary">
+        <div class="sym-badge c-green">π/2</div>
+        <div class="sym-body">
+          <div class="sym-name">Cofunction Identities</div>
+          <div class="sym-unit">from professor's exam equations sheet</div>
+          <div class="sym-eq">sin(x) = cos(π/2 − x)</div>
+          <div class="sym-eq">cos(x) = sin(π/2 − x)</div>
+        </div>
+      </div>
+
+      <div class="sym-card" data-tags="euler exponential sin cos complex">
+        <div class="sym-badge c-orange">e^jx</div>
+        <div class="sym-body">
+          <div class="sym-name">Euler's Formula</div>
+          <div class="sym-unit">from professor's exam equations sheet</div>
+          <div class="sym-eq">cos(x) = (e^jx + e^−jx) / 2</div>
+          <div class="sym-eq">sin(x) = (e^jx − e^−jx) / 2j</div>
+          <div class="sym-desc" style="margin-top:5px">j = imaginary unit, j² = −1</div>
+        </div>
+      </div>
+
+      <div class="sym-card" data-tags="special angles sin cos values table">
+        <div class="sym-badge c-yellow">30/45/60</div>
+        <div class="sym-body">
+          <div class="sym-name">Special Angle Values</div>
+          <div class="sym-unit">memorize these for exam speed</div>
+          <div class="sym-eq">sin(30°)=0.5 &nbsp; cos(30°)=√3/2≈0.866</div>
+          <div class="sym-eq">sin(45°)=cos(45°)=1/√2≈0.707</div>
+          <div class="sym-eq">sin(60°)=√3/2 &nbsp; cos(60°)=0.5</div>
+          <div class="sym-eq">sin(38.57°)=sin(3π/14)≈0.6235</div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+</main>
+
+<script>
+var searchInput = document.getElementById('search');
+var countEl = document.getElementById('search-count');
+var noRes = document.getElementById('no-results');
+
+function doSearch(){
+  var q = searchInput.value.toLowerCase().trim();
+  var cards = document.querySelectorAll('.sym-card');
+  var visible = 0;
+  cards.forEach(function(c){
+    var text = (c.textContent + ' ' + (c.getAttribute('data-tags')||'')).toLowerCase();
+    if(!q || text.indexOf(q) >= 0){
+      c.classList.remove('hidden');
+      visible++;
+    } else {
+      c.classList.add('hidden');
+    }
+  });
+  countEl.textContent = q ? visible + ' result' + (visible!==1?'s':'') + ' found' : '';
+  noRes.style.display = (q && visible===0) ? 'block' : 'none';
+}
+
+searchInput.addEventListener('input', doSearch);
+</script>
+
+</body>
+</html>

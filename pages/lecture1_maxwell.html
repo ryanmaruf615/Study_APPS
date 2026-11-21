@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lecture 1 — Materials & Maxwell’s Equations</title>
+<style>
+:root{--bg:#0d1117;--bg2:#141a23;--bg3:#1b2330;--line:#263042;--ink:#e6ebf3;--ink2:#b5c0cf;--mute:#7c889a;
+  --acc:#f5c451;--acc2:#5fd0bd;--blue:#7aa2ff;--red:#ff7b86;--mono:'JetBrains Mono',Consolas,monospace}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:15.5px/1.65 Inter,"Segoe UI",system-ui,sans-serif}
+.wrap{max-width:1060px;margin:0 auto;padding:0 20px 80px}
+header.hero{padding:40px 0 22px;border-bottom:1px solid var(--line);margin-bottom:22px}
+.kick{font:500 12px/1.3 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--acc)}
+h1{font:700 clamp(28px,4.4vw,44px)/1.1 Georgia,"Times New Roman",serif;margin:12px 0 10px}
+.lede{color:var(--ink2);max-width:820px;margin:0}
+.rule{margin-top:16px;padding:10px 14px;border:1px solid #4a3d18;background:#1f1a0c;border-left:4px solid var(--acc);border-radius:10px;color:#f1dfae;font-size:14px}
+nav.toc{position:sticky;top:0;z-index:5;background:rgba(13,17,23,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);margin:0 -20px 18px;padding:8px 20px;display:flex;gap:6px 14px;flex-wrap:wrap;align-items:center;font:12.5px/1.4 var(--mono)}
+nav.toc a{color:var(--ink2);text-decoration:none}nav.toc a:hover{color:var(--acc)}
+nav.toc button{margin-left:auto;background:var(--bg3);border:1px solid var(--line);color:var(--ink);border-radius:8px;padding:5px 10px;font:12px var(--mono);cursor:pointer}
+nav.toc button:hover{border-color:var(--acc)}
+h2.sec{font:700 22px/1.25 Georgia,serif;margin:34px 0 12px;padding-top:6px;color:var(--acc);scroll-margin-top:60px}
+.sl{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:14px 18px 12px;margin:0 0 12px;scroll-margin-top:60px}
+.sl.ex{border-color:#2f5f56;background:#11201e}
+.sl.ex .sl-n{background:var(--acc2);color:#0d1117}
+.sl-h{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.sl-n{flex:none;font:700 12px/1 var(--mono);background:var(--acc);color:#1b1503;border-radius:6px;padding:5px 7px}
+.sl-h h3{margin:0;font-size:16.5px;font-weight:650;flex:1;min-width:200px}
+.sl-tag{font:600 11px/1 var(--mono);color:var(--acc2);border:1px solid #2f5f56;border-radius:999px;padding:4px 8px;text-transform:uppercase;letter-spacing:.06em}
+.sl-btn{flex:none;background:none;border:1px solid var(--line);color:var(--ink2);border-radius:8px;padding:4px 9px;font:12px var(--mono);cursor:pointer}
+.sl-btn:hover{color:var(--ink);border-color:var(--ink2)}
+.sl p{margin:8px 0 0;color:var(--ink2)}
+.sl ul{margin:8px 0 0;padding-left:20px;color:var(--ink2)}
+.sl li{margin:3px 0}
+.sl b,.sl strong{color:var(--ink)}
+.eq{white-space:pre-wrap;margin:9px 0 0;padding:9px 13px;background:var(--bg3);border:1px solid var(--line);border-left:3px solid var(--acc);border-radius:9px;font:14.5px/1.85 var(--mono);color:#f2f5fa;overflow-x:auto}
+.eq.key{border-left-color:var(--acc2);box-shadow:inset 0 0 0 1px #24423d}
+.eq .c{color:var(--mute);font-size:12.5px}
+.note{margin:9px 0 0;padding:8px 12px;border-radius:9px;background:#13202f;border:1px solid #23395a;color:#c9dbf5;font-size:14px}
+.warn{margin:9px 0 0;padding:8px 12px;border-radius:9px;background:#2a1418;border:1px solid #5a2630;color:#ffd0d5;font-size:14px}
+table.t{border-collapse:collapse;margin:9px 0 0;font-size:14px;min-width:260px}
+table.t th,table.t td{border:1px solid var(--line);padding:5px 10px;text-align:left}
+table.t th{background:var(--bg3);color:var(--ink);font-weight:600}
+table.t td{color:var(--ink2)}
+.tw{overflow-x:auto}
+.shot{display:none;margin:12px 0 4px}
+.shot.on{display:block}
+.shot img{display:block;width:100%;max-width:820px;border-radius:8px;border:1px solid var(--line);background:#fff}
+.shot .cap{font:11.5px var(--mono);color:var(--mute);margin-top:4px}
+.figs{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0 4px}
+.figs figure{margin:0;flex:0 1 auto;max-width:100%;background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden;cursor:zoom-in}
+.sl p a,.sl li a,.sl .note a{color:var(--acc2)}
+.figs img{display:block;width:100%;height:auto;max-height:520px;object-fit:contain;background:#fff}
+.figs figcaption{background:var(--bg3);color:var(--ink2);font:12.5px/1.45 Inter,"Segoe UI",system-ui,sans-serif;padding:6px 10px;border-top:1px solid var(--line)}
+.figs figcaption b{color:var(--acc);font:700 11px var(--mono);margin-right:6px}
+#figzoom{position:fixed;inset:0;z-index:80;background:rgba(5,8,12,.88);display:none;align-items:center;justify-content:center;padding:24px;cursor:zoom-out}
+#figzoom.on{display:flex}
+#figzoom figure{margin:0;max-width:min(1400px,96vw)}
+#figzoom img{display:block;max-width:100%;max-height:84vh;background:#fff;border-radius:10px}
+#figzoom figcaption{color:#d6dee9;font-size:14px;margin-top:8px;text-align:center}
+body.no-figs .figs{display:none}
+.use{margin-top:30px;background:#101a28;border:1px solid #2b4366;border-radius:14px;padding:16px 20px}
+.use h2{margin:0 0 8px;font:700 20px Georgia,serif;color:var(--blue)}
+.use li{margin:5px 0;color:var(--ink2)}
+.use a{color:var(--acc2)}
+sub,sup{font-size:.72em;line-height:0}
+.vec{text-decoration:none;position:relative}
+footer{margin-top:40px;color:var(--mute);font:12px var(--mono);border-top:1px solid var(--line);padding-top:14px}
+@media print{nav.toc,.sl-btn,#figzoom{display:none}.sl{break-inside:avoid}.figs img{max-height:none}}
+</style>
+<!-- LEARN-CSS:BEGIN -->
+<style>
+.easy{margin:12px 0 2px;padding:12px 16px 13px;border-radius:10px;background:#11221e;border:1px solid #275a50;color:#d3efe8;font-size:14.5px;line-height:1.6}
+.easy p{margin:7px 0 0}
+.easy-ex{margin:10px 0 0;padding:9px 12px 10px;border-radius:9px;background:#1b1a10;border:1px solid #5a4d1c;color:#f1e6c2}
+.easy-ex .exl{display:inline-block;font:700 10.5px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:#1b1503;background:#e0b23a;border-radius:5px;padding:4px 6px}
+.easy-ex p{margin:6px 0 0}
+.easy .lbl{display:inline-block;margin-right:7px;font:700 10.5px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:#0d1117;background:var(--acc2);border-radius:5px;padding:4px 6px;vertical-align:1px}
+.term{border-bottom:1px dotted var(--acc2);cursor:help}
+.term:hover,.term:focus{color:#fff;background:rgba(95,208,189,.14);outline:none;border-radius:3px}
+#termtip{position:fixed;z-index:60;max-width:min(360px,calc(100vw - 24px));background:#1b2330;border:1px solid #3a4b66;border-radius:11px;padding:10px 13px;font-size:13.5px;line-height:1.5;color:#e6ebf3;box-shadow:0 10px 30px rgba(0,0,0,.45);display:none}
+#termtip b{color:var(--acc2);display:block;margin-bottom:3px;font-size:14px}
+#termtip a{color:var(--acc);font:12px var(--mono);text-decoration:none}
+.terms-panel{margin:6px 0 18px;background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:2px 16px}
+.terms-panel summary{cursor:pointer;padding:10px 0;font-weight:650;color:var(--acc2)}
+.terms-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px;padding:2px 0 14px}
+.terms-grid div{background:var(--bg3);border:1px solid var(--line);border-radius:10px;padding:8px 11px;font-size:13.5px;color:var(--ink2);line-height:1.5}
+.terms-grid div b{display:block;color:var(--ink);font-size:14px;margin-bottom:2px}
+.terms-grid div a{color:var(--acc);font:11.5px var(--mono);text-decoration:none}
+.learn-tg{display:inline-flex;align-items:center;gap:5px;color:var(--ink2);cursor:pointer;font:12px var(--mono)}
+.viz{background:#0f1622;border:1px solid #2b4366;border-radius:14px;padding:12px 14px;margin:-4px 0 14px}
+.viz-h{display:flex;align-items:center;gap:8px;color:var(--blue);font-size:15px}
+.viz-ic{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:6px;background:var(--blue);color:#0d1117;font-size:11px}
+.viz-c{display:flex;flex-wrap:wrap;gap:6px 18px;margin:10px 0 8px}
+.viz-c label{display:flex;align-items:center;gap:8px;font:12.5px var(--mono);color:var(--ink2)}
+.viz-c input[type=range]{width:150px;accent-color:var(--acc2)}
+.viz-c select{background:var(--bg3);color:var(--ink);border:1px solid var(--line);border-radius:7px;padding:4px 6px;font:12.5px var(--mono)}
+.viz-c b{color:var(--acc);min-width:64px;font-weight:600}
+.viz canvas{display:block;border-radius:10px;max-width:100%}
+.viz-eq{margin-top:10px;padding:9px 12px 10px;border-radius:10px;background:#0b1220;border:1px solid #23314a;font:13px/1.5 var(--mono)}
+.viz-eq .eqt{font:700 11.5px var(--mono);color:var(--acc);text-transform:uppercase;letter-spacing:.05em;margin-bottom:4px}
+.viz-eq .eqt span{text-transform:none;letter-spacing:0;font-weight:400;color:#e0b23a}
+.viz-eq .er{display:grid;grid-template-columns:minmax(170px,38%) 1fr;gap:12px;padding:4px 7px;border-radius:7px;transition:background .5s}
+.viz-eq .er+.er{border-top:1px dashed #1e2a3e}
+.viz-eq .er.chg{background:rgba(245,196,81,.17)}
+.viz-eq .el{color:#9fb0c8}
+.viz-eq .ev{color:#e8eef7}
+.viz-eq .ev b{color:#f5c451}
+.viz-why{margin-top:8px;padding:9px 12px;border-left:3px solid var(--acc2);background:rgba(95,208,189,.07);border-radius:7px;font-size:14px;line-height:1.55;color:#d6efe9}
+@media (max-width:700px){.viz-eq .er{grid-template-columns:1fr;gap:2px}}
+.viz-o{margin-top:8px;font-size:14px;color:#d6dee9}
+.viz-o b{color:var(--acc)}
+.viz-n{margin-top:5px;font-size:12.5px;color:var(--mute)}
+.worked{margin:10px 0 2px;border:1px solid #4a3d18;background:#1c180c;border-radius:10px;padding:2px 13px}
+.worked summary{cursor:pointer;padding:8px 0;color:#f1dfae;font-size:14.5px}
+.worked summary i{color:var(--mute);font-style:normal;font-size:12.5px}
+.worked .lbl{display:inline-block;margin-right:7px;font:700 10.5px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:#1b1503;background:var(--acc);border-radius:5px;padding:4px 6px;vertical-align:1px}
+.worked .wq{margin:2px 0 8px;color:var(--ink2);font-size:14px}
+.worked ol{margin:0 0 6px;padding-left:24px}
+.worked li{margin:0 0 8px;color:var(--mute)}
+.worked .wm{font:14px/1.7 var(--mono);color:#f2f5fa;background:var(--bg3);border-left:3px solid var(--acc);border-radius:7px;padding:4px 10px;overflow-x:auto;white-space:pre-wrap}
+.worked .ww{font-size:13.5px;color:var(--ink2);margin:3px 0 0 2px}
+.worked .wr{margin:4px 0 10px;padding:8px 11px;border-radius:8px;background:#11221e;border:1px solid #275a50;color:#d3efe8;font-size:14px}
+.ex-list{margin:0;padding:0 0 12px 22px;color:var(--ink2);font-size:14px}
+.ex-list li{margin:4px 0}.ex-list a{color:var(--acc);font:12.5px var(--mono);text-decoration:none;margin-right:6px}
+.bookbox{margin:10px 0 2px;border:1px solid #23415f;background:#0d1826;border-radius:10px;padding:2px 13px}
+.bookbox summary{cursor:pointer;padding:8px 0;color:#cfe2ff;font-size:14.5px}
+.bookbox summary i{color:var(--mute);font-style:normal;font-size:12.5px}
+.bookbox .lbl{display:inline-block;margin-right:7px;font:700 10.5px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:#06121f;background:#7aa2ff;border-radius:5px;padding:4px 6px;vertical-align:1px}
+.bookbox ul{margin:0 0 6px;padding-left:20px}
+.bookbox li{margin:5px 0;color:var(--ink2);font-size:14px}
+.bookbox a{color:#9cc0ff;text-decoration:none;font:13px var(--mono)}
+.bookbox a:hover{text-decoration:underline}
+.bookbox .bkn{display:inline-block;min-width:30px;margin-right:6px;font:700 10.5px var(--mono);color:#0b1220;background:#5fd0bd;border-radius:4px;padding:2px 4px;text-align:center}
+.bookbox .bkt{color:var(--ink2)}
+.bookbox .bkx{color:#f3c56b}
+.bookbox .bkh{margin:0 0 8px;font-size:12.5px;color:var(--mute)}
+body.no-easy .easy,body.no-viz .viz,body.no-books .bookbox{display:none}
+@media print{.viz,#termtip{display:none!important}}
+</style>
+<!-- LEARN-CSS:END -->
+<!-- NOTATION-CSS:BEGIN -->
+<style>
+.nvec,.nhat{position:relative;display:inline-block;line-height:1;padding-top:.34em;margin-top:-.2em;font-style:inherit}
+.nvec::after,.nhat::after{content:"";position:absolute;top:.02em;background:currentColor;pointer-events:none}
+.nvec::after{left:-.04em;right:-.12em;height:.36em;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 8'%3E%3Cpath d='M1 4H17M13 1L18 4L13 7' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat center/100% 100%;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 8'%3E%3Cpath d='M1 4H17M13 1L18 4L13 7' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat center/100% 100%}
+.nhat::after{left:12%;right:12%;height:.28em;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M1 5L5 1L9 5' fill='none' stroke='black' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat center/100% 100%;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M1 5L5 1L9 5' fill='none' stroke='black' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat center/100% 100%}
+.nul{text-decoration:underline;text-underline-offset:.16em;text-decoration-thickness:.07em}
+</style>
+<!-- NOTATION-CSS:END -->
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+  <div class="kick">Professor’s slides · Deck 1 (Part 1 — Maxwell’s Equations, Winter term 2026/27) · 58 slides</div>
+  <h1>Lecture 1 — Materials &amp; Maxwell’s Equations</h1>
+  <p class="lede">Modul 9 “Field Theory for Optical and Microwave Systems” (Prof. Dr.-Ing. Thorsten Göbel). Why high-frequency engineering, notation, what a field is, the field quantities, Coulomb’s law and flux, how materials react to E and H (ε, μ), conduction and displacement current, the four Maxwell equations in integral and differential form — and their special forms for static fields and free space.</p>
+  <div class="rule"><b>Exam rule:</b> use only the equations on these slides. Every boxed equation below is copied from the slide whose number is shown — open “Original slide” to compare.</div>
+  <div class="note"><b>New version of this deck.</b> The professor replaced the 39-slide Deck 1 with this 58-slide “Part 1 — Maxwell’s Equations”. Everything from the old deck is still here (re-ordered); new are slides 1.6–1.11 (HF engineering, applications, transmission media), 1.14 (field definition), 1.18 (related quantities), 1.25–1.29 (Coulomb’s law, field lines, electric flux), 1.34 (capacitor example), 1.38 and 1.41 (magnetic field and flux) and 1.56–1.57 (Maxwell’s equations for static fields). All slide numbers in the hub now follow the new deck.</div>
+</header>
+<nav class="toc"><a href="#intro">1 · HF systems</a><a href="#terms">2 · Notation &amp; fields</a><a href="#maxwell">3 · Maxwell’s equations</a><a href="#gauss-e">4 · Gauß (electric)</a><a href="#gauss-m">5 · Gauß (magnetic)</a><a href="#faraday">6 · Faraday</a><a href="#ampere">7 · Ampère &amp; currents</a><a href="#special">8 · Special conditions</a><a href="#use">Used in exercises</a><button type="button" id="allslides">Show all original slides</button></nav>
+
+<h2 class="sec" id="intro">1 · Introduction to optical and microwave systems</h2>
+
+<section class="sl" data-s="1.1"><div class="sl-h"><span class="sl-n">1.1</span><h3>Modul 9 — Field Theory for Optical and Microwave Systems</h3></div>
+<p>Title slide — Prof. Dr.-Ing. Thorsten Göbel, Winter term 2026/2027.</p></section>
+
+<section class="sl" data-s="1.2"><div class="sl-h"><span class="sl-n">1.2</span><h3>Content of the course</h3></div>
+<ul><li>Introduction to optical and microwave systems</li><li>Maxwell’s equations</li><li>Plane waves and boundary conditions</li><li>Transmission lines and waveguides</li><li>Optical waveguides</li><li>Antenna design</li></ul></section>
+
+<section class="sl" data-s="1.3"><div class="sl-h"><span class="sl-n">1.3</span><h3>Recommended literature</h3></div>
+<ul><li>General overview: D. M. Pozar — <i>Microwave Engineering</i>; R. E. Collin — <i>Foundations for Microwave Engineering</i></li><li>Antenna design: C. A. Balanis — <i>Antenna Theory: Analysis and Design</i></li><li>Optics: M. Born, E. Wolf — <i>Principles of Optics: Electromagnetic Theory of Propagation</i></li></ul>
+<div class="warn">On the slide: “None of these books is required for this course!” — the slides are the reference.</div></section>
+
+<section class="sl" data-s="1.4"><div class="sl-h"><span class="sl-n">1.4</span><h3>Terms and definitions</h3></div><p>Section title.</p></section>
+
+<section class="sl" data-s="1.5"><div class="sl-h"><span class="sl-n">1.5</span><h3>The electromagnetic spectrum</h3></div>
+<p>Figure from 10<sup>6</sup> Hz (radio) to 10<sup>18</sup> Hz (X-ray), wavelength 10<sup>2</sup> m … 10<sup>−10</sup> m, with the THz region marked.</p>
+<div class="tw"><table class="t"><tr><th>Band</th><th>Range</th></tr><tr><td>Radio frequencies</td><td>&lt; 300 MHz</td></tr><tr><td>Microwaves</td><td>300 MHz – 300 GHz</td></tr><tr><td>mmWaves</td><td>&gt; 300 GHz</td></tr><tr><td>Infrared</td><td>10.2 µm – 800 nm (28.8 THz – 375 THz)</td></tr></table></div>
+<p>Wavelength and frequency are linked by λ = c/f (slide 2.14).</p></section>
+
+<section class="sl" data-s="1.6"><div class="sl-h"><span class="sl-n">1.6</span><h3>High frequency engineering</h3></div>
+<ul><li>Generation, detection and handling of electromagnetic waves.</li><li>Description of components whose operation cannot be explained by a DC approach.</li><li>Design of components whose size is comparable to the wavelength.</li></ul></section>
+
+<section class="sl" data-s="1.7"><div class="sl-h"><span class="sl-n">1.7</span><h3>Applications</h3></div>
+<ul><li>Telecommunications — long distance (aviation, mobile networks, fiber-optical networks) and short distance (WLAN, Bluetooth, RFID)</li><li>Navigation (GPS, radar)</li><li>Sensing / imaging</li><li>Basic research (space exploration)</li></ul></section>
+
+<section class="sl" data-s="1.8"><div class="sl-h"><span class="sl-n">1.8</span><h3>Main driver: mobile communications</h3></div>
+<p>Timeline figure 1980–2040: 1G voice (analog) → 2G voice, SMS (digital) → 3G voice, SMS, web → 4G voice, audio, video, apps → 5G audio, video, apps, AR/VR, sensors/actuators → 6G joint communication and sensing, XR, AI-native (source: Rohde &amp; Schwarz).</p></section>
+
+<section class="sl" data-s="1.9"><div class="sl-h"><span class="sl-n">1.9</span><h3>Modern communication infrastructure</h3></div>
+<p>Figure: mobile network, Internet of Things and Industry 4.0 cells, all connected by optical fiber to a fiber-optic node — <b>seamless integration of optics and microwaves</b>.</p></section>
+
+<section class="sl" data-s="1.10"><div class="sl-h"><span class="sl-n">1.10</span><h3>Submarine cable network 2025</h3></div>
+<p>World map of the submarine cables: about 600 cable links — the backbone of today’s communication systems.</p></section>
+
+<section class="sl" data-s="1.11"><div class="sl-h"><span class="sl-n">1.11</span><h3>Transmission media</h3></div>
+<div class="tw"><table class="t"><tr><th>Medium</th><th>Conductors</th><th>Examples</th><th>Description by</th></tr>
+<tr><td>Wired — transmission line</td><td>minimum of two conductors</td><td>coaxial cable, two-wire line</td><td>U, I</td></tr>
+<tr><td>Wired — waveguide</td><td>one or even no conductor</td><td>rectangular waveguide, optical fiber</td><td>E, H</td></tr>
+<tr><td>Wireless</td><td>no conductor</td><td>free space</td><td>E, H</td></tr></table></div>
+<p>This is why the course works with fields (E, H) instead of voltage and current: waveguides (Lectures 4–5) and antennas (Lectures 6–8) can only be described by E and H.</p></section>
+
+<h2 class="sec" id="terms">2 · Notation, fields and field quantities</h2>
+
+<section class="sl" data-s="1.12"><div class="sl-h"><span class="sl-n">1.12</span><h3>Notations — products and integrals</h3></div>
+<div class="tw"><table class="t"><tr><td class="m"><span class="nvec">X</span> • <span class="nvec">Y</span></td><td>Scalar product</td></tr><tr><td><span class="nvec">X</span> × <span class="nvec">Y</span></td><td>Vector product / cross product</td></tr><tr><td>∮</td><td>Path / line integral around a closed path</td></tr><tr><td>∬<sub>S</sub></td><td>Surface integral</td></tr><tr><td>∯<sub>S</sub></td><td>Closed surface integral</td></tr><tr><td>∭<sub>V</sub></td><td>Volume integral</td></tr></table></div>
+<p>The new deck names the surface <b>S</b> (d<span class="nvec">S</span>) and the path element d<span class="nvec">l</span>; the old deck used A (d<span class="nvec">A</span>) and d<span class="nvec">s</span> — same meaning.</p></section>
+
+<section class="sl" data-s="1.13"><div class="sl-h"><span class="sl-n">1.13</span><h3>Notations — direction symbols and complex numbers</h3></div>
+<div class="tw"><table class="t"><tr><td>⊙</td><td>Vector pointing towards the viewer (out of the page)</td></tr><tr><td>⊗</td><td>Vector pointing away from the viewer (into the page)</td></tr><tr><td><span class="nul">k</span> = k′ + jk″</td><td>Complex number <span class="nul">k</span> with real part k′ and imaginary part k″</td></tr></table></div>
+<p>These symbols are used in every field sketch of the later lectures (e.g. H<sub>y</sub> drawn as ⊙ in the oblique-incidence figures).</p></section>
+
+<section class="sl" data-s="1.14"><div class="sl-h"><span class="sl-n">1.14</span><h3>Field: definition</h3></div>
+<ul><li>A field describes the distribution of a physical quantity in space and assigns a value to each point.</li><li>If this value is a scalar (“number”), the field is a <b>scalar field</b>.</li><li>If this value is a vector, the field is a <b>vector field</b>.</li><li>Fields can be homogeneous or inhomogeneous.</li><li>Fields can be static or time-varying.</li></ul></section>
+
+<section class="sl" data-s="1.15"><div class="sl-h"><span class="sl-n">1.15</span><h3>Scalar fields</h3></div>
+<p>A <b>number</b> is assigned to each point in space. Examples: temperature (map of Germany on the slide), pressure, density.</p></section>
+
+<section class="sl" data-s="1.16"><div class="sl-h"><span class="sl-n">1.16</span><h3>Vector fields</h3></div>
+<p>A <b>vector</b> (magnitude and direction) is assigned to each point in space. Examples: electric and magnetic fields, wind speed (wind map on the slide).</p></section>
+
+<section class="sl" data-s="1.17"><div class="sl-h"><span class="sl-n">1.17</span><h3>Electromagnetic fields — static, quasi-static, time-variant</h3></div>
+<ul><li><b>Static fields</b> — do not change with time.</li><li><b>Quasi-static fields</b> — the EM field does change with time, but it can be considered constant over the regarded distance and/or time period.</li><li><b>Time-variant fields</b> — amplitude and/or phase of the EM field have to be taken into account; special HF effects must be considered. (This course deals with these.)</li></ul></section>
+
+<section class="sl" data-s="1.18"><div class="sl-h"><span class="sl-n">1.18</span><h3>Related physical quantities</h3></div>
+<div class="tw"><table class="t"><tr><th>“Electric” quantities</th><th>“Magnetic” quantities</th></tr>
+<tr><td>Electric field strength <span class="nvec">E</span></td><td>Magnetic field strength <span class="nvec">H</span></td></tr>
+<tr><td>Electric potential φ<sub>E</sub></td><td>Magnetic potential φ<sub>H</sub></td></tr>
+<tr><td>Voltage U</td><td>Magnetomotive force θ</td></tr>
+<tr><td>Electric flux density <span class="nvec">D</span></td><td>Magnetic flux density <span class="nvec">B</span></td></tr>
+<tr><td>Permittivity ε</td><td>Permeability μ</td></tr>
+<tr><td>Capacity C</td><td>Inductance L</td></tr></table></div></section>
+
+<section class="sl" data-s="1.19"><div class="sl-h"><span class="sl-n">1.19</span><h3>The quantities of Maxwell’s equations (SI units)</h3></div>
+<p>“Eight quantities are required to formulate Maxwell’s equations” — the six field quantities below plus the two material constants ε and μ that couple them.</p>
+<div class="tw"><table class="t"><tr><th>Symbol</th><th>Name</th><th>Unit</th><th></th></tr>
+<tr><td><span class="nvec">E</span></td><td>electric field strength</td><td>V/m</td><td rowspan="2">coupled through the permittivity ε</td></tr>
+<tr><td><span class="nvec">D</span></td><td>electric flux density</td><td>C/m²</td></tr>
+<tr><td><span class="nvec">H</span></td><td>magnetic field strength</td><td>A/m</td><td rowspan="2">coupled through the permeability μ</td></tr>
+<tr><td><span class="nvec">B</span></td><td>magnetic flux density</td><td>Tesla</td></tr>
+<tr><td><span class="nvec">J</span></td><td>electric current density</td><td>A/m²</td><td></td></tr>
+<tr><td>ρ</td><td>electric charge density</td><td>C/m³</td><td></td></tr></table></div></section>
+
+<h2 class="sec" id="maxwell">3 · Maxwell’s equations</h2>
+
+<section class="sl" data-s="1.20"><div class="sl-h"><span class="sl-n">1.20</span><h3>Maxwell’s equations</h3></div><p>Section title.</p></section>
+
+<section class="sl" data-s="1.21"><div class="sl-h"><span class="sl-n">1.21</span><h3>The four equations (integral form)</h3></div>
+<p>James Clerk Maxwell (1831–1879) unified electricity and magnetism into electromagnetism.</p>
+<div class="eq key">∯<sub>S</sub> <span class="nvec">D</span>(<span class="nvec">r</span>,t) • d<span class="nvec">S</span> = ∭<sub>V</sub> ρ(<span class="nvec">r</span>,t) dV<br>0 = ∯<sub>S</sub> <span class="nvec">B</span>(<span class="nvec">r</span>,t) • d<span class="nvec">S</span><br>∮ <span class="nvec">E</span>(<span class="nvec">r</span>,t) • d<span class="nvec">l</span> = −∬<sub>S</sub> ∂<span class="nvec">B</span>(<span class="nvec">r</span>,t)/∂t • d<span class="nvec">S</span><br>∮ <span class="nvec">H</span>(<span class="nvec">r</span>,t) • d<span class="nvec">l</span> = ∬<sub>S</sub> ( <span class="nvec">J</span>(<span class="nvec">r</span>,t) + ∂<span class="nvec">D</span>(<span class="nvec">r</span>,t)/∂t ) • d<span class="nvec">S</span></div></section>
+
+<section class="sl" data-s="1.22"><div class="sl-h"><span class="sl-n">1.22</span><h3>What Maxwell’s equations describe</h3></div>
+<p>A set of four equations which describe electric and magnetic fields, how these fields influence each other, and how charges and currents are affected by electric and magnetic fields and vice versa.</p>
+<p>They state that <b>charges generate an electric field · moving charges generate a magnetic field · accelerated charges generate EM waves.</b></p></section>
+
+<h2 class="sec" id="gauss-e">4 · Gauß’s law for electricity — E, D and materials</h2>
+
+<section class="sl" data-s="1.23"><div class="sl-h"><span class="sl-n">1.23</span><h3>Gauß’s law for electricity</h3></div><p>Section title.</p></section>
+
+<section class="sl" data-s="1.24"><div class="sl-h"><span class="sl-n">1.24</span><h3>Gauß’s law for electricity — integral and differential form</h3></div>
+<p>The total electric flux density <span class="nvec">D</span> out of a closed surface is proportional to the (net) electric charge enclosed by the surface.</p>
+<div class="eq key">∯<sub>S</sub> <span class="nvec">D</span>(<span class="nvec">r</span>,t) • d<span class="nvec">S</span> = ∭<sub>V</sub> ρ(<span class="nvec">r</span>,t) dV         div <span class="nvec">D</span>(<span class="nvec">r</span>,t) = ρ(<span class="nvec">r</span>,t)</div>
+<p>Related physical quantities: <span class="nvec">D</span>, <span class="nvec">E</span>, ρ, ε.</p></section>
+
+<section class="sl ex" data-s="1.25"><div class="sl-h"><span class="sl-n">1.25</span><h3>Recap: electric field (strength) — Coulomb’s law</h3><span class="sl-tag">Example</span></div>
+<p>Coulomb’s law describes the force <span class="nvec">F</span> with which two charges Q<sub>1</sub> and Q<sub>2</sub> attract (or repel) each other:</p>
+<div class="eq key">|F| = (1/(4πε)) · |Q<sub>1</sub>Q<sub>2</sub>| / r²        <span class="c">ε = permittivity, r = distance</span></div>
+<p>The electric field describes the force per unit charge on a small (positive) test charge:</p>
+<div class="eq key"><span class="nvec">E</span>(<span class="nvec">r</span>) = <span class="nvec">F</span>(<span class="nvec">r</span>)/Q = (1/(4πε)) · (Q/r²) <span class="nvec">e</span><sub>r</sub></div></section>
+
+<section class="sl" data-s="1.26"><div class="sl-h"><span class="sl-n">1.26</span><h3>Electric field (strength) — field lines</h3></div>
+<ul><li>Representation by field lines or vectors.</li><li>The density of field lines or the vector length represents the field strength.</li><li>The electric field <span class="nvec">E</span> always points from positive charges to negative charges by definition (figure: dipole field lines and vectors).</li></ul></section>
+
+<section class="sl" data-s="1.27"><div class="sl-h"><span class="sl-n">1.27</span><h3>Electric field (strength) — small vs large charge</h3></div>
+<p>The charge quantity is <b>represented</b> by the number of field lines (more lines for a large charge), but there is no mathematical or physical relationship between both.</p></section>
+
+<section class="sl" data-s="1.28"><div class="sl-h"><span class="sl-n">1.28</span><h3>Electric flux / electric flux density</h3></div>
+<p>The electric flux ψ indicates the extent to which a surface is penetrated by an electric field (“how many field lines pass through a given surface”, figure: lines through area A).</p>
+<div class="eq key"><span class="nvec">D</span> = (electric flux / area) · <span class="nvec">e</span><sub>r</sub>   [C/m²]</div></section>
+
+<section class="sl" data-s="1.29"><div class="sl-h"><span class="sl-n">1.29</span><h3>E vs D — what each one contains</h3></div>
+<ul><li><b>Electric field <span class="nvec">E</span>:</b> related to the force experienced by a charged particle while passing a medium; does not contain any information about the medium itself.</li><li><b>Electric flux density / electric displacement field <span class="nvec">D</span>:</b> does include how a material reacts to an electric field.</li></ul></section>
+
+<section class="sl" data-s="1.30"><div class="sl-h"><span class="sl-n">1.30</span><h3>Electric polarization of materials</h3></div>
+<p>Applying an electric field to a material causes a dipole moment. The generated dipoles have their own electric field, which is superimposed on the external field — the material becomes electrically polarized (figure: random for E = 0, aligned for E ≠ 0).</p>
+<div class="eq key"><span class="nvec">P</span> = ε<sub>0</sub> χ <span class="nvec">E</span> <span class="c">  χ = electric susceptibility, ε<sub>0</sub> = vacuum permittivity</span></div></section>
+
+<section class="sl" data-s="1.31"><div class="sl-h"><span class="sl-n">1.31</span><h3>Electric polarization — D, E and P</h3></div>
+<p>The response of a material to an electric field can be decomposed into two parts:</p>
+<div class="eq"><span class="nvec">D</span> = ε<sub>0</sub><span class="nvec">E</span> + <span class="nvec">P</span> <span class="c">  (“external” + material)</span>      <span class="nvec">P</span> = ε<sub>0</sub>χ<span class="nvec">E</span></div>
+<p>For <b>isotropic and linear</b> materials:</p>
+<div class="eq key"><span class="nvec">D</span> = ε<span class="nvec">E</span> = ε<sub>0</sub>ε<sub>r</sub><span class="nvec">E</span>        ε<sub>r</sub> = 1 + χ</div></section>
+
+<section class="sl" data-s="1.32"><div class="sl-h"><span class="sl-n">1.32</span><h3>Permittivity ε</h3></div>
+<p>ε describes how strongly / easily a material can be polarized by an external electric field — or how much electric energy can be stored in a material / how strongly an electric field interacts with it.</p>
+<div class="eq key">ε = ε<sub>0</sub> ε<sub>r</sub><br>ε<sub>0</sub> = 8,8541 · 10<sup>−12</sup> As/(Vm)   <span class="c">vacuum permittivity</span><br>ε<sub>r</sub> ≥ 1   <span class="c">relative permittivity (dielectric constant)</span></div></section>
+
+<section class="sl" data-s="1.33"><div class="sl-h"><span class="sl-n">1.33</span><h3>Relative permittivity of materials (T = 25 °C, DC)</h3></div>
+<div class="tw"><table class="t"><tr><th>Material</th><th>ε<sub>r</sub></th></tr><tr><td>Vacuum</td><td>1</td></tr><tr><td>Air</td><td>1,00059</td></tr><tr><td>Teflon</td><td>2,1</td></tr><tr><td>Polypropylene</td><td>2,3</td></tr><tr><td>PCB (Rogers RO4700)</td><td>3,0</td></tr><tr><td>SiO<sub>2</sub></td><td>3,9</td></tr><tr><td>Silicone</td><td>11,68</td></tr><tr><td>GaAs</td><td>12,9</td></tr><tr><td>Water</td><td>80</td></tr><tr><td>Beer (Heineken)</td><td>82</td></tr><tr><td>Barium strontium titanate</td><td>500</td></tr></table></div></section>
+
+<section class="sl ex" data-s="1.34"><div class="sl-h"><span class="sl-n">1.34</span><h3>Example: parallel plate capacitor</h3><span class="sl-tag">Example</span></div>
+<p>Free charges Q sit on the plates; inside the dielectric the dipoles form bound charges (figure).</p>
+<div class="eq key">E = Q/(εA)        D = Q/A</div>
+<ul><li><b>E</b> decreases when the permittivity increases — it is related to the bound and the free charges.</li><li><b>D</b> (the “D-field”) remains constant — it is related to the free charges only.</li></ul></section>
+
+<section class="sl" data-s="1.35"><div class="sl-h"><span class="sl-n">1.35</span><h3>Gauß’s law — two ways to get the enclosed charge</h3></div>
+<p>Assume an arbitrarily shaped volume V with the surface A. The included charge Q can be calculated in two ways:</p>
+<div class="eq">1) closed surface integral of the electric flux density:  Q = ∯<sub>S</sub> <span class="nvec">D</span>(<span class="nvec">r</span>,t) • d<span class="nvec">S</span><br>2) volume integral of the electric charge density:  Q = ∭<sub>V</sub> ρ(<span class="nvec">r</span>,t) dV</div></section>
+
+<section class="sl ex" data-s="1.36"><div class="sl-h"><span class="sl-n">1.36</span><h3>Gauß’s law simplified by the geometry — examples</h3><span class="sl-tag">Example</span></div>
+<p>For many practical applications Gauß’s law can be simplified due to the geometry (and the missing time dependence):</p>
+<div class="eq key">Parallel-plate capacitor:  <span class="nvec">D</span> = (Q/A) <span class="nvec">e</span><sub>r</sub>        Single charge (i.e. positron):  <span class="nvec">D</span> = Q/(4πr²) <span class="nvec">e</span><sub>r</sub>        <span class="c"><span class="nvec">e</span><sub>r</sub> = unit vector</span></div>
+<p>For the point charge the flux spreads over a sphere of area 4πr², so D drops with 1/r².</p></section>
+
+<h2 class="sec" id="gauss-m">5 · Gauß’s law for magnetism — H, B and materials</h2>
+
+<section class="sl" data-s="1.37"><div class="sl-h"><span class="sl-n">1.37</span><h3>Gauß’s law for magnetism</h3></div><p>Section title.</p></section>
+
+<section class="sl" data-s="1.38"><div class="sl-h"><span class="sl-n">1.38</span><h3>Magnetic field (strength) vs electric field</h3></div>
+<div class="tw"><table class="t"><tr><th></th><th>Electric field</th><th>Magnetic field</th></tr>
+<tr><td>Cause</td><td>electric charges</td><td>current</td></tr>
+<tr><td>Vector field</td><td><span class="nvec">E</span>, <span class="nvec">D</span></td><td><span class="nvec">H</span>, <span class="nvec">B</span></td></tr>
+<tr><td>Field lines</td><td>have a start and a stop</td><td>are always closed</td></tr></table></div></section>
+
+<section class="sl" data-s="1.39"><div class="sl-h"><span class="sl-n">1.39</span><h3>Gauß’s law for magnetism — integral and differential form</h3></div>
+<ul><li>Magnetic flux lines are always closed.</li><li>The net magnetic flux density through a closed surface is always zero.</li></ul>
+<div class="eq key">0 = ∯<sub>S</sub> <span class="nvec">B</span>(<span class="nvec">r</span>,t) • d<span class="nvec">S</span>         div <span class="nvec">B</span>(<span class="nvec">r</span>,t) = 0</div>
+<p>Related physical quantities: <span class="nvec">B</span>, <span class="nvec">H</span>, μ.</p></section>
+
+<section class="sl" data-s="1.40"><div class="sl-h"><span class="sl-n">1.40</span><h3>Gauß’s law for magnetism — closed flux lines</h3></div>
+<p>Other term used in literature: magnetic flux lines are always closed (figure: a closed B loop, and a B line that leaves a surface and comes back). The net flux through a given closed surface is equal to zero — magnetic monopoles do not exist.</p></section>
+
+<section class="sl" data-s="1.41"><div class="sl-h"><span class="sl-n">1.41</span><h3>Magnetic flux / magnetic flux density</h3></div>
+<p>The magnetic flux ϕ indicates the extent to which a surface is penetrated by a magnetic field (“how many field lines pass through a given surface”).</p>
+<div class="eq key"><span class="nvec">B</span> = (magnetic flux / area) · <span class="nvec">e</span><sub>r</sub>   [Tesla]</div></section>
+
+<section class="sl" data-s="1.42"><div class="sl-h"><span class="sl-n">1.42</span><h3>Magnetic polarisation of materials</h3></div>
+<p>Magnetic dipoles inside a material become aligned when a magnetic field is applied (figure: H = 0 random, H ≠ 0 aligned N–S). The magnetic polarization allows for the storage of magnetic energy:</p>
+<div class="eq key"><span class="nvec">M</span> = μ<sub>0</sub> χ<sub>m</sub> <span class="nvec">H</span> <span class="c">  χ<sub>m</sub> = magnetic susceptibility, μ<sub>0</sub> = vacuum permeability</span></div></section>
+
+<section class="sl" data-s="1.43"><div class="sl-h"><span class="sl-n">1.43</span><h3>Permeability μ</h3></div>
+<p>μ describes how strongly / easily a material can be polarized by a magnetic field — how much magnetic energy can be stored in it / how a magnetic field interacts with it.</p>
+<div class="eq key">μ = μ<sub>0</sub> μ<sub>r</sub><br>μ<sub>0</sub> = 1,2566 · 10<sup>−6</sup> N/A²   <span class="c">vacuum permeability (= 4π · 10<sup>−7</sup>)</span><br>μ<sub>r</sub> ≥ 1   <span class="c">relative permeability</span></div></section>
+
+<section class="sl" data-s="1.44"><div class="sl-h"><span class="sl-n">1.44</span><h3>Magnetic polarization — B, H and M</h3></div>
+<div class="eq"><span class="nvec">B</span> = μ<sub>0</sub><span class="nvec">H</span> + <span class="nvec">M</span> <span class="c">  (“external” + material)</span>      <span class="nvec">M</span> = μ<sub>0</sub>χ<sub>m</sub><span class="nvec">H</span></div>
+<p>For isotropic and linear materials:</p>
+<div class="eq key"><span class="nvec">B</span> = μ<span class="nvec">H</span> = μ<sub>0</sub>μ<sub>r</sub><span class="nvec">H</span>        μ<sub>r</sub> = 1 + χ<sub>m</sub></div></section>
+
+<section class="sl" data-s="1.45"><div class="sl-h"><span class="sl-n">1.45</span><h3>Relative permeability of materials (T = 25 °C, DC)</h3></div>
+<div class="tw"><table class="t"><tr><th>Material</th><th>μ<sub>r</sub></th></tr><tr><td>Vacuum</td><td>1</td></tr><tr><td>Air</td><td>1,0000004</td></tr><tr><td>Aluminum</td><td>1,00002</td></tr><tr><td>Cobalt</td><td>250</td></tr><tr><td>Nickel</td><td>~600</td></tr><tr><td>Steel</td><td>~5000</td></tr></table></div>
+<p>Only three materials are (ferro-)magnetic at room temperature.</p>
+<div class="note">Exercise 9 (steel car antenna) only gives σ = 2·10<sup>6</sup> S/m. Slide 2.26 states “we consider μ ≈ μ<sub>0</sub> for this lecture”, so μ = μ<sub>0</sub> is used in the skin-effect formula. Only if the professor explicitly gives μ<sub>r</sub> would you insert μ = μ<sub>0</sub>μ<sub>r</sub>.</div></section>
+
+<h2 class="sec" id="faraday">6 · Faraday’s law of induction</h2>
+
+<section class="sl" data-s="1.46"><div class="sl-h"><span class="sl-n">1.46</span><h3>Faraday’s law of induction</h3></div><p>Section title.</p></section>
+
+<section class="sl" data-s="1.47"><div class="sl-h"><span class="sl-n">1.47</span><h3>Faraday’s law — integral and differential form</h3></div>
+<p>A time-varying magnetic field will generate an electric field.</p>
+<div class="eq key">∮ <span class="nvec">E</span>(<span class="nvec">r</span>,t) • d<span class="nvec">l</span> = −∬<sub>S</sub> ∂<span class="nvec">B</span>(<span class="nvec">r</span>,t)/∂t • d<span class="nvec">S</span>         curl <span class="nvec">E</span>(<span class="nvec">r</span>,t) = −∂<span class="nvec">B</span>(<span class="nvec">r</span>,t)/∂t</div>
+<p>Related physical quantities: <span class="nvec">E</span>, <span class="nvec">B</span>, <span class="nvec">H</span>, μ. (With e<sup>jωt</sup> time dependence this becomes curl <span class="nvec">E</span> = −jωμ<span class="nvec">H</span> — slide 2.4/2.8; it is the equation used to get H from E in Exercises 2, 3, 7.)</p></section>
+
+<section class="sl" data-s="1.48"><div class="sl-h"><span class="sl-n">1.48</span><h3>Faraday’s law — induced voltage</h3></div>
+<p>The voltage along a closed contour is proportional to the time rate of change of the magnetic flux density through the surface delimited by the contour (figure: loop with voltmeter in a B field).</p>
+<div class="eq">V = −∬<sub>S</sub> ∂<span class="nvec">B</span>(<span class="nvec">r</span>,t)/∂t • d<span class="nvec">S</span>         V = ∮ <span class="nvec">E</span> • d<span class="nvec">s</span> <span class="c">  (relationship between voltage and electric field)</span></div></section>
+
+<h2 class="sec" id="ampere">7 · Ampère’s law and currents</h2>
+
+<section class="sl" data-s="1.49"><div class="sl-h"><span class="sl-n">1.49</span><h3>Ampère’s law</h3></div><p>Section title.</p></section>
+
+<section class="sl" data-s="1.50"><div class="sl-h"><span class="sl-n">1.50</span><h3>Ampère’s law — integral and differential form</h3></div>
+<p>Moving charges (= current) will generate a magnetic field.</p>
+<div class="eq key">∮ <span class="nvec">H</span>(<span class="nvec">r</span>,t) • d<span class="nvec">l</span> = ∬<sub>S</sub> ( <span class="nvec">J</span>(<span class="nvec">r</span>,t) + ∂<span class="nvec">D</span>(<span class="nvec">r</span>,t)/∂t ) • d<span class="nvec">S</span>         curl <span class="nvec">H</span>(<span class="nvec">r</span>,t) = <span class="nvec">J</span>(<span class="nvec">r</span>,t) + ∂<span class="nvec">D</span>(<span class="nvec">r</span>,t)/∂t</div>
+<p>Related physical quantities: <span class="nvec">H</span>, <span class="nvec">J</span>, <span class="nvec">D</span>.</p></section>
+
+<section class="sl" data-s="1.51"><div class="sl-h"><span class="sl-n">1.51</span><h3>Current density / conduction current</h3></div>
+<p><span class="nvec">J</span> is the electric current I per unit area A, unit A/m². The total current through the conductor cross-section:</p>
+<div class="eq key">I = ∬<sub>S</sub> <span class="nvec">J</span> d<span class="nvec">S</span></div></section>
+
+<section class="sl" data-s="1.52"><div class="sl-h"><span class="sl-n">1.52</span><h3>Currents I — conduction current</h3></div>
+<p>Generated by free charges flowing through a conductor (figure: battery driving charges through a wire).</p>
+<div class="eq key"><span class="nvec">J</span> = σ<span class="nvec">E</span> <span class="c">  σ: conductivity (S/m)</span></div></section>
+
+<section class="sl" data-s="1.53"><div class="sl-h"><span class="sl-n">1.53</span><h3>Ampère’s law — current and magnetic field</h3></div>
+<p>A conductor with the current I is surrounded by a magnetic field <span class="nvec">H</span>. The current I can induce the magnetic field H, or the magnetic field H can induce the current I; the current is proportional to the magnetic field.</p>
+<div class="eq">I = ∮ <span class="nvec">H</span> • d<span class="nvec">s</span></div></section>
+
+<section class="sl" data-s="1.54"><div class="sl-h"><span class="sl-n">1.54</span><h3>Currents II — displacement current</h3></div>
+<p>The polarization of a material due to a time-variant field causes a movement of bound charges — the displacement current (it flows even through a capacitor’s dielectric). The total current is therefore:</p>
+<div class="eq key"><span class="nvec">J</span><sub>D</sub> = d<span class="nvec">D</span>/dt         <span class="nvec">J</span><sub>tot</sub> = <span class="nvec">J</span> + d<span class="nvec">D</span>/dt</div></section>
+
+<section class="sl" data-s="1.55"><div class="sl-h"><span class="sl-n">1.55</span><h3>Uniform notation with the Nabla (del) operator ∇</h3></div>
+<div class="eq key"><span class="nvec">∇</span> = ( ∂/∂x , ∂/∂y , ∂/∂z )<br>Gauß (electric):  div <span class="nvec">D</span> = <span class="nvec">∇</span> • <span class="nvec">D</span> = ρ<br>Gauß (magnetic):  div <span class="nvec">B</span> = <span class="nvec">∇</span> • <span class="nvec">B</span> = 0<br>Faraday:  curl <span class="nvec">E</span> = <span class="nvec">∇</span> × <span class="nvec">E</span> = −∂<span class="nvec">B</span>/∂t<br>Ampère:  curl <span class="nvec">H</span> = <span class="nvec">∇</span> × <span class="nvec">H</span> = <span class="nvec">J</span> + ∂<span class="nvec">D</span>/∂t</div></section>
+
+<h2 class="sec" id="special">8 · Maxwell’s equations for special conditions</h2>
+
+<section class="sl" data-s="1.56"><div class="sl-h"><span class="sl-n">1.56</span><h3>Maxwell’s equations for special conditions</h3></div><p>Section title.</p></section>
+
+<section class="sl" data-s="1.57"><div class="sl-h"><span class="sl-n">1.57</span><h3>Maxwell’s equations: static fields</h3></div>
+<p>Nothing changes with time (∂/∂t = 0), so the time derivatives drop out:</p>
+<div class="eq key">div <span class="nvec">D</span>(<span class="nvec">r</span>,t) = ρ(<span class="nvec">r</span>,t)      <span class="nvec">∇</span> • <span class="nvec">D</span> = ρ<br>div <span class="nvec">B</span>(<span class="nvec">r</span>,t) = 0      <span class="nvec">∇</span> • <span class="nvec">B</span> = 0<br>curl <span class="nvec">E</span>(<span class="nvec">r</span>,t) = 0      <span class="nvec">∇</span> × <span class="nvec">E</span> = 0<br>curl <span class="nvec">H</span>(<span class="nvec">r</span>,t) = <span class="nvec">J</span>(<span class="nvec">r</span>,t)      <span class="nvec">∇</span> × <span class="nvec">H</span> = <span class="nvec">J</span></div>
+<p>Electric and magnetic fields are decoupled — no waves. Waves need the time-variant terms of slides 1.47 and 1.50.</p></section>
+
+<section class="sl" data-s="1.58"><div class="sl-h"><span class="sl-n">1.58</span><h3>Maxwell’s equations: free space</h3></div>
+<p>No charges and sources (J = 0; ρ = 0; ε<sub>r</sub> = 1; μ<sub>r</sub> = 1); linear, homogeneous and isotropic (LHI) medium. Maxwell’s equations simplify to:</p>
+<div class="eq key">div <span class="nvec">E</span>(<span class="nvec">r</span>,t) = 0         div <span class="nvec">H</span>(<span class="nvec">r</span>,t) = 0<br>curl <span class="nvec">E</span>(<span class="nvec">r</span>,t) = −μ<sub>0</sub> ∂<span class="nvec">H</span>(<span class="nvec">r</span>,t)/∂t         curl <span class="nvec">H</span>(<span class="nvec">r</span>,t) = ε<sub>0</sub> ∂<span class="nvec">E</span>(<span class="nvec">r</span>,t)/∂t</div>
+<p>These four lines are the starting point of Lecture 2 (wave equation).</p></section>
+
+<div class="use" id="use"><h2>Where Lecture 1 is used in the exercises</h2>
+<ul>
+<li><b>Faraday’s law</b> (1.47, in phasor form curl <span class="nvec">E</span> = −jωμ<span class="nvec">H</span>): magnetic field from E in <a href="/page/exercise-2" target="_top">Exercise 2b</a>, <a href="/page/exercise-3" target="_top">Exercise 3a</a>, <a href="/page/exercise-7" target="_top">Exercise 7b</a>.</li>
+<li><b>Conduction current <span class="nvec">J</span> = σ<span class="nvec">E</span></b> (1.52): the metal-rod medium <span class="nvec">σ</span> = (0, ∞, 0) in Exercise 3a and the lossy soil in Exercise 3b.</li>
+<li><b>ε = ε<sub>0</sub>ε<sub>r</sub>, μ = μ<sub>0</sub>μ<sub>r</sub></b> (1.32, 1.43): every impedance and wave number (Exercises 2–7), with ε<sub>0</sub> = 8,8541·10<sup>−12</sup> As/Vm and μ<sub>0</sub> = 1,2566·10<sup>−6</sup> N/A².</li>
+<li><b>Transmission media</b> (1.11): why waveguides (Exercises 4–7) and antennas (Exercises 8–15) are described with E and H instead of U and I.</li>
+</ul></div>
+
+<footer>Transcribed from the professor’s slides (slides/1.pdf). Every graph and sketch of a slide is shown inside its card (click a figure to enlarge it); “Original slide” shows the whole slide.</footer>
+</div>
+<script src="/assets/slide-figs.js"></script>
+<script type="importmap">{"imports":{"three":"/assets/vendor/three/three.module.min.js"}}</script>
+<script type="module" src="/assets/v3d/index.js"></script>
+<script>
+(() => {
+  // Figures cut from the slides (public/slide-figs.js, built by tools/extract_figures.py): shown inside the card,
+  // after the transcribed text and before the learning boxes. Click = enlarge.
+  const FIGS = window.SLIDE_FIGS || {};
+  const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+  document.querySelectorAll('.sl[data-s]').forEach((card) => {
+    const list = FIGS[card.dataset.s];
+    if (!list || !list.length) return;
+    const box = document.createElement('div');
+    box.className = 'figs';
+    box.innerHTML = list.map((f, i) => `<figure style="width:${f.dw || 480}px">` +
+      `<img src="${f.src}" width="${f.w}" height="${f.h}" loading="lazy" alt="Slide ${card.dataset.s} — ${esc(f.cap)}">` +
+      `<figcaption><b>Fig. ${card.dataset.s}${list.length > 1 ? 'abcdefgh'[i] : ''}</b>${esc(f.cap)}</figcaption></figure>`).join('');
+    card.appendChild(box);
+  });
+  const zoom = document.createElement('div');
+  zoom.id = 'figzoom';
+  zoom.innerHTML = '<figure><img alt=""><figcaption></figcaption></figure>';
+  document.body.appendChild(zoom);
+  document.addEventListener('click', (e) => {
+    const fig = e.target.closest('.figs figure');
+    if (fig) {
+      const img = fig.querySelector('img');
+      zoom.querySelector('img').src = img.src;
+      zoom.querySelector('img').alt = img.alt;
+      zoom.querySelector('figcaption').textContent = fig.querySelector('figcaption').textContent;
+      zoom.classList.add('on');
+    } else if (e.target.closest('#figzoom')) zoom.classList.remove('on');
+  });
+  addEventListener('keydown', (e) => { if (e.key === 'Escape' && zoom.classList.contains('on')) { zoom.classList.remove('on'); e.stopPropagation(); } }, true);
+})();
+(() => {
+  // Each slide card gets an "Original slide" button that loads the slide image lazily.
+  const deck = document.body.dataset.deck = '1';
+  document.querySelectorAll('.sl[data-s]').forEach((card) => {
+    const n = card.dataset.s;
+    card.id = 's' + n.replace('.', '-');
+    const head = card.querySelector('.sl-h');
+    const num = String(n).split('.')[1].padStart(2, '0');
+    const btn = document.createElement('button');
+    btn.className = 'sl-btn'; btn.type = 'button'; btn.textContent = 'Original slide';
+    const box = document.createElement('div');
+    box.className = 'shot';
+    box.innerHTML = `<img alt="Slide ${n}" loading="lazy" data-src="/assets/slides/d${deck}/${deck}-${num}.webp"><div class="cap">Slide ${n} — professor’s original</div>`;
+    head.appendChild(btn);
+    head.after(box);
+    btn.addEventListener('click', () => show(box, !box.classList.contains('on')));
+  });
+  function show(box, on) {
+    const img = box.querySelector('img');
+    if (on && !img.src) img.src = img.dataset.src;
+    box.classList.toggle('on', on);
+    box.previousElementSibling.querySelector('.sl-btn').textContent = on ? 'Hide slide' : 'Original slide';
+  }
+  // Jump to a slide given in the URL (#s2-28) and open its original image.
+  if (location.hash) {
+    const t = document.getElementById(location.hash.slice(1));
+    if (t && t.classList.contains('sl')) {
+      const box = t.querySelector('.shot'); if (box) show(box, true);
+      t.style.outline = '2px solid var(--acc)';
+      // scroll again while figures, visuals and learning aids are still being added above the slide
+      let moved = false;
+      addEventListener('wheel', () => { moved = true; }, { once: true, passive: true });
+      addEventListener('touchmove', () => { moved = true; }, { once: true, passive: true });
+      [50, 400, 1000, 2000].forEach((ms) => setTimeout(() => { if (!moved) t.scrollIntoView(); }, ms));
+      addEventListener('load', () => { if (!moved) t.scrollIntoView(); });
+    }
+  }
+  const all = document.getElementById('allslides');
+  if (all) all.addEventListener('click', () => {
+    const on = all.dataset.on !== '1';
+    all.dataset.on = on ? '1' : '0';
+    all.textContent = on ? 'Hide all original slides' : 'Show all original slides';
+    document.querySelectorAll('.shot').forEach((b) => show(b, on));
+  });
+})();
+</script>
+<script src="/assets/lecture-terms.js"></script>
+<script src="/assets/lecture-easy.js"></script>
+<script src="/assets/lecture-viz.js"></script>
+<script src="/assets/lecture-viz-oblique.js"></script>
+<script src="/assets/lecture-viz-antenna.js"></script>
+<script src="/assets/lecture-examples.js"></script>
+<script src="/assets/lecture-books.js"></script>
+<script src="/assets/lecture-learn.js"></script>
+</body>
+</html>

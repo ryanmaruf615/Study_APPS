@@ -1,0 +1,10 @@
+[
+"A TE wave is guided by a parallel-plate waveguide with perfectly conducting plates (PEC). The plates are now separated by <b>b = 2 cm</b> (and in a second case b = 1 cm), air-filled.<ol type='a'><li>Calculate the cut-off frequency of the fundamental mode.</li><li>How many modes propagate at a frequency of 10 GHz?</li></ol>",
+"A TE wave is guided by an air-filled parallel-plate waveguide with PEC plates separated by b = 5 cm. How many TE modes propagate at <b>f = 7 GHz</b>, and how many at <b>f = 20 GHz</b>?",
+"An air-filled parallel-plate waveguide (PEC plates, b = 5 cm) guides TE waves.<ol type='a'><li>What is the cut-off frequency of the TE<sub>3</sub> mode?</li><li>What is the lowest frequency at which exactly four TE modes propagate?</li></ol>",
+"A TE<sub>m</sub> wave propagates in +z in an air-filled parallel-plate waveguide (PEC plates at x = 0 and x = b = 5 cm). Write down the complete electric field E<sub>y</sub>(x, z) including the propagation factor, derive the magnetic field components, and sketch the field pattern.",
+"For the TE<sub>1</sub> mode of an air-filled parallel-plate waveguide (b = 5 cm) at f = 10 GHz, calculate the transverse wavenumber k<sub>x</sub>, the guide wavenumber k<sub>z</sub> and the zig-zag angle of the two plane waves that make up the mode.",
+"The parallel-plate waveguide (PEC plates, b = 5 cm) is completely filled with a dielectric (&mu;<sub>r</sub> = 1). Which range of relative permittivity &epsilon;<sub>r</sub> makes <b>exactly five</b> TE modes propagate at 10 GHz?",
+"For the TE<sub>1</sub> mode of the air-filled parallel-plate waveguide (b = 5 cm) at 10 GHz, calculate the guide wavelength &lambda;<sub>g</sub>, the phase velocity v<sub>p</sub> and the group velocity v<sub>g</sub>. Why may v<sub>p</sub> exceed the speed of light?",
+"The parallel-plate guide is closed at the sides to form an air-filled <b>rectangular</b> waveguide with a = 6 cm and b = 3 cm. Calculate and rank the cut-off frequencies of the first TE<sub>mn</sub> modes. Which frequency band is single-mode?"
+]

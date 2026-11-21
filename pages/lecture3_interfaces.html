@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lecture 3 — Boundary Conditions & Interfaces</title>
+<style>
+:root{--bg:#0d1117;--bg2:#141a23;--bg3:#1b2330;--line:#263042;--ink:#e6ebf3;--ink2:#b5c0cf;--mute:#7c889a;
+  --acc:#f5c451;--acc2:#5fd0bd;--blue:#7aa2ff;--red:#ff7b86;--mono:'JetBrains Mono',Consolas,monospace}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:15.5px/1.65 Inter,"Segoe UI",system-ui,sans-serif}
+.wrap{max-width:1060px;margin:0 auto;padding:0 20px 80px}
+header.hero{padding:40px 0 22px;border-bottom:1px solid var(--line);margin-bottom:22px}
+.kick{font:500 12px/1.3 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--acc)}
+h1{font:700 clamp(28px,4.4vw,44px)/1.1 Georgia,"Times New Roman",serif;margin:12px 0 10px}
+.lede{color:var(--ink2);max-width:820px;margin:0}
+.rule{margin-top:16px;padding:10px 14px;border:1px solid #4a3d18;background:#1f1a0c;border-left:4px solid var(--acc);border-radius:10px;color:#f1dfae;font-size:14px}
+nav.toc{position:sticky;top:0;z-index:5;background:rgba(13,17,23,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);margin:0 -20px 18px;padding:8px 20px;display:flex;gap:6px 14px;flex-wrap:wrap;align-items:center;font:12.5px/1.4 var(--mono)}
+nav.toc a{color:var(--ink2);text-decoration:none}nav.toc a:hover{color:var(--acc)}
+nav.toc button{margin-left:auto;background:var(--bg3);border:1px solid var(--line);color:var(--ink);border-radius:8px;padding:5px 10px;font:12px var(--mono);cursor:pointer}
+nav.toc button:hover{border-color:var(--acc)}
+h2.sec{font:700 22px/1.25 Georgia,serif;margin:34px 0 12px;padding-top:6px;color:var(--acc);scroll-margin-top:60px}
+.sl{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:14px 18px 12px;margin:0 0 12px;scroll-margin-top:60px}
+.sl.ex{border-color:#2f5f56;background:#11201e}
+.sl.ex .sl-n{background:var(--acc2);color:#0d1117}
+.sl-h{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.sl-n{flex:none;font:700 12px/1 var(--mono);background:var(--acc);color:#1b1503;border-radius:6px;padding:5px 7px}
+.sl-h h3{margin:0;font-size:16.5px;font-weight:650;flex:1;min-width:200px}
+.sl-tag{font:600 11px/1 var(--mono);color:var(--acc2);border:1px solid #2f5f56;border-radius:999px;padding:4px 8px;text-transform:uppercase;letter-spacing:.06em}
+.sl-btn{flex:none;background:none;border:1px solid var(--line);color:var(--ink2);border-radius:8px;padding:4px 9px;font:12px var(--mono);cursor:pointer}
+.sl-btn:hover{color:var(--ink);border-color:var(--ink2)}
+.sl p{margin:8px 0 0;color:var(--ink2)}
+.sl ul{margin:8px 0 0;padding-left:20px;color:var(--ink2)}
+.sl li{margin:3px 0}
+.sl b,.sl strong{color:var(--ink)}
+.eq{white-space:pre-wrap;margin:9px 0 0;padding:9px 13px;background:var(--bg3);border:1px solid var(--line);border-left:3px solid var(--acc);border-radius:9px;font:14.5px/1.85 var(--mono);color:#f2f5fa;overflow-x:auto}
+.eq.key{border-left-color:var(--acc2);box-shadow:inset 0 0 0 1px #24423d}
+.eq .c{color:var(--mute);font-size:12.5px}
+.note{margin:9px 0 0;padding:8px 12px;border-radius:9px;background:#13202f;border:1px solid #23395a;color:#c9dbf5;font-size:14px}
+.warn{margin:9px 0 0;padding:8px 12px;border-radius:9px;background:#2a1418;border:1px solid #5a2630;color:#ffd0d5;font-size:14px}
+table.t{border-collapse:collapse;margin:9px 0 0;font-size:14px;min-width:260px}
+table.t th,table.t td{border:1px solid var(--line);padding:5px 10px;text-align:left}
+table.t th{background:var(--bg3);color:var(--ink);font-weight:600}
+table.t td{color:var(--ink2)}
+.tw{overflow-x:auto}
+.shot{display:none;margin:12px 0 4px}
+.shot.on{display:block}
+.shot img{display:block;width:100%;max-width:820px;border-radius:8px;border:1px solid var(--line);background:#fff}
+.shot .cap{font:11.5px var(--mono);color:var(--mute);margin-top:4px}
+.figs{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0 4px}
+.figs figure{margin:0;flex:0 1 auto;max-width:100%;background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden;cursor:zoom-in}
+.sl p a,.sl li a,.sl .note a{color:var(--acc2)}
+.figs img{display:block;width:100%;height:auto;max-height:520px;object-fit:contain;background:#fff}
+.figs figcaption{background:var(--bg3);color:var(--ink2);font:12.5px/1.45 Inter,"Segoe UI",system-ui,sans-serif;padding:6px 10px;border-top:1px solid var(--line)}
+.figs figcaption b{color:var(--acc);font:700 11px var(--mono);margin-right:6px}
+#figzoom{position:fixed;inset:0;z-index:80;background:rgba(5,8,12,.88);display:none;align-items:center;justify-content:center;padding:24px;cursor:zoom-out}
+#figzoom.on{display:flex}
+#figzoom figure{margin:0;max-width:min(1400px,96vw)}
+#figzoom img{display:block;max-width:100%;max-height:84vh;background:#fff;border-radius:10px}
+#figzoom figcaption{color:#d6dee9;font-size:14px;margin-top:8px;text-align:center}
+body.no-figs .figs{display:none}
+.use{margin-top:30px;background:#101a28;border:1px solid #2b4366;border-radius:14px;padding:16px 20px}
+.use h2{margin:0 0 8px;font:700 20px Georgia,serif;color:var(--blue)}
+.use li{margin:5px 0;color:var(--ink2)}
+.use a{color:var(--acc2)}
+sub,sup{font-size:.72em;line-height:0}
+.vec{text-decoration:none;position:relative}
+footer{margin-top:40px;color:var(--mute);font:12px var(--mono);border-top:1px solid var(--line);padding-top:14px}
+@media print{nav.toc,.sl-btn,#figzoom{display:none}.sl{break-inside:avoid}.figs img{max-height:none}}
+</style>
+<!-- LEARN-CSS:BEGIN -->
+<style>
+.easy{margin:12px 0 2px;padding:12px 16px 13px;border-radius:10px;background:#11221e;border:1px solid #275a50;color:#d3efe8;font-size:14.5px;line-height:1.6}
+.easy p{margin:7px 0 0}
+.easy-ex{margin:10px 0 0;padding:9px 12px 10px;border-radius:9px;background:#1b1a10;border:1px solid #5a4d1c;color:#f1e6c2}
+.easy-ex .exl{display:inline-block;font:700 10.5px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:#1b1503;background:#e0b23a;border-radius:5px;padding:4px 6px}
+.easy-ex p{margin:6px 0 0}
+.easy .lbl{display:inline-block;margin-right:7px;font:700 10.5px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:#0d1117;background:var(--acc2);border-radius:5px;padding:4px 6px;vertical-align:1px}
+.term{border-bottom:1px dotted var(--acc2);cursor:help}
+.term:hover,.term:focus{color:#fff;background:rgba(95,208,189,.14);outline:none;border-radius:3px}
+#termtip{position:fixed;z-index:60;max-width:min(360px,calc(100vw - 24px));background:#1b2330;border:1px solid #3a4b66;border-radius:11px;padding:10px 13px;font-size:13.5px;line-height:1.5;color:#e6ebf3;box-shadow:0 10px 30px rgba(0,0,0,.45);display:none}
+#termtip b{color:var(--acc2);display:block;margin-bottom:3px;font-size:14px}
+#termtip a{color:var(--acc);font:12px var(--mono);text-decoration:none}
+.terms-panel{margin:6px 0 18px;background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:2px 16px}
+.terms-panel summary{cursor:pointer;padding:10px 0;font-weight:650;color:var(--acc2)}
+.terms-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px;padding:2px 0 14px}
+.terms-grid div{background:var(--bg3);border:1px solid var(--line);border-radius:10px;padding:8px 11px;font-size:13.5px;color:var(--ink2);line-height:1.5}
+.terms-grid div b{display:block;color:var(--ink);font-size:14px;margin-bottom:2px}
+.terms-grid div a{color:var(--acc);font:11.5px var(--mono);text-decoration:none}
+.learn-tg{display:inline-flex;align-items:center;gap:5px;color:var(--ink2);cursor:pointer;font:12px var(--mono)}
+.viz{background:#0f1622;border:1px solid #2b4366;border-radius:14px;padding:12px 14px;margin:-4px 0 14px}
+.viz-h{display:flex;align-items:center;gap:8px;color:var(--blue);font-size:15px}
+.viz-ic{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:6px;background:var(--blue);color:#0d1117;font-size:11px}
+.viz-c{display:flex;flex-wrap:wrap;gap:6px 18px;margin:10px 0 8px}
+.viz-c label{display:flex;align-items:center;gap:8px;font:12.5px var(--mono);color:var(--ink2)}
+.viz-c input[type=range]{width:150px;accent-color:var(--acc2)}
+.viz-c select{background:var(--bg3);color:var(--ink);border:1px solid var(--line);border-radius:7px;padding:4px 6px;font:12.5px var(--mono)}
+.viz-c b{color:var(--acc);min-width:64px;font-weight:600}
+.viz canvas{display:block;border-radius:10px;max-width:100%}
+.viz-eq{margin-top:10px;padding:9px 12px 10px;border-radius:10px;background:#0b1220;border:1px solid #23314a;font:13px/1.5 var(--mono)}
+.viz-eq .eqt{font:700 11.5px var(--mono);color:var(--acc);text-transform:uppercase;letter-spacing:.05em;margin-bottom:4px}
+.viz-eq .eqt span{text-transform:none;letter-spacing:0;font-weight:400;color:#e0b23a}
+.viz-eq .er{display:grid;grid-template-columns:minmax(170px,38%) 1fr;gap:12px;padding:4px 7px;border-radius:7px;transition:background .5s}
+.viz-eq .er+.er{border-top:1px dashed #1e2a3e}
+.viz-eq .er.chg{background:rgba(245,196,81,.17)}
+.viz-eq .el{color:#9fb0c8}
+.viz-eq .ev{color:#e8eef7}
+.viz-eq .ev b{color:#f5c451}
+.viz-why{margin-top:8px;padding:9px 12px;border-left:3px solid var(--acc2);background:rgba(95,208,189,.07);border-radius:7px;font-size:14px;line-height:1.55;color:#d6efe9}
+@media (max-width:700px){.viz-eq .er{grid-template-columns:1fr;gap:2px}}
+.viz-o{margin-top:8px;font-size:14px;color:#d6dee9}
+.viz-o b{color:var(--acc)}
+.viz-n{margin-top:5px;font-size:12.5px;color:var(--mute)}
+.worked{margin:10px 0 2px;border:1px solid #4a3d18;background:#1c180c;border-radius:10px;padding:2px 13px}
+.worked summary{cursor:pointer;padding:8px 0;color:#f1dfae;font-size:14.5px}
+.worked summary i{color:var(--mute);font-style:normal;font-size:12.5px}
+.worked .lbl{display:inline-block;margin-right:7px;font:700 10.5px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:#1b1503;background:var(--acc);border-radius:5px;padding:4px 6px;vertical-align:1px}
+.worked .wq{margin:2px 0 8px;color:var(--ink2);font-size:14px}
+.worked ol{margin:0 0 6px;padding-left:24px}
+.worked li{margin:0 0 8px;color:var(--mute)}
+.worked .wm{font:14px/1.7 var(--mono);color:#f2f5fa;background:var(--bg3);border-left:3px solid var(--acc);border-radius:7px;padding:4px 10px;overflow-x:auto;white-space:pre-wrap}
+.worked .ww{font-size:13.5px;color:var(--ink2);margin:3px 0 0 2px}
+.worked .wr{margin:4px 0 10px;padding:8px 11px;border-radius:8px;background:#11221e;border:1px solid #275a50;color:#d3efe8;font-size:14px}
+.ex-list{margin:0;padding:0 0 12px 22px;color:var(--ink2);font-size:14px}
+.ex-list li{margin:4px 0}.ex-list a{color:var(--acc);font:12.5px var(--mono);text-decoration:none;margin-right:6px}
+.bookbox{margin:10px 0 2px;border:1px solid #23415f;background:#0d1826;border-radius:10px;padding:2px 13px}
+.bookbox summary{cursor:pointer;padding:8px 0;color:#cfe2ff;font-size:14.5px}
+.bookbox summary i{color:var(--mute);font-style:normal;font-size:12.5px}
+.bookbox .lbl{display:inline-block;margin-right:7px;font:700 10.5px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:#06121f;background:#7aa2ff;border-radius:5px;padding:4px 6px;vertical-align:1px}
+.bookbox ul{margin:0 0 6px;padding-left:20px}
+.bookbox li{margin:5px 0;color:var(--ink2);font-size:14px}
+.bookbox a{color:#9cc0ff;text-decoration:none;font:13px var(--mono)}
+.bookbox a:hover{text-decoration:underline}
+.bookbox .bkn{display:inline-block;min-width:30px;margin-right:6px;font:700 10.5px var(--mono);color:#0b1220;background:#5fd0bd;border-radius:4px;padding:2px 4px;text-align:center}
+.bookbox .bkt{color:var(--ink2)}
+.bookbox .bkx{color:#f3c56b}
+.bookbox .bkh{margin:0 0 8px;font-size:12.5px;color:var(--mute)}
+body.no-easy .easy,body.no-viz .viz,body.no-books .bookbox{display:none}
+@media print{.viz,#termtip{display:none!important}}
+</style>
+<!-- LEARN-CSS:END -->
+<!-- NOTATION-CSS:BEGIN -->
+<style>
+.nvec,.nhat{position:relative;display:inline-block;line-height:1;padding-top:.34em;margin-top:-.2em;font-style:inherit}
+.nvec::after,.nhat::after{content:"";position:absolute;top:.02em;background:currentColor;pointer-events:none}
+.nvec::after{left:-.04em;right:-.12em;height:.36em;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 8'%3E%3Cpath d='M1 4H17M13 1L18 4L13 7' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat center/100% 100%;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 8'%3E%3Cpath d='M1 4H17M13 1L18 4L13 7' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat center/100% 100%}
+.nhat::after{left:12%;right:12%;height:.28em;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M1 5L5 1L9 5' fill='none' stroke='black' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat center/100% 100%;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M1 5L5 1L9 5' fill='none' stroke='black' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat center/100% 100%}
+.nul{text-decoration:underline;text-underline-offset:.16em;text-decoration-thickness:.07em}
+</style>
+<!-- NOTATION-CSS:END -->
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+  <div class="kick">Professor’s slides · Deck 3 · Part 3 Plane Waves at Interfaces (updated) · 22 slides · WS 2026/27</div>
+  <h1>Lecture 3 — Boundary Conditions &amp; EM Waves at Interfaces</h1>
+  <p class="lede">Boundary conditions, normal incidence (r and t), reflection from a perfect and a good conductor, the wire-grid polarizer example, oblique incidence with TE and TM waves, the Fresnel equations, and the critical and Brewster angles. Every figure of the slides is shown inside its card.</p>
+  <div class="rule"><b>Geometry of these slides:</b> interface = plane z = 0, medium 1 (ε<sub>1</sub>, μ<sub>1</sub>, Z<sub>1</sub>) on the left, medium 2 on the right, x up, y out of the page (⊙). All angles φ are measured from the normal (the z-axis).</div>
+</header>
+<nav class="toc"><a href="#bc">1 · Boundary conditions</a><a href="#normal">2 · Normal incidence</a><a href="#grid">3 · Example: wire grid</a><a href="#oblique">4 · Oblique incidence TE/TM</a><a href="#angles">5 · Special angles</a><a href="#use">Used in exercises</a><button type="button" id="allslides">Show all original slides</button></nav>
+
+<h2 class="sec" id="bc">1 · Boundary conditions</h2>
+
+<section class="sl" data-s="3.1"><div class="sl-h"><span class="sl-n">3.1</span><h3>Boundary conditions: semi-infinite media</h3></div>
+<div class="eq key">E<sub>t1</sub> = E<sub>t2</sub>,  H<sub>t1</sub> = H<sub>t2</sub>   <span class="c">tangential field components of E and H are continuous across an interface</span><br>D<sub>n1</sub> = D<sub>n2</sub>,  B<sub>n1</sub> = B<sub>n2</sub>   <span class="c">normal field components of D and B are continuous</span><br>k<sub>t1</sub> = k<sub>t2</sub>   <span class="c">tangential components of the wave vector are continuous</span></div>
+<p>The last line is the reason for Snell’s law and for φ<sub>i</sub> = φ<sub>r</sub> (slide 3.17). With D = εE the normal condition reads ε<sub>1</sub>E<sub>n1</sub> = ε<sub>2</sub>E<sub>n2</sub>.</p></section>
+
+<h2 class="sec" id="normal">2 · Normal incidence</h2>
+
+<section class="sl" data-s="3.2"><div class="sl-h"><span class="sl-n">3.2</span><h3>Normal incidence — the picture</h3></div>
+<p>Medium 1 with Z<sub>1</sub> = √(μ<sub>1</sub>/ε<sub>1</sub>), medium 2 with Z<sub>2</sub> = √(μ<sub>2</sub>/ε<sub>2</sub>). Incident wave: E<sub>0</sub> along x, H<sub>0</sub> along +y (⊙), k<sub>i</sub> along +z. Reflected wave: E<sub>r</sub> along x, <b>H<sub>r</sub> along −y (⊗)</b>, k<sub>r</sub> along −z. Transmitted: E<sub>t</sub>, H<sub>t</sub> (⊙), k<sub>t</sub> along +z.</p>
+<p>The orientation of <span class="nvec">E</span>, <span class="nvec">H</span> and <span class="nvec">k</span> to each other is according to the “right-hand rule” (thumb E, index finger H, middle finger k).</p></section>
+
+<section class="sl" data-s="3.3"><div class="sl-h"><span class="sl-n">3.3</span><h3>Normal incidence — fields in both regions</h3></div>
+<div class="eq key">Region I:   E<sub>1</sub> = E<sub>0</sub> ( e<sup>−jk<sub>i</sub>z</sup> + r e<sup>+jk<sub>r</sub>z</sup> )        H<sub>1</sub> = H<sub>0</sub> ( e<sup>−jk<sub>i</sub>z</sup> − r e<sup>+jk<sub>r</sub>z</sup> )<br>Region II:   E<sub>2</sub> = E<sub>0</sub> t e<sup>−jk<sub>t</sub>z</sup>        H<sub>2</sub> = H<sub>0</sub> t e<sup>−jk<sub>t</sub>z</sup></div>
+<p>r = reflection coefficient, t = transmission coefficient. The minus sign in H<sub>1</sub> is the reversed H of the reflected wave (slide 3.2). In region I, H<sub>0</sub> = E<sub>0</sub>/Z<sub>1</sub>; in region II the magnetic amplitude is tE<sub>0</sub>/Z<sub>2</sub> (each wave’s E/H = its own Z, slide 2.15) — this is what produces slide 3.4.</p>
+<div class="warn">On the slide: “Note: these coefficients are for amplitude not for power.”</div></section>
+
+<section class="sl" data-s="3.4"><div class="sl-h"><span class="sl-n">3.4</span><h3>Reflection and transmission coefficient</h3></div>
+<div class="eq key">r = (Z<sub>2</sub> − Z<sub>1</sub>)/(Z<sub>2</sub> + Z<sub>1</sub>)        t = 2Z<sub>2</sub>/(Z<sub>2</sub> + Z<sub>1</sub>)</div>
+<p>Derivation: E continuous at z = 0 ⇒ 1 + r = t; H continuous ⇒ (1 − r)/Z<sub>1</sub> = t/Z<sub>2</sub>; solve both. Used directly in <a href="/page/new-exercise-4" target="_top">New Exercise 4.1</a>.</p></section>
+
+<section class="sl ex" data-s="3.5"><div class="sl-h"><span class="sl-n">3.5</span><h3>Reflection from an air / perfect conductor (PEC) interface, σ = ∞</h3><span class="sl-tag">Example</span></div>
+<div class="eq">Z<sub>1</sub> = √(μ<sub>0</sub>/ε<sub>0</sub>) = 377 Ω        Z<sub>2</sub> = √(μ/ε) = √(μ/(ε + σ/jω)) = 0   <span class="c">(complex impedance)</span></div>
+<div class="eq key">r = (0 − 377 Ω)/(0 + 377 Ω) = −1        t = 2·0/(0 − 377 Ω) = 0   <span class="c">(denominator printed “0 − 377 Ω”; the result is 0 either way)</span></div>
+<p>Total reflection with a phase flip — incident and reflected waves form a standing wave. Used in the wire-grid example (slides 3.7–3.10) and in <a href="/page/new-exercise-4" target="_top">New Exercise 4.3</a>.</p></section>
+
+<section class="sl" data-s="3.6"><div class="sl-h"><span class="sl-n">3.6</span><h3>Reflection from a good conductor (σ ≫ ωε)</h3></div>
+<p>Modelling of the waves:</p>
+<div class="eq">E(z) = E<sub>0</sub> e<sup>−αz</sup> e<sup>−jβz</sup>        α ≈ √(ωμσ/2)        β ≈ √(ωμσ/2)</div>
+<p>Identical procedure as before, but we need to take the complex impedance into account:</p>
+<div class="eq key">Z = √(μ/<span class="nul">ε</span>) = √( μ / (ε + σ/jω) )</div></section>
+
+<h2 class="sec" id="grid">3 · Example: wire-grid polarizer</h2>
+
+<section class="sl ex" data-s="3.7"><div class="sl-h"><span class="sl-n">3.7</span><h3>Example: wire-grid polarizer — the task</h3><span class="sl-tag">Example</span></div>
+<p>A plane wave is propagating towards a grid of metallic rods. The rods are infinitely long, oriented in y-direction and feature an infinite conductivity. <b>Calculate the electric and magnetic fields in regions I and II.</b> Both regions: ε<sub>0</sub>, μ<sub>0</sub>; incident wave with components E<sub>x</sub>, E<sub>y</sub> and k<sub>i</sub> along +z.</p></section>
+
+<section class="sl ex" data-s="3.8"><div class="sl-h"><span class="sl-n">3.8</span><h3>Wire grid — incident and transmitted wave</h3><span class="sl-tag">Example</span></div>
+<p>Approach for the incident wave:</p>
+<div class="eq">E<sub>x</sub><sup>i</sup>(z) = E<sub>x</sub> <span class="nvec">e</span><sub>x</sub> e<sup>j(ωt − k<sub>z</sub>z)</sup>        E<sub>y</sub><sup>i</sup>(z) = E<sub>y</sub> <span class="nvec">e</span><sub>y</sub> e<sup>j(ωt − k<sub>z</sub>z)</sup></div>
+<p>Due to the infinite conductivity of the rods, the y-component of the electric field is zero in region II. The x-component passes unchanged. Transmitted wave:</p>
+<div class="eq key">E<sub>x</sub><sup>t</sup>(z) = E<sub>x</sub> <span class="nvec">e</span><sub>x</sub> e<sup>j(ωt − k<sub>z</sub>z)</sup>        E<sub>y</sub><sup>t</sup>(z) = 0</div>
+<p class="c">Note: since the materials of region I and region II are identical (vacuum), k<sub>z</sub><sup>I</sup> = k<sub>z</sub><sup>II</sup> = k<sub>z</sub>.</p></section>
+
+<section class="sl ex" data-s="3.9"><div class="sl-h"><span class="sl-n">3.9</span><h3>Wire grid — reflected wave and E in both regions</h3><span class="sl-tag">Example</span></div>
+<div class="eq">Reflected wave:  E<sub>y</sub><sup>r</sup>(z) = r E<sub>y</sub> <span class="nvec">e</span><sub>y</sub> e<sup>j(ωt + k<sub>z</sub>z)</sup>   <span class="c">(r = −1, slide 3.5)</span></div>
+<div class="eq key">Region I:   E<sub>x</sub><sup>I</sup>(z) = E<sub>x</sub> <span class="nvec">e</span><sub>x</sub> e<sup>j(ωt − k<sub>z</sub>z)</sup>        E<sub>y</sub><sup>I</sup>(z) = E<sub>y</sub><sup>i</sup> + E<sub>y</sub><sup>r</sup> = 2E<sub>y</sub> <span class="nvec">e</span><sub>y</sub> sin(k<sub>z</sub>z) e<sup>jωt</sup><br>Region II:   E<sub>x</sub><sup>II</sup>(z) = E<sub>x</sub> <span class="nvec">e</span><sub>x</sub> e<sup>j(ωt − k<sub>z</sub>z)</sup>        E<sub>y</sub><sup>II</sup>(z) = 0</div>
+<div class="note">With r = −1: e<sup>−jk<sub>z</sub>z</sup> − e<sup>+jk<sub>z</sub>z</sup> = −2j sin(k<sub>z</sub>z). The slide writes the standing wave as 2E<sub>y</sub> sin(k<sub>z</sub>z) e<sup>jωt</sup> — the constant factor −j (a 90° phase) is dropped; it is a standing wave with nodes at the grid (z = 0) and every λ/2 in front of it.</div></section>
+
+<section class="sl ex" data-s="3.10"><div class="sl-h"><span class="sl-n">3.10</span><h3>Wire grid — magnetic field via Faraday’s law</h3><span class="sl-tag">Example</span></div>
+<p>Calculation of the magnetic field via Faraday’s law (curl E = −jωμ<sub>0</sub>H, slide 2.4). Total fields:</p>
+<div class="eq key">Region I:   E<sub>tot</sub><sup>I</sup>(z) = E<sub>x</sub> <span class="nvec">e</span><sub>x</sub> e<sup>j(ωt − k<sub>z</sub>z)</sup> + 2E<sub>y</sub> <span class="nvec">e</span><sub>y</sub> sin(k<sub>z</sub>z) e<sup>jωt</sup><br>              H<sub>tot</sub><sup>I</sup>(z) = −2j (E<sub>y</sub>/Z<sub>0</sub>) <span class="nvec">e</span><sub>x</sub> cos(k<sub>z</sub>z) e<sup>jωt</sup> + (E<sub>x</sub>/Z<sub>0</sub>) <span class="nvec">e</span><sub>y</sub> e<sup>j(ωt − k<sub>z</sub>z)</sup><br>Region II:   E<sub>tot</sub><sup>II</sup>(z) = E<sub>x</sub> <span class="nvec">e</span><sub>x</sub> e<sup>j(ωt − k<sub>z</sub>z)</sup>        H<sub>tot</sub><sup>II</sup>(z) = (E<sub>x</sub>/Z<sub>0</sub>) <span class="nvec">e</span><sub>y</sub> e<sup>j(ωt − k<sub>z</sub>z)</sup></div>
+<p>For E<sub>x</sub> = E<sub>y</sub>, half of the signal is filtered out. The same Faraday step (standing E ⇒ H with cos, shifted by λ/4) is <a href="/page/new-exercise-4" target="_top">New Exercise 4.3</a>.</p></section>
+
+<h2 class="sec" id="oblique">4 · Oblique incidence — TE and TM</h2>
+
+<section class="sl" data-s="3.11"><div class="sl-h"><span class="sl-n">3.11</span><h3>Plane of incidence</h3></div>
+<p>Plane of incidence: plane defined by the incident wave vector and the normal vector <span class="nvec">n</span> of the interface (3D figure with medium 1 above medium 2).</p></section>
+
+<section class="sl" data-s="3.12"><div class="sl-h"><span class="sl-n">3.12</span><h3>Transverse electric (TE) wave</h3></div>
+<ul><li>E-field is <b>perpendicular</b> to the plane of incidence.</li><li>E-field has no component in the direction of propagation.</li></ul></section>
+
+<section class="sl" data-s="3.13"><div class="sl-h"><span class="sl-n">3.13</span><h3>Transverse magnetic (TM) wave</h3></div>
+<ul><li>H-field is <b>perpendicular</b> to the plane of incidence (so E lies in the plane of incidence).</li><li>H-field has no component in the direction of propagation.</li></ul></section>
+
+<section class="sl" data-s="3.14"><div class="sl-h"><span class="sl-n">3.14</span><h3>TM and TE wave — the field pictures</h3></div>
+<p><b>TM:</b> H<sub>0</sub>, H<sub>r</sub>, H<sub>t</sub> point along y (⊙ / ⊗), E<sub>0</sub>, E<sub>r</sub>, E<sub>t</sub> lie in the x–z plane. <b>TE:</b> E<sub>i</sub>, E<sub>r</sub>, E<sub>t</sub> point along y (⊙), H lies in the x–z plane. Angles φ<sub>i</sub>, φ<sub>r</sub>, φ<sub>t</sub> from the normal.</p></section>
+
+<section class="sl" data-s="3.15"><div class="sl-h"><span class="sl-n">3.15</span><h3>Oblique incidence (TM) — corresponding wave vectors</h3></div>
+<div class="eq key"><span class="nvec">k</span><sub>i</sub> = k<sub>1</sub> sin φ<sub>i</sub> <span class="nvec">e</span><sub>x</sub> + k<sub>1</sub> cos φ<sub>i</sub> <span class="nvec">e</span><sub>z</sub><br><span class="nvec">k</span><sub>r</sub> = k<sub>1</sub> sin φ<sub>i</sub> <span class="nvec">e</span><sub>x</sub> − k<sub>1</sub> cos φ<sub>i</sub> <span class="nvec">e</span><sub>z</sub><br><span class="nvec">k</span><sub>t</sub> = k<sub>2</sub> sin φ<sub>t</sub> <span class="nvec">e</span><sub>x</sub> + k<sub>2</sub> cos φ<sub>t</sub> <span class="nvec">e</span><sub>z</sub>   <span class="c">(first term = <span class="nvec">k</span><sub>x</sub>, second = <span class="nvec">k</span><sub>z</sub>; k<sub>1</sub>, k<sub>2</sub> = wave number in medium 1, 2)</span></div>
+<p>The tangential part k<sub>1</sub> sin φ<sub>i</sub> is the same for all three waves (slide 3.1) — the origin of Snell’s law. This is what you need to write the phase e<sup>−j<span class="nvec">k</span>•<span class="nvec">r</span></sup> at a point P in <a href="/page/new-exercise-4" target="_top">New Exercise 4.4</a>.</p></section>
+
+<section class="sl" data-s="3.16"><div class="sl-h"><span class="sl-n">3.16</span><h3>Oblique incidence (TM) — field components</h3></div>
+<div class="eq key">Incident:   E<sub>x,i</sub> = E<sub>0</sub> cos φ<sub>i</sub> e<sup>−j<span class="nvec">k</span><sub>i</sub>•<span class="nvec">r</span></sup>     E<sub>z,i</sub> = E<sub>0</sub> sin φ<sub>i</sub> e<sup>−j<span class="nvec">k</span><sub>i</sub>•<span class="nvec">r</span></sup>     H<sub>y,i</sub> = (E<sub>0</sub>/Z<sub>1</sub>) e<sup>−j<span class="nvec">k</span><sub>i</sub>•<span class="nvec">r</span></sup><br>Reflected:   E<sub>x,r</sub> = r E<sub>0</sub> cos φ<sub>r</sub> e<sup>−j<span class="nvec">k</span><sub>r</sub>•<span class="nvec">r</span></sup>     E<sub>z,r</sub> = −r E<sub>0</sub> sin φ<sub>r</sub> e<sup>−j<span class="nvec">k</span><sub>r</sub>•<span class="nvec">r</span></sup>     H<sub>y,r</sub> = −r (E<sub>0</sub>/Z<sub>1</sub>) e<sup>−j<span class="nvec">k</span><sub>r</sub>•<span class="nvec">r</span></sup><br>Transmitted:   E<sub>x,t</sub> = t E<sub>0</sub> cos φ<sub>t</sub> e<sup>−j<span class="nvec">k</span><sub>t</sub>•<span class="nvec">r</span></sup>     E<sub>z,t</sub> = t E<sub>0</sub> sin φ<sub>t</sub> e<sup>−j<span class="nvec">k</span><sub>t</sub>•<span class="nvec">r</span></sup>     H<sub>y,t</sub> = t (E<sub>0</sub>/Z<sub>2</sub>) e<sup>−j<span class="nvec">k</span><sub>t</sub>•<span class="nvec">r</span></sup></div>
+<div class="note">The signs belong to the slide’s drawing (incident wave arriving from the upper left, E<sub>0</sub> pointing up-right). If an exercise draws its axes differently, keep the magnitudes from this slide and fix the signs with E ⊥ k (slide 2.7) and the boundary conditions (slide 3.1). Every wave keeps |H| = |E|/Z of its own medium (slide 2.15).</div></section>
+
+<section class="sl" data-s="3.17"><div class="sl-h"><span class="sl-n">3.17</span><h3>TM — Snell’s law and the coefficients</h3></div>
+<p>From the boundary conditions it follows:</p>
+<div class="eq key">φ<sub>i</sub> = φ<sub>r</sub>        sin φ<sub>i</sub> / sin φ<sub>t</sub> = n<sub>2</sub>/n<sub>1</sub>   <span class="c">(Snell’s law)</span></div>
+<div class="eq key">r<sub>TM</sub> = (Z<sub>2</sub> cos φ<sub>t</sub> − Z<sub>1</sub> cos φ<sub>i</sub>) / (Z<sub>2</sub> cos φ<sub>t</sub> + Z<sub>1</sub> cos φ<sub>i</sub>)        t<sub>TM</sub> = 2Z<sub>2</sub> cos φ<sub>i</sub> / (Z<sub>2</sub> cos φ<sub>t</sub> + Z<sub>1</sub> cos φ<sub>i</sub>)</div>
+<p>Used in <a href="/page/new-exercise-4" target="_top">New Exercise 4.2</a> (dry wall, TM at 40°).</p></section>
+
+<section class="sl" data-s="3.18"><div class="sl-h"><span class="sl-n">3.18</span><h3>TE — the coefficients</h3></div>
+<p>From the boundary conditions it follows:</p>
+<div class="eq key">r<sub>TE</sub> = (Z<sub>2</sub> cos φ<sub>i</sub> − Z<sub>1</sub> cos φ<sub>t</sub>) / (Z<sub>2</sub> cos φ<sub>i</sub> + Z<sub>1</sub> cos φ<sub>t</sub>)        t<sub>TE</sub> = 2Z<sub>2</sub> cos φ<sub>i</sub> / (Z<sub>2</sub> cos φ<sub>i</sub> + Z<sub>1</sub> cos φ<sub>t</sub>)</div>
+<div class="note">The WS 2026/27 version prints the r<sub>TE</sub> denominator correctly (Z<sub>2</sub> cos φ<sub>i</sub> + Z<sub>1</sub> cos φ<sub>t</sub>) — the old deck had a misprint here. Used in <a href="/page/new-exercise-4" target="_top">New Exercise 4.4</a> (E ⊥ plane of incidence = TE).</div></section>
+
+<section class="sl" data-s="3.19"><div class="sl-h"><span class="sl-n">3.19</span><h3>Fresnel equations — summary</h3></div>
+<p>Reflexion and transmission of a plane EM wave at a planar interface.</p>
+<div class="tw"><table class="t"><tr><th>TM wave</th><th>TE wave</th></tr>
+<tr><td>r<sub>TM</sub> = (Z<sub>2</sub>cosφ<sub>t</sub> − Z<sub>1</sub>cosφ<sub>i</sub>)/(Z<sub>2</sub>cosφ<sub>t</sub> + Z<sub>1</sub>cosφ<sub>i</sub>)</td><td>r<sub>TE</sub> = (Z<sub>2</sub>cosφ<sub>i</sub> − Z<sub>1</sub>cosφ<sub>t</sub>)/(Z<sub>2</sub>cosφ<sub>i</sub> + Z<sub>1</sub>cosφ<sub>t</sub>)</td></tr>
+<tr><td>t<sub>TM</sub> = 2Z<sub>2</sub>cosφ<sub>i</sub>/(Z<sub>2</sub>cosφ<sub>t</sub> + Z<sub>1</sub>cosφ<sub>i</sub>)</td><td>t<sub>TE</sub> = 2Z<sub>2</sub>cosφ<sub>i</sub>/(Z<sub>2</sub>cosφ<sub>i</sub> + Z<sub>1</sub>cosφ<sub>t</sub>)</td></tr>
+<tr><td><b>1 + r<sub>TM</sub> = (cos φ<sub>t</sub>/cos φ<sub>i</sub>) · t<sub>TM</sub></b></td><td><b>1 + r<sub>TE</sub> = t<sub>TE</sub></b></td></tr></table></div>
+<p>The last row is the professor’s own check — use it after every calculation.</p></section>
+
+<h2 class="sec" id="angles">5 · Special angles at dielectric interfaces</h2>
+
+<section class="sl" data-s="3.20"><div class="sl-h"><span class="sl-n">3.20</span><h3>Critical angle</h3></div>
+<p>Critical angle: angle of transmission is exactly 90°.</p>
+<div class="eq">n<sub>1</sub> sin φ<sub>i</sub> = n<sub>2</sub> sin φ<sub>t</sub>   ⇒   n<sub>1</sub> sin φ<sub>C</sub> = n<sub>2</sub> sin(90°)</div>
+<div class="eq key">φ<sub>C</sub> = arcsin(n<sub>2</sub>/n<sub>1</sub>)        n<sub>1</sub> &gt; n<sub>2</sub></div>
+<p>For φ<sub>i</sub> &gt; φ<sub>C</sub> no transmitted angle exists: total reflection.</p></section>
+
+<section class="sl" data-s="3.21"><div class="sl-h"><span class="sl-n">3.21</span><h3>Brewster angle</h3></div>
+<p>Brewster angle: reflection vanishes for a TM wave.</p>
+<div class="eq">r<sub>TM</sub> = 0   ⇒   Z<sub>2</sub> cos φ<sub>t</sub> = Z<sub>1</sub> cos φ<sub>B</sub>   ⇒   Z<sub>2</sub>√(1 − sin²φ<sub>t</sub>) = Z<sub>1</sub> cos φ<sub>B</sub>   <span class="c">φ<sub>B</sub> = angle of incidence where r becomes zero</span><br>Snell:  n<sub>1</sub> sin φ<sub>B</sub> = n<sub>2</sub> sin φ<sub>t</sub>   ⇒   sin φ<sub>t</sub> = (n<sub>1</sub>/n<sub>2</sub>) sin φ<sub>B</sub></div>
+<div class="eq key">Brewster angle for μ<sub>1</sub> = μ<sub>2</sub>:   φ<sub>B</sub> = tan<sup>−1</sup>( √(ε<sub>2</sub>/ε<sub>1</sub>) )</div>
+<p>Example: air → dry wall (ε<sub>r</sub> = 5): tan<sup>−1</sup>√5 = 65.9° (<a href="/page/new-exercise-4" target="_top">New Exercise 4.2</a>).</p></section>
+
+<section class="sl ex" data-s="3.22"><div class="sl-h"><span class="sl-n">3.22</span><h3>Special angles — example plot</h3><span class="sl-tag">Example</span></div>
+<p>For ideal dielectrics the reflection will never vanish for a TE wave, whereas zero reflection is possible for a TM wave. Plot of |r<sub>TE</sub>|² and |r<sub>TM</sub>|² versus the angle of incidence, labelled ε<sub>r1</sub> = 1, ε<sub>r2</sub> = 2,25.</p>
+<div class="note">Reading the plot: both curves reach |r|² = 1 at ≈ 42° and |r<sub>TM</sub>|² touches zero at ≈ 34°. These are the critical angle arcsin(1/1.5) = 41.8° and the Brewster angle tan<sup>−1</sup>(1/1.5) = 33.7° for incidence <b>from</b> the ε<sub>r</sub> = 2.25 side into ε<sub>r</sub> = 1. Coming from ε<sub>r1</sub> = 1 the Brewster angle would be tan<sup>−1</sup>(1.5) = 56.3° and there would be no critical angle.</div></section>
+
+<div class="use" id="use"><h2>Where Lecture 3 is used in the exercises</h2>
+<ul>
+<li><b>Normal incidence r, t</b> (3.3, 3.4): <a href="/page/new-exercise-4" target="_top">New Exercise 4.1</a> (air → ε<sub>r</sub> = 4: r = −1/3, t = 2/3); old <a href="/page/exercise-2" target="_top">Exercise 2c</a>.</li>
+<li><b>PEC: r = −1, standing wave, H via Faraday</b> (3.5, 3.9, 3.10): <a href="/page/new-exercise-4" target="_top">New Exercise 4.3</a>; old <a href="/page/exercise-3" target="_top">Exercise 3a</a> = the wire-grid example of slides 3.7–3.10.</li>
+<li><b>TM coefficients and Brewster</b> (3.17, 3.19, 3.21): <a href="/page/new-exercise-4" target="_top">New Exercise 4.2</a> — dry wall ε<sub>r</sub> = 5 at 40°, φ<sub>B</sub> = 65.9°.</li>
+<li><b>TE coefficients, wave vectors at a point P</b> (3.15, 3.18, 3.19): <a href="/page/new-exercise-4" target="_top">New Exercise 4.4</a>; old <a href="/page/exercise-3" target="_top">Exercise 3b</a>, <a href="/page/exercise-5" target="_top">Exercise 5</a>.</li>
+<li><b>Critical angle</b> (3.20): old Exercise 5a (41.81°).</li>
+</ul></div>
+
+<footer>Transcribed from the professor’s slides (slides/3.pdf). Every graph and sketch of a slide is shown inside its card (click a figure to enlarge it); “Original slide” shows the whole slide.</footer>
+</div>
+<script src="/assets/slide-figs.js"></script>
+<script type="importmap">{"imports":{"three":"/assets/vendor/three/three.module.min.js"}}</script>
+<script type="module" src="/assets/v3d/index.js"></script>
+<script>
+(() => {
+  // Figures cut from the slides (public/slide-figs.js, built by tools/extract_figures.py): shown inside the card,
+  // after the transcribed text and before the learning boxes. Click = enlarge.
+  const FIGS = window.SLIDE_FIGS || {};
+  const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+  document.querySelectorAll('.sl[data-s]').forEach((card) => {
+    const list = FIGS[card.dataset.s];
+    if (!list || !list.length) return;
+    const box = document.createElement('div');
+    box.className = 'figs';
+    box.innerHTML = list.map((f, i) => `<figure style="width:${f.dw || 480}px">` +
+      `<img src="${f.src}" width="${f.w}" height="${f.h}" loading="lazy" alt="Slide ${card.dataset.s} — ${esc(f.cap)}">` +
+      `<figcaption><b>Fig. ${card.dataset.s}${list.length > 1 ? 'abcdefgh'[i] : ''}</b>${esc(f.cap)}</figcaption></figure>`).join('');
+    card.appendChild(box);
+  });
+  const zoom = document.createElement('div');
+  zoom.id = 'figzoom';
+  zoom.innerHTML = '<figure><img alt=""><figcaption></figcaption></figure>';
+  document.body.appendChild(zoom);
+  document.addEventListener('click', (e) => {
+    const fig = e.target.closest('.figs figure');
+    if (fig) {
+      const img = fig.querySelector('img');
+      zoom.querySelector('img').src = img.src;
+      zoom.querySelector('img').alt = img.alt;
+      zoom.querySelector('figcaption').textContent = fig.querySelector('figcaption').textContent;
+      zoom.classList.add('on');
+    } else if (e.target.closest('#figzoom')) zoom.classList.remove('on');
+  });
+  addEventListener('keydown', (e) => { if (e.key === 'Escape' && zoom.classList.contains('on')) { zoom.classList.remove('on'); e.stopPropagation(); } }, true);
+})();
+(() => {
+  // Each slide card gets an "Original slide" button that loads the slide image lazily.
+  const deck = document.body.dataset.deck = '3';
+  document.querySelectorAll('.sl[data-s]').forEach((card) => {
+    const n = card.dataset.s;
+    card.id = 's' + n.replace('.', '-');
+    const head = card.querySelector('.sl-h');
+    const num = String(n).split('.')[1].padStart(2, '0');
+    const btn = document.createElement('button');
+    btn.className = 'sl-btn'; btn.type = 'button'; btn.textContent = 'Original slide';
+    const box = document.createElement('div');
+    box.className = 'shot';
+    box.innerHTML = `<img alt="Slide ${n}" loading="lazy" data-src="/assets/slides/d${deck}/${deck}-${num}.webp"><div class="cap">Slide ${n} — professor’s original</div>`;
+    head.appendChild(btn);
+    head.after(box);
+    btn.addEventListener('click', () => show(box, !box.classList.contains('on')));
+  });
+  function show(box, on) {
+    const img = box.querySelector('img');
+    if (on && !img.src) img.src = img.dataset.src;
+    box.classList.toggle('on', on);
+    box.previousElementSibling.querySelector('.sl-btn').textContent = on ? 'Hide slide' : 'Original slide';
+  }
+  // Jump to a slide given in the URL (#s2-28) and open its original image.
+  if (location.hash) {
+    const t = document.getElementById(location.hash.slice(1));
+    if (t && t.classList.contains('sl')) {
+      const box = t.querySelector('.shot'); if (box) show(box, true);
+      t.style.outline = '2px solid var(--acc)';
+      // scroll again while figures, visuals and learning aids are still being added above the slide
+      let moved = false;
+      addEventListener('wheel', () => { moved = true; }, { once: true, passive: true });
+      addEventListener('touchmove', () => { moved = true; }, { once: true, passive: true });
+      [50, 400, 1000, 2000].forEach((ms) => setTimeout(() => { if (!moved) t.scrollIntoView(); }, ms));
+      addEventListener('load', () => { if (!moved) t.scrollIntoView(); });
+    }
+  }
+  const all = document.getElementById('allslides');
+  if (all) all.addEventListener('click', () => {
+    const on = all.dataset.on !== '1';
+    all.dataset.on = on ? '1' : '0';
+    all.textContent = on ? 'Hide all original slides' : 'Show all original slides';
+    document.querySelectorAll('.shot').forEach((b) => show(b, on));
+  });
+})();
+</script>
+<script src="/assets/lecture-terms.js"></script>
+<script src="/assets/lecture-easy.js"></script>
+<script src="/assets/lecture-viz.js"></script>
+<script src="/assets/lecture-viz-oblique.js"></script>
+<script src="/assets/lecture-viz-antenna.js"></script>
+<script src="/assets/lecture-examples.js"></script>
+<script src="/assets/lecture-books.js"></script>
+<script src="/assets/lecture-learn.js"></script>
+</body>
+</html>

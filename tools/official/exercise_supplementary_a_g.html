@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Field Theory &mdash; Supplementary Exercises a&ndash;g</title>
+@@CSS@@
+<style>.qbox{border-left:4px solid #ffb347;background:#1d1a12;border-radius:10px;padding:12px 14px;margin:0 0 12px}.qbox h3{margin:0 0 6px;color:#ffb347}.given{font-family:monospace;font-size:13.5px;color:#cfd8e6}</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <p class="kicker">Field Theory &middot; Supplementary Exercises (07.01.2026) &middot; a&ndash;g</p>
+    <h1>Seven short exam-style questions, <em>solved with the slides</em></h1>
+    <p class="lede">Plane waves (a, b), normal and oblique incidence (c, d), a mode below cut-off (e), reading a waveguide mode (f) and a waveguide with two materials (g). Every step names the slide its formula comes from.</p>
+  </header>
+  <nav class="tabs">
+    <button data-tab="a" class="active">a &middot; wave in 150 &Omega;</button>
+    <button data-tab="b">b &middot; oblique TEM</button>
+    <button data-tab="c">c &middot; normal incidence</button>
+    <button data-tab="d">d &middot; 60&deg; interface</button>
+    <button data-tab="e">e &middot; below cut-off</button>
+    <button data-tab="f">f &middot; which mode?</button>
+    <button data-tab="g">g &middot; two materials</button>
+    <button data-tab="sum">&check; Summary</button>
+  </nav>
+
+  <!-- ===================== a ===================== -->
+  <section class="panel show" id="tab-a">
+    <div class="grid">
+      <div class="card">
+        <div class="qbox"><h3>Exercise a</h3><p>The electric field of a plane wave propagating in a lossless medium with an impedance of <b>150 &Omega;</b> is given by <b>E = 10 e<sup>&minus;j4&pi;z</sup> e<sub>x</sub> (V/m)</b>. Determine i) the corresponding magnetic field, ii) the frequency of the wave for &mu; = &mu;<sub>0</sub> and iii) the instantaneous electric field E(z,t).</p></div>
+        <h2>Solution</h2>
+        <div class="steps">
+          <div class="step"><h4>Read the phasor (slides 2.6, 2.14)</h4><div class="eqline">e<sup>&minus;j4&pi;z</sup> &rArr; wave travels towards +z, &nbsp; k = 4&pi; rad/m &nbsp;&rArr;&nbsp; &lambda; = 2&pi;/k = 0.5 m</div></div>
+          <div class="step"><h4>i) Magnetic field (slides 2.8, 2.15)</h4><div class="eqline">E &perp; H &perp; k, &nbsp; |H| = |E|/Z: &nbsp; H = (1/Z)&middot;e<sub>z</sub> &times; E = (10/150) e<sup>&minus;j4&pi;z</sup> (e<sub>z</sub> &times; e<sub>x</sub>)</div>
+            <div class="eqline res">H = 0.0667 e<sup>&minus;j4&pi;z</sup> e<sub>y</sub> A/m</div>
+            <p class="muted">Check with Faraday (slide 2.4): curl E = &part;E<sub>x</sub>/&part;z e<sub>y</sub> = &minus;j4&pi;&middot;10 e<sup>&minus;j4&pi;z</sup> e<sub>y</sub> = &minus;j&omega;&mu;H &rArr; H<sub>y</sub> = (k/&omega;&mu;)&middot;10 e<sup>&minus;j4&pi;z</sup> = (10/Z) e<sup>&minus;j4&pi;z</sup> &check;</p></div>
+          <div class="step"><h4>ii) Frequency (from Faraday: Z = &omega;&mu;/k)</h4><div class="eqline">&omega; = Z&middot;k/&mu;<sub>0</sub> = 150&middot;4&pi; / (4&pi;&middot;10<sup>&minus;7</sup>) = 1.5&middot;10<sup>9</sup> rad/s</div>
+            <div class="eqline res">f = &omega;/2&pi; = 238.7 MHz</div>
+            <p class="muted">Check with slides 2.15/2.17: Z = Z<sub>0</sub>/&radic;&epsilon;<sub>r</sub> &rArr; &epsilon;<sub>r</sub> = (376.73/150)&sup2; = 6.31, n = 2.51, v = c/n = 1.19&middot;10<sup>8</sup> m/s = f&lambda; = 238.7 MHz &middot; 0.5 m &check;</p></div>
+          <div class="step"><h4>iii) Instantaneous field (slide 2.30: E(z,t) = Re{E e<sup>j&omega;t</sup>})</h4><div class="eqline res">E(z,t) = 10 cos(1.5&middot;10<sup>9</sup> t &minus; 4&pi;z) e<sub>x</sub> V/m</div></div>
+        </div>
+      </div>
+      <div class="card"><h3>Snapshot at t = 0</h3><svg id="svgA" viewBox="0 0 440 240"></svg><p class="muted" style="font-size:13px">E along x (red) and H along y (blue) are in phase; the wave moves towards +z with v = 1.19&middot;10<sup>8</sup> m/s.</p></div>
+    </div>
+  </section>
+
+  <!-- ===================== b ===================== -->
+  <section class="panel" id="tab-b">
+    <div class="grid">
+      <div class="card">
+        <div class="qbox"><h3>Exercise b</h3><p>Consider a TEM wave propagating in free space with <b>E(r = 0) = 3 e<sub>y</sub> (V/m)</b>, a propagation direction of <b>k = (1/&radic;2)(k<sub>x</sub> + k<sub>z</sub>)</b> and an angular frequency of <b>&omega; = 2&pi;&middot;10<sup>8</sup> rad/s</b>. Determine i) the electric field at an arbitrary point r and ii) the instantaneous electric field E(r,t).</p></div>
+        <h2>Solution</h2>
+        <div class="steps">
+          <div class="step"><h4>Wave number in free space (slide 2.14)</h4><div class="eqline">k = &omega;&radic;(&mu;<sub>0</sub>&epsilon;<sub>0</sub>) = &omega;/c = 2&pi;&middot;10<sup>8</sup>/3&middot;10<sup>8</sup> = 2.094 rad/m &nbsp;(&lambda; = 3 m, f = 100 MHz)</div></div>
+          <div class="step"><h4>Wave vector (slide 2.6: E(r) = E<sub>0</sub> e<sup>&minus;j(k&middot;r)</sup>)</h4><div class="eqline">k = (k/&radic;2)(e<sub>x</sub> + e<sub>z</sub>) = 1.481 (e<sub>x</sub> + e<sub>z</sub>) rad/m &nbsp;&rArr;&nbsp; k&middot;r = 1.481 (x + z)</div></div>
+          <div class="step"><h4>Check TEM (slide 2.7: E<sub>0</sub>&middot;k = 0)</h4><div class="eqline">e<sub>y</sub>&middot;(e<sub>x</sub> + e<sub>z</sub>) = 0 &check; &nbsp; E is perpendicular to the direction of travel</div></div>
+          <div class="step"><h4>i) Field at any point r</h4><div class="eqline res">E(r) = 3 e<sup>&minus;j1.481(x + z)</sup> e<sub>y</sub> V/m</div></div>
+          <div class="step"><h4>ii) Instantaneous field (slide 2.30)</h4><div class="eqline res">E(r,t) = 3 cos(2&pi;&middot;10<sup>8</sup> t &minus; 1.481 (x + z)) e<sub>y</sub> V/m</div></div>
+          <div class="step"><h4>Bonus: H (slide 2.8, Z<sub>0</sub> = 376.73 &Omega;)</h4><div class="eqline">H = (1/Z<sub>0</sub>) k&#770; &times; E = (3/376.73)(1/&radic;2)(e<sub>x</sub> + e<sub>z</sub>) &times; e<sub>y</sub> = 5.63&middot;10<sup>&minus;3</sup> (e<sub>z</sub> &minus; e<sub>x</sub>) e<sup>&minus;j1.481(x+z)</sup> A/m</div></div>
+        </div>
+        <div class="note">Planes of equal phase: x + z = const (lines at &minus;45&deg; in the x&ndash;z plane), spaced &lambda; = 3 m apart along k.</div>
+      </div>
+      <div class="card"><h3>Wave fronts in the x&ndash;z plane</h3><svg id="svgB" viewBox="0 0 440 280"></svg></div>
+    </div>
+  </section>
+
+  <!-- ===================== c ===================== -->
+  <section class="panel" id="tab-c">
+    <div class="grid">
+      <div class="card">
+        <div class="qbox"><h3>Exercise c</h3><p>A plane wave in free space is propagating towards a dielectric surface under normal incidence (medium 2: <b>&epsilon;<sub>r2</sub> = 9, &mu;<sub>2</sub> = &mu;<sub>0</sub></b>). The amplitude of the incident wave is <b>25 V/m</b>. Determine the electric and the magnetic field at the coordinates <b>z = &minus;1 m</b> and <b>z = +1 m</b> for a frequency of <b>f = 37.5 MHz</b>.</p></div>
+        <h2>Solution</h2>
+        <div class="steps">
+          <div class="step"><h4>Media and wave numbers (slides 2.14, 2.15, 2.17)</h4><div class="eqline">&lambda;<sub>0</sub> = c/f = 8 m &rArr; k<sub>1</sub> = 2&pi;/8 = &pi;/4 rad/m, &nbsp; n<sub>2</sub> = 3 &rArr; k<sub>2</sub> = 3&pi;/4 rad/m<br>Z<sub>1</sub> = 376.73 &Omega;, &nbsp; Z<sub>2</sub> = Z<sub>0</sub>/3 = 125.58 &Omega;</div></div>
+          <div class="step"><h4>r and t (slide 3.4)</h4><div class="eqline">r = (125.58 &minus; 376.73)/(125.58 + 376.73) = <b>&minus;0.5</b>, &nbsp; t = 2&middot;125.58/502.31 = <b>0.5</b></div></div>
+          <div class="step"><h4>Fields (slide 3.3)</h4><div class="eqline">z &lt; 0: E<sub>x</sub> = 25 (e<sup>&minus;jk<sub>1</sub>z</sup> &minus; 0.5 e<sup>+jk<sub>1</sub>z</sup>), &nbsp; H<sub>y</sub> = (25/376.73)(e<sup>&minus;jk<sub>1</sub>z</sup> + 0.5 e<sup>+jk<sub>1</sub>z</sup>)<br>z &gt; 0: E<sub>x</sub> = 12.5 e<sup>&minus;jk<sub>2</sub>z</sup>, &nbsp; H<sub>y</sub> = (12.5/125.58) e<sup>&minus;jk<sub>2</sub>z</sup></div></div>
+          <div class="step"><h4>z = &minus;1 m: k<sub>1</sub>z = &minus;&pi;/4</h4><div class="eqline">E<sub>x</sub> = 25 (e<sup>j&pi;/4</sup> &minus; 0.5 e<sup>&minus;j&pi;/4</sup>) = 25 (0.3536 + j1.0607)</div>
+            <div class="eqline res">E<sub>x</sub>(&minus;1 m) = 8.84 + j26.52 V/m = 27.95 V/m &ang;71.6&deg;</div>
+            <div class="eqline">H<sub>y</sub> = 0.06636 (e<sup>j&pi;/4</sup> + 0.5 e<sup>&minus;j&pi;/4</sup>) = 0.06636 (1.0607 + j0.3536)</div>
+            <div class="eqline res">H<sub>y</sub>(&minus;1 m) = 0.0704 + j0.0235 A/m = 0.0742 A/m &ang;18.4&deg;</div></div>
+          <div class="step"><h4>z = +1 m: k<sub>2</sub>z = 3&pi;/4</h4>
+            <div class="eqline res">E<sub>x</sub>(+1 m) = 12.5 e<sup>&minus;j3&pi;/4</sup> = &minus;8.84 &minus; j8.84 V/m</div>
+            <div class="eqline res">H<sub>y</sub>(+1 m) = 0.0995 e<sup>&minus;j3&pi;/4</sup> = &minus;0.0704 &minus; j0.0704 A/m</div></div>
+          <div class="step"><h4>Check at z = 0 (slide 3.1)</h4><div class="eqline">E: 25(1 &minus; 0.5) = 12.5 = 12.5 &check; &nbsp;&nbsp; H: 0.06636&middot;1.5 = 0.0995 = 12.5/125.58 &check;</div></div>
+        </div>
+      </div>
+      <div class="card"><h3>|E| along z (standing + travelling wave)</h3><svg id="svgC" viewBox="0 0 440 240"></svg><p class="muted" style="font-size:13px">Left: incident + reflected (r = &minus;0.5) gives an |E| ripple between 12.5 and 37.5 V/m. Right: transmitted wave, constant amplitude 12.5 V/m, shorter wavelength &lambda;<sub>0</sub>/3.</p></div>
+    </div>
+  </section>
+
+  <!-- ===================== d ===================== -->
+  <section class="panel" id="tab-d">
+    <div class="grid">
+      <div class="card">
+        <div class="qbox"><h3>Exercise d</h3><p>A plane wave in free space is approaching a dielectric interface (medium 2: <b>&epsilon;<sub>r</sub> = 3, &mu; = &mu;<sub>0</sub></b>) under an angle of incidence <b>&phi;<sub>i</sub> = 60&deg;</b>. Calculate the transmission and reflection coefficient. Determine the tangential electric field in both regions.</p><p class="muted" style="font-size:13px">In the figure H<sub>0</sub> points out of the page (&#8857;) and E<sub>0</sub> lies in the plane of incidence &rArr; <b>TM wave</b> (slide 3.13). The lower medium is labelled &ldquo;&epsilon;<sub>r1</sub> = 3&rdquo; on the sheet &mdash; it is medium 2.</p></div>
+        <h2>Solution</h2>
+        <div class="steps">
+          <div class="step"><h4>Snell (slide 3.17)</h4><div class="eqline">sin&phi;<sub>t</sub> = (n<sub>1</sub>/n<sub>2</sub>) sin60&deg; = 0.866/&radic;3 = 0.5 &rArr; &phi;<sub>t</sub> = 30&deg;</div></div>
+          <div class="step"><h4>Impedances</h4><div class="eqline">Z<sub>1</sub> = 376.73 &Omega;, &nbsp; Z<sub>2</sub> = 376.73/&radic;3 = 217.5 &Omega;</div></div>
+          <div class="step"><h4>r<sub>TM</sub> (slide 3.17)</h4><div class="eqline">r<sub>TM</sub> = (Z<sub>2</sub>cos&phi;<sub>t</sub> &minus; Z<sub>1</sub>cos&phi;<sub>i</sub>)/(&hellip;) = (217.5&middot;0.866 &minus; 376.73&middot;0.5)/(&hellip;) = (188.4 &minus; 188.4)/(&hellip;)</div><div class="eqline res">r<sub>TM</sub> = 0</div>
+            <p class="muted">60&deg; is exactly the Brewster angle: tan<sup>&minus;1</sup>&radic;(&epsilon;<sub>2</sub>/&epsilon;<sub>1</sub>) = tan<sup>&minus;1</sup>&radic;3 = 60&deg; (slide 3.21) &mdash; the trick of this question.</p></div>
+          <div class="step"><h4>t<sub>TM</sub> (slide 3.17)</h4><div class="eqline">t<sub>TM</sub> = 2Z<sub>2</sub>cos&phi;<sub>i</sub>/(Z<sub>2</sub>cos&phi;<sub>t</sub> + Z<sub>1</sub>cos&phi;<sub>i</sub>) = 2&middot;217.5&middot;0.5/(188.4 + 188.4)</div><div class="eqline res">t<sub>TM</sub> = 0.577 = 1/&radic;3</div>
+            <p class="muted">Check (slide 3.19): 1 + r<sub>TM</sub> = (cos&phi;<sub>t</sub>/cos&phi;<sub>i</sub>) t<sub>TM</sub> = (0.866/0.5)&middot;0.577 = 1 &check;</p></div>
+          <div class="step"><h4>Tangential E (slide 3.16: E<sub>tan</sub> = E<sub>0</sub>cos&phi;, the component along the interface)</h4>
+            <div class="eqline">region 1 (only the incident wave, r = 0): E<sub>tan,1</sub> = E<sub>0</sub> cos60&deg; = <b>0.5 E<sub>0</sub></b><br>region 2: E<sub>tan,2</sub> = t<sub>TM</sub>E<sub>0</sub> cos30&deg; = 0.577&middot;0.866 E<sub>0</sub> = <b>0.5 E<sub>0</sub></b></div>
+            <div class="eqline res">E<sub>tan</sub> = 0.5 E<sub>0</sub> e<sup>&minus;jk<sub>1</sub>&middot;0.866 z</sup> on both sides (continuous, slide 3.1)</div>
+            <p class="muted">Along the interface both waves have the same phase k<sub>1</sub>sin60&deg; = k<sub>2</sub>sin30&deg; = 0.866 k<sub>1</sub> (slide 3.1: k<sub>t</sub> continuous).</p></div>
+        </div>
+        <div class="note">If the wave were TE instead (slide 3.18): r<sub>TE</sub> = (108.8 &minus; 326.3)/435.0 = &minus;0.5, t<sub>TE</sub> = 0.5 &mdash; only TM passes completely at the Brewster angle.</div>
+      </div>
+      <div class="card"><h3>Rays at the Brewster angle</h3><svg id="svgD" viewBox="0 0 440 280"></svg></div>
+    </div>
+  </section>
+
+  <!-- ===================== e ===================== -->
+  <section class="panel" id="tab-e">
+    <div class="grid">
+      <div class="card">
+        <div class="qbox"><h3>Exercise e</h3><p>Consider an air-filled parallel-plate waveguide, where both plates are separated by <b>b = 3 cm</b>. Calculate the attenuation for the <b>TE<sub>1</sub></b> mode for a waveguide length of <b>1 cm</b> at a frequency of <b>2.5 GHz</b>.</p></div>
+        <h2>Solution</h2>
+        <div class="steps">
+          <div class="step"><h4>Cut-off of TE<sub>1</sub> (slide 4.19)</h4><div class="eqline">f<sub>c,1</sub> = c/(2b) = 3&middot;10<sup>8</sup>/0.06 = 5 GHz &nbsp;&gt; 2.5 GHz &rArr; <b>TE<sub>1</sub> is below cut-off</b></div></div>
+          <div class="step"><h4>k<sub>z</sub> becomes imaginary (slide 4.19)</h4><div class="eqline">k<sub>z</sub> = &radic;(k&sup2; &minus; (&pi;/b)&sup2;), &nbsp; k = 2&pi;&middot;2.5&middot;10<sup>9</sup>/c = 52.36 rad/m, &nbsp; &pi;/b = 104.72 rad/m</div>
+            <div class="eqline">k<sub>z</sub> = &radic;(2741.7 &minus; 10966.2) = &radic;(&minus;8224.5) = &minus;j90.69 1/m</div></div>
+          <div class="step"><h4>Field along z</h4><div class="eqline">e<sup>&minus;jk<sub>z</sub>z</sup> = e<sup>&minus;90.69 z</sup> &nbsp; (slide 5.18: &ldquo;attenuated wave&rdquo;)</div></div>
+          <div class="step"><h4>Over 1 cm</h4><div class="eqline">e<sup>&minus;90.69&middot;0.01</sup> = e<sup>&minus;0.907</sup> = 0.404 (field) &nbsp;&rArr;&nbsp; power 0.163</div>
+            <div class="eqline res">attenuation = 20 log(0.404) = &minus;7.88 dB per cm</div></div>
+        </div>
+        <div class="note">Below cut-off a waveguide is a strong attenuator: here 7.88 dB per centimetre &mdash; even though the guide is lossless (no energy is turned into heat, the field simply does not propagate).</div>
+      </div>
+      <div class="card"><h3>Field amplitude along the guide</h3><svg id="svgE" viewBox="0 0 440 240"></svg></div>
+    </div>
+  </section>
+
+  <!-- ===================== f ===================== -->
+  <section class="panel" id="tab-f">
+    <div class="grid">
+      <div class="card">
+        <div class="qbox"><h3>Exercise f</h3><p>Consider a hollow waveguide (&epsilon;<sub>0</sub>, &mu;<sub>0</sub>) with perfectly conducting walls, propagation in z, dimensions <b>a = 10 cm, b = 5 cm</b>. Determine the magnetic field components for the depicted mode. Which mode is it? Calculate the cut-off frequency.</p></div>
+        <h2>Solution</h2>
+        <div class="steps">
+          <div class="step"><h4>Read the picture</h4><div class="eqline">closed loops (vortices) of the transverse field, tangential to all walls &rArr; <b>magnetic field of a TM mode</b> (compare the TM patterns of slide 5.24)</div></div>
+          <div class="step"><h4>Count the cells (slide 5.13)</h4><div class="eqline">two vortices side by side along a &rArr; m = 2 &nbsp;&nbsp; one along b &rArr; n = 1</div><div class="eqline res">mode: TM<sub>21</sub> (TM needs m, n &ge; 1)</div></div>
+          <div class="step"><h4>Magnetic field components (slide 5.23 with m = 2, n = 1)</h4>
+            <div class="eqline">k<sub>x</sub> = 2&pi;/a = 62.83 1/m, &nbsp; k<sub>y</sub> = &pi;/b = 62.83 1/m, &nbsp; k<sub>c</sub>&sup2; = k<sub>x</sub>&sup2; + k<sub>y</sub>&sup2; = 7896 1/m&sup2;</div>
+            <div class="eqline res">H<sub>x</sub> = j(&omega;&epsilon;<sub>0</sub>k<sub>y</sub>/k<sub>c</sub>&sup2;) E<sub>0</sub> sin(2&pi;x/a) cos(&pi;y/b) e<sup>&minus;jk<sub>z</sub>z</sup><br>H<sub>y</sub> = &minus;j(&omega;&epsilon;<sub>0</sub>k<sub>x</sub>/k<sub>c</sub>&sup2;) E<sub>0</sub> cos(2&pi;x/a) sin(&pi;y/b) e<sup>&minus;jk<sub>z</sub>z</sup><br>H<sub>z</sub> = 0</div>
+            <p class="muted">with k<sub>x</sub>/k<sub>c</sub>&sup2; = k<sub>y</sub>/k<sub>c</sub>&sup2; = 7.96&middot;10<sup>&minus;3</sup> m; the longitudinal field is E<sub>z</sub> = E<sub>0</sub> sin(2&pi;x/a) sin(&pi;y/b).</p></div>
+          <div class="step"><h4>Cut-off (slide 5.18, k<sub>z</sub> = 0)</h4><div class="eqline">f<sub>c</sub> = (c/2)&radic;((2/0.1)&sup2; + (1/0.05)&sup2;) = 1.5&middot;10<sup>8</sup>&middot;&radic;800</div><div class="eqline res">f<sub>c,21</sub> = 4.24 GHz</div></div>
+        </div>
+      </div>
+      <div class="card"><h3>TM<sub>21</sub>: transverse H (loops)</h3><svg id="svgF" viewBox="0 0 440 250"></svg><p class="muted" style="font-size:13px">Computed from slide 5.23 &mdash; compare with the picture on the sheet: two counter-rotating vortices along a.</p></div>
+    </div>
+  </section>
+
+  <!-- ===================== g ===================== -->
+  <section class="panel" id="tab-g">
+    <div class="grid">
+      <div class="card">
+        <div class="qbox"><h3>Exercise g</h3><p>A rectangular waveguide is filled with two different materials: <b>&epsilon;<sub>1</sub>, &mu;<sub>0</sub></b> for z &lt; 0 and <b>&epsilon;<sub>0</sub>, &mu;<sub>0</sub></b> for z &gt; 0 (the materials follow each other along the guide). A wave propagates in +z. Determine the electromagnetic field in both regions for the mode with the lowest cut-off frequency (a &gt; b).</p></div>
+        <h2>Solution</h2>
+        <div class="steps">
+          <div class="step"><h4>Lowest mode (slides 5.15, 5.18)</h4><div class="eqline">a &gt; b &rArr; <b>TE<sub>10</sub></b>: &nbsp; f<sub>c,1</sub> = c/(2a&radic;&epsilon;<sub>r1</sub>) (region 1), &nbsp; f<sub>c,2</sub> = c/(2a) (region 2)</div><p class="muted">The wave travels in both regions only if f &gt; c/(2a); between the two cut-offs region 2 only carries an attenuated field (total reflection).</p></div>
+          <div class="step"><h4>Propagation constants (slide 5.18)</h4><div class="eqline">&beta;<sub>1</sub> = &radic;(&omega;&sup2;&mu;<sub>0</sub>&epsilon;<sub>1</sub> &minus; (&pi;/a)&sup2;), &nbsp;&nbsp; &beta;<sub>2</sub> = &radic;(&omega;&sup2;&mu;<sub>0</sub>&epsilon;<sub>0</sub> &minus; (&pi;/a)&sup2;)</div></div>
+          <div class="step"><h4>Region 1 (z &lt; 0): incident + reflected (slides 4.16 / 5.12 with m = 1, n = 0)</h4>
+            <div class="eqline res">E<sub>y</sub> = E<sub>0</sub> sin(&pi;x/a) [e<sup>&minus;j&beta;<sub>1</sub>z</sup> + r e<sup>+j&beta;<sub>1</sub>z</sup>]<br>H<sub>x</sub> = &minus;(&beta;<sub>1</sub>/&omega;&mu;<sub>0</sub>) E<sub>0</sub> sin(&pi;x/a) [e<sup>&minus;j&beta;<sub>1</sub>z</sup> &minus; r e<sup>+j&beta;<sub>1</sub>z</sup>]<br>H<sub>z</sub> = j(&pi;/(a&omega;&mu;<sub>0</sub>)) E<sub>0</sub> cos(&pi;x/a) [e<sup>&minus;j&beta;<sub>1</sub>z</sup> + r e<sup>+j&beta;<sub>1</sub>z</sup>]</div>
+            <p class="muted">The reflected part travels in &minus;z, so its H<sub>x</sub> changes sign (like slide 3.3); E<sub>x</sub> = E<sub>z</sub> = H<sub>y</sub> = 0.</p></div>
+          <div class="step"><h4>Region 2 (z &gt; 0): transmitted</h4>
+            <div class="eqline res">E<sub>y</sub> = t E<sub>0</sub> sin(&pi;x/a) e<sup>&minus;j&beta;<sub>2</sub>z</sup>, &nbsp; H<sub>x</sub> = &minus;(&beta;<sub>2</sub>/&omega;&mu;<sub>0</sub>) t E<sub>0</sub> sin(&pi;x/a) e<sup>&minus;j&beta;<sub>2</sub>z</sup>, &nbsp; H<sub>z</sub> = j(&pi;/(a&omega;&mu;<sub>0</sub>)) t E<sub>0</sub> cos(&pi;x/a) e<sup>&minus;j&beta;<sub>2</sub>z</sup></div></div>
+          <div class="step"><h4>r and t from the boundary conditions at z = 0 (slide 3.1: E<sub>y</sub>, H<sub>x</sub> tangential &rArr; continuous)</h4>
+            <div class="eqline">E<sub>y</sub>: 1 + r = t &nbsp;&nbsp; H<sub>x</sub>: &beta;<sub>1</sub>(1 &minus; r) = &beta;<sub>2</sub> t</div>
+            <div class="eqline res">r = (&beta;<sub>1</sub> &minus; &beta;<sub>2</sub>)/(&beta;<sub>1</sub> + &beta;<sub>2</sub>), &nbsp;&nbsp; t = 2&beta;<sub>1</sub>/(&beta;<sub>1</sub> + &beta;<sub>2</sub>)</div>
+            <p class="muted">Same structure as slide 3.4, with the propagation constants in place of the impedances.</p></div>
+        </div>
+      </div>
+      <div class="card"><h3>Try numbers (a = 2.286 cm, &epsilon;<sub>r1</sub> = 4)</h3>
+        <div class="controls"><div class="ctrl"><label><span>frequency</span> <b id="gfO">10 GHz</b></label><input type="range" id="gf" min="2" max="14" step="0.1" value="10"></div>
+          <div class="ctrl"><label><span>&epsilon;<sub>r1</sub></span> <b id="geO">4</b></label><input type="range" id="ge" min="1" max="9" step="0.1" value="4"></div></div>
+        <div class="readout" id="gOut"></div>
+        <svg id="svgG" viewBox="0 0 440 200"></svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== summary ===================== -->
+  <section class="panel" id="tab-sum">
+    <div class="card"><h2>Summary of all results</h2><div class="tw"><table class="t">
+      <tr><th>ex.</th><th>question</th><th>result</th><th>slides</th></tr>
+      <tr><td>a</td><td>H, f, E(z,t) for Z = 150 &Omega;</td><td class="m">H = 0.0667 e<sup>&minus;j4&pi;z</sup> e<sub>y</sub> A/m; f = 238.7 MHz; E = 10cos(1.5&middot;10<sup>9</sup>t &minus; 4&pi;z) e<sub>x</sub></td><td>2.4, 2.8, 2.14, 2.30</td></tr>
+      <tr><td>b</td><td>oblique TEM wave</td><td class="m">E = 3 e<sup>&minus;j1.481(x+z)</sup> e<sub>y</sub>; E(r,t) = 3cos(2&pi;&middot;10<sup>8</sup>t &minus; 1.481(x+z)) e<sub>y</sub></td><td>2.6, 2.7, 2.12</td></tr>
+      <tr><td>c</td><td>normal incidence, &epsilon;<sub>r2</sub> = 9</td><td class="m">r = &minus;0.5, t = 0.5; E(&minus;1) = 27.95 V/m&ang;71.6&deg;, H(&minus;1) = 0.0742 A/m&ang;18.4&deg;; E(+1) = 12.5 V/m&ang;&minus;135&deg;, H(+1) = 0.0995 A/m&ang;&minus;135&deg;</td><td>3.3, 3.4</td></tr>
+      <tr><td>d</td><td>TM at 60&deg; into &epsilon;<sub>r</sub> = 3</td><td class="m">Brewster: r<sub>TM</sub> = 0, t<sub>TM</sub> = 0.577; E<sub>tan</sub> = 0.5E<sub>0</sub> on both sides</td><td>3.14, 3.16, 3.19</td></tr>
+      <tr><td>e</td><td>TE<sub>1</sub> at 2.5 GHz, b = 3 cm</td><td class="m">f<sub>c</sub> = 5 GHz; &alpha; = 90.69 1/m; &minus;7.88 dB per cm</td><td>4.19, 5.18</td></tr>
+      <tr><td>f</td><td>mode in 10 &times; 5 cm guide</td><td class="m">TM<sub>21</sub>, f<sub>c</sub> = 4.24 GHz, H<sub>x</sub>, H<sub>y</sub> from slide 5.23</td><td>5.12, 5.18, 5.23, 5.24</td></tr>
+      <tr><td>g</td><td>two materials along z</td><td class="m">TE<sub>10</sub>; r = (&beta;<sub>1</sub> &minus; &beta;<sub>2</sub>)/(&beta;<sub>1</sub> + &beta;<sub>2</sub>), t = 2&beta;<sub>1</sub>/(&beta;<sub>1</sub> + &beta;<sub>2</sub>)</td><td>3.1, 4.20, 5.18</td></tr>
+    </table></div></div>
+  </section>
+  <footer>Supplementary exercises as given on the professor&rsquo;s sheet (07.01.2026) &middot; all formulas from the lecture slides (slide numbers in every step).</footer>
+</div>
+<script>
+@@JS@@
+const C={e:'#ff5c5c',h:'#5b8cff',acc:'#5fd0bd',muted:'#8b97a7',line:'#2a3240',gold:'#ffb347',ink:'#e8edf4'};
+// a: snapshot
+(function(){const s=document.getElementById('svgA'),y0=130;arr(s,20,y0,425,y0,C.muted,1.2);txt(s,428,y0+4,'z');
+  for(let i=0;i<=80;i++){const z=i/80*1.5,x=30+i/80*380,v=Math.cos(4*Math.PI*z)*80;if(i%2===0){s.appendChild(el('line',{x1:x,y1:y0,x2:x,y2:y0-v,stroke:C.e,'stroke-width':1.6}));s.appendChild(el('line',{x1:x,y1:y0,x2:x+v*0.45,y2:y0+v*0.3,stroke:C.h,'stroke-width':1.2,opacity:.8}));}}
+  txt(s,24,24,'E (x, 10 V/m)',C.e);txt(s,140,24,'H (y, 0.0667 A/m)',C.h);txt(s,30,226,'0',C.muted);txt(s,432,226,'1.5 m',C.muted,12,'end');txt(s,150,226,'λ = 0.5 m',C.gold);})();
+// b: wave fronts
+(function(){const s=document.getElementById('svgB');const cx=60,cy=240,S=55;arr(s,cx,cy,425,cy,C.muted,1.2);txt(s,428,cy+4,'z');arr(s,cx,cy,cx,15,C.muted,1.2);txt(s,cx+6,18,'x');
+  for(let n=-3;n<=6;n++){const c=n*3/Math.SQRT2;const pts=[];for(const z of [-2,8]){const x=c/1-z;pts.push([cx+z*S/1.5*0.9,cy-x*S/1.5*0.9]);}s.appendChild(el('line',{x1:pts[0][0],y1:pts[0][1],x2:pts[1][0],y2:pts[1][1],stroke:'rgba(95,208,189,.45)','stroke-width':1.2}));}
+  arr(s,cx+60,cy-60,cx+150,cy-150,C.gold,3);txt(s,cx+150,cy-158,'k = 1.481·(1, 0, 1) rad/m',C.gold,12);
+  s.appendChild(el('circle',{cx:cx+105,cy:cy-105,r:7,fill:'none',stroke:C.e,'stroke-width':2}));s.appendChild(el('circle',{cx:cx+105,cy:cy-105,r:2,fill:C.e}));txt(s,cx+116,cy-96,'E along y (⊙)',C.e,12);
+  txt(s,430,268,'phase planes x + z = const, spacing λ = 3 m',C.acc,11,'end');})();
+// c: |E|
+(function(){const s=document.getElementById('svgC'),x0=30,xb=250,x1=425,Y=(v)=>200-v*4.2;s.appendChild(el('rect',{x:xb,y:10,width:x1-xb,height:200,fill:'rgba(91,140,255,.08)'}));
+  s.appendChild(el('line',{x1:xb,y1:10,x2:xb,y2:210,stroke:C.ink}));let d='';
+  for(let i=0;i<=200;i++){const z=-8+i/200*8,v=Math.hypot(25*Math.cos(-Math.PI/4*z)-12.5*Math.cos(Math.PI/4*z),-25*Math.sin(Math.PI/4*z)-12.5*Math.sin(Math.PI/4*z));d+=(i?'L':'M')+(x0+i/200*(xb-x0)).toFixed(1)+','+Y(v).toFixed(1)+' ';}
+  s.appendChild(el('path',{d,fill:'none',stroke:C.e,'stroke-width':2.2}));s.appendChild(el('line',{x1:xb,y1:Y(12.5),x2:x1,y2:Y(12.5),stroke:C.e,'stroke-width':2.2}));
+  [[37.5,'37.5'],[12.5,'12.5'],[25,'25']].forEach(([v,l])=>{s.appendChild(el('line',{x1:x0,y1:Y(v),x2:x1,y2:Y(v),stroke:C.line,'stroke-dasharray':'3 4'}));txt(s,4,Y(v)+4,l,C.muted,10);});
+  const xm=x0+7/8*(xb-x0);s.appendChild(el('circle',{cx:xm,cy:Y(27.95),r:4,fill:C.gold}));txt(s,xm+8,Y(27.95)+16,'z = −1 m: 27.95',C.gold,11);
+  const xp=xb+(1/3)*(x1-xb);s.appendChild(el('circle',{cx:xp,cy:Y(12.5),r:4,fill:C.gold}));txt(s,xp+6,Y(12.5)-8,'z = +1 m: 12.5',C.gold,11);
+  txt(s,x0,226,'z = −8 m',C.muted,10);txt(s,xb-4,226,'0',C.muted,10);txt(s,x1-30,226,'+3 m',C.muted,10);})();
+// d: rays
+(function(){const s=document.getElementById('svgD'),cx=220,cy=150,R=120;s.appendChild(el('rect',{x:0,y:cy,width:440,height:130,fill:'rgba(91,140,255,.1)'}));s.appendChild(el('line',{x1:0,y1:cy,x2:440,y2:cy,stroke:C.ink}));
+  s.appendChild(el('line',{x1:cx,y1:10,x2:cx,y2:270,stroke:C.line,'stroke-dasharray':'4 4'}));const a=Math.PI/3,b=Math.PI/6;
+  arr(s,cx-R*Math.sin(a),cy-R*Math.cos(a),cx,cy,C.h,2.6);arr(s,cx,cy,cx+R*Math.sin(b),cy+R*Math.cos(b),C.acc,2.6);
+  s.appendChild(el('line',{x1:cx,y1:cy,x2:cx+R*Math.sin(a),y2:cy-R*Math.cos(a),stroke:C.gold,'stroke-dasharray':'5 5'}));
+  txt(s,cx+R*Math.sin(a)-60,cy-R*Math.cos(a)-8,'no reflected TM wave',C.gold,11);txt(s,20,24,'air  εr = 1',C.muted);txt(s,20,cy+24,'εr = 3',C.muted);
+  txt(s,cx-150,cy-62,'φi = 60°',C.h,12);txt(s,cx+60,cy+70,'φt = 30°',C.acc,12);txt(s,250,268,'φi + φt = 90° at Brewster',C.muted,11);})();
+// e: decay
+(function(){const s=document.getElementById('svgE'),x0=40,x1=425,Y=(v)=>200-v*170;arr(s,x0,200,x1+5,200,C.muted,1.2);
+  let d='';for(let i=0;i<=200;i++){const z=i/200*0.03,v=Math.exp(-90.69*z);d+=(i?'L':'M')+(x0+i/200*(x1-x0)).toFixed(1)+','+Y(v).toFixed(1)+' ';}s.appendChild(el('path',{d,fill:'none',stroke:C.e,'stroke-width':2.4}));
+  const xc=x0+(1/3)*(x1-x0);s.appendChild(el('line',{x1:xc,y1:Y(0),x2:xc,y2:Y(1),stroke:C.gold,'stroke-dasharray':'4 4'}));s.appendChild(el('circle',{cx:xc,cy:Y(0.404),r:4,fill:C.gold}));
+  txt(s,xc+8,Y(0.404)-6,'1 cm: 0.404 (−7.88 dB)',C.gold,12);txt(s,x0,216,'0',C.muted,10);txt(s,x1-30,216,'3 cm',C.muted,10);txt(s,x0+4,Y(1)-6,'|E| / E₀',C.muted,11);})();
+// f: TM21 transverse H
+(function(){const s=document.getElementById('svgF'),a=380,b=190,x0=30,y0=20;s.appendChild(el('rect',{x:x0,y:y0,width:a,height:b,fill:'none',stroke:C.ink,'stroke-width':3}));
+  for(let i=0;i<20;i++)for(let j=0;j<10;j++){const x=(i+.5)/20,y=(j+.5)/10;const hx=Math.sin(2*Math.PI*x)*Math.cos(Math.PI*y),hy=-Math.cos(2*Math.PI*x)*Math.sin(Math.PI*y);const L=8;
+    const cx=x0+x*a,cy=y0+b-y*b;arr(s,cx-hx*L,cy+hy*L,cx+hx*L,cy-hy*L,C.h,1.4);}
+  txt(s,x0+a/2,y0+b+18,'a = 10 cm',C.ink,12,'middle');txt(s,4,y0+b/2,'b',C.ink,12);})();
+// g: calculator
+function gCalc(){const f=+document.getElementById('gf').value*1e9,er=+document.getElementById('ge').value,a=0.02286;document.getElementById('gfO').textContent=(f/1e9).toFixed(1)+' GHz';document.getElementById('geO').textContent=er.toFixed(1);
+  const w=2*Math.PI*f,k0=w/3e8,kc=Math.PI/a;const b1s=k0*k0*er-kc*kc,b2s=k0*k0-kc*kc;const fc1=3e8/(2*a*Math.sqrt(er))/1e9,fc2=3e8/(2*a)/1e9;
+  let rows=[['f_c region 1',fc1.toFixed(2)+' GHz'],['f_c region 2',fc2.toFixed(2)+' GHz']];
+  if(b1s<=0)rows.push(['status','below cut-off in both']);else if(b2s<=0)rows.push(['region 2','attenuated → |r| = 1']);else{const b1=Math.sqrt(b1s),b2=Math.sqrt(b2s),r=(b1-b2)/(b1+b2),t=2*b1/(b1+b2);rows.push(['β₁',b1.toFixed(1)+' 1/m'],['β₂',b2.toFixed(1)+' 1/m'],['r',r.toFixed(3)],['t',t.toFixed(3)]);}
+  document.getElementById('gOut').innerHTML=rows.map(([k,v])=>`<div class="stat"><div class="k">${k}</div><div class="v">${v}</div></div>`).join('');
+  const s=document.getElementById('svgG');clr(s);s.appendChild(el('rect',{x:20,y:30,width:200,height:140,fill:'rgba(255,179,71,.15)'}));s.appendChild(el('rect',{x:220,y:30,width:200,height:140,fill:'rgba(91,140,255,.12)'}));
+  s.appendChild(el('rect',{x:20,y:30,width:400,height:140,fill:'none',stroke:C.ink,'stroke-width':2}));txt(s,30,48,'ε₁ (εr = '+er.toFixed(1)+')',C.gold,12);txt(s,230,48,'ε₀',C.h,12);
+  if(b1s>0){const b1=Math.sqrt(b1s),lam1=2*Math.PI/b1;let d='';for(let i=0;i<=100;i++){const x=20+i*2,z=(i-100)/100*0.05;d+=(i?'L':'M')+x+','+(100-40*Math.cos(b1*z))+' ';}s.appendChild(el('path',{d,fill:'none',stroke:C.e,'stroke-width':2}));
+    if(b2s>0){const b2=Math.sqrt(b2s);let d2='';const t=2*b1/(b1+b2);for(let i=0;i<=100;i++){const x=220+i*2,z=i/100*0.05;d2+=(i?'L':'M')+x+','+(100-40*t*Math.cos(b2*z))+' ';}s.appendChild(el('path',{d:d2,fill:'none',stroke:C.e,'stroke-width':2}));}
+    else{const al=Math.sqrt(-b2s);let d2='';for(let i=0;i<=100;i++){const x=220+i*2,z=i/100*0.05;d2+=(i?'L':'M')+x+','+(100-40*2*Math.exp(-al*z))+' ';}s.appendChild(el('path',{d:d2,fill:'none',stroke:C.e,'stroke-width':2,'stroke-dasharray':'4 3'}));}}
+  txt(s,20,190,'snapshot of Ey at the guide centre (x = a/2)',C.muted,11);}
+['gf','ge'].forEach(i=>document.getElementById(i).addEventListener('input',gCalc));gCalc();
+</script>
+</body>
+</html>

@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Field Theory — Complete Interactive Exam Guide (Ex 8–15)</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Syne:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0a0c10;--bg2:#111318;--bg3:#181c24;--bg4:#1e2330;
+  --border:rgba(255,255,255,0.07);--border2:rgba(255,255,255,0.14);
+  --text:#e8eaf0;--text2:#c2c6d6;--text3:#9096ac;--muted:#7a8099;--dim:#3d4460;
+  --blue:#5b8df6;--blue2:#8fb2ff;--green:#3ecfaa;--teal2:#5fe3c0;--orange:#f0854a;
+  --purple:#c97cf4;--yellow:#f5c842;--red:#f0554a;--amber:#f0a83a;--coral2:#ff9d8a;
+  --mono:'JetBrains Mono',monospace;--sans:'Syne',sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);font-size:14px;line-height:1.65}
+.container{max-width:1180px;margin:0 auto;padding:0 24px}
+.nav{background:rgba(10,12,16,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--border2);position:sticky;top:0;z-index:300}
+.nav-inner{max-width:1180px;margin:0 auto;padding:0 24px;display:flex;align-items:center;gap:2px;height:50px;overflow-x:auto;scrollbar-width:none}
+.nav-inner::-webkit-scrollbar{display:none}
+.nav-brand{font-family:var(--mono);font-weight:700;font-size:11.5px;color:var(--teal2);letter-spacing:.04em;padding-right:14px;border-right:1px solid var(--border2);margin-right:6px;flex-shrink:0}
+.nav a{color:var(--muted);text-decoration:none;font-size:11px;font-weight:500;padding:6px 9px;border-radius:6px;white-space:nowrap;font-family:var(--mono);transition:all .15s;flex-shrink:0}
+.nav a:hover{color:var(--text);background:var(--bg3)}
+.hero{padding:52px 0 36px;border-bottom:1px solid var(--border)}
+.tag{display:inline-block;font-family:var(--mono);font-size:11px;color:var(--teal2);background:rgba(62,207,170,.1);border:1px solid rgba(62,207,170,.3);padding:4px 12px;border-radius:20px;margin-bottom:18px}
+h1{font-size:2.2rem;font-weight:800;letter-spacing:-.02em;margin-bottom:12px}
+.hero p{color:var(--text3);font-size:14.5px;max-width:720px}
+.pill-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}
+.pill{font-family:var(--mono);font-size:11px;color:var(--text2);background:var(--bg3);border:1px solid var(--border2);padding:6px 13px;border-radius:20px;text-decoration:none;transition:all .15s}
+.pill:hover{border-color:var(--blue);color:var(--blue2)}
+section{padding:44px 0;border-bottom:1px solid var(--border)}
+.exlabel{font-family:var(--mono);font-size:11px;color:var(--dim);letter-spacing:.08em;text-transform:uppercase;margin-bottom:6px}
+.sec-head{display:flex;align-items:baseline;gap:12px;margin-bottom:20px;flex-wrap:wrap}
+.bar{width:4px;height:22px;border-radius:2px;display:inline-block}
+h2{font-size:1.45rem;font-weight:700;letter-spacing:-.01em}
+.sec-sub{color:var(--muted);font-size:12px;font-family:var(--mono)}
+.card{background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:18px 20px;margin-bottom:14px}
+.card .name{font-weight:700;font-size:14px;margin-bottom:8px}
+.formula{font-family:var(--mono);background:var(--bg4);border-radius:7px;padding:11px 14px;margin:9px 0;font-size:13px;color:var(--blue2);overflow-x:auto}
+.desc{color:var(--text3);font-size:12.5px;line-height:1.6}
+.note{color:var(--amber);font-size:11.5px;margin-top:8px;font-family:var(--mono)}
+canvas{width:100%;background:var(--bg2);border:1px solid var(--border2);border-radius:12px;display:block}
+.calc-panel{background:var(--bg2);border:1px solid var(--border2);border-radius:14px;padding:20px;margin-top:14px}
+.calc-grid2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+@media(max-width:760px){.calc-grid2{grid-template-columns:1fr}}
+.calc-row{display:flex;align-items:center;gap:8px;margin-bottom:9px}
+.calc-row label{font-size:11.5px;color:var(--text3);width:130px;flex-shrink:0;font-family:var(--mono)}
+.calc-row input[type=number],.calc-row input[type=range]{flex:1;background:var(--bg4);border:1px solid var(--border2);border-radius:6px;padding:7px 10px;color:var(--text);font-family:var(--mono);font-size:12.5px}
+.calc-out-row{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--border);font-family:var(--mono);font-size:12.5px}
+.calc-out-row span:first-child{color:var(--muted)}
+.calc-out-row span:last-child{font-weight:700}
+.result-box{background:rgba(62,207,170,.08);border:1px solid rgba(62,207,170,.3);border-radius:10px;padding:12px 16px;margin-top:10px;font-family:var(--mono);font-size:13px;color:var(--teal2);font-weight:700}
+table{width:100%;border-collapse:collapse;font-size:12px}
+th{text-align:left;color:var(--muted);font-family:var(--mono);font-weight:500;font-size:10.5px;text-transform:uppercase;padding:7px 10px;border-bottom:1px solid var(--border2)}
+td{padding:8px 10px;border-bottom:1px solid var(--border);color:var(--text2)}
+.tbl-wrap{background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:4px 10px;overflow-x:auto}
+footer{padding:30px 0;text-align:center;color:var(--dim);font-family:var(--mono);font-size:11px}
+.controls-row{display:flex;gap:16px;flex-wrap:wrap;margin-top:12px;align-items:center}
+.controls-row label{font-family:var(--mono);font-size:11px;color:var(--text3);display:flex;align-items:center;gap:6px}
+.controls-row input[type=range]{width:120px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <span class="nav-brand">FIELD THEORY GUIDE</span>
+    <a href="#ex8">Ex8 Reflector</a><a href="#ex9">Ex9 Double Dipole</a><a href="#ex10">Ex10 Large Array</a>
+    <a href="#ex11">Ex11 Array Design</a><a href="#ex12">Ex12 Link Budget</a><a href="#ex14">Ex14 Measurement</a>
+    <a href="#ex15">Ex15 Aperture</a><a href="#formulas">Formulas</a><a href="#symbols">Symbols</a>
+  </div>
+</nav>
+
+<div class="hero">
+  <div class="container">
+    <div class="tag">Field Theory &middot; Winter 25/26 &middot; Antenna &amp; Microwave Theory</div>
+    <h1>Complete Interactive Exam Guide</h1>
+    <p>Exercises 8&ndash;15 in one page: interactive polar &amp; graph plotters, live array-factor and link-budget calculators, cone and aperture directivity tools &mdash; every formula sourced from the professor's Parts 6/7/8 slides and the exam equation sheet.</p>
+    <div class="pill-row">
+      <a class="pill" href="#ex8">Parabolic Reflector</a>
+      <a class="pill" href="#ex11">Array Design</a>
+      <a class="pill" href="#ex12">Friis Link Budget</a>
+      <a class="pill" href="#ex15">Aperture Directivity</a>
+      <a class="pill" href="#formulas">Master Formula Sheet</a>
+    </div>
+  </div>
+</div>
+
+<!-- EX8 -->
+<section id="ex8"><div class="container">
+  <div class="exlabel">Exercise 8</div>
+  <div class="sec-head"><span class="bar" style="background:linear-gradient(#f0854a,#f5c842)"></span><h2>Parabolic Reflector — Cone-Approximation Directivity</h2><span class="sec-sub">D=0.25m, f=10GHz</span></div>
+  <div class="card">
+    <div class="desc">Measured pattern: peak &minus;14 dBm, HPBW=10&deg;, side lobe &minus;29 dBm, &epsilon;_rad=62%. Directivity uses the cone approximation (F=1 inside &theta;<sub>3dB</sub>, F=0 outside): D&#8320;=2/(1&minus;cos&theta;<sub>3dB</sub>), where &theta;<sub>3dB</sub> is <b>half</b> of the measured HPBW.</div>
+  </div>
+  <div class="calc-panel">
+    <div class="calc-grid2">
+      <div>
+        <div class="calc-row"><label>HPBW (deg)</label><input type="number" id="e8-hpbw" value="10"></div>
+        <div class="calc-row"><label>&epsilon;_rad (%)</label><input type="number" id="e8-eff" value="62"></div>
+      </div>
+      <div>
+        <div class="calc-out-row"><span>D&#8320;</span><span id="e8-d0" style="color:var(--orange)">525.6 (27.2 dBi)</span></div>
+        <div class="calc-out-row"><span>Gain</span><span id="e8-g" style="color:var(--orange)">325.9 (25.1 dBi)</span></div>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<!-- EX9 -->
+<section id="ex9"><div class="container">
+  <div class="exlabel">Exercise 9</div>
+  <div class="sec-head"><span class="bar" style="background:linear-gradient(#5b8df6,#8fb2ff)"></span><h2>Double Dipole — Pattern &amp; Null Finder</h2><span class="sec-sub">Two-element superposition</span></div>
+  <div class="card">
+    <div class="desc">Two identical dipoles separated by spacing d, far-field approximation &theta;&#8321;&asymp;&theta;&#8322;&asymp;&theta;. Total field is the single-dipole element pattern (sin&theta;) multiplied by the 2-element array factor cos(kd/2&middot;cos&theta;).</div>
+    <div class="formula">E_tot = 2E &middot; (e<sup>-jkr</sup>/r) &middot; sin&theta; &middot; cos(kd/2 &middot; cos&theta;)</div>
+  </div>
+  <canvas id="ex9Canvas" width="900" height="420"></canvas>
+  <div class="controls-row">
+    <label>Spacing d (&times;&lambda;) <input type="range" id="e9-d" min="0.1" max="2" step="0.05" value="0.5"><span id="e9-d-val">0.50</span></label>
+  </div>
+  <div class="result-box" id="e9-result">Nulls of cos(kd/2&middot;cos&theta;) at &theta; where kd/2&middot;cos&theta; = &plusmn;&pi;/2, &plusmn;3&pi;/2, ...</div>
+</div></section>
+
+<!-- EX10 -->
+<section id="ex10"><div class="container">
+  <div class="exlabel">Exercise 10</div>
+  <div class="sec-head"><span class="bar" style="background:linear-gradient(#c97cf4,#8fb2ff)"></span><h2>Large Array Approximations</h2><span class="sec-sub">Nd &#8811; &lambda; regime &middot; Part 7</span></div>
+  <div class="card">
+    <div class="desc">Continuation of the array theory from Exercise 9. When the array's total aperture Nd is much larger than &lambda;, two closed-form approximations replace the full array-factor evaluation.</div>
+    <div class="formula">&theta;_HPBW &asymp; 0.886 &middot; &lambda;/(Nd) (rad) &nbsp;&nbsp;|&nbsp;&nbsp; D&#8320; &asymp; 2 &middot; Nd/&lambda;</div>
+  </div>
+  <div class="calc-panel">
+    <div class="calc-grid2">
+      <div>
+        <div class="calc-row"><label>N elements</label><input type="number" id="e10-n" value="20"></div>
+        <div class="calc-row"><label>d (&times;&lambda;)</label><input type="number" id="e10-d" value="0.5" step="0.05"></div>
+      </div>
+      <div>
+        <div class="calc-out-row"><span>Nd/&lambda;</span><span id="e10-nd" style="color:var(--purple)">10.0</span></div>
+        <div class="calc-out-row"><span>HPBW</span><span id="e10-hpbw" style="color:var(--purple)">5.08&deg;</span></div>
+        <div class="calc-out-row"><span>D&#8320;</span><span id="e10-d0" style="color:var(--purple)">20.0 (13.0 dBi)</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="note" style="margin-top:10px">Approximation validity check: accurate only when Nd &#8811; &lambda; (rule of thumb: Nd &gt; ~5&lambda;). Below that, use the exact AF formula from Ex. 11 instead.</div>
+</div></section>
+
+<!-- EX11 -->
+<section id="ex11"><div class="container">
+  <div class="exlabel">Exercise 11</div>
+  <div class="sec-head"><span class="bar" style="background:linear-gradient(#3ecfaa,#5fe3c0)"></span><h2>Linear Array Design — Array Factor Visualizer</h2><span class="sec-sub">Design N for HPBW &le; 15&deg; at 1 GHz, d=&lambda;/2 &rarr; N=7</span></div>
+  <div class="card">
+    <div class="desc">Design problem: find the minimum N so that a broadside array with d=&lambda;/2 achieves HPBW &le; 15&deg;. Using &theta;_HPBW&asymp;0.886&lambda;/(Nd) and solving for N gives N=6.77 &rarr; round up to <b>N=7</b> (SLL=&minus;12.8 dB, the uniform-array ceiling).</div>
+  </div>
+  <canvas id="ex11Canvas" width="900" height="440"></canvas>
+  <div class="controls-row">
+    <label>N <input type="range" id="e11-n" min="2" max="16" step="1" value="7"><span id="e11-n-val">7</span></label>
+    <label>d (&times;&lambda;) <input type="range" id="e11-d" min="0.25" max="1" step="0.05" value="0.5"><span id="e11-d-val">0.50</span></label>
+    <label>&alpha; steer (&deg;) <input type="range" id="e11-alpha" min="-90" max="90" step="5" value="0"><span id="e11-alpha-val">0</span></label>
+  </div>
+  <div class="calc-panel">
+    <div class="calc-out-row"><span>HPBW (large-N approx)</span><span id="e11-hpbw" style="color:var(--teal2)">14.6&deg;</span></div>
+    <div class="calc-out-row"><span>SLL (uniform)</span><span id="e11-sll" style="color:var(--teal2)">-12.8 dB</span></div>
+    <div class="calc-out-row"><span>D&#8320; (large-array approx)</span><span id="e11-d0" style="color:var(--teal2)">7.0 (8.5 dBi)</span></div>
+    <div class="calc-out-row"><span>Main beam direction</span><span id="e11-theta0" style="color:var(--teal2)">90.0&deg; (broadside)</span></div>
+  </div>
+</div></section>
+
+<!-- EX12 -->
+<section id="ex12"><div class="container">
+  <div class="exlabel">Exercise 12</div>
+  <div class="sec-head"><span class="bar" style="background:linear-gradient(#f0554a,#ff9d8a)"></span><h2>Friis Link Budget — Waterfall Calculator</h2><span class="sec-sub">Cellular / point-to-point link</span></div>
+  <div class="card">
+    <div class="desc">Every term in the dB form of Friis simply adds or subtracts. The waterfall below shows how each term accumulates from transmit power down to received power.</div>
+    <div class="formula">P_r(dBm) = P_t(dBm) + G_t(dBi) + G_r(dBi) &minus; L_fs(dB) &nbsp;,&nbsp; L_fs=20log&#8320;&#8320;(4&pi;R/&lambda;)</div>
+  </div>
+  <canvas id="ex12Canvas" width="900" height="320"></canvas>
+  <div class="calc-panel">
+    <div class="calc-grid2">
+      <div>
+        <div class="calc-row"><label>P_t (dBm)</label><input type="number" id="e12-pt" value="43"></div>
+        <div class="calc-row"><label>G_t (dBi)</label><input type="number" id="e12-gt" value="15"></div>
+        <div class="calc-row"><label>G_r (dBi)</label><input type="number" id="e12-gr" value="2"></div>
+        <div class="calc-row"><label>R (km)</label><input type="number" id="e12-r" value="5" step="0.5"></div>
+        <div class="calc-row"><label>f (GHz)</label><input type="number" id="e12-f" value="2"></div>
+        <div class="calc-row"><label>P_r,min (dBm)</label><input type="number" id="e12-prmin" value="-100"></div>
+      </div>
+      <div>
+        <div class="calc-out-row"><span>&lambda;</span><span id="e12-lam">0.150 m</span></div>
+        <div class="calc-out-row"><span>L_fs</span><span id="e12-lfs" style="color:var(--red)">116.4 dB</span></div>
+        <div class="calc-out-row"><span>P_r</span><span id="e12-pr" style="color:var(--red)">-56.4 dBm</span></div>
+        <div class="calc-out-row"><span>Margin above P_r,min</span><span id="e12-margin" style="color:var(--teal2)">43.6 dB</span></div>
+        <div class="calc-out-row"><span>R_max (link-limited)</span><span id="e12-rmax" style="color:var(--teal2)">742.8 km</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="note">Distance &times;2 &rArr; L_fs +6.02 dB exactly &mdash; use this shortcut instead of recomputing from scratch for "what if R doubles" twists.</div>
+</div></section>
+
+<!-- EX14 -->
+<section id="ex14"><div class="container">
+  <div class="exlabel">Exercise 14</div>
+  <div class="sec-head"><span class="bar" style="background:linear-gradient(#f5c842,#f0a83a)"></span><h2>Anechoic Chamber Measurement</h2><span class="sec-sub">Effective aperture from measured gain</span></div>
+  <div class="card">
+    <div class="desc">In a calibrated anechoic-chamber measurement, gain is inferred from received power (via Friis with a known reference antenna), then effective aperture follows directly from gain and wavelength.</div>
+    <div class="formula">a_e = &lambda;&sup2;&middot;G / 4&pi; &nbsp;&nbsp;(effective aperture from measured gain)</div>
+  </div>
+  <div class="calc-panel">
+    <div class="calc-grid2">
+      <div>
+        <div class="calc-row"><label>G measured (dBi)</label><input type="number" id="e14-g" value="15"></div>
+        <div class="calc-row"><label>f (GHz)</label><input type="number" id="e14-f" value="5.8"></div>
+        <div class="calc-row"><label>Chamber R (m)</label><input type="number" id="e14-r" value="6"></div>
+      </div>
+      <div>
+        <div class="calc-out-row"><span>&lambda;</span><span id="e14-lam">0.0517 m</span></div>
+        <div class="calc-out-row"><span>G (linear)</span><span id="e14-glin">31.6</span></div>
+        <div class="calc-out-row"><span>a_e</span><span id="e14-ae" style="color:var(--yellow)">0.00672 m&sup2;</span></div>
+        <div class="calc-out-row"><span>Far-field check (2D&sup2;/&lambda; using a_e&#8776;D&sup2;)</span><span id="e14-ff" style="color:var(--yellow)">&mdash;</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="note">Chamber must satisfy R &gt; 2D&sup2;/&lambda; (far-field) for the measured pattern/gain to be valid &mdash; always the first thing a measurement twist checks.</div>
+</div></section>
+
+<!-- EX15 -->
+<section id="ex15"><div class="container">
+  <div class="exlabel">Exercise 15</div>
+  <div class="sec-head"><span class="bar" style="background:linear-gradient(#8fb2ff,#c97cf4)"></span><h2>Rectangular Aperture — Directivity &amp; Beam Footprint</h2><span class="sec-sub">l_x=l_y=4&lambda; @ 10 GHz, uniform distribution</span></div>
+  <div class="card">
+    <div class="desc">Square uniform aperture, l_x=l_y=4&lambda;. Uniform taper &rarr; c_x=c_y=1.</div>
+    <div class="formula">D_x=D_y=c&middot;2l/&lambda;=2&times;4=8 &nbsp;&rArr;&nbsp; D&#8320;&asymp;&pi;D_xD_y=&pi;&times;8&times;8&asymp;201 (23.0 dBi)</div>
+  </div>
+  <canvas id="ex15Canvas" width="900" height="380"></canvas>
+  <div class="controls-row">
+    <label>l_x (&times;&lambda;) <input type="range" id="e15-lx" min="1" max="10" step="0.5" value="4"><span id="e15-lx-val">4.0</span></label>
+    <label>l_y (&times;&lambda;) <input type="range" id="e15-ly" min="1" max="10" step="0.5" value="4"><span id="e15-ly-val">4.0</span></label>
+    <label>Taper
+      <select id="e15-taper" style="background:var(--bg4);border:1px solid var(--border2);border-radius:6px;color:var(--text);font-family:var(--mono);font-size:11.5px;padding:4px 8px">
+        <option value="1">Uniform (c=1)</option>
+        <option value="0.81">Cosine (c=0.81)</option>
+        <option value="0.667">Cosine&sup2; (c=0.667)</option>
+      </select>
+    </label>
+  </div>
+  <div class="calc-panel">
+    <div class="calc-out-row"><span>D_x = D_y</span><span id="e15-dx" style="color:var(--purple)">8.00</span></div>
+    <div class="calc-out-row"><span>D&#8320;</span><span id="e15-d0" style="color:var(--purple)">201.1 (23.0 dBi)</span></div>
+    <div class="calc-out-row"><span>HPBW<sub>x</sub>=HPBW<sub>y</sub> (from D&#8320;, deg&sup2; formula)</span><span id="e15-hpbw" style="color:var(--purple)">13.85&deg;</span></div>
+  </div>
+</div></section>
+
+<!-- FORMULA SHEET -->
+<section id="formulas"><div class="container">
+  <div class="sec-head"><span class="bar" style="background:linear-gradient(#5b8df6,#3ecfaa)"></span><h2>Master Formula Toolkit</h2><span class="sec-sub">One line per concept</span></div>
+  <div class="tbl-wrap"><table>
+    <tr><th>Concept</th><th>Formula</th><th>When to use</th></tr>
+    <tr><td>Cone directivity</td><td class="mono">D&#8320;=2/(1&minus;cos&theta;<sub>3dB</sub>)</td><td>Pencil-beam antennas (Ex.8)</td></tr>
+    <tr><td>Two-element AF</td><td class="mono">cos(kd/2&middot;cos&theta;)</td><td>Double-dipole superposition (Ex.9)</td></tr>
+    <tr><td>Large-array HPBW</td><td class="mono">0.886&lambda;/(Nd)</td><td>Nd&#8811;&lambda; (Ex.10/11)</td></tr>
+    <tr><td>Large-array D&#8320;</td><td class="mono">2Nd/&lambda;</td><td>Nd&#8811;&lambda; (Ex.10/11)</td></tr>
+    <tr><td>Uniform-array SLL</td><td class="mono">20log[(1/N)/sin(3&pi;/2N)]</td><td>Any uniform linear array</td></tr>
+    <tr><td>Array factor (exact)</td><td class="mono">(1/N)sin(N&psi;/2)/sin(&psi;/2)</td><td>Any N, any spacing (Ex.11)</td></tr>
+    <tr><td>Beam steering</td><td class="mono">&alpha;=&minus;kd cos&theta;&#8320;</td><td>Phased-array scanning</td></tr>
+    <tr><td>Friis (dB)</td><td class="mono">P_r=P_t+G_t+G_r&minus;L_fs</td><td>Link budgets (Ex.12)</td></tr>
+    <tr><td>Path loss</td><td class="mono">L_fs=20log(4&pi;R/&lambda;)</td><td>Distance doubling = +6dB</td></tr>
+    <tr><td>Effective aperture</td><td class="mono">a_e=&lambda;&sup2;G/4&pi;</td><td>Chamber measurement (Ex.14)</td></tr>
+    <tr><td>Aperture directivity</td><td class="mono">D&#8320;&asymp;&pi;D_xD_y, D=c&middot;2l/&lambda;</td><td>Rectangular apertures (Ex.15)</td></tr>
+    <tr><td>D&#8320; from 2D HPBW</td><td class="mono">38571/(HPBW_x&middot;HPBW_y) [deg&sup2;]</td><td>Measured beamwidths, no physical size</td></tr>
+    <tr><td>Far-field distance</td><td class="mono">r&gt;2D&sup2;/&lambda;</td><td>Any antenna, always check first</td></tr>
+  </table></div>
+</div></section>
+
+<!-- SYMBOLS -->
+<section id="symbols"><div class="container">
+  <div class="sec-head"><span class="bar" style="background:linear-gradient(#c97cf4,#f0854a)"></span><h2>Symbol Glossary</h2></div>
+  <div class="grid">
+    <div class="card"><div class="name">&theta;<sub>3dB</sub></div><div class="desc">Half-angle of the main-beam cone (half of full HPBW) &mdash; used only in the cone-directivity formula.</div></div>
+    <div class="card"><div class="name">d</div><div class="desc">Element spacing in an array, usually given as a fraction/multiple of &lambda;.</div></div>
+    <div class="card"><div class="name">N</div><div class="desc">Number of array elements.</div></div>
+    <div class="card"><div class="name">&alpha;</div><div class="desc">Progressive inter-element phase; controls beam steering direction.</div></div>
+    <div class="card"><div class="name">&psi;</div><div class="desc">Total phase term kd cos&theta;+&alpha; inside the array factor.</div></div>
+    <div class="card"><div class="name">L_fs</div><div class="desc">Free-space path loss in dB.</div></div>
+    <div class="card"><div class="name">a_e</div><div class="desc">Effective aperture area &mdash; equivalent power-capturing area of a receive antenna.</div></div>
+    <div class="card"><div class="name">l_x, l_y</div><div class="desc">Physical aperture dimensions in the x and y directions.</div></div>
+    <div class="card"><div class="name">c, c_x, c_y</div><div class="desc">Aperture taper constant (1 uniform, 0.81 cosine, 0.667 cosine&sup2;).</div></div>
+  </div>
+</div></section>
+
+<footer>Field Theory &middot; Winter 25/26 &middot; Complete Interactive Exam Guide (Ex 8&ndash;15) &middot; content sourced exclusively from Parts 6/7/8 slides and the exam equation sheet</footer>
+
+<script>
+// ===================== EX8 =====================
+function ex8Update(){
+  var hpbw = parseFloat(document.getElementById('e8-hpbw').value)||10;
+  var eff = (parseFloat(document.getElementById('e8-eff').value)||62)/100;
+  var halfRad = (hpbw/2)*Math.PI/180;
+  var d0 = 2/(1-Math.cos(halfRad));
+  var g = eff*d0;
+  document.getElementById('e8-d0').textContent = d0.toFixed(1)+' ('+(10*Math.log10(d0)).toFixed(1)+' dBi)';
+  document.getElementById('e8-g').textContent = g.toFixed(1)+' ('+(10*Math.log10(g)).toFixed(1)+' dBi)';
+}
+document.getElementById('e8-hpbw').addEventListener('input', ex8Update);
+document.getElementById('e8-eff').addEventListener('input', ex8Update);
+ex8Update();
+
+// ===================== EX9 — Double Dipole =====================
+var e9canvas = document.getElementById('ex9Canvas');
+var e9ctx = e9canvas.getContext('2d');
+function drawEx9(dLambda){
+  var W=e9canvas.width, H=e9canvas.height;
+  e9ctx.clearRect(0,0,W,H);
+  var cx=W/2, cy=H/2, R=Math.min(W,H)/2-40;
+  // polar grid
+  e9ctx.strokeStyle='rgba(255,255,255,0.08)';
+  e9ctx.fillStyle='#7a8099';
+  e9ctx.font='11px JetBrains Mono, monospace';
+  [0.25,0.5,0.75,1].forEach(function(f){
+    e9ctx.beginPath(); e9ctx.arc(cx,cy,R*f,0,2*Math.PI); e9ctx.stroke();
+  });
+  for(var a=0;a<360;a+=30){
+    var rad=a*Math.PI/180;
+    e9ctx.beginPath(); e9ctx.moveTo(cx,cy); e9ctx.lineTo(cx+R*Math.sin(rad), cy-R*Math.cos(rad)); e9ctx.stroke();
+  }
+  e9ctx.fillText('0° (axis)', cx-20, cy-R-8);
+  e9ctx.fillText('90°', cx+R+6, cy+4);
+  // pattern: |sinθ * cos(kd/2 cosθ)|, k=2π (normalize λ=1)
+  var k = 2*Math.PI;
+  var maxVal = 0;
+  var pts = [];
+  for(var deg=0; deg<=360; deg+=1){
+    var th = deg*Math.PI/180;
+    var val = Math.abs(Math.sin(th) * Math.cos(k*dLambda/2*Math.cos(th)));
+    pts.push(val);
+    if(val>maxVal) maxVal=val;
+  }
+  e9ctx.strokeStyle='#5b8df6';
+  e9ctx.lineWidth=2.2;
+  e9ctx.beginPath();
+  for(var i=0;i<pts.length;i++){
+    var deg=i, th=deg*Math.PI/180;
+    var rr = (pts[i]/(maxVal||1))*R;
+    var x = cx + rr*Math.sin(th), y = cy - rr*Math.cos(th);
+    if(i===0) e9ctx.moveTo(x,y); else e9ctx.lineTo(x,y);
+  }
+  e9ctx.closePath();
+  e9ctx.stroke();
+  e9ctx.fillStyle='rgba(91,141,246,0.12)';
+  e9ctx.fill();
+
+}
+function ex9Update(){
+  var d = parseFloat(document.getElementById('e9-d').value);
+  document.getElementById('e9-d-val').textContent = d.toFixed(2);
+  drawEx9(d);
+  // analytic nulls: sinθ=0 -> θ=0°,180° always (dipole factor).
+  // cos(π·d·cosθ)=0 -> π·d·cosθ = π/2 + mπ -> cosθ = (0.5+m)/d
+  var nulls = [0];
+  for(var m=-6;m<=6;m++){
+    var c = (0.5+m)/d;
+    if(c>=-1 && c<=1){
+      var th = Math.acos(c)*180/Math.PI;
+      if(th>0.5 && th<179.5) nulls.push(Math.round(th*10)/10);
+    }
+  }
+  nulls.push(180);
+  nulls = Array.from(new Set(nulls)).sort(function(a,b){return a-b;});
+  var nullStr = nulls.map(function(n){return n.toFixed(1)+'°';}).join(', ');
+  document.getElementById('e9-result').textContent = 'Nulls at θ ≈ '+nullStr+'  (pattern repeats symmetrically past 180°)  |  d='+d.toFixed(2)+'λ';
+}
+document.getElementById('e9-d').addEventListener('input', ex9Update);
+ex9Update();
+
+// ===================== EX10 — Large Array Approx =====================
+function ex10Update(){
+  var N = parseFloat(document.getElementById('e10-n').value)||20;
+  var d = parseFloat(document.getElementById('e10-d').value)||0.5;
+  var Nd = N*d;
+  document.getElementById('e10-nd').textContent = Nd.toFixed(2);
+  var hpbwRad = 0.886/Nd;
+  var hpbwDeg = hpbwRad*180/Math.PI;
+  document.getElementById('e10-hpbw').textContent = hpbwDeg.toFixed(2)+'°';
+  var d0 = 2*Nd;
+  document.getElementById('e10-d0').textContent = d0.toFixed(1)+' ('+(10*Math.log10(d0)).toFixed(1)+' dBi)';
+}
+document.getElementById('e10-n').addEventListener('input', ex10Update);
+document.getElementById('e10-d').addEventListener('input', ex10Update);
+ex10Update();
+
+// ===================== EX11 — Array Factor Visualizer =====================
+var e11canvas = document.getElementById('ex11Canvas');
+var e11ctx = e11canvas.getContext('2d');
+function drawEx11(N,dLambda,alphaDeg){
+  var W=e11canvas.width, H=e11canvas.height;
+  e11ctx.clearRect(0,0,W,H);
+  var padL=55,padR=25,padT=25,padB=45;
+  var plotW=W-padL-padR, plotH=H-padT-padB;
+  var k=2*Math.PI;
+  var alpha = alphaDeg*Math.PI/180 * (-k*dLambda); // treat alphaDeg as desired steering angle theta0 -> convert
+  // Actually: alpha slider represents desired steering theta0 offset from broadside(90). We compute alpha = -kd cos(theta0)
+  var theta0 = (90-alphaDeg)*Math.PI/180; // alphaDeg as deviation from broadside for intuitive slider
+  var alphaPhase = -k*dLambda*Math.cos(theta0);
+
+  function afVal(thetaDeg){
+    var th = thetaDeg*Math.PI/180;
+    var psi = k*dLambda*Math.cos(th) + alphaPhase;
+    var num = Math.sin(N*psi/2);
+    var den = Math.sin(psi/2);
+    var af;
+    if(Math.abs(den)<1e-9){ af=1; } else { af = Math.abs(num/(N*den)); }
+    return af;
+  }
+  // grid
+  e11ctx.strokeStyle='rgba(255,255,255,0.07)';
+  e11ctx.fillStyle='#7a8099';
+  e11ctx.font='11px JetBrains Mono, monospace';
+  for(var v=0; v<=1; v+=0.25){
+    var y=padT+(1-v)*plotH;
+    e11ctx.beginPath(); e11ctx.moveTo(padL,y); e11ctx.lineTo(W-padR,y); e11ctx.stroke();
+    e11ctx.fillText(v.toFixed(2), 8, y+4);
+  }
+  for(var deg=0; deg<=180; deg+=30){
+    var x=padL+(deg/180)*plotW;
+    e11ctx.beginPath(); e11ctx.moveTo(x,padT); e11ctx.lineTo(x,H-padB); e11ctx.stroke();
+    e11ctx.fillText(deg+'°', x-10, H-padB+16);
+  }
+  e11ctx.fillText('θ (degrees, 0→180)', W/2-50, H-8);
+  // curve
+  e11ctx.strokeStyle='#3ecfaa';
+  e11ctx.lineWidth=2.2;
+  e11ctx.beginPath();
+  var maxAF=0, thetaAtMax=90;
+  for(var d=0; d<=180; d+=0.5){
+    var v = afVal(d);
+    if(v>maxAF){maxAF=v; thetaAtMax=d;}
+  }
+  for(var d=0; d<=180; d+=0.5){
+    var v = afVal(d);
+    var x = padL+(d/180)*plotW;
+    var y = padT+(1-v)*plotH;
+    if(d===0) e11ctx.moveTo(x,y); else e11ctx.lineTo(x,y);
+  }
+  e11ctx.stroke();
+  // mark main beam
+  var mx = padL+(thetaAtMax/180)*plotW, my=padT+(1-maxAF)*plotH;
+  e11ctx.fillStyle='#f0854a';
+  e11ctx.beginPath(); e11ctx.arc(mx,my,5,0,7); e11ctx.fill();
+  e11ctx.fillText('main beam '+thetaAtMax.toFixed(1)+'°', mx+8, my-8);
+  return thetaAtMax;
+}
+function ex11Update(){
+  var N = parseInt(document.getElementById('e11-n').value);
+  var d = parseFloat(document.getElementById('e11-d').value);
+  var alphaDeg = parseFloat(document.getElementById('e11-alpha').value);
+  document.getElementById('e11-n-val').textContent = N;
+  document.getElementById('e11-d-val').textContent = d.toFixed(2);
+  document.getElementById('e11-alpha-val').textContent = alphaDeg;
+  var theta0 = drawEx11(N,d,alphaDeg);
+
+  var Nd = N*d;
+  var hpbwDeg = (0.886/Nd)*180/Math.PI;
+  document.getElementById('e11-hpbw').textContent = hpbwDeg.toFixed(2)+'°';
+  var sll = 20*Math.log10((1/N)*(1/Math.sin(3*Math.PI/(2*N))));
+  document.getElementById('e11-sll').textContent = sll.toFixed(1)+' dB';
+  var d0 = 2*Nd;
+  document.getElementById('e11-d0').textContent = d0.toFixed(1)+' ('+(10*Math.log10(d0)).toFixed(1)+' dBi)';
+  document.getElementById('e11-theta0').textContent = theta0.toFixed(1)+'°'+(Math.abs(theta0-90)<1?' (broadside)':'');
+}
+['e11-n','e11-d','e11-alpha'].forEach(function(id){document.getElementById(id).addEventListener('input', ex11Update);});
+ex11Update();
+
+// ===================== EX12 — Friis Waterfall =====================
+var e12canvas = document.getElementById('ex12Canvas');
+var e12ctx = e12canvas.getContext('2d');
+function drawWaterfall(pt,gt,gr,lfs,pr,prmin){
+  var W=e12canvas.width,H=e12canvas.height;
+  e12ctx.clearRect(0,0,W,H);
+  var stages=[
+    {label:'P_t', val:pt, color:'#5b8df6'},
+    {label:'+G_t', val:gt, color:'#3ecfaa'},
+    {label:'+G_r', val:gr, color:'#3ecfaa'},
+    {label:'-L_fs', val:-lfs, color:'#f0554a'},
+  ];
+  var running = 0;
+  var allVals=[pt, pt+gt, pt+gt+gr, pr, prmin];
+  var vMin=Math.min.apply(null,allVals)-10, vMax=Math.max.apply(null,allVals)+10;
+  var padL=70,padR=30,padT=20,padB=40;
+  var plotW=W-padL-padR, plotH=H-padT-padB;
+  function yToPx(v){ return padT + (vMax-v)/(vMax-vMin)*plotH; }
+  // gridlines
+  e12ctx.strokeStyle='rgba(255,255,255,0.07)';
+  e12ctx.fillStyle='#7a8099';
+  e12ctx.font='10.5px JetBrains Mono, monospace';
+  for(var v=Math.ceil(vMin/20)*20; v<=vMax; v+=20){
+    var y=yToPx(v);
+    e12ctx.beginPath(); e12ctx.moveTo(padL,y); e12ctx.lineTo(W-padR,y); e12ctx.stroke();
+    e12ctx.fillText(v+' dBm', 6, y+4);
+  }
+  var barW = plotW/(stages.length+2)*0.6;
+  var xStep = plotW/(stages.length+2);
+  var x = padL + xStep*0.7;
+  var prevY = yToPx(0);
+  running = 0;
+  // start bar at 0 baseline representing running total... simplified: draw connected step chart
+  var cum = [pt];
+  cum.push(pt+gt); cum.push(pt+gt+gr); cum.push(pt+gt+gr-lfs);
+  var labels=['P_t','+G_t','+G_r','-L_fs = P_r'];
+  var colors=['#5b8df6','#3ecfaa','#3ecfaa','#f0554a'];
+  for(var i=0;i<cum.length;i++){
+    var xx = padL + xStep*(i+0.7);
+    var yv = yToPx(cum[i]);
+    e12ctx.fillStyle=colors[i];
+    e12ctx.fillRect(xx, yv, barW, (H-padB)-yv > 0 ? (H-padB)-yv : 2);
+    e12ctx.fillStyle='#e8eaf0';
+    e12ctx.font='11px JetBrains Mono, monospace';
+    e12ctx.fillText(cum[i].toFixed(1), xx, yv-6);
+    e12ctx.fillStyle='#9096ac';
+    e12ctx.fillText(labels[i], xx, H-padB+16);
+  }
+  // P_r,min threshold line
+  var pMinY = yToPx(prmin);
+  e12ctx.strokeStyle='rgba(240,168,58,0.7)';
+  e12ctx.setLineDash([5,4]);
+  e12ctx.beginPath(); e12ctx.moveTo(padL,pMinY); e12ctx.lineTo(W-padR,pMinY); e12ctx.stroke();
+  e12ctx.setLineDash([]);
+  e12ctx.fillStyle='#f0a83a';
+  e12ctx.fillText('P_r,min = '+prmin+' dBm', padL+6, pMinY-6);
+}
+function ex12Update(){
+  var pt=parseFloat(document.getElementById('e12-pt').value)||43;
+  var gt=parseFloat(document.getElementById('e12-gt').value)||15;
+  var gr=parseFloat(document.getElementById('e12-gr').value)||2;
+  var Rkm=parseFloat(document.getElementById('e12-r').value)||5;
+  var f=parseFloat(document.getElementById('e12-f').value)||2;
+  var prmin=parseFloat(document.getElementById('e12-prmin').value)||-100;
+  var lam=0.3/f;
+  var R=Rkm*1000;
+  var lfs=20*Math.log10(4*Math.PI*R/lam);
+  var pr=pt+gt+gr-lfs;
+  document.getElementById('e12-lam').textContent=lam.toFixed(4)+' m';
+  document.getElementById('e12-lfs').textContent=lfs.toFixed(1)+' dB';
+  document.getElementById('e12-pr').textContent=pr.toFixed(1)+' dBm';
+  document.getElementById('e12-margin').textContent=(pr-prmin).toFixed(1)+' dB';
+  var lfsMax = pt+gt+gr-prmin;
+  var Rmax = lam*Math.pow(10,lfsMax/20)/(4*Math.PI);
+  document.getElementById('e12-rmax').textContent=(Rmax/1000).toFixed(1)+' km';
+  drawWaterfall(pt,gt,gr,lfs,pr,prmin);
+}
+['e12-pt','e12-gt','e12-gr','e12-r','e12-f','e12-prmin'].forEach(function(id){document.getElementById(id).addEventListener('input',ex12Update);});
+ex12Update();
+
+// ===================== EX14 =====================
+function ex14Update(){
+  var gdbi=parseFloat(document.getElementById('e14-g').value)||15;
+  var f=parseFloat(document.getElementById('e14-f').value)||5.8;
+  var Rch=parseFloat(document.getElementById('e14-r').value)||6;
+  var lam=0.3/f;
+  var glin=Math.pow(10,gdbi/10);
+  var ae=(lam*lam*glin)/(4*Math.PI);
+  document.getElementById('e14-lam').textContent=lam.toFixed(4)+' m';
+  document.getElementById('e14-glin').textContent=glin.toFixed(2);
+  document.getElementById('e14-ae').textContent=ae.toFixed(5)+' m²';
+  var Deq = Math.sqrt(ae);
+  var rff = 2*Deq*Deq/lam;
+  document.getElementById('e14-ff').textContent = 'D_eq≈√a_e='+Deq.toFixed(3)+'m → r_min≈'+rff.toFixed(2)+'m ('+(Rch>rff?'chamber OK':'chamber TOO SHORT')+')';
+}
+['e14-g','e14-f','e14-r'].forEach(function(id){document.getElementById(id).addEventListener('input',ex14Update);});
+ex14Update();
+
+// ===================== EX15 =====================
+var e15canvas = document.getElementById('ex15Canvas');
+var e15ctx = e15canvas.getContext('2d');
+function drawEx15(lx,ly){
+  var W=e15canvas.width,H=e15canvas.height;
+  e15ctx.clearRect(0,0,W,H);
+  var cx=W/2, cy=H/2;
+  var scale = 26;
+  var w=lx*scale, h=ly*scale;
+  e15ctx.strokeStyle='#8fb2ff';
+  e15ctx.lineWidth=2;
+  e15ctx.strokeRect(cx-w/2, cy-h/2, w, h);
+  e15ctx.fillStyle='rgba(143,178,255,0.08)';
+  e15ctx.fillRect(cx-w/2, cy-h/2, w, h);
+  e15ctx.fillStyle='#9096ac';
+  e15ctx.font='12px JetBrains Mono, monospace';
+  e15ctx.fillText('l_x = '+lx.toFixed(1)+'λ', cx-w/2, cy-h/2-10);
+  e15ctx.save();
+  e15ctx.translate(cx-w/2-24, cy);
+  e15ctx.rotate(-Math.PI/2);
+  e15ctx.fillText('l_y = '+ly.toFixed(1)+'λ', -20, 0);
+  e15ctx.restore();
+  // beam footprint ellipse (inverse of aperture dims - narrower aperture dim -> wider beam)
+  var maxDim = Math.max(lx,ly);
+  var bw = 60 * (maxDim/lx);
+  var bh = 60 * (maxDim/ly);
+  e15ctx.strokeStyle='#f5c842';
+  e15ctx.setLineDash([4,3]);
+  e15ctx.beginPath();
+  e15ctx.ellipse(cx+220, cy, bw, bh, 0, 0, 2*Math.PI);
+  e15ctx.stroke();
+  e15ctx.setLineDash([]);
+  e15ctx.fillStyle='#f5c842';
+  e15ctx.fillText('far-field beam footprint (schematic)', cx+220-90, cy+bh+22);
+}
+function ex15Update(){
+  var lx=parseFloat(document.getElementById('e15-lx').value);
+  var ly=parseFloat(document.getElementById('e15-ly').value);
+  var c=parseFloat(document.getElementById('e15-taper').value);
+  document.getElementById('e15-lx-val').textContent=lx.toFixed(1);
+  document.getElementById('e15-ly-val').textContent=ly.toFixed(1);
+  var Dx=c*2*lx, Dy=c*2*ly;
+  var d0=Math.PI*Dx*Dy;
+  document.getElementById('e15-dx').textContent=Dx.toFixed(2)+(Math.abs(lx-ly)<0.001?'':' / D_y='+Dy.toFixed(2));
+  document.getElementById('e15-d0').textContent=d0.toFixed(1)+' ('+(10*Math.log10(d0)).toFixed(1)+' dBi)';
+  // rough hpbw from measured-D0 formula inverted, assuming equal beamwidths
+  var hpbw2 = 38571/d0;
+  var hpbw = Math.sqrt(hpbw2);
+  document.getElementById('e15-hpbw').textContent = hpbw.toFixed(2)+'°';
+  drawEx15(lx,ly);
+}
+['e15-lx','e15-ly','e15-taper'].forEach(function(id){document.getElementById(id).addEventListener('input',ex15Update);});
+ex15Update();
+</script>
+</body>
+</html>

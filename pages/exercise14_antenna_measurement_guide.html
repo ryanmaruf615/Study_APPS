@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Exercise 14 — Antenna Measurement</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Syne:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a0c10;--bg2:#111318;--bg3:#181c24;--bg4:#1e2330;
+--border:rgba(255,255,255,0.07);--border2:rgba(255,255,255,0.14);
+--text:#e8eaf0;--text2:#c2c6d6;--text3:#9096ac;--muted:#7a8099;--dim:#3d4460;
+--blue:#5b8df6;--blue2:#8fb2ff;--green:#3ecfaa;--teal2:#5fe3c0;--orange:#f0854a;
+--purple:#c97cf4;--yellow:#f5c842;--red:#f0554a;--amber:#f0a83a;
+--acc:#f5c842;--acc2:#f0a83a;
+--mono:'JetBrains Mono',monospace;--sans:'Syne',sans-serif;}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);font-size:14px;line-height:1.65}
+.container{max-width:1100px;margin:0 auto;padding:0 24px}
+.nav{background:rgba(10,12,16,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--border2);position:sticky;top:0;z-index:300}
+.nav-inner{max-width:1100px;margin:0 auto;padding:0 24px;display:flex;align-items:center;gap:4px;height:52px;overflow-x:auto;scrollbar-width:none}
+.nav-inner::-webkit-scrollbar{display:none}
+.nav-brand{font-family:var(--mono);font-weight:700;font-size:12px;color:var(--acc);letter-spacing:.04em;padding-right:16px;border-right:1px solid var(--border2);margin-right:8px;flex-shrink:0}
+.nav a{color:var(--muted);text-decoration:none;font-size:11.5px;font-weight:500;padding:6px 10px;border-radius:6px;white-space:nowrap;font-family:var(--mono);transition:all .15s;flex-shrink:0}
+.nav a:hover{color:var(--text);background:var(--bg3)}
+.hero{padding:52px 0 36px;border-bottom:1px solid var(--border)}
+.tag{display:inline-block;font-family:var(--mono);font-size:11px;color:var(--acc);background:rgba(91,141,246,.1);border:1px solid rgba(91,141,246,.3);padding:4px 12px;border-radius:20px;margin-bottom:18px}
+h1{font-size:2.1rem;font-weight:800;letter-spacing:-.02em;margin-bottom:12px}
+.hero p{color:var(--text3);font-size:14.5px;max-width:700px}
+section{padding:40px 0;border-bottom:1px solid var(--border)}
+.sec-head{display:flex;align-items:baseline;gap:12px;margin-bottom:20px;flex-wrap:wrap}
+.bar{width:4px;height:22px;background:linear-gradient(var(--acc),var(--acc2));border-radius:2px;display:inline-block}
+h2{font-size:1.4rem;font-weight:700;letter-spacing:-.01em}
+.sec-sub{color:var(--muted);font-size:12px;font-family:var(--mono)}
+.card{background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:18px 20px;margin-bottom:14px}
+.card .name{font-weight:700;font-size:14.5px;margin-bottom:8px;color:var(--text)}
+.formula{font-family:var(--mono);background:var(--bg4);border-radius:7px;padding:12px 14px;margin:10px 0;font-size:13.5px;color:var(--blue2);overflow-x:auto}
+.desc{color:var(--text3);font-size:13px;line-height:1.6}
+.note{color:var(--amber);font-size:12px;margin-top:8px;font-family:var(--mono)}
+.tip{color:var(--teal2);font-size:12.5px;margin-top:8px;font-family:var(--mono)}
+.step{display:flex;gap:14px;margin-bottom:18px}
+.step-num{flex-shrink:0;width:30px;height:30px;border-radius:8px;background:var(--bg4);border:1px solid var(--border2);display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-weight:700;color:var(--acc);font-size:13px}
+.step-content{flex:1}
+.step-content .stitle{font-weight:700;margin-bottom:4px;font-size:13.5px}
+.result-box{background:rgba(62,207,170,.08);border:1px solid rgba(62,207,170,.3);border-radius:10px;padding:14px 18px;margin-top:10px}
+.result-box .rlabel{font-family:var(--mono);font-size:10.5px;color:var(--teal2);text-transform:uppercase;letter-spacing:.05em;margin-bottom:4px}
+.result-box .rval{font-family:var(--mono);font-size:15px;color:var(--text);font-weight:700}
+canvas{width:100%;background:var(--bg2);border:1px solid var(--border2);border-radius:12px;display:block}
+.calc-panel{background:var(--bg2);border:1px solid var(--border2);border-radius:14px;padding:22px;margin-top:16px}
+.calc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+.calc-row{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.calc-row label{font-size:11.5px;color:var(--text3);width:120px;flex-shrink:0;font-family:var(--mono)}
+.calc-row input,.calc-row select{flex:1;background:var(--bg4);border:1px solid var(--border2);border-radius:6px;padding:7px 10px;color:var(--text);font-family:var(--mono);font-size:12.5px}
+.calc-out-row{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--border);font-family:var(--mono);font-size:12.5px}
+.calc-out-row span:first-child{color:var(--muted)}
+.calc-out-row span:last-child{color:var(--teal2);font-weight:700;text-align:right}
+.twist-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.twist-card{background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:16px;cursor:pointer;transition:border .15s}
+.twist-card:hover{border-color:var(--acc)}
+.twist-card .tcat{font-family:var(--mono);font-size:10px;color:var(--acc);text-transform:uppercase;margin-bottom:6px}
+.twist-card .tq{font-size:13px;font-weight:600;margin-bottom:8px}
+.twist-card .tans{font-size:12px;color:var(--text3);max-height:0;overflow:hidden;transition:max-height .3s}
+.twist-card.open .tans{max-height:600px;margin-top:8px}
+.twist-card .thint{font-family:var(--mono);font-size:10.5px;color:var(--dim)}
+.tbl-wrap{background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:6px 12px;overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+th{text-align:left;color:var(--muted);font-family:var(--mono);font-weight:500;font-size:11px;text-transform:uppercase;padding:8px 12px;border-bottom:1px solid var(--border2)}
+td{padding:9px 12px;border-bottom:1px solid var(--border);color:var(--text2)}
+td.mono{font-family:var(--mono)}
+.controls-row{display:flex;gap:16px;flex-wrap:wrap;margin-top:14px;align-items:center}
+.controls-row label{font-family:var(--mono);font-size:11.5px;color:var(--text3);display:flex;align-items:center;gap:6px}
+.controls-row input[type=range]{width:130px}
+.catcount{display:inline-block;background:var(--bg4);color:var(--acc);font-family:var(--mono);font-size:11px;padding:3px 10px;border-radius:12px;margin-left:8px}
+ul.tips{padding-left:20px;color:var(--text2);font-size:13px;line-height:2}
+footer{padding:30px 0;text-align:center;color:var(--dim);font-family:var(--mono);font-size:11px}
+</style></head><body>
+<!-- SLIDE-CHECK:BEGIN -->
+<details open id="slide-check" style="max-width:1100px;margin:14px auto 6px;padding:12px 16px;border:1px solid #2f5f56;border-left:4px solid #5fd0bd;border-radius:12px;background:#0f1f1d;color:#d8efe9;font:14px/1.55 Inter,Segoe UI,system-ui,sans-serif;position:relative;z-index:2"><summary style="cursor:pointer;font-weight:700;color:#5fd0bd">✓ Slide check — the solution on this page uses only the professor’s slides</summary><ul style="margin:8px 0 0;padding-left:20px"><li style="margin:3px 0"><a href="/page/lecture-6#s6-24" target="_top" style="color:#7fd9c8">6.24</a> far field, <a href="/page/lecture-7#s7-41" target="_top" style="color:#7fd9c8">7.41</a> Friis, <a href="/page/lecture-7#s7-42" target="_top" style="color:#7fd9c8">7.42</a> free-space loss, <a href="/page/lecture-7#s7-40" target="_top" style="color:#7fd9c8">7.40</a> effective aperture</li><li style="margin:3px 0"><a href="/page/lecture-8#s8-31" target="_top" style="color:#7fd9c8">8.31</a> D₀ ≈ 38571/(HPBW<sub>x</sub>·HPBW<sub>y</sub>) from measured beamwidths</li></ul><div style="margin-top:10px;padding:8px 12px;border-radius:9px;background:#2a1d0c;border:1px solid #5a4318;color:#f3dcae"><b>Not on the slides — background only, do not use as the exam method:</b><ul style="margin:6px 0 0;padding-left:20px"><li style="margin:3px 0">Phase-error criterion λ/16 — not on the slides.</li></ul></div></details>
+<!-- SLIDE-CHECK:END -->
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<nav class="nav"><div class="nav-inner">
+<span class="nav-brand">EXERCISE 14</span>
+<a href="#problem">Problem</a><a href="#theory">Theory</a><a href="#chamber">Chamber Setup</a>
+<a href="#solution">Solution</a><a href="#viz">Range Check</a><a href="#methods">Gain Methods</a>
+<a href="#tips">Tips</a><a href="#calc">Calculator</a><a href="#twists">Twists</a>
+</div></nav>
+
+<div class="hero"><div class="container">
+<div class="tag">Field Theory &middot; Exercise 14 &middot; Antenna Measurement</div>
+<h1>Exercise 14 &mdash; Antenna Measurement in an Anechoic Chamber</h1>
+<p>Measuring gain, pattern and effective aperture on a real antenna range. The physics is Friis run backwards: you know the transmit side and the geometry, you measure the received power, and you solve for the antenna's properties. The traps are all in range validity.</p>
+</div></div>
+
+<section id="problem"><div class="container">
+<div class="sec-head"><span class="bar"></span><h2>The Problem</h2></div>
+<div class="card">
+<div class="name">Typical setup</div>
+<div class="desc">An antenna under test (AUT) is measured in an anechoic chamber. A reference/transmit antenna of known gain is placed at distance R. The transmit power and received power are recorded, and the pattern is scanned by rotating the AUT.</div>
+<div class="formula">f = 5.8 GHz &nbsp;|&nbsp; R = 6 m &nbsp;|&nbsp; P_t = 0 dBm &nbsp;|&nbsp; G_t = 10 dBi &nbsp;|&nbsp; P_r = &minus;53 dBm &nbsp;|&nbsp; AUT size D = 0.3 m</div>
+<div class="name" style="margin-top:14px">Find</div>
+<div class="desc">
+(a) Verify the chamber satisfies the far-field condition &nbsp;&middot;&nbsp;
+(b) Determine the AUT's gain G_r from the measurement &nbsp;&middot;&nbsp;
+(c) Compute its effective aperture a_e &nbsp;&middot;&nbsp;
+(d) Read HPBW and SLL from the measured pattern
+</div>
+</div>
+</div></section>
+
+<section id="theory"><div class="container">
+<div class="sec-head"><span class="bar"></span><h2>Theory &mdash; Measurement Is Friis Inverted</h2></div>
+<div class="card">
+<div class="name">The measurement equation</div>
+<div class="formula">P_r(dBm) = P_t + G_t + G_r &minus; L_fs &nbsp;&rArr;&nbsp; <b>G_r = P_r &minus; P_t &minus; G_t + L_fs</b></div>
+<div class="desc">Exactly the Exercise 12 link budget, rearranged to solve for the unknown antenna gain instead of the unknown received power. Everything else in the chain is known and controlled by the range operator.</div>
+</div>
+<div class="card">
+<div class="name">Effective aperture &mdash; the other face of gain</div>
+<div class="formula">a_e = &lambda;&sup2;&middot;G / 4&pi;</div>
+<div class="desc">The equivalent physical "capture area" of a receiving antenna. It is not the same as the antenna's physical area &mdash; the ratio between them is the aperture efficiency: &eta;_ap = a_e / A_physical, typically 50&ndash;70% for real reflectors and horns.</div>
+</div>
+<div class="card">
+<div class="name">The far-field condition &mdash; the validity gate</div>
+<div class="formula">R &gt; 2D&sup2;/&lambda; &nbsp;&nbsp;(D = largest dimension of the LARGER antenna)</div>
+<div class="desc">If the chamber is shorter than this, the wavefront reaching the AUT is still curved. The measured pattern will show a filled-in null structure, a broadened main lobe, and an under-reported gain. Checking this is always step one of any measurement problem.</div>
+<div class="note">A useful secondary criterion sometimes quoted: the phase error across the aperture at r=2D&sup2;/&lambda; is exactly &pi;/8 (22.5&deg;), which is the accepted tolerance for pattern measurement.</div>
+</div>
+</div></section>
+
+<section id="chamber"><div class="container">
+<div class="sec-head"><span class="bar"></span><h2>Why an Anechoic Chamber?</h2></div>
+<div class="card">
+<div class="desc">The chamber's absorbing pyramids suppress reflections from walls, floor and ceiling so that only the direct path contributes. Without them, a reflected ray arrives with a different phase and interferes with the direct ray, creating ripples in the measured pattern that have nothing to do with the antenna.</div>
+<div class="tbl-wrap"><table>
+<tr><th>Error source</th><th>Effect on measurement</th><th>Mitigation</th></tr>
+<tr><td>Wall/floor reflections</td><td>Ripple in the pattern, wrong SLL</td><td>Absorber, ground-bounce range design</td></tr>
+<tr><td>Range too short (near field)</td><td>Filled nulls, broadened beam, low gain</td><td>Longer range or compact/CATR range</td></tr>
+<tr><td>Polarization mismatch</td><td>Systematically low gain reading</td><td>Align polarizations, or measure both</td></tr>
+<tr><td>Impedance mismatch</td><td>Measures realized gain, not gain</td><td>Correct for &Gamma;, or state which is reported</td></tr>
+<tr><td>Cable loss not calibrated out</td><td>Under-reported gain</td><td>Calibrate the full path first</td></tr>
+</table></div>
+</div>
+</div></section>
+
+<section id="solution"><div class="container">
+<div class="sec-head"><span class="bar"></span><h2>Complete Solution</h2></div>
+<div class="step"><div class="step-num">1</div><div class="step-content">
+<div class="stitle">Part (a) &mdash; far-field check FIRST</div>
+<div class="formula">&lambda; = c/f = 3&times;10&#8312;/5.8&times;10&#8313; = 0.05172 m</div>
+<div class="formula">r_min = 2D&sup2;/&lambda; = 2(0.3)&sup2;/0.05172 = 0.18/0.05172 = 3.48 m</div>
+<div class="desc">The chamber gives R = 6 m &gt; 3.48 m, so the measurement is validly in the far field. &check;</div>
+</div></div>
+<div class="step"><div class="step-num">2</div><div class="step-content">
+<div class="stitle">Part (b) &mdash; path loss, then gain</div>
+<div class="formula">L_fs = 20log&#8321;&#8320;(4&pi;R/&lambda;) = 20log&#8321;&#8320;(4&pi;&times;6/0.05172) = 20log&#8321;&#8320;(1457.7) = 63.27 dB</div>
+<div class="formula">G_r = P_r &minus; P_t &minus; G_t + L_fs = &minus;53 &minus; 0 &minus; 10 + 63.27 = 0.27 dBi</div>
+<div class="desc">So the AUT has a gain of about 0.3 dBi &mdash; roughly isotropic, consistent with a small or lossy element.</div>
+</div></div>
+<div class="step"><div class="step-num">3</div><div class="step-content">
+<div class="stitle">Part (c) &mdash; effective aperture</div>
+<div class="formula">G_r(linear) = 10^(0.27/10) = 1.064</div>
+<div class="formula">a_e = &lambda;&sup2;G/4&pi; = (0.05172)&sup2;(1.064)/(4&pi;) = 0.002676&times;1.064/12.566 = 2.266&times;10&#8315;&#8308; m&sup2;</div>
+<div class="desc">About 2.27 cm&sup2; of effective capture area.</div>
+</div></div>
+<div class="step"><div class="step-num">4</div><div class="step-content">
+<div class="stitle">Part (d) &mdash; reading the measured pattern</div>
+<div class="desc">Rotate the AUT and record P_r versus angle. Then:</div>
+<div class="formula">HPBW: find the peak, drop 3 dB, read the angular width between the two crossings</div>
+<div class="formula">SLL = (side lobe peak level) &minus; (main lobe peak level), always &le; 0 dB</div>
+<div class="desc">Both are read directly off the plot regardless of the absolute dBm scale &mdash; only differences matter.</div>
+</div></div>
+<div class="result-box"><div class="rlabel">Results</div><div class="rval">Far field &check; (6 m &gt; 3.48 m) &nbsp;|&nbsp; L_fs = 63.3 dB &nbsp;|&nbsp; G_r &asymp; 0.27 dBi &nbsp;|&nbsp; a_e &asymp; 2.27 cm&sup2;</div></div>
+</div></section>
+
+<section id="viz"><div class="container">
+<div class="sec-head"><span class="bar"></span><h2>Range Validity Checker</h2><span class="sec-sub">Is your chamber long enough?</span></div>
+<canvas id="rangeCanvas" width="900" height="360"></canvas>
+<div class="controls-row">
+<label>AUT size D (m) <input type="range" id="v-d" min="0.05" max="2" step="0.05" value="0.3"><span id="v-d-val">0.30</span></label>
+<label>f (GHz) <input type="range" id="v-f" min="1" max="30" step="0.5" value="5.8"><span id="v-f-val">5.8</span></label>
+<label>chamber R (m) <input type="range" id="v-r" min="1" max="40" step="0.5" value="6"><span id="v-r-val">6</span></label>
+</div>
+<div class="result-box"><div class="rlabel">Live</div><div class="rval" id="viz-out">&mdash;</div></div>
+</div></section>
+
+<section id="methods"><div class="container">
+<div class="sec-head"><span class="bar"></span><h2>Gain Measurement Methods</h2></div>
+<div class="card">
+<div class="name">1. Gain-transfer (comparison) method &mdash; most common</div>
+<div class="desc">Measure P_r with a <b>known standard-gain antenna</b>, then swap in the AUT without changing anything else. The unknown gain follows from the difference in received power alone &mdash; L_fs, P_t and cabling all cancel out.</div>
+<div class="formula">G_AUT(dBi) = G_std(dBi) + [P_r,AUT(dBm) &minus; P_r,std(dBm)]</div>
+<div class="tip">Because everything else cancels, this method is far more accurate than absolute measurement &mdash; you never need to know R or L_fs precisely.</div>
+</div>
+<div class="card">
+<div class="name">2. Absolute (two-antenna) method</div>
+<div class="desc">Use two identical antennas, one transmitting and one receiving. Since G_t = G_r = G:</div>
+<div class="formula">2G(dBi) = P_r &minus; P_t + L_fs &nbsp;&rArr;&nbsp; G = (P_r &minus; P_t + L_fs)/2</div>
+</div>
+<div class="card">
+<div class="name">3. Three-antenna method</div>
+<div class="desc">When no two antennas are identical and none has known gain, measure all three pairs (A-B, A-C, B-C). Three equations, three unknowns &mdash; solve for all three gains simultaneously with no prior calibration standard required.</div>
+</div>
+</div></section>
+
+<section id="tips"><div class="container">
+<div class="sec-head"><span class="bar"></span><h2>Tips &amp; Tricks</h2></div>
+<div class="card"><ul class="tips">
+<li><b>Always check the far-field condition first.</b> If the question gives you an antenna size and a chamber length, it is almost certainly testing whether you check r&gt;2D&sup2;/&lambda; before doing anything else.</li>
+<li><b>D in 2D&sup2;/&lambda; is the LARGER of the two antennas</b>, and it's a physical dimension in metres &mdash; not directivity, not the AUT by default.</li>
+<li><b>Measurement = Friis rearranged.</b> Don't learn a separate formula; just isolate whichever term is unknown.</li>
+<li><b>Gain-transfer cancels the hard parts.</b> If a question mentions a "standard gain antenna," use the difference method &mdash; R and L_fs drop out entirely.</li>
+<li><b>a_e = &lambda;&sup2;G/4&pi; connects gain to area.</b> Remember G here is LINEAR, not dBi. Converting first is essential.</li>
+<li><b>Aperture efficiency &eta;_ap = a_e/A_physical</b> is always less than 1. If you compute more than 1, you've likely used dBi instead of linear gain.</li>
+<li><b>HPBW and SLL are differences</b> read off the plot &mdash; the absolute dBm calibration doesn't matter for them at all.</li>
+<li><b>Chamber too short?</b> The classic symptoms to state: broadened main lobe, filled-in nulls, under-measured gain, and unreliable SLL.</li>
+<li><b>Realized gain vs. gain:</b> if mismatch loss (1&minus;|&Gamma;|&sup2;) is mentioned, the measured quantity is realized gain; divide it out to recover gain.</li>
+</ul></div>
+</div></section>
+
+<section id="calc"><div class="container">
+<div class="sec-head"><span class="bar"></span><h2>Live Calculator</h2></div>
+<div class="calc-panel"><div class="calc-grid">
+<div>
+<div class="calc-row"><label>f (GHz)</label><input type="number" id="c-f" value="5.8" step="0.1"></div>
+<div class="calc-row"><label>chamber R (m)</label><input type="number" id="c-r" value="6" step="0.1"></div>
+<div class="calc-row"><label>P_t (dBm)</label><input type="number" id="c-pt" value="0"></div>
+<div class="calc-row"><label>G_t (dBi)</label><input type="number" id="c-gt" value="10"></div>
+<div class="calc-row"><label>P_r meas (dBm)</label><input type="number" id="c-pr" value="-53"></div>
+<div class="calc-row"><label>AUT size D (m)</label><input type="number" id="c-d" value="0.3" step="0.01"></div>
+<div class="calc-row"><label>physical area (m&sup2;)</label><input type="number" id="c-area" value="0.0707" step="0.001"></div>
+</div>
+<div>
+<div class="calc-out-row"><span>&lambda;</span><span id="o-lam">0.05172 m</span></div>
+<div class="calc-out-row"><span>r_min = 2D&sup2;/&lambda;</span><span id="o-rmin">3.48 m</span></div>
+<div class="calc-out-row"><span>Far-field valid?</span><span id="o-ff">YES</span></div>
+<div class="calc-out-row"><span>L_fs</span><span id="o-lfs">63.27 dB</span></div>
+<div class="calc-out-row"><span>G_r (measured)</span><span id="o-gr">0.27 dBi</span></div>
+<div class="calc-out-row"><span>G_r (linear)</span><span id="o-grlin">1.064</span></div>
+<div class="calc-out-row"><span>a_e</span><span id="o-ae">2.266e-4 m&sup2;</span></div>
+<div class="calc-out-row"><span>aperture efficiency</span><span id="o-eta">0.3%</span></div>
+</div>
+</div></div>
+</div></section>
+
+<section id="twists"><div class="container">
+<div class="sec-head"><span class="bar"></span><h2>Exam Twist Variants<span class="catcount" id="twistcount"></span></h2><span class="sec-sub">Click any card to reveal</span></div>
+<div class="twist-grid">
+
+<div class="twist-card"><div class="tcat">A &middot; Far-field check</div><div class="tq">"A 1 m dish is measured at 10 GHz in a 50 m chamber. Is this valid?"</div>
+<div class="tans">&lambda;=0.03 m. r_min=2(1)&sup2;/0.03=66.7 m. The chamber is only 50 m &mdash; NOT far field. The measurement is invalid; expect a broadened beam, filled nulls and under-reported gain. Options: a longer range, a compact antenna test range (CATR), or near-field scanning with transformation.</div>
+<div class="thint">Compute r_min and compare. Stating the consequences earns the remaining marks.</div></div>
+
+<div class="twist-card"><div class="tcat">A &middot; Far-field check</div><div class="tq">"What is the maximum antenna size measurable in a 10 m chamber at 3 GHz?"</div>
+<div class="tans">&lambda;=0.1 m. Require 2D&sup2;/&lambda; &le; 10 &rArr; D&sup2; &le; 10(0.1)/2 = 0.5 &rArr; D &le; 0.707 m.</div>
+<div class="thint">Invert the far-field condition for D instead of r.</div></div>
+
+<div class="twist-card"><div class="tcat">A &middot; Far-field check</div><div class="tq">"The same 0.3 m antenna is now measured at 24 GHz in the same 6 m chamber. Still valid?"</div>
+<div class="tans">&lambda;=0.0125 m. r_min=2(0.09)/0.0125=14.4 m &gt; 6 m. No longer far field &mdash; raising the frequency made the same chamber inadequate, because r_min scales as 1/&lambda;.</div>
+<div class="thint">Higher frequency always makes the far-field requirement harder for a fixed antenna size.</div></div>
+
+<div class="twist-card"><div class="tcat">B &middot; Gain extraction</div><div class="tq">"P_t=10 dBm, G_t=15 dBi, R=10 m, f=2.4 GHz, P_r=&minus;30 dBm. Find G_r."</div>
+<div class="tans">&lambda;=0.125 m. L_fs=20log(4&pi;&times;10/0.125)=20log(1005.3)=60.05 dB. G_r=P_r&minus;P_t&minus;G_t+L_fs=&minus;30&minus;10&minus;15+60.05=5.05 dBi.</div>
+<div class="thint">Rearranged Friis. Keep the signs straight: gains you know get subtracted, path loss gets added.</div></div>
+
+<div class="twist-card"><div class="tcat">B &middot; Gain-transfer</div><div class="tq">"A standard 12 dBi antenna reads &minus;40 dBm. The AUT reads &minus;36 dBm under identical conditions. Find G_AUT."</div>
+<div class="tans">G_AUT = G_std + (P_r,AUT &minus; P_r,std) = 12 + (&minus;36 &minus; (&minus;40)) = 12 + 4 = 16 dBi. No need for R, &lambda;, or L_fs &mdash; they all cancel.</div>
+<div class="thint">The gain-transfer method's whole advantage: unknown range parameters cancel exactly.</div></div>
+
+<div class="twist-card"><div class="tcat">B &middot; Two-antenna</div><div class="tq">"Two identical antennas, P_t=0 dBm, P_r=&minus;45 dBm, R=5 m, f=6 GHz. Find each antenna's gain."</div>
+<div class="tans">&lambda;=0.05 m. L_fs=20log(4&pi;&times;5/0.05)=20log(1256.6)=61.98 dB. 2G=P_r&minus;P_t+L_fs=&minus;45&minus;0+61.98=16.98 &rArr; G=8.49 dBi each.</div>
+<div class="thint">Identical antennas &rArr; divide the total by two. Don't forget the division.</div></div>
+
+<div class="twist-card"><div class="tcat">C &middot; Effective aperture</div><div class="tq">"An antenna has G=20 dBi at 12 GHz. Find its effective aperture."</div>
+<div class="tans">G=10^2=100. &lambda;=0.025 m. a_e=&lambda;&sup2;G/4&pi;=(6.25&times;10&#8315;&#8308;)(100)/12.566=4.97&times;10&#8315;&sup3; m&sup2; = 49.7 cm&sup2;.</div>
+<div class="thint">Convert dBi to linear FIRST. Using 20 instead of 100 gives a 5&times; error.</div></div>
+
+<div class="twist-card"><div class="tcat">C &middot; Aperture efficiency</div><div class="tq">"A 0.5 m diameter dish measures G=28 dBi at 10 GHz. Find its aperture efficiency."</div>
+<div class="tans">G=10^2.8=631. &lambda;=0.03 m. a_e=(9&times;10&#8315;&#8308;)(631)/12.566=0.0452 m&sup2;. Physical area=&pi;(0.25)&sup2;=0.1963 m&sup2;. &eta;_ap=0.0452/0.1963=23%. That's low for a dish &mdash; suggesting poor illumination, blockage, or surface errors.</div>
+<div class="thint">&eta;_ap = a_e/A_phys. Typical good dishes are 50&ndash;70%; a low value invites comment.</div></div>
+
+<div class="twist-card"><div class="tcat">C &middot; Reversed</div><div class="tq">"What gain would a 1 m&sup2; aperture have at 3 GHz with 60% aperture efficiency?"</div>
+<div class="tans">a_e=0.6(1)=0.6 m&sup2;. &lambda;=0.1 m. G=4&pi;a_e/&lambda;&sup2;=12.566(0.6)/0.01=754 = 28.8 dBi.</div>
+<div class="thint">Invert a_e=&lambda;&sup2;G/4&pi; to get G=4&pi;a_e/&lambda;&sup2;.</div></div>
+
+<div class="twist-card"><div class="tcat">D &middot; Pattern reading</div><div class="tq">"The measured pattern peaks at &minus;22 dBm; the &minus;3 dB points are at &plusmn;9&deg;. Find HPBW."</div>
+<div class="tans">The &minus;3 dB level is &minus;25 dBm, and the crossings are at &plusmn;9&deg; from boresight. HPBW is the FULL width: 18&deg;.</div>
+<div class="thint">"±9° from boresight" means 18° total. Halving/doubling errors are the classic trap.</div></div>
+
+<div class="twist-card"><div class="tcat">D &middot; Pattern reading</div><div class="tq">"Peak is &minus;22 dBm and the first side lobe is &minus;39 dBm. Find SLL."</div>
+<div class="tans">SLL = &minus;39 &minus; (&minus;22) = &minus;17 dB.</div>
+<div class="thint">Always side lobe minus main lobe. Result is negative.</div></div>
+
+<div class="twist-card"><div class="tcat">D &middot; Pattern + directivity</div><div class="tq">"Measured HPBW is 18&deg; in both planes. Estimate the directivity two different ways."</div>
+<div class="tans">(1) Empirical 2-D formula: D&#8320;&asymp;38571/(18&times;18)=38571/324=119 (20.8 dBi). (2) Cone approximation with &theta;&#8320;=9&deg;: D&#8320;=2/(1&minus;cos9&deg;)=2/0.01231=162.4 (22.1 dBi). They differ by ~1.3 dB because they idealize the beam differently.</div>
+<div class="thint">Knowing both methods AND why they disagree is often the actual point of the question.</div></div>
+
+<div class="twist-card"><div class="tcat">E &middot; Error sources</div><div class="tq">"The measured pattern shows unexpected ripples of about &plusmn;1 dB. What's the likely cause?"</div>
+<div class="tans">Reflections from chamber surfaces (walls, floor, ceiling, or the positioner) interfering with the direct path. The reflected ray alternately adds and cancels as the AUT rotates, producing periodic ripple. Fixes: more/better absorber, reposition the AUT, use time-gating, or use a ground-bounce range design.</div>
+<div class="thint">Ripple = multipath. Broadening/filled nulls = near field. Different symptoms, different causes.</div></div>
+
+<div class="twist-card"><div class="tcat">E &middot; Error sources</div><div class="tq">"The AUT has |&Gamma;|=0.45. How much does mismatch reduce the measured gain?"</div>
+<div class="tans">Mismatch loss factor = 1&minus;|&Gamma;|&sup2; = 1&minus;0.2025 = 0.7975, i.e. 10log(0.7975) = &minus;0.98 dB. The measurement returns realized gain, about 1 dB below the true gain. Add 0.98 dB back to recover G.</div>
+<div class="thint">Realized gain = gain &times; (1&minus;|&Gamma;|&sup2;). Mentioned mismatch &rArr; this correction is wanted.</div></div>
+
+<div class="twist-card"><div class="tcat">E &middot; Error sources</div><div class="tq">"Cable loss of 2.5 dB was not calibrated out. How does the reported gain change?"</div>
+<div class="tans">The uncalibrated cable loss makes P_r read 2.5 dB lower than it should, so G_r is under-reported by exactly 2.5 dB. Add 2.5 dB to correct.</div>
+<div class="thint">Any uncalibrated loss transfers one-for-one into a gain error, in the same direction.</div></div>
+
+<div class="twist-card"><div class="tcat">F &middot; Mixed with Ex.8/10</div><div class="tq">"A measured HPBW of 10&deg; is used to predict gain via the cone approximation, and &epsilon;_rad=70%. Compare with a direct gain measurement of 24 dBi."</div>
+<div class="tans">Cone: &theta;&#8320;=5&deg;, D&#8320;=525.6 (27.21 dBi). G_pred=27.21+10log(0.7)=27.21&minus;1.55=25.66 dBi. Measured is 24 dBi &mdash; 1.7 dB lower, plausibly from mismatch, cable loss, or the cone approximation over-idealizing the beam.</div>
+<div class="thint">Comparing predicted with measured, and explaining the gap, is a very likely exam framing.</div></div>
+
+<div class="twist-card"><div class="tcat">F &middot; Mixed with Ex.15</div><div class="tq">"A 4&lambda;&times;4&lambda; uniform aperture is measured. What gain should you expect, and what a_e?"</div>
+<div class="tans">D&#8339;=D&#8342;=8, D&#8320;&asymp;&pi;(8)(8)=201 (23.03 dBi). If lossless, G=201. Physical area=(4&lambda;)&sup2;=16&lambda;&sup2;. a_e=&lambda;&sup2;(201)/4&pi;=16.0&lambda;&sup2;. So &eta;_ap=16/16=100% &mdash; the theoretical maximum for uniform illumination, exactly as expected.</div>
+<div class="thint">Uniform illumination gives &eta;_ap=100% in theory; any taper reduces it. Nice self-consistency check.</div></div>
+
+<div class="twist-card"><div class="tcat">F &middot; Mixed with Ex.12</div><div class="tq">"The AUT measured at 16 dBi is deployed in a 15 km link at 2.4 GHz with P_t=33 dBm and G_t=18 dBi. Find P_r."</div>
+<div class="tans">&lambda;=0.125 m. L_fs=20log(4&pi;&times;15000/0.125)=20log(1.508e6)=123.6 dB. P_r=33+18+16&minus;123.6=&minus;56.6 dBm.</div>
+<div class="thint">Measured gain feeds straight into a deployment link budget &mdash; the natural Ex.14&rarr;Ex.12 bridge.</div></div>
+
+<div class="twist-card"><div class="tcat">G &middot; Range design</div><div class="tq">"Design a chamber for measuring antennas up to 0.6 m across at frequencies up to 18 GHz. What length is required?"</div>
+<div class="tans">Worst case is the highest frequency: &lambda;=0.01667 m. r_min=2(0.36)/0.01667=43.2 m. So the chamber must exceed ~43 m &mdash; expensive, which is precisely why compact ranges (CATR) and near-field scanning exist.</div>
+<div class="thint">Always design for the worst case: largest antenna at the highest frequency.</div></div>
+
+<div class="twist-card"><div class="tcat">G &middot; Range design</div><div class="tq">"Why might a near-field scanner be preferred over a long far-field chamber?"</div>
+<div class="tans">Near-field scanning measures amplitude and phase on a surface close to the antenna, then mathematically transforms to the far field. Advantages: dramatically smaller facility, full 3-D pattern from one scan, better isolation from environment. Costs: requires accurate phase measurement, precise positioning, and significant computation.</div>
+<div class="thint">A discussion-style question &mdash; give the trade-off in both directions.</div></div>
+
+<div class="twist-card"><div class="tcat">H &middot; Conceptual</div><div class="tq">"Why is the gain-transfer method more accurate than absolute measurement?"</div>
+<div class="tans">Because it takes a difference under identical conditions. Range length, path loss, cable losses, transmit power and amplifier drift are common to both measurements and cancel exactly in the subtraction. Only the accuracy of the standard antenna's known gain limits the result.</div>
+<div class="thint">"Common-mode errors cancel in a difference measurement" is the key phrase.</div></div>
+
+<div class="twist-card"><div class="tcat">H &middot; Conceptual</div><div class="tq">"Does the far-field distance depend on the AUT or the transmit antenna?"</div>
+<div class="tans">On the LARGER of the two &mdash; the criterion is about the phase curvature across the receiving aperture, so whichever antenna has the bigger dimension D sets the requirement. In practice the AUT is usually larger, but a large source antenna can be the binding constraint on a compact range.</div>
+<div class="thint">A subtle point that's easy to test with a question where the source is the bigger antenna.</div></div>
+
+</div></div></section>
+
+<footer>Field Theory &middot; Exercise 14 &middot; Antenna Measurement &middot; all formulas from Part 6/8 slides and the exam equation sheet</footer>
+
+<script>
+var tc=document.getElementById('twistcount');
+if(tc) tc.textContent = document.querySelectorAll('.twist-card').length + ' variants';
+document.querySelectorAll('.twist-card').forEach(function(c){
+  c.addEventListener('click',function(){c.classList.toggle('open');});
+});
+
+var cv=document.getElementById('rangeCanvas'), c=cv.getContext('2d');
+function drawRange(D,fG,R){
+  var W=cv.width,H=cv.height;c.clearRect(0,0,W,H);
+  var lam=0.3/fG, rmin=2*D*D/lam;
+  var maxR=Math.max(R,rmin)*1.25;
+  var pL=60,pR=40,y=H*0.42;
+  var pw=W-pL-pR;
+  function X(m){return pL+(m/maxR)*pw;}
+  // baseline
+  c.strokeStyle='rgba(255,255,255,0.18)';c.lineWidth=1;
+  c.beginPath();c.moveTo(pL,y);c.lineTo(W-pR,y);c.stroke();
+  c.fillStyle='#7a8099';c.font='10.5px JetBrains Mono, monospace';
+  for(var m=0;m<=maxR;m+=Math.max(1,Math.round(maxR/8))){
+    var x=X(m);
+    c.beginPath();c.moveTo(x,y-4);c.lineTo(x,y+4);c.stroke();
+    c.fillText(m.toFixed(0)+'m',x-10,y+20);
+  }
+  // near-field zone shading
+  c.fillStyle='rgba(240,85,74,0.15)';
+  c.fillRect(pL,y-90,X(rmin)-pL,80);
+  c.fillStyle='rgba(62,207,170,0.12)';
+  c.fillRect(X(rmin),y-90,(W-pR)-X(rmin),80);
+  c.fillStyle='#f0554a';c.font='11px JetBrains Mono, monospace';
+  c.fillText('NEAR FIELD (invalid)',pL+8,y-70);
+  c.fillStyle='#3ecfaa';
+  c.fillText('FAR FIELD (valid)',X(rmin)+8,y-70);
+  // rmin marker
+  c.strokeStyle='#f0a83a';c.lineWidth=2;c.setLineDash([5,4]);
+  c.beginPath();c.moveTo(X(rmin),y-95);c.lineTo(X(rmin),y+34);c.stroke();c.setLineDash([]);
+  c.fillStyle='#f0a83a';
+  c.fillText('r_min='+rmin.toFixed(2)+'m',X(rmin)-30,y+48);
+  // antennas
+  c.fillStyle='#5b8df6';
+  c.fillRect(pL-6,y-16,7,32);
+  c.fillStyle='#7a8099';c.fillText('Tx',pL-14,y-24);
+  var ok=R>rmin;
+  c.fillStyle= ok ? '#3ecfaa' : '#f0554a';
+  var autH=Math.max(14,Math.min(46,D*40));
+  c.fillRect(X(R)-4,y-autH/2,8,autH);
+  c.fillStyle='#7a8099';c.fillText('AUT',X(R)-12,y-autH/2-8);
+  // wave arrows
+  c.strokeStyle='rgba(143,178,255,0.5)';c.lineWidth=1.2;
+  for(var i=1;i<=6;i++){
+    var xx=pL+(X(R)-pL)*i/7;
+    c.beginPath();c.arc(pL,y,xx-pL,-0.42,0.42);c.stroke();
+  }
+  c.fillStyle= ok ? '#3ecfaa':'#f0554a';
+  c.font='12px JetBrains Mono, monospace';
+  c.fillText(ok?'✓ VALID MEASUREMENT':'✗ TOO CLOSE — INVALID', W/2-80, H-18);
+}
+function vizUpdate(){
+  var D=+document.getElementById('v-d').value,f=+document.getElementById('v-f').value,R=+document.getElementById('v-r').value;
+  document.getElementById('v-d-val').textContent=D.toFixed(2);
+  document.getElementById('v-f-val').textContent=f;
+  document.getElementById('v-r-val').textContent=R;
+  drawRange(D,f,R);
+  var lam=0.3/f,rmin=2*D*D/lam;
+  var ok=R>rmin;
+  document.getElementById('viz-out').textContent='λ='+lam.toFixed(4)+'m | r_min='+rmin.toFixed(2)+'m | chamber R='+R+'m → '+(ok?'FAR FIELD ✓ ('+(R/rmin).toFixed(1)+'× margin)':'NEAR FIELD ✗ (need '+(rmin-R).toFixed(2)+'m more)');
+}
+['v-d','v-f','v-r'].forEach(function(id){document.getElementById(id).addEventListener('input',vizUpdate);});
+vizUpdate();
+
+function calcUpdate(){
+  var f=+document.getElementById('c-f').value,R=+document.getElementById('c-r').value,
+      pt=+document.getElementById('c-pt').value,gt=+document.getElementById('c-gt').value,
+      pr=+document.getElementById('c-pr').value,D=+document.getElementById('c-d').value,
+      area=+document.getElementById('c-area').value;
+  var lam=0.3/f;
+  var rmin=2*D*D/lam;
+  var lfs=20*Math.log10(4*Math.PI*R/lam);
+  var gr=pr-pt-gt+lfs;
+  var grl=Math.pow(10,gr/10);
+  var ae=lam*lam*grl/(4*Math.PI);
+  document.getElementById('o-lam').textContent=lam.toFixed(5)+' m';
+  document.getElementById('o-rmin').textContent=rmin.toFixed(2)+' m';
+  var ffEl=document.getElementById('o-ff');
+  ffEl.textContent = R>rmin ? 'YES ✓ ('+(R/rmin).toFixed(1)+'× margin)' : 'NO ✗ — near field!';
+  ffEl.style.color = R>rmin ? 'var(--teal2)' : 'var(--red)';
+  document.getElementById('o-lfs').textContent=lfs.toFixed(2)+' dB';
+  document.getElementById('o-gr').textContent=gr.toFixed(2)+' dBi';
+  document.getElementById('o-grlin').textContent=grl.toFixed(3);
+  document.getElementById('o-ae').textContent=ae.toExponential(3)+' m² ('+(ae*1e4).toFixed(2)+' cm²)';
+  var eta=area>0?(ae/area*100):0;
+  var etaEl=document.getElementById('o-eta');
+  etaEl.textContent=eta.toFixed(1)+'%';
+  etaEl.style.color = eta>100 ? 'var(--red)' : 'var(--teal2)';
+}
+document.querySelectorAll('.calc-panel input').forEach(function(e){e.addEventListener('input',calcUpdate);});
+calcUpdate();
+</script>
+
+
+
+
+
+
+
+
+
+
+
+<!-- TWIST-MODAL:BEGIN (generated by tools/inject_twists.py — edit tools/twist_solutions/*.js and re-run) -->
+<style>
+.twm-btn{display:inline-flex;align-items:center;gap:6px;margin-top:10px;padding:6px 12px;border-radius:999px;border:1px solid #2f6f66;
+  background:#0f2421;color:#7fe3d3;font:600 12.5px/1.2 system-ui,-apple-system,"Segoe UI",sans-serif;cursor:pointer;letter-spacing:.01em}
+.twm-btn:hover{background:#143430;border-color:#4fd1c5;color:#c9fff6}
+.twm-ov{position:fixed;inset:0;z-index:2147483000;background:rgba(4,7,11,.74);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);
+  display:none;align-items:center;justify-content:center;padding:2.5vh 2vw}
+.twm-ov.open{display:flex}
+.twm-box{width:min(1020px,96vw);max-height:95vh;display:flex;flex-direction:column;background:#11161e;color:#e3e9f1;border:1px solid #2c3644;
+  border-radius:16px;box-shadow:0 30px 80px rgba(0,0,0,.55);overflow:hidden;font:15px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+.twm-head{display:flex;align-items:flex-start;gap:12px;padding:16px 20px 14px;border-bottom:1px solid #2c3644;background:#141b25}
+.twm-head .twm-meta{flex:1;min-width:0}
+.twm-tag{font:600 11px/1.2 ui-monospace,"Cascadia Code",Consolas,monospace;letter-spacing:.1em;text-transform:uppercase;color:#ffb347}
+.twm-q{margin:6px 0 0;font-size:17px;font-weight:650;line-height:1.35;color:#f3f6fa}
+.twm-x{flex:none;width:36px;height:36px;border-radius:10px;border:1px solid #2c3644;background:#1a2230;color:#c3cdd9;font-size:20px;cursor:pointer;line-height:1}
+.twm-x:hover{background:#243042;color:#fff}
+.twm-body{padding:18px 22px 24px;overflow-y:auto;overscroll-behavior:contain}
+.twm-body h4{margin:18px 0 6px;font-size:14.5px;color:#ffcf8a;display:flex;gap:9px;align-items:baseline}
+.twm-body h4 .twm-n{flex:none;width:22px;height:22px;border-radius:50%;background:#ffb347;color:#11161e;font:700 12px/22px ui-monospace,monospace;text-align:center}
+.twm-body p{margin:6px 0;color:#d2dae4}
+.twm-given{background:#151d29;border:1px solid #2c3a4f;border-radius:10px;padding:10px 14px;margin:0 0 6px;color:#cfd9e6}
+.twm-given b:first-child{color:#8fb4ff}
+.twm-eq{font:14px/1.75 ui-monospace,"Cascadia Code",Consolas,monospace;background:#0c1118;border:1px solid #263142;border-left:3px solid #7aa2f7;
+  border-radius:8px;padding:9px 13px;margin:7px 0;overflow-x:auto;color:#dfe8f3;white-space:normal}
+.twm-res{font:600 15px/1.7 ui-monospace,"Cascadia Code",Consolas,monospace;background:#0e1d1c;border:1px solid #23504a;border-left:4px solid #4fd1c5;
+  border-radius:10px;padding:11px 14px;margin:16px 0 8px;color:#bff5ec}
+.twm-res::before{content:"RESULT";display:block;font:700 10.5px/1 system-ui,sans-serif;letter-spacing:.14em;color:#4fd1c5;margin-bottom:6px}
+.twm-note{background:#16201a;border:1px solid #2a4030;border-left:3px solid #8bd17c;border-radius:8px;padding:10px 13px;margin:12px 0 0;color:#cfe8c9;font-size:14px}
+.twm-note::before{content:"WHY / EXAM TIP";display:block;font:700 10.5px/1 system-ui,sans-serif;letter-spacing:.14em;color:#8bd17c;margin-bottom:6px}
+.twm-warn{background:#231b0f;border:1px solid #4a3a1c;border-left:3px solid #f0b13a;border-radius:8px;padding:10px 13px;margin:10px 0;color:#f1dcb3;font-size:14px}
+.twm-fix{background:#2a1418;border:1px solid #5a2a33;border-left:3px solid #ff5c7c;border-radius:8px;padding:10px 13px;margin:0 0 12px;color:#ffd3db;font-size:14px}
+.twm-fix::before{content:"CORRECTION TO THE SHORT ANSWER";display:block;font:700 10.5px/1 system-ui,sans-serif;letter-spacing:.14em;color:#ff8da1;margin-bottom:6px}
+.twm-fq{background:#101b2e;border:1px solid #2f4a78;border-left:4px solid #7aa2f7;border-radius:10px;padding:12px 15px;margin:0 0 6px;color:#dbe6f7;font-size:15px;line-height:1.65}
+.twm-fq::before{content:"FULL QUESTION (WITH THE TWIST)";display:block;font:700 10.5px/1 system-ui,sans-serif;letter-spacing:.14em;color:#7aa2f7;margin-bottom:8px}
+.twm-fq ol,.twm-fq ul{margin:6px 0 0;padding-left:22px}
+.twm-solhead{display:flex;align-items:center;gap:10px;margin:18px 0 4px;font:700 11px/1 system-ui,sans-serif;letter-spacing:.16em;color:#ffb347}
+.twm-solhead::after{content:"";flex:1;height:1px;background:#2c3644}
+.twm-clone{margin-top:4px}
+.twm-clone *{max-height:none!important}
+.twm-foot{display:flex;align-items:center;gap:10px;padding:10px 16px;border-top:1px solid #2c3644;background:#141b25;font:13px system-ui,sans-serif;color:#8b97a7}
+.twm-foot button{border:1px solid #2c3644;background:#1a2230;color:#d4dce7;border-radius:9px;padding:7px 13px;cursor:pointer;font:600 13px system-ui,sans-serif}
+.twm-foot button:hover:not(:disabled){background:#243042}
+.twm-foot button:disabled{opacity:.35;cursor:default}
+.twm-foot .twm-sp{flex:1}
+@media (max-width:640px){.twm-ov{padding:0}.twm-box{width:100vw;max-height:100vh;height:100vh;border-radius:0}.twm-body{padding:14px 14px 20px}}
+@media print{.twm-ov,.twm-btn{display:none!important}}
+</style>
+<script>
+(function(){
+  var CFG = {"card": "#twists .twist-card", "title": ".tq", "tag": ".tcat"};
+  var SOL = [
+{ g:'AUT: 1 m dish at 10 GHz; chamber length 50 m.',
+  s:['§Wavelength','=&lambda; = 3&middot;10<sup>8</sup>/10<sup>10</sup> = 0.03 m',
+     '§Far-field distance','=r<sub>min</sub> = 2D&sup2;/&lambda; = 2&middot;1&sup2;/0.03 = 66.7 m',
+     '§Compare','=50 m &lt; 66.7 m &rArr; condition NOT met',
+     '§Effect on the measurement','Curved wavefront across the dish: main lobe appears wider, nulls fill in, measured gain too low.',
+     '§Remedies','Longer range, compact antenna test range (CATR, a reflector makes a plane wave), or near-field scanning with transformation.'],
+  r:'Invalid: the chamber would have to be &gt; 66.7 m long.',
+  n:'Step one of every measurement question is the far-field check.'},
+{ g:'Chamber 10 m, f = 3 GHz. Largest measurable antenna?',
+  s:['§Wavelength','=&lambda; = 0.1 m',
+     '§Condition','=2D&sup2;/&lambda; &le; 10 m &rArr; D&sup2; &le; 10&middot;0.1/2 = 0.5 m&sup2;',
+     '§Result','=D &le; &radic;0.5 = 0.707 m'],
+  r:'D<sub>max</sub> &asymp; 0.71 m',
+  n:'D is the largest dimension of the antenna (diagonal for rectangular apertures).'},
+{ g:'0.3 m antenna, 6 m chamber, now at 24 GHz.',
+  s:['§Wavelength','=&lambda; = 3&middot;10<sup>8</sup>/24&middot;10<sup>9</sup> = 0.0125 m',
+     '§Far-field distance','=r<sub>min</sub> = 2&middot;0.3&sup2;/0.0125 = 0.18/0.0125 = 14.4 m',
+     '§Compare','=6 m &lt; 14.4 m &rArr; not valid any more (at 5.8 GHz it was 3.5 m &rArr; valid)'],
+  r:'No &mdash; at 24 GHz the far field starts at 14.4 m.',
+  n:'r<sub>ff</sub> &prop; f: the same chamber is fine at low frequency and too short at high frequency.'},
+{ g:'P<sub>t</sub> = 10 dBm, G<sub>t</sub> = 15 dBi, R = 10 m, f = 2.4 GHz, P<sub>r</sub> = &minus;30 dBm. Find G<sub>r</sub>.',
+  s:['§Free-space loss','=&lambda; = 0.125 m &nbsp; L<sub>fs</sub> = 20log(4&pi;&middot;10/0.125) = 20log(1005.3) = 60.05 dB',
+     '§Friis solved for G<sub>r</sub>','=G<sub>r</sub> = P<sub>r</sub> &minus; P<sub>t</sub> &minus; G<sub>t</sub> + L<sub>fs</sub> = &minus;30 &minus; 10 &minus; 15 + 60.05 = 5.05 dBi',
+     '§Linear','=10<sup>0.505</sup> = 3.2'],
+  r:'G<sub>r</sub> &asymp; 5.0 dBi',
+  n:'Check the far field first: with a small AUT at 10 m this is fine.'},
+{ g:'Gain transfer: standard horn 12 dBi reads &minus;40 dBm; AUT reads &minus;36 dBm (same setup).',
+  s:['§Write Friis for both','=P<sub>std</sub> = P<sub>t</sub> + G<sub>t</sub> + G<sub>std</sub> &minus; L<sub>fs</sub> &nbsp;&nbsp; P<sub>AUT</sub> = P<sub>t</sub> + G<sub>t</sub> + G<sub>AUT</sub> &minus; L<sub>fs</sub>',
+     '§Subtract','=P<sub>AUT</sub> &minus; P<sub>std</sub> = G<sub>AUT</sub> &minus; G<sub>std</sub>',
+     '§Solve','=G<sub>AUT</sub> = 12 + (&minus;36 &minus; (&minus;40)) = 12 + 4 = 16 dBi'],
+  r:'G<sub>AUT</sub> = 16 dBi',
+  n:'P<sub>t</sub>, G<sub>t</sub>, L<sub>fs</sub> and cable losses all cancel &mdash; that is why gain transfer is accurate.'},
+{ g:'Two identical antennas: P<sub>t</sub> = 0 dBm, P<sub>r</sub> = &minus;45 dBm, R = 5 m, f = 6 GHz.',
+  s:['§Path loss','=&lambda; = 0.05 m &nbsp; L<sub>fs</sub> = 20log(4&pi;&middot;5/0.05) = 20log(1256.6) = 61.98 dB',
+     '§Both gains equal: G<sub>t</sub> = G<sub>r</sub> = G','=2G = P<sub>r</sub> &minus; P<sub>t</sub> + L<sub>fs</sub> = &minus;45 &minus; 0 + 61.98 = 16.98 dB',
+     '§Each','=G = 8.49 dBi'],
+  r:'G &asymp; 8.5 dBi each',
+  n:'"Two-antenna method": no reference antenna needed, but both must be identical.'},
+{ g:'G = 20 dBi at 12 GHz.',
+  s:['§Linear gain and wavelength','=G = 100 &nbsp;&nbsp; &lambda; = 0.025 m',
+     '§Effective aperture','=a<sub>e</sub> = &lambda;&sup2;G/(4&pi;) = 6.25&middot;10<sup>&minus;4</sup>&middot;100/12.566 = 4.97&middot;10<sup>&minus;3</sup> m&sup2;'],
+  r:'a<sub>e</sub> &asymp; 49.7 cm&sup2;',
+  n:'Equivalent to a square of about 7 cm side.'},
+{ g:'0.5 m dish, measured G = 28 dBi at 10 GHz.',
+  s:['§Linear gain','=G = 10<sup>2.8</sup> = 631',
+     '§Effective aperture','=a<sub>e</sub> = &lambda;&sup2;G/(4&pi;) = 9&middot;10<sup>&minus;4</sup>&middot;631/12.566 = 0.0452 m&sup2;',
+     '§Physical area','=A = &pi;(0.25)&sup2; = 0.1963 m&sup2;',
+     '§Aperture efficiency','=&eta;<sub>ap</sub> = 0.0452/0.1963 = 23 %'],
+  r:'&eta;<sub>ap</sub> &asymp; 23 % (low for a dish)',
+  n:'Typical dishes reach 55&ndash;70 %. 23 % points to bad illumination, blockage or surface errors (or a wrong measurement).'},
+{ g:'A = 1 m&sup2;, &eta;<sub>ap</sub> = 60 %, f = 3 GHz.',
+  s:['§Effective aperture','=a<sub>e</sub> = 0.6&middot;1 = 0.6 m&sup2;',
+     '§Gain','=&lambda; = 0.1 m &nbsp; G = 4&pi;a<sub>e</sub>/&lambda;&sup2; = 12.566&middot;0.6/0.01 = 754',
+     '§dBi','=10log(754) = 28.8 dBi'],
+  r:'G &asymp; 754 (28.8 dBi)',
+  n:'G = 4&pi;a<sub>e</sub>/&lambda;&sup2; is the bridge between apertures and gain.'},
+{ g:'Measured pattern: peak &minus;22 dBm, &minus;3 dB points at &plusmn;9&deg;.',
+  s:['§&minus;3 dB level','=&minus;22 &minus; 3 = &minus;25 dBm',
+     '§HPBW','=9&deg; &minus; (&minus;9&deg;) = 18&deg;'],
+  r:'HPBW = 18&deg;',
+  n:'Full width, never the half-angle.'},
+{ g:'Peak &minus;22 dBm, first side lobe &minus;39 dBm.',
+  s:['§Side-lobe level','=SLL = &minus;39 &minus; (&minus;22) = &minus;17 dB',
+     '§Linear','=10<sup>&minus;1.7</sup> = 0.02 in power'],
+  r:'SLL = &minus;17 dB',
+  n:'Always referenced to the main-beam peak.'},
+{ g:'HPBW = 18&deg; in both planes.',
+  s:['§Empirical formula','=D<sub>0</sub> &asymp; 38571/(18&middot;18) = 38571/324 = 119 &rArr; 20.8 dBi',
+     '§Cone approximation','=&theta;<sub>0</sub> = 9&deg;: D<sub>0</sub> = 2/(1 &minus; cos9&deg;) = 2/0.01231 = 162.4 &rArr; 22.1 dBi',
+     '§Difference','=1.3 dB'],
+  r:'119 (20.8 dBi) by the empirical rule, 162 (22.1 dBi) by the cone model.',
+  n:'The cone ignores side lobes, so it always over-estimates.'},
+{ g:'Measured pattern shows &plusmn;1 dB ripple.',
+  s:['§Cause','A reflected path (wall, floor, positioner) adds to the direct path; while the AUT rotates the phase difference changes &rArr; periodic constructive/destructive interference.',
+     '§Size of the reflection','=ripple &plusmn;1 dB &rArr; 20log((1 + &rho;)/(1 &minus; &rho;)) = 2 dB &rArr; &rho; &asymp; 0.115 &rArr; the reflected wave is about &minus;19 dB',
+     '§Fixes','Better/more absorber, move the AUT, time gating (with a network analyser), ground-bounce range design.'],
+  r:'Chamber reflections at about &minus;19 dB relative to the direct signal.',
+  n:'An anechoic chamber is rated by its "quiet-zone reflectivity" (e.g. &minus;40 dB).'},
+{ g:'AUT reflection coefficient |&Gamma;| = 0.45.',
+  s:['§Mismatch factor','=1 &minus; |&Gamma;|&sup2; = 1 &minus; 0.2025 = 0.7975',
+     '§In dB','=10log(0.7975) = &minus;0.98 dB',
+     '§Correction','=G<sub>true</sub> = G<sub>measured</sub> + 0.98 dB (the measurement gives the realized gain)'],
+  r:'About 1 dB lower measured gain.',
+  n:'VSWR = (1 + 0.45)/(1 &minus; 0.45) = 2.6.'},
+{ g:'2.5 dB cable loss not calibrated.',
+  s:['§Effect on P<sub>r</sub>','=P<sub>r,measured</sub> = P<sub>r,true</sub> &minus; 2.5 dB',
+     '§Effect on G<sub>r</sub>','=G<sub>r</sub> = P<sub>r</sub> &minus; P<sub>t</sub> &minus; G<sub>t</sub> + L<sub>fs</sub> &rArr; too low by 2.5 dB'],
+  r:'Reported gain 2.5 dB too low; add 2.5 dB.',
+  n:'Gain transfer would cancel it automatically.'},
+{ g:'Measured HPBW 10&deg;, &epsilon;<sub>rad</sub> = 70 %; direct measurement 24 dBi.',
+  s:['§Predicted directivity','=D<sub>0</sub> = 2/(1 &minus; cos5&deg;) = 525.6 &rArr; 27.21 dBi',
+     '§Predicted gain','=G = 27.21 + 10log0.7 = 27.21 &minus; 1.55 = 25.66 dBi',
+     '§Discrepancy','=25.66 &minus; 24 = 1.66 dB'],
+  r:'Predicted 25.7 dBi vs measured 24 dBi (1.7 dB apart).',
+  n:'Possible reasons: cone model too optimistic (side lobes), mismatch, cable loss.'},
+{ g:'4&lambda;&times;4&lambda; uniform aperture.',
+  s:['§Directivity','=D<sub>x</sub> = D<sub>y</sub> = 2&middot;4 = 8 &rArr; D<sub>0</sub> = &pi;&middot;8&middot;8 = 201 (23.0 dBi)',
+     '§Effective aperture','=a<sub>e</sub> = &lambda;&sup2;D<sub>0</sub>/(4&pi;) = 201&lambda;&sup2;/12.566 = 16.0&lambda;&sup2;',
+     '§Physical area','=A = 16&lambda;&sup2; &rArr; &eta;<sub>ap</sub> = 100 %'],
+  r:'G = 201 (23 dBi) if lossless, a<sub>e</sub> = 16&lambda;&sup2; = A: 100 % aperture efficiency.',
+  n:'Uniform illumination is the only case with &eta;<sub>ap</sub> = 1.'},
+{ g:'AUT (16 dBi) used as receiver: P<sub>t</sub> = 33 dBm, G<sub>t</sub> = 18 dBi, R = 15 km, f = 2.4 GHz.',
+  s:['§Path loss','=&lambda; = 0.125 m &nbsp; L<sub>fs</sub> = 20log(4&pi;&middot;15000/0.125) = 20log(1.508&middot;10<sup>6</sup>) = 123.6 dB',
+     '§Friis','=P<sub>r</sub> = 33 + 18 + 16 &minus; 123.6 = &minus;56.6 dBm'],
+  r:'P<sub>r</sub> &asymp; &minus;56.6 dBm',
+  n:'Measurement (Ex 14) and link budget (Ex 12) use the same equation.'},
+{ g:'Antennas up to 0.6 m, frequencies up to 18 GHz.',
+  s:['§Worst case = highest frequency','=&lambda; = 3&middot;10<sup>8</sup>/18&middot;10<sup>9</sup> = 0.01667 m',
+     '§Required range','=r = 2&middot;0.6&sup2;/0.01667 = 0.72/0.01667 = 43.2 m'],
+  r:'Chamber longer than &asymp; 43 m.',
+  n:'Hence compact ranges and near-field scanners for large, high-frequency antennas.'},
+{ g:'Near-field scanner vs far-field chamber.',
+  s:['§Principle','Measure amplitude AND phase on a plane/cylinder/sphere a few &lambda; from the AUT; compute the far field with a Fourier (plane-wave spectrum) transform.',
+     '§Advantages','Small room, full 3-D pattern, independent of 2D&sup2;/&lambda;.',
+     '§Costs','Precise probe positioning (&lambda;/50), phase-stable receiver, long scan time and computation.'],
+  r:'Near-field scanning avoids the huge far-field distance at the price of accuracy requirements and computation.',
+  n:'Mention the transformation step explicitly in an exam answer.'},
+{ g:'Why is gain transfer more accurate?',
+  s:['§Difference measurement','=G<sub>AUT</sub> = G<sub>std</sub> + (P<sub>AUT</sub> &minus; P<sub>std</sub>)',
+     '§What cancels','P<sub>t</sub>, G<sub>t</sub>, R, L<sub>fs</sub>, cable losses, amplifier gain (if stable)'],
+  r:'All common quantities cancel; only the calibration of the standard antenna remains.',
+  n:'Typical accuracy &plusmn;0.5 dB vs &plusmn;1&hellip;2 dB for absolute methods.'},
+{ g:'Whose size sets the far-field distance?',
+  s:['§Criterion','=phase error across the aperture &le; &pi;/8 &rArr; r &ge; 2D&sup2;/&lambda;',
+     '§Which D','=the LARGER of the two antennas (strictly: use D<sub>1</sub> + D<sub>2</sub> when both are large)'],
+  r:'The larger antenna (usually the AUT).',
+  n:'For the professor&rsquo;s Exercise 14 (D = 250 mm, 10 GHz): 2D&sup2;/&lambda; = 4.17 m &lt; 5 m &rArr; fulfilled.'}
+];
+  var QST = [
+"A <b>1 m</b> parabolic dish (antenna under test) is to be measured at <b>10 GHz</b> in an anechoic chamber with a range length of <b>50 m</b>. Give the expression for the far-field condition and check whether the measurement is valid.",
+"An anechoic chamber has a range length of <b>10 m</b>. What is the largest antenna that can be measured in the far field at <b>3 GHz</b>?",
+"The 0.3 m antenna under test is now measured at <b>24 GHz</b> in the same <b>6 m</b> chamber. Is the far-field condition still fulfilled?",
+"In an anechoic chamber the transmitter delivers <b>P<sub>t</sub> = 10 dBm</b> into an antenna with <b>G<sub>t</sub> = 15 dBi</b>; the distance is <b>R = 10 m</b> at <b>f = 2.4 GHz</b>. The measured received power is <b>P<sub>r</sub> = &minus;30 dBm</b>. Determine the gain of the receiving antenna.",
+"Gain-transfer method: a standard antenna with a known gain of <b>12 dBi</b> receives <b>&minus;40 dBm</b>. The antenna under test, measured under identical conditions, receives <b>&minus;36 dBm</b>. Determine the gain of the antenna under test.",
+"Two-antenna method: two identical antennas face each other at <b>R = 5 m</b> and <b>f = 6 GHz</b>. The transmitter delivers <b>0 dBm</b>, and <b>&minus;45 dBm</b> is received. Determine the gain of each antenna.",
+"An antenna has a gain of <b>G = 20 dBi</b> at <b>12 GHz</b>. Calculate its effective aperture.",
+"A parabolic dish with a diameter of <b>0.5 m</b> has a measured gain of <b>28 dBi</b> at <b>10 GHz</b>. Calculate its effective aperture and its aperture efficiency.",
+"What gain does an aperture antenna with a physical area of <b>1 m&sup2;</b> and an aperture efficiency of <b>60 %</b> have at <b>3 GHz</b>?",
+"The measured pattern of an antenna has its peak at <b>&minus;22 dBm</b>, and the &minus;3 dB points are at <b>&plusmn;9&deg;</b>. Determine the HPBW.",
+"The measured pattern of an antenna has its peak at <b>&minus;22 dBm</b> and the first side lobe at <b>&minus;39 dBm</b>. Determine the side-lobe level.",
+"The measured HPBW of an antenna is <b>18&deg;</b> in both main planes. Estimate the directivity in two different ways and compare.",
+"A measured antenna pattern shows unexpected periodic ripples of about <b>&plusmn;1 dB</b>. What is the likely cause, how large is the disturbing signal, and how can it be fixed?",
+"The antenna under test has a reflection coefficient of <b>|&Gamma;| = 0.45</b> at its port. How much does the impedance mismatch reduce the measured gain?",
+"A cable loss of <b>2.5 dB</b> in the receive path was not calibrated out. How does this affect the reported gain of the antenna under test?",
+"For an antenna, a measured HPBW of <b>10&deg;</b> and a radiation efficiency of <b>70 %</b> are used to predict the gain with the cone approximation. A direct gain measurement gives <b>24 dBi</b>. Compare and explain the difference.",
+"A <b>4&lambda; &times; 4&lambda;</b> uniform aperture antenna is measured. Which gain and which effective aperture should you expect, and what is its aperture efficiency?",
+"The antenna under test, measured at <b>16 dBi</b>, is deployed as receive antenna in a <b>15 km</b> link at <b>2.4 GHz</b> with P<sub>t</sub> = 33 dBm and G<sub>t</sub> = 18 dBi. Calculate the received power.",
+"Design an anechoic chamber for measuring antennas up to <b>0.6 m</b> in size at frequencies up to <b>18 GHz</b>. Which range length is required?",
+"Why might a near-field scanner be preferred over a long far-field chamber? What does it require?",
+"Explain why the gain-transfer (comparison) method is more accurate than an absolute gain measurement.",
+"Does the far-field distance of a measurement range depend on the antenna under test or on the transmit antenna?"
+];
+  function ready(fn){ if(document.readyState!=='loading') setTimeout(fn,0); else document.addEventListener('DOMContentLoaded',function(){setTimeout(fn,0);}); }
+  function txt(el){ return el ? el.textContent.replace(/\s+/g,' ').trim() : ''; }
+
+  function render(sol){
+    if(!sol) return '';
+    var h='', n=0;
+    if(sol.fix) h+='<div class="twm-fix">'+sol.fix+'</div>';
+    if(sol.g) h+='<div class="twm-given"><b>Given:</b> '+sol.g+'</div>';
+    (sol.s||[]).forEach(function(line){
+      var c=line.charAt(0), rest=line.slice(1);
+      if(c==='§'){ n++; h+='<h4><span class="twm-n">'+n+'</span><span>'+rest+'</span></h4>'; }
+      else if(c==='='){ h+='<div class="twm-eq">'+rest+'</div>'; }
+      else if(c==='!'){ h+='<div class="twm-warn">'+rest+'</div>'; }
+      else { h+='<p>'+line+'</p>'; }
+    });
+    if(sol.r) h+='<div class="twm-res">'+sol.r+'</div>';
+    if(sol.n) h+='<div class="twm-note">'+sol.n+'</div>';
+    return h;
+  }
+
+  ready(function(){
+    var items=[];
+    if(CFG.mode==='pairs'){
+      // heading + answer block pairs inside a section (e.g. "Q1." h3 followed by a .note)
+      var start=document.querySelector(CFG.start);
+      for(var el=start?start.nextElementSibling:null; el && !el.matches(CFG.stop); el=el.nextElementSibling){
+        if(el.matches(CFG.q)){
+          var ans=el.nextElementSibling;
+          while(ans && !ans.matches(CFG.a) && !ans.matches(CFG.q) && !ans.matches(CFG.stop)) ans=ans.nextElementSibling;
+          if(ans && ans.matches(CFG.a)) items.push({card:ans, q:txt(el), clone:ans, tag:CFG.tagText||''});
+        }
+      }
+    } else {
+      document.querySelectorAll(CFG.card).forEach(function(c){
+        items.push({card:c, q:txt(c.querySelector(CFG.title)), tag:CFG.tag?txt(c.querySelector(CFG.tag)):'', clone:CFG.clone?c.querySelector(CFG.clone):null});
+      });
+    }
+    if(!items.length) return;
+
+    var ov=document.createElement('div'); ov.className='twm-ov'; ov.setAttribute('role','dialog'); ov.setAttribute('aria-modal','true');
+    ov.innerHTML='<div class="twm-box"><div class="twm-head"><div class="twm-meta"><div class="twm-tag"></div><div class="twm-q"></div></div>'+
+      '<button class="twm-x" type="button" aria-label="Close">&times;</button></div><div class="twm-body"></div>'+
+      '<div class="twm-foot"><button type="button" data-d="-1">&larr; Previous twist</button><span class="twm-pos"></span><span class="twm-sp"></span>'+
+      '<span>Esc to close</span><button type="button" data-d="1">Next twist &rarr;</button></div></div>';
+    document.body.appendChild(ov);
+    var cur=-1, tagEl=ov.querySelector('.twm-tag'), qEl=ov.querySelector('.twm-q'), body=ov.querySelector('.twm-body'), pos=ov.querySelector('.twm-pos');
+    var prevB=ov.querySelector('[data-d="-1"]'), nextB=ov.querySelector('[data-d="1"]'), lastFocus=null;
+
+    function show(i){
+      cur=i; var it=items[i], sol=SOL[i]||null;
+      tagEl.textContent=(CFG.label||'Twist')+' '+(i+1)+(it.tag?' · '+it.tag:'');
+      qEl.textContent=it.q;
+      var h='';
+      var fq=(QST[i]||'');
+      if(fq) h+='<div class="twm-fq">'+fq+'</div><div class="twm-solhead">SOLUTION</div>';
+      if(sol && sol.fix) h+='<div class="twm-fix">'+sol.fix+'</div>';
+      if(it.clone){
+        var cl=it.clone.cloneNode(true); cl.removeAttribute('id'); cl.style.display='block'; cl.classList.add('open');
+        cl.querySelectorAll('.twm-btn').forEach(function(b){b.remove();});
+        cl.querySelectorAll('[style*="display:none"],[style*="display: none"]').forEach(function(e){e.style.display='';});
+        h+='<div class="twm-clone">'+cl.outerHTML+'</div>';
+        if(sol){ var extra=Object.assign({},sol); delete extra.fix; h+=render(extra); }
+      } else {
+        h+= sol ? render(Object.assign({},sol,{fix:null})) : '<p>No extended solution yet.</p>';
+      }
+      body.innerHTML=h; body.scrollTop=0;
+      pos.textContent=(i+1)+' / '+items.length;
+      prevB.disabled=i===0; nextB.disabled=i===items.length-1;
+    }
+    function open(i){ lastFocus=document.activeElement; show(i); ov.classList.add('open'); document.documentElement.style.overflow='hidden'; ov.querySelector('.twm-x').focus(); }
+    function close(){ ov.classList.remove('open'); document.documentElement.style.overflow=''; if(lastFocus&&lastFocus.focus) lastFocus.focus(); }
+
+    items.forEach(function(it,i){
+      var b=document.createElement('button'); b.type='button'; b.className='twm-btn'; b.innerHTML='Full solution &#10530;';
+      b.addEventListener('click',function(e){ e.stopPropagation(); e.preventDefault(); open(i); });
+      if(CFG.mode==='pairs') it.card.appendChild(b);
+      else (CFG.btnIn ? (it.card.querySelector(CFG.btnIn)||it.card) : it.card).appendChild(b);
+    });
+    ov.addEventListener('click',function(e){ if(e.target===ov) close(); });
+    ov.querySelector('.twm-x').addEventListener('click',close);
+    prevB.addEventListener('click',function(){ if(cur>0) show(cur-1); });
+    nextB.addEventListener('click',function(){ if(cur<items.length-1) show(cur+1); });
+    document.addEventListener('keydown',function(e){
+      if(!ov.classList.contains('open')) return;
+      if(e.key==='Escape'){ e.preventDefault(); e.stopPropagation(); close(); }
+      else if(e.key==='ArrowRight' && cur<items.length-1){ e.stopPropagation(); show(cur+1); }
+      else if(e.key==='ArrowLeft' && cur>0){ e.stopPropagation(); show(cur-1); }
+      else e.stopPropagation();
+    },true);
+  });
+})();
+</script>
+<!-- TWIST-MODAL:END -->
+
+</body></html>

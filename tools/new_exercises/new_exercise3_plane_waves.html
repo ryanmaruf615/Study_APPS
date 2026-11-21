@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Field Theory &mdash; New Exercise 3: Plane Wave Propagation</title>
+@@CSS@@
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <p class="kicker">Field Theory &middot; New exercise sheet #3 &middot; Winter 2026/27</p>
+    <h1>Plane wave <em>propagation</em></h1>
+    <p class="lede">Wave parameters in a dielectric, the electric field of a TEM wave from its magnetic field with Maxwell’s equations, the real field of a circularly polarized phasor, LHCP + RHCP = linear, and the skin depth of a microwave-oven wall — with the formulas of Lecture 2 only.</p>
+  </header>
+  <nav class="tabs">
+    <button data-tab="sheet" class="active">Sheet</button>
+    <button data-tab="q1">3.1 &middot; 20 MHz, εr = 9</button>
+    <button data-tab="q2">V 3.2 &middot; E from H</button>
+    <button data-tab="q3">3.3 &middot; real field</button>
+    <button data-tab="q4">3.4 &middot; LHCP + RHCP</button>
+    <button data-tab="q5">3.5 &middot; oven wall</button>
+    <button data-tab="exp">Explorers</button>
+    <button data-tab="tw">Twists</button>
+    <button data-tab="sum">&check; Summary</button>
+  </nav>
+
+  <section class="panel show" id="tab-sheet"><div class="card">
+    <h2>The exercise sheet</h2><p class="muted">Exercise #3: Plane wave propagation. “V” = task for volunteering.</p>
+    @@SHEET:3@@
+    <div class="note">Constants used (slides 1.32, 1.43, 2.16): μ<sub>0</sub> = 1,2566·10<sup>−6</sup> N/A², ε<sub>0</sub> = 8,8541·10<sup>−12</sup> As/Vm ⇒ c<sub>0</sub> = 1/√(μ<sub>0</sub>ε<sub>0</sub>) = 2.998·10<sup>8</sup> m/s, Z<sub>0</sub> = √(μ<sub>0</sub>/ε<sub>0</sub>) = 376.73 Ω (slide 2.15).</div>
+  </div></section>
+
+  <section class="panel" id="tab-q1"><div class="card">
+    <div class="qbox"><h3>3.1 &mdash; 20 MHz plane wave in ε<sub>r</sub> = 9</h3><p>A 20 MHz uniform plane wave is travelling in a non-magnetic medium with ε<sub>r</sub> = 9. Calculate i) the wave number, ii) the wavelength, iii) the impedance of the medium and iv) the phase velocity of the wave.</p></div>
+    <div class="steps">
+      <div class="step"><h4>Given</h4><div class="eqline">f = 20 MHz ⇒ ω = 2πf = 1.2566·10<sup>8</sup> 1/s · non-magnetic: μ = μ<sub>0</sub> (slide 2.26) · ε = 9ε<sub>0</sub> · n = √(μ<sub>r</sub>ε<sub>r</sub>) = 3 (slide 2.17)</div></div>
+      <div class="step"><h4>i) Wave number (slide 2.14, with με instead of μ<sub>0</sub>ε<sub>0</sub>)</h4><div class="eqline">k = ω√(με) = ω√(μ<sub>0</sub>ε<sub>0</sub>)·√ε<sub>r</sub> = (2π·20·10<sup>6</sup>/2.998·10<sup>8</sup>)·3</div><div class="eqline res">k = 1.257 rad/m</div></div>
+      <div class="step"><h4>ii) Wavelength (slide 2.14: k = 2π/λ; slide 2.17: λ = λ<sub>0</sub>/n)</h4><div class="eqline">λ = 2π/k = 2π/1.257 &nbsp; = λ<sub>0</sub>/n = 14.99 m / 3</div><div class="eqline res">λ = 5.00 m</div></div>
+      <div class="step"><h4>iii) Impedance (slide 2.15)</h4><div class="eqline">Z = √(μ<sub>0</sub>μ<sub>r</sub>/(ε<sub>0</sub>ε<sub>r</sub>)) = Z<sub>0</sub>/√9 = 376.73 Ω/3</div><div class="eqline res">Z = 125.6 Ω</div></div>
+      <div class="step"><h4>iv) Phase velocity (slides 2.14, 2.17)</h4><div class="eqline">v<sub>p</sub> = ω/k = λf = c<sub>0</sub>/n = 2.998·10<sup>8</sup>/3</div><div class="eqline res">v<sub>p</sub> = 1.0·10<sup>8</sup> m/s</div></div>
+    </div>
+    <div class="note">Check: v<sub>p</sub> = λf = 5.00 m · 20 MHz = 1.0·10<sup>8</sup> m/s ✓. The frequency stays 20 MHz — only λ and v change in the material (slide 2.17).</div>
+  </div></section>
+
+  <section class="panel" id="tab-q2"><div class="card">
+    <div class="qbox"><h3><span class="v">V</span>3.2 &mdash; E from a given H</h3><p>A TEM wave with f = 1 GHz is propagating in z-direction through a lossless medium with ε = ε<sub>0</sub>·5. The magnetic field strength is given by <b><span class="nvec">H</span>(z,t) = 2<span class="nvec">e</span><sub>x</sub> cos(ωt − kz) A/m</b>. Calculate the wave number k and the corresponding electric field <span class="nvec">E</span>(z,t) using Maxwell’s equations for μ = μ<sub>0</sub>.</p></div>
+    <div class="steps">
+      <div class="step"><h4>Wave number (slide 2.14 with ε = 5ε<sub>0</sub>)</h4><div class="eqline">k = ω√(μ<sub>0</sub>·5ε<sub>0</sub>) = (2π·10<sup>9</sup>/2.998·10<sup>8</sup>)·√5 = 20.96·2.236</div><div class="eqline res">k = 46.86 rad/m &nbsp; (λ = 2π/k = 13.4 cm)</div></div>
+      <div class="step"><h4>Phasor of H (slide 2.30: field = Re{phasor·e<sup>jωt</sup>})</h4><div class="eqline">H(z) = 2 e<sup>−jkz</sup> <span class="nvec">e</span><sub>x</sub> A/m</div></div>
+      <div class="step"><h4>Ampère’s law, lossless (σ = 0): curl H = jωεE (slides 2.4, 2.23)</h4><div class="eqline">curl H = ( ∂H<sub>z</sub>/∂y − ∂H<sub>y</sub>/∂z , ∂H<sub>x</sub>/∂z − ∂H<sub>z</sub>/∂x , ∂H<sub>y</sub>/∂x − ∂H<sub>x</sub>/∂y ) = ( 0 , ∂H<sub>x</sub>/∂z , 0 )</div><div class="eqline">∂H<sub>x</sub>/∂z = −jk·2 e<sup>−jkz</sup> &nbsp;⇒&nbsp; jωε E<sub>y</sub> = −2jk e<sup>−jkz</sup></div><div class="eqline">E<sub>y</sub> = −(2k/(ωε)) e<sup>−jkz</sup> &nbsp; with k/(ωε) = √(μ<sub>0</sub>/ε) = Z (slide 2.15)</div></div>
+      <div class="step"><h4>Numbers</h4><div class="eqline">Z = Z<sub>0</sub>/√5 = 376.73/2.236 = 168.5 Ω &nbsp;⇒&nbsp; 2Z = 337.0 V/m</div><div class="eqline res"><span class="nvec">E</span>(z,t) = −337 <span class="nvec">e</span><sub>y</sub> cos(ωt − 46.86 z) V/m</div></div>
+      <div class="step"><h4>Check with the Poynting vector (slide 2.11)</h4><div class="eqline">E × H ∝ (−<span class="nvec">e</span><sub>y</sub>) × (<span class="nvec">e</span><sub>x</sub>) = +<span class="nvec">e</span><sub>z</sub> ✓ — the energy flows in +z, the direction of propagation. |E|/|H| = 337/2 = 168.5 Ω = Z ✓ (slide 2.15).</div></div>
+    </div>
+    <div class="warn">Sign trap: E = +337<span class="nvec">e</span><sub>y</sub>… would give E × H along −z — a wave travelling backwards. The minus sign is required (slide 2.8: E, H, k form a right-handed set).</div>
+  </div></section>
+
+  <section class="panel" id="tab-q3"><div class="card">
+    <div class="qbox"><h3>3.3 &mdash; Instantaneous field of a complex plane wave</h3><p>The complex description of a homogeneous plane wave is given by <b><span class="nul">E</span>(z,t) = E<sub>0</sub>(<span class="nvec">e</span><sub>x</sub> + j<span class="nvec">e</span><sub>y</sub>) e<sup>j(ωt − k<sub>z</sub>z)</sup> V/m</b>. Write down the instantaneous electric field <span class="nvec">E</span>(z,t). (Hint: express the phase shift j between the x- and y-component as exponential function).</p></div>
+    <div class="steps">
+      <div class="step"><h4>The hint: j as an exponential</h4><div class="eqline">j = e<sup>jπ/2</sup></div></div>
+      <div class="step"><h4>Merge the exponentials</h4><div class="eqline"><span class="nul">E</span> = E<sub>0</sub> [ <span class="nvec">e</span><sub>x</sub> e<sup>j(ωt − k<sub>z</sub>z)</sup> + <span class="nvec">e</span><sub>y</sub> e<sup>j(ωt − k<sub>z</sub>z + π/2)</sup> ]</div></div>
+      <div class="step"><h4>Real part = instantaneous field (slide 2.30 time factor e<sup>jωt</sup>)</h4><div class="eqline">E(z,t) = Re{<span class="nul">E</span>} = E<sub>0</sub>[ cos(ωt − k<sub>z</sub>z) <span class="nvec">e</span><sub>x</sub> + cos(ωt − k<sub>z</sub>z + π/2) <span class="nvec">e</span><sub>y</sub> ]</div><div class="eqline">cos(φ + π/2) = −sin φ</div>
+        <div class="eqline res"><span class="nvec">E</span>(z,t) = E<sub>0</sub> cos(ωt − k<sub>z</sub>z) <span class="nvec">e</span><sub>x</sub> − E<sub>0</sub> sin(ωt − k<sub>z</sub>z) <span class="nvec">e</span><sub>y</sub> &nbsp; V/m</div></div>
+      <div class="step"><h4>Which polarization? (slide 2.20)</h4><p>Equal amplitudes and 90° phase difference ⇒ the tip of E moves on a circle of radius E<sub>0</sub>. Jones vector (1, j) ⇒ by slide 2.20 <b>left-hand circular polarization</b>. (Slide 2.20 writes the time factor e<sup>−jωt</sup>, this sheet e<sup>+jωt</sup>: in the real field above the tip turns from +x towards −y. Always name it from the Jones vector.)</p></div>
+    </div>
+  </div></section>
+
+  <section class="panel" id="tab-q4"><div class="card">
+    <div class="qbox"><h3>3.4 &mdash; Proof: LHCP + RHCP = linear</h3><p>Prove that the superposition of a left-handed and a right-handed circular polarized wave results in a linear polarized wave.</p></div>
+    <div class="steps">
+      <div class="step"><h4>The two waves with the Jones vectors of slide 2.20</h4><div class="eqline">RHCP: E<sub>R</sub> = E<sub>0</sub>(1/√2)(1, −j)<sup>T</sup> e<sup>−jkz</sup>e<sup>−jωt</sup> &nbsp;&nbsp; LHCP: E<sub>L</sub> = E<sub>0</sub>(1/√2)(1, j)<sup>T</sup> e<sup>−jkz</sup>e<sup>−jωt</sup></div></div>
+      <div class="step"><h4>Add them (linearity — fields superpose)</h4><div class="eqline">E = E<sub>R</sub> + E<sub>L</sub> = (E<sub>0</sub>/√2)[(1, −j) + (1, j)]<sup>T</sup> e<sup>−jkz</sup>e<sup>−jωt</sup> = (E<sub>0</sub>/√2)(2, 0)<sup>T</sup> e<sup>−jkz</sup>e<sup>−jωt</sup></div>
+        <div class="eqline res">E = √2 E<sub>0</sub> (1, 0)<sup>T</sup> e<sup>−jkz</sup>e<sup>−jωt</sup> &nbsp; → Jones vector (1, 0): linear x-polarized (slide 2.19)</div></div>
+      <div class="step"><h4>General case — a phase shift ψ between the two</h4><div class="eqline">E = (E<sub>0</sub>/√2)[(1, −j) + e<sup>jψ</sup>(1, j)] = (E<sub>0</sub>/√2) e<sup>jψ/2</sup> [ (e<sup>−jψ/2</sup> + e<sup>jψ/2</sup>), −j(e<sup>−jψ/2</sup> − e<sup>jψ/2</sup>) ]</div>
+        <div class="eqline res">E = √2 E<sub>0</sub> e<sup>jψ/2</sup> ( cos(ψ/2), −sin(ψ/2) )<sup>T</sup> … → slide 2.19 form (cos φ, sin φ) with φ = −ψ/2: still linear, only tilted</div>
+        <p class="muted">Both components carry the same complex factor — no phase difference between x and y ⇒ the E-vector only swings along a fixed line (slide 2.19). Equal amplitudes are needed: if |E<sub>L</sub>| ≠ |E<sub>R</sub>| the sum is elliptical (slide 2.21).</p></div>
+      <div class="step"><h4>Real-field picture</h4><p>At z = 0 the RHCP vector turns one way, the LHCP vector the other way with the same speed. Their y-parts cancel at every instant, the x-parts add: the sum oscillates along x — see the explorer.</p></div>
+    </div>
+  </div></section>
+
+  <section class="panel" id="tab-q5"><div class="card">
+    <div class="qbox"><h3>3.5 &mdash; Shielding of a microwave oven</h3><p>A microwave oven is operated at a frequency of 2.45 GHz. To ensure sufficient shielding, the walls must have a thickness equal to three times the skin depth. How thick must the walls be, if they are made of copper (σ = 5.8 × 10<sup>5</sup> S/cm)?</p></div>
+    <div class="steps">
+      <div class="step"><h4>Units</h4><div class="eqline">σ = 5.8·10<sup>5</sup> S/cm = 5.8·10<sup>7</sup> S/m &nbsp; (1 cm = 10<sup>−2</sup> m) · μ = μ<sub>0</sub> (non-magnetic metal, slide 2.26)</div></div>
+      <div class="step"><h4>Good conductor? (slide 2.29)</h4><div class="eqline">ωε<sub>0</sub> = 2π·2.45·10<sup>9</sup>·8.8541·10<sup>−12</sup> = 0.136 S/m &nbsp;⇒&nbsp; σ/(ωε) = 4.3·10<sup>8</sup> ≫ 1 ✓</div></div>
+      <div class="step"><h4>Skin depth (slide 2.32)</h4><div class="eqline">δ = 1/α = 1/√(πfμσ) = 1/√(π · 2.45·10<sup>9</sup> · 1.2566·10<sup>−6</sup> · 5.8·10<sup>7</sup>)</div><div class="eqline res">δ = 1.335 µm</div></div>
+      <div class="step"><h4>Wall thickness</h4><div class="eqline res">d = 3δ = 4.0 µm</div><p class="muted">After 3δ the field is down to e<sup>−3</sup> = 5 % of its value at the surface (slide 2.30: E ∝ e<sup>−αz</sup>, α = 1/δ). Real oven walls are much thicker for mechanical reasons — electrically a few micrometres of copper would already shield.</p></div>
+    </div>
+    <div class="warn">Trap: forgetting S/cm → S/m gives δ 10× too large (13.4 µm).</div>
+  </div></section>
+
+  <section class="panel" id="tab-exp"><div class="grid">
+    <div class="card"><h2>Wave calculator (slides 2.14–2.17, 2.28, 2.32)</h2>
+      <div class="ctlrow"><label>f [MHz] <input type="number" id="w_f" value="20" step="any"></label><label>ε<sub>r</sub> <input type="number" id="w_e" value="9" step="any"></label><label>σ [S/m] <input type="number" id="w_s" value="0" step="any"></label></div>
+      <div class="out" id="w_out"></div>
+      <p class="muted">Try 3.1 (20 MHz, 9, 0), 3.2 (1000 MHz, 5, 0), 3.5 (2450 MHz, 1, 5.8e7).</p></div>
+    <div class="card"><h2>Polarization explorer (slides 2.18–2.21)</h2>
+      <div class="ctlrow"><label>wave <select id="p_sel"><option value="L">3.3: E₀(1, j) — LHCP</option><option value="R">(1, −j) — RHCP</option><option value="LR">3.4: LHCP + RHCP</option><option value="LRp">3.4: LHCP + RHCP, phase 60°</option><option value="E">elliptical (1, −0.5j)</option></select></label></div>
+      <svg id="p_svg" viewBox="0 0 420 300"></svg><div class="out" id="p_out"></div></div>
+  </div></section>
+
+  <section class="panel" id="tab-tw"><div class="card"><h2>Professor twists</h2><div class="twists">
+    <div class="twist"><div class="num">TWIST 1</div><h4>3.1 at 100 MHz in water-like εr = 81</h4><p>k, λ, Z, v<sub>p</sub>?</p><button class="solbtn">Show solution ▾</button><div class="solbox"><div class="solline">n = 9 ⇒ k = 2π·10⁸·9/2.998·10⁸ = 18.86 rad/m</div><div class="solline">λ = 0.333 m, Z = 376.73/9 = 41.9 Ω, v<sub>p</sub> = 3.33·10⁷ m/s</div></div><div class="from">slides 2.14, 2.15, 2.17</div></div>
+    <div class="twist"><div class="num">TWIST 2</div><h4>3.2 with H along y</h4><p>H = 2<span class="nvec">e</span><sub>y</sub> cos(ωt − kz), same medium. E?</p><button class="solbtn">Show solution ▾</button><div class="solbox"><div class="solline">curl H = (−∂H<sub>y</sub>/∂z, 0, 0) = (2jk e<sup>−jkz</sup>, 0, 0)</div><div class="solline">E<sub>x</sub> = 2jk/(jωε) = 2Z ⇒ E = +337 <span class="nvec">e</span><sub>x</sub> cos(ωt − kz) V/m</div><div class="solline">check: e<sub>x</sub> × e<sub>y</sub> = +e<sub>z</sub> ✓</div></div><div class="from">slides 2.4, 2.11, 2.15</div></div>
+    <div class="twist"><div class="num">TWIST 3</div><h4>Real field of E₀(e<sub>x</sub> − j e<sub>y</sub>)e<sup>j(ωt−kz)</sup></h4><p>Write E(z,t) and name the polarization.</p><button class="solbtn">Show solution ▾</button><div class="solbox"><div class="solline">−j = e<sup>−jπ/2</sup> ⇒ E<sub>y</sub> = E₀cos(ωt − kz − π/2) = E₀ sin(ωt − kz)</div><div class="solline">E = E₀cos(ωt−kz) e<sub>x</sub> + E₀ sin(ωt−kz) e<sub>y</sub> — Jones (1, −j): right-hand circular (slide 2.20)</div></div><div class="from">slides 2.20, 2.30</div></div>
+    <div class="twist"><div class="num">TWIST 4</div><h4>Aluminium wall instead of copper</h4><p>σ = 3.5·10⁷ S/m, 2.45 GHz. 3δ = ?</p><button class="solbtn">Show solution ▾</button><div class="solbox"><div class="solline">δ = 1/√(π·2.45·10⁹·1.2566·10⁻⁶·3.5·10⁷) = 1.72 µm</div><div class="solline">3δ = 5.2 µm</div></div><div class="from">slide 2.32</div></div>
+    <div class="twist"><div class="num">TWIST 5</div><h4>Power density of 3.2</h4><p>|S| for the wave of 3.2?</p><button class="solbtn">Show solution ▾</button><div class="solbox"><div class="solline">|S| = ½ E₀H₀ = ½·337·2 = 337 W/m²</div><div class="solline">= ½ |E₀|²/Z = ½·337²/168.5 ✓ (slide 2.12 with Z instead of Z₀)</div></div><div class="from">slides 2.11, 2.12</div></div>
+  </div></div></section>
+
+  <section class="panel" id="tab-sum"><div class="card"><h2>Summary</h2><div class="tw"><table class="t">
+    <tr><th>task</th><th>result</th></tr>
+    <tr><td>3.1</td><td class="m">k = 1.257 rad/m · λ = 5.00 m · Z = 125.6 Ω · v<sub>p</sub> = 1.0·10⁸ m/s</td></tr>
+    <tr><td>V 3.2</td><td class="m">k = 46.86 rad/m · E(z,t) = −337 e<sub>y</sub> cos(ωt − 46.86z) V/m (Z = 168.5 Ω)</td></tr>
+    <tr><td>3.3</td><td class="m">E = E₀cos(ωt − k<sub>z</sub>z) e<sub>x</sub> − E₀sin(ωt − k<sub>z</sub>z) e<sub>y</sub> — left-hand circular (1, j)</td></tr>
+    <tr><td>3.4</td><td class="m">(1, −j) + (1, j) = (2, 0) ⇒ linear; with a phase shift: tilted linear</td></tr>
+    <tr><td>3.5</td><td class="m">δ = 1.335 µm ⇒ wall ≥ 3δ = 4.0 µm</td></tr>
+  </table></div></div></section>
+  <footer>New Exercise #3 (WS 2026/27) · solved with the professor’s slides 2.4, 2.8, 2.11–2.20, 2.23, 2.26, 2.29, 2.30, 2.32.</footer>
+</div>
+<script>
+@@JS@@
+(function(){
+  const $=(i)=>document.getElementById(i);
+  function wave(){
+    const f=+$('w_f').value*1e6, er=+$('w_e').value, s=+$('w_s').value, w=2*Math.PI*f, eps=EPS0*er, mu=MU0;
+    const q=s/(w*eps), a=w*Math.sqrt(mu*eps/2)*Math.sqrt(Math.sqrt(1+q*q)-1), b=w*Math.sqrt(mu*eps/2)*Math.sqrt(Math.sqrt(1+q*q)+1);
+    let h=`ω = <b>${fmtN(w)}</b> 1/s · σ/(ωε) = <b>${fmtN(q)}</b> ${q===0?'(lossless)':q>100?'(good conductor, slide 2.29)':'(use slide 2.28)'}<br>`;
+    if(q===0){const k=w*Math.sqrt(mu*eps);h+=`k = ω√(με) = <b>${fmtN(k)}</b> rad/m · λ = 2π/k = <b>${fmtN(2*Math.PI/k)}</b> m<br>Z = √(μ/ε) = <b>${fmtN(Math.sqrt(mu/eps))}</b> Ω · v<sub>p</sub> = ω/k = <b>${fmtN(w/k)}</b> m/s · n = <b>${fmtN(Math.sqrt(er))}</b>`;}
+    else h+=`α = <b>${fmtN(a)}</b> 1/m · β = <b>${fmtN(b)}</b> rad/m (slide 2.28)<br>δ = 1/α = <b>${fmtN(1/a)}</b> m ${q>100?`· good-conductor form 1/√(πfμσ) = <b>${fmtN(1/Math.sqrt(Math.PI*f*mu*s))}</b> m (slide 2.32)`:''}<br>3δ = <b>${fmtN(3/a)}</b> m`;
+    $('w_out').innerHTML=h;
+  }
+  ['w_f','w_e','w_s'].forEach(i=>$(i).addEventListener('input',wave)); wave();
+  // polarization: real field at z = 0 with time factor e^{+jωt} (as on the sheet)
+  const svg=$('p_svg'); const C={x:'#5b8cff',L:'#5fd0bd',R:'#ff8a5c',S:'#ffb347'};
+  const J={L:[[1,0],[0,1]],R:[[1,0],[0,-1]],E:[[1,0],[0,-0.5]]};
+  function comps(sel,t){ // returns list of [label, [Ex,Ey] real], component phasors as [re,im]
+    const real=(jv)=>[jv[0][0]*Math.cos(t)-jv[0][1]*Math.sin(t), jv[1][0]*Math.cos(t)-jv[1][1]*Math.sin(t)];
+    const sh=(jv,p)=>jv.map(([re,im])=>[re*Math.cos(p)-im*Math.sin(p), re*Math.sin(p)+im*Math.cos(p)]);
+    if(sel==='L')return[['LHCP (1, j)',real(J.L),C.L]]; if(sel==='R')return[['RHCP (1, −j)',real(J.R),C.R]]; if(sel==='E')return[['elliptical',real(J.E),C.L]];
+    const p=sel==='LRp'?Math.PI/3:0, l=real(sh(J.L,p)), r=real(J.R); return[['LHCP',l,C.L],['RHCP',r,C.R],['sum',[l[0]+r[0],l[1]+r[1]],C.S]];
+  }
+  let t0=performance.now();
+  function frame(now){
+    const sel=$('p_sel').value, t=((now-t0)/1000)*1.6; clr(svg);
+    const cx=210,cy=150,R=55;
+    arr(svg,cx-135,cy,cx+135,cy,'#3a4658',1);arr(svg,cx,cy+130,cx,cy-130,'#3a4658',1);txt(svg,cx+128,cy+16,'x');txt(svg,cx+8,cy-118,'y');
+    const trace=[];for(let i=0;i<=120;i++){const c=comps(sel,i/120*2*Math.PI);const v=c[c.length-1][1];trace.push(`${cx+v[0]*R},${cy-v[1]*R}`);}
+    svg.appendChild(el('polyline',{points:trace.join(' '),fill:'none',stroke:'#2e3a4c','stroke-width':2}));
+    comps(sel,t).forEach(([lab,v,c],i,all)=>{arr(svg,cx,cy,cx+v[0]*R,cy-v[1]*R,c,i===all.length-1?3:2);txt(svg,12,20+16*i,lab,c,12);});
+    const v=comps(sel,t).slice(-1)[0][1];
+    $('p_out').innerHTML=`ωt = ${((t*180/Math.PI)%360).toFixed(0)}° · E<sub>x</sub> = <b>${v[0].toFixed(2)}</b>·E₀ · E<sub>y</sub> = <b>${v[1].toFixed(2)}</b>·E₀ · |E| = <b>${Math.hypot(v[0],v[1]).toFixed(2)}</b>·E₀`+(sel.startsWith('LR')?' — the y-parts cancel along a fixed line ⇒ linear':'');
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Exercise 15 — Rectangular Aperture Antenna</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Syne:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a0c10;--bg2:#111318;--bg3:#181c24;--bg4:#1e2330;
+--border:rgba(255,255,255,0.07);--border2:rgba(255,255,255,0.14);
+--text:#e8eaf0;--text2:#c2c6d6;--text3:#9096ac;--muted:#7a8099;--dim:#3d4460;
+--blue:#5b8df6;--blue2:#8fb2ff;--green:#3ecfaa;--teal2:#5fe3c0;--orange:#f0854a;
+--purple:#c97cf4;--yellow:#f5c842;--red:#f0554a;--amber:#f0a83a;
+--acc:#8fb2ff;--acc2:#c97cf4;
+--mono:'JetBrains Mono',monospace;--sans:'Syne',sans-serif;}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);font-size:14px;line-height:1.65}
+.container{max-width:1100px;margin:0 auto;padding:0 24px}
+.nav{background:rgba(10,12,16,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--border2);position:sticky;top:0;z-index:300}
+.nav-inner{max-width:1100px;margin:0 auto;padding:0 24px;display:flex;align-items:center;gap:4px;height:52px;overflow-x:auto;scrollbar-width:none}
+.nav-inner::-webkit-scrollbar{display:none}
+.nav-brand{font-family:var(--mono);font-weight:700;font-size:12px;color:var(--acc);letter-spacing:.04em;padding-right:16px;border-right:1px solid var(--border2);margin-right:8px;flex-shrink:0}
+.nav a{color:var(--muted);text-decoration:none;font-size:11.5px;font-weight:500;padding:6px 10px;border-radius:6px;white-space:nowrap;font-family:var(--mono);transition:all .15s;flex-shrink:0}
+.nav a:hover{color:var(--text);background:var(--bg3)}
+.hero{padding:52px 0 36px;border-bottom:1px solid var(--border)}
+.tag{display:inline-block;font-family:var(--mono);font-size:11px;color:var(--acc);background:rgba(91,141,246,.1);border:1px solid rgba(91,141,246,.3);padding:4px 12px;border-radius:20px;margin-bottom:18px}
+h1{font-size:2.1rem;font-weight:800;letter-spacing:-.02em;margin-bottom:12px}
+.hero p{color:var(--text3);font-size:14.5px;max-width:700px}
+section{padding:40px 0;border-bottom:1px solid var(--border)}
+.sec-head{display:flex;align-items:baseline;gap:12px;margin-bottom:20px;flex-wrap:wrap}
+.bar{width:4px;height:22px;background:linear-gradient(var(--acc),var(--acc2));border-radius:2px;display:inline-block}
+h2{font-size:1.4rem;font-weight:700;letter-spacing:-.01em}
+.sec-sub{color:var(--muted);font-size:12px;font-family:var(--mono)}
+.card{background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:18px 20px;margin-bottom:14px}
+.card .name{font-weight:700;font-size:14.5px;margin-bottom:8px;color:var(--text)}
+.formula{font-family:var(--mono);background:var(--bg4);border-radius:7px;padding:12px 14px;margin:10px 0;font-size:13.5px;color:var(--blue2);overflow-x:auto}
+.desc{color:var(--text3);font-size:13px;line-height:1.6}
+.note{color:var(--amber);font-size:12px;margin-top:8px;font-family:var(--mono)}
+.tip{color:var(--teal2);font-size:12.5px;margin-top:8px;font-family:var(--mono)}
+.step{display:flex;gap:14px;margin-bottom:18px}
+.step-num{flex-shrink:0;width:30px;height:30px;border-radius:8px;background:var(--bg4);border:1px solid var(--border2);display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-weight:700;color:var(--acc);font-size:13px}
+.step-content{flex:1}
+.step-content .stitle{font-weight:700;margin-bottom:4px;font-size:13.5px}
+.result-box{background:rgba(62,207,170,.08);border:1px solid rgba(62,207,170,.3);border-radius:10px;padding:14px 18px;margin-top:10px}
+.result-box .rlabel{font-family:var(--mono);font-size:10.5px;color:var(--teal2);text-transform:uppercase;letter-spacing:.05em;margin-bottom:4px}
+.result-box .rval{font-family:var(--mono);font-size:15px;color:var(--text);font-weight:700}
+canvas{width:100%;background:var(--bg2);border:1px solid var(--border2);border-radius:12px;display:block}
+.calc-panel{background:var(--bg2);border:1px solid var(--border2);border-radius:14px;padding:22px;margin-top:16px}
+.calc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+.calc-row{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.calc-row label{font-size:11.5px;color:var(--text3);width:120px;flex-shrink:0;font-family:var(--mono)}
+.calc-row input,.calc-row select{flex:1;background:var(--bg4);border:1px solid var(--border2);border-radius:6px;padding:7px 10px;color:var(--text);font-family:var(--mono);font-size:12.5px}
+.calc-out-row{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--border);font-family:var(--mono);font-size:12.5px}
+.calc-out-row span:first-child{color:var(--muted)}
+.calc-out-row span:last-child{color:var(--teal2);font-weight:700;text-align:right}
+.twist-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.twist-card{background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:16px;cursor:pointer;transition:border .15s}
+.twist-card:hover{border-color:var(--acc)}
+.twist-card .tcat{font-family:var(--mono);font-size:10px;color:var(--acc);text-transform:uppercase;margin-bottom:6px}
+.twist-card .tq{font-size:13px;font-weight:600;margin-bottom:8px}
+.twist-card .tans{font-size:12px;color:var(--text3);max-height:0;overflow:hidden;transition:max-height .3s}
+.twist-card.open .tans{max-height:600px;margin-top:8px}
+.twist-card .thint{font-family:var(--mono);font-size:10.5px;color:var(--dim)}
+.tbl-wrap{background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:6px 12px;overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+th{text-align:left;color:var(--muted);font-family:var(--mono);font-weight:500;font-size:11px;text-transform:uppercase;padding:8px 12px;border-bottom:1px solid var(--border2)}
+td{padding:9px 12px;border-bottom:1px solid var(--border);color:var(--text2)}
+td.mono{font-family:var(--mono)}
+.controls-row{display:flex;gap:16px;flex-wrap:wrap;margin-top:14px;align-items:center}
+.controls-row label{font-family:var(--mono);font-size:11.5px;color:var(--text3);display:flex;align-items:center;gap:6px}
+.controls-row input[type=range]{width:130px}
+.catcount{display:inline-block;background:var(--bg4);color:var(--acc);font-family:var(--mono);font-size:11px;padding:3px 10px;border-radius:12px;margin-left:8px}
+ul.tips{padding-left:20px;color:var(--text2);font-size:13px;line-height:2}
+footer{padding:30px 0;text-align:center;color:var(--dim);font-family:var(--mono);font-size:11px}
+</style></head><body>
+
+<nav class="nav"><div class="nav-inner">
+<span class="nav-brand">EXERCISE 15</span>
+<a href="#problem">Problem</a><a href="#theory">Theory</a><a href="#solution">Solution</a>
+<a href="#viz">Aperture Tool</a><a href="#taper">Taper Table</a><a href="#twoways">Two D&#8320; Methods</a>
+<a href="#tips">Tips</a><a href="#calc">Calculator</a><a href="#twists">Twists</a>
+</div></nav>
+
+<div class="hero"><div class="container">
+<div class="tag">Field Theory &middot; Exercise 15 &middot; Rectangular Aperture</div>
+<h1>Exercise 15 &mdash; Rectangular Aperture Antenna</h1>
+<p>A rectangular aperture with l&#8339; = l&#8342; = 4&lambda; at 10 GHz, uniform current distribution. Find the directivity, the HPBW and the FNBW. Apertures are the continuous-source limit of arrays &mdash; and horns, reflectors and patch arrays all reduce to this analysis.</p>
+</div></div>
+
+<section id="problem"><div class="container">
+<div class="sec-head"><span class="bar"></span><h2>The Problem</h2></div>
+<div class="card">
+<div class="name">Given (original exercise wording)</div>
+<div class="desc">A rectangular aperture with the dimensions l&#8339; = l&#8342; = 4&lambda; is operated at a frequency of 10 GHz. Calculate the directivity, the HPBW and the FNBW for a uniform current distribution.</div>
+<div class="formula">l&#8339; = l&#8342; = 4&lambda; &nbsp;|&nbsp; f = 10 GHz &nbsp;|&nbsp; uniform distribution (c&#8339; = c&#8342; = 1)</div>
+</div>
+</div></section>
+
+<section id="theory"><div class="container">
+<div class="sec-head"><span class="bar"></span><h2>Theory &mdash; From Space Factor to Directivity</h2></div>
+<div class="card">
+<div class="name">The aperture is a continuous array</div>
+<div class="desc">Where a discrete array sums contributions from N elements, a continuous aperture integrates over its surface. The array factor becomes the <b>space factor</b>:</div>
+<div class="formula">SF = &int;&int; I(x,y)&middot;e<sup>j&alpha;(x,y)</sup>&middot;e<sup>jk(x sin&theta;cos&phi; &minus; y sin&theta;sin&phi;)</sup> dx dy</div>
+<div class="desc">For a uniform rectangular aperture this integral separates into x and y parts, each producing a sinc function.</div>
+</div>
+<div class="card">
+<div class="name">Resulting far field (uniform rectangular aperture)</div>
+<div class="formula">E(&theta;,&phi;) &prop; sin&theta; &middot; a&middot;b &middot; si(&frac12;ka sin&theta;cos&phi;) &middot; si(&frac12;kb sin&theta;sin&phi;)</div>
+<div class="desc">si(x) = sin(x)/x. The pattern is a product of two sinc functions &mdash; one per aperture dimension &mdash; which is why the two principal planes can be analysed completely independently.</div>
+</div>
+<div class="card">
+<div class="name">Directivity of a rectangular aperture (exam sheet)</div>
+<div class="formula">D&#8320; &asymp; &pi; &middot; D&#8339; &middot; D&#8342; &nbsp;&nbsp;with&nbsp;&nbsp; D&#8339; = c&#8339;&middot;(2l&#8339;/&lambda;) &nbsp;,&nbsp; D&#8342; = c&#8342;&middot;(2l&#8342;/&lambda;)</div>
+<div class="tip">Why the factor 2l/&lambda;? Because an aperture of physical length l behaves like an array of effective length l, and the "2" carries the same role as in the array formula D&#8320;&asymp;2Nd/&lambda;. Apertures and arrays are the same physics.</div>
+</div>
+<div class="card">
+<div class="name">Beamwidths for a uniform aperture</div>
+<div class="formula">FNBW: first null where si(&middot;)=0 &rArr; sin&theta; = &lambda;/l &nbsp;&rArr;&nbsp; &theta;_null = sin&#8315;&sup1;(&lambda;/l)</div>
+<div class="formula">HPBW &asymp; 0.886&middot;&lambda;/l (rad) for a uniform line source, and FNBW &asymp; 2&times;HPBW</div>
+<div class="desc">These are the same relations as the large-array case with Nd replaced by the aperture length l &mdash; again showing the array/aperture equivalence.</div>
+</div>
+</div></section>
+
+<section id="solution"><div class="container">
+<div class="sec-head"><span class="bar"></span><h2>Complete Solution</h2></div>
+<div class="step"><div class="step-num">1</div><div class="step-content">
+<div class="stitle">Wavelength and physical size</div>
+<div class="formula">&lambda; = c/f = 3&times;10&#8312;/10&times;10&#8313; = 0.03 m = 3 cm</div>
+<div class="formula">l&#8339; = l&#8342; = 4&lambda; = 4&times;0.03 = 0.12 m = 12 cm</div>
+<div class="desc">A 12 cm &times; 12 cm aperture &mdash; a typical horn-antenna mouth at X-band.</div>
+</div></div>
+<div class="step"><div class="step-num">2</div><div class="step-content">
+<div class="stitle">Directivity &mdash; uniform taper means c = 1</div>
+<div class="formula">D&#8339; = c&#8339;&middot;2l&#8339;/&lambda; = 1&times;2&times;4 = 8 &nbsp;&nbsp;|&nbsp;&nbsp; D&#8342; = 1&times;2&times;4 = 8</div>
+<div class="formula">D&#8320; &asymp; &pi;&middot;D&#8339;&middot;D&#8342; = &pi;&times;8&times;8 = 64&pi; = 201.06</div>
+<div class="formula">D&#8320;(dBi) = 10log&#8321;&#8320;(201.06) = 23.03 dBi</div>
+<div class="desc">Note that l&#8339;/&lambda; = 4 is dimensionless, so &lambda; cancels &mdash; the frequency was only needed to find the physical size, not the directivity.</div>
+</div></div>
+<div class="step"><div class="step-num">3</div><div class="step-content">
+<div class="stitle">HPBW &mdash; using the uniform line-source approximation</div>
+<div class="formula">&theta;_HPBW &asymp; 0.886&middot;&lambda;/l = 0.886/4 = 0.2215 rad</div>
+<div class="formula">&rarr; 0.2215 &times; 180/&pi; = 12.69&deg;</div>
+<div class="desc">Symmetric aperture, so HPBW is the same in both principal planes.</div>
+</div></div>
+<div class="step"><div class="step-num">4</div><div class="step-content">
+<div class="stitle">FNBW &mdash; from the first sinc null</div>
+<div class="formula">sin&theta;_null = &lambda;/l = 1/4 = 0.25 &rArr; &theta;_null = sin&#8315;&sup1;(0.25) = 14.48&deg;</div>
+<div class="formula">FNBW = 2&times;&theta;_null = 28.96&deg; &asymp; 29&deg;</div>
+<div class="desc">Cross-check with the slide relation HPBW &asymp; FNBW/2: 28.96/2 = 14.5&deg;, versus the 12.69&deg; computed above. The two approximations agree to within about 1.8&deg;, which is expected since each is a different idealization.</div>
+</div></div>
+<div class="result-box"><div class="rlabel">Results</div><div class="rval">D&#8320; = 201 (23.0 dBi) &nbsp;|&nbsp; HPBW &asymp; 12.7&deg; &nbsp;|&nbsp; FNBW &asymp; 29&deg; &nbsp;|&nbsp; aperture 12 cm &times; 12 cm</div></div>
+</div></section>
+
+<section id="viz"><div class="container">
+<div class="sec-head"><span class="bar"></span><h2>Aperture &amp; Pattern Explorer</h2><span class="sec-sub">Change dimensions, watch the beam reshape</span></div>
+<canvas id="apCanvas" width="900" height="420"></canvas>
+<div class="controls-row">
+<label>l&#8339; (&times;&lambda;) <input type="range" id="v-lx" min="0.5" max="12" step="0.5" value="4"><span id="v-lx-val">4.0</span></label>
+<label>l&#8342; (&times;&lambda;) <input type="range" id="v-ly" min="0.5" max="12" step="0.5" value="4"><span id="v-ly-val">4.0</span></label>
+<label>taper
+<select id="v-taper"><option value="1">Uniform (c=1)</option><option value="0.81">Cosine (c=0.81)</option><option value="0.667">Cosine&sup2; (c=0.667)</option></select></label>
+</div>
+<div class="result-box"><div class="rlabel">Live</div><div class="rval" id="viz-out">&mdash;</div></div>
+</div></section>
+
+<section id="taper"><div class="container">
+<div class="sec-head"><span class="bar"></span><h2>Amplitude Taper &mdash; The Central Trade-off</h2></div>
+<div class="tbl-wrap"><table>
+<tr><th>Distribution</th><th>c (c&#8339;, c&#8342;)</th><th>Relative D&#8320;</th><th>Beamwidth</th><th>Side lobes</th></tr>
+<tr><td>Uniform</td><td class="mono">1</td><td class="mono">100% (max)</td><td>Narrowest</td><td>Highest (~&minus;13 dB)</td></tr>
+<tr><td>Cosine</td><td class="mono">0.81</td><td class="mono">66%</td><td>Wider</td><td>Lower (~&minus;23 dB)</td></tr>
+<tr><td>Cosine&sup2;</td><td class="mono">0.667</td><td class="mono">44%</td><td>Widest</td><td>Lowest (~&minus;32 dB)</td></tr>
+</table></div>
+<div class="card" style="margin-top:14px">
+<div class="name">Reading the table correctly</div>
+<div class="desc">D&#8320; &prop; c&#8339;&middot;c&#8342;, so a cosine taper in both planes gives 0.81&times;0.81 = 0.656 &rarr; about 66% of the uniform directivity (a loss of 1.83 dB). Cosine&sup2; gives 0.667&sup2; = 0.445 &rarr; 44% (a loss of 3.5 dB). You pay directivity to buy side-lobe suppression.</div>
+<div class="note">Same trade-off as array amplitude tapering in Exercise 11. Uniform excitation always maximizes directivity and always gives the worst side lobes &mdash; that's a general principle, not an aperture-specific quirk.</div>
+</div>
+</div></section>
+
+<section id="twoways"><div class="container">
+<div class="sec-head"><span class="bar"></span><h2>Two Ways to Get D&#8320; &mdash; Know Which to Use</h2></div>
+<div class="card">
+<div class="name">Method 1: from physical dimensions</div>
+<div class="formula">D&#8320; &asymp; &pi;&middot;c&#8339;(2l&#8339;/&lambda;)&middot;c&#8342;(2l&#8342;/&lambda;)</div>
+<div class="desc">Use when the question gives you the aperture SIZE and the illumination type. This is the Exercise 15 default.</div>
+</div>
+<div class="card">
+<div class="name">Method 2: from measured beamwidths</div>
+<div class="formula">D&#8320; &asymp; 4&pi;(0.935)/(HPBW&#8339;&middot;HPBW&#8342;) [rad&sup2;] &nbsp;&nbsp;=&nbsp;&nbsp; 38571/(HPBW&#8339;&middot;HPBW&#8342;) [deg&sup2;]</div>
+<div class="desc">Use when the question gives you MEASURED beamwidths and no physical size (the Exercise 14 measurement context).</div>
+</div>
+<div class="card">
+<div class="name">Do they agree?</div>
+<div class="desc">For our 4&lambda;&times;4&lambda; case: Method 1 gives 201. Method 2 with HPBW = 12.69&deg; in both planes gives 38571/(12.69&times;12.69) = 38571/161.0 = 239.6. About 0.8 dB apart &mdash; different idealizations of the same beam. Neither is "wrong"; use whichever matches the data you're given.</div>
+<div class="tip">Exam rule: physical dimensions given &rarr; Method 1. Only beamwidths given &rarr; Method 2. If both are given, the question is probably asking you to compare them and comment.</div>
+</div>
+</div></section>
+
+<section id="tips"><div class="container">
+<div class="sec-head"><span class="bar"></span><h2>Tips &amp; Tricks</h2></div>
+<div class="card"><ul class="tips">
+<li><b>l/&lambda; is dimensionless &mdash; &lambda; cancels in D&#8320;.</b> If the aperture is given in wavelengths, you don't need the frequency for directivity at all (only for the physical size).</li>
+<li><b>The factor 2 in D = c&middot;2l/&lambda; is easy to drop.</b> For l=4&lambda;, D&#8339;=8, not 4. Dropping it costs a factor of 4 in D&#8320; (6 dB).</li>
+<li><b>Don't forget the &pi;</b> in D&#8320;&asymp;&pi;D&#8339;D&#8342;. It's worth about 5 dB.</li>
+<li><b>Uniform means c = 1</b>, which is the maximum. Any taper reduces c and therefore D&#8320;.</li>
+<li><b>HPBW formulas give RADIANS.</b> Convert with &times;180/&pi; before reporting.</li>
+<li><b>Non-square apertures give elliptical beams:</b> the wider dimension produces the narrower beam in that plane. l&#8339; controls the beamwidth in the x-z plane and vice versa &mdash; they're independent.</li>
+<li><b>FNBW comes from the sinc null:</b> sin&theta;=&lambda;/l. For small angles sin&theta;&asymp;&theta;, so &theta;_null&asymp;&lambda;/l radians &mdash; a fast approximation for large apertures.</li>
+<li><b>Cross-check with HPBW&asymp;FNBW/2</b> from Part 6. If your two numbers disagree by more than ~20%, recheck.</li>
+<li><b>Aperture efficiency and taper are the same idea</b> viewed from Exercise 14: uniform illumination gives &eta;_ap=100%, cosine gives ~66%.</li>
+<li><b>Apertures are 2-D, so they give pencil beams</b> &mdash; unlike linear arrays, which give fan beams. This is why the cone approximation is appropriate here but not for Exercise 11.</li>
+</ul></div>
+</div></section>
+
+<section id="calc"><div class="container">
+<div class="sec-head"><span class="bar"></span><h2>Live Calculator</h2></div>
+<div class="calc-panel"><div class="calc-grid">
+<div>
+<div class="calc-row"><label>l&#8339; (&times;&lambda;)</label><input type="number" id="c-lx" value="4" step="0.1"></div>
+<div class="calc-row"><label>l&#8342; (&times;&lambda;)</label><input type="number" id="c-ly" value="4" step="0.1"></div>
+<div class="calc-row"><label>f (GHz)</label><input type="number" id="c-f" value="10" step="0.1"></div>
+<div class="calc-row"><label>taper c
+<select id="c-taper"><option value="1">Uniform (1)</option><option value="0.81">Cosine (0.81)</option><option value="0.667">Cosine&sup2; (0.667)</option></select></label></div>
+</div>
+<div>
+<div class="calc-out-row"><span>&lambda;</span><span id="o-lam">0.0300 m</span></div>
+<div class="calc-out-row"><span>physical size</span><span id="o-size">0.120 &times; 0.120 m</span></div>
+<div class="calc-out-row"><span>D&#8339; / D&#8342;</span><span id="o-dxdy">8.00 / 8.00</span></div>
+<div class="calc-out-row"><span>D&#8320;</span><span id="o-d0">201.06 (23.03 dBi)</span></div>
+<div class="calc-out-row"><span>HPBW&#8339;</span><span id="o-hpx">12.69&deg;</span></div>
+<div class="calc-out-row"><span>HPBW&#8342;</span><span id="o-hpy">12.69&deg;</span></div>
+<div class="calc-out-row"><span>FNBW&#8339;</span><span id="o-fnx">28.96&deg;</span></div>
+<div class="calc-out-row"><span>FNBW&#8342;</span><span id="o-fny">28.96&deg;</span></div>
+<div class="calc-out-row"><span>D&#8320; via 38571 formula</span><span id="o-d0alt">239.6 (23.8 dBi)</span></div>
+<div class="calc-out-row"><span>far-field r_min</span><span id="o-ff">1.152 m</span></div>
+</div>
+</div></div>
+</div></section>
+
+<section id="twists"><div class="container">
+<div class="sec-head"><span class="bar"></span><h2>Exam Twist Variants<span class="catcount" id="twistcount"></span></h2><span class="sec-sub">Click any card to reveal</span></div>
+<div class="twist-grid">
+
+<div class="twist-card"><div class="tcat">A &middot; Different size</div><div class="tq">"Repeat for l&#8339; = l&#8342; = 8&lambda;. Find D&#8320; and HPBW."</div>
+<div class="tans">D&#8339;=D&#8342;=2&times;8=16. D&#8320;=&pi;(16)(16)=804.2 (29.05 dBi). HPBW=0.886/8=0.11075 rad=6.34&deg;. Doubling the aperture quadruples D&#8320; (+6 dB) and halves the beamwidth.</div>
+<div class="thint">Doubling aperture in BOTH dimensions gives +6 dB, since D&#8320;&prop;l&#8339;l&#8342;.</div></div>
+
+<div class="twist-card"><div class="tcat">A &middot; Rectangular (non-square)</div><div class="tq">"l&#8339; = 6&lambda;, l&#8342; = 3&lambda;, uniform. Find D&#8320; and both beamwidths."</div>
+<div class="tans">D&#8339;=12, D&#8342;=6. D&#8320;=&pi;(12)(6)=226.2 (23.54 dBi). HPBW&#8339;=0.886/6=0.1477 rad=8.46&deg;; HPBW&#8342;=0.886/3=0.2953 rad=16.92&deg;. Elliptical (fan) beam &mdash; narrow in x, twice as wide in y.</div>
+<div class="thint">Bigger dimension &rarr; narrower beam in that plane. The two planes are fully independent.</div></div>
+
+<div class="twist-card"><div class="tcat">A &middot; Physical units</div><div class="tq">"An aperture is 20 cm &times; 15 cm at 12 GHz. Find D&#8320;."</div>
+<div class="tans">&lambda;=0.025 m. l&#8339;/&lambda;=0.20/0.025=8; l&#8342;/&lambda;=0.15/0.025=6. D&#8339;=16, D&#8342;=12. D&#8320;=&pi;(16)(12)=603.2 (27.8 dBi).</div>
+<div class="thint">Convert physical dimensions to wavelengths FIRST, then apply the formula.</div></div>
+
+<div class="twist-card"><div class="tcat">B &middot; Taper</div><div class="tq">"Repeat the original 4&lambda;&times;4&lambda; problem with a cosine distribution in both planes."</div>
+<div class="tans">c&#8339;=c&#8342;=0.81. D&#8339;=D&#8342;=0.81&times;8=6.48. D&#8320;=&pi;(6.48)(6.48)=131.9 (21.2 dBi). That's 201&rarr;132, a loss of 1.83 dB versus uniform &mdash; the price paid for lower side lobes.</div>
+<div class="thint">Apply c to EACH dimension, so D&#8320; scales by c&sup2; overall.</div></div>
+
+<div class="twist-card"><div class="tcat">B &middot; Taper</div><div class="tq">"Cosine in x but uniform in y, 4&lambda;&times;4&lambda;. Find D&#8320;."</div>
+<div class="tans">D&#8339;=0.81&times;8=6.48; D&#8342;=1&times;8=8. D&#8320;=&pi;(6.48)(8)=162.9 (22.1 dBi). Loss of only 0.92 dB, since the taper affects one plane only.</div>
+<div class="thint">The two planes can have different tapers &mdash; apply each c to its own dimension.</div></div>
+
+<div class="twist-card"><div class="tcat">B &middot; Taper</div><div class="tq">"How much directivity is lost going from uniform to cosine&sup2; in both planes?"</div>
+<div class="tans">Ratio = (0.667/1)&sup2; = 0.445. In dB: 10log(0.445) = &minus;3.52 dB. The beam also broadens noticeably, but side lobes drop to roughly &minus;32 dB.</div>
+<div class="thint">Directivity ratio is always (c_new/c_old)&sup2; for a symmetric change.</div></div>
+
+<div class="twist-card"><div class="tcat">C &middot; Reversed / design</div><div class="tq">"Design a square uniform aperture giving 30 dBi at 15 GHz. Find its physical size."</div>
+<div class="tans">30 dBi &rarr; D&#8320;=1000. &pi;D&#8339;D&#8342;=1000 with D&#8339;=D&#8342;=D: &pi;D&sup2;=1000 &rArr; D=17.84. D=2l/&lambda; &rArr; l=8.92&lambda;. &lambda;=0.02 m, so l=0.178 m &asymp; 17.8 cm square.</div>
+<div class="thint">Work backwards: D&#8320;&rarr;D&#8339;&rarr;l/&lambda;&rarr;physical l.</div></div>
+
+<div class="twist-card"><div class="tcat">C &middot; Reversed / design</div><div class="tq">"What aperture length gives a 2&deg; HPBW?"</div>
+<div class="tans">2&deg;=0.03491 rad. l=0.886&lambda;/0.03491=25.4&lambda;. At 10 GHz that's 25.4&times;0.03=0.76 m.</div>
+<div class="thint">Invert the HPBW relation for l. Beamwidth is set purely by aperture size in wavelengths.</div></div>
+
+<div class="twist-card"><div class="tcat">C &middot; Reversed / design</div><div class="tq">"An aperture must fit in a 10 cm &times; 10 cm box. What is the best possible gain at 30 GHz?"</div>
+<div class="tans">&lambda;=0.01 m, so l&#8339;=l&#8342;=10&lambda;. Best case is uniform illumination (c=1): D&#8339;=D&#8342;=20, D&#8320;=&pi;(400)=1256.6 (31.0 dBi). Any taper or loss reduces this &mdash; it's the theoretical ceiling for that size.</div>
+<div class="thint">Uniform illumination always gives the maximum achievable directivity for a fixed aperture.</div></div>
+
+<div class="twist-card"><div class="tcat">D &middot; Beamwidths</div><div class="tq">"Find the FNBW for l = 2&lambda; and compare with the small-angle approximation."</div>
+<div class="tans">Exact: sin&theta;=&lambda;/l=0.5 &rArr; &theta;=30&deg;, FNBW=60&deg;. Small-angle: &theta;&asymp;&lambda;/l=0.5 rad=28.6&deg;, FNBW=57.3&deg;. About 4.5% error &mdash; the approximation degrades for small apertures where the angles aren't small.</div>
+<div class="thint">Use sin&#8315;&sup1; exactly for small apertures; the linear approximation is fine only for large ones.</div></div>
+
+<div class="twist-card"><div class="tcat">D &middot; Beamwidths</div><div class="tq">"Verify the relation HPBW &asymp; FNBW/2 for the 4&lambda; aperture."</div>
+<div class="tans">FNBW=28.96&deg; so FNBW/2=14.48&deg;. Direct HPBW formula gives 12.69&deg;. They agree to about 1.8&deg; (14%) &mdash; the slide relation is a rule of thumb, not an identity, and the discrepancy is expected.</div>
+<div class="thint">Stating that these are two different approximations (rather than one being wrong) is the mature answer.</div></div>
+
+<div class="twist-card"><div class="tcat">D &middot; Beamwidths</div><div class="tq">"Where is the first side lobe of a uniform aperture, and at what level?"</div>
+<div class="tans">The uniform aperture's pattern is a sinc, whose first side lobe sits at &minus;13.2 dB &mdash; identical to the uniform linear array. Its peak falls roughly midway between the first and second nulls, near sin&theta;&asymp;1.43&lambda;/l.</div>
+<div class="thint">&minus;13.2 dB is universal for uniform illumination, array or aperture. Same Fourier pair.</div></div>
+
+<div class="twist-card"><div class="tcat">E &middot; Frequency</div><div class="tq">"The same physical 12 cm &times; 12 cm aperture is used at 20 GHz instead of 10 GHz. What changes?"</div>
+<div class="tans">&lambda; halves to 0.015 m, so l/&lambda; doubles to 8. D&#8339;=D&#8342;=16, D&#8320;=&pi;(256)=804.2 (29.05 dBi) &mdash; up 6 dB. HPBW halves to 6.34&deg;. Bigger electrical aperture at the same physical size.</div>
+<div class="thint">Fixed physical size + doubled frequency = doubled electrical size = +6 dB.</div></div>
+
+<div class="twist-card"><div class="tcat">E &middot; Frequency</div><div class="tq">"At what frequency does a 15 cm square aperture achieve 25 dBi (uniform)?"</div>
+<div class="tans">25 dBi &rarr; D&#8320;=316.2. &pi;D&sup2;=316.2 &rArr; D=10.03 &rArr; l/&lambda;=5.02. &lambda;=0.15/5.02=0.0299 m &rArr; f=c/&lambda;=10.0 GHz.</div>
+<div class="thint">Same inversion chain, ending in &lambda;&rarr;f rather than &lambda;&rarr;l.</div></div>
+
+<div class="twist-card"><div class="tcat">F &middot; Mixed with far-field</div><div class="tq">"Find the far-field distance for the original 4&lambda;&times;4&lambda; aperture at 10 GHz."</div>
+<div class="tans">The largest dimension is the diagonal: D=&radic;(0.12&sup2;+0.12&sup2;)=0.1697 m. r&gt;2D&sup2;/&lambda;=2(0.0288)/0.03=1.92 m. (Using just the side 0.12 m gives 0.96 m &mdash; the diagonal is the stricter, more correct choice.)</div>
+<div class="thint">For rectangular apertures, D is the DIAGONAL, not the side. A subtle trap.</div></div>
+
+<div class="twist-card"><div class="tcat">F &middot; Mixed with Ex.10</div><div class="tq">"Express the 4&lambda;&times;4&lambda; aperture's beam as an equivalent cone half-angle."</div>
+<div class="tans">D&#8320;=201=2/(1&minus;cos&theta;&#8320;) &rArr; 1&minus;cos&theta;&#8320;=0.009950 &rArr; cos&theta;&#8320;=0.99005 &rArr; &theta;&#8320;=8.09&deg;. Full equivalent cone angle 16.2&deg; &mdash; comparable to the 12.7&deg; HPBW, which makes sense since apertures produce genuine pencil beams.</div>
+<div class="thint">Unlike a linear array, the cone equivalence is meaningful here because the beam is narrow in BOTH planes.</div></div>
+
+<div class="twist-card"><div class="tcat">F &middot; Mixed with Ex.12</div><div class="tq">"This aperture (&epsilon;_rad=85%) transmits 35 dBm over 25 km at 10 GHz to a 20 dBi receiver. Find P_r."</div>
+<div class="tans">G_t=23.03+10log(0.85)=23.03&minus;0.71=22.32 dBi. &lambda;=0.03 m. L_fs=20log(4&pi;&times;25000/0.03)=20log(1.047e7)=140.4 dB. P_r=35+22.32+20&minus;140.4=&minus;63.1 dBm.</div>
+<div class="thint">Aperture directivity &rarr; gain &rarr; Friis. The standard cross-exercise pipeline.</div></div>
+
+<div class="twist-card"><div class="tcat">F &middot; Mixed with Ex.14</div><div class="tq">"The aperture measures a_e = 0.012 m&sup2; at 10 GHz. What is its aperture efficiency?"</div>
+<div class="tans">Physical area = 0.12&times;0.12 = 0.0144 m&sup2;. &eta;_ap = 0.012/0.0144 = 83.3%. Cross-check the gain: G=4&pi;a_e/&lambda;&sup2;=12.566(0.012)/0.0009=167.6 (22.2 dBi), a bit under the ideal 201 &mdash; consistent with 83% efficiency.</div>
+<div class="thint">&eta;_ap ties Ex.15's theoretical directivity to Ex.14's measured aperture.</div></div>
+
+<div class="twist-card"><div class="tcat">G &middot; Mixed with Ex.11</div><div class="tq">"Compare this aperture with a linear array of the same 4&lambda; length. Why is the directivity so different?"</div>
+<div class="tans">Linear array (Nd=4&lambda;): D&#8320;&asymp;2(4)=8 (9.0 dBi) &mdash; narrow in one plane only, a fan beam. Aperture (4&lambda;&times;4&lambda;): D&#8320;=201 (23.0 dBi) &mdash; narrow in BOTH planes, a pencil beam. The aperture is 2-D, so it confines power in two dimensions instead of one.</div>
+<div class="thint">Dimensionality is the whole story: 1-D array = fan beam, 2-D aperture = pencil beam.</div></div>
+
+<div class="twist-card"><div class="tcat">G &middot; Mixed with Ex.11</div><div class="tq">"How many &lambda;/2-spaced elements would a planar array need to match this aperture's directivity?"</div>
+<div class="tans">A 4&lambda;&times;4&lambda; area with &lambda;/2 spacing holds 8&times;8 = 64 elements. D&#8320;&asymp;&pi;(2&times;4)(2&times;4)=201, matching the continuous aperture &mdash; confirming that a &lambda;/2-sampled array is essentially equivalent to the continuous aperture of the same size.</div>
+<div class="thint">&lambda;/2 sampling is the discrete equivalent of continuous illumination &mdash; the array/aperture bridge.</div></div>
+
+<div class="twist-card"><div class="tcat">H &middot; Conceptual</div><div class="tq">"Why does the aperture directivity formula contain 2l/&lambda; rather than l/&lambda;?"</div>
+<div class="tans">The same factor 2 appears in the array formula D&#8320;&asymp;2Nd/&lambda;. It arises from the directivity integral for a line source of length l: the beam solid angle in that plane scales as &lambda;/(2l), so directivity scales as 2l/&lambda;. It reflects that the source radiates into a half-space pattern whose width is set by the aperture's electrical length.</div>
+<div class="thint">Recognizing that arrays and apertures share the same 2l/&lambda; scaling is the key insight.</div></div>
+
+<div class="twist-card"><div class="tcat">H &middot; Conceptual</div><div class="tq">"Can aperture efficiency exceed 100%?"</div>
+<div class="tans">Not for a conventional aperture. &eta;_ap=a_e/A_phys&le;1, with equality only for perfectly uniform illumination with no losses, spillover, or blockage. Real horns and reflectors run 50&ndash;70%. (Exotic superdirective designs can nominally exceed it but are impractical &mdash; extremely narrowband and lossy.)</div>
+<div class="thint">If you compute &eta;&gt;100%, you almost certainly used dBi instead of linear gain.</div></div>
+
+<div class="twist-card"><div class="tcat">H &middot; Conceptual</div><div class="tq">"Why does a wider aperture give a narrower beam?"</div>
+<div class="tans">Because the far-field pattern is the Fourier transform of the aperture illumination. A wider function in space transforms to a narrower function in angle &mdash; the standard Fourier reciprocity. Physically, a wider aperture means a larger path-length spread across it, so contributions fall out of phase after a smaller change in angle.</div>
+<div class="thint">Either the Fourier argument or the path-length argument earns full marks.</div></div>
+
+</div></div></section>
+
+<footer>Field Theory &middot; Exercise 15 &middot; Rectangular Aperture Antenna &middot; all formulas from Part 8 slides and the exam equation sheet</footer>
+
+<script>
+var tc=document.getElementById('twistcount');
+if(tc) tc.textContent = document.querySelectorAll('.twist-card').length + ' variants';
+document.querySelectorAll('.twist-card').forEach(function(c){
+  c.addEventListener('click',function(){c.classList.toggle('open');});
+});
+
+var cv=document.getElementById('apCanvas'), c=cv.getContext('2d');
+function si(x){ if(Math.abs(x)<1e-9) return 1; return Math.sin(x)/x; }
+function draw(){
+  var lx=parseFloat(document.getElementById('v-lx').value);
+  var ly=parseFloat(document.getElementById('v-ly').value);
+  var cc=parseFloat(document.getElementById('v-taper').value);
+  document.getElementById('v-lx-val').textContent=lx.toFixed(1);
+  document.getElementById('v-ly-val').textContent=ly.toFixed(1);
+  var W=cv.width,H=cv.height;c.clearRect(0,0,W,H);
+  // LEFT: aperture drawing
+  var ox=W*0.20, oy=H*0.46, sc=13;
+  var w=lx*sc, h=ly*sc;
+  c.strokeStyle='#8fb2ff';c.lineWidth=2;
+  c.strokeRect(ox-w/2,oy-h/2,w,h);
+  var grad=c.createLinearGradient(ox-w/2,0,ox+w/2,0);
+  if(cc===1){grad.addColorStop(0,'rgba(143,178,255,0.30)');grad.addColorStop(1,'rgba(143,178,255,0.30)');}
+  else{grad.addColorStop(0,'rgba(143,178,255,0.05)');grad.addColorStop(0.5,'rgba(143,178,255,0.38)');grad.addColorStop(1,'rgba(143,178,255,0.05)');}
+  c.fillStyle=grad;c.fillRect(ox-w/2,oy-h/2,w,h);
+  c.fillStyle='#7a8099';c.font='11px JetBrains Mono, monospace';
+  c.fillText('l_x = '+lx.toFixed(1)+'λ',ox-w/2,oy-h/2-9);
+  c.save();c.translate(ox-w/2-12,oy);c.rotate(-Math.PI/2);
+  c.fillText('l_y = '+ly.toFixed(1)+'λ',-24,0);c.restore();
+  c.fillStyle='#5fe3c0';c.font='10.5px JetBrains Mono, monospace';
+  var tn = cc===1?'uniform':(cc===0.81?'cosine taper':'cosine² taper');
+  c.fillText(tn,ox-w/2,oy+h/2+20);
+  // RIGHT: pattern cuts
+  var pL=W*0.47,pT=26,pw=W*0.47,ph=H-92;
+  c.strokeStyle='rgba(255,255,255,0.07)';c.fillStyle='#7a8099';c.font='10px JetBrains Mono, monospace';
+  for(var v=0;v<=1.001;v+=0.25){var y=pT+(1-v)*ph;c.beginPath();c.moveTo(pL,y);c.lineTo(pL+pw,y);c.stroke();c.fillText(v.toFixed(2),pL-30,y+4);}
+  for(var dg=-90;dg<=90;dg+=30){var x=pL+((dg+90)/180)*pw;c.beginPath();c.moveTo(x,pT);c.lineTo(x,pT+ph);c.stroke();c.fillText(dg+'°',x-10,pT+ph+15);}
+  c.fillText('θ — principal-plane cuts |F|',pL+pw/2-70,pT+ph+32);
+  // x-cut (blue) and y-cut (teal)
+  [[lx,'#5b8df6','x'],[ly,'#3ecfaa','y']].forEach(function(pair){
+    var L=pair[0];
+    c.strokeStyle=pair[1];c.lineWidth=2;c.beginPath();
+    for(var dg=-90;dg<=90;dg+=0.25){
+      var th=dg*Math.PI/180;
+      var u=Math.PI*L*Math.sin(th);
+      var v=Math.abs(si(u));
+      var x=pL+((dg+90)/180)*pw, y=pT+(1-v)*ph;
+      if(dg===-90)c.moveTo(x,y);else c.lineTo(x,y);
+    }
+    c.stroke();
+  });
+  c.fillStyle='#5b8df6';c.fillText('x-cut',pL+pw-70,pT+12);
+  c.fillStyle='#3ecfaa';c.fillText('y-cut',pL+pw-70,pT+26);
+  // outputs
+  var Dx=cc*2*lx, Dy=cc*2*ly, D0=Math.PI*Dx*Dy;
+  var hpx=(0.886/lx)*180/Math.PI, hpy=(0.886/ly)*180/Math.PI;
+  document.getElementById('viz-out').textContent='D_x='+Dx.toFixed(2)+', D_y='+Dy.toFixed(2)+' | D₀='+D0.toFixed(1)+' ('+(10*Math.log10(D0)).toFixed(2)+' dBi) | HPBW_x='+hpx.toFixed(2)+'°, HPBW_y='+hpy.toFixed(2)+'°';
+}
+['v-lx','v-ly','v-taper'].forEach(function(id){document.getElementById(id).addEventListener('input',draw);});
+draw();
+
+function calcUpdate(){
+  var lx=parseFloat(document.getElementById('c-lx').value)||4;
+  var ly=parseFloat(document.getElementById('c-ly').value)||4;
+  var f=parseFloat(document.getElementById('c-f').value)||10;
+  var cc=parseFloat(document.getElementById('c-taper').value);
+  var lam=0.3/f;
+  document.getElementById('o-lam').textContent=lam.toFixed(4)+' m';
+  var px=lx*lam, py=ly*lam;
+  document.getElementById('o-size').textContent=px.toFixed(3)+' × '+py.toFixed(3)+' m';
+  var Dx=cc*2*lx, Dy=cc*2*ly;
+  document.getElementById('o-dxdy').textContent=Dx.toFixed(2)+' / '+Dy.toFixed(2);
+  var D0=Math.PI*Dx*Dy;
+  document.getElementById('o-d0').textContent=D0.toFixed(2)+' ('+(10*Math.log10(D0)).toFixed(2)+' dBi)';
+  var hpx=(0.886/lx)*180/Math.PI, hpy=(0.886/ly)*180/Math.PI;
+  document.getElementById('o-hpx').textContent=hpx.toFixed(2)+'°';
+  document.getElementById('o-hpy').textContent=hpy.toFixed(2)+'°';
+  var fnx = (1/lx<=1)? 2*Math.asin(1/lx)*180/Math.PI : NaN;
+  var fny = (1/ly<=1)? 2*Math.asin(1/ly)*180/Math.PI : NaN;
+  document.getElementById('o-fnx').textContent=isNaN(fnx)?'no null (l<λ)':fnx.toFixed(2)+'°';
+  document.getElementById('o-fny').textContent=isNaN(fny)?'no null (l<λ)':fny.toFixed(2)+'°';
+  var alt=38571/(hpx*hpy);
+  document.getElementById('o-d0alt').textContent=alt.toFixed(1)+' ('+(10*Math.log10(alt)).toFixed(2)+' dBi)';
+  var diag=Math.sqrt(px*px+py*py);
+  var ff=2*diag*diag/lam;
+  document.getElementById('o-ff').textContent=ff.toFixed(3)+' m (using diagonal '+diag.toFixed(3)+' m)';
+}
+document.querySelectorAll('.calc-panel input, .calc-panel select').forEach(function(e){e.addEventListener('input',calcUpdate);});
+calcUpdate();
+</script></body></html>
