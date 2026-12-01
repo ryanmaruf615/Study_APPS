@@ -6,6 +6,7 @@
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
+    "build:static": "node scripts/build-static.js",
     "autostart:install": "powershell -ExecutionPolicy Bypass -File scripts/install-autostart.ps1",
     "autostart:remove": "powershell -ExecutionPolicy Bypass -File scripts/uninstall-autostart.ps1",
     "stop": "powershell -ExecutionPolicy Bypass -File scripts/stop-server.ps1"

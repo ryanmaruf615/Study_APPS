@@ -248,6 +248,21 @@ sign-in is remembered). Not uploaded (see `.gitignore`): `node_modules/` (run `n
 the local chat settings and `slides_review/_render/`. Keep the repository private: it contains the textbooks and the
 professor's slides.
 
+### Online version (GitHub Pages) — open it from anywhere, share it with friends
+
+Every push to `main` builds a static copy of the hub and publishes it with GitHub Pages
+(`.github/workflows/deploy-pages.yml` runs `node scripts/build-static.js`). The address is
+**`https://ryanmaruf615.github.io/Study_APPS/`**.
+
+- **Turn it on once:** repository **Settings → Pages → Build and deployment → Source: GitHub Actions**.
+  GitHub Pages for a *private* repository needs a paid plan (GitHub Pro); on the free plan the repository has to be public.
+- **What works online:** dashboard, search, every page, slides, exercises, the **Ask** button in its free *slide search* mode,
+  and the slide / exercise-sheet PDFs.
+- **What does not:** Claude answers in the chat (they need this PC's server and your key). Use the local hub for those.
+- **Not published:** the textbook PDFs in `Folder/` and their text (`data/knowledge/books.json`).
+- **Anyone with the link can open the site**, even when the repository itself is private.
+- Try the online build locally: `npm run build:static`, then open the files in `dist/` through any static web server.
+
 ---
 
 ## 4. Troubleshooting
