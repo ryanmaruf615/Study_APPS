@@ -149,10 +149,10 @@ A new model = one file in `public/v3d/scenes/` + one line in `SCENES` and the sl
 **Figures** — every graph, sketch, photo and simulation plot of the slides (all 8 decks, 168 figures) is shown inside its slide card, under
 the transcribed text; click a figure to enlarge it, the **Figures** switch in the top bar hides them.
 
-**New exercises** (menu “New exercises”, right after the lecture slides) — the professor’s WS 2026/27 sheets #1–#5
-(vector calculus, Maxwell’s equations, plane waves, interfaces, parallel-plate waveguides). Each page shows the sheet itself,
+**New exercises** (menu “New exercises”, right after the lecture slides) — the professor’s WS 2026/27 sheets #1–#6
+(vector calculus, Maxwell’s equations, plane waves, interfaces, parallel-plate and rectangular waveguides). Each page shows the sheet itself,
 one tab per task solved step by step with the slide equations (every “slide x.y” is a link), explorers, twists with solutions,
-notes on the sheet and a summary; the Study Coach works on all five.
+notes on the sheet and a summary; the Study Coach works on #1–#5.
 
 **Learning aids on the lecture pages** — under many slides an **In simple words** box explains the slide in plain
 language: a few short paragraphs plus a yellow **Example** (an everyday picture or a small number example) — 204 slides; every key term in the text is underlined with dots — hover or tap it for an easy definition
@@ -210,7 +210,7 @@ A round **Ask** button sits at the bottom right of every page — the dashboard,
 **Claude answers (with your Claude subscription).** When Claude Code is set up on this PC, the window is
 **Ask Claude · slides only**: Claude answers your question **only from the professor’s slides**. The hub hands it the
 slides that match your question and the slide you are on / the text you select, and Claude can look up any other slide
-itself (it can read the 8 slide transcriptions and nothing else — no files, no web, no tools that change anything).
+itself (it can read the 9 slide transcriptions and nothing else — no files, no web, no tools that change anything).
 Every answer lists **Slides cited in the answer** as links; follow-up questions keep the conversation. An answer takes
 about 10–30 s. Untick **Claude answer** under the input box to just list matching slides instead.
 
@@ -224,7 +224,7 @@ in your Claude account settings, leave it off to keep it free.)
 **Slide search (no AI).** Without Claude Code, or with **Claude answer** unticked:
 
 - **Only the professor’s slides.** Type a topic, a formula name or a question. You get the matching slides of all
-  8 lectures (298 slides, each with its clean transcription) with your words highlighted, and two links per slide:
+  9 lectures (360 slides, each with its clean transcription) with your words highlighted, and two links per slide:
   **Open slide** (the slide card on its lecture page) and **Original slide (PDF)**.
 - **It knows where you are.** It looks at the page, the slide or section in view (the bar under the title shows it),
   the open tab and the text you selected (shown above the input box — ✕ removes it). Ask “explain this slide” or
@@ -345,6 +345,12 @@ no restart needed — just reload the browser.
 | `python tools/build_new_exercises.py` | Builds the five “New exercises” pages from `tools/new_exercises/` (+ sheet images from `pdfs/new pdfs/`) and adds them to `catalog.json` — afterwards run `slide_check.py` and `fix_notation.py` |
 
 The slide tools use **pypdfium2** (`pip install pypdfium2 pillow`) — it needs no Visual C++ runtime.
+
+**New Deck 6 + renumbering (2026-12-01):** the professor’s WS 2026/27 “Part 6 Optical waveguides” (62 slides) is now
+Lecture 6 (`slides/6.pdf`, `tools/lectures/L6.html`, notes in `slides_review/notes/deck6.md`). The three antenna decks moved up
+by one — old Lectures 6, 7, 8 are now **Lectures 7, 8, 9** (slide 6.45 → 7.45, 8.31 → 9.31). `python tools/remap_decks_6_8.py`
+rewrote every reference in one pass (slide keys, prose, anchors, slugs, figure / 3-D scene ids, chat-knowledge ids) and renamed
+the files; `--dry --leftovers` lists numbers it left alone for checking. New sheet #6 (rectangular waveguides) = New Exercise 6.
 
 **New Decks 2–5 (2026-11-20):** the professor’s WS 2026/27 “Part 2–5” PDFs replaced decks 2–5 (old ones in `slides/old/`);
 `python tools/remap_decks_2_5.py` rewrote every old slide number (mapping at the top of `slides_review/notes/deck2–5.md`).

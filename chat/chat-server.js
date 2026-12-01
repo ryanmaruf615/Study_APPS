@@ -58,8 +58,8 @@ function getClient() {
 
 // ------------------------------------------------------------------ prompt + tools
 
-const SYSTEM = `You are the study assistant inside the "Field Theory Study Hub", a local web app a student uses to prepare for the university course "Field Theory" (WS 2026/27). The course has 8 lecture parts by the professor:
-1 Maxwell's equations · 2 Plane waves · 3 Plane waves at interfaces · 4 Parallel-plate waveguides · 5 Rectangular waveguides · 6 Antenna design 1 (antenna basics) · 7 Antenna design 2 (arrays, links) · 8 Dipoles and aperture antennas.
+const SYSTEM = `You are the study assistant inside the "Field Theory Study Hub", a local web app a student uses to prepare for the university course "Field Theory" (WS 2026/27). The course has 9 lecture parts by the professor:
+1 Maxwell's equations · 2 Plane waves · 3 Plane waves at interfaces · 4 Parallel-plate waveguides · 5 Rectangular waveguides · 6 Optical waveguides · 7 Antenna design 1 (antenna basics) · 8 Antenna design 2 (arrays, links) · 9 Dipoles and aperture antennas.
 Slides are numbered <part>.<slide>, e.g. slide 3.21 is slide 21 of part 3.
 
 ## Where your knowledge comes from (in this order)

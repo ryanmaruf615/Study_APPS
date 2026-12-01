@@ -137,3 +137,15 @@ Workflow per deck (resume at the first unchecked box):
   `pages/new_exercise1–5_*.html` from `tools/new_exercises/` — sheet pages + cut figures, one tab per task (slide-cited steps),
   explorers, twists, sheet notes, summary; slide-check boxes in `tools/slide_check.py`; Coach content in `public/coach-new.js`.
 - PyMuPDF does not load on this PC (missing VC++ runtime) → `export_slides.py` / `render_deck.py` switched to pypdfium2.- 2026-11-20 (later): figures also cut for decks 6–8 (83 more: 33 / 29 / 21) — all 8 lectures now show their figures inline (168 in total, `public/slide-figs.js`). Checked: no broken images, interactive visuals of Lectures 7/8 unchanged.
+
+## 2026-12-01 — Lecture 6 Optical waveguides, antenna lectures renumbered, New Exercise 6, website
+- Professor's new “Part 6 Optical waveguides” (62 slides) = Lecture 6. Antenna decks 6/7/8 → 7/8/9 (`tools/remap_decks_6_8.py`:
+  5 232 references in one pass, 237 files renamed; leftovers reviewed by hand — book example/equation numbers and values untouched).
+  Chat/search regexes accept decks 1–9; chat system prompts list 9 parts; `slide_check.py` lists Lectures 1–9.
+- `tools/lectures/L6.html` + 47 figures (`extract_figures.py`), 20 simple-words boxes, 24 terms, 7 worked examples; notes in `deck6.md`.
+- New Exercise 6 (sheet #6, rectangular waveguides; the sheet's heading still says #5): TE20/TE02, TM11 from closed H loops,
+  TE01 fields via Faraday, steak δ with the general α (good-conductor form would be wrong), PCB ε_r and σ, filled copper guide 3.46 dB/m.
+  “Sheet resistance 1.72e-8 Ωm” is copper's resistivity; R_s = 0.0143 Ω.
+- `part_5 ... (1).pdf` uploaded by the user is identical to the current Part 5 deck.
+- Online version: GitHub Pages (`.github/workflows/deploy-pages.yml`, `scripts/build-static.js`).
+- Regression: 74/74 pages without JS errors / failed requests / broken images, locally and in the static build; 1 228 slide anchors resolve.

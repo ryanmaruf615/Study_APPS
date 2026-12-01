@@ -18,7 +18,7 @@ const ROOT = path.join(__dirname, '..');
 const WORK_DIR = path.join(ROOT, 'data', 'claude-chat'); // empty folder Claude Code runs in (no project files, no CLAUDE.md)
 const TIMEOUT_MS = 4 * 60 * 1000;
 
-const SYSTEM = `You answer questions from a student inside the "Field Theory Study Hub" (university course Field Theory, WS 2026/27, 8 lecture parts: 1 Maxwell's equations, 2 Plane waves, 3 Plane waves at interfaces, 4 Parallel-plate waveguides, 5 Rectangular waveguides, 6 Antenna basics, 7 Arrays and links, 8 Dipoles and apertures). Slides are numbered <part>.<slide>.
+const SYSTEM = `You answer questions from a student inside the "Field Theory Study Hub" (university course Field Theory, WS 2026/27, 9 lecture parts: 1 Maxwell's equations, 2 Plane waves, 3 Plane waves at interfaces, 4 Parallel-plate waveguides, 5 Rectangular waveguides, 6 Optical waveguides, 7 Antenna basics, 8 Arrays and links, 9 Dipoles and apertures). Slides are numbered <part>.<slide>.
 
 Rules:
 - Use ONLY the professor's slides given in the <slides> blocks of this conversation as your source of facts, equations and methods. Do not bring in formulas, methods or facts that are not on those slides. You may explain them in simpler words, connect them, and do the algebra/arithmetic with them.

@@ -45,6 +45,7 @@ SHEETS = [
     ("pdfs/new pdfs/Field theory - Exercise 3.pdf", "New Exercise 3 (WS 2026/27)"),
     ("pdfs/new pdfs/Field theory - Exercise 4.pdf", "New Exercise 4 (WS 2026/27)"),
     ("pdfs/new pdfs/Field theory - Exercise 5.pdf", "New Exercise 5 (WS 2026/27)"),
+    ("pdfs/new pdfs/Field theory - Exercise 6.pdf", "New Exercise 6 (WS 2026/27)"),
 ] + [
     (f"pdfs/Field_theory Exercise {n}.pdf", f"Exercise {n}") for n in range(2, 16)
 ] + [

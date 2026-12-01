@@ -1,4 +1,4 @@
-"""Build the "New Exercises" section (professor's WS 2026/27 exercise sheets #1-#5, pdfs/new pdfs/).
+"""Build the "New Exercises" section (professor's WS 2026/27 exercise sheets #1-#6, pdfs/new pdfs/).
 
 1. Renders every sheet page (public/sheets/new/ex<n>-p<k>.webp) and cuts the sheet's own figures
    (public/sheets/new/ex<n>-<name>.webp) so the pages can show the question exactly as printed.
@@ -22,7 +22,7 @@ CSS = (TOOLS / 'ex4style_css.html').read_text(encoding='utf-8')
 JS = (TOOLS / 'ex4style_js.js').read_text(encoding='utf-8')
 
 CATEGORY = {'id': 'newexercises', 'name': 'New Exercises (WS 2026/27)',
-            'blurb': 'The professor’s new exercise sheets #1–#5 (Winter 2026/27): every task solved step by step with the slide equations only, with the sheet’s figures, explorers, twists and the Study Coach.'}
+            'blurb': 'The professor’s new exercise sheets #1–#6 (Winter 2026/27): every task solved step by step with the slide equations only, with the sheet’s figures, explorers, twists and the Study Coach.'}
 
 # figure crops (page, x0, y0, x1, y1) as fractions of the sheet page
 FIGS = {
@@ -30,6 +30,8 @@ FIGS = {
         'fields26': (2, 0.165, 0.115, 0.675, 0.37), 'sphere28': (2, 0.355, 0.51, 0.595, 0.685)},
     4: {'pec43': (1, 0.225, 0.5, 0.71, 0.74), 'iface44': (2, 0.23, 0.155, 0.71, 0.322)},
     5: {'ppwg51': (1, 0.22, 0.268, 0.722, 0.405)},
+    6: {'modes61': (1, 0.135, 0.262, 0.835, 0.39), 'loop62': (1, 0.29, 0.568, 0.68, 0.728),
+        'pattern63': (2, 0.095, 0.18, 0.87, 0.335)},
 }
 
 PAGES = [
@@ -48,13 +50,16 @@ PAGES = [
     ('new_exercise5_parallel_plate.html', 5, {'slug': 'new-exercise-5', 'number': 'N5', 'title': 'Parallel Plate Waveguides',
      'description': 'New sheet #5: b = 5 cm — TE₁ cut-off 3 GHz, 3 TE modes at 10 GHz, field sketches, with εr = 4: 1.5 GHz and 6 modes; TEM-only design b ≤ 3 cm, TM₃ cut-off 4.69 GHz with n = 3.2 and the evanescent TM₄ mode attenuated by 48 dB over 2 cm; mode explorer.',
      'tags': ['Interactive', 'Waveguides', 'Cut-off', 'New sheet']}),
+    ('new_exercise6_rect_waveguides.html', 6, {'slug': 'new-exercise-6', 'number': 'N6', 'title': 'Rectangular Waveguides',
+     'description': 'New sheet #6: TE₂₀ (28.04 GHz) and TE₀₂ (69.77 GHz) from their patterns; a closed H-loop = TM₁₁ (5.59 GHz, propagates at 6 GHz); E or H? TE₀₁ fields via Faraday; steak at 2.45 GHz (tan δ = 0.18, δ = 33.7 mm); PCB ε_r = 4.2 − j0.076, σ = 8.4 mS/m; filled copper guide 3.46 dB/m; mode and loss explorer.',
+     'tags': ['Interactive', 'Waveguides', 'Losses', 'New sheet']}),
 ]
 
 
 def render_sheets():
     OUT.mkdir(parents=True, exist_ok=True)
     sheets = {}
-    for n in range(1, 6):
+    for n in range(1, 7):
         doc = pdfium.PdfDocument(str(PDFS / f'Field theory - Exercise {n}.pdf'))
         pages = []
         cache = {}
