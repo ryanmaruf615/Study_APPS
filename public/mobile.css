@@ -1,0 +1,38 @@
+/* Phone layout for every study page (added by server.js / scripts/build-static.js after the page's own CSS).
+   Only touches screens narrower than 760 px — desktop and tablet keep the page's own look. */
+@media (max-width: 760px) {
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+
+  /* Tab bars of the exercise and book pages: one row you swipe sideways, instead of 5–6 wrapped rows */
+  nav.tabs, nav.hdr-nav {
+    flex-wrap: nowrap !important; overflow-x: auto; overscroll-behavior-x: contain;
+    -webkit-overflow-scrolling: touch; scrollbar-width: none; scroll-snap-type: x proximity;
+    margin-left: -4px; margin-right: -4px; padding: 2px 4px 6px;
+  }
+  nav.tabs::-webkit-scrollbar, nav.hdr-nav::-webkit-scrollbar { display: none; }
+  nav.tabs > *, nav.hdr-nav > * { flex: none !important; white-space: nowrap; scroll-snap-align: start; }
+  nav.tabs button { padding: 8px 12px !important; font-size: 12px !important; }
+
+  /* Lecture pages: the pinned section menu becomes one swipeable row (was ~240 px tall) */
+  nav.toc {
+    flex-wrap: nowrap !important; overflow-x: auto; scrollbar-width: none; white-space: nowrap;
+    gap: 6px 12px !important; -webkit-overflow-scrolling: touch;
+  }
+  nav.toc::-webkit-scrollbar { display: none; }
+  nav.toc > * { flex: none; }
+  nav.toc button { margin-left: 0 !important; }
+
+  /* Wide tables (5+ columns) scroll sideways with readable columns and a hint; narrow ones wrap long words */
+  .tw:has(th:nth-child(5)) > table { min-width: 760px; }
+  .tw:has(th:nth-child(5))::before {
+    content: "swipe the table sideways →"; display: block; position: sticky; left: 0;
+    font: 11px/1.6 ui-monospace, SFMono-Regular, Menlo, monospace; opacity: .6; margin-bottom: 2px;
+  }
+  td, th { overflow-wrap: break-word; }
+
+  /* Media never wider than the screen */
+  img, video { max-width: 100%; height: auto; }
+
+  /* Room at the end of the page so the floating Ask / Coach buttons don't cover the last lines */
+  body::after { content: ""; display: block; height: 72px; }
+}

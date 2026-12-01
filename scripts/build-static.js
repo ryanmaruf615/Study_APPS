@@ -29,7 +29,7 @@ function loadServerHelpers() {
   const body = src.slice(0, cut)
     .replace(/^const chat = require\(.*$/m, '')
     .replace(/^chat\.BOOK_FILES = .*$/m, '');
-  const fn = new Function('require', '__dirname', 'process', `${body}\nreturn { buildIndex, wrapFragment, publicPage };`);
+  const fn = new Function('require', '__dirname', 'process', `${body}\nreturn { buildIndex, wrapFragment, publicPage, addMobileHead };`);
   return fn(require, ROOT, process);
 }
 
@@ -153,6 +153,7 @@ function main() {
     const html = fs.readFileSync(path.join(ROOT, 'pages', p.file), 'utf8');
     let out = /<html[\s>]/i.test(html) ? html : helpers.wrapFragment(html, p.title);
     out = /<\/body>/i.test(out) ? out.replace(/<\/body>(?![\s\S]*<\/body>)/i, `${chatTag}\n</body>`) : out + chatTag;
+    out = helpers.addMobileHead(out);
     write(`raw/${p.slug}/index.html`, injectShim(rewrite(out)));
   }
 

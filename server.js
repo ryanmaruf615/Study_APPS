@@ -290,6 +290,14 @@ function wrapFragment(html, title) {
   return FRAGMENT_SHELL_HEAD.replace('__TITLE__', escapeHtml(title)) + html + '\n</body>\n</html>\n';
 }
 
+// Phone layout for every study page: public/mobile.css after the page's own CSS (end of <head>),
+// plus a viewport tag for the few saved pages that have none.
+function addMobileHead(html) {
+  let head = '<link rel="stylesheet" href="/assets/mobile.css">';
+  if (!/<meta[^>]+name=["']viewport["']/i.test(html)) head = '<meta name="viewport" content="width=device-width, initial-scale=1">\n' + head;
+  return /<\/head>/i.test(html) ? html.replace(/<\/head>/i, `${head}\n</head>`) : head + html;
+}
+
 // ---------------------------------------------------------------- http
 
 function send(res, status, body, type = 'text/plain; charset=utf-8', extra = {}) {
@@ -324,6 +332,7 @@ function serveRaw(res, page) {
     // Study chat button when the page is opened on its own (chat.js stays idle inside the viewer's iframe).
     const tag = '<script src="/assets/chat.js" defer></script>';
     out = /<\/body>/i.test(out) ? out.replace(/<\/body>(?![\s\S]*<\/body>)/i, `${tag}\n</body>`) : out + tag;
+    out = addMobileHead(out);
     send(res, 200, out, MIME['.html']);
   });
 }

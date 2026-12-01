@@ -394,10 +394,21 @@ body.app.focus .side { visibility: hidden; }
 .focus-exit:hover { opacity: 1; }
 body.focus .focus-exit { display: inline-flex; }
 
+/* Tablet: drop the rarely used buttons so the page title has room */
+@media (max-width: 1100px) {
+  .vbar #reload, .vbar #print, .vbar #open, .vbar #home .hide-sm { display: none; }
+  .vbar .sep:last-of-type { display: none; }
+}
 @media (max-width: 760px) {
   .vbar .hide-sm { display: none; }
   .vbar .crumbs .badge { display: none; }
   .vbar .sep { display: none; }
+  /* Phone: pinch-zoom replaces the zoom buttons; keep menu, home, title, prev / next */
+  .vbar { height: 52px; gap: 6px; padding: 0 10px; }
+  .vbar .zoom, .vbar #focus { display: none; }
+  .vbar .crumbs { padding: 0 2px; }
+  .vbar .ttl .t { font-size: 13.5px; }
+  .vbar .ttl .c { font-size: 11px; }
 }
 
 /* ---------- Study coach (exercise pages) ---------- */
