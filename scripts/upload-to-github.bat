@@ -19,6 +19,8 @@ if not exist ".git" (
 
 "%GIT%" add -A
 "%GIT%" commit -m "Field Theory Study Hub: update %date% %time%" || echo (nothing new to commit)
+rem Get changes made on GitHub first (e.g. the website build), so the push is never rejected.
+"%GIT%" pull --no-rebase --no-edit origin main || (echo. & echo Could not merge the changes from GitHub - ask for help before uploading again. & pause & exit /b 1)
 "%GIT%" push -u origin main
 echo.
 echo Done. Check https://github.com/ryanmaruf615/Study_APPS
