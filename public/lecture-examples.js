@@ -202,6 +202,83 @@ window.LECTURE_EXAMPLES = {
   ],
   r: 'WR-90 (X band) is single-mode from 6.56 to 13.12 GHz; it is used from 8.2 to 12.4 GHz.' },
 
+'6.9': { t: 'From dB/km to the power that is left (every step)',
+  q: 'Purified glass has 0.2 dB/km, window glass 520 dB/km. Which fraction of the power is left after 1 km, and after 50 km of purified glass?',
+  s: [
+    ['loss in dB = (dB/km) · L', 'dB values add up along the fibre.'],
+    ['P_out/P_in = 10^{−dB/10}', 'Definition of the decibel (slide 5.26 uses the same scale for α).'],
+    ['1 km purified: 10^{−0.2/10} = 10^{−0.02} = 0.955', 'Slide 6.9: “still 95 %”.'],
+    ['50 km purified: 10 dB ⇒ 10^{−1} = 0.10', '“A 50 km wide table” still lets 10 % through.'],
+    ['1 km window glass: 520 dB ⇒ 10^{−52}', 'Slide 6.8: practically nothing arrives.'],
+  ],
+  r: '95.5 % after 1 km, 10 % after 50 km of purified glass; 10^{−52} after 1 km of window glass.' },
+
+'6.26': { t: 'How many modes does the film waveguide carry? (every step)',
+  q: 'Slab waveguide h = 15 µm, n_c = 1.49, n_s = 1.485, λ = 0.8 µm (slide 6.26). Find the range of k_x, the number of guided TE modes and their effective indices.',
+  s: [
+    ['k₀ = 2π/λ = 2π/0.8 µm = 7.854 µm⁻¹', 'Free-space wave number.'],
+    ['k_x² + α² = k₀²(n_c² − n_s²)', 'Add k_x² = k₀²n_c² − β² and α² = β² − k₀²n_s² (slides 6.22, 6.25).'],
+    ['k_x,max = k₀√(n_c² − n_s²) = 7.854 · √(2.2201 − 2.2052) = 7.854 · 0.1220 = 0.958 µm⁻¹', 'The red/green curves of slide 6.26 end here (α = 0).'],
+    ['even: tan(7.5 µm · k_x) = √(0.958² − k_x²)/k_x', 'h/2 = 7.5 µm (slide 6.25).'],
+    ['odd: tan(7.5 µm · k_x) = −k_x/√(0.958² − k_x²)', 'Slide 6.25.'],
+    ['crossings: k_x = 0.184, 0.367, 0.547, 0.724, 0.889 µm⁻¹', 'Solved numerically — even, odd, even, odd, even.'],
+    ['n_eff = √(n_c² − (k_x/k₀)²) = 1.4898, 1.4893, 1.4884, 1.4871, 1.4857', 'β = k₀n_eff; all lie between n_s and n_c (slide 6.24).'],
+    ['check: V = h·k_x,max = 15 · 0.958 = 14.37, V/π = 4.57 ⇒ 5 modes', 'Slide 6.29 (with the square root).'],
+  ],
+  r: '5 guided TE modes (3 even, 2 odd). Slide 6.27 draws the first four; the fifth is close to cut-off (α = 0.36 µm⁻¹, its field reaches far into the cladding).' },
+
+'6.36': { t: 'Numerical aperture and acceptance angle (every step)',
+  q: 'A step-index fibre has n_c = 1.48 and n_s = 1.46 and is used in air (n_a = 1). Find the critical angle, the NA and the largest entrance angle. (Example values.)',
+  s: [
+    ['sin φ_c = n_s/n_c = 1.46/1.48 = 0.9865 ⇒ φ_c = 80.6°', 'Critical angle at the core/cladding interface (slide 3.20).'],
+    ['NA = √(n_c² − n_s²) = √(2.1904 − 2.1316) = √0.0588 = 0.242', 'Slide 6.36.'],
+    ['n_a sin α_max = NA ⇒ α_max = sin⁻¹(0.242) = 14.0°', 'Slide 6.36 with n_a = 1.'],
+    ['acceptance cone: full angle 2α_max = 28.1°', 'Light coming in at a wider angle leaks into the cladding.'],
+  ],
+  r: 'NA = 0.242: the fibre accepts light up to 14.0° from its axis (critical angle 80.6° at the core wall).' },
+
+'6.40': { t: 'Modal dispersion → bandwidth → bit rate (every step)',
+  q: 'The step-index fibre of the 6.36 example (n_c = 1.48, n_s = 1.46) is 1 km long. Find the pulse broadening, the bandwidth and the maximum bit rate for on–off keying.',
+  s: [
+    ['t_min = L n_c/c = 1000 · 1.48 / 3·10⁸ = 4.933 µs', 'Axial ray (slide 6.38).'],
+    ['t_max = t_min · n_c/n_s = 4.933 µs · 1.0137 = 5.001 µs', 'Ray at the critical angle (slide 6.38).'],
+    ['Δt = (L n_c/c)(n_c − n_s)/n_s = 4.933 µs · 0.02/1.46 = 67.6 ns', 'Slide 6.38 — same order as “≈ 50 ns/km” (slide 6.34).'],
+    ['B ≈ 0.44/Δt = 0.44/67.6 ns = 6.5 MHz', 'Slide 6.40 (Gaussian pulses).'],
+    ['C = 2B log₂M = 2 · 6.5 MHz · log₂2 = 13 Mbit/s', 'Nyquist, M = 2 levels (slide 6.40).'],
+    ['10 km: Δt grows ×10 ⇒ C ≈ 1.3 Mbit/s', 'Δt ∝ L.'],
+  ],
+  r: 'Δt = 67.6 ns per km ⇒ B ≈ 6.5 MHz, C ≈ 13 Mbit/s over 1 km. This is why long links use single-mode fibre (slide 6.41).' },
+
+'6.42': { t: 'Cut-off wavelength of the single-mode fibre (every step)',
+  q: 'Thorlabs 1550BHP: core diameter 9.0 µm, NA = 0.13. Find λ_c and check the operating band 1460–1620 nm.',
+  s: [
+    ['a = 9.0 µm / 2 = 4.5 µm', 'Core radius.'],
+    ['λ_c ≈ 2πa·NA/2.405 = 2π · 4.5 µm · 0.13 / 2.405', 'Slide 6.42.'],
+    ['= 3.676 µm / 2.405 = 1.53 µm', 'Slide: ≈ 1.52 µm; datasheet 1.40 ± 0.05 µm.'],
+    ['single-mode for λ > λ_c', 'V = 2πa·NA/λ < 2.405.'],
+    ['1460–1620 nm > 1.40 µm (datasheet) ⇒ single-mode', 'The formula is an estimate; the datasheet value counts.'],
+  ],
+  r: 'λ_c ≈ 1.53 µm by the formula, 1.40 µm measured — the fibre is single-mode in its whole 1460–1620 nm band.' },
+
+'6.56': { t: 'Length of the dispersion-compensating fibre (every step)',
+  q: 'An 80 km span of SSMF has D = +17 ps/(nm·km) at 1550 nm. A DCF with D = −100 ps/(nm·km) is used. How long must the DCF be, and how wide would a pulse from a 0.1 nm source become without it? (Example values.)',
+  s: [
+    ['L_SSMF D_SSMF = 80 km · 17 ps/(nm·km) = 1360 ps/nm', 'Accumulated dispersion of the span (slide 6.55).'],
+    ['L_SSMF D_SSMF + L_DCF D_DCF = 0', 'Slide 6.56.'],
+    ['L_DCF = −1360 / (−100) km = 13.6 km', ''],
+    ['without DCF: Δt ≈ 1360 ps/nm · 0.1 nm = 136 ps', 'Reading of the unit ps/(nm·km) (slide 6.34).'],
+  ],
+  r: '13.6 km of DCF cancel the 1360 ps/nm of the span; without it a 0.1 nm source would broaden by ≈ 136 ps.' },
+
+'6.61': { t: 'DWDM channel spacing: nm ↔ GHz (every step)',
+  q: 'DWDM channels are 0.8 nm apart around 1550 nm. What is the spacing in GHz, and how many channels fit into the C band (1530–1565 nm)?',
+  s: [
+    ['f = c/λ ⇒ |Δf| = c Δλ / λ²', 'Differentiate f = c/λ.'],
+    ['Δf = 3·10⁸ · 0.8·10⁻⁹ / (1.55·10⁻⁶)² = 99.9 GHz', 'Slide 6.61: “0.8 nm (100 GHz)”.'],
+    ['C band: 35 nm / 0.8 nm ≈ 44 channels', 'Band edges from slide 6.60.'],
+  ],
+  r: '0.8 nm ≙ 100 GHz; about 44 channels fit into the C band.' },
+
 '7.17': { t: 'Surface of a sphere (every step)',
   q: 'Integrate the area element over the whole sphere.',
   s: [

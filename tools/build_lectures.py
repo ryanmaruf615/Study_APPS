@@ -22,6 +22,9 @@ LECTURES = {
     '5': ('lecture5_rectangular.html', 'lecture-5', 'Lecture 5 — Rectangular Waveguides',
           'Slides 5.1–5.30 (new Part 5 deck, WS 2026/27): waveguide sizes, transverse fields from Ez/Hz, TE and TM modes, cut-off frequencies, dispersion diagram, field patterns, ohmic and dielectric losses, loss tangent — with every figure.',
           ['Slides', 'Waveguides', 'Figures']),
+    '6': ('lecture6_optical_waveguides.html', 'lecture-6', 'Lecture 6 — Optical Waveguides',
+          'Slides 6.1–6.62 (new Part 6 deck, WS 2026/27): optical communication system, fibre attenuation, history, fibre types, dielectric slab waveguide (guided modes, characteristic equations, number of modes), attenuation, modal dispersion and numerical aperture, bandwidth and bit rate, single-mode fibre, chromatic dispersion, dispersion compensation, WDM — with every figure.',
+          ['Slides', 'Optical fibres', 'Figures']),
     '7': ('lecture7_antenna_basics.html', 'lecture-7', 'Lecture 7 — Antenna Design 1: Parameters & Dipoles',
           'Slides 7.1–7.48: antenna types, field regions, Poynting vector, radiation pattern, HPBW, directivity, efficiency, gain, ideal and short dipole.',
           ['Slides', 'Antennas']),
@@ -51,7 +54,9 @@ def update_catalog(numbers):
             by_file[file].update(entry)
         else:
             # keep lectures together, in deck order, before every other page
-            idx = max([i + 1 for i, p in enumerate(cat['pages']) if p['category'] == 'lectures'] or [0])
+            lec = [(i, p) for i, p in enumerate(cat['pages']) if p['category'] == 'lectures']
+            later = [i for i, p in lec if int(p.get('number') or 0) > int(n)]
+            idx = min(later) if later else max([i + 1 for i, _ in lec] or [0])
             cat['pages'].insert(idx, entry)
     with open(path, 'w', encoding='utf-8') as f:
         json.dump(cat, f, ensure_ascii=False, indent=2)

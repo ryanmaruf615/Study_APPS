@@ -112,6 +112,19 @@
       "number": "5"
     },
     {
+      "file": "lecture6_optical_waveguides.html",
+      "slug": "lecture-6",
+      "category": "lectures",
+      "title": "Lecture 6 — Optical Waveguides",
+      "description": "Slides 6.1–6.62 (new Part 6 deck, WS 2026/27): optical communication system, fibre attenuation, history, fibre types, dielectric slab waveguide (guided modes, characteristic equations, number of modes), attenuation, modal dispersion and numerical aperture, bandwidth and bit rate, single-mode fibre, chromatic dispersion, dispersion compensation, WDM — with every figure.",
+      "tags": [
+        "Slides",
+        "Optical fibres",
+        "Figures"
+      ],
+      "number": "6"
+    },
+    {
       "file": "lecture7_antenna_basics.html",
       "slug": "lecture-7",
       "category": "lectures",

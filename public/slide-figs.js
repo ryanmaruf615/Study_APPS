@@ -761,6 +761,423 @@ window.SLIDE_FIGS = {
    "cap": "Rogers RO4003C / RO4350B datasheet: εr and dissipation factor tan δ"
   }
  ],
+ "6.3": [
+  {
+   "src": "/assets/slides/figs/d6/6-03-a.webp",
+   "w": 1100,
+   "h": 570,
+   "dw": 940,
+   "cap": "Data input: block coding and line coding"
+  }
+ ],
+ "6.4": [
+  {
+   "src": "/assets/slides/figs/d6/6-04-a.webp",
+   "w": 1100,
+   "h": 566,
+   "dw": 940,
+   "cap": "Optical transmitter: optical source, modulator, high-speed electronics"
+  }
+ ],
+ "6.5": [
+  {
+   "src": "/assets/slides/figs/d6/6-05-a.webp",
+   "w": 1100,
+   "h": 533,
+   "dw": 960,
+   "cap": "Optical receiver: photodetector, high-speed electronics, de-modulator"
+  }
+ ],
+ "6.6": [
+  {
+   "src": "/assets/slides/figs/d6/6-06-a.webp",
+   "w": 1100,
+   "h": 752,
+   "dw": 790,
+   "cap": "Transmission capacity per fibre vs. year of deployment (1980–2040)"
+  }
+ ],
+ "6.7": [
+  {
+   "src": "/assets/slides/figs/d6/6-07-a.webp",
+   "w": 1100,
+   "h": 404,
+   "dw": 940,
+   "cap": "Attenuation of coaxial cables vs. frequency and of a glass fibre vs. wavelength"
+  }
+ ],
+ "6.9": [
+  {
+   "src": "/assets/slides/figs/d6/6-09-a.webp",
+   "w": 1012,
+   "h": 628,
+   "dw": 460,
+   "cap": "Optical fibre, fibreglass from a ceiling tile and a human hair"
+  }
+ ],
+ "6.12": [
+  {
+   "src": "/assets/slides/figs/d6/6-12-a.webp",
+   "w": 1100,
+   "h": 555,
+   "dw": 520,
+   "cap": "Fibre with core n₁ and a coating of lower index n₂ < n₁"
+  }
+ ],
+ "6.16": [
+  {
+   "src": "/assets/slides/figs/d6/6-16-a.webp",
+   "w": 1100,
+   "h": 646,
+   "dw": 970,
+   "cap": "Polymer fibre (1 mm) and glass fibres: two multi-mode and one single-mode cross-section"
+  }
+ ],
+ "6.17": [
+  {
+   "src": "/assets/slides/figs/d6/6-17-a.webp",
+   "w": 1100,
+   "h": 667,
+   "dw": 780,
+   "cap": "Photonic crystal fibres"
+  }
+ ],
+ "6.18": [
+  {
+   "src": "/assets/slides/figs/d6/6-18-a.webp",
+   "w": 1100,
+   "h": 707,
+   "dw": 700,
+   "cap": "Step-index, graded-index and single-mode fibre: index profile, input pulse, ray paths"
+  }
+ ],
+ "6.19": [
+  {
+   "src": "/assets/slides/figs/d6/6-19-a.webp",
+   "w": 1100,
+   "h": 492,
+   "dw": 890,
+   "cap": "Thick core: many ray paths broaden the pulse; thin core: one path keeps it"
+  }
+ ],
+ "6.20": [
+  {
+   "src": "/assets/slides/figs/d6/6-20-a.webp",
+   "w": 1100,
+   "h": 275,
+   "dw": 960,
+   "cap": "Bit sequence through a multipath fibre: the output pulses overlap"
+  }
+ ],
+ "6.21": [
+  {
+   "src": "/assets/slides/figs/d6/6-21-a.webp",
+   "w": 1100,
+   "h": 485,
+   "dw": 510,
+   "cap": "Film (slab) waveguide: core n_c between layers n_s, TE wave with E along y"
+  }
+ ],
+ "6.23": [
+  {
+   "src": "/assets/slides/figs/d6/6-23-a.webp",
+   "w": 1056,
+   "h": 379,
+   "dw": 480,
+   "cap": "k_i = β + k_x: wave vector, propagation vector and transversal wave vector"
+  },
+  {
+   "src": "/assets/slides/figs/d6/6-23-b.webp",
+   "w": 1100,
+   "h": 314,
+   "dw": 840,
+   "cap": "Ray picture: β < k₀n_i passes through, k₀n_c > β > k₀n_s zig-zags in the core"
+  }
+ ],
+ "6.24": [
+  {
+   "src": "/assets/slides/figs/d6/6-24-a.webp",
+   "w": 1100,
+   "h": 435,
+   "dw": 910,
+   "cap": "Wave picture: oscillating in every layer (not guided) vs. decaying outside the core (guided)"
+  }
+ ],
+ "6.25": [
+  {
+   "src": "/assets/slides/figs/d6/6-25-a.webp",
+   "w": 594,
+   "h": 380,
+   "dw": 270,
+   "cap": "Slab of thickness h with the field oscillating in the core"
+  }
+ ],
+ "6.26": [
+  {
+   "src": "/assets/slides/figs/d6/6-26-a.webp",
+   "w": 1078,
+   "h": 907,
+   "dw": 490,
+   "cap": "Left and right sides of the characteristic equations (h = 15 µm, λ = 0.8 µm, n_c = 1.49, n_s = 1.485)"
+  }
+ ],
+ "6.27": [
+  {
+   "src": "/assets/slides/figs/d6/6-27-a.webp",
+   "w": 1100,
+   "h": 906,
+   "dw": 510,
+   "cap": "E-field of modes 0–3 across the slab (x in µm)"
+  }
+ ],
+ "6.29": [
+  {
+   "src": "/assets/slides/figs/d6/6-29-a.webp",
+   "w": 1100,
+   "h": 530,
+   "dw": 810,
+   "cap": "Measured mode patterns of a round fibre (LP₀₁ … LP₅₁)"
+  }
+ ],
+ "6.31": [
+  {
+   "src": "/assets/slides/figs/d6/6-31-a.webp",
+   "w": 1100,
+   "h": 839,
+   "dw": 610,
+   "cap": "Fibre loss vs. wavelength: experimental curve, Rayleigh scattering, UV and IR absorption"
+  }
+ ],
+ "6.34": [
+  {
+   "src": "/assets/slides/figs/d6/6-34-a.webp",
+   "w": 1100,
+   "h": 206,
+   "dw": 920,
+   "cap": "Pulse broadening during fibre transmission"
+  }
+ ],
+ "6.35": [
+  {
+   "src": "/assets/slides/figs/d6/6-35-a.webp",
+   "w": 1100,
+   "h": 408,
+   "dw": 890,
+   "cap": "Ray entering the slab: angles α_k (outside), ϕ_k (to the axis), φ_k (to the normal)"
+  }
+ ],
+ "6.36": [
+  {
+   "src": "/assets/slides/figs/d6/6-36-a.webp",
+   "w": 1100,
+   "h": 476,
+   "dw": 520,
+   "cap": "Entry face and core/cladding interface with the angles of Snell’s law"
+  }
+ ],
+ "6.37": [
+  {
+   "src": "/assets/slides/figs/d6/6-37-a.webp",
+   "w": 1100,
+   "h": 517,
+   "dw": 830,
+   "cap": "Microscope objective (NA 0.40) and collimating lens with acceptance angle ϕ"
+  }
+ ],
+ "6.38": [
+  {
+   "src": "/assets/slides/figs/d6/6-38-a.webp",
+   "w": 1100,
+   "h": 236,
+   "dw": 910,
+   "cap": "Bits 1 0 0 1 0 1 through a multimode fibre: the output pulses overlap"
+  }
+ ],
+ "6.41": [
+  {
+   "src": "/assets/slides/figs/d6/6-41-a.webp",
+   "w": 1100,
+   "h": 720,
+   "dw": 710,
+   "cap": "Multi-mode vs. single-mode fibre: ray paths and intensity profiles"
+  }
+ ],
+ "6.42": [
+  {
+   "src": "/assets/slides/figs/d6/6-42-a.webp",
+   "w": 1034,
+   "h": 709,
+   "dw": 470,
+   "cap": "Datasheet Thorlabs 1550BHP: NA 0.13, second-mode cut-off 1400 ± 50 nm"
+  }
+ ],
+ "6.43": [
+  {
+   "src": "/assets/slides/figs/d6/6-43-a.webp",
+   "w": 1100,
+   "h": 651,
+   "dw": 950,
+   "cap": "Fibre drawing tower and its stations"
+  }
+ ],
+ "6.44": [
+  {
+   "src": "/assets/slides/figs/d6/6-44-a.webp",
+   "w": 1100,
+   "h": 925,
+   "dw": 580,
+   "cap": "Datasheet single-mode fibre: core 9.0 µm, mode field diameter 9.5 µm"
+  }
+ ],
+ "6.45": [
+  {
+   "src": "/assets/slides/figs/d6/6-45-a.webp",
+   "w": 1100,
+   "h": 450,
+   "dw": 880,
+   "cap": "Gaussian field across the fibre and the mode field diameter (E₀/e points)"
+  }
+ ],
+ "6.46": [
+  {
+   "src": "/assets/slides/figs/d6/6-46-a.webp",
+   "w": 1100,
+   "h": 275,
+   "dw": 690,
+   "cap": "Waveguide dispersion: the field in the cladding travels faster — the pulse broadens"
+  },
+  {
+   "src": "/assets/slides/figs/d6/6-46-b.webp",
+   "w": 1100,
+   "h": 287,
+   "dw": 690,
+   "cap": "Larger wavelengths (wider mode field) are affected more"
+  }
+ ],
+ "6.47": [
+  {
+   "src": "/assets/slides/figs/d6/6-47-a.webp",
+   "w": 1100,
+   "h": 539,
+   "dw": 720,
+   "cap": "SiO₂: refractive index n and group index N vs. wavelength, and group-velocity dispersion"
+  }
+ ],
+ "6.48": [
+  {
+   "src": "/assets/slides/figs/d6/6-48-a.webp",
+   "w": 1100,
+   "h": 597,
+   "dw": 760,
+   "cap": "Group refractive index n_g(λ) of silica with its minimum near 1280 nm"
+  }
+ ],
+ "6.49": [
+  {
+   "src": "/assets/slides/figs/d6/6-49-a.webp",
+   "w": 1100,
+   "h": 775,
+   "dw": 650,
+   "cap": "Chromatic dispersion: material D_m, waveguide D_w and total D of standard SMF"
+  }
+ ],
+ "6.50": [
+  {
+   "src": "/assets/slides/figs/d6/6-50-a.webp",
+   "w": 1100,
+   "h": 311,
+   "dw": 530,
+   "cap": "Normal dispersion (D negative): the pulse spreads, long wavelengths ahead"
+  },
+  {
+   "src": "/assets/slides/figs/d6/6-50-b.webp",
+   "w": 1100,
+   "h": 342,
+   "dw": 530,
+   "cap": "Anomalous dispersion (D positive): short wavelengths ahead"
+  }
+ ],
+ "6.51": [
+  {
+   "src": "/assets/slides/figs/d6/6-51-a.webp",
+   "w": 1100,
+   "h": 638,
+   "dw": 880,
+   "cap": "Group velocity vs. wavelength: maximum at 1280 nm, transmission window at 1550 nm"
+  }
+ ],
+ "6.52": [
+  {
+   "src": "/assets/slides/figs/d6/6-52-a.webp",
+   "w": 1100,
+   "h": 356,
+   "dw": 950,
+   "cap": "Datasheet SMF-28: attenuation, MFD, dispersion ≤ 18 ps/(nm·km) at 1550 nm"
+  }
+ ],
+ "6.53": [
+  {
+   "src": "/assets/slides/figs/d6/6-53-a.webp",
+   "w": 1100,
+   "h": 413,
+   "dw": 940,
+   "cap": "Refractive-index profiles of SSMF and DCF"
+  }
+ ],
+ "6.54": [
+  {
+   "src": "/assets/slides/figs/d6/6-54-a.webp",
+   "w": 1100,
+   "h": 434,
+   "dw": 760,
+   "cap": "Mode fields for λ₁ > λ₂ over the SSMF and DCF profiles"
+  }
+ ],
+ "6.55": [
+  {
+   "src": "/assets/slides/figs/d6/6-55-a.webp",
+   "w": 1100,
+   "h": 655,
+   "dw": 780,
+   "cap": "Dispersion map: accumulation in each span and compensation in a DCM"
+  }
+ ],
+ "6.59": [
+  {
+   "src": "/assets/slides/figs/d6/6-59-a.webp",
+   "w": 1100,
+   "h": 393,
+   "dw": 860,
+   "cap": "WDM: laser diodes λ₁ … λn, MUX, fibre, DEMUX, photodetectors"
+  }
+ ],
+ "6.60": [
+  {
+   "src": "/assets/slides/figs/d6/6-60-a.webp",
+   "w": 1100,
+   "h": 580,
+   "dw": 740,
+   "cap": "CWDM and DWDM channels and the O, E, S, C, L, U bands"
+  }
+ ],
+ "6.61": [
+  {
+   "src": "/assets/slides/figs/d6/6-61-a.webp",
+   "w": 1100,
+   "h": 636,
+   "dw": 740,
+   "cap": "Optical spectrum of a WDM system in the C and L band"
+  }
+ ],
+ "6.62": [
+  {
+   "src": "/assets/slides/figs/d6/6-62-a.webp",
+   "w": 1100,
+   "h": 837,
+   "dw": 710,
+   "cap": "Telecom bands O … U on the fibre attenuation curve"
+  }
+ ],
  "7.2": [
   {
    "src": "/assets/slides/figs/d7/7-02-a.webp",

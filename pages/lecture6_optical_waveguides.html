@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lecture 6 — Optical Waveguides</title>
+<style>
+:root{--bg:#0d1117;--bg2:#141a23;--bg3:#1b2330;--line:#263042;--ink:#e6ebf3;--ink2:#b5c0cf;--mute:#7c889a;
+  --acc:#f5c451;--acc2:#5fd0bd;--blue:#7aa2ff;--red:#ff7b86;--mono:'JetBrains Mono',Consolas,monospace}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:15.5px/1.65 Inter,"Segoe UI",system-ui,sans-serif}
+.wrap{max-width:1060px;margin:0 auto;padding:0 20px 80px}
+header.hero{padding:40px 0 22px;border-bottom:1px solid var(--line);margin-bottom:22px}
+.kick{font:500 12px/1.3 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--acc)}
+h1{font:700 clamp(28px,4.4vw,44px)/1.1 Georgia,"Times New Roman",serif;margin:12px 0 10px}
+.lede{color:var(--ink2);max-width:820px;margin:0}
+.rule{margin-top:16px;padding:10px 14px;border:1px solid #4a3d18;background:#1f1a0c;border-left:4px solid var(--acc);border-radius:10px;color:#f1dfae;font-size:14px}
+nav.toc{position:sticky;top:0;z-index:5;background:rgba(13,17,23,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);margin:0 -20px 18px;padding:8px 20px;display:flex;gap:6px 14px;flex-wrap:wrap;align-items:center;font:12.5px/1.4 var(--mono)}
+nav.toc a{color:var(--ink2);text-decoration:none}nav.toc a:hover{color:var(--acc)}
+nav.toc button{margin-left:auto;background:var(--bg3);border:1px solid var(--line);color:var(--ink);border-radius:8px;padding:5px 10px;font:12px var(--mono);cursor:pointer}
+nav.toc button:hover{border-color:var(--acc)}
+h2.sec{font:700 22px/1.25 Georgia,serif;margin:34px 0 12px;padding-top:6px;color:var(--acc);scroll-margin-top:60px}
+.sl{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:14px 18px 12px;margin:0 0 12px;scroll-margin-top:60px}
+.sl.ex{border-color:#2f5f56;background:#11201e}
+.sl.ex .sl-n{background:var(--acc2);color:#0d1117}
+.sl-h{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.sl-n{flex:none;font:700 12px/1 var(--mono);background:var(--acc);color:#1b1503;border-radius:6px;padding:5px 7px}
+.sl-h h3{margin:0;font-size:16.5px;font-weight:650;flex:1;min-width:200px}
+.sl-tag{font:600 11px/1 var(--mono);color:var(--acc2);border:1px solid #2f5f56;border-radius:999px;padding:4px 8px;text-transform:uppercase;letter-spacing:.06em}
+.sl-btn{flex:none;background:none;border:1px solid var(--line);color:var(--ink2);border-radius:8px;padding:4px 9px;font:12px var(--mono);cursor:pointer}
+.sl-btn:hover{color:var(--ink);border-color:var(--ink2)}
+.sl p{margin:8px 0 0;color:var(--ink2)}
+.sl ul{margin:8px 0 0;padding-left:20px;color:var(--ink2)}
+.sl li{margin:3px 0}
+.sl b,.sl strong{color:var(--ink)}
+.eq{white-space:pre-wrap;margin:9px 0 0;padding:9px 13px;background:var(--bg3);border:1px solid var(--line);border-left:3px solid var(--acc);border-radius:9px;font:14.5px/1.85 var(--mono);color:#f2f5fa;overflow-x:auto}
+.eq.key{border-left-color:var(--acc2);box-shadow:inset 0 0 0 1px #24423d}
+.eq .c{color:var(--mute);font-size:12.5px}
+.note{margin:9px 0 0;padding:8px 12px;border-radius:9px;background:#13202f;border:1px solid #23395a;color:#c9dbf5;font-size:14px}
+.warn{margin:9px 0 0;padding:8px 12px;border-radius:9px;background:#2a1418;border:1px solid #5a2630;color:#ffd0d5;font-size:14px}
+table.t{border-collapse:collapse;margin:9px 0 0;font-size:14px;min-width:260px}
+table.t th,table.t td{border:1px solid var(--line);padding:5px 10px;text-align:left}
+table.t th{background:var(--bg3);color:var(--ink);font-weight:600}
+table.t td{color:var(--ink2)}
+.tw{overflow-x:auto}
+.shot{display:none;margin:12px 0 4px}
+.shot.on{display:block}
+.shot img{display:block;width:100%;max-width:820px;border-radius:8px;border:1px solid var(--line);background:#fff}
+.shot .cap{font:11.5px var(--mono);color:var(--mute);margin-top:4px}
+.figs{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0 4px}
+.figs figure{margin:0;flex:0 1 auto;max-width:100%;background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden;cursor:zoom-in}
+.sl p a,.sl li a,.sl .note a{color:var(--acc2)}
+.figs img{display:block;width:100%;height:auto;max-height:520px;object-fit:contain;background:#fff}
+.figs figcaption{background:var(--bg3);color:var(--ink2);font:12.5px/1.45 Inter,"Segoe UI",system-ui,sans-serif;padding:6px 10px;border-top:1px solid var(--line)}
+.figs figcaption b{color:var(--acc);font:700 11px var(--mono);margin-right:6px}
+#figzoom{position:fixed;inset:0;z-index:80;background:rgba(5,8,12,.88);display:none;align-items:center;justify-content:center;padding:24px;cursor:zoom-out}
+#figzoom.on{display:flex}
+#figzoom figure{margin:0;max-width:min(1400px,96vw)}
+#figzoom img{display:block;max-width:100%;max-height:84vh;background:#fff;border-radius:10px}
+#figzoom figcaption{color:#d6dee9;font-size:14px;margin-top:8px;text-align:center}
+body.no-figs .figs{display:none}
+.use{margin-top:30px;background:#101a28;border:1px solid #2b4366;border-radius:14px;padding:16px 20px}
+.use h2{margin:0 0 8px;font:700 20px Georgia,serif;color:var(--blue)}
+.use li{margin:5px 0;color:var(--ink2)}
+.use a{color:var(--acc2)}
+sub,sup{font-size:.72em;line-height:0}
+.vec{text-decoration:none;position:relative}
+footer{margin-top:40px;color:var(--mute);font:12px var(--mono);border-top:1px solid var(--line);padding-top:14px}
+@media print{nav.toc,.sl-btn,#figzoom{display:none}.sl{break-inside:avoid}.figs img{max-height:none}}
+</style>
+<!-- LEARN-CSS:BEGIN -->
+<style>
+.easy{margin:12px 0 2px;padding:12px 16px 13px;border-radius:10px;background:#11221e;border:1px solid #275a50;color:#d3efe8;font-size:14.5px;line-height:1.6}
+.easy p{margin:7px 0 0}
+.easy-ex{margin:10px 0 0;padding:9px 12px 10px;border-radius:9px;background:#1b1a10;border:1px solid #5a4d1c;color:#f1e6c2}
+.easy-ex .exl{display:inline-block;font:700 10.5px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:#1b1503;background:#e0b23a;border-radius:5px;padding:4px 6px}
+.easy-ex p{margin:6px 0 0}
+.easy .lbl{display:inline-block;margin-right:7px;font:700 10.5px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:#0d1117;background:var(--acc2);border-radius:5px;padding:4px 6px;vertical-align:1px}
+.term{border-bottom:1px dotted var(--acc2);cursor:help}
+.term:hover,.term:focus{color:#fff;background:rgba(95,208,189,.14);outline:none;border-radius:3px}
+#termtip{position:fixed;z-index:60;max-width:min(360px,calc(100vw - 24px));background:#1b2330;border:1px solid #3a4b66;border-radius:11px;padding:10px 13px;font-size:13.5px;line-height:1.5;color:#e6ebf3;box-shadow:0 10px 30px rgba(0,0,0,.45);display:none}
+#termtip b{color:var(--acc2);display:block;margin-bottom:3px;font-size:14px}
+#termtip a{color:var(--acc);font:12px var(--mono);text-decoration:none}
+.terms-panel{margin:6px 0 18px;background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:2px 16px}
+.terms-panel summary{cursor:pointer;padding:10px 0;font-weight:650;color:var(--acc2)}
+.terms-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px;padding:2px 0 14px}
+.terms-grid div{background:var(--bg3);border:1px solid var(--line);border-radius:10px;padding:8px 11px;font-size:13.5px;color:var(--ink2);line-height:1.5}
+.terms-grid div b{display:block;color:var(--ink);font-size:14px;margin-bottom:2px}
+.terms-grid div a{color:var(--acc);font:11.5px var(--mono);text-decoration:none}
+.learn-tg{display:inline-flex;align-items:center;gap:5px;color:var(--ink2);cursor:pointer;font:12px var(--mono)}
+.viz{background:#0f1622;border:1px solid #2b4366;border-radius:14px;padding:12px 14px;margin:-4px 0 14px}
+.viz-h{display:flex;align-items:center;gap:8px;color:var(--blue);font-size:15px}
+.viz-ic{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:6px;background:var(--blue);color:#0d1117;font-size:11px}
+.viz-c{display:flex;flex-wrap:wrap;gap:6px 18px;margin:10px 0 8px}
+.viz-c label{display:flex;align-items:center;gap:8px;font:12.5px var(--mono);color:var(--ink2)}
+.viz-c input[type=range]{width:150px;accent-color:var(--acc2)}
+.viz-c select{background:var(--bg3);color:var(--ink);border:1px solid var(--line);border-radius:7px;padding:4px 6px;font:12.5px var(--mono)}
+.viz-c b{color:var(--acc);min-width:64px;font-weight:600}
+.viz canvas{display:block;border-radius:10px;max-width:100%}
+.viz-eq{margin-top:10px;padding:9px 12px 10px;border-radius:10px;background:#0b1220;border:1px solid #23314a;font:13px/1.5 var(--mono)}
+.viz-eq .eqt{font:700 11.5px var(--mono);color:var(--acc);text-transform:uppercase;letter-spacing:.05em;margin-bottom:4px}
+.viz-eq .eqt span{text-transform:none;letter-spacing:0;font-weight:400;color:#e0b23a}
+.viz-eq .er{display:grid;grid-template-columns:minmax(170px,38%) 1fr;gap:12px;padding:4px 7px;border-radius:7px;transition:background .5s}
+.viz-eq .er+.er{border-top:1px dashed #1e2a3e}
+.viz-eq .er.chg{background:rgba(245,196,81,.17)}
+.viz-eq .el{color:#9fb0c8}
+.viz-eq .ev{color:#e8eef7}
+.viz-eq .ev b{color:#f5c451}
+.viz-why{margin-top:8px;padding:9px 12px;border-left:3px solid var(--acc2);background:rgba(95,208,189,.07);border-radius:7px;font-size:14px;line-height:1.55;color:#d6efe9}
+@media (max-width:700px){.viz-eq .er{grid-template-columns:1fr;gap:2px}}
+.viz-o{margin-top:8px;font-size:14px;color:#d6dee9}
+.viz-o b{color:var(--acc)}
+.viz-n{margin-top:5px;font-size:12.5px;color:var(--mute)}
+.worked{margin:10px 0 2px;border:1px solid #4a3d18;background:#1c180c;border-radius:10px;padding:2px 13px}
+.worked summary{cursor:pointer;padding:8px 0;color:#f1dfae;font-size:14.5px}
+.worked summary i{color:var(--mute);font-style:normal;font-size:12.5px}
+.worked .lbl{display:inline-block;margin-right:7px;font:700 10.5px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:#1b1503;background:var(--acc);border-radius:5px;padding:4px 6px;vertical-align:1px}
+.worked .wq{margin:2px 0 8px;color:var(--ink2);font-size:14px}
+.worked ol{margin:0 0 6px;padding-left:24px}
+.worked li{margin:0 0 8px;color:var(--mute)}
+.worked .wm{font:14px/1.7 var(--mono);color:#f2f5fa;background:var(--bg3);border-left:3px solid var(--acc);border-radius:7px;padding:4px 10px;overflow-x:auto;white-space:pre-wrap}
+.worked .ww{font-size:13.5px;color:var(--ink2);margin:3px 0 0 2px}
+.worked .wr{margin:4px 0 10px;padding:8px 11px;border-radius:8px;background:#11221e;border:1px solid #275a50;color:#d3efe8;font-size:14px}
+.ex-list{margin:0;padding:0 0 12px 22px;color:var(--ink2);font-size:14px}
+.ex-list li{margin:4px 0}.ex-list a{color:var(--acc);font:12.5px var(--mono);text-decoration:none;margin-right:6px}
+.bookbox{margin:10px 0 2px;border:1px solid #23415f;background:#0d1826;border-radius:10px;padding:2px 13px}
+.bookbox summary{cursor:pointer;padding:8px 0;color:#cfe2ff;font-size:14.5px}
+.bookbox summary i{color:var(--mute);font-style:normal;font-size:12.5px}
+.bookbox .lbl{display:inline-block;margin-right:7px;font:700 10.5px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:#06121f;background:#7aa2ff;border-radius:5px;padding:4px 6px;vertical-align:1px}
+.bookbox ul{margin:0 0 6px;padding-left:20px}
+.bookbox li{margin:5px 0;color:var(--ink2);font-size:14px}
+.bookbox a{color:#9cc0ff;text-decoration:none;font:13px var(--mono)}
+.bookbox a:hover{text-decoration:underline}
+.bookbox .bkn{display:inline-block;min-width:30px;margin-right:6px;font:700 10.5px var(--mono);color:#0b1220;background:#5fd0bd;border-radius:4px;padding:2px 4px;text-align:center}
+.bookbox .bkt{color:var(--ink2)}
+.bookbox .bkx{color:#f3c56b}
+.bookbox .bkh{margin:0 0 8px;font-size:12.5px;color:var(--mute)}
+body.no-easy .easy,body.no-viz .viz,body.no-books .bookbox{display:none}
+@media print{.viz,#termtip{display:none!important}}
+</style>
+<!-- LEARN-CSS:END -->
+<!-- NOTATION-CSS:BEGIN -->
+<style>
+.nvec,.nhat{position:relative;display:inline-block;line-height:1;padding-top:.34em;margin-top:-.2em;font-style:inherit}
+.nvec::after,.nhat::after{content:"";position:absolute;top:.02em;background:currentColor;pointer-events:none}
+.nvec::after{left:-.04em;right:-.12em;height:.36em;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 8'%3E%3Cpath d='M1 4H17M13 1L18 4L13 7' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat center/100% 100%;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 8'%3E%3Cpath d='M1 4H17M13 1L18 4L13 7' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat center/100% 100%}
+.nhat::after{left:12%;right:12%;height:.28em;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M1 5L5 1L9 5' fill='none' stroke='black' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat center/100% 100%;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M1 5L5 1L9 5' fill='none' stroke='black' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat center/100% 100%}
+.nul{text-decoration:underline;text-underline-offset:.16em;text-decoration-thickness:.07em}
+</style>
+<!-- NOTATION-CSS:END -->
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+  <div class="kick">Professor’s slides · Deck 6 · Part 6 Optical Waveguides · 62 slides · WS 2026/27</div>
+  <h1>Lecture 6 — Optical Waveguides</h1>
+  <p class="lede">The optical communication system, why glass fibres win (attenuation), a short history, fibre types, the dielectric slab (film) waveguide — guided and damped waves, even and odd modes, the characteristic equations and the number of modes — attenuation mechanisms, modal dispersion and the numerical aperture, bandwidth and channel capacity, the single-mode fibre (cut-off wavelength, mode field diameter), waveguide, material and chromatic dispersion, dispersion compensation and multiplexing (CWDM / DWDM). Every figure of the slides is shown inside its card.</p>
+  <div class="rule"><b>Notation:</b> core index n<sub>c</sub>, cladding / substrate index n<sub>s</sub> (n<sub>c</sub> &gt; n<sub>s</sub>), outside medium n<sub>a</sub> (air: 1). Slab thickness h, propagation along z, the film is stacked along x. k<sub>0</sub> = 2π/λ<sub>0</sub> is the free-space wave number, β = k<sub>z</sub> the propagation constant.</div>
+</header>
+<nav class="toc"><a href="#sys">1 · Optical systems</a><a href="#hist">2 · History</a><a href="#types">3 · Fibre types</a><a href="#slab">4 · Slab waveguide</a><a href="#att">5 · Attenuation</a><a href="#modal">6 · Modal dispersion</a><a href="#smf">7 · Single-mode fibre</a><a href="#comp">8 · Dispersion compensation</a><a href="#mux">9 · Multiplexing</a><a href="#use">Used in exercises</a><button type="button" id="allslides">Show all original slides</button></nav>
+
+<h2 class="sec" id="sys">1 · The optical communication system</h2>
+
+<section class="sl" data-s="6.1"><div class="sl-h"><span class="sl-n">6.1</span><h3>Optical waveguides</h3></div><p>Section title.</p></section>
+<section class="sl" data-s="6.2"><div class="sl-h"><span class="sl-n">6.2</span><h3>Optical communication system</h3></div><p>Block diagram: <b>Data input → Optical transmitter → Channel → Optical receiver → Data output</b>. The channel is the optical fibre (the optical waveguide of this lecture).</p></section>
+<section class="sl" data-s="6.3"><div class="sl-h"><span class="sl-n">6.3</span><h3>Data input: block and line coding</h3></div><p>Before transmission the data is coded — <b>block coding</b> and <b>line coding</b> — to</p><ul><li>increase reliability,</li><li>allow error correction,</li><li>overcome noise limitations.</li></ul></section>
+<section class="sl" data-s="6.4"><div class="sl-h"><span class="sl-n">6.4</span><h3>Optical transmitter</h3></div><p>The transmitter consists of an <b>optical source</b> (laser) and a <b>modulator</b>, both driven by <b>high-speed electronics</b> that put the data onto the light.</p></section>
+<section class="sl" data-s="6.5"><div class="sl-h"><span class="sl-n">6.5</span><h3>Optical receiver</h3></div><p>The receiver consists of a <b>photodetector</b> (light → current), <b>high-speed electronics</b> and a <b>de-modulator</b> that recovers the data.</p></section>
+<section class="sl" data-s="6.6"><div class="sl-h"><span class="sl-n">6.6</span><h3>Optical communication system: evolution</h3></div><p>Transmission capacity per fibre versus year of deployment (1980–2040, log scale 100 Mbit/s … 1 Ebit/s): electrical multiplexing / TDM, then optical amplification, WDM, digital coherent technology — about <b>4 orders of magnitude in 30 years</b>. Around 100 Tbit/s the curve meets the current input-power limit of a fibre (optical amplification bandwidth, nonlinear optical effects, Shannon limit, fibre fuse); beyond it new fibres and multiplexing technologies are needed.</p></section>
+<section class="sl" data-s="6.7"><div class="sl-h"><span class="sl-n">6.7</span><h3>Optical fibre as transmission medium</h3></div><p>The attenuation of a fibre is <b>significantly lower than that of (metallic) conductors, especially at high frequencies</b>.</p><ul><li>Left: coaxial cables 1.2/4.4 mm and 2.6/9.5 mm — attenuation in dB/km rises steeply with frequency (≈ 40 dB/km already at a few hundred MHz).</li><li>Right: glass fibre — attenuation 0.2 … 2 dB/km over the wavelength 900–1700 nm, independent of the modulation frequency, with an absorption peak near 1380 nm.</li></ul></section>
+<section class="sl" data-s="6.8"><div class="sl-h"><span class="sl-n">6.8</span><h3>Attenuation of light in glass — normal glass</h3></div><ul><li><b>Normal (window) glass: 520 dB/km.</b></li><li>Signal after one km: “one billionth of a billionth of a billionth of a billionth of a billionth” of the initial signal.</li></ul>
+<div class="eq">520 dB ⇒ P<sub>out</sub>/P<sub>in</sub> = 10<sup>−520/10</sup> = 10<sup>−52</sup>   <span class="c">(the slide’s five “billionths” give 10<sup>−45</sup> — same message: nothing arrives)</span></div><p>The photos show a table top: through a few cm of edge the glass already looks dark green.</p></section>
+<section class="sl" data-s="6.9"><div class="sl-h"><span class="sl-n">6.9</span><h3>Attenuation of light in glass — purified glass</h3></div><ul><li><b>Purified glass: 0.2 dB/km.</b></li><li>Signal after one km: still <b>95 %</b> of the initial power.</li><li>One could look through a 50 km wide table easily.</li></ul>
+<div class="eq">10<sup>−0.2/10</sup> = 0.955 ⇒ 95.5 % after 1 km      50 km: 50 · 0.2 = 10 dB ⇒ 10 % left</div><p>Photo: optical fibre (glass only), fibreglass from a ceiling tile and a human hair at the same scale.</p></section>
+
+<h2 class="sec" id="hist">2 · History and research</h2>
+
+<section class="sl" data-s="6.10"><div class="sl-h"><span class="sl-n">6.10</span><h3>History I: 1611</h3></div><p><b>Johannes Kepler</b> (1571–1630) discusses the concept of <b>total internal reflection</b> in his book <i>Dioptrice</i> — the effect that guides light in a fibre (critical angle, slide 3.20).</p></section>
+<section class="sl" data-s="6.11"><div class="sl-h"><span class="sl-n">6.11</span><h3>History II: 1930</h3></div><p><b>Heinrich Lamm</b> uses a bundle of optical fibres for imaging (lamp, lens, object, fibre bundle, image).</p></section>
+<section class="sl" data-s="6.12"><div class="sl-h"><span class="sl-n">6.12</span><h3>History III: 1954</h3></div><p><b>Abraham van Heel</b> (1899–1966) shows that a fibre <b>coating with lower refractive index</b> (n<sub>2</sub> &lt; n<sub>1</sub>) is better than a silver cladding — the core/cladding structure of every fibre today. (Nature 173, 39, 1954.)</p></section>
+<section class="sl" data-s="6.13"><div class="sl-h"><span class="sl-n">6.13</span><h3>History IV: 1966</h3></div><p><b>K. C. Kao and G. A. Hockham</b> predict that the loss of an optical fibre can be as low as <b>20 dB/km</b> (“Dielectric-fibre surface waveguides for optical frequencies”, Proc. IEE, 1966). Nobel prize in physics 2009 (Kao).</p></section>
+<section class="sl" data-s="6.14"><div class="sl-h"><span class="sl-n">6.14</span><h3>History V</h3></div><ul><li><b>1986:</b> first submarine optical cable in operation between Belgium and the UK.</li><li><b>1987:</b> demonstration of the <b>erbium-doped fibre amplifier (EDFA)</b> (Mears, Reekie, Jauncey, Payne: low-noise EDFA at 1.54 µm).</li><li><b>1988:</b> first optical transatlantic cable goes into service.</li></ul></section>
+<section class="sl" data-s="6.15"><div class="sl-h"><span class="sl-n">6.15</span><h3>Current research topics</h3></div><ul><li><b>Sources:</b> increase laser power, higher modulation speeds, narrow linewidth.</li><li><b>Fibres and components:</b> special fibre types (DCF, NZDSF, …), optical filters.</li><li><b>Detectors:</b> higher responsivity, higher cut-off frequency.</li><li><b>Systems:</b> modulation formats, error-correction schemes, DWDM concepts.</li></ul></section>
+
+<h2 class="sec" id="types">3 · Fibre types — and why fibres are so thin</h2>
+
+<section class="sl" data-s="6.16"><div class="sl-h"><span class="sl-n">6.16</span><h3>Optical fibre types</h3></div><p><b>Polymer fibres:</b> about 1 mm thick. <b>Glass fibres</b> (dimensions core / cladding / coating):</p>
+<div class="tw"><table class="t"><tr><th>Fibre</th><th>Core / cladding / coating</th></tr>
+<tr><td>Multi-mode fibre</td><td>100 / 240 / 250 µm</td></tr>
+<tr><td>Multi-mode fibre</td><td>62.5 / 125 / 250 µm</td></tr>
+<tr><td>Single-mode fibre</td><td>10 / 125 / 250 µm</td></tr></table></div>
+<p>Core: fused silica with high n; cladding: fused silica with low n; outside: polymer coating.</p></section>
+<section class="sl" data-s="6.17"><div class="sl-h"><span class="sl-n">6.17</span><h3>Photonic crystal fibres</h3></div><p>Cross-section photos of photonic crystal fibres: the light is guided by a regular pattern of air holes around the core instead of a doped core.</p></section>
+<section class="sl" data-s="6.18"><div class="sl-h"><span class="sl-n">6.18</span><h3>Optical fibres for communication</h3></div><ul><li><b>Short distance — step-index fibre</b> (core 200 µm, cladding 380 µm): many zig-zag rays, the input pulse spreads.</li><li><b>Short distance — graded-index fibre</b> (core 50–100 µm, 125 µm): the index decreases smoothly from the centre, the rays bend back on curved paths — less spreading.</li><li><b>Long distance — single-mode fibre</b> (core ≈ 10 µm, 125 µm): only one straight path.</li></ul><p>The maximum transmission distance depends on the desired <b>bit rate</b> and the <b>linewidth of the optical source</b>.</p></section>
+<section class="sl" data-s="6.19"><div class="sl-h"><span class="sl-n">6.19</span><h3>Why are fibres so thin?</h3></div><p>In a thick core the light takes many paths (straight and zig-zag); they arrive at different times and a short input impulse comes out broad. In a thin core only the straight path exists and the pulse keeps its shape.</p><div class="eq key">Fibres are thin <b>to avoid multipath propagation</b>.</div></section>
+<section class="sl" data-s="6.20"><div class="sl-h"><span class="sl-n">6.20</span><h3>Why are they so thin? — a bit sequence</h3></div><p>Input bits 1 0 1 1 0 0 1 through a multipath fibre: the broadened pulses overlap and the output can no longer be read — the bit rate is limited by the pulse broadening (worked out on slides 6.38–6.40).</p></section>
+
+<h2 class="sec" id="slab">4 · The dielectric slab (film) waveguide</h2>
+
+<section class="sl" data-s="6.21"><div class="sl-h"><span class="sl-n">6.21</span><h3>Dielectric waveguides: wave propagation</h3></div><p><b>Film waveguide:</b> a core layer n<sub>c</sub> between two layers n<sub>s</sub> (stacked along x, infinite in y), wave along z. <b>TE wave</b> (no E-field in the direction of propagation): only E<sub>y</sub>(x, z).</p>
+<div class="eq">ΔE<sub>y</sub>(x, z) + ω²με E<sub>y</sub>(x, z) = 0   <span class="c">wave equation (slide 2.3)</span></div>
+<div class="eq">refractive index n = √(μ<sub>r</sub>ε<sub>r</sub>)  ⇒  ω²με = k<sub>0</sub>²n<sub>i</sub>²  ⇒  ΔE<sub>y</sub> + k<sub>0</sub>²n<sub>i</sub>² E<sub>y</sub> = 0</div>
+<div class="eq key">( ∂²/∂x² + ∂²/∂z² + k<sub>0</sub>²n<sub>i</sub>² ) E<sub>y</sub>(x, z) = 0     <span class="c">in each layer i (n<sub>i</sub> = n<sub>c</sub> or n<sub>s</sub>); ∂/∂y = 0</span></div></section>
+<section class="sl" data-s="6.22"><div class="sl-h"><span class="sl-n">6.22</span><h3>Propagation in z — damped or oscillating</h3></div>
+<div class="eq">E<sub>y</sub>(x, z) = E<sub>y</sub>(x) e<sup>−jk<sub>z</sub>z</sup> = E<sub>y</sub>(x) e<sup>−jβz</sup>   ⇒   ( ∂²/∂x² − β² + k<sub>0</sub>²n<sub>i</sub>² ) E<sub>y</sub>(x) = 0</div>
+<p>The solution depends on how β compares with k<sub>0</sub>n<sub>i</sub>:</p>
+<div class="eq key">Case 1: β &gt; k<sub>0</sub>n<sub>i</sub>:  E<sub>y</sub>(x) = E<sub>0</sub>e<sup>−αx</sup>,  α = √(β² − k<sub>0</sub>²n<sub>i</sub>²)   ⇒ <b>damped wave</b><br>Case 2: β &lt; k<sub>0</sub>n<sub>i</sub>:  E<sub>y</sub>(x) = E<sub>0</sub>e<sup>−jk<sub>x</sub><sup>i</sup>x</sup>,  k<sub>x</sub><sup>i</sup> = √(k<sub>0</sub>²n<sub>i</sub>² − β²)   ⇒ <b>oscillating wave</b></div>
+<div class="note">This is the same split as in the waveguides of Lectures 4–5: k<sub>x</sub>² + β² = k<sup>2</sup> (slide 6.23). If β is larger than the wave number of a layer, k<sub>x</sub> becomes imaginary and the field decays in x (like the evanescent wave at total reflection, slide 3.20).</div></section>
+<section class="sl" data-s="6.23"><div class="sl-h"><span class="sl-n">6.23</span><h3>Relationship between β, k<sub>i</sub> and k<sub>x</sub><sup>i</sup> — ray picture</h3></div>
+<div class="eq"><span class="nvec">k</span><sub>i</sub> = <span class="nvec">β</span> + <span class="nvec">k</span><sub>x</sub><sup>i</sup>  ⇒  k<sub>i</sub>² = (k<sub>0</sub>n<sub>i</sub>)² = β² + (k<sub>x</sub><sup>i</sup>)²     <span class="c"><span class="nvec">k</span><sub>i</sub> wave vector, <span class="nvec">β</span> propagation vector, <span class="nvec">k</span><sub>x</sub><sup>i</sup> transversal wave vector</span></div>
+<p>Ray optics: for <b>β &lt; k<sub>0</sub>n<sub>i</sub></b> in every layer the ray passes straight through all layers; for <b>k<sub>0</sub>n<sub>c</sub> &gt; β &gt; k<sub>0</sub>n<sub>s</sub></b> the ray zig-zags inside the core.</p></section>
+<section class="sl" data-s="6.24"><div class="sl-h"><span class="sl-n">6.24</span><h3>Wave picture — guided or not</h3></div>
+<div class="tw"><table class="t"><tr><th>β &lt; k<sub>0</sub>n<sub>s</sub> (&lt; k<sub>0</sub>n<sub>c</sub>)</th><th>k<sub>0</sub>n<sub>c</sub> &gt; β &gt; k<sub>0</sub>n<sub>s</sub></th></tr>
+<tr><td>oscillating in all layers — no total internal reflection, <b>no guided wave</b> (energy leaks out)</td><td>oscillating in the core, damped in the cladding — total internal reflection, <b>guided wave</b></td></tr></table></div>
+<div class="eq key">guided mode:  k<sub>0</sub>n<sub>s</sub> &lt; β &lt; k<sub>0</sub>n<sub>c</sub>      <span class="c">(effective index n<sub>eff</sub> = β/k<sub>0</sub> lies between n<sub>s</sub> and n<sub>c</sub>)</span></div></section>
+<section class="sl" data-s="6.25"><div class="sl-h"><span class="sl-n">6.25</span><h3>Modelling of the layers — characteristic equations</h3></div>
+<div class="eq">E<sub>y</sub>(x) = A e<sup>−α(x − h/2)</sup>  for x ≥ h/2<br>E<sub>y</sub>(x) = B cos(k<sub>x</sub>x) + C sin(k<sub>x</sub>x)  for −h/2 ≤ x ≤ h/2<br>E<sub>y</sub>(x) = D e<sup>α(x + h/2)</sup>  for x ≤ −h/2</div>
+<p>Applying the boundary conditions for E and H at x = −h/2 and x = h/2 (tangential E<sub>y</sub> and H<sub>z</sub> ∝ dE<sub>y</sub>/dx continuous):</p>
+<div class="eq key">tan(k<sub>x</sub> h/2) = α / k<sub>x</sub>   <span class="c">even modes (cos)</span><br>tan(k<sub>x</sub> h/2) = −k<sub>x</sub> / α   <span class="c">odd modes (sin)</span><br>α = √(β² − k<sub>0</sub>²n<sub>s</sub>²),  k<sub>x</sub> = √(k<sub>0</sub>²n<sub>c</sub>² − β²)</div>
+<div class="warn">On the slide the decay constant is printed “a = √(β² − k<sub>0</sub>²n<sub>2</sub>²)” and the lower region “D e<sup>α(x − h/2)</sup>”: read a = α, n<sub>2</sub> = n<sub>s</sub> (the cladding), and the lower exponent as α(x + h/2) so that the field is D at x = −h/2 and decays for x → −∞.</div></section>
+<section class="sl ex" data-s="6.26"><div class="sl-h"><span class="sl-n">6.26</span><h3>Graphical / numerical solution</h3><span class="sl-tag">Example</span></div>
+<p>Left and right sides of both characteristic equations plotted over k<sub>x</sub> (in 1/µm) for <b>h = 15 µm, λ = 0.8 µm, n<sub>c</sub> = 1.49, n<sub>s</sub> = 1.485</b>. Every crossing of the blue tan-branches with the red (even) or green (odd) curve is one guided mode.</p>
+<div class="eq">k<sub>0</sub> = 2π/0.8 µm = 7.854 µm<sup>−1</sup>;  α² + k<sub>x</sub>² = k<sub>0</sub>²(n<sub>c</sub>² − n<sub>s</sub>²) ⇒ k<sub>x</sub> ≤ k<sub>0</sub>√(n<sub>c</sub>² − n<sub>s</sub>²) = 7.854 · 0.1220 = 0.958 µm<sup>−1</sup></div>
+<div class="eq">crossings at k<sub>x</sub> ≈ 0.184 (even), 0.367 (odd), 0.547 (even), 0.724 (odd), 0.889 (even) µm<sup>−1</sup>  ⇒  5 guided TE modes</div>
+<ul><li>As h increases, more modes propagate.</li><li>A symmetric waveguide always has at least one mode (the first even crossing exists for any h).</li></ul>
+<div class="note">The crossings are computed numerically from the slide equations; the fifth mode (k<sub>x</sub> = 0.889, α = 0.36 µm<sup>−1</sup>) is close to cut-off — it is the one not drawn on slide 6.27.</div></section>
+<section class="sl ex" data-s="6.27"><div class="sl-h"><span class="sl-n">6.27</span><h3>E-field of the odd and even modes</h3><span class="sl-tag">Example</span></div><p>E<sub>y</sub>(x) of modes 0–3 for the same guide (x in µm): mode 0 (even) one hump; mode 1 (odd) one sign change; mode 2 (even) two zeros; mode 3 (odd) three zeros. Inside the core the field oscillates (cos / sin), outside it decays exponentially (blue tails).</p><p><b>Ray optics:</b> the different modes correspond to 4 rays which propagate under slightly different angles (larger k<sub>x</sub> = steeper ray).</p></section>
+<section class="sl" data-s="6.28"><div class="sl-h"><span class="sl-n">6.28</span><h3>Waveguide modes</h3></div><ul><li>Solutions of the wave equation in the waveguide.</li><li>Each has a defined field pattern for the electric and magnetic field.</li><li>The patterns propagate in longitudinal direction; <b>each mode has a different velocity</b> (different β).</li><li>The total field inside a waveguide is a <b>superposition of all existing modes</b>.</li></ul></section>
+<section class="sl" data-s="6.29"><div class="sl-h"><span class="sl-n">6.29</span><h3>Number of propagating modes</h3></div>
+<div class="eq key">m = V/π;   V = h k<sub>0</sub> √(n<sub>c</sub>² − n<sub>s</sub>²) = h k<sub>0</sub> · NA     <span class="c">number of guided modes = V/π rounded up</span></div>
+<div class="warn">The slide prints V = hk<sub>0</sub>(n<sub>c</sub>² − n<sub>s</sub>²) without the square root. The root is needed: it is the k<sub>x</sub>-limit of slide 6.26 times h. Check with the slide 6.26 guide: V = 15 · 7.854 · 0.1220 = 14.37, V/π = 4.57 ⇒ 5 modes — exactly the 5 crossings. Without the root V/π = 0.56 (one mode), which contradicts the slide’s own plot.</div>
+<p>Photos (Geckeler, <i>Lichtwellenleiter</i>, 1990): measured mode patterns LP<sub>01</sub> … LP<sub>51</sub> of a round fibre — the index pair counts rings and lobes.</p></section>
+
+<h2 class="sec" id="att">5 · Effects in fibres — attenuation</h2>
+
+<section class="sl" data-s="6.30"><div class="sl-h"><span class="sl-n">6.30</span><h3>Linear and non-linear effects</h3></div><ul><li><b>Linear effects:</b> attenuation, dispersion.</li><li><b>Non-linear effects:</b> self-phase modulation, cross-phase modulation, four-wave mixing, stimulated Brillouin scattering, stimulated Raman scattering.</li></ul><p>The rest of the lecture treats the linear effects.</p></section>
+<section class="sl" data-s="6.31"><div class="sl-h"><span class="sl-n">6.31</span><h3>Attenuation versus wavelength</h3></div><p>Loss (dB/km, log scale) of a silica fibre from 0.8 to 1.8 µm: the experimental curve lies above the Rayleigh-scattering line (falls with λ), the ultraviolet-absorption tail and the waveguide-imperfection floor; the infrared absorption rises steeply above 1.6 µm; an OH peak sits near 1.4 µm.</p><div class="eq key">attenuation minimum at ≈ 1.5 µm (≈ 0.2 dB/km)</div></section>
+<section class="sl" data-s="6.32"><div class="sl-h"><span class="sl-n">6.32</span><h3>Two attenuation mechanisms</h3></div><ul><li><b>Absorption</b> and <b>scattering</b>.</li></ul><p><b>Rayleigh scattering:</b> the smallest fluctuations of the refractive index scatter some light in other directions. For some photons the angle at the core/cladding interface becomes too large and they are no longer guided.</p><div class="eq key">Rayleigh scattering is the lower limit of attenuation.</div></section>
+<section class="sl" data-s="6.33"><div class="sl-h"><span class="sl-n">6.33</span><h3>Absorption mechanisms</h3></div><ul><li><b>UV absorption:</b> UV light has high photon energy and lifts electrons into higher states; the recombination is non-radiative — the energy becomes heat.</li><li><b>IR absorption:</b> at longer wavelengths the photons excite vibrations of the SiO<sub>2</sub> molecules — heat.</li><li><b>OH absorption:</b> hydroxyl ions built into the glass during fabrication are excited to vibrate — heat (the peak near 1.4 µm).</li></ul></section>
+
+<h2 class="sec" id="modal">6 · Dispersion — modal dispersion, numerical aperture, data rate</h2>
+
+<section class="sl" data-s="6.34"><div class="sl-h"><span class="sl-n">6.34</span><h3>Dispersion</h3></div><p>Pulse broadening during fibre transmission.</p>
+<div class="tw"><table class="t"><tr><th>Fibre</th><th>Main dispersion</th><th>Typical value</th></tr>
+<tr><td>Multi-mode</td><td>modal dispersion</td><td>≈ 50 ns/km</td></tr>
+<tr><td>Single-mode</td><td>chromatic dispersion = waveguide + material dispersion</td><td>≈ 17 ps/(nm·km)</td></tr></table></div>
+<div class="note">How to read ps/(nm·km): the arrival-time spread grows with the fibre length L and with the spectral width Δλ of the source, Δt ≈ D · L · Δλ. Example: 17 ps/(nm·km) · 100 km · 0.1 nm = 170 ps.</div></section>
+<section class="sl" data-s="6.35"><div class="sl-h"><span class="sl-n">6.35</span><h3>Multimode fibre: modal dispersion</h3></div><ul><li>Core diameter large compared with the wavelength.</li><li>Ray optics can be applied.</li><li>Question: maximum entrance angle for total reflection at the core/cladding interface?</li></ul><p>Figure: a ray enters from the outside medium n<sub>a</sub> at angle α<sub>k</sub>, travels in the core at angle ϕ<sub>k</sub> to the axis and hits the core/cladding interface at φ<sub>k</sub> to the normal.</p></section>
+<section class="sl" data-s="6.36"><div class="sl-h"><span class="sl-n">6.36</span><h3>Snell’s law → numerical aperture</h3></div>
+<div class="eq">sin ϕ<sub>i</sub> / sin ϕ<sub>t</sub> = n<sub>2</sub>/n<sub>1</sub>   <span class="c">Snell’s law (slide 3.17)</span></div>
+<div class="eq">entry face:  n<sub>a</sub> sin α<sub>k</sub> = n<sub>c</sub> sin ϕ<sub>k</sub> = n<sub>c</sub> cos φ<sub>k</sub>     <span class="c">(ϕ<sub>k</sub> + φ<sub>k</sub> = 90°)</span></div>
+<p>Total reflection at the core/cladding interface needs sin φ<sub>k</sub> ≥ n<sub>s</sub>/n<sub>c</sub> (critical angle, slide 3.20), i.e. cos φ<sub>k</sub> ≤ √(1 − n<sub>s</sub>²/n<sub>c</sub>²):</p>
+<div class="eq key">n<sub>a</sub> sin α<sub>k,max</sub> = n<sub>c</sub> √(1 − n<sub>s</sub>²/n<sub>c</sub>²) = √(n<sub>c</sub>² − n<sub>s</sub>²) = <b>numerical aperture (NA)</b></div>
+<div class="warn">The second line on the slide reads “n<sub>a</sub> sin(n<sub>a</sub>) = n<sub>c</sub> cos(φ<sub>k</sub>)” — it is n<sub>a</sub> sin(α<sub>k</sub>) = n<sub>c</sub> cos(φ<sub>k</sub>).</div></section>
+<section class="sl" data-s="6.37"><div class="sl-h"><span class="sl-n">6.37</span><h3>Numerical aperture in practice</h3></div><p>The NA is printed on every microscope objective (“Plan 20X / 0.40”): the half-angle φ of the light cone it accepts, NA = n<sub>a</sub> sin φ. A collimating lens with the same NA turns the cone leaving a fibre into a parallel beam.</p></section>
+<section class="sl" data-s="6.38"><div class="sl-h"><span class="sl-n">6.38</span><h3>Achievable data rate — fastest and slowest ray</h3></div>
+<div class="eq">minimum time (axial ray):  t<sub>min</sub> = L n<sub>c</sub> / c      maximum time (ray at the critical angle):  t<sub>max</sub> = (L n<sub>c</sub>/c) · (n<sub>c</sub>/n<sub>s</sub>)</div>
+<div class="eq key">pulse broadening  Δt = t<sub>max</sub> − t<sub>min</sub> = (L n<sub>c</sub>/c) · (n<sub>c</sub> − n<sub>s</sub>)/n<sub>s</sub></div>
+<div class="note">Why n<sub>c</sub>/n<sub>s</sub>: the steepest guided ray meets the interface exactly at the critical angle, sin φ<sub>c</sub> = n<sub>s</sub>/n<sub>c</sub>; its path is longer than L by the factor 1/sin φ<sub>c</sub> = n<sub>c</sub>/n<sub>s</sub>.</div></section>
+<section class="sl" data-s="6.39"><div class="sl-h"><span class="sl-n">6.39</span><h3>Achievable data rate (repeat)</h3></div><p>Same slide as 6.38 (animation step): bits 1 0 0 1 0 1 enter, the broadened pulses overlap at the output.</p></section>
+<section class="sl" data-s="6.40"><div class="sl-h"><span class="sl-n">6.40</span><h3>Bandwidth and channel capacity</h3></div>
+<div class="eq key">B ≈ 0.44 / Δt     <span class="c">pulse broadening vs. bandwidth (Gaussian pulses)</span></div>
+<div class="eq key">C = 2B log<sub>2</sub>(M)     <span class="c">Nyquist: maximum bit rate of a noiseless channel; M = number of signal levels</span></div>
+<div class="note">On–off keying has M = 2 ⇒ C = 2B. With Δt from slide 6.38 this gives the maximum bit rate of a multimode fibre of length L — see the worked example below the card.</div></section>
+<section class="sl" data-s="6.41"><div class="sl-h"><span class="sl-n">6.41</span><h3>Multimode vs. single-mode fibre</h3></div><p>A very small core diameter prevents multipath propagation — only one ray / beam is guided. Pictures: multi-mode (many ray paths, ring-shaped intensity pattern) vs. single-mode (one path, bell-shaped intensity).</p></section>
+
+<h2 class="sec" id="smf">7 · Single-mode fibre — cut-off, mode field, chromatic dispersion</h2>
+
+<section class="sl ex" data-s="6.42"><div class="sl-h"><span class="sl-n">6.42</span><h3>Single-mode fibre: cut-off wavelength</h3><span class="sl-tag">Example</span></div>
+<div class="eq key">λ<sub>c</sub> ≈ 2πa · NA / 2.405     <span class="c">a = core radius, NA = numerical aperture; the fibre is single-mode for λ &gt; λ<sub>c</sub></span></div>
+<p>Example (Thorlabs 1550BHP, core 9.0 µm ⇒ a = 4.5 µm, NA = 0.13):</p>
+<div class="eq">λ<sub>c</sub> ≈ 2π · 4.5 µm · 0.13 / 2.405 = 1.53 µm   (slide: ≈ 1.52 µm)     datasheet: second-mode cut-off 1.4 ± 0.05 µm</div>
+<div class="note">The slide writes “λ<sub>c</sub> &lt; 2πa NA/2.405”. Read it as: only one mode exists when the round-fibre V-number 2πa·NA/λ is below 2.405 (first zero of a Bessel function), i.e. for λ &gt; λ<sub>c</sub>. The operating band 1460–1620 nm lies above λ<sub>c</sub>.</div></section>
+<section class="sl" data-s="6.43"><div class="sl-h"><span class="sl-n">6.43</span><h3>Fibre fabrication</h3></div><p>Fibre drawing tower: preform feed → graphite resistance furnace (2000 °C) → laser diameter measurement → bare fibre → primary coating die + UV cure → secondary coating die + UV cure → coating concentricity monitor → capstan → take-up spool.</p></section>
+<section class="sl" data-s="6.44"><div class="sl-h"><span class="sl-n">6.44</span><h3>Datasheet of a single-mode fibre</h3></div><p>Thorlabs 1550BHP (1460–1620 nm): cladding 125 ± 1 µm, coating 245 ± 15 µm, <b>core 9.0 µm</b>, NA 0.13, attenuation ≤ 0.5 dB/km at 1550 nm, second-mode cut-off 1400 ± 50 nm, <b>mode field diameter 9.5 ± 0.5 µm at 1550 nm</b> (arrows on the slide).</p></section>
+<section class="sl" data-s="6.45"><div class="sl-h"><span class="sl-n">6.45</span><h3>Mode field diameter (MFD)</h3></div>
+<div class="eq key">E(r, λ) = E<sub>0</sub> e<sup>−(2r / MFD(λ))²</sup>     <span class="c">at r = MFD/2 the field has dropped to E<sub>0</sub>/e</span></div>
+<div class="eq">wavelength dependence: λ ↑ ⇒ MFD ↑</div>
+<p>The guided field is roughly Gaussian and reaches beyond the core into the cladding — that is why the MFD (9.5 µm) is larger than the core (9.0 µm).</p></section>
+<section class="sl" data-s="6.46"><div class="sl-h"><span class="sl-n">6.46</span><h3>Waveguide dispersion</h3></div><ul><li>The part of the E-field in the cladding travels faster than the part in the core (n<sub>s</sub> &lt; n<sub>c</sub>), therefore a pulse broadens.</li><li>Larger wavelengths are affected more strongly (higher MFD — more field in the cladding).</li></ul></section>
+<section class="sl" data-s="6.47"><div class="sl-h"><span class="sl-n">6.47</span><h3>Material dispersion</h3></div><ul><li>The refractive index depends on the wavelength. Example: SiO<sub>2</sub> — n and the group index N versus λ (0.5–2 µm), and the group-velocity dispersion D(λ).</li></ul>
+<div class="eq key">group refractive index  N = n − λ · dn/dλ     <span class="c">a pulse travels with the group velocity c/N</span></div></section>
+<section class="sl" data-s="6.48"><div class="sl-h"><span class="sl-n">6.48</span><h3>Group index has a minimum near 1280 nm</h3></div><p>n<sub>g</sub>(λ) of silica (600–1600 nm) has a flat minimum around ≈ 1280 nm: for a source with sufficiently small linewidth the group refractive index (= effective refractive index) is constant there — all wavelengths of the pulse arrive together (no material dispersion).</p></section>
+<section class="sl" data-s="6.49"><div class="sl-h"><span class="sl-n">6.49</span><h3>Chromatic dispersion = material + waveguide dispersion</h3></div><p>D in ps/(km·nm) versus λ (1.0–1.7 µm): material dispersion D<sub>m</sub>(SiO<sub>2</sub>) rises through zero near 1.27 µm; waveguide dispersion D<sub>w</sub> is negative; their sum D<sub>total</sub> of standard SMF crosses zero at λ<sub>0</sub> ≈ 1.31 µm and is ≈ +17 ps/(km·nm) at 1.55 µm.</p><div class="eq key">D<sub>chromatic</sub> = D<sub>material</sub> + D<sub>waveguide</sub></div></section>
+<section class="sl" data-s="6.50"><div class="sl-h"><span class="sl-n">6.50</span><h3>Normal and anomalous dispersion</h3></div>
+<div class="tw"><table class="t"><tr><th>Normal dispersion (D negative)</th><th>Anomalous dispersion (D positive)</th></tr>
+<tr><td>effective refractive index <b>decreases</b> for longer wavelengths — red arrives first</td><td>effective refractive index <b>increases</b> for longer wavelengths — blue arrives first</td></tr></table></div></section>
+<section class="sl" data-s="6.51"><div class="sl-h"><span class="sl-n">6.51</span><h3>Group velocity vs. wavelength</h3></div><p>v<sub>g</sub>(λ) has its maximum at 1280 nm. Left of it long wavelengths travel faster (D &lt; 0), right of it short wavelengths travel faster (D &gt; 0). The <b>transmission window around 1550 nm</b> (lowest attenuation, slide 6.31) lies in the D &gt; 0 region.</p></section>
+<section class="sl" data-s="6.52"><div class="sl-h"><span class="sl-n">6.52</span><h3>Datasheet of an SMF-28</h3></div><p>Optical data: NA 0.14; attenuation ≤ 0.32 dB/km at 1310 nm, ≤ 0.18 dB/km at 1550 nm; operating wavelength 1260–1625 nm; MFD 9.2 µm at 1310 nm, 10.4 µm at 1550 nm; <b>dispersion ≤ 18.0 ps/(nm·km) at 1550 nm</b>, ≤ 22.0 at 1625 nm (highlighted); PMD ≤ 0.04 ps/√km.</p></section>
+
+<h2 class="sec" id="comp">8 · Dispersion compensation</h2>
+
+<section class="sl" data-s="6.53"><div class="sl-h"><span class="sl-n">6.53</span><h3>Dispersion compensation — index profiles</h3></div><ul><li>Dispersion can be compensated by special fibres.</li><li>Refractive-index profile: <b>SSMF</b> (standard single-mode fibre) — a simple step n<sub>k</sub> / n<sub>m</sub>; <b>DCF</b> (dispersion-compensating fibre) — a narrow high-index core with extra rings.</li></ul></section>
+<section class="sl" data-s="6.54"><div class="sl-h"><span class="sl-n">6.54</span><h3>Why the DCF has the opposite sign</h3></div>
+<div class="tw"><table class="t"><tr><th>SSMF</th><th>DCF</th></tr>
+<tr><td>effective refractive index is <b>higher</b> for shorter wavelengths (short λ slower)</td><td>effective refractive index is <b>lower</b> for shorter wavelengths (short λ faster)</td></tr></table></div><p>Figure: mode field for λ<sub>1</sub> &gt; λ<sub>2</sub> over each index profile.</p></section>
+<section class="sl" data-s="6.55"><div class="sl-h"><span class="sl-n">6.55</span><h3>Dispersion map of a link</h3></div><p>Accumulated dispersion (ps/nm) along the link: it grows in each span of SSMF and is brought back by a dispersion-compensating module (DCM) at the end of the span — the pulse broadens and is re-compressed, staying within the operating dispersion range.</p></section>
+<section class="sl ex" data-s="6.56"><div class="sl-h"><span class="sl-n">6.56</span><h3>Compensation condition</h3><span class="sl-tag">Example</span></div>
+<div class="eq key">L<sub>SSMF</sub> D<sub>SSMF</sub> + L<sub>DCF</sub> D<sub>DCF</sub> = 0</div>
+<p>The dispersion must be matched not only at one wavelength but over the entire linewidth of the optical source.</p></section>
+
+<h2 class="sec" id="mux">9 · Modern transmission systems — multiplexing</h2>
+
+<section class="sl" data-s="6.57"><div class="sl-h"><span class="sl-n">6.57</span><h3>Modern transmission systems</h3></div><p>Section title.</p></section>
+<section class="sl" data-s="6.58"><div class="sl-h"><span class="sl-n">6.58</span><h3>Multiplexing schemes</h3></div><p><b>Multiplexing:</b> data signals are combined and transmitted over a shared physical medium. <b>Goal: increase the data rate.</b></p><ul><li>Time division multiplexing (TDM)</li><li>(Dense) wavelength division multiplexing ((D)WDM)</li><li>Space division multiplexing</li><li>Polarization multiplexing</li><li>Code division multiplexing</li></ul></section>
+<section class="sl" data-s="6.59"><div class="sl-h"><span class="sl-n">6.59</span><h3>Wavelength division multiplexing</h3></div><p>Each data stream drives its own laser diode at λ<sub>1</sub>, λ<sub>2</sub>, … λ<sub>n</sub>; a <b>MUX</b> combines them into one optical fibre; at the far end a <b>DEMUX</b> separates the wavelengths onto separate photodetectors.</p></section>
+<section class="sl" data-s="6.60"><div class="sl-h"><span class="sl-n">6.60</span><h3>CWDM and DWDM bands</h3></div><p><b>CWDM</b> (coarse WDM, low cost): channels every 20 nm (1270, 1290, … 1590 nm on the slide). <b>DWDM</b> (dense WDM): many closely spaced channels in the 1530–1565 nm region. Bands: O (original), E (extended), S (short), C (conventional), L (long), U (ultra-long).</p></section>
+<section class="sl ex" data-s="6.61"><div class="sl-h"><span class="sl-n">6.61</span><h3>Spectrum of a WDM system</h3><span class="sl-tag">Example</span></div><p>Optical spectrum of a WDM system (selected channels in the C and L band, 1510–1610 nm). <b>Channel distance ≈ 0.8 nm (100 GHz).</b></p>
+<div class="eq">λ = c/f ⇒ Δf = c Δλ / λ² = 3·10<sup>8</sup> · 0.8·10<sup>−9</sup> / (1.55·10<sup>−6</sup>)² = 99.9 GHz ≈ 100 GHz</div></section>
+<section class="sl" data-s="6.62"><div class="sl-h"><span class="sl-n">6.62</span><h3>Bands on the attenuation curve</h3></div><p>The O, E, S, C, L, U bands drawn on the fibre attenuation curve (slide 6.31): the C band (≈ 1530–1565 nm) sits at the attenuation minimum, the E band includes the OH peak.</p></section>
+
+<div class="use" id="use"><h2>Where Lecture 6 is used in the exercises</h2>
+<ul>
+<li>There is <b>no exercise sheet on optical waveguides yet</b> (the professor’s Exercise 6 is about rectangular waveguides, Lecture 5). This page will link the sheet once it is out.</li>
+<li><b>Builds on:</b> wave equation (slide 2.3), refractive index (2.17), Snell’s law (3.17), critical angle and total reflection (3.20), dielectric waveguides (4.3) and the k<sub>x</sub>–k<sub>z</sub> picture of the metal waveguides (Lectures 4–5).</li>
+<li><b>Typical exam-style tasks</b> (worked under the cards): number of slab modes (6.26 / 6.29), numerical aperture and acceptance angle (6.36), modal pulse broadening → bandwidth → bit rate (6.38–6.40), single-mode cut-off wavelength (6.42), DCF length (6.56), channel spacing nm ↔ GHz (6.61).</li>
+</ul></div>
+
+<footer>Transcribed from the professor’s slides (slides/6.pdf). Every graph and sketch of a slide is shown inside its card (click a figure to enlarge it); “Original slide” shows the whole slide.</footer>
+</div>
+<script src="/assets/slide-figs.js"></script>
+<script type="importmap">{"imports":{"three":"/assets/vendor/three/three.module.min.js"}}</script>
+<script type="module" src="/assets/v3d/index.js"></script>
+<script>
+(() => {
+  // Figures cut from the slides (public/slide-figs.js, built by tools/extract_figures.py): shown inside the card,
+  // after the transcribed text and before the learning boxes. Click = enlarge.
+  const FIGS = window.SLIDE_FIGS || {};
+  const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+  document.querySelectorAll('.sl[data-s]').forEach((card) => {
+    const list = FIGS[card.dataset.s];
+    if (!list || !list.length) return;
+    const box = document.createElement('div');
+    box.className = 'figs';
+    box.innerHTML = list.map((f, i) => `<figure style="width:${f.dw || 480}px">` +
+      `<img src="${f.src}" width="${f.w}" height="${f.h}" loading="lazy" alt="Slide ${card.dataset.s} — ${esc(f.cap)}">` +
+      `<figcaption><b>Fig. ${card.dataset.s}${list.length > 1 ? 'abcdefgh'[i] : ''}</b>${esc(f.cap)}</figcaption></figure>`).join('');
+    card.appendChild(box);
+  });
+  const zoom = document.createElement('div');
+  zoom.id = 'figzoom';
+  zoom.innerHTML = '<figure><img alt=""><figcaption></figcaption></figure>';
+  document.body.appendChild(zoom);
+  document.addEventListener('click', (e) => {
+    const fig = e.target.closest('.figs figure');
+    if (fig) {
+      const img = fig.querySelector('img');
+      zoom.querySelector('img').src = img.src;
+      zoom.querySelector('img').alt = img.alt;
+      zoom.querySelector('figcaption').textContent = fig.querySelector('figcaption').textContent;
+      zoom.classList.add('on');
+    } else if (e.target.closest('#figzoom')) zoom.classList.remove('on');
+  });
+  addEventListener('keydown', (e) => { if (e.key === 'Escape' && zoom.classList.contains('on')) { zoom.classList.remove('on'); e.stopPropagation(); } }, true);
+})();
+(() => {
+  // Each slide card gets an "Original slide" button that loads the slide image lazily.
+  const deck = document.body.dataset.deck = '6';
+  document.querySelectorAll('.sl[data-s]').forEach((card) => {
+    const n = card.dataset.s;
+    card.id = 's' + n.replace('.', '-');
+    const head = card.querySelector('.sl-h');
+    const num = String(n).split('.')[1].padStart(2, '0');
+    const btn = document.createElement('button');
+    btn.className = 'sl-btn'; btn.type = 'button'; btn.textContent = 'Original slide';
+    const box = document.createElement('div');
+    box.className = 'shot';
+    box.innerHTML = `<img alt="Slide ${n}" loading="lazy" data-src="/assets/slides/d${deck}/${deck}-${num}.webp"><div class="cap">Slide ${n} — professor’s original</div>`;
+    head.appendChild(btn);
+    head.after(box);
+    btn.addEventListener('click', () => show(box, !box.classList.contains('on')));
+  });
+  function show(box, on) {
+    const img = box.querySelector('img');
+    if (on && !img.src) img.src = img.dataset.src;
+    box.classList.toggle('on', on);
+    box.previousElementSibling.querySelector('.sl-btn').textContent = on ? 'Hide slide' : 'Original slide';
+  }
+  // Jump to a slide given in the URL (#s2-28) and open its original image.
+  if (location.hash) {
+    const t = document.getElementById(location.hash.slice(1));
+    if (t && t.classList.contains('sl')) {
+      const box = t.querySelector('.shot'); if (box) show(box, true);
+      t.style.outline = '2px solid var(--acc)';
+      // scroll again while figures, visuals and learning aids are still being added above the slide
+      let moved = false;
+      addEventListener('wheel', () => { moved = true; }, { once: true, passive: true });
+      addEventListener('touchmove', () => { moved = true; }, { once: true, passive: true });
+      [50, 400, 1000, 2000].forEach((ms) => setTimeout(() => { if (!moved) t.scrollIntoView(); }, ms));
+      addEventListener('load', () => { if (!moved) t.scrollIntoView(); });
+    }
+  }
+  const all = document.getElementById('allslides');
+  if (all) all.addEventListener('click', () => {
+    const on = all.dataset.on !== '1';
+    all.dataset.on = on ? '1' : '0';
+    all.textContent = on ? 'Hide all original slides' : 'Show all original slides';
+    document.querySelectorAll('.shot').forEach((b) => show(b, on));
+  });
+})();
+</script>
+<script src="/assets/lecture-terms.js"></script>
+<script src="/assets/lecture-easy.js"></script>
+<script src="/assets/lecture-viz.js"></script>
+<script src="/assets/lecture-viz-oblique.js"></script>
+<script src="/assets/lecture-viz-antenna.js"></script>
+<script src="/assets/lecture-examples.js"></script>
+<script src="/assets/lecture-books.js"></script>
+<script src="/assets/lecture-learn.js"></script>
+</body>
+</html>
