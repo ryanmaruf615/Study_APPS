@@ -43,6 +43,11 @@ function rewrite(text) {
   if (!BASE) return text;
   return text
     .replace(/(["'`(])\/(assets|page|raw|files|api)\//g, `$1${BASE}/$2/`)
+    // links and redirects to the dashboard ("/"): href="/", location.href = '/', location.replace('/')
+    .replace(/(href=|location\.href\s*=\s*|location\.(?:replace|assign)\()(["'`])\/(?=["'`?#])/g, `$1$2${BASE}/`)
+    // the dashboard keeps its filters in the address: history.replaceState(null, '', qs ? `/?${qs}` : '/')
+    .replace(/(replaceState\([^;]*?)`\/\?/g, `$1\`${BASE}/?`)
+    .replace(/(replaceState\([^;]*?: )'\/'\)/g, `$1'${BASE}/')`)
     .replace(/\^\\\/(?=(?:raw|page|\(\?:raw\|page\))\\\/)/g, `^${BASE_RE}\\/`);
 }
 
