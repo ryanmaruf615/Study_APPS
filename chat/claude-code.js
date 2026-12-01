@@ -28,7 +28,7 @@ Rules:
 - Each message starts with <page_context>: the page, slide or section the student is looking at and text they selected. Use it to understand "this", "here", "this slide". Do not repeat it back.
 - Answer in the language the student writes in. Start with the direct answer, then explain. For calculations: given → slide formula → substitution → result with unit.
 - Write math in LaTeX: inline $...$, display $$...$$. Use short markdown headings/lists where they help.
-- The complete text of ALL the professor's slides is in the folder ./slides (lecture-1.md … lecture-8.md, one "## Slide N.K – title" section per slide). When the slides given in the message are not enough (a formula or step is missing), search that folder with Grep / Read before answering — e.g. Grep for "cut-off" or "Slide 5.18". Read nothing else; there is nothing else.`;
+- The complete text of ALL the professor's slides is in the folder ./slides (lecture-1.md … lecture-9.md, one "## Slide N.K – title" section per slide). When the slides given in the message are not enough (a formula or step is missing), search that folder with Grep / Read before answering — e.g. Grep for "cut-off" or "Slide 5.18". Read nothing else; there is nothing else.`;
 
 // ------------------------------------------------------------------ finding claude.exe
 
@@ -220,8 +220,8 @@ async function handle(req, res, body) {
     } else {
       // slides cited in the answer first (also ones Claude looked up itself), then the rest that were handed to it
       // only numbers written as slide references ("slide 5.18", "slides 5.17 and 5.18"), not values like 6.56 GHz
-      const cited = [...new Set([...answer.matchAll(/\bslides?\s+((?:[1-8]\.\d{1,2}(?:\s*(?:,|and|&|–|-|to|or)\s*)?)+)/gi)]
-        .flatMap((m) => [...m[1].matchAll(/([1-8])\.(\d{1,2})/g)].map((x) => `${x[1]}.${x[2]}`)))];
+      const cited = [...new Set([...answer.matchAll(/\bslides?\s+((?:[1-9]\.\d{1,2}(?:\s*(?:,|and|&|–|-|to|or)\s*)?)+)/gi)]
+        .flatMap((m) => [...m[1].matchAll(/([1-9])\.(\d{1,2})/g)].map((x) => `${x[1]}.${x[2]}`)))];
       const list = [];
       const seen = new Set();
       for (const ref of cited) {

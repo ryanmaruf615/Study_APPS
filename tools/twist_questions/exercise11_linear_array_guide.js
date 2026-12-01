@@ -21,7 +21,7 @@
 "Show that the general uniform array factor for <b>N = 2</b> reduces to the double-dipole array factor cos((kd/2)cos&theta;).",
 "The linear array is extended to a <b>4 &times; 4 planar array</b> with d<sub>x</sub> = d<sub>y</sub> = &lambda;/2. Estimate the directivity.",
 "The number of elements N goes to infinity while the array length stays fixed at <b>L = 10&lambda;</b>. What does the array become, and what happens to HPBW, directivity and grating lobes?",
-"Why does the side-lobe level of a uniformly excited linear array never get better than about &minus;13.46 dB (slide 7.23), no matter how large N becomes?",
+"Why does the side-lobe level of a uniformly excited linear array never get better than about &minus;13.46 dB (slide 8.23), no matter how large N becomes?",
 "Is the direction of the main beam of a linear array affected by the number of elements N or by the spacing d?",
 "A student calculates HPBW = 0.886&lambda;/(Nd) = 0.0443 for a 20&lambda; array and reports 0.0443&deg;. What went wrong? Give the correct value."
 ]

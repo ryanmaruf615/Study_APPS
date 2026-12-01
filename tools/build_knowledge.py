@@ -4,7 +4,7 @@ Writes data/knowledge/<source>.json — a list of chunks the server searches whe
 chat bot calls its `search_course` tool:
     {"id", "kind", "doc", "ref", "title", "text"}
 
-kind = "slides"  professor's lecture slides  (slides/1.pdf … 8.pdf, one chunk per slide, ref "3.12")
+kind = "slides"  professor's lecture slides  (slides/1.pdf … 9.pdf, one chunk per slide, ref "3.12")
        "sheets"  professor's exercise sheets (pdfs/…, one chunk per page)
        "books"   textbooks in Folder/        (one chunk per ~1800 characters, ref "p. 123")
 
@@ -32,9 +32,10 @@ DECKS = {
     3: "Part 3 – Plane waves at interfaces",
     4: "Part 4 – Parallel-plate waveguides",
     5: "Part 5 – Rectangular waveguides",
-    6: "Part 6 – Antenna design 1 (antenna basics)",
-    7: "Part 7 – Antenna design 2 (arrays, links)",
-    8: "Part 8 – Dipoles and aperture antennas",
+    6: "Part 6 – Optical waveguides",
+    7: "Part 7 – Antenna design 1 (antenna basics)",
+    8: "Part 8 – Antenna design 2 (arrays, links)",
+    9: "Part 9 – Dipoles and aperture antennas",
 }
 
 SHEETS = [

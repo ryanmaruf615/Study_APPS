@@ -3,7 +3,7 @@
 All Field Theory study pages in one web app at **http://localhost:3030**: a dashboard that lists every page,
 and a separate page for each exercise, guide, concept and reference sheet.
 
-- 52 pages: the professor’s Lecture 1–8 slides, Exercises 2–15, three extra practice sheets (Ex 2 twisted questions, antenna-array exam exercise, supplementary a–g), two Interactive Exam Guides (Ex 2–7 and Ex 8–15), concepts numbered in reading order (Step 1 → 11), and formula / symbol references
+- 52 pages: the professor’s Lecture 1–9 slides, Exercises 2–15, three extra practice sheets (Ex 2 twisted questions, antenna-array exam exercise, supplementary a–g), two Interactive Exam Guides (Ex 2–7 and Ex 8–15), concepts numbered in reading order (Step 1 → 11), and formula / symbol references
 - "Professor twist" questions with a **Full solution** window (full question + worked calculation)
 - **Ask** — a button on every page: Claude answers from the professor’s slides only, through Claude Code signed in with your Claude subscription (no extra cost), or — without that — a free offline slide search. It sees the page, slide and tab you are on and the text you select (see *Ask Claude about the slides* below).
 - Works **offline** (except the Claude answers). The only thing loaded from the internet is a web font; without internet a normal font is used instead.
@@ -102,7 +102,7 @@ the default). At the bottom of the menu, **Continue** opens the page you had ope
 | `H` | back to the dashboard |
 | `Esc` | close menu / window |
 
-**Professor’s Lecture Slides** — the first section of the dashboard: Lecture 1–8, one page per slide deck
+**Professor’s Lecture Slides** — the first section of the dashboard: Lecture 1–9, one page per slide deck
 (all 293 slides), slide by slide in the professor’s order. Every slide is a card with its equations written out, the
 professor’s examples are marked *Example*, and **Original slide** shows the real slide image (or **Show all original
 slides** at the top). Each lecture ends with “Where this lecture is used in the exercises”.
@@ -125,22 +125,22 @@ only one model runs at a time. The **3D models** switch in the top bar hides the
 | 3.19 | Oblique incidence — Snell, rTE/rTM, tTE/tTM, Brewster and critical angle |
 | 4.16 | Parallel-plate waveguide — TEm / TMm fields, cut-off, kz |
 | 5.14 | Rectangular waveguide — TEmn / TMmn E-field, cut-off table |
-| 6.45 | Hertzian dipole — 3D pattern + radiated E-field, D0 and HPBW |
-| 7.28 | Linear phased array — N, d, α, beam steering, grating lobes |
-| 7.31 | 2D phased array — steering in θ and φ |
-| 8.8 | Finite dipole — pattern and current vs. length (matches slide 8.10) |
-| 8.20 | Dipole above ground — image theory, pattern vs. height |
-| 8.35 | Rectangular aperture — uniform vs. TE10, HPBW, D0 (slide 8.31) |
+| 7.45 | Hertzian dipole — 3D pattern + radiated E-field, D0 and HPBW |
+| 8.28 | Linear phased array — N, d, α, beam steering, grating lobes |
+| 8.31 | 2D phased array — steering in θ and φ |
+| 9.8 | Finite dipole — pattern and current vs. length (matches slide 9.10) |
+| 9.20 | Dipole above ground — image theory, pattern vs. height |
+| 9.35 | Rectangular aperture — uniform vs. TE10, HPBW, D0 (slide 9.31) |
 
 **3D slide sketches** — besides the field models, some slides open a 3D copy of the slide’s own sketch (same arrows,
 labels and colours: E blue, H red, k white), adjustable: field lines / arrows of + and − charges (Fig. 1.26 / 1.27),
 capacitor with a dielectric — free and bound charges (Fig. 1.30 / 1.34), closed flux lines with a movable closed surface
 (Fig. 1.40) and the induced voltage in a loop (Fig. 1.48), TEM wave with E and H sheets (Fig. 2.9 / 2.10), normal incidence (3.1–3.6), oblique incidence TE/TM with
 φi, φr, φt and the plane of incidence (3.11–3.22), parallel plates — E between the plates (Fig. 4.5) and the bouncing
-plane wave with k = kx + kz (Fig. 4.9 / 4.11), rectangular guide a × b with the m, n half-waves (Fig. 5.6 / 5.13), spherical surface element dA (Fig. 6.16),
-Hertzian dipole with r, θ, φ and E, H, k at P (Fig. 6.41), two dipoles with R1, R2 (Fig. 7.8), array of N dipoles
-(Fig. 7.17), dipole above a perfect ground with direct / reflected wave and image (Fig. 8.18 / 8.19), aperture a × b
-with I(x), I(y) (Fig. 8.27 / 8.28).
+plane wave with k = kx + kz (Fig. 4.9 / 4.11), rectangular guide a × b with the m, n half-waves (Fig. 5.6 / 5.13), spherical surface element dA (Fig. 7.16),
+Hertzian dipole with r, θ, φ and E, H, k at P (Fig. 7.41), two dipoles with R1, R2 (Fig. 8.8), array of N dipoles
+(Fig. 8.17), dipole above a perfect ground with direct / reflected wave and image (Fig. 9.18 / 9.19), aperture a × b
+with I(x), I(y) (Fig. 9.27 / 9.28).
 These files start with `f` in `public/v3d/scenes/`; on such slides the sketch comes first, the field model below it.
 
 A new model = one file in `public/v3d/scenes/` + one line in `SCENES` and the slides in `PLACES` of `public/v3d/index.js`
@@ -167,7 +167,7 @@ result — 29 in total; **Examples** in the top bar lists them per lecture.
 Content: `public/lecture-examples.js`, `public/lecture-easy.js`, `public/lecture-terms.js`, `public/lecture-viz.js` (logic in `public/lecture-learn.js`).
 
 **Slide check** — every exercise page (and the concept pages and guides) starts with a green *Slide check* box: the
-slides the solution uses (each number links straight to that slide, e.g. `/page/lecture-7#s7-23`) and, in an amber box,
+slides the solution uses (each number links straight to that slide, e.g. `/page/lecture-8#s8-23`) and, in an amber box,
 anything on the page that is **not** on the slides (kept only as background — do not use it as the exam method).
 The Study Coach (theories, tips, line-by-line solutions) uses only slide equations and cites the slide numbers.
 
@@ -357,8 +357,8 @@ replaced the old 39-slide Deck 1 (kept in `slides/old/1_WS2025-26.pdf`). `slides
 
 The **Book** section has one page per textbook chapter that the slides use (books in `books/`):
 numbered 1–15 in the order of the slides and grouped under the lectures that use them:
-Lectures 1–3: Pozar 1, Collin 2, Born & Wolf 1 · Lectures 4–5: Pozar 3, Collin 3 · Lectures 6–7: Balanis 1, 2, Pozar 2 ·
-Lecture 7: Balanis 6, Pozar 14, Balanis 17 · Lecture 8: Balanis 4, 7, 12, 13. The order and the group headings come from
+Lectures 1–3: Pozar 1, Collin 2, Born & Wolf 1 · Lectures 4–5: Pozar 3, Collin 3 · Lectures 7–8: Balanis 1, 2, Pozar 2 ·
+Lecture 8: Balanis 6, Pozar 14, Balanis 17 · Lecture 9: Balanis 4, 7, 12, 13. The order and the group headings come from
 `GROUPS` in `tools/build_books.py` (each page keeps its book code, e.g. B12, as a tag).
 Each page has five tabs — *Map to slides* (book sections → slide numbers and exercises), *What the book adds*,
 *Examples*, *Problems* and *Not on the slides*. Examples and problems are restated in our own words (book number and
@@ -378,8 +378,8 @@ A chapter module defines `META` (file, slug, number, title, lede, optional `no_e
 Note: the Balanis PDF lacks printed pp. 334–384 (end of Ch. 6 incl. its problems), so Ch. 6 has examples only.
 
 **Interactive visuals.** `public/lecture-viz.js` (base visuals + shared kit), `public/lecture-viz-oblique.js` (Lecture 3 oblique incidence)
-and `public/lecture-viz-antenna.js` (Lectures 7–8: short-dipole efficiency 7.4, linear array 7.22, phased array 7.28, effective aperture 7.40,
-finite dipole 8.12, line-source tapers 8.14, ground plane / monopole 8.24, rectangular aperture 8.31, horn curves 8.39). Each shows the slide
+and `public/lecture-viz-antenna.js` (Lectures 8–9: short-dipole efficiency 8.4, linear array 8.22, phased array 8.28, effective aperture 8.40,
+finite dipole 9.12, line-source tapers 9.14, ground plane / monopole 9.24, rectangular aperture 9.31, horn curves 9.39). Each shows the slide
 equations with live numbers (changed values light up) and a “What happens” explanation. After editing `tools/lectures/template.html`
 run `python tools/build_lectures.py` and `python tools/fix_notation.py`.
 

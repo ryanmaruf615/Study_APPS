@@ -1,58 +1,62 @@
-# Deck 7 — Antenna design 2: impedance, arrays, link budget (44 slides)
+# Deck 7 — Antenna design 1: parameters, ideal and short dipole (48 slides)
 
-Source: `slides/7.pdf`. Arrays: elements (ideal dipoles along z) stacked along the z-axis, spacing d, θ from the z-axis (= array axis).
+Source: `slides/7.pdf`. Spherical coordinates: θ from the z-axis, φ in the x–y plane.
 
 | Slide | Title | Content / equations |
 |---|---|---|
-| 7.1 | Antenna power matching | title |
-| 7.2 | Input impedance | antenna at terminals A, B; Rr radiation resistance, RL ohmic (loss) resistance, XA antenna reactance; termination ZT = RT + jXT; antenna input impedance ZA = RA + jXA, RA = RL + Rr; for maximum power transfer from a receiving antenna, termination and input impedance must be complex conjugates |
-| 7.3 | Radiation resistance | P_in = ½RA|IA|² = ½Rr|IA|² (P_rad) + ½RL|IA|² (P_L); R_rad = 2P_rad/|IA|²; ideal dipole R_rad,i = 80π²(Δl/λ)²; short dipole R_rad,s = 20π²(l/λ)² |
-| 7.4 | Loss resistance | R_L = 2P_L/|IA|² = 2(P_in − P_rad)/|IA|²; ideal dipole R_L,i ≈ (l/(2πa)) R_s, R_s = √(ωμ/(2σ)); short dipole R_L,s = ⅓ R_L,i (l wire length, a wire radius, R_s surface resistance, σ conductivity); radiation efficiency ε_rad = P_rad/P_in = R_rad/(R_rad + R_L) |
-| 7.5 | Antenna reactance | reactive part = power stored in the near field (imaginary part of the near-field power). Ideal dipole X_A,i(Ω) ≈ −Z0 (π/3)(Δl/λ)² · 1/(kr)³; short dipole X_A,s(Ω) ≈ −(120/(π l/λ))[ln(l/(2a)) − 1] |
-| 7.6 | Exercise 9+10 | (exercise position) |
-| 7.7 | Antenna arrays | title |
-| 7.8 | Superposition of two ideal dipoles | single: E̲(θ) = E̲0 (e^(−jkr)/r) sin θ, E̲0 = (j/2) I0 (Δl/λ) √(μ/ε); double: E_tot = E̲1 (e^(−jkR1)/R1) sin θ1 + E̲2 (e^(−jkR2)/R2) sin θ2 (dipoles stacked on the z-axis, distance d) |
-| 7.9 | Far-field approximation | θ1 ≈ θ2 = θ, E̲1 = E̲2 = E̲ ⇒ E_tot = 2E̲ (e^(−jkr)/r) sin θ cos(k(d/2) cos θ) (single dipole: E̲ (e^(−jkr)/r) sin θ) |
-| 7.10 | Array factor | pattern of an array = pattern of a single element × array factor (AF). AF of a two-element array, spacing d: 2 cos(k(d/2) cos θ) (polar plots: single element × AF = array) |
-| 7.11 | Double dipole field pattern | analytical vs simulation (d = λ); main lobe, HPBW, FNBW from simple expressions |
-| 7.12 | Array factor | depends on number of elements, geometrical arrangement, relative magnitudes, relative phase, spacing |
-| 7.13 | Array factor | AF does not depend on the element pattern ⇒ elements can be replaced by isotropic point sources. Two elements: AF = I1 e^(−j(kd/2)cos θ) + I2 e^(+j(kd/2)cos θ) = I1 e^(−jψ) + I2 e^(+jψ), ψ = (kd/2) cos θ |
-| 7.14 | Pattern analysis | double dipole E_tot = 2E̲ (e^(−jkr)/r) sin θ cos(k(d/2)cos θ); normalized F(θ,φ) = sin θ cos(k(d/2) cos θ) = 0; 1) nulls from the dipole: sin θN = 0 ⇒ θ1 = 0°, θ2 = 180° |
-| 7.15 | Pattern analysis | 2) nulls from the array: cos(k(d/2) cos θN) = 0 ⇒ k(d/2) cos θN = ±(2n + 1)π/2, n = 0, 1, 2 … ⇒ θN = cos⁻¹((2/kd)[±(2n + 1)π/2]) = cos⁻¹(±[n + ½] λ/d); plots for d = λ |
-| 7.16 | Linear arrays of N elements | title |
-| 7.17 | Linear arrays with equal spacing | AF = I0e^(jψ0) + I1e^(jψ1) + … + I_(N−1)e^(jψ(N−1)) = Σ In e^(jψn), ψn = nkd cos θ. Array of N ideal dipoles: E(θ) = jZ0 (kI0Δl/4π)(e^(−jkr)/r) sin θ · Σ In e^(jnkd cos θ) (element factor × array factor) |
-| 7.18 | Equal spacing, identical currents | AF = I0 Σ e^(jnkd cos θ) = I0 Σ e^(jψn) ⇒ AF = sin((N/2)kd cos θ)/sin((1/2)kd cos θ); total field E(θ) = jZ0 (kI0Δl/4π)(e^(−jkr)/r) sin θ · (1/N) sin((N/2)kd cos θ)/sin((1/2)kd cos θ) (element factor × normalized array factor) |
-| 7.19 | Examples | double dipole vs linear array with 5 elements (3D and polar plots) |
-| 7.20 | Design parameter N (d = λ) | N = 3, 5, 10: main lobe direction identical; directivity increases with N (∝ N); number of side lobes increases with N (∝ N) |
-| 7.21 | Design parameter d (N = 5) | d = λ/2, λ, 2λ: main lobe direction identical; position, number and magnitude of the side lobes change (grating lobes at d = 2λ) |
-| 7.22 | Equal spacing (isotropic!) | θ_FNBW = 2 sin⁻¹(λ/(Nd)); θ_HPBW ≈ 0.886 λ/(Nd) — valid for Nd ≫ λ. Nulls θn = cos⁻¹(±nλ/(Nd)), n = 1, 2, 3 …; maxima θm = cos⁻¹(±mλ/d), m = 0, 1, 2 … |
-| 7.23 | Side lobe level (isotropic!) | SLL of the first maxima = 20 log[(1/N)·1/sin(3π/(2N))]; table N = 3: −9.54, 5: −12.14, 10: −13.14, 20: −13.38, ∞: −13.46 dB |
-| 7.24 | Directivity (isotropic!) | D0 = 4π/∫∫|F|² sin θ dθ dφ = 4π/∫∫|EF·AF|² sin θ dθ dφ; for L = Nd ≫ λ: D0 ≈ 2Nd/λ |
-| 7.25 | Exercise 11 | (exercise position) |
-| 7.26 | Phased arrays | title |
-| 7.27 | Linear phased array (isotropic!) | phase shift α between elements: AF = I0e^(jα0) + I1e^(jα1)e^(jkd cos θ) + I2e^(jα2)e^(j2kd cos θ) + … = Σ In e^(jαn) e^(jnkd cos θ) = Σ In e^(jψn), ψn = nkd cos θ + αn; identical amplitudes and constant progressive phase: AF = I0 Σ e^(jψn), ψn = n(kd cos θ + α) |
-| 7.28 | Linear phased array | normalized AF = (1/N) sin((N/2)[kd cos θ + α]) / sin((1/2)[kd cos θ + α]); total field with ideal dipoles = element factor × normalized AF |
-| 7.29 | Beam steering 1D | N = 5, d = λ/2, α = 0°, 30°, 60°: main lobe direction changes with the phase shift |
-| 7.30 | Beam steering | analytical vs simulation; main lobe, HPBW, FNBW by simple analytical expressions |
-| 7.31 | 2D phased arrays | power confined in θ and φ ⇒ a "beam"; 2D beam steering |
-| 7.32 | Example | linear phased array at 12 GHz, individually controlled amplitude and phase (Nikfalazar et al., IEEE AWPL 2017) |
-| 7.33 | Dipole as base station | omnidirectional coverage |
-| 7.34 | Fixed array as base station | one beam — "lucky user" |
-| 7.35 | Phased array as base station | steered beam follows the user |
-| 7.36 | Massive MIMO | MIMO = multiple-in multiple-out; "antenna" = number of equally fed elements (α1 = α = const, α1…α4, α1…α6 groups); massive MIMO > 32/64 elements; efficiency rises with elements per user ⇒ higher data rate (Björnson et al.) |
-| 7.37 | Massive MIMO base station | spatial multiplexing + beam steering |
-| 7.38 | Power budget links | title |
-| 7.39 | Satellite link: transmitter | highly directive antenna, power P_T; far away a spherical TEM wave. Power density in P: S_av(θ,φ) = P_T G(θ,φ)/(4πr²); free space propagation loss a_f(dB) = 20 log(4πr/λ) |
-| 7.40 | Effective aperture | ψP = angle between the polarization of the receiving antenna and the incident plane wave: a_e = (P_r/S_av) cos²(ψP); fundamental relationship a_e = (λ²/4π) G |
-| 7.41 | Satellite link: power budget | S_e(θ0,φ0) = P_T G0/(4πr²); received P_R = S_e a_e = (P_T G0/(4πr_e²))(λ²/4π) G_E ⇒ Friis: P_R = P_T G_T G_E (λ/(4πr))² |
-| 7.42 | Free space propagation loss | Friis P_R = P_T G_T G_E (λ/4πr)²; P_r/P_t = α_f = (λ/4πr)²; α_f[dB] = 20 log(4πr/λ); plot of α_f vs distance (1.5–100 GHz, GEO line) |
-| 7.43 | Example: power budget | satellite P_T = 50 dBm, G_S = 34 dBi, G_E = 36 dBi, r = 36 000 km, f = 12 GHz, α_f ≈ 205 dB ⇒ P_R(dBm) = P_T + G_S + G_E − α_f = −85 dBm = 3.16 pW |
-| 7.44 | Exercise 12 | (exercise position) |
+| 7.1 | Antenna design | title |
+| 7.2 | Electromagnetic spectrum | size references and sources from AM radio to gamma rays (J. Cheng et al., Adv. Funct. Mater. 2022) |
+| 7.3 | Antenna: definition | Duden / Oxford / Merriam-Webster definitions (device for emitting/receiving EM waves; usually metallic rod or wire) |
+| 7.4 | Larger scope | 4G vs 5G requirement chart (data rate, latency, mobility, devices …) |
+| 7.5 | Larger scope | mobile communications, IoT, Industrie 4.0 linked by fibre-optic nodes |
+| 7.6 | Wire antennas | dipole, loop, helix |
+| 7.7 | Aperture antennas | pyramidal horn, circular horn, rectangular waveguide antenna |
+| 7.8 | Reflector antennas | parabolic dish with feed, offset, Cassegrain (hyperboloidal subreflector), Gregorian (ellipsoidal) |
+| 7.9 | Patch antennas | rectangular patch, shapes of microstrip patch elements |
+| 7.10 | Lens antennas | lens horns, lens configurations n > 1 / n < 1 |
+| 7.11 | Log-periodic antennas | log-spiral, log-tooth, bow-tie |
+| 7.12 | Antenna arrays | phased array (massive MIMO 5G), patch array, slot antenna |
+| 7.13 | Short antennas | extent ≪ λ (short dipole, short loop): very low directivity, low input resistance, low radiation efficiency |
+| 7.14 | Resonant antennas | operate at a single frequency / narrow band (λ/2 dipole, microstrip patch): low to moderate directivity, real input impedance, low radiation efficiency [as printed] |
+| 7.15 | Broadband antennas | performance almost constant over a wide range (log-spiral, log-tooth, Vivaldi): low to moderate, constant directivity; wide bandwidth (~100s of GHz) |
+| 7.16 | Recap: surfaces in spherical coordinates | dA = r dθ · r dφ in the x/y-plane; width decreases toward the poles: dA = r² sin θ dθ dφ ("length" r dθ, "width" r sin θ dφ) |
+| 7.17 | Example: surface of a sphere | A_sp = ∬ r² sin θ dθ dφ = r² ∫0^π sin θ dθ ∫0^2π dφ = 2πr² [−cos θ]0^π = 4πr² |
+| 7.18 | Poynting vector | time-averaged Poynting vector = average radiated power density: S⃗av = ½ Re{E(r,θ,φ) × H*(r,θ,φ)} (W/m²) |
+| 7.19 | Poynting vector — spherical wave | S⃗av = ½ Re{E⃗(r,θ) × H⃗*(r,φ)}, H(φ) = E(θ)/Z0 ⇒ S⃗av(r,θ,φ) = r̂ (1/(2Z0)) |Eθ(r,θ,φ)|² |
+| 7.20 | Radiated power | P_rad = ∯_sphere S_av(θ,φ) dA = ∫0^2π ∫0^π S_av(θ,φ) r² sin θ dθ dφ |
+| 7.21 | Radiation process | radiation if time-varying current and/or acceleration/deceleration of charges; uniform velocity: no radiation for a straight infinite wire, radiation if bent, discontinuous, truncated or terminated; oscillating charges radiate even on a straight wire |
+| 7.22 | Field regions — reactive near field | r < 0.62 √(D³/λ) (r distance, D largest dimension, λ wavelength); directly adjacent; E and H out of phase, evanescent; E ∝ 1/r³ |
+| 7.23 | Radiative near field (Fresnel) | 0.62 √(D³/λ) < r < 2D²/λ; angular distribution varies with distance; E ∝ 1/r² |
+| 7.24 | Far field | r > 2D²/λ; angular distribution independent of distance; E ⊥ H; "spherical" TEM wave; E ∝ 1/r |
+| 7.25 | Isotropic radiator | radiates the same energy in all directions: S_i(r) = P_rad/(4πr²) (W/m²) |
+| 7.26 | Radiation pattern | angular variation (single beam, multiple beams, omnidirectional). Horizontal (azimuth) plane: θ fixed (e.g. 90°), φ = 0–360°; vertical (elevation) plane: θ = 0–360°, φ fixed (e.g. 0°) |
+| 7.27 | Example: dipole radiation pattern | doughnut 3D pattern; elevation plane figure-eight; azimuth plane circle |
+| 7.28 | Example: dipole array pattern | flattened 3D pattern with side lobes; narrow elevation beam; azimuth circle at θ = 90° |
+| 7.29 | Radiation pattern | 3D pattern and circular 2D pattern (major lobe, side lobes, minor lobes, back lobe, HPBW, FNBW) — Balanis 2016 |
+| 7.30 | Radiation pattern | circular 2D vs linear 2D pattern (HPBW, FNBW, side lobe, back lobe) |
+| 7.31 | Radiation pattern | figure with HPBW, FNBW, SLL in dB, main lobe, side/minor/back lobes. Normalized field strength pattern F(θ,φ) = E(θ,φ)/E0; normalized power pattern P(θ,φ) = S(θ,φ)/S0 = |F(θ,φ)|² |
+| 7.32 | HPBW and FNBW | HPBW (θ_−3dB): angle between the two directions where the radiation intensity has dropped to half its peak; specification beamwidth always means the −3 dB points (others like θ_−10dB exist). FNBW: angle between the first nulls adjacent to the main lobe. θ_HPBW ≈ θ_FNBW/2 |
+| 7.33 | Resolution | HPBW used for the resolution of an antenna (two sources); resolution criterion θ_res = θ_FNBW/2 |
+| 7.34 | Directivity | ratio of the average power density in a direction to the average over all directions: D(θ,φ) = S_av(θ,φ)/S_i(r) = 4πr² S_av(θ,φ)/P_rad |
+| 7.35 | Directivity | with P_rad = ∫∫ S_av r² sin θ dθ dφ: D(θ,φ) = 4π S_av(θ,φ)/∫0^2π∫0^π S_av sin θ dθ dφ; figure: S(θ,φ) = D(θ,φ) S_i, S_i = P_rad/(4πr²), D0(θ0,φ0) on the main-lobe axis |
+| 7.36 | Maximum directivity | D(θ0,φ0) = 4πr² S0/P_rad ⇒ D0 = 4π / ∫0^2π∫0^π (S_av/S0) sin θ dθ dφ ⇒ **D0(θ0,φ0) = 4π / ∫0^2π∫0^π |F(θ,φ)|² sin θ dθ dφ** |
+| 7.37 | Directivity of some antennas | dipole & loop 1.7–3 dB; patch 2.5–9 dB; small arrays 5–17 dB; medium arrays, horn 10–22 dB; large arrays, reflector, lens 20–70 dB. D(dB) = 10 log D |
+| 7.38 | Efficiency | r = (Zin − Z0)/(Zin + Z0); εc conduction, εd dielectric, εr reflection efficiency εr = (1 − |r|²); total efficiency ε_tot = εc + εd + εr (printed with "+"; εc, εd under the brace = radiation efficiency ε_rad); **G = ε_rad D**. Input terminals = gain reference, output terminals = directivity reference (horn sketch) |
+| 7.39 | Gain, polarization, bandwidth | gain = directivity reduced by the antenna losses (e.g. impedance mismatch); polarization = oscillation direction (linear, circular, elliptical); bandwidth = frequency range with acceptable performance |
+| 7.40 | Exercise 8 | (exercise position) |
+| 7.41 | Ideal (Hertzian) dipole | Δl ≪ λ (Δl < λ/50); infinitesimal diameter; constant current over Δl; sinusoidal time dependence |
+| 7.42 | Hertzian dipole — full fields | I(z) = I0 for |z| < Δl/2, 0 elsewhere. E̲ = (j/2) I0 (Δl/λ) √(μ/ε) (2/(jkr) + 2/(jkr)²) (e^(−jkr)/r) cos θ r̂ + (j/2) I0 (Δl/λ) √(μ/ε) (1 + 1/(jkr) + 1/(jkr)²) (e^(−jkr)/r) sin θ θ̂ ; H̲ = (j/2) I0 (Δl/λ) (1 + 1/(jkr)) (e^(−jkr)/r) sin θ φ̂ |
+| 7.43 | Far field | r very large: terms ∝ 1/r² and 1/r³ neglected compared with 1/r (struck through on the slide) |
+| 7.44 | Far field | E̲ff = (j/2) I0 (Δl/λ) √(μ/ε) (e^(−jkr)/r) sin θ θ̂ ; H̲ff = (j/2) I0 (Δl/λ) (e^(−jkr)/r) sin θ φ̂ ; Eθ = √(μ/ε) Hφ (√(μ/ε) = impedance of the medium, Z, η). E has no radial component (θ-polarized), E ⊥ H, TEM wave |
+| 7.45 | Field pattern | F(θ,φ) = E(θ,φ)/E0 = sin θ; P(θ,φ) = |F|² = sin² θ; omnidirectional pattern (doughnut, figure-eight) |
+| 7.46 | Maximum directivity | D0 = 4π/∫∫ sin³θ dθ dφ = 4π / (2π[−cos θ + ⅓ cos³ θ]0^π) = 3/2 (≡ 1.76 dBi). Radiated power P_rad = (π/3) Z0 I0² (Δl/λ)² |
+| 7.47 | Short dipole | λ/50 < l < λ/10; triangular current I(z) = I0[1 − 2|z|/l] for |z| ≤ l/2. Far fields Eff(θ) = jZ0 (kI0 l/8π)(e^(−jkr)/r) sin θ θ̂, Hff(φ) = j (kI0 l/8π)(e^(−jkr)/r) sin θ φ̂ |
+| 7.48 | Hertzian vs short dipole | Hertzian: Eff = jZ0 (kI0Δl/4π)(e^(−jkr)/r) sin θ, F = sin θ, P_rad = (π/3) Z0 I0² (Δl/λ)² · Short: Eff = jZ0 (kI0 l/8π)(e^(−jkr)/r) sin θ, F = sin θ, P_rad = (π/12) Z0 I0² (l/λ)² |
 
 ## Check against the project (deck 7)
-1. Ex 9: R_rad,s = 20π²(l/λ)², R_s = √(ωμ/2σ), R_L,i ≈ (l/2πa)R_s, R_L,s = R_L,i/3, ε_rad = R_rad/(R_rad + R_L) — identical (7.3, 7.4) ✓.
-2. Ex 11 / double dipole: AF, nulls, maxima, θ_HPBW ≈ 0.886λ/(Nd), θ_FNBW = 2 sin⁻¹(λ/Nd), D0 ≈ 2Nd/λ ✓.
-   **Fix:** SLL limit for N → ∞ is −13.46 dB on slide 7.23 (formula 20 log[1/(N sin(3π/2N))]); the project wrote −13.26 / −13.2 dB (textbook sinc value). N = 4 → −11.35 dB unchanged.
-3. Ex 12 / 14: Friis (7.41/7.42), a_f(dB) = 20 log(4πr/λ) (7.39), a_e = λ²G/4π (7.40) ✓. Slide 7.43 satellite example → add to lecture page.
-4. Double-dipole guide: slides stack the two dipoles on the z-axis (collinear) ⇒ AF = 2cos((kd/2)cos θ), θ from the z-axis — coach 9x rewritten with the slide's θ.
-5. Ex 11b (x-oriented dipoles along the x-axis) = slide 7.17/7.18 geometry relabelled (array axis = dipole axis) ⇒ F = sin γ · |AF(γ)|, γ from the x-axis ✓.
+1. Ex 8: HPBW/SLL reading (7.31, 7.32) ✓; D0 from 7.36 with the cone (F = 1 inside) ✓; G = ε_rad·D (7.38) ✓; far field 2D²/λ (7.24) ✓.
+   **Ambiguity:** slide 7.32 writes the HPBW itself as θ_−3dB. The project uses the half-angle (cone up to HPBW/2 = 5° ⇒ D0 ≈ 525, 27.2 dBi), which is the geometrically correct description of a 10° beam. The literal reading "θ ≤ θ_3dB = 10°" gives D0 = 2/(1 − cos 10°) ≈ 132 (21.2 dBi). Both are now shown with the reasoning; 525 stays the main answer.
+2. Kraus estimate D0 ≈ 41253/(θ1θ2) — NOT on the slides → removed from the coach.
+3. Short dipole D0 = 1.5 (7.46/7.48 same pattern sin θ) — Ex 12a ✓. Hertzian P_rad (π/3)Z0I0²(Δl/λ)² and short (π/12)… — basis of R_rad (deck 8).
+4. Ex 10: D0 from 7.36 (the given F is 1/0, so |F|² = F) ✓.
+5. Efficiency: slide 7.38 prints ε_tot = εc + εd + εr (sum) — the project never uses that sum; Ex 8c uses G = ε_rad D only ✓.

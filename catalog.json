@@ -7,7 +7,7 @@
     {
       "id": "lectures",
       "name": "Professor’s Lecture Slides",
-      "blurb": "Read first: the professor’s 8 slide decks, slide by slide — every equation, figure and example. Only these equations are used in the exercises."
+      "blurb": "Read first: the professor’s 9 slide decks, slide by slide — every equation, figure and example. Only these equations are used in the exercises."
     },
     {
       "id": "newexercises",
@@ -112,40 +112,40 @@
       "number": "5"
     },
     {
-      "file": "lecture6_antenna_basics.html",
-      "slug": "lecture-6",
+      "file": "lecture7_antenna_basics.html",
+      "slug": "lecture-7",
       "category": "lectures",
-      "title": "Lecture 6 — Antenna Design 1: Parameters & Dipoles",
-      "description": "Slides 6.1–6.48: antenna types, field regions, Poynting vector, radiation pattern, HPBW, directivity, efficiency, gain, ideal and short dipole.",
+      "title": "Lecture 7 — Antenna Design 1: Parameters & Dipoles",
+      "description": "Slides 7.1–7.48: antenna types, field regions, Poynting vector, radiation pattern, HPBW, directivity, efficiency, gain, ideal and short dipole.",
       "tags": [
         "Slides",
         "Antennas"
       ],
-      "number": "6"
+      "number": "7"
     },
     {
-      "file": "lecture7_arrays_links.html",
-      "slug": "lecture-7",
+      "file": "lecture8_arrays_links.html",
+      "slug": "lecture-8",
       "category": "lectures",
-      "title": "Lecture 7 — Antenna Design 2: Impedance, Arrays, Link Budget",
-      "description": "Slides 7.1–7.44: input impedance, radiation and loss resistance, double dipole, array factor, linear and phased arrays, effective aperture, Friis equation.",
+      "title": "Lecture 8 — Antenna Design 2: Impedance, Arrays, Link Budget",
+      "description": "Slides 8.1–8.44: input impedance, radiation and loss resistance, double dipole, array factor, linear and phased arrays, effective aperture, Friis equation.",
       "tags": [
         "Slides",
         "Arrays"
       ],
-      "number": "7"
+      "number": "8"
     },
     {
-      "file": "lecture8_dipoles_apertures.html",
-      "slug": "lecture-8",
+      "file": "lecture9_dipoles_apertures.html",
+      "slug": "lecture-9",
       "category": "lectures",
-      "title": "Lecture 8 — Finite Dipoles, Image Theory, Apertures",
-      "description": "Slides 8.1–8.41: finite-length dipoles, space factor, HPBW/directivity table, line sources, image theory, quarter-wave monopole, aperture antennas.",
+      "title": "Lecture 9 — Finite Dipoles, Image Theory, Apertures",
+      "description": "Slides 9.1–9.41: finite-length dipoles, space factor, HPBW/directivity table, line sources, image theory, quarter-wave monopole, aperture antennas.",
       "tags": [
         "Slides",
         "Apertures"
       ],
-      "number": "8"
+      "number": "9"
     },
     {
       "file": "new_exercise1_vector_calculus.html",
@@ -650,7 +650,7 @@
       "slug": "book-balanis-1",
       "category": "books",
       "title": "Balanis Ch. 1 — Antennas (types, radiation mechanism, current on a thin wire)",
-      "description": "Balanis, Antenna Theory, Ch. 1 matched to slides 6.6–6.15, 6.21 and 8.6: wire, aperture, microstrip, array, reflector and lens antennas, when charges radiate, and how the standing-wave current of a dipole grows out of an opened two-wire line. A reading map (the chapter has no examples or problems).",
+      "description": "Balanis, Antenna Theory, Ch. 1 matched to slides 7.6–7.15, 7.21 and 9.6: wire, aperture, microstrip, array, reflector and lens antennas, when charges radiate, and how the standing-wave current of a dipole grows out of an opened two-wire line. A reading map (the chapter has no examples or problems).",
       "tags": [
         "Book",
         "Balanis",
@@ -659,7 +659,7 @@
         "B1"
       ],
       "number": "6",
-      "group": "Lectures 6–7 · Antenna basics, parameters, matching",
+      "group": "Lectures 7–8 · Antenna basics, parameters, matching",
       "code": "B1"
     },
     {
@@ -667,7 +667,7 @@
       "slug": "book-balanis-2",
       "category": "books",
       "title": "Balanis Ch. 2 — Fundamental Parameters of Antennas (pattern, directivity, gain, aperture, Friis)",
-      "description": "Balanis, Antenna Theory, Ch. 2 matched to Lectures 6–7: power density, radiation intensity, HPBW/FNBW, exact directivity integrals, efficiency and gain, input impedance and loss resistance, polarization loss, effective aperture, Friis link budgets — 14 examples and 47 problems solved with the slide formulas.",
+      "description": "Balanis, Antenna Theory, Ch. 2 matched to Lectures 7–8: power density, radiation intensity, HPBW/FNBW, exact directivity integrals, efficiency and gain, input impedance and loss resistance, polarization loss, effective aperture, Friis link budgets — 14 examples and 47 problems solved with the slide formulas.",
       "tags": [
         "Book",
         "Balanis",
@@ -676,7 +676,7 @@
         "B2"
       ],
       "number": "7",
-      "group": "Lectures 6–7 · Antenna basics, parameters, matching",
+      "group": "Lectures 7–8 · Antenna basics, parameters, matching",
       "code": "B2"
     },
     {
@@ -684,7 +684,7 @@
       "slug": "book-pozar-2",
       "category": "books",
       "title": "Pozar Ch. 2 — Transmission Line Theory (reflection coefficient, SWR, return loss, mismatch, λ/4 transformer)",
-      "description": "Pozar, Microwave Engineering, Ch. 2 as background for slides 6.38 and 7.2 (antenna mismatch) and the plane-wave analogy of slides 3.3–3.5: reflection coefficient, SWR, return loss, input impedance, power to a mismatched antenna, quarter-wave transformer — 2 examples and 8 problems.",
+      "description": "Pozar, Microwave Engineering, Ch. 2 as background for slides 7.38 and 8.2 (antenna mismatch) and the plane-wave analogy of slides 3.3–3.5: reflection coefficient, SWR, return loss, input impedance, power to a mismatched antenna, quarter-wave transformer — 2 examples and 8 problems.",
       "tags": [
         "Book",
         "Pozar",
@@ -693,7 +693,7 @@
         "P2"
       ],
       "number": "8",
-      "group": "Lectures 6–7 · Antenna basics, parameters, matching",
+      "group": "Lectures 7–8 · Antenna basics, parameters, matching",
       "code": "P2"
     },
     {
@@ -701,7 +701,7 @@
       "slug": "book-balanis-6",
       "category": "books",
       "title": "Balanis Ch. 6 — Arrays (two-element, uniform linear, broadside, phased/scanning, directivity)",
-      "description": "Balanis, Antenna Theory, Ch. 6 matched to Lecture 7: pattern multiplication, two-element nulls with phase, uniform linear array factor, broadside and end-fire, beam steering, HPBW/FNBW/SLL, directivity 2Nd/λ — all 8 worked examples checked numerically with the slide formulas.",
+      "description": "Balanis, Antenna Theory, Ch. 6 matched to Lecture 8: pattern multiplication, two-element nulls with phase, uniform linear array factor, broadside and end-fire, beam steering, HPBW/FNBW/SLL, directivity 2Nd/λ — all 8 worked examples checked numerically with the slide formulas.",
       "tags": [
         "Book",
         "Balanis",
@@ -710,7 +710,7 @@
         "B6"
       ],
       "number": "9",
-      "group": "Lecture 7 · Arrays, link budget, measurement",
+      "group": "Lecture 8 · Arrays, link budget, measurement",
       "code": "B6"
     },
     {
@@ -718,7 +718,7 @@
       "slug": "book-pozar-14",
       "category": "books",
       "title": "Pozar Ch. 14 — Antennas and Wireless Links (far field, directivity, aperture efficiency, link budget)",
-      "description": "Pozar, Microwave Engineering, Ch. 14 (Sections 14.1–14.2) matched to Lectures 6–7: far-field distance, dipole pattern, directivity, aperture efficiency, power density and safety, DBS and LEO satellite link budgets, radio vs cable — 5 examples and 8 problems solved with the slide formulas.",
+      "description": "Pozar, Microwave Engineering, Ch. 14 (Sections 14.1–14.2) matched to Lectures 7–8: far-field distance, dipole pattern, directivity, aperture efficiency, power density and safety, DBS and LEO satellite link budgets, radio vs cable — 5 examples and 8 problems solved with the slide formulas.",
       "tags": [
         "Book",
         "Pozar",
@@ -727,7 +727,7 @@
         "P14"
       ],
       "number": "10",
-      "group": "Lecture 7 · Arrays, link budget, measurement",
+      "group": "Lecture 8 · Arrays, link budget, measurement",
       "code": "P14"
     },
     {
@@ -735,7 +735,7 @@
       "slug": "book-balanis-17",
       "category": "books",
       "title": "Balanis Ch. 17 — Antenna Measurements (ranges, far-field distance, gain by Friis: two-antenna, three-antenna, gain transfer)",
-      "description": "Balanis, Antenna Theory, Ch. 17 matched to Exercise 14 and slides 6.24, 6.38, 7.40–7.43, 8.31: anechoic chambers and ranges, the 2D²/λ criterion, absolute gain by the two- and three-antenna methods, gain transfer, directivity from measured beamwidths, radiation efficiency — 6 worked applications.",
+      "description": "Balanis, Antenna Theory, Ch. 17 matched to Exercise 14 and slides 7.24, 7.38, 8.40–8.43, 9.31: anechoic chambers and ranges, the 2D²/λ criterion, absolute gain by the two- and three-antenna methods, gain transfer, directivity from measured beamwidths, radiation efficiency — 6 worked applications.",
       "tags": [
         "Book",
         "Balanis",
@@ -744,7 +744,7 @@
         "B17"
       ],
       "number": "11",
-      "group": "Lecture 7 · Arrays, link budget, measurement",
+      "group": "Lecture 8 · Arrays, link budget, measurement",
       "code": "B17"
     },
     {
@@ -752,7 +752,7 @@
       "slug": "book-balanis-4",
       "category": "books",
       "title": "Balanis Ch. 4 — Linear Wire Antennas (ideal, short, λ/2 dipoles, image theory, monopole)",
-      "description": "Balanis, Antenna Theory, Ch. 4 matched to Lectures 6–8: Hertzian and short dipole, field regions, finite-length dipoles with sinusoidal current, radiation and input resistance, the λ/2 dipole, image theory for vertical and horizontal dipoles, the λ/4 monopole — 3 examples and 26 problems solved with the slide formulas.",
+      "description": "Balanis, Antenna Theory, Ch. 4 matched to Lectures 7–9: Hertzian and short dipole, field regions, finite-length dipoles with sinusoidal current, radiation and input resistance, the λ/2 dipole, image theory for vertical and horizontal dipoles, the λ/4 monopole — 3 examples and 26 problems solved with the slide formulas.",
       "tags": [
         "Book",
         "Balanis",
@@ -761,7 +761,7 @@
         "B4"
       ],
       "number": "12",
-      "group": "Lecture 8 · Dipoles, ground plane, line sources, apertures, horns",
+      "group": "Lecture 9 · Dipoles, ground plane, line sources, apertures, horns",
       "code": "B4"
     },
     {
@@ -769,7 +769,7 @@
       "slug": "book-balanis-7",
       "category": "books",
       "title": "Balanis Ch. 7 — Continuous Sources (line sources, Fourier transform method, tapered distributions)",
-      "description": "Balanis, Antenna Theory, Ch. 7 matched to slides 8.3–8.4, 8.14–8.15 and 8.27–8.31: space factor of a line source, the Fourier transform method, uniform/triangular/cosine/cosine² distributions (the slide 8.14 table, checked by exact integration), rectangular apertures — 1 example and 6 problems.",
+      "description": "Balanis, Antenna Theory, Ch. 7 matched to slides 9.3–9.4, 9.14–9.15 and 9.27–9.31: space factor of a line source, the Fourier transform method, uniform/triangular/cosine/cosine² distributions (the slide 9.14 table, checked by exact integration), rectangular apertures — 1 example and 6 problems.",
       "tags": [
         "Book",
         "Balanis",
@@ -778,7 +778,7 @@
         "B7"
       ],
       "number": "13",
-      "group": "Lecture 8 · Dipoles, ground plane, line sources, apertures, horns",
+      "group": "Lecture 9 · Dipoles, ground plane, line sources, apertures, horns",
       "code": "B7"
     },
     {
@@ -786,7 +786,7 @@
       "slug": "book-balanis-12",
       "category": "books",
       "title": "Balanis Ch. 12 — Aperture Antennas (rectangular uniform and TE10 apertures, directivity, aperture efficiency)",
-      "description": "Balanis, Antenna Theory, Ch. 12 matched to slides 8.26–8.36 and Exercise 15: aperture space factor, uniform and TE10 rectangular apertures, beamwidths and side lobes, D₀ = 4πab/λ² · c (slide 8.31), aperture efficiency, waveguide apertures in Friis links — 1 example and 12 problems.",
+      "description": "Balanis, Antenna Theory, Ch. 12 matched to slides 9.26–9.36 and Exercise 15: aperture space factor, uniform and TE10 rectangular apertures, beamwidths and side lobes, D₀ = 4πab/λ² · c (slide 9.31), aperture efficiency, waveguide apertures in Friis links — 1 example and 12 problems.",
       "tags": [
         "Book",
         "Balanis",
@@ -795,7 +795,7 @@
         "B12"
       ],
       "number": "14",
-      "group": "Lecture 8 · Dipoles, ground plane, line sources, apertures, horns",
+      "group": "Lecture 9 · Dipoles, ground plane, line sources, apertures, horns",
       "code": "B12"
     },
     {
@@ -803,7 +803,7 @@
       "slug": "book-balanis-13",
       "category": "books",
       "title": "Balanis Ch. 13 — Horn Antennas (E- and H-plane sectoral, pyramidal, optimum horns)",
-      "description": "Balanis, Antenna Theory, Ch. 13 matched to slides 8.37–8.41: quadratic aperture phase, E- and H-plane sectoral horns, the (λ/b)D_H curves of slide 8.39 (recomputed exactly), optimum flare a₁ = √(3λρ₂), pyramidal horns, aperture efficiency and received power — 4 examples and 7 problems.",
+      "description": "Balanis, Antenna Theory, Ch. 13 matched to slides 9.37–9.41: quadratic aperture phase, E- and H-plane sectoral horns, the (λ/b)D_H curves of slide 9.39 (recomputed exactly), optimum flare a₁ = √(3λρ₂), pyramidal horns, aperture efficiency and received power — 4 examples and 7 problems.",
       "tags": [
         "Book",
         "Balanis",
@@ -812,7 +812,7 @@
         "B13"
       ],
       "number": "15",
-      "group": "Lecture 8 · Dipoles, ground plane, line sources, apertures, horns",
+      "group": "Lecture 9 · Dipoles, ground plane, line sources, apertures, horns",
       "code": "B13"
     },
     {

@@ -191,12 +191,12 @@ window.COACH_SOLVE = {
     ['highest side lobe = −28 dBm', 'Read the first side lobe peak.'],
     ['<b>SLL = −28 − (−14) = −14 dB</b>', 'Difference of two dBm values is in dB, and negative.'],
   ]},
-  { p: 'b) Directivity (slide 6.36 with the cone approximation)', l: [
-    ['D<sub>0</sub> = 4π / ∫<sub>0</sub><sup>2π</sup>∫<sub>0</sub><sup>π</sup> |F(θ,φ)|² sin θ dθ dφ', 'Maximum directivity, slide 6.36.'],
+  { p: 'b) Directivity (slide 7.36 with the cone approximation)', l: [
+    ['D<sub>0</sub> = 4π / ∫<sub>0</sub><sup>2π</sup>∫<sub>0</sub><sup>π</sup> |F(θ,φ)|² sin θ dθ dφ', 'Maximum directivity, slide 7.36.'],
     ['F = 1 for θ ≤ θ<sub>3dB</sub> = HPBW/2 = 5°, else 0', 'θ is measured from the beam axis; the 10° beam reaches 5° on each side.'],
-    ['∫<sub>0</sub><sup>2π</sup>∫<sub>0</sub><sup>5°</sup> sin θ dθ dφ = 2π(1 − cos 5°) = 2π · 0.003805 = 0.0239', 'φ integral = 2π, θ integral = 1 − cos 5° (slide 6.17 method).'],
-    ['<b>D<sub>0</sub> = 4π/0.0239 = 2/(1 − cos 5°) ≈ 525 ⇒ 27.2 dBi</b>', 'D(dB) = 10 log D (slide 6.37). Plausible for a reflector (20–70 dB, slide 6.37).'],
-    ['(literal reading θ ≤ 10°: D<sub>0</sub> = 2/(1 − cos 10°) ≈ 132 ⇒ 21.2 dBi)', 'Only if θ<sub>3dB</sub> is taken as the full HPBW (slide 6.32 notation) — state which one you use.'],
+    ['∫<sub>0</sub><sup>2π</sup>∫<sub>0</sub><sup>5°</sup> sin θ dθ dφ = 2π(1 − cos 5°) = 2π · 0.003805 = 0.0239', 'φ integral = 2π, θ integral = 1 − cos 5° (slide 7.17 method).'],
+    ['<b>D<sub>0</sub> = 4π/0.0239 = 2/(1 − cos 5°) ≈ 525 ⇒ 27.2 dBi</b>', 'D(dB) = 10 log D (slide 7.37). Plausible for a reflector (20–70 dB, slide 7.37).'],
+    ['(literal reading θ ≤ 10°: D<sub>0</sub> = 2/(1 − cos 10°) ≈ 132 ⇒ 21.2 dBi)', 'Only if θ<sub>3dB</sub> is taken as the full HPBW (slide 7.32 notation) — state which one you use.'],
   ]},
   { p: 'c) Gain', l: [
     ['G = ε<sub>rad</sub> · D<sub>0</sub> = 0.62 · 525', 'Losses reduce directivity to gain.'],
@@ -229,31 +229,31 @@ window.COACH_SOLVE = {
 ],
 
 '9x': [
-  { p: 'Field of two dipoles on the z-axis (slides 7.8, 7.9)', l: [
-    ['E<sub>tot</sub> = E<sub>1</sub>(e<sup>−jkR<sub>1</sub></sup>/R<sub>1</sub>) sin θ<sub>1</sub> + E<sub>2</sub>(e<sup>−jkR<sub>2</sub></sup>/R<sub>2</sub>) sin θ<sub>2</sub>', 'Superposition of the two ideal dipoles (slide 7.8), spacing d.'],
-    ['R<sub>1,2</sub> ≈ r ∓ (d/2) cos θ,  θ<sub>1</sub> ≈ θ<sub>2</sub> = θ,  E<sub>1</sub> = E<sub>2</sub> = E', 'Far-field approximation (slide 7.9): only the phases differ.'],
+  { p: 'Field of two dipoles on the z-axis (slides 8.8, 8.9)', l: [
+    ['E<sub>tot</sub> = E<sub>1</sub>(e<sup>−jkR<sub>1</sub></sup>/R<sub>1</sub>) sin θ<sub>1</sub> + E<sub>2</sub>(e<sup>−jkR<sub>2</sub></sup>/R<sub>2</sub>) sin θ<sub>2</sub>', 'Superposition of the two ideal dipoles (slide 8.8), spacing d.'],
+    ['R<sub>1,2</sub> ≈ r ∓ (d/2) cos θ,  θ<sub>1</sub> ≈ θ<sub>2</sub> = θ,  E<sub>1</sub> = E<sub>2</sub> = E', 'Far-field approximation (slide 8.9): only the phases differ.'],
     ['E<sub>tot</sub> = E (e<sup>−jkr</sup>/r) sin θ (e<sup>+jk(d/2)cos θ</sup> + e<sup>−jk(d/2)cos θ</sup>)', 'Insert the path differences into the phases.'],
-    ['<b>E<sub>tot</sub> = 2E (e<sup>−jkr</sup>/r) sin θ cos(k(d/2) cos θ)</b>', 'Euler: e<sup>jx</sup> + e<sup>−jx</sup> = 2cos x — slide 7.9.'],
-    ['F(θ,φ) = sin θ · cos(k(d/2) cos θ)', 'Element factor × array factor (slides 7.10, 7.14).'],
+    ['<b>E<sub>tot</sub> = 2E (e<sup>−jkr</sup>/r) sin θ cos(k(d/2) cos θ)</b>', 'Euler: e<sup>jx</sup> + e<sup>−jx</sup> = 2cos x — slide 8.9.'],
+    ['F(θ,φ) = sin θ · cos(k(d/2) cos θ)', 'Element factor × array factor (slides 8.10, 8.14).'],
   ]},
-  { p: 'Nulls (slides 7.14, 7.15)', l: [
+  { p: 'Nulls (slides 8.14, 8.15)', l: [
     ['dipole: sin θ<sub>N</sub> = 0 ⇒ θ = 0°, 180°', 'Nulls of the single element.'],
     ['array: k(d/2) cos θ<sub>N</sub> = ±(2n + 1)π/2', 'Zeros of the cosine.'],
     ['<b>θ<sub>N</sub> = cos<sup>−1</sup>(±[n + ½] λ/d)</b>', 'Real only if [n + ½]λ/d ≤ 1.'],
     ['d = λ/2: θ<sub>N</sub> = cos<sup>−1</sup>(±1) = 0°, 180°', 'The array nulls fall on the dipole nulls — maximum broadside (θ = 90°).'],
-    ['d = λ: θ<sub>N</sub> = cos<sup>−1</sup>(±½) = 60°, 120°', 'Slide 7.15 plot; maxima (slide 7.22) at cos θ = 0, ±1 — the dipole removes the ones at 0° and 180°.'],
+    ['d = λ: θ<sub>N</sub> = cos<sup>−1</sup>(±½) = 60°, 120°', 'Slide 8.15 plot; maxima (slide 8.22) at cos θ = 0, ±1 — the dipole removes the ones at 0° and 180°.'],
   ]},
 ],
 
 '10': [
   { p: 'Directivity of the 45° cone', l: [
     ['F(θ) = 1 for 0 ≤ θ ≤ 45°, 0 otherwise', 'Normalized radiation intensity (already a power quantity).'],
-    ['D<sub>0</sub> = 4π / ∫<sub>0</sub><sup>2π</sup>∫<sub>0</sub><sup>π</sup> |F(θ,φ)|² sin θ dθ dφ', 'Maximum directivity, slide 6.36 (|F|² = power pattern; here F is 1 or 0, so |F|² = F).'],
-    ['∫<sub>0</sub><sup>2π</sup> dφ = 2π', 'The pattern does not depend on φ (as in slide 6.17).'],
+    ['D<sub>0</sub> = 4π / ∫<sub>0</sub><sup>2π</sup>∫<sub>0</sub><sup>π</sup> |F(θ,φ)|² sin θ dθ dφ', 'Maximum directivity, slide 7.36 (|F|² = power pattern; here F is 1 or 0, so |F|² = F).'],
+    ['∫<sub>0</sub><sup>2π</sup> dφ = 2π', 'The pattern does not depend on φ (as in slide 7.17).'],
     ['∫<sub>0</sub><sup>π/4</sup> sin θ dθ = [−cos θ]<sub>0</sub><sup>π/4</sup> = 1 − cos 45° = 0.2929', 'Only the cone contributes; outside F = 0.'],
     ['denominator = 2π · 0.2929 = 1.840', 'The whole integral (also called beam solid angle, in sr).'],
     ['<b>D<sub>0</sub> = 4π/1.840 = 2/(1 − cos 45°) = 6.83</b>', 'Peak intensity compared with an isotropic radiator.'],
-    ['<b>D<sub>0</sub> = 10 log 6.83 = 8.34 dBi</b>', 'D(dB) = 10 log D (slide 6.37).'],
+    ['<b>D<sub>0</sub> = 10 log 6.83 = 8.34 dBi</b>', 'D(dB) = 10 log D (slide 7.37).'],
   ]},
 ],
 
@@ -265,7 +265,7 @@ window.COACH_SOLVE = {
     ['2π cos γ = nπ ⇒ cos γ = 1/2, 1 ⇒ nulls at γ = 60°, 120°, 0°, 180°', 'Nulls where sin(Nψ/2) = 0 but ψ ≠ 0.'],
     ['side lobe: Nψ/2 = 3π/2 ⇒ cos γ = 0.75 ⇒ γ = 41.4°', 'Approximately halfway between the nulls at 60° and 0°.'],
     ['|AF| = 1/(4 sin(3π/8)) = 1/(4·0.924) = 0.271', 'Value at the side lobe.'],
-    ['<b>SLL = 20 log 0.271 = −11.35 dB</b>', 'First side-lobe level for N = 4 — same as the formula of slide 7.23: 20 log[1/(4 sin(3π/8))].'],
+    ['<b>SLL = 20 log 0.271 = −11.35 dB</b>', 'First side-lobe level for N = 4 — same as the formula of slide 8.23: 20 log[1/(4 sin(3π/8))].'],
   ]},
   { p: 'b) x-oriented ideal dipoles', l: [
     ['F = EF · |AF|,  EF = sin γ', 'Pattern multiplication; an x-dipole radiates as the sine of the angle from its own axis (x).'],
@@ -275,7 +275,7 @@ window.COACH_SOLVE = {
   ]},
   { p: 'c) More elements', l: [
     ['HPBW ∝ 1/N,  D<sub>0</sub> ≈ 2Nd/λ = N', 'The main beam gets narrower and the directivity grows.'],
-    ['more side lobes (∝ N), SLL → −13.46 dB', 'Slides 7.20 and 7.23: the side-lobe level tends to −13.46 dB for N → ∞.'],
+    ['more side lobes (∝ N), SLL → −13.46 dB', 'Slides 8.20 and 8.23: the side-lobe level tends to −13.46 dB for N → ∞.'],
   ]},
   { p: 'd) Array length 20λ', l: [
     ['HPBW ≈ 0.886 λ/(Nd) rad', 'Large-array approximation (Nd ≫ λ).'],
@@ -294,13 +294,13 @@ window.COACH_SOLVE = {
     ['<b>P<sub>ch</sub> = 42 − 9.03 = 32.97 dBm</b>', 'dBm − dB = dBm.'],
   ]},
   { p: 'c) Maximum distance', l: [
-    ['α<sub>f,max</sub> = 32.97 + 10 + 1.76 − (−80) = 124.73 dB', 'P<sub>R</sub>(dBm) = P<sub>T</sub> + G<sub>T</sub> + G<sub>E</sub> − α<sub>f</sub> (slide 7.43) solved for the allowed free-space loss.'],
+    ['α<sub>f,max</sub> = 32.97 + 10 + 1.76 − (−80) = 124.73 dB', 'P<sub>R</sub>(dBm) = P<sub>T</sub> + G<sub>T</sub> + G<sub>E</sub> − α<sub>f</sub> (slide 8.43) solved for the allowed free-space loss.'],
     ['λ = 0.3 m ⇒ λ/(4π) = 0.02387 m', 'Wavelength at 1 GHz.'],
-    ['r = (λ/4π) · 10<sup>α<sub>f</sub>/20</sup> = 0.02387 · 10<sup>6.236</sup>', 'Invert α<sub>f</sub>[dB] = 20 log(4πr/λ) (slide 7.42).'],
+    ['r = (λ/4π) · 10<sup>α<sub>f</sub>/20</sup> = 0.02387 · 10<sup>6.236</sup>', 'Invert α<sub>f</sub>[dB] = 20 log(4πr/λ) (slide 8.42).'],
     ['<b>R<sub>max</sub> ≈ 41.2 km</b>', 'Line-of-sight, free space only.'],
   ]},
   { p: 'd) Double the distance', l: [
-    ['Δα<sub>f</sub> = 20 log 2 = 6.02 dB', 'Twice the distance costs 6.02 dB more free-space loss (slide 7.42).'],
+    ['Δα<sub>f</sub> = 20 log 2 = 6.02 dB', 'Twice the distance costs 6.02 dB more free-space loss (slide 8.42).'],
     ['<b>G<sub>MS</sub> + 6.02 dB (1.76 → 7.78 dBi)</b>', 'The extra loss must be compensated by more gain (×4 linear).'],
   ]},
   { p: 'e) 2 GHz', l: [
@@ -312,13 +312,13 @@ window.COACH_SOLVE = {
 '13': [
   { p: 'Typical setup: l = λ/2, f = 300 MHz, a = 1 mm, copper', l: [
     ['λ = c/f = 1 m ⇒ l = 0.5 m', 'Electrical length l/λ = 1/2: half-wave dipole.'],
-    ['<b>HPBW = 78°,  D<sub>0</sub> = 1.64 (2.15 dBi)</b>', 'From the table of slide 8.10 for l/λ = 1/2.'],
-    ['<b>R<sub>rad</sub> ≈ 73 Ω</b>', 'Read from the Re{Z<sub>A</sub>} plot of slide 8.13 at l/λ = 0.5 (no closed formula on the slides).'],
-    ['R<sub>s</sub> = √(ωμ<sub>0</sub>/2σ) = √(π·3·10<sup>8</sup>·4π·10<sup>−7</sup>/5.8·10<sup>7</sup>) = 4.52 mΩ', 'Surface resistance of copper at 300 MHz (slide 7.4).'],
-    ['R<sub>L</sub> ≈ (l/2πa)·R<sub>s</sub> = 79.6 · 4.52·10<sup>−3</sup> = 0.36 Ω', 'R<sub>L,i</sub> of slide 7.4 (uniform current) — an upper bound for the sinusoidal current.'],
-    ['<b>ε<sub>rad</sub> = 73/(73 + 0.36) ≈ 99.5 %</b>', 'ε<sub>rad</sub> = R<sub>rad</sub>/(R<sub>rad</sub> + R<sub>L</sub>) (slide 7.4). R<sub>rad</sub> ≫ R<sub>L</sub> ⇒ almost lossless.'],
-    ['<b>G = 0.995 · 1.64 ≈ 1.63 (2.13 dBi)</b>', 'G = ε<sub>rad</sub>·D (slide 6.38).'],
-    ['2D²/λ = 2·0.5²/1 = 0.5 m', 'Slide 6.24 with D = l. (Here 2D²/λ is smaller than λ itself — stay several wavelengths away as well.)'],
+    ['<b>HPBW = 78°,  D<sub>0</sub> = 1.64 (2.15 dBi)</b>', 'From the table of slide 9.10 for l/λ = 1/2.'],
+    ['<b>R<sub>rad</sub> ≈ 73 Ω</b>', 'Read from the Re{Z<sub>A</sub>} plot of slide 9.13 at l/λ = 0.5 (no closed formula on the slides).'],
+    ['R<sub>s</sub> = √(ωμ<sub>0</sub>/2σ) = √(π·3·10<sup>8</sup>·4π·10<sup>−7</sup>/5.8·10<sup>7</sup>) = 4.52 mΩ', 'Surface resistance of copper at 300 MHz (slide 8.4).'],
+    ['R<sub>L</sub> ≈ (l/2πa)·R<sub>s</sub> = 79.6 · 4.52·10<sup>−3</sup> = 0.36 Ω', 'R<sub>L,i</sub> of slide 8.4 (uniform current) — an upper bound for the sinusoidal current.'],
+    ['<b>ε<sub>rad</sub> = 73/(73 + 0.36) ≈ 99.5 %</b>', 'ε<sub>rad</sub> = R<sub>rad</sub>/(R<sub>rad</sub> + R<sub>L</sub>) (slide 8.4). R<sub>rad</sub> ≫ R<sub>L</sub> ⇒ almost lossless.'],
+    ['<b>G = 0.995 · 1.64 ≈ 1.63 (2.13 dBi)</b>', 'G = ε<sub>rad</sub>·D (slide 7.38).'],
+    ['2D²/λ = 2·0.5²/1 = 0.5 m', 'Slide 7.24 with D = l. (Here 2D²/λ is smaller than λ itself — stay several wavelengths away as well.)'],
   ]},
 ],
 
@@ -346,16 +346,16 @@ window.COACH_SOLVE = {
 ],
 
 '15': [
-  { p: 'Directivity, HPBW, FNBW of a 4λ × 4λ uniform aperture (slides 8.29, 8.31, 8.14)', l: [
+  { p: 'Directivity, HPBW, FNBW of a 4λ × 4λ uniform aperture (slides 9.29, 9.31, 9.14)', l: [
     ['λ = c/f = 3 cm ⇒ l<sub>x</sub> = l<sub>y</sub> = 12 cm', 'The frequency only fixes the physical size.'],
-    ['uniform ⇒ c<sub>x</sub> = c<sub>y</sub> = 1', 'Constant of slide 8.31 for a uniform distribution.'],
-    ['D<sub>x</sub> = c<sub>x</sub>·2l<sub>x</sub>/λ = 2·4 = 8,  D<sub>y</sub> = 8', 'Slide 8.31.'],
-    ['D<sub>0</sub> ≈ π·D<sub>x</sub>·D<sub>y</sub> = π·8·8 = 64π', 'Slide 8.31 approximation (identical to 4πA/λ² for a uniform aperture).'],
-    ['<b>D<sub>0</sub> ≈ 201 ⇒ 23.0 dBi</b>', 'D(dB) = 10 log D (slide 6.37).'],
-    ['HPBW ≈ 50.8°·λ/l = 50.8°/4', 'Uniform line source, slide 8.14 — each principal plane separately (slide 8.28: SF = SF<sub>x</sub>·SF<sub>y</sub>).'],
+    ['uniform ⇒ c<sub>x</sub> = c<sub>y</sub> = 1', 'Constant of slide 9.31 for a uniform distribution.'],
+    ['D<sub>x</sub> = c<sub>x</sub>·2l<sub>x</sub>/λ = 2·4 = 8,  D<sub>y</sub> = 8', 'Slide 9.31.'],
+    ['D<sub>0</sub> ≈ π·D<sub>x</sub>·D<sub>y</sub> = π·8·8 = 64π', 'Slide 9.31 approximation (identical to 4πA/λ² for a uniform aperture).'],
+    ['<b>D<sub>0</sub> ≈ 201 ⇒ 23.0 dBi</b>', 'D(dB) = 10 log D (slide 7.37).'],
+    ['HPBW ≈ 50.8°·λ/l = 50.8°/4', 'Uniform line source, slide 9.14 — each principal plane separately (slide 9.28: SF = SF<sub>x</sub>·SF<sub>y</sub>).'],
     ['<b>HPBW ≈ 12.7°</b> (both planes)', 'Square aperture ⇒ same in the x–z and y–z plane.'],
-    ['FNBW ≈ 114.6°·λ/l = 114.6°/4', 'Slide 8.14, uniform line source.'],
-    ['<b>FNBW ≈ 28.65°</b>', 'Exact check: first zero of si at sin θ = λ/l = 0.25 ⇒ 2·14.48° = 28.96° (same form as slide 7.22).'],
+    ['FNBW ≈ 114.6°·λ/l = 114.6°/4', 'Slide 9.14, uniform line source.'],
+    ['<b>FNBW ≈ 28.65°</b>', 'Exact check: first zero of si at sin θ = λ/l = 0.25 ⇒ 2·14.48° = 28.96° (same form as slide 8.22).'],
   ]},
 ],
 
@@ -410,21 +410,21 @@ window.COACH_SOLVE = {
   ]},
   { p: '3) Far-field distance', l: [
     ['D = (N − 1)d = 15 cm', 'Largest dimension of the array.'],
-    ['<b>r<sub>ff</sub> = 2D²/λ = 0.45 m</b>', 'Slide 6.24.'],
+    ['<b>r<sub>ff</sub> = 2D²/λ = 0.45 m</b>', 'Slide 7.24.'],
   ]},
   { p: '4–5) Array factor and main beam', l: [
-    ['ψ = kd cosθ + α = π cosθ − π/2', 'Slide 7.27.'],
-    ['|AF| = (1/4)|sin 2ψ| / |sin(ψ/2)|', 'Slide 7.28, N = 4.'],
+    ['ψ = kd cosθ + α = π cosθ − π/2', 'Slide 8.27.'],
+    ['|AF| = (1/4)|sin 2ψ| / |sin(ψ/2)|', 'Slide 8.28, N = 4.'],
     ['ψ = 0 ⇒ cosθ<sub>m</sub> = 0.5 ⇒ <b>θ<sub>m</sub> = 60°</b>', ''],
   ]},
   { p: '6–7) SLL, HPBW, D<sub>0</sub>', l: [
-    ['<b>SLL = 20 log[(1/4)/sin 67.5°] = −11.35 dB</b>', 'Slide 7.23.'],
-    ['θ<sub>HPBW</sub> ≈ 0.886/2 = 0.443 rad = <b>25.4°</b> (approx.)', 'Slide 7.22, valid for Nd ≫ λ.'],
+    ['<b>SLL = 20 log[(1/4)/sin 67.5°] = −11.35 dB</b>', 'Slide 8.23.'],
+    ['θ<sub>HPBW</sub> ≈ 0.886/2 = 0.443 rad = <b>25.4°</b> (approx.)', 'Slide 8.22, valid for Nd ≫ λ.'],
     ['exact: |AF|² = 0.5 at 43.3° and 74.2° ⇒ 30.9°', 'Check value.'],
-    ['<b>D<sub>0</sub> ≈ 2Nd/λ = 4 (6.02 dBi)</b>', 'Slide 7.24.'],
+    ['<b>D<sub>0</sub> ≈ 2Nd/λ = 4 (6.02 dBi)</b>', 'Slide 8.24.'],
   ]},
   { p: '8) Total pattern', l: [
-    ['F(θ) = sinθ · |AF(θ)|', 'Slides 7.10, 6.45.'],
+    ['F(θ) = sinθ · |AF(θ)|', 'Slides 8.10, 7.45.'],
     ['<b>F(60°) = 0.866 = −1.25 dB</b>', 'Peak of F at ≈ 63° (0.879).'],
   ]},
 ],

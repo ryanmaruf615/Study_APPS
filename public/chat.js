@@ -392,7 +392,7 @@ body:has(.coach-fab) #ftchat-fab{right:142px}
     const put = (html) => `\u0001${keep.push(html) - 1}\u0002`;
     s = s.replace(/`([^`]+)`/g, (_, c) => put(`<code>${c}</code>`));
     // [Slide 3.22](3.22) or [slide 3.22](slide-3.22) -> link to that slide
-    s = s.replace(/\[([^\]]+)\]\((?:slide[-\s]?)?([1-8])\.(\d{1,2})\)/gi, (_, t, d, n) => put(`<a class="slide" href="/page/lecture-${d}#s${d}-${n}" target="_top">${t}</a>`));
+    s = s.replace(/\[([^\]]+)\]\((?:slide[-\s]?)?([1-9])\.(\d{1,2})\)/gi, (_, t, d, n) => put(`<a class="slide" href="/page/lecture-${d}#s${d}-${n}" target="_top">${t}</a>`));
     s = s.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_, t, u) => {
       const url = u.replace(/&amp;/g, '&');
       const internal = /^\/(page|raw)\//.test(url);
@@ -400,8 +400,8 @@ body:has(.coach-fab) #ftchat-fab{right:142px}
       return put(`<a href="${esc(safe)}" ${internal ? 'target="_top"' : 'target="_blank" rel="noopener"'}>${t}</a>`);
     });
     s = s.replace(/\b(https?:\/\/[^\s<)]+[^\s<).,;:!?])/g, (u) => put(`<a href="${u}" target="_blank" rel="noopener">${u.replace(/^https?:\/\//, '').slice(0, 60)}</a>`));
-    s = s.replace(/\b((?:[Ss]lides?|[Ff]olien?|S\.)\s+)((?:[1-8]\.\d{1,2})(?:(?:\s*(?:,|and|&amp;|–|-|to|bis|und|or)\s*)[1-8]\.\d{1,2})*)/g,
-      (_, pre, list) => pre + put(list.replace(/([1-8])\.(\d{1,2})/g, (k, d, n) => slideLink(d, n))));
+    s = s.replace(/\b((?:[Ss]lides?|[Ff]olien?|S\.)\s+)((?:[1-9]\.\d{1,2})(?:(?:\s*(?:,|and|&amp;|–|-|to|bis|und|or)\s*)[1-9]\.\d{1,2})*)/g,
+      (_, pre, list) => pre + put(list.replace(/([1-9])\.(\d{1,2})/g, (k, d, n) => slideLink(d, n))));
     s = s.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
     s = s.replace(/(^|[^*\w])\*([^*\n]+)\*(?!\w)/g, '$1<em>$2</em>');
     s = s.replace(/(^|[^\w])_([^_\n]+)_(?!\w)/g, '$1<em>$2</em>');

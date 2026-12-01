@@ -761,741 +761,741 @@ window.SLIDE_FIGS = {
    "cap": "Rogers RO4003C / RO4350B datasheet: εr and dissipation factor tan δ"
   }
  ],
- "6.2": [
+ "7.2": [
   {
-   "src": "/assets/slides/figs/d6/6-02-a.webp",
+   "src": "/assets/slides/figs/d7/7-02-a.webp",
    "w": 1100,
    "h": 794,
    "dw": 660,
    "cap": "Electromagnetic spectrum with size references and typical sources (Cheng et al. 2022)"
   }
  ],
- "6.4": [
+ "7.4": [
   {
-   "src": "/assets/slides/figs/d6/6-04-a.webp",
+   "src": "/assets/slides/figs/d7/7-04-a.webp",
    "w": 1100,
    "h": 1066,
    "dw": 580,
    "cap": "5G vs. 4G key capabilities: data rate, latency, mobility, number of devices …"
   }
  ],
- "6.5": [
+ "7.5": [
   {
-   "src": "/assets/slides/figs/d6/6-05-a.webp",
+   "src": "/assets/slides/figs/d7/7-05-a.webp",
    "w": 1100,
    "h": 581,
    "dw": 930,
    "cap": "Mobile communications, IoT and Industry 4.0 linked by a fibre-optic node"
   }
  ],
- "6.6": [
+ "7.6": [
   {
-   "src": "/assets/slides/figs/d6/6-06-a.webp",
+   "src": "/assets/slides/figs/d7/7-06-a.webp",
    "w": 1100,
    "h": 575,
    "dw": 925,
    "cap": "Wire antennas: dipole, loop, helix"
   }
  ],
- "6.7": [
+ "7.7": [
   {
-   "src": "/assets/slides/figs/d6/6-07-a.webp",
+   "src": "/assets/slides/figs/d7/7-07-a.webp",
    "w": 1100,
    "h": 626,
    "dw": 850,
    "cap": "Aperture antennas: pyramidal horn, circular horn, rectangular waveguide antenna"
   }
  ],
- "6.8": [
+ "7.8": [
   {
-   "src": "/assets/slides/figs/d6/6-08-a.webp",
+   "src": "/assets/slides/figs/d7/7-08-a.webp",
    "w": 1100,
    "h": 563,
    "dw": 945,
    "cap": "Reflector antennas: photos and the four feed / sub-reflector configurations"
   }
  ],
- "6.9": [
+ "7.9": [
   {
-   "src": "/assets/slides/figs/d6/6-09-a.webp",
+   "src": "/assets/slides/figs/d7/7-09-a.webp",
    "w": 1100,
    "h": 537,
    "dw": 945,
    "cap": "Patch antennas: rectangular patch and shapes of microstrip patch elements"
   }
  ],
- "6.10": [
+ "7.10": [
   {
-   "src": "/assets/slides/figs/d6/6-10-a.webp",
+   "src": "/assets/slides/figs/d7/7-10-a.webp",
    "w": 1100,
    "h": 529,
    "dw": 935,
    "cap": "Lens antennas: photos and lens shapes for n > 1 and n < 1"
   }
  ],
- "6.11": [
+ "7.11": [
   {
-   "src": "/assets/slides/figs/d6/6-11-a.webp",
+   "src": "/assets/slides/figs/d7/7-11-a.webp",
    "w": 1100,
    "h": 346,
    "dw": 870,
    "cap": "Log-periodic antennas: log-spiral, log-tooth, bow-tie"
   }
  ],
- "6.12": [
+ "7.12": [
   {
-   "src": "/assets/slides/figs/d6/6-12-a.webp",
+   "src": "/assets/slides/figs/d7/7-12-a.webp",
    "w": 1100,
    "h": 510,
    "dw": 905,
    "cap": "Antenna arrays: phased array (massive MIMO), patch array, slot antenna"
   }
  ],
- "6.13": [
+ "7.13": [
   {
-   "src": "/assets/slides/figs/d6/6-13-a.webp",
+   "src": "/assets/slides/figs/d7/7-13-a.webp",
    "w": 1100,
    "h": 515,
    "dw": 585,
    "cap": "Short antennas (≪ λ): short dipole and short loop"
   }
  ],
- "6.14": [
+ "7.14": [
   {
-   "src": "/assets/slides/figs/d6/6-14-a.webp",
+   "src": "/assets/slides/figs/d7/7-14-a.webp",
    "w": 1100,
    "h": 508,
    "dw": 585,
    "cap": "Resonant antennas: λ/2 dipole and microstrip patch (λ/2)"
   }
  ],
- "6.15": [
+ "7.15": [
   {
-   "src": "/assets/slides/figs/d6/6-15-a.webp",
+   "src": "/assets/slides/figs/d7/7-15-a.webp",
    "w": 1100,
    "h": 315,
    "dw": 930,
    "cap": "Broadband antennas: log-spiral, log-tooth, Vivaldi"
   }
  ],
- "6.16": [
+ "7.16": [
   {
-   "src": "/assets/slides/figs/d6/6-16-a.webp",
+   "src": "/assets/slides/figs/d7/7-16-a.webp",
    "w": 924,
    "h": 834,
    "dw": 420,
    "cap": "Area element dA = r²·sinθ dθ dφ on a sphere"
   }
  ],
- "6.17": [
+ "7.17": [
   {
-   "src": "/assets/slides/figs/d6/6-17-a.webp",
+   "src": "/assets/slides/figs/d7/7-17-a.webp",
    "w": 902,
    "h": 801,
    "dw": 410,
    "cap": "Area element on a sphere (used for A = 4πr²)"
   }
  ],
- "6.18": [
+ "7.18": [
   {
-   "src": "/assets/slides/figs/d6/6-18-a.webp",
+   "src": "/assets/slides/figs/d7/7-18-a.webp",
    "w": 1100,
    "h": 574,
    "dw": 560,
    "cap": "Plane wave: E, H and the average Poynting vector S_av"
   }
  ],
- "6.19": [
+ "7.19": [
   {
-   "src": "/assets/slides/figs/d6/6-19-a.webp",
+   "src": "/assets/slides/figs/d7/7-19-a.webp",
    "w": 880,
    "h": 792,
    "dw": 400,
    "cap": "Point source: E (θ-direction) and H (φ-direction) on a sphere"
   }
  ],
- "6.25": [
+ "7.25": [
   {
-   "src": "/assets/slides/figs/d6/6-25-a.webp",
+   "src": "/assets/slides/figs/d7/7-25-a.webp",
    "w": 737,
    "h": 742,
    "dw": 335,
    "cap": "Isotropic radiator: P_rad spread evenly over a sphere"
   }
  ],
- "6.26": [
+ "7.26": [
   {
-   "src": "/assets/slides/figs/d6/6-26-a.webp",
+   "src": "/assets/slides/figs/d7/7-26-a.webp",
    "w": 1034,
    "h": 628,
    "dw": 470,
    "cap": "Spherical coordinates for the radiation pattern: θ from z, φ in the x–y plane"
   }
  ],
- "6.27": [
+ "7.27": [
   {
-   "src": "/assets/slides/figs/d6/6-27-a.webp",
+   "src": "/assets/slides/figs/d7/7-27-a.webp",
    "w": 1100,
    "h": 674,
    "dw": 930,
    "cap": "Dipole: 3-D pattern, vertical (elevation) and horizontal (azimuth) cuts"
   }
  ],
- "6.28": [
+ "7.28": [
   {
-   "src": "/assets/slides/figs/d6/6-28-a.webp",
+   "src": "/assets/slides/figs/d7/7-28-a.webp",
    "w": 1100,
    "h": 660,
    "dw": 950,
    "cap": "Dipole array: 3-D pattern, elevation and azimuth cuts"
   }
  ],
- "6.29": [
+ "7.29": [
   {
-   "src": "/assets/slides/figs/d6/6-29-a.webp",
+   "src": "/assets/slides/figs/d7/7-29-a.webp",
    "w": 1100,
    "h": 606,
    "dw": 900,
    "cap": "3-D pattern and circular 2-D pattern: major, minor, side and back lobes, HPBW, FNBW (Balanis)"
   }
  ],
- "6.30": [
+ "7.30": [
   {
-   "src": "/assets/slides/figs/d6/6-30-a.webp",
+   "src": "/assets/slides/figs/d7/7-30-a.webp",
    "w": 1100,
    "h": 508,
    "dw": 950,
    "cap": "Circular and linear 2-D pattern with HPBW and FNBW (Balanis)"
   }
  ],
- "6.31": [
+ "7.31": [
   {
-   "src": "/assets/slides/figs/d6/6-31-a.webp",
+   "src": "/assets/slides/figs/d7/7-31-a.webp",
    "w": 990,
    "h": 660,
    "dw": 450,
    "cap": "Pattern parameters: HPBW, FNBW, side lobe level, main / side / back lobes"
   }
  ],
- "6.33": [
+ "7.33": [
   {
-   "src": "/assets/slides/figs/d6/6-33-a.webp",
+   "src": "/assets/slides/figs/d7/7-33-a.webp",
    "w": 1100,
    "h": 413,
    "dw": 810,
    "cap": "Angular resolution: two sources inside θ_res cannot be resolved"
   }
  ],
- "6.35": [
+ "7.35": [
   {
-   "src": "/assets/slides/figs/d6/6-35-a.webp",
+   "src": "/assets/slides/figs/d7/7-35-a.webp",
    "w": 1100,
    "h": 348,
    "dw": 900,
    "cap": "Narrow-beam antenna vs. isotropic radiator with the same P_rad: S = D·S_i"
   }
  ],
- "6.38": [
+ "7.38": [
   {
-   "src": "/assets/slides/figs/d6/6-38-a.webp",
+   "src": "/assets/slides/figs/d7/7-38-a.webp",
    "w": 1100,
    "h": 860,
    "dw": 605,
    "cap": "Horn antenna: input terminals (gain reference) and output terminals (directivity reference)"
   }
  ],
- "6.41": [
+ "7.41": [
   {
-   "src": "/assets/slides/figs/d6/6-41-a.webp",
+   "src": "/assets/slides/figs/d7/7-41-a.webp",
    "w": 1100,
    "h": 488,
    "dw": 820,
    "cap": "Ideal (Hertzian) dipole of length Δl at the origin, along z"
   }
  ],
- "6.42": [
+ "7.42": [
   {
-   "src": "/assets/slides/figs/d6/6-42-a.webp",
+   "src": "/assets/slides/figs/d7/7-42-a.webp",
    "w": 693,
    "h": 916,
    "dw": 315,
    "cap": "Ideal dipole: constant current I₀ over Δl"
   }
  ],
- "6.44": [
+ "7.44": [
   {
-   "src": "/assets/slides/figs/d6/6-44-a.webp",
+   "src": "/assets/slides/figs/d7/7-44-a.webp",
    "w": 605,
    "h": 412,
    "dw": 275,
    "cap": "Coordinates of the observation point"
   }
  ],
- "6.45": [
+ "7.45": [
   {
-   "src": "/assets/slides/figs/d6/6-45-a.webp",
+   "src": "/assets/slides/figs/d7/7-45-a.webp",
    "w": 693,
    "h": 412,
    "dw": 315,
    "cap": "Coordinates of the observation point"
   },
   {
-   "src": "/assets/slides/figs/d6/6-45-b.webp",
+   "src": "/assets/slides/figs/d7/7-45-b.webp",
    "w": 1100,
    "h": 297,
    "dw": 945,
    "cap": "Omnidirectional pattern sin θ: 3-D view, cut and polar plot"
   }
  ],
- "6.47": [
+ "7.47": [
   {
-   "src": "/assets/slides/figs/d6/6-47-a.webp",
+   "src": "/assets/slides/figs/d7/7-47-a.webp",
    "w": 671,
    "h": 949,
    "dw": 305,
    "cap": "Short dipole: triangular current distribution over l"
   }
  ],
- "7.2": [
+ "8.2": [
   {
-   "src": "/assets/slides/figs/d7/7-02-a.webp",
+   "src": "/assets/slides/figs/d8/8-02-a.webp",
    "w": 880,
    "h": 586,
    "dw": 400,
    "cap": "Equivalent circuit: termination Z_T and antenna R_r, R_L, X_A"
   }
  ],
- "7.3": [
+ "8.3": [
   {
-   "src": "/assets/slides/figs/d7/7-03-a.webp",
+   "src": "/assets/slides/figs/d8/8-03-a.webp",
    "w": 869,
    "h": 585,
    "dw": 395,
    "cap": "Equivalent circuit of the antenna at the terminals A, B"
   }
  ],
- "7.8": [
+ "8.8": [
   {
-   "src": "/assets/slides/figs/d7/7-08-a.webp",
+   "src": "/assets/slides/figs/d8/8-08-a.webp",
    "w": 946,
    "h": 1205,
    "dw": 430,
    "cap": "Single dipole and double dipole: distances R₁, R₂ to the observation point"
   }
  ],
- "7.9": [
+ "8.9": [
   {
-   "src": "/assets/slides/figs/d7/7-09-a.webp",
+   "src": "/assets/slides/figs/d8/8-09-a.webp",
    "w": 902,
    "h": 586,
    "dw": 410,
    "cap": "Double dipole, spacing d, far-field approximation θ₁ ≈ θ₂ ≈ θ"
   }
  ],
- "7.10": [
+ "8.10": [
   {
-   "src": "/assets/slides/figs/d7/7-10-a.webp",
+   "src": "/assets/slides/figs/d8/8-10-a.webp",
    "w": 1100,
    "h": 371,
    "dw": 935,
    "cap": "Pattern multiplication: single element × array factor = antenna array"
   }
  ],
- "7.11": [
+ "8.11": [
   {
-   "src": "/assets/slides/figs/d7/7-11-a.webp",
+   "src": "/assets/slides/figs/d8/8-11-a.webp",
    "w": 1100,
    "h": 619,
    "dw": 820,
    "cap": "Double dipole: analytical vs. simulated pattern, 3-D views"
   }
  ],
- "7.14": [
+ "8.14": [
   {
-   "src": "/assets/slides/figs/d7/7-14-a.webp",
+   "src": "/assets/slides/figs/d8/8-14-a.webp",
    "w": 583,
    "h": 891,
    "dw": 265,
    "cap": "Element pattern and double-dipole pattern"
   }
  ],
- "7.15": [
+ "8.15": [
   {
-   "src": "/assets/slides/figs/d7/7-15-a.webp",
+   "src": "/assets/slides/figs/d8/8-15-a.webp",
    "w": 1001,
    "h": 603,
    "dw": 455,
    "cap": "Array factor and total pattern for d = λ"
   }
  ],
- "7.17": [
+ "8.17": [
   {
-   "src": "/assets/slides/figs/d7/7-17-a.webp",
+   "src": "/assets/slides/figs/d8/8-17-a.webp",
    "w": 737,
    "h": 742,
    "dw": 335,
    "cap": "Linear array of N ideal dipoles along z, spacing d"
   }
  ],
- "7.18": [
+ "8.18": [
   {
-   "src": "/assets/slides/figs/d7/7-18-a.webp",
+   "src": "/assets/slides/figs/d8/8-18-a.webp",
    "w": 627,
    "h": 669,
    "dw": 285,
    "cap": "Linear array geometry"
   }
  ],
- "7.19": [
+ "8.19": [
   {
-   "src": "/assets/slides/figs/d7/7-19-a.webp",
+   "src": "/assets/slides/figs/d8/8-19-a.webp",
    "w": 1100,
    "h": 613,
    "dw": 935,
    "cap": "Double dipole vs. linear array with 5 elements: 3-D and polar patterns"
   }
  ],
- "7.20": [
+ "8.20": [
   {
-   "src": "/assets/slides/figs/d7/7-20-a.webp",
+   "src": "/assets/slides/figs/d8/8-20-a.webp",
    "w": 1100,
    "h": 358,
    "dw": 945,
    "cap": "Effect of N (d = λ): N = 3, 5, 10"
   }
  ],
- "7.21": [
+ "8.21": [
   {
-   "src": "/assets/slides/figs/d7/7-21-a.webp",
+   "src": "/assets/slides/figs/d8/8-21-a.webp",
    "w": 1100,
    "h": 382,
    "dw": 940,
    "cap": "Effect of d (N = 5): d = λ/2, λ, 2λ"
   }
  ],
- "7.28": [
+ "8.28": [
   {
-   "src": "/assets/slides/figs/d7/7-28-a.webp",
+   "src": "/assets/slides/figs/d8/8-28-a.webp",
    "w": 517,
    "h": 537,
    "dw": 240,
    "cap": "Linear phased array geometry"
   }
  ],
- "7.29": [
+ "8.29": [
   {
-   "src": "/assets/slides/figs/d7/7-29-a.webp",
+   "src": "/assets/slides/figs/d8/8-29-a.webp",
    "w": 1100,
    "h": 379,
    "dw": 925,
    "cap": "Beam steering (N = 5, d = λ/2): α = 0°, 30°, 60°"
   }
  ],
- "7.30": [
+ "8.30": [
   {
-   "src": "/assets/slides/figs/d7/7-30-a.webp",
+   "src": "/assets/slides/figs/d8/8-30-a.webp",
    "w": 1100,
    "h": 618,
    "dw": 875,
    "cap": "Phased array: analytical vs. simulated pattern, 3-D views"
   }
  ],
- "7.31": [
+ "8.31": [
   {
-   "src": "/assets/slides/figs/d7/7-31-a.webp",
+   "src": "/assets/slides/figs/d8/8-31-a.webp",
    "w": 1100,
    "h": 457,
    "dw": 930,
    "cap": "2-D phased array and its steered pencil beams"
   }
  ],
- "7.32": [
+ "8.32": [
   {
-   "src": "/assets/slides/figs/d7/7-32-a.webp",
+   "src": "/assets/slides/figs/d8/8-32-a.webp",
    "w": 1100,
    "h": 452,
    "dw": 950,
    "cap": "12 GHz phased array with BST phase shifters: hardware and measured patterns (Nikfalazar et al. 2017)"
   }
  ],
- "7.33": [
+ "8.33": [
   {
-   "src": "/assets/slides/figs/d7/7-33-a.webp",
+   "src": "/assets/slides/figs/d8/8-33-a.webp",
    "w": 1100,
    "h": 709,
    "dw": 815,
    "cap": "Dipole as base station: energy everywhere, little at the users"
   }
  ],
- "7.34": [
+ "8.34": [
   {
-   "src": "/assets/slides/figs/d7/7-34-a.webp",
+   "src": "/assets/slides/figs/d8/8-34-a.webp",
    "w": 1100,
    "h": 710,
    "dw": 865,
    "cap": "Fixed antenna array as base station: only the “lucky user” is served"
   }
  ],
- "7.35": [
+ "8.35": [
   {
-   "src": "/assets/slides/figs/d7/7-35-a.webp",
+   "src": "/assets/slides/figs/d8/8-35-a.webp",
    "w": 1100,
    "h": 704,
    "dw": 885,
    "cap": "Phased array as base station: the beam follows the user"
   }
  ],
- "7.36": [
+ "8.36": [
   {
-   "src": "/assets/slides/figs/d7/7-36-a.webp",
+   "src": "/assets/slides/figs/d8/8-36-a.webp",
    "w": 1100,
    "h": 351,
    "dw": 740,
    "cap": "MIMO: equally fed elements form one “antenna” (α₁ … α₆)"
   }
  ],
- "7.37": [
+ "8.37": [
   {
-   "src": "/assets/slides/figs/d7/7-37-a.webp",
+   "src": "/assets/slides/figs/d8/8-37-a.webp",
    "w": 1100,
    "h": 710,
    "dw": 755,
    "cap": "Massive MIMO base station: several beams for several users"
   }
  ],
- "7.39": [
+ "8.39": [
   {
-   "src": "/assets/slides/figs/d7/7-39-a.webp",
+   "src": "/assets/slides/figs/d8/8-39-a.webp",
    "w": 1078,
    "h": 684,
    "dw": 490,
    "cap": "Satellite transmitter: gain G(θ, φ) towards the point P at distance r"
   }
  ],
- "7.40": [
+ "8.40": [
   {
-   "src": "/assets/slides/figs/d7/7-40-a.webp",
+   "src": "/assets/slides/figs/d8/8-40-a.webp",
    "w": 781,
    "h": 734,
    "dw": 355,
    "cap": "Receiving dipole tilted by ψ_P against the incident plane wave"
   },
   {
-   "src": "/assets/slides/figs/d7/7-40-b.webp",
+   "src": "/assets/slides/figs/d8/8-40-b.webp",
    "w": 814,
    "h": 462,
    "dw": 370,
    "cap": "Equivalent circuit of the receiving antenna, received power P_r"
   }
  ],
- "7.41": [
+ "8.41": [
   {
-   "src": "/assets/slides/figs/d7/7-41-a.webp",
+   "src": "/assets/slides/figs/d8/8-41-a.webp",
    "w": 957,
    "h": 1196,
    "dw": 435,
    "cap": "Satellite link: transmitter gain G₀, distance r, receiving dish"
   }
  ],
- "7.42": [
+ "8.42": [
   {
-   "src": "/assets/slides/figs/d7/7-42-a.webp",
+   "src": "/assets/slides/figs/d8/8-42-a.webp",
    "w": 1100,
    "h": 942,
    "dw": 530,
    "cap": "Free-space propagation loss vs. distance for 1.5–100 GHz (GEO marked)"
   }
  ],
- "7.43": [
+ "8.43": [
   {
-   "src": "/assets/slides/figs/d7/7-43-a.webp",
+   "src": "/assets/slides/figs/d8/8-43-a.webp",
    "w": 715,
    "h": 957,
    "dw": 325,
    "cap": "Satellite link of the example: G_S = 34 dBi, G_E = 36 dBi, r = 36 000 km, 12 GHz"
   }
  ],
- "8.6": [
+ "9.6": [
   {
-   "src": "/assets/slides/figs/d8/8-06-a.webp",
+   "src": "/assets/slides/figs/d9/9-06-a.webp",
    "w": 913,
    "h": 850,
    "dw": 415,
    "cap": "Sinusoidal current on dipoles of length λ/2, λ and 3λ/2"
   }
  ],
- "8.8": [
+ "9.8": [
   {
-   "src": "/assets/slides/figs/d8/8-08-a.webp",
+   "src": "/assets/slides/figs/d9/9-08-a.webp",
    "w": 1100,
    "h": 300,
    "dw": 950,
    "cap": "Power patterns: ideal dipole, λ/2 dipole, λ dipole"
   }
  ],
- "8.9": [
+ "9.9": [
   {
-   "src": "/assets/slides/figs/d8/8-09-a.webp",
+   "src": "/assets/slides/figs/d9/9-09-a.webp",
    "w": 1100,
    "h": 866,
    "dw": 510,
    "cap": "Patterns for L ≪ λ, L = λ/2, L = λ, L = 3λ/2"
   }
  ],
- "8.12": [
+ "9.12": [
   {
-   "src": "/assets/slides/figs/d8/8-12-a.webp",
+   "src": "/assets/slides/figs/d9/9-12-a.webp",
    "w": 1100,
    "h": 747,
    "dw": 530,
    "cap": "Directivity vs. dipole length (0.5 λ … 5 λ)"
   }
  ],
- "8.13": [
+ "9.13": [
   {
-   "src": "/assets/slides/figs/d8/8-13-a.webp",
+   "src": "/assets/slides/figs/d9/9-13-a.webp",
    "w": 1100,
    "h": 610,
    "dw": 920,
    "cap": "Input impedance of finite dipoles: Re{Z_A} and Im{Z_A} vs. l/λ"
   }
  ],
- "8.14": [
+ "9.14": [
   {
-   "src": "/assets/slides/figs/d8/8-14-a.webp",
+   "src": "/assets/slides/figs/d9/9-14-a.webp",
    "w": 1100,
    "h": 655,
    "dw": 825,
    "cap": "Line sources (l ≫ λ): HPBW, FNBW, SLL and directivity for four current distributions"
   }
  ],
- "8.18": [
+ "9.18": [
   {
-   "src": "/assets/slides/figs/d8/8-18-a.webp",
+   "src": "/assets/slides/figs/d9/9-18-a.webp",
    "w": 1100,
    "h": 557,
    "dw": 615,
    "cap": "Ideal dipole at height d above a perfect ground plane: direct and reflected wave"
   }
  ],
- "8.19": [
+ "9.19": [
   {
-   "src": "/assets/slides/figs/d8/8-19-a.webp",
+   "src": "/assets/slides/figs/d9/9-19-a.webp",
    "w": 1100,
    "h": 782,
    "dw": 680,
    "cap": "Image source at −d replaces the ground plane"
   }
  ],
- "8.21": [
+ "9.21": [
   {
-   "src": "/assets/slides/figs/d8/8-21-a.webp",
+   "src": "/assets/slides/figs/d9/9-21-a.webp",
    "w": 1100,
    "h": 499,
    "dw": 720,
    "cap": "Quarter-wave monopole on PEC = λ/2 dipole"
   }
  ],
- "8.27": [
+ "9.27": [
   {
-   "src": "/assets/slides/figs/d8/8-27-a.webp",
+   "src": "/assets/slides/figs/d9/9-27-a.webp",
    "w": 880,
    "h": 536,
    "dw": 400,
    "cap": "Rectangular aperture a × b with distributions I(x), I(y)"
   }
  ],
- "8.28": [
+ "9.28": [
   {
-   "src": "/assets/slides/figs/d8/8-28-a.webp",
+   "src": "/assets/slides/figs/d9/9-28-a.webp",
    "w": 704,
    "h": 437,
    "dw": 320,
    "cap": "Separable aperture distribution I(x)·I(y)"
   }
  ],
- "8.29": [
+ "9.29": [
   {
-   "src": "/assets/slides/figs/d8/8-29-a.webp",
+   "src": "/assets/slides/figs/d9/9-29-a.webp",
    "w": 781,
    "h": 454,
    "dw": 355,
    "cap": "Uniform rectangular aperture"
   }
  ],
- "8.30": [
+ "9.30": [
   {
-   "src": "/assets/slides/figs/d8/8-30-a.webp",
+   "src": "/assets/slides/figs/d9/9-30-a.webp",
    "w": 1100,
    "h": 470,
    "dw": 930,
    "cap": "Far field of uniform apertures: a = 3λ, b = 2λ and a = b = 3λ"
   }
  ],
- "8.33": [
+ "9.33": [
   {
-   "src": "/assets/slides/figs/d8/8-33-a.webp",
+   "src": "/assets/slides/figs/d9/9-33-a.webp",
    "w": 1001,
    "h": 454,
    "dw": 455,
    "cap": "TE₁₀ field in the open waveguide aperture"
   }
  ],
- "8.36": [
+ "9.36": [
   {
-   "src": "/assets/slides/figs/d8/8-36-a.webp",
+   "src": "/assets/slides/figs/d9/9-36-a.webp",
    "w": 1100,
    "h": 395,
    "dw": 950,
    "cap": "Measured E- and H-plane patterns at 55–65 GHz (Liu et al. 2018)"
   }
  ],
- "8.37": [
+ "9.37": [
   {
-   "src": "/assets/slides/figs/d8/8-37-a.webp",
+   "src": "/assets/slides/figs/d9/9-37-a.webp",
    "w": 1100,
    "h": 627,
    "dw": 875,
    "cap": "E-plane sectoral horn and its E/H-plane patterns"
   }
  ],
- "8.38": [
+ "9.38": [
   {
-   "src": "/assets/slides/figs/d8/8-38-a.webp",
+   "src": "/assets/slides/figs/d9/9-38-a.webp",
    "w": 1100,
    "h": 609,
    "dw": 840,
    "cap": "H-plane sectoral horn and its E/H-plane patterns"
   }
  ],
- "8.39": [
+ "9.39": [
   {
-   "src": "/assets/slides/figs/d8/8-39-a.webp",
+   "src": "/assets/slides/figs/d9/9-39-a.webp",
    "w": 1100,
    "h": 597,
    "dw": 925,
    "cap": "Directivity of sectoral horns vs. aperture; 15 dB and 25 dB horns"
   }
  ],
- "8.40": [
+ "9.40": [
   {
-   "src": "/assets/slides/figs/d8/8-40-a.webp",
+   "src": "/assets/slides/figs/d9/9-40-a.webp",
    "w": 1100,
    "h": 683,
    "dw": 840,
    "cap": "Pyramidal horn and its E/H-plane patterns"
   }
  ],
- "8.41": [
+ "9.41": [
   {
-   "src": "/assets/slides/figs/d8/8-41-a.webp",
+   "src": "/assets/slides/figs/d9/9-41-a.webp",
    "w": 858,
    "h": 487,
    "dw": 390,
    "cap": "Corrugated horn (cross-section)"
   },
   {
-   "src": "/assets/slides/figs/d8/8-41-b.webp",
+   "src": "/assets/slides/figs/d9/9-41-b.webp",
    "w": 517,
    "h": 420,
    "dw": 240,

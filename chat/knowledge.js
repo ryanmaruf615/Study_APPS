@@ -144,7 +144,7 @@ function search(query, kinds, limit = 6) {
   const want = Array.isArray(kinds) && kinds.length ? new Set(kinds) : null;
   const q = tokens(query);
   const k1 = 1.4, b = 0.7, N = all.length;
-  const refs = [...String(query).matchAll(/\b([1-8])\.(\d{1,2})\b/g)].map((m) => `${m[1]}.${m[2]}`);
+  const refs = [...String(query).matchAll(/\b([1-9])\.(\d{1,2})\b/g)].map((m) => `${m[1]}.${m[2]}`);
   const scored = [];
   for (const c of all) {
     if (want && !want.has(c.kind)) continue;
@@ -261,8 +261,8 @@ function searchGrouped(message, ctx = {}) {
   ensure();
   const msg = clip(message, 500);
   const meaningful = tokens(msg).filter((t) => !GENERIC.has(t) && !/^\d+$/.test(t));
-  const refs = [...msg.matchAll(/\b([1-8])\.(\d{1,2})\b/g)].map((m) => `${m[1]}.${m[2]}`);
-  const sectionSlide = (String(ctx.section || '').match(/^Slide ([1-8]\.\d{1,2})/) || [])[1];
+  const refs = [...msg.matchAll(/\b([1-9])\.(\d{1,2})\b/g)].map((m) => `${m[1]}.${m[2]}`);
+  const sectionSlide = (String(ctx.section || '').match(/^Slide ([1-9]\.\d{1,2})/) || [])[1];
   const sectionTitle = clip(String(ctx.section || '').replace(/^Slide [\d.]+\s*[–-]\s*/, ''), 160);
   const vague = meaningful.length === 0 && !refs.length;
 

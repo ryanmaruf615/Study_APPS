@@ -152,8 +152,8 @@ export class PatternSurface {
 }
 
 // Numbers from a field pattern F(θ, φ) (normalised or not):
-//  D0 = 4π·Umax / ∫∫ U sinθ dθ dφ with U = |F|² (slides 6.34–6.36), direction of the maximum,
-//  HPBW in the plane φ = phiCut through the maximum (slide 6.32).
+//  D0 = 4π·Umax / ∫∫ U sinθ dθ dφ with U = |F|² (slides 7.34–7.36), direction of the maximum,
+//  HPBW in the plane φ = phiCut through the maximum (slide 7.32).
 export function patternStats(F, { thetaMax = Math.PI, phiCut = 0, nT = 360, nP = 180 } = {}) {
   let tot = 0, umax = 0, thMax = 0, phMax = 0;
   const dT = thetaMax / nT, dP = (2 * Math.PI) / nP;

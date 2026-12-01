@@ -23,9 +23,9 @@ JS = open(os.path.join(TOOLS, 'ex4style_js.js'), encoding='utf-8').read()
 GROUPS = [
     ('Lectures 1–3 · Maxwell’s equations, plane waves, reflection', ['pozar_ch1', 'collin_ch2', 'bw_ch1']),
     ('Lectures 4–5 · Waveguides', ['pozar_ch3', 'collin_ch3']),
-    ('Lectures 6–7 · Antenna basics, parameters, matching', ['balanis_ch1', 'balanis_ch2', 'pozar_ch2']),
-    ('Lecture 7 · Arrays, link budget, measurement', ['balanis_ch6', 'pozar_ch14', 'balanis_ch17']),
-    ('Lecture 8 · Dipoles, ground plane, line sources, apertures, horns', ['balanis_ch4', 'balanis_ch7', 'balanis_ch12', 'balanis_ch13']),
+    ('Lectures 7–8 · Antenna basics, parameters, matching', ['balanis_ch1', 'balanis_ch2', 'pozar_ch2']),
+    ('Lecture 8 · Arrays, link budget, measurement', ['balanis_ch6', 'pozar_ch14', 'balanis_ch17']),
+    ('Lecture 9 · Dipoles, ground plane, line sources, apertures, horns', ['balanis_ch4', 'balanis_ch7', 'balanis_ch12', 'balanis_ch13']),
 ]
 CHAPTERS = [n for _, names in GROUPS for n in names]
 GROUP_OF = {n: g for g, names in GROUPS for n in names}

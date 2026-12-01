@@ -22,19 +22,19 @@ LECTURES = {
     '5': ('lecture5_rectangular.html', 'lecture-5', 'Lecture 5 — Rectangular Waveguides',
           'Slides 5.1–5.30 (new Part 5 deck, WS 2026/27): waveguide sizes, transverse fields from Ez/Hz, TE and TM modes, cut-off frequencies, dispersion diagram, field patterns, ohmic and dielectric losses, loss tangent — with every figure.',
           ['Slides', 'Waveguides', 'Figures']),
-    '6': ('lecture6_antenna_basics.html', 'lecture-6', 'Lecture 6 — Antenna Design 1: Parameters & Dipoles',
-          'Slides 6.1–6.48: antenna types, field regions, Poynting vector, radiation pattern, HPBW, directivity, efficiency, gain, ideal and short dipole.',
+    '7': ('lecture7_antenna_basics.html', 'lecture-7', 'Lecture 7 — Antenna Design 1: Parameters & Dipoles',
+          'Slides 7.1–7.48: antenna types, field regions, Poynting vector, radiation pattern, HPBW, directivity, efficiency, gain, ideal and short dipole.',
           ['Slides', 'Antennas']),
-    '7': ('lecture7_arrays_links.html', 'lecture-7', 'Lecture 7 — Antenna Design 2: Impedance, Arrays, Link Budget',
-          'Slides 7.1–7.44: input impedance, radiation and loss resistance, double dipole, array factor, linear and phased arrays, effective aperture, Friis equation.',
+    '8': ('lecture8_arrays_links.html', 'lecture-8', 'Lecture 8 — Antenna Design 2: Impedance, Arrays, Link Budget',
+          'Slides 8.1–8.44: input impedance, radiation and loss resistance, double dipole, array factor, linear and phased arrays, effective aperture, Friis equation.',
           ['Slides', 'Arrays']),
-    '8': ('lecture8_dipoles_apertures.html', 'lecture-8', 'Lecture 8 — Finite Dipoles, Image Theory, Apertures',
-          'Slides 8.1–8.41: finite-length dipoles, space factor, HPBW/directivity table, line sources, image theory, quarter-wave monopole, aperture antennas.',
+    '9': ('lecture9_dipoles_apertures.html', 'lecture-9', 'Lecture 9 — Finite Dipoles, Image Theory, Apertures',
+          'Slides 9.1–9.41: finite-length dipoles, space factor, HPBW/directivity table, line sources, image theory, quarter-wave monopole, aperture antennas.',
           ['Slides', 'Apertures']),
 }
 
 CATEGORY = {'id': 'lectures', 'name': 'Professor’s Lecture Slides',
-            'blurb': 'Read first: the professor’s 8 slide decks, slide by slide — every equation, figure and example. Only these equations are used in the exercises.'}
+            'blurb': 'Read first: the professor’s 9 slide decks, slide by slide — every equation, figure and example. Only these equations are used in the exercises.'}
 
 
 def update_catalog(numbers):

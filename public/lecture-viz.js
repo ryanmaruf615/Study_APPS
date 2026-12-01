@@ -337,8 +337,8 @@
     draw(); new ResizeObserver(draw).observe(box);
   };
 
-  W['6.24'] = (host) => {
-    const { box, ctl, cv, out } = card(host, 'Field regions around an antenna', 'Slides 6.22–6.24: reactive near field r < 0.62√(D³/λ), radiative near field up to 2D²/λ, far field beyond (drawn to a log scale).');
+  W['7.24'] = (host) => {
+    const { box, ctl, cv, out } = card(host, 'Field regions around an antenna', 'Slides 7.22–7.24: reactive near field r < 0.62√(D³/λ), radiative near field up to 2D²/λ, far field beyond (drawn to a log scale).');
     const D = slider(ctl, 'antenna size D', 0.1, 50, 0.1, 8.3, (v) => v.toFixed(1) + ' λ', () => draw());
     function draw() {
       const { g, w, h } = setup(cv, 170); const d = D(), r1 = 0.62 * Math.sqrt(d ** 3), r2 = 2 * d * d;
@@ -355,8 +355,8 @@
     draw(); new ResizeObserver(draw).observe(box);
   };
 
-  W['6.32'] = (host) => {
-    const { box, ctl, cv, out } = card(host, 'Reading a pattern: main lobe, HPBW, FNBW, side lobe level', 'Slides 6.29–6.32, example pattern = a uniform array (slide 7.18). Left: polar plot; right: the same pattern in dB over θ.');
+  W['7.32'] = (host) => {
+    const { box, ctl, cv, out } = card(host, 'Reading a pattern: main lobe, HPBW, FNBW, side lobe level', 'Slides 7.29–7.32, example pattern = a uniform array (slide 8.18). Left: polar plot; right: the same pattern in dB over θ.');
     const N = slider(ctl, 'pattern sharpness (N)', 2, 16, 1, 6, (v) => 'N = ' + v, () => draw());
     function draw() {
       const { g, w, h } = setup(cv, 260); const n = N(), psi = (t) => PI * Math.cos(t);
@@ -378,8 +378,8 @@
     draw(); new ResizeObserver(draw).observe(box);
   };
 
-  W['6.36'] = (host) => {
-    const { box, ctl, cv, out } = card(host, 'Directivity of a cone pattern (F = 1 inside θ₀, 0 outside)', 'Slide 6.36: D₀ = 4π / ∫∫|F|² sin θ dθ dφ = 2/(1 − cos θ₀). The narrower the cone, the larger D₀ (Exercise 10: θ₀ = 45° → 6.83).');
+  W['7.36'] = (host) => {
+    const { box, ctl, cv, out } = card(host, 'Directivity of a cone pattern (F = 1 inside θ₀, 0 outside)', 'Slide 7.36: D₀ = 4π / ∫∫|F|² sin θ dθ dφ = 2/(1 − cos θ₀). The narrower the cone, the larger D₀ (Exercise 10: θ₀ = 45° → 6.83).');
     const th = slider(ctl, 'cone half-angle θ₀', 2, 180, 1, 45, (v) => v + '°', () => draw());
     function draw() {
       const { g, w, h } = setup(cv, 230); const t0 = th() * D2R, cx = w * 0.28, cy = h / 2 + 10, R = Math.min(95, w * 0.22);
@@ -397,8 +397,8 @@
     draw(); new ResizeObserver(draw).observe(box);
   };
 
-  W['7.15'] = (host) => {
-    const { box, ctl, cv, out } = card(host, 'Double dipole: element × array factor = total pattern', 'Slides 7.9–7.15: F = sin θ · cos(k(d/2) cos θ). Nulls of the array: θ_N = cos⁻¹(±[n + ½]λ/d).');
+  W['8.15'] = (host) => {
+    const { box, ctl, cv, out } = card(host, 'Double dipole: element × array factor = total pattern', 'Slides 8.9–8.15: F = sin θ · cos(k(d/2) cos θ). Nulls of the array: θ_N = cos⁻¹(±[n + ½]λ/d).');
     const d = slider(ctl, 'spacing d', 0.1, 3, 0.05, 1, (v) => v.toFixed(2) + ' λ', () => draw());
     function draw() {
       const { g, w, h } = setup(cv, 220); const dd = d(), R = Math.min(w / 6 - 12, 80), cy = h / 2 + 12;
@@ -412,8 +412,8 @@
     draw(); new ResizeObserver(draw).observe(box);
   };
 
-  W['7.29'] = (host) => {
-    const { box, ctl, cv, out } = card(host, 'Phased array: steer the beam with the phase shift α', 'Slide 7.28: AF = (1/N)·sin(N/2·[kd cos θ + α]) / sin(1/2·[kd cos θ + α]). Main lobe where kd cos θ + α = 0. Array axis = z (vertical).');
+  W['8.29'] = (host) => {
+    const { box, ctl, cv, out } = card(host, 'Phased array: steer the beam with the phase shift α', 'Slide 8.28: AF = (1/N)·sin(N/2·[kd cos θ + α]) / sin(1/2·[kd cos θ + α]). Main lobe where kd cos θ + α = 0. Array axis = z (vertical).');
     const N = slider(ctl, 'elements N', 2, 16, 1, 5, (v) => v, () => draw());
     const d = slider(ctl, 'spacing d', 0.1, 2, 0.05, 0.5, (v) => v.toFixed(2) + ' λ', () => draw());
     const a = slider(ctl, 'phase shift α', -180, 180, 5, 0, (v) => v + '°', () => draw());
@@ -430,8 +430,8 @@
     draw(); new ResizeObserver(draw).observe(box);
   };
 
-  W['7.43'] = (host) => {
-    const { box, ctl, cv, out } = card(host, 'Link budget in dB: what reaches the receiver', 'Slides 7.39–7.43: P_R(dBm) = P_T + G_T + G_R − α_f, α_f = 20 log(4πr/λ). Defaults = the professor’s satellite example.');
+  W['8.43'] = (host) => {
+    const { box, ctl, cv, out } = card(host, 'Link budget in dB: what reaches the receiver', 'Slides 8.39–8.43: P_R(dBm) = P_T + G_T + G_R − α_f, α_f = 20 log(4πr/λ). Defaults = the professor’s satellite example.');
     const pt = slider(ctl, 'P_T', 0, 60, 1, 50, (v) => v + ' dBm', () => draw());
     const gt = slider(ctl, 'G_T', 0, 50, 1, 34, (v) => v + ' dBi', () => draw());
     const gr = slider(ctl, 'G_R', 0, 50, 1, 36, (v) => v + ' dBi', () => draw());
@@ -451,8 +451,8 @@
     draw(); new ResizeObserver(draw).observe(box);
   };
 
-  W['8.9'] = (host) => {
-    const { box, ctl, cv, out } = card(host, 'Finite dipole: current on the wire and the radiation pattern', 'Slides 8.6–8.10: I(z) = I₀ sin[k(l/2 − |z|)], F ∝ [cos(k(l/2)cos θ) − cos(kl/2)]/sin θ. D₀ computed with slide 6.36.');
+  W['9.9'] = (host) => {
+    const { box, ctl, cv, out } = card(host, 'Finite dipole: current on the wire and the radiation pattern', 'Slides 9.6–9.10: I(z) = I₀ sin[k(l/2 − |z|)], F ∝ [cos(k(l/2)cos θ) − cos(kl/2)]/sin θ. D₀ computed with slide 7.36.');
     const l = slider(ctl, 'length l', 0.05, 2, 0.01, 0.5, (v) => v.toFixed(2) + ' λ', () => draw());
     function draw() {
       const { g, w, h } = setup(cv, 250); const L = l(), kl2 = PI * L;
@@ -468,13 +468,13 @@
       polar(g, w * 0.55, h / 2 + 8, Math.min(w * 0.22, 105), (t) => F(t) ** 2, C.E, 'power pattern');
       let num = 0; for (let i = 1; i < 2000; i++) { const t = i / 2000 * PI; num += F(t) ** 2 * Math.sin(t) * PI / 2000; } const D0 = 4 * PI / (2 * PI * num);
       text(g, 'D₀', w * 0.82, 80, C.ink); text(g, D0.toFixed(2), w * 0.82, 112, C.S, 26); text(g, db(D0).toFixed(2) + ' dBi', w * 0.82, 136, C.ink, 13);
-      out.innerHTML = `Slide 8.10 table: l/λ = 0.5 → 1.64, 1 → 2.41, 1.25 → 3.28. Beyond l = λ the pattern splits into several lobes (slide 8.9).`;
+      out.innerHTML = `Slide 9.10 table: l/λ = 0.5 → 1.64, 1 → 2.41, 1.25 → 3.28. Beyond l = λ the pattern splits into several lobes (slide 9.9).`;
     }
     draw(); new ResizeObserver(draw).observe(box);
   };
 
-  W['8.20'] = (host) => {
-    const { box, ctl, cv, out } = card(host, 'Image theory: dipole above a perfect ground plane', 'Slide 8.20: antenna + image = 2-element array → E ∝ sin θ · 2cos(kd cos θ). Only the upper half space exists.');
+  W['9.20'] = (host) => {
+    const { box, ctl, cv, out } = card(host, 'Image theory: dipole above a perfect ground plane', 'Slide 9.20: antenna + image = 2-element array → E ∝ sin θ · 2cos(kd cos θ). Only the upper half space exists.');
     const d = slider(ctl, 'height d above the plane', 0, 1.5, 0.01, 0.25, (v) => v.toFixed(2) + ' λ', () => draw());
     function draw() {
       const { g, w, h } = setup(cv, 240); const dd = d(), cx = w / 2, cy = h * 0.72, R = Math.min(w * 0.3, 150);
@@ -488,8 +488,8 @@
     draw(); new ResizeObserver(draw).observe(box);
   };
 
-  W['8.29'] = (host) => {
-    const { box, ctl, cv, out } = card(host, 'Aperture / line source: pattern of a uniform vs a cosine distribution', 'Slides 8.14, 8.29, 8.31: uniform → si pattern, SLL −13.2 dB, HPBW ≈ 50.8°·λ/l; cosine → SLL −23.2 dB, HPBW ≈ 68.1°·λ/l, c = 0.81.');
+  W['9.29'] = (host) => {
+    const { box, ctl, cv, out } = card(host, 'Aperture / line source: pattern of a uniform vs a cosine distribution', 'Slides 9.14, 9.29, 9.31: uniform → si pattern, SLL −13.2 dB, HPBW ≈ 50.8°·λ/l; cosine → SLL −23.2 dB, HPBW ≈ 68.1°·λ/l, c = 0.81.');
     const L = slider(ctl, 'size l', 1, 12, 0.5, 4, (v) => v.toFixed(1) + ' λ', () => draw());
     const dist = select(ctl, 'distribution', ['uniform', 'cosine'], () => draw());
     function draw() {
@@ -503,7 +503,7 @@
       let hp = 0; for (let i = 0; i < 9000; i++) if (pat(i / 100) < 0.7071) { hp = i / 100; break; }
       text(g, '−90°', x0, y0 + 14, C.mute, 10); text(g, '+90°', x1, y0 + 14, C.mute, 10, 'right');
       const tab = (cos ? 68.1 : 50.8) / l;
-      out.innerHTML = `HPBW from the pattern = <b>${(2 * hp).toFixed(1)}°</b>, slide 8.14 formula ${(cos ? '68.1' : '50.8')}°·λ/l = <b>${tab.toFixed(1)}°</b> · D ≈ ${(cos ? 0.81 : 1).toFixed(2)}·2l/λ per plane (slide 8.31)`;
+      out.innerHTML = `HPBW from the pattern = <b>${(2 * hp).toFixed(1)}°</b>, slide 9.14 formula ${(cos ? '68.1' : '50.8')}°·λ/l = <b>${tab.toFixed(1)}°</b> · D ≈ ${(cos ? 0.81 : 1).toFixed(2)}·2l/λ per plane (slide 9.31)`;
     }
     draw(); new ResizeObserver(draw).observe(box);
   };
