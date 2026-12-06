@@ -368,7 +368,7 @@ export function createStage(panel, { camera = [7, 4.5, 9], target = [0, 0, 0], f
     controls.dispose();
     scene.traverse((o) => {
       if (o.geometry && o.geometry !== Arrow.shaftGeo && o.geometry !== Arrow.headGeo) o.geometry.dispose();
-      if (o.material) { if (o.material.map) o.material.map.dispose(); o.material.dispose(); }
+      for (const mat of [].concat(o.material || [])) { if (mat.map) mat.map.dispose(); mat.dispose(); }   // one material or an array of them
     });
     renderer.dispose();
     renderer.forceContextLoss();
