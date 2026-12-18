@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FTO Cheat Sheet 9 — Finite dipoles, line sources, image theory and aperture antennas</title><style>
+:root{--paper:#fbfaf6;--ink:#1d2433;--ink2:#4a5468;--line:#d9dde6;--acc:#2f5597;--acc2:#0f7b6c;--warn:#a2401a;--warnbg:#fff1e8;--okbg:#eaf6f2;--qbg:#eef3fc;--card:#ffffff;--hl:#fff6cc;
+  --mono:"JetBrains Mono","Cascadia Code",Consolas,Menlo,monospace;--sans:"Inter","Segoe UI",system-ui,-apple-system,sans-serif;--serif:Georgia,"Times New Roman",serif}
+*{box-sizing:border-box}
+html{background:var(--paper)}
+body{margin:0 auto;max-width:1060px;padding:26px 22px 60px;font:15px/1.6 var(--sans);color:var(--ink);background:var(--paper)}
+h1{font:700 30px/1.2 var(--serif);margin:6px 0 8px}
+h2{font:700 21px/1.3 var(--serif);margin:34px 0 10px;padding-top:8px;border-top:2px solid var(--ink)}
+h3{font:700 17px/1.35 var(--sans);margin:0}
+h4{font:700 14px/1.4 var(--sans);margin:14px 0 4px}
+a{color:var(--acc)}
+code,.m{font-family:var(--mono);font-size:.92em}
+.kick{font:600 12px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--acc2)}
+.lede{color:var(--ink2);font-size:15.5px;margin:4px 0 12px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0 6px}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:7px 13px;border-radius:9px;border:1px solid var(--acc);background:var(--acc);color:#fff;text-decoration:none;font:600 13px/1 var(--sans);cursor:pointer}
+.btn.ghost{background:transparent;color:var(--acc)}
+.legend{font-size:12.5px;color:var(--ink2)}
+.toc{display:flex;flex-wrap:wrap;gap:6px 14px;font:12.5px/1.5 var(--mono);margin:10px 0 4px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff}
+.toc a{text-decoration:none}
+.note{background:var(--qbg);border-left:4px solid var(--acc);padding:10px 14px;border-radius:0 8px 8px 0;margin:10px 0}
+.warn{background:var(--warnbg);border-left:4px solid var(--warn);padding:10px 14px;border-radius:0 8px 8px 0;margin:10px 0}
+.ok{background:var(--okbg);border-left:4px solid var(--acc2);padding:10px 14px;border-radius:0 8px 8px 0;margin:10px 0}
+.src{display:inline-block;font:600 10.5px/1 var(--mono);padding:3px 6px;border-radius:5px;background:#e8ecf4;color:var(--acc);vertical-align:1px;margin-left:4px;white-space:nowrap}
+.src.official{background:#e3f3ee;color:var(--acc2)}.src.practice{background:#f6ecdf;color:#8a4b12}.src.bg{background:#f3e6f3;color:#7a2f7a}
+table.t{border-collapse:collapse;width:100%;margin:8px 0 14px;font-size:14px;background:#fff}
+table.t th,table.t td{border:1px solid var(--line);padding:6px 9px;vertical-align:top;text-align:left}
+table.t th{background:#eef1f7;font-weight:700}
+.tw{overflow-x:auto}
+.eq{font-family:var(--mono);background:#fff;border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:6px;padding:7px 11px;margin:6px 0;font-size:13.5px;overflow-x:auto}
+/* topic card */
+.topic{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:16px 0;break-inside:avoid-page}
+.topic-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 12px;margin-bottom:6px}
+.topic-h .no{font:700 12px/1 var(--mono);color:#fff;background:var(--ink);border-radius:6px;padding:5px 7px}
+.topic-h .slides{font:12px var(--mono);color:var(--ink2)}
+.track{margin-left:auto;display:flex;gap:6px}
+.track button{font:600 11.5px var(--sans);border:1px solid var(--line);background:#fff;border-radius:7px;padding:4px 8px;cursor:pointer;color:var(--ink2)}
+.track button.on.ok{background:var(--okbg);border-color:var(--acc2);color:var(--acc2)}
+.track button.on.weak{background:var(--warnbg);border-color:var(--warn);color:var(--warn)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px}
+.blk{margin:0}
+.blk>.lab{display:inline-block;font:700 10.5px/1 var(--mono);letter-spacing:.05em;text-transform:uppercase;color:#fff;background:var(--acc);border-radius:5px;padding:4px 6px;margin-bottom:4px}
+.blk.simple>.lab{background:#0f7b6c}.blk.defn>.lab{background:#1d2433}.blk.mem>.lab{background:#8e44ad}.blk.mist>.lab{background:var(--warn)}.blk.trick>.lab{background:#c0392b}.blk.qa>.lab{background:#2f5597}.blk.ex>.lab{background:#b8860b}.blk.vis>.lab{background:#5d6d7e}
+.blk p{margin:2px 0 6px}.blk ul{margin:2px 0 6px;padding-left:20px}
+.blk.full{grid-column:1/-1}
+.defn .d{font-family:var(--serif);font-size:15.5px;background:#f4f6fa;border-radius:6px;padding:6px 10px}
+.mem .d{background:#f6effa;border-radius:6px;padding:6px 10px;font-weight:600}
+details.ans{margin:6px 0;border:1px dashed var(--acc);border-radius:8px;padding:6px 10px;background:#fbfcff}
+details.ans>summary{cursor:pointer;font:600 13px var(--sans);color:var(--acc)}
+details.ans[open]>summary{margin-bottom:4px}
+/* visuals */
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:6px 0}
+.flow .n{border:2px solid var(--ink);border-radius:9px;padding:5px 9px;background:#fff;font-size:13px;font-weight:600}
+.flow .n.a{border-color:var(--acc);color:var(--acc)}.flow .n.g{border-color:var(--acc2);color:var(--acc2)}.flow .n.r{border-color:var(--warn);color:var(--warn)}
+.flow .ar{font-weight:700;color:var(--ink2)}
+.mind{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:10px 0}
+.mind .hub{grid-column:1/-1;text-align:center;font:700 16px var(--serif);border:3px solid var(--ink);border-radius:999px;padding:8px;background:#fff}
+.mind .br{border:1px solid var(--line);border-top:4px solid var(--acc);border-radius:10px;padding:8px 10px;background:#fff;font-size:13.5px}
+.mind .br b{display:block;margin-bottom:2px}
+.mind .br:nth-child(3n){border-top-color:var(--acc2)}.mind .br:nth-child(3n+1){border-top-color:#8e44ad}
+.daily{background:#fff;border:2px solid var(--ink);border-radius:14px;padding:14px 18px;margin:18px 0}
+.daily h3{margin-bottom:6px}
+.cols{columns:2;column-gap:26px}.cols>*{break-inside:avoid}
+.rf li{margin:4px 0}
+.sched{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin:8px 0}
+.sched label{border:1px solid var(--line);border-radius:8px;padding:6px;text-align:center;background:#fff;font-size:12.5px;cursor:pointer}
+.sched input{margin-right:4px}
+footer{margin-top:34px;font-size:12.5px;color:var(--ink2);border-top:1px solid var(--line);padding-top:10px}
+@media (max-width:760px){.grid{grid-template-columns:1fr}.cols{columns:1}.sched{grid-template-columns:repeat(3,1fr)}h1{font-size:25px}.track{margin-left:0}}
+@media print{body{max-width:none;padding:0 4mm;font-size:11.5px}.bar,.track,.sched,.noprint{display:none!important}
+  .topic{break-inside:avoid-page;border-color:#bbb}h2{break-after:avoid}details.ans>summary{display:none}details.ans{border:none;padding:0;background:none}
+  a{color:var(--ink);text-decoration:none}.toc{display:none}}
+@page{size:A4;margin:12mm 11mm 14mm}
+</style></head>
+<body data-page="cheat-sheet-9">
+<div class="kick">FTO cheat sheet · chapter 9 · Lecture 9 · slides 9.1–9.41</div><h1>Finite dipoles, line sources, image theory and aperture antennas</h1><p class="lede">Real antennas are long: a finite dipole is a chain of ideal dipoles (element factor × space factor); λ/2 dipole numbers; long line sources and tapering; image theory and the λ/4 monopole; and aperture antennas (rectangular aperture, TE₁₀ waveguide opening, horns).</p>
+<div class="bar noprint"><a class="btn" href="/assets/cheatsheet/FTO-cheat-sheet-9.pdf" download>⤓ PDF of this page</a><a class="btn ghost" href="/assets/cheatsheet/FTO-Master-Cheat-Sheet.pdf" download>⤓ Complete cheat sheet (PDF)</a><button class="btn ghost" type="button" id="openAll">Show all answers</button><a class="btn ghost" href="/page/lecture-9" target="_top">Open Lecture 9 slides</a></div>
+<div class="note"><b>Sources.</b> Lecture 9 (slides 9.1–9.41), old sheet 15 (WS 2025/26). Formulas carry their slide number; <span class="src official">official</span> = from the professor’s slides or sheets, <span class="src practice">practice</span> = practice question written for this cheat sheet, <span class="src bg">background</span> = beyond the slides.</div>
+<p class="legend noprint" id="trackSum"></p>
+<nav class="toc"><a href="#t9-1">9.1 Finite dipole</a><a href="#t9-2">9.2 λ/2 dipole</a><a href="#t9-3">9.3 Line sources</a><a href="#t9-4">9.4 Image theory</a><a href="#t9-5">9.5 λ/4 monopole</a><a href="#t9-6">9.6 Apertures &amp; horns</a><a href="#map">Mind map</a><a href="#compare">Side by side</a><a href="#sheets">Professor’s tasks</a><a href="#daily">Daily sheet</a><a href="#rapid">Rapid fire</a></nav>
+<h2 id="map">Mind map of the chapter</h2><div class="mind"><div class="hub">Long antennas = sums of ideal dipoles</div>
+<div class="br"><b>Finite dipole</b>E = element factor (sinθ) × space factor ∫I(z)e<sup>jkz cosθ</sup>dz (9.3)</div>
+<div class="br"><b>Sinusoidal current</b>I = I₀ sin[k(l/2 − |z|)] (9.6)</div>
+<div class="br"><b>λ/2 dipole</b>F = cos((π/2)cosθ)/sinθ, D₀ = 1.64, HPBW 78° (9.10)</div>
+<div class="br"><b>Line sources</b>HPBW ≈ 50.8°·λ/l (uniform); taper ⇒ lower SLL, wider beam (9.14)</div>
+<div class="br"><b>Image theory</b>ground plane = mirror source ⇒ AF = 2cos(kd cosθ) (9.20)</div>
+<div class="br"><b>Apertures</b>D₀ ≈ πD<sub>xD</sub><sub>y</sub>, D = c·2l/λ (9.31)</div></div>
+<h2>Topics (A–L)</h2><section class="topic" id="t9-1">
+<div class="topic-h"><span class="no">9.1</span><h3>Finite-length dipole: element factor × space factor</h3><span class="slides">slides 9.1–9.8</span>
+<div class="track noprint" data-id="t9-1"><button type="button" data-v="ok" class="ok">✓ mastered</button><button type="button" data-v="weak" class="weak">⚑ weak — revise</button></div></div>
+<div class="grid">
+<div class="blk simple"><span class="lab">B · In simple words</span><p>Chop a long wire into many tiny ideal dipoles, each with its own current, and add their fields. The result: the ideal-dipole pattern (sinθ) times a “space factor” that comes from the current along the wire.</p></div>
+<div class="blk defn"><span class="lab">C · Exam definition</span><div class="d">E<sub>θ</sub> ≈ jZ₀(k/4π)(e<sup>−jkr</sup>/r) sinθ ∫ I(z)e<sup>jkz cosθ</sup>dz (9.3) = element factor × space factor (a Fourier transform of I(z), 9.4). Sinusoidal current I(z) = I₀ sin[k(l/2 − |z|)] (9.6) ⇒ E<sub>θ</sub> = jZ₀(I₀e<sup>−jkr</sup>/(2πr))·[cos(k(l/2)cosθ) − cos(kl/2)]/sinθ (9.7).</div></div>
+<div class="blk"><span class="lab">D · Main concept — why it matters</span><p>The same multiplication idea as arrays (Ch. 8): a continuous current is an “array” of infinitely many elements.</p></div>
+<div class="blk"><span class="lab">E · Key points to memorise</span><ul><li>current is zero at the wire ends</li><li>longer dipole ⇒ narrower main lobe, side lobes beyond l = λ</li><li>current maximum at |z| = (l/2)(1 − λ/(2l)) (9.6)</li></ul></div>
+<div class="blk ex"><span class="lab">F · Real-world example</span><p>A broadcast tower is a long vertical radiator — its pattern follows from its current distribution.</p></div>
+<div class="blk mem"><span class="lab">H · Memory hook</span><div class="d">“<b>Long wire = choir of tiny dipoles</b>.”</div></div>
+<div class="blk vis full"><span class="lab">G · Visual memory</span><div class="flow"><span class="n">I(z) along the wire</span><span class="ar">→ Fourier (9.4) →</span><span class="n a">space factor</span><span class="ar">× sinθ →</span><span class="n g">pattern</span></div></div>
+<div class="blk qa full"><span class="lab">I · Exam question <span class="src practice">practice</span></span><p>Why does every finite z-dipole still have nulls along the z-axis?</p>
+<details class="ans"><summary>J · Show the perfect answer</summary><p>The element factor sinθ of each tiny dipole is zero at θ = 0°, 180°, and it multiplies the space factor (9.3).</p></details></div>
+<div class="blk mist"><span class="lab">K · Common mistake</span><p>Assuming a uniform current on a finite dipole (that is the ideal dipole).</p></div>
+<div class="blk trick"><span class="lab">L · Professor’s trick</span><p>“The longer the dipole, the higher D₀” — true only up to ≈ 1.25λ; beyond, strong side lobes appear (9.9, 9.10).</p></div>
+</div></section><section class="topic" id="t9-2">
+<div class="topic-h"><span class="no">9.2</span><h3>Half-wave dipole and the HPBW/D table</h3><span class="slides">slides 9.9–9.13</span>
+<div class="track noprint" data-id="t9-2"><button type="button" data-v="ok" class="ok">✓ mastered</button><button type="button" data-v="weak" class="weak">⚑ weak — revise</button></div></div>
+<div class="grid">
+<div class="blk simple"><span class="lab">B · In simple words</span><p>The λ/2 dipole is the standard antenna: slightly more directive than the ideal dipole and resonant (its impedance is a plain resistance of about 73 Ω).</p></div>
+<div class="blk defn"><span class="lab">C · Exam definition</span><div class="d">l = λ/2: |F| = cos((π/2)cosθ)/sinθ; table (9.10): l/λ ≪ 1: 90°, 1.5 · λ/4: 87°, 1.53 · λ/2: 78°, 1.64 (2.15 dBi) · 3λ/4: 64°, 1.88 · λ: 47.8°, 2.41 · 5λ/4: 32°, 3.28. R<sub>A</sub> ≈ 73 Ω at resonance (9.13, from the plot).</div></div>
+<div class="blk"><span class="lab">D · Main concept — why it matters</span><p>Table values are “given” knowledge — the exam sheet may list them; know how to read and use them.</p></div>
+<div class="blk"><span class="lab">E · Key points to memorise</span><ul><li>λ/2: D₀ = 1.64 = 2.15 dBi, HPBW 78°</li><li>λ: D₀ = 2.41, HPBW 47.8°</li><li>reactance zero near l ≈ λ/2 (resonance)</li></ul></div>
+<div class="blk ex"><span class="lab">F · Real-world example</span><p>FM radio dipoles and TV “rabbit ears” are about λ/2 long (≈ 1.5 m at 100 MHz).</p></div>
+<div class="blk mem"><span class="lab">H · Memory hook</span><div class="d">“<b>Half-wave: 1.64, 78°, 73 Ω</b>.”</div></div>
+<div class="blk vis full"><span class="lab">G · Visual memory</span><div class="tw"><table class="t"><tr><th>l/λ</th><th>≪1</th><th>1/4</th><th>1/2</th><th>3/4</th><th>1</th><th>5/4</th></tr><tr><td>HPBW</td><td>90°</td><td>87°</td><td>78°</td><td>64°</td><td>47.8°</td><td>32°</td></tr><tr><td>D₀</td><td>1.5</td><td>1.53</td><td>1.64</td><td>1.88</td><td>2.41</td><td>3.28</td></tr></table></div></div>
+<div class="blk qa full"><span class="lab">I · Exam question <span class="src practice">practice</span></span><p>Gain in dBi of a lossless λ/2 dipole, and how much more than an ideal dipole?</p>
+<details class="ans"><summary>J · Show the perfect answer</summary><p>10 log 1.64 = 2.15 dBi; ideal dipole 1.76 dBi ⇒ only 0.39 dB more.</p></details></div>
+<div class="blk mist"><span class="lab">K · Common mistake</span><p>Mixing up 1.5 (ideal) and 1.64 (λ/2).</p></div>
+<div class="blk trick"><span class="lab">L · Professor’s trick</span><p>“A λ/2 dipole has twice the directivity of an ideal dipole” — no, 1.64 vs 1.5.</p></div>
+</div></section><section class="topic" id="t9-3">
+<div class="topic-h"><span class="no">9.3</span><h3>Line sources and current tapering</h3><span class="slides">slides 9.14–9.15</span>
+<div class="track noprint" data-id="t9-3"><button type="button" data-v="ok" class="ok">✓ mastered</button><button type="button" data-v="weak" class="weak">⚑ weak — revise</button></div></div>
+<div class="grid">
+<div class="blk simple"><span class="lab">B · In simple words</span><p>A very long source with a uniform current gives a narrow beam but noticeable side lobes. Making the current weaker towards the ends (tapering) lowers the side lobes but widens the beam.</p></div>
+<div class="blk defn"><span class="lab">C · Exam definition</span><div class="d">For l ≫ λ (9.14): uniform: HPBW = 50.8°·λ/l, FNBW = 114.6°·λ/l, SLL = −13.2 dB, D = 2l/λ; triangular: 73.2°, −26.4 dB, 0.75·2l/λ; cosine: 68.1°, −23.2 dB, 0.81·2l/λ; cosine²: 83.2°, −31.5 dB, 0.667·2l/λ.</div></div>
+<div class="blk"><span class="lab">D · Main concept — why it matters</span><p>Taper trade-off: lower SLL ⇔ wider beam and lower directivity. The c-factors (1, 0.81, 0.667) reappear for apertures.</p></div>
+<div class="blk"><span class="lab">E · Key points to memorise</span><ul><li>uniform 0.886 rad = 50.8° (slide prints 0.866 — typo)</li><li>cosine taper = TE₁₀ field across a waveguide opening</li><li>all formulas need l in wavelengths</li></ul></div>
+<div class="blk ex"><span class="lab">F · Real-world example</span><p>Radar antennas use tapered illumination to keep side lobes (false targets) low.</p></div>
+<div class="blk mem"><span class="lab">H · Memory hook</span><div class="d">“<b>Taper: quieter sides, fatter beam</b>.”</div></div>
+<div class="blk vis full"><span class="lab">G · Visual memory</span><div class="tw"><table class="t"><tr><th>taper</th><th>HPBW·l/λ</th><th>SLL</th><th>c</th></tr><tr><td>uniform</td><td>50.8°</td><td>−13.2 dB</td><td>1</td></tr><tr><td>cosine</td><td>68.1°</td><td>−23.2 dB</td><td>0.81</td></tr><tr><td>cosine²</td><td>83.2°</td><td>−31.5 dB</td><td>0.667</td></tr></table></div></div>
+<div class="blk qa full"><span class="lab">I · Exam question <span class="src practice">practice</span></span><p>Uniform line source l = 10λ: HPBW, FNBW, D?</p>
+<details class="ans"><summary>J · Show the perfect answer</summary><p>HPBW = 5.08°, FNBW = 11.46°, D = 2·10 = 20 (13 dBi).</p></details></div>
+<div class="blk mist"><span class="lab">K · Common mistake</span><p>Using 0.866 rad from the slide (typo) instead of 0.886 rad.</p></div>
+<div class="blk trick"><span class="lab">L · Professor’s trick</span><p>“Which distribution gives the narrowest beam?” — uniform (but the worst SLL).</p></div>
+</div></section><section class="topic" id="t9-4">
+<div class="topic-h"><span class="no">9.4</span><h3>Image theory: dipole above a perfect ground</h3><span class="slides">slides 9.16–9.20</span>
+<div class="track noprint" data-id="t9-4"><button type="button" data-v="ok" class="ok">✓ mastered</button><button type="button" data-v="weak" class="weak">⚑ weak — revise</button></div></div>
+<div class="grid">
+<div class="blk simple"><span class="lab">B · In simple words</span><p>A metal ground plane acts like a mirror: replace it by a mirror-image antenna below the ground. Then the problem is just a two-element array.</p></div>
+<div class="blk defn"><span class="lab">C · Exam definition</span><div class="d">Ideal (vertical) dipole at height d above a PEC: field = direct + reflected wave (9.18) = dipole and its image at −d ⇒ E<sub>θ</sub> ∝ sinθ·2cos(kd cosθ) (9.20) — valid in the upper half space only.</div></div>
+<div class="blk"><span class="lab">D · Main concept — why it matters</span><p>Pattern multiplication again: element factor sinθ × array factor 2cos(kd cosθ) with spacing 2d.</p></div>
+<div class="blk"><span class="lab">E · Key points to memorise</span><ul><li>field below the ground plane = 0</li><li>image spacing = 2d</li><li>height changes the lobes (more lobes for larger d)</li></ul></div>
+<div class="blk ex"><span class="lab">F · Real-world example</span><p>Base-station antennas on a roof and car antennas over the car body use the metal surface as a mirror.</p></div>
+<div class="blk mem"><span class="lab">H · Memory hook</span><div class="d">“<b>Ground = mirror = second antenna</b>.”</div></div>
+<div class="blk vis full"><span class="lab">G · Visual memory</span><div class="flow"><span class="n a">dipole at +d</span><span class="ar">+ mirror →</span><span class="n r">image at −d</span><span class="ar">=</span><span class="n g">2-element array, AF = 2cos(kd cosθ)</span></div></div>
+<div class="blk qa full"><span class="lab">I · Exam question <span class="src practice">practice</span></span><p>Vertical ideal dipole at d = λ/4 above PEC: AF and direction of the maximum?</p>
+<details class="ans"><summary>J · Show the perfect answer</summary><p>kd = π/2 ⇒ AF = 2cos((π/2)cosθ) — maximum 2 at θ = 90° (along the ground); times sinθ ⇒ total maximum along the ground.</p></details></div>
+<div class="blk mist"><span class="lab">K · Common mistake</span><p>Forgetting that the result holds only above the plane.</p></div>
+<div class="blk trick"><span class="lab">L · Professor’s trick</span><p>Spacing for the AF is 2d (dipole to image), not d.</p></div>
+</div></section><section class="topic" id="t9-5">
+<div class="topic-h"><span class="no">9.5</span><h3>Quarter-wave monopole</h3><span class="slides">slides 9.21–9.24</span>
+<div class="track noprint" data-id="t9-5"><button type="button" data-v="ok" class="ok">✓ mastered</button><button type="button" data-v="weak" class="weak">⚑ weak — revise</button></div></div>
+<div class="grid">
+<div class="blk simple"><span class="lab">B · In simple words</span><p>Half a λ/2 dipole standing on a ground plane. With its mirror image it acts like a full λ/2 dipole — but it radiates only into the upper half, so its directivity doubles.</p></div>
+<div class="blk defn"><span class="lab">C · Exam definition</span><div class="d">λ/4 monopole on PEC: |F| = cos((π/2)cosθ)/sinθ (upper half space) (9.24); D₀ = 3.28 = 5.16 dBi (twice the λ/2 dipole’s 1.64); input resistance half of the dipole (≈ 36.5 Ω, background).</div></div>
+<div class="blk"><span class="lab">D · Main concept — why it matters</span><p>Same pattern as the λ/2 dipole, all power into half the space ⇒ ×2 directivity.</p></div>
+<div class="blk"><span class="lab">E · Key points to memorise</span><ul><li>D₀ = 3.28 = 5.16 dBi (9.24)</li><li>needs a (large) ground plane</li><li>pattern maximum along the ground</li></ul></div>
+<div class="blk ex"><span class="lab">F · Real-world example</span><p>Car roof antennas and the mast of a handheld radio are monopoles.</p></div>
+<div class="blk mem"><span class="lab">H · Memory hook</span><div class="d">“<b>Monopole = half dipole, double D</b>.”</div></div>
+<div class="blk vis full"><span class="lab">G · Visual memory</span><div class="flow"><span class="n">λ/4 monopole + ground</span><span class="ar">=</span><span class="n a">λ/2 dipole pattern</span><span class="ar">in half the space ⇒</span><span class="n g">D₀ × 2</span></div></div>
+<div class="blk qa full"><span class="lab">I · Exam question <span class="src practice">practice</span></span><p>Why is D₀ of the λ/4 monopole 3.28 and not 1.64?</p>
+<details class="ans"><summary>J · Show the perfect answer</summary><p>Same field shape as the λ/2 dipole above the ground, but the radiated power fills only the upper half sphere ⇒ P<sub>rad</sub> halves for the same maximum ⇒ D₀ = 4πr²S₀/P<sub>rad</sub> doubles: 2·1.64 = 3.28 (9.24).</p></details></div>
+<div class="blk mist"><span class="lab">K · Common mistake</span><p>Integrating over the full sphere.</p></div>
+<div class="blk trick"><span class="lab">L · Professor’s trick</span><p>He lists 3.28 in the dipole table too (l = 5λ/4) — same number, different antenna.</p></div>
+</div></section><section class="topic" id="t9-6">
+<div class="topic-h"><span class="no">9.6</span><h3>Aperture antennas: rectangular aperture, TE₁₀ opening, horns</h3><span class="slides">slides 9.25–9.41</span>
+<div class="track noprint" data-id="t9-6"><button type="button" data-v="ok" class="ok">✓ mastered</button><button type="button" data-v="weak" class="weak">⚑ weak — revise</button></div></div>
+<div class="grid">
+<div class="blk simple"><span class="lab">B · In simple words</span><p>An opening with a field across it (dish, horn, open waveguide) radiates like a 2-D line source. Its directivity is roughly π times the two line-source directivities.</p></div>
+<div class="blk defn"><span class="lab">C · Exam definition</span><div class="d">Separable distribution ⇒ SF = SF<sub>x</sub>·SF<sub>y</sub> (9.28). Rectangular aperture: D₀ ≈ π·D<sub>x</sub>·D<sub>y</sub>, D<sub>x</sub> = c<sub>x</sub>·2l<sub>x</sub>/λ, D<sub>y</sub> = c<sub>y</sub>·2l<sub>y</sub>/λ, c = 1 (uniform), 0.81 (cosine), 0.667 (cosine²) (9.31); from beamwidths: D₀ ≈ 4π·0.935/(HPBW<sub>x</sub>·HPBW<sub>y</sub>) (rad²) ≈ 38571/(HPBW<sub>x</sub>·HPBW<sub>y</sub>) (deg²). TE₁₀ opening: cosine across a, uniform across b (9.33–9.36).</div></div>
+<div class="blk"><span class="lab">D · Main concept — why it matters</span><p>An open waveguide is small ⇒ broad, weak beam; a horn widens the opening to increase gain (15–25 dB, 9.39).</p></div>
+<div class="blk"><span class="lab">E · Key points to memorise</span><ul><li>old sheet 15: 4λ × 4λ uniform ⇒ D₀ ≈ π·8·8 = 201 = 23.0 dBi</li><li>HPBW = 50.8°/4 = 12.7°, FNBW = 114.6°/4 = 28.6°</li><li>horn: optimum aperture for each length (9.39)</li></ul></div>
+<div class="blk ex"><span class="lab">F · Real-world example</span><p>A satellite dish: the feed horn illuminates the dish with a tapered field to keep side lobes low.</p></div>
+<div class="blk mem"><span class="lab">H · Memory hook</span><div class="d">“<b>π times x times y</b> — aperture directivity.”</div></div>
+<div class="blk vis full"><span class="lab">G · Visual memory</span><div class="flow"><span class="n">aperture field I(x)·I(y)</span><span class="ar">→</span><span class="n a">SF<sub>x</sub> × SF<sub>y</sub></span><span class="ar">→</span><span class="n g">D₀ ≈ π D<sub>x</sub> D<sub>y</sub></span></div></div>
+<div class="blk qa full"><span class="lab">I · Exam question <span class="src practice">practice</span></span><p>Old sheet 15 (official): rectangular aperture l<sub>x</sub> = l<sub>y</sub> = 4λ, uniform, 10 GHz. Directivity, HPBW, FNBW?</p>
+<details class="ans"><summary>J · Show the perfect answer</summary><p>D<sub>x</sub> = D<sub>y</sub> = 2·4 = 8 ⇒ D₀ ≈ π·64 = 201 = 23.0 dBi; HPBW = 50.8°/4 = 12.7° in both planes; FNBW = 114.6°/4 = 28.6° (9.14, 9.31).</p></details></div>
+<div class="blk mist"><span class="lab">K · Common mistake</span><p>D<sub>x</sub> = l<sub>x</sub>/λ (missing the factor 2).</p></div>
+<div class="blk trick"><span class="lab">L · Professor’s trick</span><p>Cross-check with beamwidths: 38571/12.7² ≈ 239 — the approximations differ by ≈ 0.8 dB; both are acceptable if you name the formula.</p></div>
+</div></section>
+<h2 id="compare">Side by side — do not mix these up</h2><div class="tw"><table class="t"><tr><th></th><th>ideal dipole</th><th>λ/2 dipole</th><th>λ/4 monopole</th></tr><tr><td>D₀</td><td>1.5 (1.76 dBi)</td><td>1.64 (2.15 dBi)</td><td>3.28 (5.16 dBi)</td></tr><tr><td>HPBW</td><td>90°</td><td>78°</td><td>(upper half)</td></tr><tr><td>pattern</td><td>sinθ</td><td>cos((π/2)cosθ)/sinθ</td><td>same, θ ≤ 90°</td></tr></table></div>
+<div class="tw"><table class="t"><tr><th>array (Ch. 8)</th><th>line source / aperture (Ch. 9)</th></tr><tr><td>discrete elements, AF sum</td><td>continuous current, space factor integral</td></tr><tr><td>HPBW ≈ 0.886λ/(Nd)</td><td>HPBW ≈ 0.886λ/l (= 50.8°λ/l)</td></tr></table></div>
+<h2 id="sheets">How the professor asks this chapter</h2><div class="tw"><table class="t"><tr><th>Sheet task (old WS 2025/26)</th><th>Pattern</th></tr>
+<tr><td>15 (official)</td><td>rectangular aperture 4λ × 4λ at 10 GHz: directivity, HPBW, FNBW for uniform current</td></tr>
+<tr><td>13 (finite dipole — sheet not in your material)</td><td>a hub guide exists (exercise 13 finite dipole); check the original sheet with fellow students</td></tr></table></div>
+<h2 id="daily">Daily revision sheet</h2><div class="daily"><div class="cols">
+<div><h4>Essential definitions</h4><ul><li>space factor: Fourier transform of the current distribution</li><li>image theory: ground plane replaced by a mirror source</li><li>taper: current decreasing towards the ends</li><li>aperture efficiency / c-factor</li></ul></div>
+<div><h4>Formulas (with slide)</h4><div class="eq">E<sub>θ</sub> = EF × SF (9.3)</div><div class="eq">λ/2: |F| = cos((π/2)cosθ)/sinθ (9.24 shape)</div><div class="eq">uniform line: HPBW 50.8°λ/l, D = 2l/λ (9.14)</div><div class="eq">ground: AF = 2cos(kd cosθ) (9.20)</div><div class="eq">D₀ ≈ πD<sub>xD</sub><sub>y</sub> ≈ 38571/(HPBW<sub>x</sub>·HPBW<sub>y</sub>) (9.31)</div></div>
+<div><h4>Must-remember facts</h4><ul><li>λ/2: 1.64, 78°, ≈ 73 Ω</li><li>monopole: 3.28 = 5.16 dBi</li><li>c = 1 / 0.81 / 0.667</li><li>uniform SLL −13.2 dB</li></ul></div>
+<div><h4>Exam traps</h4><ul><li>0.886 not 0.866 (slide typo)</li><li>image spacing 2d</li><li>D = c·2l/λ (factor 2)</li><li>table D₀ vs dBi</li></ul></div>
+</div></div>
+<h2 id="rapid">Rapid fire — answer aloud, then check</h2><ol class="rf"><li>D₀ of a λ/2 dipole in dBi?<details class="ans"><summary>answer</summary>2.15 dBi.</details></li><li>HPBW of a 10λ uniform line source?<details class="ans"><summary>answer</summary>5.08°.</details></li><li>D₀ of the λ/4 monopole?<details class="ans"><summary>answer</summary>3.28 = 5.16 dBi.</details></li><li>Array factor of a dipole at height d over ground?<details class="ans"><summary>answer</summary>2cos(kd cosθ).</details></li><li>c-factor for a cosine taper?<details class="ans"><summary>answer</summary>0.81.</details></li><li>D₀ for HPBW<sub>x</sub> = HPBW<sub>y</sub> = 10°?<details class="ans"><summary>answer</summary>38571/100 ≈ 386 (25.9 dBi).</details></li><li>Effect of tapering?<details class="ans"><summary>answer</summary>Lower SLL, wider beam, lower D.</details></li><li>Current of a finite dipole at its ends?<details class="ans"><summary>answer</summary>Zero.</details></li></ol>
+<h2 class="noprint">Spaced repetition for this page</h2><p class="legend noprint">Tick each revision when done (saved in this browser). Day 1 learn · Day 2 first revision · Day 4 · Day 7 · Day 14 · Day 30 long-term test. Revise the topics marked ⚑ weak first.</p><div class="sched noprint"><label><input type="checkbox" value="1">Day 1</label><label><input type="checkbox" value="2">Day 2</label><label><input type="checkbox" value="4">Day 4</label><label><input type="checkbox" value="7">Day 7</label><label><input type="checkbox" value="14">Day 14</label><label><input type="checkbox" value="30">Day 30</label></div>
+<footer>FTO master cheat sheet · built from the professor’s slides (Lectures 1–9, WS 2026/27) and exercise sheets. Practice questions are marked “practice”; nothing here is presented as a real past exam question.</footer>
+<script>
+(function(){
+  const KEY='cs.track.'+document.body.dataset.page;
+  const load=()=>{try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return {}}};
+  const save=(v)=>{try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}};
+  const st=load();
+  document.querySelectorAll('.track').forEach((t)=>{
+    const id=t.dataset.id;
+    const paint=()=>t.querySelectorAll('button').forEach((b)=>b.classList.toggle('on',st[id]===b.dataset.v));
+    t.querySelectorAll('button').forEach((b)=>b.addEventListener('click',()=>{st[id]=st[id]===b.dataset.v?undefined:b.dataset.v;save(st);paint();summary();}));
+    paint();
+  });
+  document.querySelectorAll('.sched input').forEach((c)=>{c.checked=!!st['day'+c.value];c.addEventListener('change',()=>{st['day'+c.value]=c.checked;save(st);});});
+  function summary(){const el=document.getElementById('trackSum');if(!el)return;const ids=[...document.querySelectorAll('.track')].map(t=>t.dataset.id);
+    const ok=ids.filter(i=>st[i]==='ok').length,weak=ids.filter(i=>st[i]==='weak');
+    el.innerHTML=`<b>${ok}/${ids.length}</b> topics mastered · <b>${weak.length}</b> marked weak`+(weak.length?' — revise first: '+weak.map(i=>{const h=document.querySelector(`[data-id="${i}"]`).closest('.topic').querySelector('h3').textContent;return `<a href="#${i}">${h}</a>`}).join(', '):'');}
+  summary();
+  const all=document.getElementById('openAll');
+  if(all)all.addEventListener('click',()=>{const open=all.dataset.open!=='1';document.querySelectorAll('details.ans').forEach(d=>d.open=open);all.dataset.open=open?'1':'0';all.textContent=open?'Hide all answers':'Show all answers';});
+  window.addEventListener('beforeprint',()=>document.querySelectorAll('details.ans').forEach(d=>d.open=true));
+})();
+</script>
+</body></html>

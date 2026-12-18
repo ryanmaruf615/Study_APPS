@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FTO Cheat Sheet 3 — Boundary conditions and waves at interfaces</title><style>
+:root{--paper:#fbfaf6;--ink:#1d2433;--ink2:#4a5468;--line:#d9dde6;--acc:#2f5597;--acc2:#0f7b6c;--warn:#a2401a;--warnbg:#fff1e8;--okbg:#eaf6f2;--qbg:#eef3fc;--card:#ffffff;--hl:#fff6cc;
+  --mono:"JetBrains Mono","Cascadia Code",Consolas,Menlo,monospace;--sans:"Inter","Segoe UI",system-ui,-apple-system,sans-serif;--serif:Georgia,"Times New Roman",serif}
+*{box-sizing:border-box}
+html{background:var(--paper)}
+body{margin:0 auto;max-width:1060px;padding:26px 22px 60px;font:15px/1.6 var(--sans);color:var(--ink);background:var(--paper)}
+h1{font:700 30px/1.2 var(--serif);margin:6px 0 8px}
+h2{font:700 21px/1.3 var(--serif);margin:34px 0 10px;padding-top:8px;border-top:2px solid var(--ink)}
+h3{font:700 17px/1.35 var(--sans);margin:0}
+h4{font:700 14px/1.4 var(--sans);margin:14px 0 4px}
+a{color:var(--acc)}
+code,.m{font-family:var(--mono);font-size:.92em}
+.kick{font:600 12px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--acc2)}
+.lede{color:var(--ink2);font-size:15.5px;margin:4px 0 12px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0 6px}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:7px 13px;border-radius:9px;border:1px solid var(--acc);background:var(--acc);color:#fff;text-decoration:none;font:600 13px/1 var(--sans);cursor:pointer}
+.btn.ghost{background:transparent;color:var(--acc)}
+.legend{font-size:12.5px;color:var(--ink2)}
+.toc{display:flex;flex-wrap:wrap;gap:6px 14px;font:12.5px/1.5 var(--mono);margin:10px 0 4px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff}
+.toc a{text-decoration:none}
+.note{background:var(--qbg);border-left:4px solid var(--acc);padding:10px 14px;border-radius:0 8px 8px 0;margin:10px 0}
+.warn{background:var(--warnbg);border-left:4px solid var(--warn);padding:10px 14px;border-radius:0 8px 8px 0;margin:10px 0}
+.ok{background:var(--okbg);border-left:4px solid var(--acc2);padding:10px 14px;border-radius:0 8px 8px 0;margin:10px 0}
+.src{display:inline-block;font:600 10.5px/1 var(--mono);padding:3px 6px;border-radius:5px;background:#e8ecf4;color:var(--acc);vertical-align:1px;margin-left:4px;white-space:nowrap}
+.src.official{background:#e3f3ee;color:var(--acc2)}.src.practice{background:#f6ecdf;color:#8a4b12}.src.bg{background:#f3e6f3;color:#7a2f7a}
+table.t{border-collapse:collapse;width:100%;margin:8px 0 14px;font-size:14px;background:#fff}
+table.t th,table.t td{border:1px solid var(--line);padding:6px 9px;vertical-align:top;text-align:left}
+table.t th{background:#eef1f7;font-weight:700}
+.tw{overflow-x:auto}
+.eq{font-family:var(--mono);background:#fff;border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:6px;padding:7px 11px;margin:6px 0;font-size:13.5px;overflow-x:auto}
+/* topic card */
+.topic{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:16px 0;break-inside:avoid-page}
+.topic-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 12px;margin-bottom:6px}
+.topic-h .no{font:700 12px/1 var(--mono);color:#fff;background:var(--ink);border-radius:6px;padding:5px 7px}
+.topic-h .slides{font:12px var(--mono);color:var(--ink2)}
+.track{margin-left:auto;display:flex;gap:6px}
+.track button{font:600 11.5px var(--sans);border:1px solid var(--line);background:#fff;border-radius:7px;padding:4px 8px;cursor:pointer;color:var(--ink2)}
+.track button.on.ok{background:var(--okbg);border-color:var(--acc2);color:var(--acc2)}
+.track button.on.weak{background:var(--warnbg);border-color:var(--warn);color:var(--warn)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px}
+.blk{margin:0}
+.blk>.lab{display:inline-block;font:700 10.5px/1 var(--mono);letter-spacing:.05em;text-transform:uppercase;color:#fff;background:var(--acc);border-radius:5px;padding:4px 6px;margin-bottom:4px}
+.blk.simple>.lab{background:#0f7b6c}.blk.defn>.lab{background:#1d2433}.blk.mem>.lab{background:#8e44ad}.blk.mist>.lab{background:var(--warn)}.blk.trick>.lab{background:#c0392b}.blk.qa>.lab{background:#2f5597}.blk.ex>.lab{background:#b8860b}.blk.vis>.lab{background:#5d6d7e}
+.blk p{margin:2px 0 6px}.blk ul{margin:2px 0 6px;padding-left:20px}
+.blk.full{grid-column:1/-1}
+.defn .d{font-family:var(--serif);font-size:15.5px;background:#f4f6fa;border-radius:6px;padding:6px 10px}
+.mem .d{background:#f6effa;border-radius:6px;padding:6px 10px;font-weight:600}
+details.ans{margin:6px 0;border:1px dashed var(--acc);border-radius:8px;padding:6px 10px;background:#fbfcff}
+details.ans>summary{cursor:pointer;font:600 13px var(--sans);color:var(--acc)}
+details.ans[open]>summary{margin-bottom:4px}
+/* visuals */
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:6px 0}
+.flow .n{border:2px solid var(--ink);border-radius:9px;padding:5px 9px;background:#fff;font-size:13px;font-weight:600}
+.flow .n.a{border-color:var(--acc);color:var(--acc)}.flow .n.g{border-color:var(--acc2);color:var(--acc2)}.flow .n.r{border-color:var(--warn);color:var(--warn)}
+.flow .ar{font-weight:700;color:var(--ink2)}
+.mind{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:10px 0}
+.mind .hub{grid-column:1/-1;text-align:center;font:700 16px var(--serif);border:3px solid var(--ink);border-radius:999px;padding:8px;background:#fff}
+.mind .br{border:1px solid var(--line);border-top:4px solid var(--acc);border-radius:10px;padding:8px 10px;background:#fff;font-size:13.5px}
+.mind .br b{display:block;margin-bottom:2px}
+.mind .br:nth-child(3n){border-top-color:var(--acc2)}.mind .br:nth-child(3n+1){border-top-color:#8e44ad}
+.daily{background:#fff;border:2px solid var(--ink);border-radius:14px;padding:14px 18px;margin:18px 0}
+.daily h3{margin-bottom:6px}
+.cols{columns:2;column-gap:26px}.cols>*{break-inside:avoid}
+.rf li{margin:4px 0}
+.sched{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin:8px 0}
+.sched label{border:1px solid var(--line);border-radius:8px;padding:6px;text-align:center;background:#fff;font-size:12.5px;cursor:pointer}
+.sched input{margin-right:4px}
+footer{margin-top:34px;font-size:12.5px;color:var(--ink2);border-top:1px solid var(--line);padding-top:10px}
+@media (max-width:760px){.grid{grid-template-columns:1fr}.cols{columns:1}.sched{grid-template-columns:repeat(3,1fr)}h1{font-size:25px}.track{margin-left:0}}
+@media print{body{max-width:none;padding:0 4mm;font-size:11.5px}.bar,.track,.sched,.noprint{display:none!important}
+  .topic{break-inside:avoid-page;border-color:#bbb}h2{break-after:avoid}details.ans>summary{display:none}details.ans{border:none;padding:0;background:none}
+  a{color:var(--ink);text-decoration:none}.toc{display:none}}
+@page{size:A4;margin:12mm 11mm 14mm}
+</style></head>
+<body data-page="cheat-sheet-3">
+<div class="kick">FTO cheat sheet · chapter 3 · Lecture 3 · slides 3.1–3.22</div><h1>Boundary conditions and waves at interfaces</h1><p class="lede">What happens when a wave hits a new material: the boundary conditions, reflection and transmission at normal incidence, the perfect conductor, the wire-grid polarizer, oblique incidence for TE and TM, Snell’s law, total reflection and the Brewster angle.</p>
+<div class="bar noprint"><a class="btn" href="/assets/cheatsheet/FTO-cheat-sheet-3.pdf" download>⤓ PDF of this page</a><a class="btn ghost" href="/assets/cheatsheet/FTO-Master-Cheat-Sheet.pdf" download>⤓ Complete cheat sheet (PDF)</a><button class="btn ghost" type="button" id="openAll">Show all answers</button><a class="btn ghost" href="/page/lecture-3" target="_top">Open Lecture 3 slides</a></div>
+<div class="note"><b>Sources.</b> Lecture 3 (slides 3.1–3.22), new sheet #4, old sheets 2c, 3, 5, supplementary c and d. Formulas carry their slide number; <span class="src official">official</span> = from the professor’s slides or sheets, <span class="src practice">practice</span> = practice question written for this cheat sheet, <span class="src bg">background</span> = beyond the slides.</div>
+<p class="legend noprint" id="trackSum"></p>
+<nav class="toc"><a href="#t3-1">3.1 Boundary conditions</a><a href="#t3-2">3.2 Normal incidence</a><a href="#t3-3">3.3 Wire grid</a><a href="#t3-4">3.4 Oblique TE/TM</a><a href="#t3-5">3.5 Critical angle</a><a href="#t3-6">3.6 Brewster angle</a><a href="#map">Mind map</a><a href="#compare">Side by side</a><a href="#sheets">Professor’s tasks</a><a href="#daily">Daily sheet</a><a href="#rapid">Rapid fire</a></nav>
+<h2 id="map">Mind map of the chapter</h2><div class="mind"><div class="hub">Wave meets an interface (z = 0)</div>
+<div class="br"><b>Always valid</b>tangential E, H continuous · normal D, B continuous · tangential k continuous (3.1)</div>
+<div class="br"><b>Normal incidence</b>r = (Z₂−Z₁)/(Z₂+Z₁), t = 2Z₂/(Z₂+Z₁), 1 + r = t</div>
+<div class="br"><b>PEC</b>Z₂ = 0 ⇒ r = −1, t = 0, standing wave</div>
+<div class="br"><b>Oblique</b>Snell sinφᵢ/sinφₜ = n₂/n₁ · TE ≠ TM (Fresnel 3.17, 3.18)</div>
+<div class="br"><b>Critical angle</b>dense → thin, φ<sub>C</sub> = arcsin(n₂/n₁): total reflection</div>
+<div class="br"><b>Brewster</b>TM only, φ<sub>B</sub> = arctan√(ε₂/ε₁): no reflection</div></div>
+<h2>Topics (A–L)</h2><section class="topic" id="t3-1">
+<div class="topic-h"><span class="no">3.1</span><h3>Boundary conditions at an interface</h3><span class="slides">slide 3.1</span>
+<div class="track noprint" data-id="t3-1"><button type="button" data-v="ok" class="ok">✓ mastered</button><button type="button" data-v="weak" class="weak">⚑ weak — revise</button></div></div>
+<div class="grid">
+<div class="blk simple"><span class="lab">B · In simple words</span><p>At the border between two materials the field components along the surface must match on both sides; the components through the surface match as flux densities.</p></div>
+<div class="blk defn"><span class="lab">C · Exam definition</span><div class="d">E<sub>t1</sub> = E<sub>t2</sub>, H<sub>t1</sub> = H<sub>t2</sub> (no surface current), D<sub>n1</sub> = D<sub>n2</sub> (no surface charge), B<sub>n1</sub> = B<sub>n2</sub>, and the tangential wave-vector component k<sub>t</sub> is the same in both media (slide 3.1). At a PEC: E<sub>t</sub> = 0.</div></div>
+<div class="blk"><span class="lab">D · Main concept — why it matters</span><p>Every reflection formula follows from these lines. “k<sub>t</sub> continuous” is Snell’s law; “E<sub>t</sub> = 0 at metal” decides waveguide modes and the E-or-H question.</p></div>
+<div class="blk"><span class="lab">E · Key points to memorise</span><ul><li>tangential: E and H</li><li>normal: D and B (not E!)</li><li>PEC: tangential E = 0, normal B = 0</li><li>k<sub>t1</sub> = k<sub>t2</sub> ⇒ φᵢ = φᵣ and Snell</li></ul></div>
+<div class="blk ex"><span class="lab">F · Real-world example</span><p>A mirror: the metal forces the tangential E to zero, so the reflected wave must cancel the incoming E at the surface — r = −1.</p></div>
+<div class="blk mem"><span class="lab">H · Memory hook</span><div class="d">“<b>T</b>angential <b>T</b>wins (E, H) — <b>N</b>ormal <b>D</b>ensities (D, B).”</div></div>
+<div class="blk vis full"><span class="lab">G · Visual memory</span><div class="flow"><span class="n a">along the surface: E<sub>t</sub>, H<sub>t</sub> equal</span><span class="ar">|</span><span class="n g">through the surface: D<sub>n</sub>, B<sub>n</sub> equal</span></div></div>
+<div class="blk qa full"><span class="lab">I · Exam question <span class="src practice">practice</span></span><p>Why does the normal component of E jump at an air/glass interface while the normal component of D does not?</p>
+<details class="ans"><summary>J · Show the perfect answer</summary><p>D<sub>n1</sub> = D<sub>n2</sub> ⇒ ε₁E<sub>n1</sub> = ε₂E<sub>n2</sub> ⇒ E<sub>n2</sub> = (ε₁/ε₂)E<sub>n1</sub> — E<sub>n</sub> jumps by the ratio of the permittivities, D<sub>n</sub> is continuous (no surface charge).</p></details></div>
+<div class="blk mist"><span class="lab">K · Common mistake</span><p>Applying “E continuous” to the normal component.</p></div>
+<div class="blk trick"><span class="lab">L · Professor’s trick</span><p>Old sheet 7 / new 6.3: “Does the figure show E or H?” is a boundary-condition question in disguise.</p></div>
+</div></section><section class="topic" id="t3-2">
+<div class="topic-h"><span class="no">3.2</span><h3>Normal incidence: r, t, standing wave, perfect conductor</h3><span class="slides">slides 3.2–3.6</span>
+<div class="track noprint" data-id="t3-2"><button type="button" data-v="ok" class="ok">✓ mastered</button><button type="button" data-v="weak" class="weak">⚑ weak — revise</button></div></div>
+<div class="grid">
+<div class="blk simple"><span class="lab">B · In simple words</span><p>Part of the wave bounces back (r), part goes through (t). The bigger the impedance jump, the more is reflected. A metal reflects everything and flips the sign.</p></div>
+<div class="blk defn"><span class="lab">C · Exam definition</span><div class="d">r = (Z₂ − Z₁)/(Z₂ + Z₁), t = 2Z₂/(Z₂ + Z₁) (slide 3.4), 1 + r = t. Region I: E₁ = E₀(e<sup>−jkz</sup> + r e<sup>+jkz</sup>), H₁ = H₀(e<sup>−jkz</sup> − r e<sup>+jkz</sup>); region II: E₂ = tE₀e<sup>−jk₂z</sup> (3.3). PEC (Z₂ = 0): r = −1, t = 0 (3.5).</div></div>
+<div class="blk"><span class="lab">D · Main concept — why it matters</span><p>r and t are field (amplitude) ratios; power ratios are |r|² and |t|²Z₁/Z₂. The minus sign of r in H₁ comes from the reversed direction of travel.</p></div>
+<div class="blk"><span class="lab">E · Key points to memorise</span><ul><li>air → εᵣ = 4: r = −1/3, t = 2/3 (sheet #4.1)</li><li>dense → thin: r &gt; 0</li><li>PEC: E = −2jE₀ sin(kz), H = 2(E₀/Z₀)cos(kz) — standing wave</li><li>good conductor: Z = (1 + j)√(ωμ/(2σ)) (3.6)</li></ul></div>
+<div class="blk ex"><span class="lab">F · Real-world example</span><p>A glass window reflects ≈ 4 % of the power: n = 1.5 ⇒ r = −0.2 ⇒ |r|² = 0.04.</p></div>
+<div class="blk mem"><span class="lab">H · Memory hook</span><div class="d">“<b>r = (new − old)/(new + old)</b>” — Z₂ is the medium the wave goes <i>into</i>.</div></div>
+<div class="blk vis full"><span class="lab">G · Visual memory</span><div class="flow"><span class="n">Z₁</span><span class="ar">→ incident →</span><span class="n r">interface</span><span class="ar">← r · reflected</span><span class="ar">| t · transmitted →</span><span class="n">Z₂</span></div></div>
+<div class="blk qa full"><span class="lab">I · Exam question <span class="src practice">practice</span></span><p>Sheet #4.3 (official, short form): E<sub>i</sub> = E₀ e<sub>x</sub> e<sup>−j2πz</sup> e<sup>jωt</sup> hits a PEC at z = 0. Give the total E and H in region I.</p>
+<details class="ans"><summary>J · Show the perfect answer</summary><p>r = −1 ⇒ E = E₀(e<sup>−j2πz</sup> − e<sup>+j2πz</sup>)e<sub>x</sub> e<sup>jωt</sup> = −2jE₀ sin(2πz) e<sub>x</sub> e<sup>jωt</sup>; H = (E₀/Z₀)(e<sup>−j2πz</sup> + e<sup>+j2πz</sup>) e<sub>y</sub> e<sup>jωt</sup> = 2(E₀/Z₀)cos(2πz) e<sub>y</sub> e<sup>jωt</sup>. Instantaneous: E = 2E₀ sin(2πz) sin(ωt) e<sub>x</sub>, H = 2(E₀/Z₀) cos(2πz) cos(ωt) e<sub>y</sub> — a standing wave.</p></details></div>
+<div class="blk mist"><span class="lab">K · Common mistake</span><p>r = (Z₁ − Z₂)/(Z₁ + Z₂) — the order is reversed, the sign of r flips.</p></div>
+<div class="blk trick"><span class="lab">L · Professor’s trick</span><p>He changes the direction: wave from glass into air (the practice twist) ⇒ r becomes positive.</p></div>
+</div></section><section class="topic" id="t3-3">
+<div class="topic-h"><span class="no">3.3</span><h3>Wire-grid polarizer (anisotropic conductor)</h3><span class="slides">slides 3.7–3.10 · old sheet 3a</span>
+<div class="track noprint" data-id="t3-3"><button type="button" data-v="ok" class="ok">✓ mastered</button><button type="button" data-v="weak" class="weak">⚑ weak — revise</button></div></div>
+<div class="grid">
+<div class="blk simple"><span class="lab">B · In simple words</span><p>Parallel metal wires short-circuit the field component along the wires (it is reflected) and let the component across the wires pass.</p></div>
+<div class="blk defn"><span class="lab">C · Exam definition</span><div class="d">Half-space with σ = (0, ∞, 0) (wires along y): E<sub>y</sub> is totally reflected (r = −1), E<sub>x</sub> passes unchanged (t = 1). Region I: E = E<sub>x</sub> e<sub>x</sub> e<sup>j(ωt−kz)</sup> + 2E<sub>y</sub> e<sub>y</sub> sin(kz)e<sup>jωt</sup>·(phase); region II: only E<sub>x</sub> (slide 3.9).</div></div>
+<div class="blk"><span class="lab">D · Main concept — why it matters</span><p>Each field component sees its own boundary condition — the same idea that later separates TE and TM.</p></div>
+<div class="blk"><span class="lab">E · Key points to memorise</span><ul><li>field ∥ wires → reflected</li><li>field ⊥ wires → transmitted</li><li>H from Faraday separately for each component (3.10)</li></ul></div>
+<div class="blk ex"><span class="lab">F · Real-world example</span><p>The metal grid in a microwave-oven door and the wire grids of radar polarizers.</p></div>
+<div class="blk mem"><span class="lab">H · Memory hook</span><div class="d">“Wires <b>short</b> what runs <b>along</b> them.”</div></div>
+<div class="blk vis full"><span class="lab">G · Visual memory</span><div class="flow"><span class="n">E<sub>x</sub> + E<sub>y</sub></span><span class="ar">→ wires ∥ y →</span><span class="n g">E<sub>x</sub> passes</span><span class="ar">+</span><span class="n r">E<sub>y</sub> reflected (standing wave)</span></div></div>
+<div class="blk qa full"><span class="lab">I · Exam question <span class="src practice">practice</span></span><p>A wave polarized at 45° hits the grid. What fraction of the power is transmitted?</p>
+<details class="ans"><summary>J · Show the perfect answer</summary><p>Only the component across the wires passes: amplitude cos 45° ⇒ power cos² 45° = 50 %.</p></details></div>
+<div class="blk mist"><span class="lab">K · Common mistake</span><p>Thinking the wires block the component perpendicular to them.</p></div>
+<div class="blk trick"><span class="lab">L · Professor’s trick</span><p>He writes the conductivity as a vector σ = (0, ∞, 0) instead of drawing wires (old sheet 3a).</p></div>
+</div></section><section class="topic" id="t3-4">
+<div class="topic-h"><span class="no">3.4</span><h3>Oblique incidence: Snell’s law and Fresnel equations for TE and TM</h3><span class="slides">slides 3.11–3.18</span>
+<div class="track noprint" data-id="t3-4"><button type="button" data-v="ok" class="ok">✓ mastered</button><button type="button" data-v="weak" class="weak">⚑ weak — revise</button></div></div>
+<div class="grid">
+<div class="blk simple"><span class="lab">B · In simple words</span><p>At an angle the wave bends (Snell). How much is reflected now depends on how E is oriented: E perpendicular to the plane of incidence (TE) or lying in it (TM).</p></div>
+<div class="blk defn"><span class="lab">C · Exam definition</span><div class="d">φᵢ = φᵣ, sinφᵢ/sinφₜ = n₂/n₁ (3.17). TE: r<sub>TE</sub> = (Z₂cosφᵢ − Z₁cosφₜ)/(Z₂cosφᵢ + Z₁cosφₜ), t<sub>TE</sub> = 2Z₂cosφᵢ/(Z₂cosφᵢ + Z₁cosφₜ) (3.18). TM: r<sub>TM</sub> = (Z₂cosφₜ − Z₁cosφᵢ)/(Z₂cosφₜ + Z₁cosφᵢ), t<sub>TM</sub> = 2Z₂cosφᵢ/(Z₂cosφₜ + Z₁cosφᵢ) (3.17).</div></div>
+<div class="blk"><span class="lab">D · Main concept — why it matters</span><p>TE: E only along y (⊥ plane of incidence x–z). TM: H only along y, E has x and z parts (3.16). The cosines pair differently: in TE, Z₂ goes with cosφᵢ; in TM, Z₂ goes with cosφₜ.</p></div>
+<div class="blk"><span class="lab">E · Key points to memorise</span><ul><li>first φₜ from Snell, then cosφᵢ, cosφₜ</li><li>TE: Z₂·cos(i) — TM: Z₂·cos(t)</li><li>both t’s have the numerator 2Z₂cosφᵢ</li><li>φ = 0 ⇒ both reduce to normal incidence (TM sign convention may differ)</li></ul></div>
+<div class="blk ex"><span class="lab">F · Real-world example</span><p>Sheet #4.2 (official): air → dry wall εᵣ = 5 at 40°: φₜ = 16.7°, r<sub>TM</sub> = −0.283, t<sub>TM</sub> = 0.574.</p></div>
+<div class="blk mem"><span class="lab">H · Memory hook</span><div class="d">“<b>TE</b>: <b>E</b> sticks out of the plane like a <b>t</b>able leg (y). TM: Z₂ meets the <b>t</b>ransmitted cosine.”</div></div>
+<div class="blk vis full"><span class="lab">G · Visual memory</span><div class="tw"><table class="t"><tr><th></th><th>TE (s, ⊥)</th><th>TM (p, ∥)</th></tr><tr><td>field ⊥ plane of incidence</td><td>E (E<sub>y</sub>)</td><td>H (H<sub>y</sub>)</td></tr><tr><td>r numerator</td><td>Z₂cosφᵢ − Z₁cosφₜ</td><td>Z₂cosφₜ − Z₁cosφᵢ</td></tr><tr><td>Brewster angle?</td><td>no (μ₁ = μ₂)</td><td>yes</td></tr></table></div></div>
+<div class="blk qa full"><span class="lab">I · Exam question <span class="src practice">practice</span></span><p>Sheet #4.2 (official): wave from air at 40° onto εᵣ = 5, μᵣ = 1. Compute r<sub>TM</sub>, t<sub>TM</sub>.</p>
+<details class="ans"><summary>J · Show the perfect answer</summary><p>sinφₜ = sin40°/√5 = 0.2875 ⇒ φₜ = 16.7°, cosφₜ = 0.958, cosφᵢ = 0.766; Z₂ = 376.7/√5 = 168.5 Ω.<br>r<sub>TM</sub> = (168.5·0.958 − 376.7·0.766)/(168.5·0.958 + 376.7·0.766) = (161.4 − 288.6)/450.0 = −0.283; t<sub>TM</sub> = 2·168.5·0.766/450.0 = 0.574.</p></details></div>
+<div class="blk mist"><span class="lab">K · Common mistake</span><p>Using the TE formula for a TM wave (or mixing cosφᵢ and cosφₜ).</p></div>
+<div class="blk trick"><span class="lab">L · Professor’s trick</span><p>He describes polarization by the field direction (“E-vector in the plane of incidence”) instead of saying TM.</p></div>
+</div></section><section class="topic" id="t3-5">
+<div class="topic-h"><span class="no">3.5</span><h3>Critical angle and total reflection</h3><span class="slides">slide 3.20 · old sheet 5</span>
+<div class="track noprint" data-id="t3-5"><button type="button" data-v="ok" class="ok">✓ mastered</button><button type="button" data-v="weak" class="weak">⚑ weak — revise</button></div></div>
+<div class="grid">
+<div class="blk simple"><span class="lab">B · In simple words</span><p>Going from a dense medium into a thin one, the wave bends away from the normal. Beyond a certain angle it cannot leave at all — everything is reflected.</p></div>
+<div class="blk defn"><span class="lab">C · Exam definition</span><div class="d">φ<sub>C</sub> = arcsin(n₂/n₁), only for n₁ &gt; n₂ (slide 3.20). For φᵢ &gt; φ<sub>C</sub>: |r| = 1 (total reflection); the transmitted field becomes evanescent (decays along the normal).</div></div>
+<div class="blk"><span class="lab">D · Main concept — why it matters</span><p>Total reflection is how optical fibres guide light (Ch. 6): core n<sub>c</sub> &gt; cladding n<sub>s</sub>.</p></div>
+<div class="blk"><span class="lab">E · Key points to memorise</span><ul><li>exists only from dense to thin</li><li>glass/air (n = 1.5): φ<sub>C</sub> = 41.8° (old sheet 5a)</li><li>beyond φ<sub>C</sub>: sinφₜ &gt; 1 ⇒ no real φₜ</li></ul></div>
+<div class="blk ex"><span class="lab">F · Real-world example</span><p>Old sheet 5b (official): n₁ = 2 → n₂ = 1.7 at 53.13°: sinφₜ = 0.941 ⇒ φₜ = 70.2°; with n₂ = 1.5: sinφₜ = 1.07 &gt; 1 ⇒ total reflection (φ<sub>C</sub> = 48.6°).</p></div>
+<div class="blk mem"><span class="lab">H · Memory hook</span><div class="d">“<b>C</b>ritical = <b>C</b>an’t get out — only from <b>dense to thin</b>.”</div></div>
+<div class="blk vis full"><span class="lab">G · Visual memory</span><div class="flow"><span class="n">φᵢ &lt; φ<sub>C</sub>: refracted</span><span class="ar">→</span><span class="n a">φᵢ = φ<sub>C</sub>: grazing (φₜ = 90°)</span><span class="ar">→</span><span class="n r">φᵢ &gt; φ<sub>C</sub>: total reflection</span></div></div>
+<div class="blk qa full"><span class="lab">I · Exam question <span class="src practice">practice</span></span><p>Can a wave from air into water (n = 1.33) be totally reflected?</p>
+<details class="ans"><summary>J · Show the perfect answer</summary><p>No. n₁ &lt; n₂ ⇒ n₂/n₁ &gt; 1, arcsin undefined — there is no critical angle when entering the denser medium.</p></details></div>
+<div class="blk mist"><span class="lab">K · Common mistake</span><p>Computing arcsin(n₁/n₂) or applying it from thin to dense.</p></div>
+<div class="blk trick"><span class="lab">L · Professor’s trick</span><p>“What happens if n₂ = 1.5?” (old sheet 5b): the twist turns a refraction task into total reflection.</p></div>
+</div></section><section class="topic" id="t3-6">
+<div class="topic-h"><span class="no">3.6</span><h3>Brewster angle</h3><span class="slides">slide 3.21</span>
+<div class="track noprint" data-id="t3-6"><button type="button" data-v="ok" class="ok">✓ mastered</button><button type="button" data-v="weak" class="weak">⚑ weak — revise</button></div></div>
+<div class="grid">
+<div class="blk simple"><span class="lab">B · In simple words</span><p>At one special angle a TM-polarized wave passes into a dielectric with no reflection at all.</p></div>
+<div class="blk defn"><span class="lab">C · Exam definition</span><div class="d">For μ₁ = μ₂: φ<sub>B</sub> = arctan(√(ε₂/ε₁)) = arctan(n₂/n₁); r<sub>TM</sub> = 0 there; r<sub>TE</sub> never vanishes (slide 3.21).</div></div>
+<div class="blk"><span class="lab">D · Main concept — why it matters</span><p>Reflected light near the Brewster angle is mostly TE — that is why polarizing sunglasses work.</p></div>
+<div class="blk"><span class="lab">E · Key points to memorise</span><ul><li>TM only</li><li>air → εᵣ = 5: 65.9° (sheet #4.2)</li><li>air → εᵣ = 9: 71.6°</li><li>φ<sub>B</sub> + φₜ = 90° at the Brewster angle</li></ul></div>
+<div class="blk ex"><span class="lab">F · Real-world example</span><p>Polarizing sunglasses block the horizontally polarized glare from water and roads.</p></div>
+<div class="blk mem"><span class="lab">H · Memory hook</span><div class="d">“<b>B</b>rewster <b>B</b>locks reflection — for TM only.”</div></div>
+<div class="blk vis full"><span class="lab">G · Visual memory</span><div class="flow"><span class="n g">TM at φ<sub>B</sub></span><span class="ar">→</span><span class="n">r = 0, all transmitted</span><span class="ar">|</span><span class="n r">TE at φ<sub>B</sub> → still reflected</span></div></div>
+<div class="blk qa full"><span class="lab">I · Exam question <span class="src practice">practice</span></span><p>Brewster angle from air onto glass εᵣ = 9, and the transmission angle there?</p>
+<details class="ans"><summary>J · Show the perfect answer</summary><p>φ<sub>B</sub> = arctan(3) = 71.6°; φₜ = 90° − 71.6° = 18.4° (check Snell: sin71.6°/3 = 0.316 ⇒ 18.4°).</p></details></div>
+<div class="blk mist"><span class="lab">K · Common mistake</span><p>Claiming a Brewster angle for TE waves.</p></div>
+<div class="blk trick"><span class="lab">L · Professor’s trick</span><p>“At which angle does the reflected wave vanish?” without saying TM — answer: only for TM; for TE there is none.</p></div>
+</div></section>
+<h2 id="compare">Side by side — do not mix these up</h2><div class="tw"><table class="t"><tr><th></th><th>critical angle</th><th>Brewster angle</th></tr>
+<tr><td>formula</td><td>arcsin(n₂/n₁)</td><td>arctan(n₂/n₁)</td></tr>
+<tr><td>direction</td><td>dense → thin only</td><td>both</td></tr>
+<tr><td>polarization</td><td>TE and TM</td><td>TM only</td></tr>
+<tr><td>effect</td><td>|r| = 1 (total reflection)</td><td>r = 0 (no reflection)</td></tr></table></div>
+<div class="tw"><table class="t"><tr><th>dielectric</th><th>good conductor</th><th>PEC</th></tr><tr><td>Z real, |r| &lt; 1</td><td>Z = (1 + j)√(ωμ/2σ) small, |r| ≈ 1</td><td>Z = 0, r = −1</td></tr></table></div>
+<h2 id="sheets">How the professor asks this chapter</h2><div class="tw"><table class="t"><tr><th>Sheet task</th><th>Pattern</th></tr>
+<tr><td>#4.1, old 2c (official)</td><td>r, t for normal incidence (εᵣ = 4)</td></tr>
+<tr><td>#4.2, old 3b (official)</td><td>TE/TM at 40° (dry wall / soil) + Brewster; old 3b adds conductivity</td></tr>
+<tr><td>#4.3 (official)</td><td>PEC, standing wave, instantaneous H at a given z</td></tr>
+<tr><td>#4.4 (official)</td><td>TE at 45° onto εᵣ = 9: E at a point, H amplitudes</td></tr>
+<tr><td>old 5 (official)</td><td>critical angle and “what happens if n₂ changes”</td></tr>
+<tr><td>suppl. c, d (official)</td><td>fields at z = ±1 m; r, t at 60° and tangential E in both regions</td></tr></table></div>
+<h2 id="daily">Daily revision sheet</h2><div class="daily"><div class="cols">
+<div><h4>Essential definitions</h4><ul><li>plane of incidence: contains k and the normal</li><li>TE: E ⊥ plane of incidence; TM: H ⊥ plane</li><li>total reflection: |r| = 1 beyond φ<sub>C</sub></li><li>Brewster: r<sub>TM</sub> = 0</li></ul></div>
+<div><h4>Formulas (with slide)</h4><div class="eq">r = (Z₂−Z₁)/(Z₂+Z₁), t = 2Z₂/(Z₂+Z₁) (3.4)</div><div class="eq">sinφᵢ/sinφₜ = n₂/n₁ (3.17)</div><div class="eq">r<sub>TE</sub>, t<sub>TE</sub> (3.18) · r<sub>TM</sub>, t<sub>TM</sub> (3.17)</div><div class="eq">φ<sub>C</sub> = arcsin(n₂/n₁) (3.20), φ<sub>B</sub> = arctan√(ε₂/ε₁) (3.21)</div></div>
+<div><h4>Must-remember facts</h4><ul><li>PEC: r = −1, t = 0</li><li>air → εᵣ = 4: r = −1/3</li><li>dense → thin: r &gt; 0</li><li>φ<sub>B</sub> + φₜ = 90°</li></ul></div>
+<div><h4>Exam traps</h4><ul><li>order Z₂ − Z₁</li><li>TE vs TM cosines</li><li>critical angle only dense → thin</li><li>power = |r|², not |r|</li></ul></div>
+</div></div>
+<h2 id="rapid">Rapid fire — answer aloud, then check</h2><ol class="rf"><li>r for air → εᵣ = 9 at normal incidence?<details class="ans"><summary>answer</summary>Z₂ = Z₀/3 ⇒ r = (1/3 − 1)/(1/3 + 1) = −0.5.</details></li><li>Which components are continuous across an interface?<details class="ans"><summary>answer</summary>Tangential E and H; normal D and B; tangential k.</details></li><li>Critical angle glass (1.5) → air?<details class="ans"><summary>answer</summary>41.8°.</details></li><li>Brewster angle air → εᵣ = 3?<details class="ans"><summary>answer</summary>arctan√3 = 60°.</details></li><li>r at a PEC?<details class="ans"><summary>answer</summary>−1.</details></li><li>In a TM wave, which field is perpendicular to the plane of incidence?<details class="ans"><summary>answer</summary>H.</details></li><li>Check: 1 + r = t at normal incidence for r = −1/3?<details class="ans"><summary>answer</summary>t = 2/3 ✓.</details></li><li>Does a TE wave have a Brewster angle (μ₁ = μ₂)?<details class="ans"><summary>answer</summary>No.</details></li></ol>
+<h2 class="noprint">Spaced repetition for this page</h2><p class="legend noprint">Tick each revision when done (saved in this browser). Day 1 learn · Day 2 first revision · Day 4 · Day 7 · Day 14 · Day 30 long-term test. Revise the topics marked ⚑ weak first.</p><div class="sched noprint"><label><input type="checkbox" value="1">Day 1</label><label><input type="checkbox" value="2">Day 2</label><label><input type="checkbox" value="4">Day 4</label><label><input type="checkbox" value="7">Day 7</label><label><input type="checkbox" value="14">Day 14</label><label><input type="checkbox" value="30">Day 30</label></div>
+<footer>FTO master cheat sheet · built from the professor’s slides (Lectures 1–9, WS 2026/27) and exercise sheets. Practice questions are marked “practice”; nothing here is presented as a real past exam question.</footer>
+<script>
+(function(){
+  const KEY='cs.track.'+document.body.dataset.page;
+  const load=()=>{try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return {}}};
+  const save=(v)=>{try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}};
+  const st=load();
+  document.querySelectorAll('.track').forEach((t)=>{
+    const id=t.dataset.id;
+    const paint=()=>t.querySelectorAll('button').forEach((b)=>b.classList.toggle('on',st[id]===b.dataset.v));
+    t.querySelectorAll('button').forEach((b)=>b.addEventListener('click',()=>{st[id]=st[id]===b.dataset.v?undefined:b.dataset.v;save(st);paint();summary();}));
+    paint();
+  });
+  document.querySelectorAll('.sched input').forEach((c)=>{c.checked=!!st['day'+c.value];c.addEventListener('change',()=>{st['day'+c.value]=c.checked;save(st);});});
+  function summary(){const el=document.getElementById('trackSum');if(!el)return;const ids=[...document.querySelectorAll('.track')].map(t=>t.dataset.id);
+    const ok=ids.filter(i=>st[i]==='ok').length,weak=ids.filter(i=>st[i]==='weak');
+    el.innerHTML=`<b>${ok}/${ids.length}</b> topics mastered · <b>${weak.length}</b> marked weak`+(weak.length?' — revise first: '+weak.map(i=>{const h=document.querySelector(`[data-id="${i}"]`).closest('.topic').querySelector('h3').textContent;return `<a href="#${i}">${h}</a>`}).join(', '):'');}
+  summary();
+  const all=document.getElementById('openAll');
+  if(all)all.addEventListener('click',()=>{const open=all.dataset.open!=='1';document.querySelectorAll('details.ans').forEach(d=>d.open=open);all.dataset.open=open?'1':'0';all.textContent=open?'Hide all answers':'Show all answers';});
+  window.addEventListener('beforeprint',()=>document.querySelectorAll('details.ans').forEach(d=>d.open=true));
+})();
+</script>
+</body></html>

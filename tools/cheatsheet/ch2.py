@@ -1,0 +1,118 @@
+PAGE = {
+ 'n': 2, 'file': 'cheatsheet_2_plane_waves.html', 'lecture': 'lecture-2', 'lecture_label': 'Lecture 2 · slides 2.1–2.32',
+ 'title': 'Plane waves, polarization and lossy media',
+ 'lede': 'From Maxwell to the wave equation; the TEM plane wave and its parameters k, λ, Z, v, n; power (Poynting); instantaneous vs complex fields; polarization; and what losses do (α, β, skin depth).',
+ 'description': 'Wave equation, phasors, TEM plane wave, k/λ/Z/v/n, Poynting vector, instantaneous field from the complex one, linear/circular polarization (Jones), lossy media α and β, good conductor, skin depth — exam questions, traps and memory hooks.',
+ 'tags': ['Cheat sheet', 'Plane waves', 'Chapter 2'],
+ 'sources': 'Lecture 2 (slides 2.2–2.32), new sheet #3, old sheet 2a, supplementary a and b.',
+ 'mindmap': '''<div class="mind"><div class="hub">Plane wave E = E₀ e^{−jk·r} (2.6)</div>
+<div class="br"><b>Where from</b>free-space Maxwell → wave equation ΔE = μ₀ε₀ ∂²E/∂t² (2.3)</div>
+<div class="br"><b>Rules</b>k² = k_x² + k_y² + k_z² · E ⊥ k · H ⊥ k · E ⊥ H (2.7, 2.8)</div>
+<div class="br"><b>Parameters</b>k = ω√(με) = 2π/λ · Z = √(μ/ε) · v = 1/√(με) = c/n</div>
+<div class="br"><b>Power</b>S = ½ E × H* · |S| = |E₀|²/(2Z)</div>
+<div class="br"><b>Polarization</b>Jones vector · (1, −j) right-hand · (1, +j) left-hand</div>
+<div class="br"><b>Losses</b>k = β − jα · σ/(ωε) decides · δ = 1/α</div></div>''',
+ 'topics': [
+  {'short': 'Wave equation', 'name': 'From Maxwell to the wave equation; phasors', 'slides': 'slides 2.2–2.7',
+   'simple': 'Combine Faraday and Ampère in empty space and you get one equation for E alone: the wave equation. Its solutions are waves that travel with the speed of light.',
+   'definition': 'ΔE = μ₀ε₀ ∂²E/∂t² (2.3); with sinusoidal time dependence e^{jωt}: ΔE + k²E = 0, k² = ω²μ₀ε₀ (2.5). Plane-wave solution E = E₀ e^{−jk·r} with k_x² + k_y² + k_z² = k², E₀·k = 0, H₀·k = 0 (2.6, 2.7).',
+   'concept': 'Phasors replace ∂/∂t by jω — every exam calculation uses them. e^{−jkz} with time factor e^{jωt} is a wave moving in +z.',
+   'keys': ['∂/∂t → jω', 'e^{−jkz}: forward (+z) · e^{+jkz}: backward (−z)', 'E and H are transverse (⊥ k) — TEM', 'three decoupled scalar equations for E_x, E_y, E_z'],
+   'example': 'Sunlight and a Wi-Fi signal obey the same equation — only ω differs.',
+   'visual': '<div class="flow"><span class="n">Faraday</span><span class="ar">+</span><span class="n">Ampère</span><span class="ar">→ curl curl →</span><span class="n a">ΔE + k²E = 0</span><span class="ar">→</span><span class="n g">E₀e^{−jk·r}</span></div>',
+   'memory': '“Minus j k z = moving forward in z.”',
+   'q': 'E = E₀ e_y e^{j(ωt + kz)}. In which direction does the wave travel?',
+   'a': '<p>Constant phase: ωt + kz = const ⇒ z decreases as t grows ⇒ the wave travels in <b>−z</b>.</p>',
+   'mistake': 'Reading the direction from the sign of z alone without the time convention.',
+   'trick': 'He may write e^{j(ωt − kz)} (sheet 2a style) — the real part is cos(ωt − kz), still +z.'},
+  {'short': 'k, λ, Z, v, n', 'name': 'Wave parameters: wave number, wavelength, impedance, velocity, refractive index', 'slides': 'slides 2.13–2.17',
+   'simple': 'A material slows the wave down by the factor n and shortens its wavelength by n; its impedance (E/H ratio) is Z₀ divided by √εᵣ (for μᵣ = 1).',
+   'definition': 'k = ω√(με) = 2π/λ; v_p = ω/k = λf = 1/√(με) = c₀/n; Z = E/H = √(μ/ε) = Z₀√(μᵣ/εᵣ), Z₀ = 376.73 Ω; n = √(μᵣεᵣ); λ = λ₀/n.',
+   'concept': 'These five numbers describe a TEM wave completely. Most exam tasks start with them (sheet #3.1: 20 MHz in εᵣ = 9).',
+   'keys': ['Z falls with √εᵣ, n rises with √εᵣ', 'λ = λ₀/n, v = c₀/n, f stays the same at interfaces', 'Z₀ = √(μ₀/ε₀) = 376.73 Ω ≈ 120π Ω'],
+   'example': 'Sheet #3.1 (official): 20 MHz, εᵣ = 9 ⇒ n = 3, λ₀ = 15 m ⇒ λ = 5 m, k = 2π/5 = 1.257 rad/m, Z = 376.7/3 = 125.6 Ω, v = 10⁸ m/s.',
+   'visual': '<div class="tw"><table class="t"><tr><th>into a medium with n</th><th>k</th><th>λ</th><th>v</th><th>Z (μᵣ = 1)</th><th>f</th></tr><tr><td>effect</td><td>× n</td><td>÷ n</td><td>÷ n</td><td>÷ n</td><td>same</td></tr></table></div>',
+   'memory': '“In a dense medium everything shrinks by n — except k (grows) and f (fixed).”',
+   'q': 'Supplementary a (official): a plane wave in a lossless medium with Z = 150 Ω has E = 10 e^{−j4πz} e_x V/m. Find H and f for μ = μ₀.',
+   'a': '<p>H = E/Z in e_y (E × H along +z): H = (10/150) e^{−j4πz} e_y = 0.0667 e^{−j4πz} e_y A/m. Z = Z₀/√εᵣ ⇒ √εᵣ = 376.7/150 = 2.51 = n. k = 4π rad/m ⇒ λ = 0.5 m in the medium, λ₀ = nλ = 1.256 m ⇒ f = c/λ₀ = 239 MHz.</p>',
+   'mistake': 'Z = Z₀/εᵣ (no root) or λ = λ₀·n.',
+   'trick': 'He gives Z instead of εᵣ (suppl. a) — work backwards with n = Z₀/Z.'},
+  {'short': 'Poynting &amp; TEM', 'name': 'TEM wave and the Poynting vector', 'slides': 'slides 2.8–2.12',
+   'simple': 'In a plane wave E, H and the direction of travel are all at right angles. The Poynting vector says how much power flows through one square metre, and in which direction.',
+   'definition': 'S(r,t) = E × H; time average of the complex fields: S = ½ E × H*; magnitude |S| = ½|E₀|²/Z (2.11, 2.12).',
+   'concept': 'E × H must point along k — the quickest check of a derived H-field.',
+   'keys': ['E ⊥ H ⊥ k (TEM)', 'S = ½ Re{E × H*} [W/m²]', 'E₀ = 100 V/m in air ⇒ |S| = 13.3 W/m²'],
+   'example': 'Bright sunlight ≈ 1 kW/m² ⇒ E₀ = √(2·377·1000) ≈ 870 V/m.',
+   'visual': '<div class="flow"><span class="n a">E (x)</span><span class="ar">×</span><span class="n g">H (y)</span><span class="ar">=</span><span class="n r">S (z, direction of travel)</span></div>',
+   'memory': '“<b>E</b>very <b>H</b>ero <b>S</b>hoots forward”: E × H = S.',
+   'q': 'E = E₀ e_x e^{−jkz}. Which direction must H have, and why?',
+   'a': '<p>+e_y: E × H must be along +z (direction of travel): e_x × e_y = e_z. H = (E₀/Z) e_y e^{−jkz}.</p>',
+   'mistake': 'Forgetting the ½ for time-averaged power, or using H instead of H*.',
+   'trick': 'For a wave in −z (e^{+jkz}) with E along x, H points along −y.'},
+  {'short': 'Instantaneous field', 'name': 'Complex ↔ instantaneous (real-valued) field', 'slides': 'slides 2.4, 2.18 · sheet #3.3, old 2a',
+   'simple': 'The complex field is a short-hand. The real field you could measure is the real part of (complex field × e^{jωt}). A factor j means “a quarter period later”.',
+   'definition': 'E(z,t) = Re{E(z) e^{jωt}}; j = e^{jπ/2}: Re{j e^{j(ωt−kz)}} = cos(ωt − kz + π/2) = −sin(ωt − kz).',
+   'concept': 'Asked in five sheet tasks. Each component gets its own phase; the j between x and y is what makes circular polarization.',
+   'keys': ['Re{e^{j(ωt−kz)}} = cos(ωt − kz)', 'Re{j·e^{j(ωt−kz)}} = −sin(ωt − kz)', 'Re{−j·e^{j(ωt−kz)}} = +sin(ωt − kz)'],
+   'example': 'Old sheet 2a (official): E = E₀(e_x + j e_y)e^{j(ωt−kz)} ⇒ E(z,t) = E₀[cos(ωt−kz) e_x − sin(ωt−kz) e_y].',
+   'visual': '<div class="flow"><span class="n">1</span><span class="ar">→</span><span class="n a">cos</span><span class="ar">|</span><span class="n">j</span><span class="ar">→</span><span class="n a">−sin</span><span class="ar">|</span><span class="n">−j</span><span class="ar">→</span><span class="n a">+sin</span></div>',
+   'memory': '“j = jump a quarter turn ahead”: cos → −sin.',
+   'q': 'Write the instantaneous field of E = 3 e_y e^{−j2πz} e^{−jπ/4} V/m in air (f = 300 MHz, so k = 2π rad/m).',
+   'a': '<p>E(z,t) = Re{3 e^{−jπ/4} e^{j(ωt − 2πz)}} e_y = 3 cos(2π·3·10⁸ t − 2πz − π/4) e_y V/m.</p>',
+   'mistake': 'Taking the real part before multiplying with e^{jωt}.',
+   'trick': '“The time dependence can be neglected” (old 2) — for b and c, but part a still wants the real-valued field.'},
+  {'short': 'Polarization', 'name': 'Polarization and the Jones vector', 'slides': 'slides 2.18–2.21',
+   'simple': 'Polarization is the path the tip of the E-vector draws over time at one place: a line, a circle or an ellipse.',
+   'definition': 'E = E₀(e_x, e_y)ᵀe^{−jkz}e^{jωt}, (e_x, e_y) = Jones vector. Slide 2.20: right-hand circular (clockwise) (1/√2)(1, −j); left-hand circular (counter-clockwise) (1/√2)(1, +j); linear: equal phases; elliptical: otherwise.',
+   'concept': 'Equal amplitudes + 90° phase difference = circular. Sum of a right-hand and a left-hand circular wave of equal amplitude = linear (sheet #3.4).',
+   'keys': ['(1, 0), (0, 1), (1, 1): linear', '(1, −j): RHC (clockwise) · (1, +j): LHC — slide 2.20 convention', 'unequal amplitudes or phase ≠ 0, 90°: elliptical'],
+   'example': 'Satellite TV uses circular polarization so the receiving dish does not need to be rotated.',
+   'visual': '<div class="tw"><table class="t"><tr><th>Jones</th><th>(1, 0)</th><th>(1, 1)/√2</th><th>(1, −j)/√2</th><th>(1, +j)/√2</th><th>(2, j)</th></tr><tr><td>type</td><td>linear x</td><td>linear 45°</td><td>right-hand circ.</td><td>left-hand circ.</td><td>elliptical</td></tr></table></div>',
+   'memory': '“<b>Minus</b> j → clockwise like a <b>m</b>inute hand → <b>right</b>-hand (slide 2.20).”',
+   'q': 'Add a right-hand and a left-hand circular wave of equal amplitude E₀/√2. Result?',
+   'a': '<p>(1, −j) + (1, +j) = (2, 0) ⇒ linear polarization along x with amplitude √2·E₀ (sheet #3.4).</p>',
+   'mistake': 'Mixing the hand convention between sources — always use the slide 2.20 one in this exam.',
+   'trick': 'Reflection at normal incidence: the reflected wave keeps the same Jones vector (both components × r) but travels the other way — relative to its new direction of travel it rotates the other way, so it has the <b>opposite</b> hand. (The practice file “Twisted Questions” Q6 says it keeps its hand — that is wrong.)'},
+  {'short': 'Lossy media &amp; skin depth', 'name': 'Waves in lossy media: α, β, good conductor, skin depth', 'slides': 'slides 2.22–2.32',
+   'simple': 'In a lossy material the wave gets weaker as it travels. α says how fast it dies away, β how fast its phase turns. In a metal it dies within the skin depth δ.',
+   'definition': 'Complex permittivity ε = ε − jσ/ω (2.23); k = β − jα, E = E₀e^{−αz}e^{−jβz} (2.27); α = ω√(με/2)·√(√(1+(σ/ωε)²) − 1), β = ω√(με/2)·√(√(1+(σ/ωε)²) + 1) (2.28); good conductor σ ≫ ωε: α ≈ β ≈ √(ωμσ/2); δ = 1/α = √(2/(ωμσ)) = 1/√(πfμσ) (2.32).',
+   'concept': 'Always check σ/(ωε) first: ≫ 1 good conductor (short formulas), ≪ 1 low loss, around 1 — only the general formula of slide 2.28 is valid.',
+   'keys': ['δ = 1/α always; √(2/ωμσ) only for good conductors', 'after δ the field is 1/e = 37 %, the power 13.5 %', 'copper at 1 GHz: δ ≈ 2.1 µm', 'σ/(ωε) = loss tangent tan δ (slide 5.28)'],
+   'example': 'Microwave oven door mesh and the copper wall of sheet #3.5: three skin depths (≈ 4 µm at 2.45 GHz) already damp the field by e⁻³ ≈ 5 %.',
+   'visual': '<div class="flow"><span class="n">compute σ/(ωε)</span><span class="ar">→</span><span class="n g">≫ 1: good conductor, √(ωμσ/2)</span><span class="ar">|</span><span class="n r">≈ 0.01…10: general 2.28</span><span class="ar">|</span><span class="n a">σ = 0: lossless</span></div>',
+   'memory': '“<b>Check the ratio before the formula</b>” — σ over ωε.',
+   'q': 'Steak at 2.45 GHz (σ = 1 S/m, εᵣ = 40): skin depth? (new sheet #6.4, official)',
+   'a': '<p>σ/(ωε) = 1/(2π·2.45·10⁹·8.854·10⁻¹²·40) = 0.18 — not a good conductor ⇒ general α (2.28): α = 29.7 1/m ⇒ δ = 1/α = 33.7 mm. (Good-conductor formula would give a wrong 10.2 mm.)</p>',
+   'mistake': 'Using δ = √(2/(ωμσ)) for every material.',
+   'trick': 'He gives σ “= 1” without units and a high εᵣ, so σ/(ωε) is small — exactly where the shortcut fails.'},
+ ],
+ 'compare': '''<div class="tw"><table class="t"><tr><th></th><th>lossless dielectric</th><th>lossy (general)</th><th>good conductor</th></tr>
+<tr><td>condition</td><td>σ = 0</td><td>any σ/(ωε)</td><td>σ ≫ ωε</td></tr>
+<tr><td>α</td><td>0</td><td>slide 2.28</td><td>√(ωμσ/2)</td></tr>
+<tr><td>β</td><td>ω√(με)</td><td>slide 2.28</td><td>√(ωμσ/2)</td></tr>
+<tr><td>Z</td><td>√(μ/ε) real</td><td>complex</td><td>(1 + j)√(ωμ/(2σ))</td></tr></table></div>
+<div class="tw"><table class="t"><tr><th>linear</th><th>circular</th><th>elliptical</th></tr><tr><td>components in phase (0° or 180°)</td><td>equal amplitude, ±90°</td><td>everything else</td></tr></table></div>''',
+ 'sheets': '''<div class="tw"><table class="t"><tr><th>Sheet task</th><th>Pattern</th></tr>
+<tr><td>#3.1 (official)</td><td>k, λ, Z, v at 20 MHz, εᵣ = 9</td></tr>
+<tr><td>#3.2 (official)</td><td>given H(z,t) = 2e_x cos(ωt − kz) at 1 GHz in ε = 5ε₀ → k and E via Maxwell</td></tr>
+<tr><td>#3.3, old 2a (official)</td><td>instantaneous field of a complex field with j</td></tr>
+<tr><td>#3.4 (official)</td><td>LHCP + RHCP = linear</td></tr>
+<tr><td>#3.5 (official)</td><td>copper oven wall: thickness = 3δ</td></tr>
+<tr><td>suppl. a, b (official)</td><td>H, f and E(z,t) from a given field; oblique k = (k_x + k_z)/√2 direction → E(r), E(r,t)</td></tr></table></div>''',
+ 'daily': {
+  'defs': ['TEM: E and H transverse to k', 'phasor: ∂/∂t → jω', 'Jones vector: (e_x, e_y) amplitudes + phases', 'skin depth δ = depth where the field is 1/e'],
+  'formulas': ['k = ω√(με) = 2π/λ, v = 1/√(με) = c/n (2.14–2.17)', 'Z = √(μ/ε), Z₀ = 376.73 Ω (2.15)', 'S = ½E×H*, |S| = |E₀|²/(2Z) (2.11, 2.12)', 'k = β − jα, α/β slide 2.28', 'δ = 1/α = √(2/(ωμσ)) (2.32)'],
+  'facts': ['f does not change in a new medium', 'RHC (1, −j) clockwise, LHC (1, +j) — slide 2.20', 'good conductor: α = β', 'Z₀ ≈ 120π Ω'],
+  'traps': ['Z = Z₀/√εᵣ, not /εᵣ', 'check σ/(ωε) before using a shortcut', 'reflected circular wave flips its hand', 'e^{+jkz} = wave in −z'],
+ },
+ 'rapid': [
+  ('k in a medium with n = 2 at 1 GHz?', 'k = 2π·10⁹·2/(3·10⁸) = 41.9 rad/m.'),
+  ('Z of a non-magnetic medium with εᵣ = 4?', '376.7/2 = 188.4 Ω.'),
+  ('Which Jones vector is left-hand circular on the slides?', '(1, +j)/√2 (slide 2.20).'),
+  ('Re{j e^{j(ωt−kz)}} = ?', '−sin(ωt − kz).'),
+  ('Good-conductor condition?', 'σ ≫ ωε.'),
+  ('Field left after 3 skin depths?', 'e⁻³ ≈ 5 %.'),
+  ('|S| for E₀ = 100 V/m in air?', '100²/(2·376.7) = 13.3 W/m².'),
+  ('Does f change when the wave enters glass?', 'No — λ and v change, f stays.'),
+ ],
+}

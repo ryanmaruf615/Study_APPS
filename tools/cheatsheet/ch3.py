@@ -1,0 +1,118 @@
+PAGE = {
+ 'n': 3, 'file': 'cheatsheet_3_interfaces.html', 'lecture': 'lecture-3', 'lecture_label': 'Lecture 3 · slides 3.1–3.22',
+ 'title': 'Boundary conditions and waves at interfaces',
+ 'lede': 'What happens when a wave hits a new material: the boundary conditions, reflection and transmission at normal incidence, the perfect conductor, the wire-grid polarizer, oblique incidence for TE and TM, Snell’s law, total reflection and the Brewster angle.',
+ 'description': 'Boundary conditions, r and t, PEC standing wave, wire grid, TE vs TM at oblique incidence (Fresnel), Snell, critical angle, Brewster angle — with the sign and order traps of the sheets.',
+ 'tags': ['Cheat sheet', 'Interfaces', 'Chapter 3'],
+ 'sources': 'Lecture 3 (slides 3.1–3.22), new sheet #4, old sheets 2c, 3, 5, supplementary c and d.',
+ 'mindmap': '''<div class="mind"><div class="hub">Wave meets an interface (z = 0)</div>
+<div class="br"><b>Always valid</b>tangential E, H continuous · normal D, B continuous · tangential k continuous (3.1)</div>
+<div class="br"><b>Normal incidence</b>r = (Z₂−Z₁)/(Z₂+Z₁), t = 2Z₂/(Z₂+Z₁), 1 + r = t</div>
+<div class="br"><b>PEC</b>Z₂ = 0 ⇒ r = −1, t = 0, standing wave</div>
+<div class="br"><b>Oblique</b>Snell sinφᵢ/sinφₜ = n₂/n₁ · TE ≠ TM (Fresnel 3.17, 3.18)</div>
+<div class="br"><b>Critical angle</b>dense → thin, φ_C = arcsin(n₂/n₁): total reflection</div>
+<div class="br"><b>Brewster</b>TM only, φ_B = arctan√(ε₂/ε₁): no reflection</div></div>''',
+ 'topics': [
+  {'short': 'Boundary conditions', 'name': 'Boundary conditions at an interface', 'slides': 'slide 3.1',
+   'simple': 'At the border between two materials the field components along the surface must match on both sides; the components through the surface match as flux densities.',
+   'definition': 'E_t1 = E_t2, H_t1 = H_t2 (no surface current), D_n1 = D_n2 (no surface charge), B_n1 = B_n2, and the tangential wave-vector component k_t is the same in both media (slide 3.1). At a PEC: E_t = 0.',
+   'concept': 'Every reflection formula follows from these lines. “k_t continuous” is Snell’s law; “E_t = 0 at metal” decides waveguide modes and the E-or-H question.',
+   'keys': ['tangential: E and H', 'normal: D and B (not E!)', 'PEC: tangential E = 0, normal B = 0', 'k_t1 = k_t2 ⇒ φᵢ = φᵣ and Snell'],
+   'example': 'A mirror: the metal forces the tangential E to zero, so the reflected wave must cancel the incoming E at the surface — r = −1.',
+   'visual': '<div class="flow"><span class="n a">along the surface: E_t, H_t equal</span><span class="ar">|</span><span class="n g">through the surface: D_n, B_n equal</span></div>',
+   'memory': '“<b>T</b>angential <b>T</b>wins (E, H) — <b>N</b>ormal <b>D</b>ensities (D, B).”',
+   'q': 'Why does the normal component of E jump at an air/glass interface while the normal component of D does not?',
+   'a': '<p>D_n1 = D_n2 ⇒ ε₁E_n1 = ε₂E_n2 ⇒ E_n2 = (ε₁/ε₂)E_n1 — E_n jumps by the ratio of the permittivities, D_n is continuous (no surface charge).</p>',
+   'mistake': 'Applying “E continuous” to the normal component.',
+   'trick': 'Old sheet 7 / new 6.3: “Does the figure show E or H?” is a boundary-condition question in disguise.'},
+  {'short': 'Normal incidence', 'name': 'Normal incidence: r, t, standing wave, perfect conductor', 'slides': 'slides 3.2–3.6',
+   'simple': 'Part of the wave bounces back (r), part goes through (t). The bigger the impedance jump, the more is reflected. A metal reflects everything and flips the sign.',
+   'definition': 'r = (Z₂ − Z₁)/(Z₂ + Z₁), t = 2Z₂/(Z₂ + Z₁) (slide 3.4), 1 + r = t. Region I: E₁ = E₀(e^{−jkz} + r e^{+jkz}), H₁ = H₀(e^{−jkz} − r e^{+jkz}); region II: E₂ = tE₀e^{−jk₂z} (3.3). PEC (Z₂ = 0): r = −1, t = 0 (3.5).',
+   'concept': 'r and t are field (amplitude) ratios; power ratios are |r|² and |t|²Z₁/Z₂. The minus sign of r in H₁ comes from the reversed direction of travel.',
+   'keys': ['air → εᵣ = 4: r = −1/3, t = 2/3 (sheet #4.1)', 'dense → thin: r &gt; 0', 'PEC: E = −2jE₀ sin(kz), H = 2(E₀/Z₀)cos(kz) — standing wave', 'good conductor: Z = (1 + j)√(ωμ/(2σ)) (3.6)'],
+   'example': 'A glass window reflects ≈ 4 % of the power: n = 1.5 ⇒ r = −0.2 ⇒ |r|² = 0.04.',
+   'visual': '<div class="flow"><span class="n">Z₁</span><span class="ar">→ incident →</span><span class="n r">interface</span><span class="ar">← r · reflected</span><span class="ar">| t · transmitted →</span><span class="n">Z₂</span></div>',
+   'memory': '“<b>r = (new − old)/(new + old)</b>” — Z₂ is the medium the wave goes <i>into</i>.',
+   'q': 'Sheet #4.3 (official, short form): E_i = E₀ e_x e^{−j2πz} e^{jωt} hits a PEC at z = 0. Give the total E and H in region I.',
+   'a': '<p>r = −1 ⇒ E = E₀(e^{−j2πz} − e^{+j2πz})e_x e^{jωt} = −2jE₀ sin(2πz) e_x e^{jωt}; H = (E₀/Z₀)(e^{−j2πz} + e^{+j2πz}) e_y e^{jωt} = 2(E₀/Z₀)cos(2πz) e_y e^{jωt}. Instantaneous: E = 2E₀ sin(2πz) sin(ωt) e_x, H = 2(E₀/Z₀) cos(2πz) cos(ωt) e_y — a standing wave.</p>',
+   'mistake': 'r = (Z₁ − Z₂)/(Z₁ + Z₂) — the order is reversed, the sign of r flips.',
+   'trick': 'He changes the direction: wave from glass into air (the practice twist) ⇒ r becomes positive.'},
+  {'short': 'Wire grid', 'name': 'Wire-grid polarizer (anisotropic conductor)', 'slides': 'slides 3.7–3.10 · old sheet 3a',
+   'simple': 'Parallel metal wires short-circuit the field component along the wires (it is reflected) and let the component across the wires pass.',
+   'definition': 'Half-space with σ = (0, ∞, 0) (wires along y): E_y is totally reflected (r = −1), E_x passes unchanged (t = 1). Region I: E = E_x e_x e^{j(ωt−kz)} + 2E_y e_y sin(kz)e^{jωt}·(phase); region II: only E_x (slide 3.9).',
+   'concept': 'Each field component sees its own boundary condition — the same idea that later separates TE and TM.',
+   'keys': ['field ∥ wires → reflected', 'field ⊥ wires → transmitted', 'H from Faraday separately for each component (3.10)'],
+   'example': 'The metal grid in a microwave-oven door and the wire grids of radar polarizers.',
+   'visual': '<div class="flow"><span class="n">E_x + E_y</span><span class="ar">→ wires ∥ y →</span><span class="n g">E_x passes</span><span class="ar">+</span><span class="n r">E_y reflected (standing wave)</span></div>',
+   'memory': '“Wires <b>short</b> what runs <b>along</b> them.”',
+   'q': 'A wave polarized at 45° hits the grid. What fraction of the power is transmitted?',
+   'a': '<p>Only the component across the wires passes: amplitude cos 45° ⇒ power cos² 45° = 50 %.</p>',
+   'mistake': 'Thinking the wires block the component perpendicular to them.',
+   'trick': 'He writes the conductivity as a vector σ = (0, ∞, 0) instead of drawing wires (old sheet 3a).'},
+  {'short': 'Oblique TE/TM', 'name': 'Oblique incidence: Snell’s law and Fresnel equations for TE and TM', 'slides': 'slides 3.11–3.18',
+   'simple': 'At an angle the wave bends (Snell). How much is reflected now depends on how E is oriented: E perpendicular to the plane of incidence (TE) or lying in it (TM).',
+   'definition': 'φᵢ = φᵣ, sinφᵢ/sinφₜ = n₂/n₁ (3.17). TE: r_TE = (Z₂cosφᵢ − Z₁cosφₜ)/(Z₂cosφᵢ + Z₁cosφₜ), t_TE = 2Z₂cosφᵢ/(Z₂cosφᵢ + Z₁cosφₜ) (3.18). TM: r_TM = (Z₂cosφₜ − Z₁cosφᵢ)/(Z₂cosφₜ + Z₁cosφᵢ), t_TM = 2Z₂cosφᵢ/(Z₂cosφₜ + Z₁cosφᵢ) (3.17).',
+   'concept': 'TE: E only along y (⊥ plane of incidence x–z). TM: H only along y, E has x and z parts (3.16). The cosines pair differently: in TE, Z₂ goes with cosφᵢ; in TM, Z₂ goes with cosφₜ.',
+   'keys': ['first φₜ from Snell, then cosφᵢ, cosφₜ', 'TE: Z₂·cos(i) — TM: Z₂·cos(t)', 'both t’s have the numerator 2Z₂cosφᵢ', 'φ = 0 ⇒ both reduce to normal incidence (TM sign convention may differ)'],
+   'example': 'Sheet #4.2 (official): air → dry wall εᵣ = 5 at 40°: φₜ = 16.7°, r_TM = −0.283, t_TM = 0.574.',
+   'visual': '<div class="tw"><table class="t"><tr><th></th><th>TE (s, ⊥)</th><th>TM (p, ∥)</th></tr><tr><td>field ⊥ plane of incidence</td><td>E (E_y)</td><td>H (H_y)</td></tr><tr><td>r numerator</td><td>Z₂cosφᵢ − Z₁cosφₜ</td><td>Z₂cosφₜ − Z₁cosφᵢ</td></tr><tr><td>Brewster angle?</td><td>no (μ₁ = μ₂)</td><td>yes</td></tr></table></div>',
+   'memory': '“<b>TE</b>: <b>E</b> sticks out of the plane like a <b>t</b>able leg (y). TM: Z₂ meets the <b>t</b>ransmitted cosine.”',
+   'q': 'Sheet #4.2 (official): wave from air at 40° onto εᵣ = 5, μᵣ = 1. Compute r_TM, t_TM.',
+   'a': '<p>sinφₜ = sin40°/√5 = 0.2875 ⇒ φₜ = 16.7°, cosφₜ = 0.958, cosφᵢ = 0.766; Z₂ = 376.7/√5 = 168.5 Ω.<br>r_TM = (168.5·0.958 − 376.7·0.766)/(168.5·0.958 + 376.7·0.766) = (161.4 − 288.6)/450.0 = −0.283; t_TM = 2·168.5·0.766/450.0 = 0.574.</p>',
+   'mistake': 'Using the TE formula for a TM wave (or mixing cosφᵢ and cosφₜ).',
+   'trick': 'He describes polarization by the field direction (“E-vector in the plane of incidence”) instead of saying TM.'},
+  {'short': 'Critical angle', 'name': 'Critical angle and total reflection', 'slides': 'slide 3.20 · old sheet 5',
+   'simple': 'Going from a dense medium into a thin one, the wave bends away from the normal. Beyond a certain angle it cannot leave at all — everything is reflected.',
+   'definition': 'φ_C = arcsin(n₂/n₁), only for n₁ &gt; n₂ (slide 3.20). For φᵢ &gt; φ_C: |r| = 1 (total reflection); the transmitted field becomes evanescent (decays along the normal).',
+   'concept': 'Total reflection is how optical fibres guide light (Ch. 6): core n_c &gt; cladding n_s.',
+   'keys': ['exists only from dense to thin', 'glass/air (n = 1.5): φ_C = 41.8° (old sheet 5a)', 'beyond φ_C: sinφₜ &gt; 1 ⇒ no real φₜ'],
+   'example': 'Old sheet 5b (official): n₁ = 2 → n₂ = 1.7 at 53.13°: sinφₜ = 0.941 ⇒ φₜ = 70.2°; with n₂ = 1.5: sinφₜ = 1.07 &gt; 1 ⇒ total reflection (φ_C = 48.6°).',
+   'visual': '<div class="flow"><span class="n">φᵢ &lt; φ_C: refracted</span><span class="ar">→</span><span class="n a">φᵢ = φ_C: grazing (φₜ = 90°)</span><span class="ar">→</span><span class="n r">φᵢ &gt; φ_C: total reflection</span></div>',
+   'memory': '“<b>C</b>ritical = <b>C</b>an’t get out — only from <b>dense to thin</b>.”',
+   'q': 'Can a wave from air into water (n = 1.33) be totally reflected?',
+   'a': '<p>No. n₁ &lt; n₂ ⇒ n₂/n₁ &gt; 1, arcsin undefined — there is no critical angle when entering the denser medium.</p>',
+   'mistake': 'Computing arcsin(n₁/n₂) or applying it from thin to dense.',
+   'trick': '“What happens if n₂ = 1.5?” (old sheet 5b): the twist turns a refraction task into total reflection.'},
+  {'short': 'Brewster angle', 'name': 'Brewster angle', 'slides': 'slide 3.21',
+   'simple': 'At one special angle a TM-polarized wave passes into a dielectric with no reflection at all.',
+   'definition': 'For μ₁ = μ₂: φ_B = arctan(√(ε₂/ε₁)) = arctan(n₂/n₁); r_TM = 0 there; r_TE never vanishes (slide 3.21).',
+   'concept': 'Reflected light near the Brewster angle is mostly TE — that is why polarizing sunglasses work.',
+   'keys': ['TM only', 'air → εᵣ = 5: 65.9° (sheet #4.2)', 'air → εᵣ = 9: 71.6°', 'φ_B + φₜ = 90° at the Brewster angle'],
+   'example': 'Polarizing sunglasses block the horizontally polarized glare from water and roads.',
+   'visual': '<div class="flow"><span class="n g">TM at φ_B</span><span class="ar">→</span><span class="n">r = 0, all transmitted</span><span class="ar">|</span><span class="n r">TE at φ_B → still reflected</span></div>',
+   'memory': '“<b>B</b>rewster <b>B</b>locks reflection — for TM only.”',
+   'q': 'Brewster angle from air onto glass εᵣ = 9, and the transmission angle there?',
+   'a': '<p>φ_B = arctan(3) = 71.6°; φₜ = 90° − 71.6° = 18.4° (check Snell: sin71.6°/3 = 0.316 ⇒ 18.4°).</p>',
+   'mistake': 'Claiming a Brewster angle for TE waves.',
+   'trick': '“At which angle does the reflected wave vanish?” without saying TM — answer: only for TM; for TE there is none.'},
+ ],
+ 'compare': '''<div class="tw"><table class="t"><tr><th></th><th>critical angle</th><th>Brewster angle</th></tr>
+<tr><td>formula</td><td>arcsin(n₂/n₁)</td><td>arctan(n₂/n₁)</td></tr>
+<tr><td>direction</td><td>dense → thin only</td><td>both</td></tr>
+<tr><td>polarization</td><td>TE and TM</td><td>TM only</td></tr>
+<tr><td>effect</td><td>|r| = 1 (total reflection)</td><td>r = 0 (no reflection)</td></tr></table></div>
+<div class="tw"><table class="t"><tr><th>dielectric</th><th>good conductor</th><th>PEC</th></tr><tr><td>Z real, |r| &lt; 1</td><td>Z = (1 + j)√(ωμ/2σ) small, |r| ≈ 1</td><td>Z = 0, r = −1</td></tr></table></div>''',
+ 'sheets': '''<div class="tw"><table class="t"><tr><th>Sheet task</th><th>Pattern</th></tr>
+<tr><td>#4.1, old 2c (official)</td><td>r, t for normal incidence (εᵣ = 4)</td></tr>
+<tr><td>#4.2, old 3b (official)</td><td>TE/TM at 40° (dry wall / soil) + Brewster; old 3b adds conductivity</td></tr>
+<tr><td>#4.3 (official)</td><td>PEC, standing wave, instantaneous H at a given z</td></tr>
+<tr><td>#4.4 (official)</td><td>TE at 45° onto εᵣ = 9: E at a point, H amplitudes</td></tr>
+<tr><td>old 5 (official)</td><td>critical angle and “what happens if n₂ changes”</td></tr>
+<tr><td>suppl. c, d (official)</td><td>fields at z = ±1 m; r, t at 60° and tangential E in both regions</td></tr></table></div>''',
+ 'daily': {
+  'defs': ['plane of incidence: contains k and the normal', 'TE: E ⊥ plane of incidence; TM: H ⊥ plane', 'total reflection: |r| = 1 beyond φ_C', 'Brewster: r_TM = 0'],
+  'formulas': ['r = (Z₂−Z₁)/(Z₂+Z₁), t = 2Z₂/(Z₂+Z₁) (3.4)', 'sinφᵢ/sinφₜ = n₂/n₁ (3.17)', 'r_TE, t_TE (3.18) · r_TM, t_TM (3.17)', 'φ_C = arcsin(n₂/n₁) (3.20), φ_B = arctan√(ε₂/ε₁) (3.21)'],
+  'facts': ['PEC: r = −1, t = 0', 'air → εᵣ = 4: r = −1/3', 'dense → thin: r &gt; 0', 'φ_B + φₜ = 90°'],
+  'traps': ['order Z₂ − Z₁', 'TE vs TM cosines', 'critical angle only dense → thin', 'power = |r|², not |r|'],
+ },
+ 'rapid': [
+  ('r for air → εᵣ = 9 at normal incidence?', 'Z₂ = Z₀/3 ⇒ r = (1/3 − 1)/(1/3 + 1) = −0.5.'),
+  ('Which components are continuous across an interface?', 'Tangential E and H; normal D and B; tangential k.'),
+  ('Critical angle glass (1.5) → air?', '41.8°.'),
+  ('Brewster angle air → εᵣ = 3?', 'arctan√3 = 60°.'),
+  ('r at a PEC?', '−1.'),
+  ('In a TM wave, which field is perpendicular to the plane of incidence?', 'H.'),
+  ('Check: 1 + r = t at normal incidence for r = −1/3?', 't = 2/3 ✓.'),
+  ('Does a TE wave have a Brewster angle (μ₁ = μ₂)?', 'No.'),
+ ],
+}

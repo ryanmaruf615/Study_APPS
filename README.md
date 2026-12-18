@@ -207,6 +207,14 @@ came from flashes briefly), and going back to an exercise page returns to where 
 A round **Ask** button sits at the bottom right of every page — the dashboard, every page in the viewer (next to
 **Coach** on exercise pages) and pages opened on their own. Press `A` to open or close it.
 
+**Cheat sheet** (menu “Cheat sheet”, after the new exercises) — a start page (what the material contains, the professor’s
+task patterns counted over all sheets, reused tasks, his wording decoded, priorities, exam-hall guide, roadmap) and one page per
+lecture: every topic in the A–L format (simple words, exam definition, concept, key points, example, visual, memory hook,
+exam question with folded answer, common mistake, professor’s trick), a mind map, side-by-side tables, the sheet tasks, a daily
+revision sheet, rapid-fire questions, ✓/⚑ topic marks and day 1/2/4/7/14/30 revision ticks (saved in the browser).
+PDFs: one per page and `FTO-Master-Cheat-Sheet.pdf` (all answers unfolded, bookmarks). Build: `python tools/build_cheatsheet.py`
+(content in `tools/cheatsheet/start.py`, `ch1.py` … `ch9.py`; PDFs need node + playwright), then `python tools/fix_notation.py`.
+
 **Claude answers (with your Claude subscription).** When Claude Code is set up on this PC, the window is
 **Ask Claude · slides only**: Claude answers your question **only from the professor’s slides**. The hub hands it the
 slides that match your question and the slide you are on / the text you select, and Claude can look up any other slide

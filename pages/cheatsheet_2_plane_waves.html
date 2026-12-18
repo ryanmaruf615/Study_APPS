@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FTO Cheat Sheet 2 — Plane waves, polarization and lossy media</title><style>
+:root{--paper:#fbfaf6;--ink:#1d2433;--ink2:#4a5468;--line:#d9dde6;--acc:#2f5597;--acc2:#0f7b6c;--warn:#a2401a;--warnbg:#fff1e8;--okbg:#eaf6f2;--qbg:#eef3fc;--card:#ffffff;--hl:#fff6cc;
+  --mono:"JetBrains Mono","Cascadia Code",Consolas,Menlo,monospace;--sans:"Inter","Segoe UI",system-ui,-apple-system,sans-serif;--serif:Georgia,"Times New Roman",serif}
+*{box-sizing:border-box}
+html{background:var(--paper)}
+body{margin:0 auto;max-width:1060px;padding:26px 22px 60px;font:15px/1.6 var(--sans);color:var(--ink);background:var(--paper)}
+h1{font:700 30px/1.2 var(--serif);margin:6px 0 8px}
+h2{font:700 21px/1.3 var(--serif);margin:34px 0 10px;padding-top:8px;border-top:2px solid var(--ink)}
+h3{font:700 17px/1.35 var(--sans);margin:0}
+h4{font:700 14px/1.4 var(--sans);margin:14px 0 4px}
+a{color:var(--acc)}
+code,.m{font-family:var(--mono);font-size:.92em}
+.kick{font:600 12px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--acc2)}
+.lede{color:var(--ink2);font-size:15.5px;margin:4px 0 12px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0 6px}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:7px 13px;border-radius:9px;border:1px solid var(--acc);background:var(--acc);color:#fff;text-decoration:none;font:600 13px/1 var(--sans);cursor:pointer}
+.btn.ghost{background:transparent;color:var(--acc)}
+.legend{font-size:12.5px;color:var(--ink2)}
+.toc{display:flex;flex-wrap:wrap;gap:6px 14px;font:12.5px/1.5 var(--mono);margin:10px 0 4px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff}
+.toc a{text-decoration:none}
+.note{background:var(--qbg);border-left:4px solid var(--acc);padding:10px 14px;border-radius:0 8px 8px 0;margin:10px 0}
+.warn{background:var(--warnbg);border-left:4px solid var(--warn);padding:10px 14px;border-radius:0 8px 8px 0;margin:10px 0}
+.ok{background:var(--okbg);border-left:4px solid var(--acc2);padding:10px 14px;border-radius:0 8px 8px 0;margin:10px 0}
+.src{display:inline-block;font:600 10.5px/1 var(--mono);padding:3px 6px;border-radius:5px;background:#e8ecf4;color:var(--acc);vertical-align:1px;margin-left:4px;white-space:nowrap}
+.src.official{background:#e3f3ee;color:var(--acc2)}.src.practice{background:#f6ecdf;color:#8a4b12}.src.bg{background:#f3e6f3;color:#7a2f7a}
+table.t{border-collapse:collapse;width:100%;margin:8px 0 14px;font-size:14px;background:#fff}
+table.t th,table.t td{border:1px solid var(--line);padding:6px 9px;vertical-align:top;text-align:left}
+table.t th{background:#eef1f7;font-weight:700}
+.tw{overflow-x:auto}
+.eq{font-family:var(--mono);background:#fff;border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:6px;padding:7px 11px;margin:6px 0;font-size:13.5px;overflow-x:auto}
+/* topic card */
+.topic{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:16px 0;break-inside:avoid-page}
+.topic-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 12px;margin-bottom:6px}
+.topic-h .no{font:700 12px/1 var(--mono);color:#fff;background:var(--ink);border-radius:6px;padding:5px 7px}
+.topic-h .slides{font:12px var(--mono);color:var(--ink2)}
+.track{margin-left:auto;display:flex;gap:6px}
+.track button{font:600 11.5px var(--sans);border:1px solid var(--line);background:#fff;border-radius:7px;padding:4px 8px;cursor:pointer;color:var(--ink2)}
+.track button.on.ok{background:var(--okbg);border-color:var(--acc2);color:var(--acc2)}
+.track button.on.weak{background:var(--warnbg);border-color:var(--warn);color:var(--warn)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px}
+.blk{margin:0}
+.blk>.lab{display:inline-block;font:700 10.5px/1 var(--mono);letter-spacing:.05em;text-transform:uppercase;color:#fff;background:var(--acc);border-radius:5px;padding:4px 6px;margin-bottom:4px}
+.blk.simple>.lab{background:#0f7b6c}.blk.defn>.lab{background:#1d2433}.blk.mem>.lab{background:#8e44ad}.blk.mist>.lab{background:var(--warn)}.blk.trick>.lab{background:#c0392b}.blk.qa>.lab{background:#2f5597}.blk.ex>.lab{background:#b8860b}.blk.vis>.lab{background:#5d6d7e}
+.blk p{margin:2px 0 6px}.blk ul{margin:2px 0 6px;padding-left:20px}
+.blk.full{grid-column:1/-1}
+.defn .d{font-family:var(--serif);font-size:15.5px;background:#f4f6fa;border-radius:6px;padding:6px 10px}
+.mem .d{background:#f6effa;border-radius:6px;padding:6px 10px;font-weight:600}
+details.ans{margin:6px 0;border:1px dashed var(--acc);border-radius:8px;padding:6px 10px;background:#fbfcff}
+details.ans>summary{cursor:pointer;font:600 13px var(--sans);color:var(--acc)}
+details.ans[open]>summary{margin-bottom:4px}
+/* visuals */
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:6px 0}
+.flow .n{border:2px solid var(--ink);border-radius:9px;padding:5px 9px;background:#fff;font-size:13px;font-weight:600}
+.flow .n.a{border-color:var(--acc);color:var(--acc)}.flow .n.g{border-color:var(--acc2);color:var(--acc2)}.flow .n.r{border-color:var(--warn);color:var(--warn)}
+.flow .ar{font-weight:700;color:var(--ink2)}
+.mind{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:10px 0}
+.mind .hub{grid-column:1/-1;text-align:center;font:700 16px var(--serif);border:3px solid var(--ink);border-radius:999px;padding:8px;background:#fff}
+.mind .br{border:1px solid var(--line);border-top:4px solid var(--acc);border-radius:10px;padding:8px 10px;background:#fff;font-size:13.5px}
+.mind .br b{display:block;margin-bottom:2px}
+.mind .br:nth-child(3n){border-top-color:var(--acc2)}.mind .br:nth-child(3n+1){border-top-color:#8e44ad}
+.daily{background:#fff;border:2px solid var(--ink);border-radius:14px;padding:14px 18px;margin:18px 0}
+.daily h3{margin-bottom:6px}
+.cols{columns:2;column-gap:26px}.cols>*{break-inside:avoid}
+.rf li{margin:4px 0}
+.sched{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin:8px 0}
+.sched label{border:1px solid var(--line);border-radius:8px;padding:6px;text-align:center;background:#fff;font-size:12.5px;cursor:pointer}
+.sched input{margin-right:4px}
+footer{margin-top:34px;font-size:12.5px;color:var(--ink2);border-top:1px solid var(--line);padding-top:10px}
+@media (max-width:760px){.grid{grid-template-columns:1fr}.cols{columns:1}.sched{grid-template-columns:repeat(3,1fr)}h1{font-size:25px}.track{margin-left:0}}
+@media print{body{max-width:none;padding:0 4mm;font-size:11.5px}.bar,.track,.sched,.noprint{display:none!important}
+  .topic{break-inside:avoid-page;border-color:#bbb}h2{break-after:avoid}details.ans>summary{display:none}details.ans{border:none;padding:0;background:none}
+  a{color:var(--ink);text-decoration:none}.toc{display:none}}
+@page{size:A4;margin:12mm 11mm 14mm}
+</style></head>
+<body data-page="cheat-sheet-2">
+<div class="kick">FTO cheat sheet · chapter 2 · Lecture 2 · slides 2.1–2.32</div><h1>Plane waves, polarization and lossy media</h1><p class="lede">From Maxwell to the wave equation; the TEM plane wave and its parameters k, λ, Z, v, n; power (Poynting); instantaneous vs complex fields; polarization; and what losses do (α, β, skin depth).</p>
+<div class="bar noprint"><a class="btn" href="/assets/cheatsheet/FTO-cheat-sheet-2.pdf" download>⤓ PDF of this page</a><a class="btn ghost" href="/assets/cheatsheet/FTO-Master-Cheat-Sheet.pdf" download>⤓ Complete cheat sheet (PDF)</a><button class="btn ghost" type="button" id="openAll">Show all answers</button><a class="btn ghost" href="/page/lecture-2" target="_top">Open Lecture 2 slides</a></div>
+<div class="note"><b>Sources.</b> Lecture 2 (slides 2.2–2.32), new sheet #3, old sheet 2a, supplementary a and b. Formulas carry their slide number; <span class="src official">official</span> = from the professor’s slides or sheets, <span class="src practice">practice</span> = practice question written for this cheat sheet, <span class="src bg">background</span> = beyond the slides.</div>
+<p class="legend noprint" id="trackSum"></p>
+<nav class="toc"><a href="#t2-1">2.1 Wave equation</a><a href="#t2-2">2.2 k, λ, Z, v, n</a><a href="#t2-3">2.3 Poynting &amp; TEM</a><a href="#t2-4">2.4 Instantaneous field</a><a href="#t2-5">2.5 Polarization</a><a href="#t2-6">2.6 Lossy media &amp; skin depth</a><a href="#map">Mind map</a><a href="#compare">Side by side</a><a href="#sheets">Professor’s tasks</a><a href="#daily">Daily sheet</a><a href="#rapid">Rapid fire</a></nav>
+<h2 id="map">Mind map of the chapter</h2><div class="mind"><div class="hub">Plane wave E = E₀ e<sup>−jk·r</sup> (2.6)</div>
+<div class="br"><b>Where from</b>free-space Maxwell → wave equation ΔE = μ₀ε₀ ∂²E/∂t² (2.3)</div>
+<div class="br"><b>Rules</b>k² = k<sub>x</sub>² + k<sub>y</sub>² + k<sub>z</sub>² · E ⊥ k · H ⊥ k · E ⊥ H (2.7, 2.8)</div>
+<div class="br"><b>Parameters</b>k = ω√(με) = 2π/λ · Z = √(μ/ε) · v = 1/√(με) = c/n</div>
+<div class="br"><b>Power</b>S = ½ E × H* · |S| = |E₀|²/(2Z)</div>
+<div class="br"><b>Polarization</b>Jones vector · (1, −j) right-hand · (1, +j) left-hand</div>
+<div class="br"><b>Losses</b>k = β − jα · σ/(ωε) decides · δ = 1/α</div></div>
+<h2>Topics (A–L)</h2><section class="topic" id="t2-1">
+<div class="topic-h"><span class="no">2.1</span><h3>From Maxwell to the wave equation; phasors</h3><span class="slides">slides 2.2–2.7</span>
+<div class="track noprint" data-id="t2-1"><button type="button" data-v="ok" class="ok">✓ mastered</button><button type="button" data-v="weak" class="weak">⚑ weak — revise</button></div></div>
+<div class="grid">
+<div class="blk simple"><span class="lab">B · In simple words</span><p>Combine Faraday and Ampère in empty space and you get one equation for E alone: the wave equation. Its solutions are waves that travel with the speed of light.</p></div>
+<div class="blk defn"><span class="lab">C · Exam definition</span><div class="d">ΔE = μ₀ε₀ ∂²E/∂t² (2.3); with sinusoidal time dependence e<sup>jωt</sup>: ΔE + k²E = 0, k² = ω²μ₀ε₀ (2.5). Plane-wave solution E = E₀ e<sup>−jk·r</sup> with k<sub>x</sub>² + k<sub>y</sub>² + k<sub>z</sub>² = k², E₀·k = 0, H₀·k = 0 (2.6, 2.7).</div></div>
+<div class="blk"><span class="lab">D · Main concept — why it matters</span><p>Phasors replace ∂/∂t by jω — every exam calculation uses them. e<sup>−jkz</sup> with time factor e<sup>jωt</sup> is a wave moving in +z.</p></div>
+<div class="blk"><span class="lab">E · Key points to memorise</span><ul><li>∂/∂t → jω</li><li>e<sup>−jkz</sup>: forward (+z) · e<sup>+jkz</sup>: backward (−z)</li><li>E and H are transverse (⊥ k) — TEM</li><li>three decoupled scalar equations for E<sub>x</sub>, E<sub>y</sub>, E<sub>z</sub></li></ul></div>
+<div class="blk ex"><span class="lab">F · Real-world example</span><p>Sunlight and a Wi-Fi signal obey the same equation — only ω differs.</p></div>
+<div class="blk mem"><span class="lab">H · Memory hook</span><div class="d">“Minus j k z = moving forward in z.”</div></div>
+<div class="blk vis full"><span class="lab">G · Visual memory</span><div class="flow"><span class="n">Faraday</span><span class="ar">+</span><span class="n">Ampère</span><span class="ar">→ curl curl →</span><span class="n a">ΔE + k²E = 0</span><span class="ar">→</span><span class="n g">E₀e<sup>−jk·r</sup></span></div></div>
+<div class="blk qa full"><span class="lab">I · Exam question <span class="src practice">practice</span></span><p>E = E₀ e<sub>y</sub> e<sup>j(ωt + kz)</sup>. In which direction does the wave travel?</p>
+<details class="ans"><summary>J · Show the perfect answer</summary><p>Constant phase: ωt + kz = const ⇒ z decreases as t grows ⇒ the wave travels in <b>−z</b>.</p></details></div>
+<div class="blk mist"><span class="lab">K · Common mistake</span><p>Reading the direction from the sign of z alone without the time convention.</p></div>
+<div class="blk trick"><span class="lab">L · Professor’s trick</span><p>He may write e<sup>j(ωt − kz)</sup> (sheet 2a style) — the real part is cos(ωt − kz), still +z.</p></div>
+</div></section><section class="topic" id="t2-2">
+<div class="topic-h"><span class="no">2.2</span><h3>Wave parameters: wave number, wavelength, impedance, velocity, refractive index</h3><span class="slides">slides 2.13–2.17</span>
+<div class="track noprint" data-id="t2-2"><button type="button" data-v="ok" class="ok">✓ mastered</button><button type="button" data-v="weak" class="weak">⚑ weak — revise</button></div></div>
+<div class="grid">
+<div class="blk simple"><span class="lab">B · In simple words</span><p>A material slows the wave down by the factor n and shortens its wavelength by n; its impedance (E/H ratio) is Z₀ divided by √εᵣ (for μᵣ = 1).</p></div>
+<div class="blk defn"><span class="lab">C · Exam definition</span><div class="d">k = ω√(με) = 2π/λ; v<sub>p</sub> = ω/k = λf = 1/√(με) = c₀/n; Z = E/H = √(μ/ε) = Z₀√(μᵣ/εᵣ), Z₀ = 376.73 Ω; n = √(μᵣεᵣ); λ = λ₀/n.</div></div>
+<div class="blk"><span class="lab">D · Main concept — why it matters</span><p>These five numbers describe a TEM wave completely. Most exam tasks start with them (sheet #3.1: 20 MHz in εᵣ = 9).</p></div>
+<div class="blk"><span class="lab">E · Key points to memorise</span><ul><li>Z falls with √εᵣ, n rises with √εᵣ</li><li>λ = λ₀/n, v = c₀/n, f stays the same at interfaces</li><li>Z₀ = √(μ₀/ε₀) = 376.73 Ω ≈ 120π Ω</li></ul></div>
+<div class="blk ex"><span class="lab">F · Real-world example</span><p>Sheet #3.1 (official): 20 MHz, εᵣ = 9 ⇒ n = 3, λ₀ = 15 m ⇒ λ = 5 m, k = 2π/5 = 1.257 rad/m, Z = 376.7/3 = 125.6 Ω, v = 10⁸ m/s.</p></div>
+<div class="blk mem"><span class="lab">H · Memory hook</span><div class="d">“In a dense medium everything shrinks by n — except k (grows) and f (fixed).”</div></div>
+<div class="blk vis full"><span class="lab">G · Visual memory</span><div class="tw"><table class="t"><tr><th>into a medium with n</th><th>k</th><th>λ</th><th>v</th><th>Z (μᵣ = 1)</th><th>f</th></tr><tr><td>effect</td><td>× n</td><td>÷ n</td><td>÷ n</td><td>÷ n</td><td>same</td></tr></table></div></div>
+<div class="blk qa full"><span class="lab">I · Exam question <span class="src practice">practice</span></span><p>Supplementary a (official): a plane wave in a lossless medium with Z = 150 Ω has E = 10 e<sup>−j4πz</sup> e<sub>x</sub> V/m. Find H and f for μ = μ₀.</p>
+<details class="ans"><summary>J · Show the perfect answer</summary><p>H = E/Z in e<sub>y</sub> (E × H along +z): H = (10/150) e<sup>−j4πz</sup> e<sub>y</sub> = 0.0667 e<sup>−j4πz</sup> e<sub>y</sub> A/m. Z = Z₀/√εᵣ ⇒ √εᵣ = 376.7/150 = 2.51 = n. k = 4π rad/m ⇒ λ = 0.5 m in the medium, λ₀ = nλ = 1.256 m ⇒ f = c/λ₀ = 239 MHz.</p></details></div>
+<div class="blk mist"><span class="lab">K · Common mistake</span><p>Z = Z₀/εᵣ (no root) or λ = λ₀·n.</p></div>
+<div class="blk trick"><span class="lab">L · Professor’s trick</span><p>He gives Z instead of εᵣ (suppl. a) — work backwards with n = Z₀/Z.</p></div>
+</div></section><section class="topic" id="t2-3">
+<div class="topic-h"><span class="no">2.3</span><h3>TEM wave and the Poynting vector</h3><span class="slides">slides 2.8–2.12</span>
+<div class="track noprint" data-id="t2-3"><button type="button" data-v="ok" class="ok">✓ mastered</button><button type="button" data-v="weak" class="weak">⚑ weak — revise</button></div></div>
+<div class="grid">
+<div class="blk simple"><span class="lab">B · In simple words</span><p>In a plane wave E, H and the direction of travel are all at right angles. The Poynting vector says how much power flows through one square metre, and in which direction.</p></div>
+<div class="blk defn"><span class="lab">C · Exam definition</span><div class="d">S(r,t) = E × H; time average of the complex fields: S = ½ E × H*; magnitude |S| = ½|E₀|²/Z (2.11, 2.12).</div></div>
+<div class="blk"><span class="lab">D · Main concept — why it matters</span><p>E × H must point along k — the quickest check of a derived H-field.</p></div>
+<div class="blk"><span class="lab">E · Key points to memorise</span><ul><li>E ⊥ H ⊥ k (TEM)</li><li>S = ½ Re{E × H*} [W/m²]</li><li>E₀ = 100 V/m in air ⇒ |S| = 13.3 W/m²</li></ul></div>
+<div class="blk ex"><span class="lab">F · Real-world example</span><p>Bright sunlight ≈ 1 kW/m² ⇒ E₀ = √(2·377·1000) ≈ 870 V/m.</p></div>
+<div class="blk mem"><span class="lab">H · Memory hook</span><div class="d">“<b>E</b>very <b>H</b>ero <b>S</b>hoots forward”: E × H = S.</div></div>
+<div class="blk vis full"><span class="lab">G · Visual memory</span><div class="flow"><span class="n a">E (x)</span><span class="ar">×</span><span class="n g">H (y)</span><span class="ar">=</span><span class="n r">S (z, direction of travel)</span></div></div>
+<div class="blk qa full"><span class="lab">I · Exam question <span class="src practice">practice</span></span><p>E = E₀ e<sub>x</sub> e<sup>−jkz</sup>. Which direction must H have, and why?</p>
+<details class="ans"><summary>J · Show the perfect answer</summary><p>+e<sub>y</sub>: E × H must be along +z (direction of travel): e<sub>x</sub> × e<sub>y</sub> = e<sub>z</sub>. H = (E₀/Z) e<sub>y</sub> e<sup>−jkz</sup>.</p></details></div>
+<div class="blk mist"><span class="lab">K · Common mistake</span><p>Forgetting the ½ for time-averaged power, or using H instead of H*.</p></div>
+<div class="blk trick"><span class="lab">L · Professor’s trick</span><p>For a wave in −z (e<sup>+jkz</sup>) with E along x, H points along −y.</p></div>
+</div></section><section class="topic" id="t2-4">
+<div class="topic-h"><span class="no">2.4</span><h3>Complex ↔ instantaneous (real-valued) field</h3><span class="slides">slides 2.4, 2.18 · sheet #3.3, old 2a</span>
+<div class="track noprint" data-id="t2-4"><button type="button" data-v="ok" class="ok">✓ mastered</button><button type="button" data-v="weak" class="weak">⚑ weak — revise</button></div></div>
+<div class="grid">
+<div class="blk simple"><span class="lab">B · In simple words</span><p>The complex field is a short-hand. The real field you could measure is the real part of (complex field × e<sup>jωt</sup>). A factor j means “a quarter period later”.</p></div>
+<div class="blk defn"><span class="lab">C · Exam definition</span><div class="d">E(z,t) = Re{E(z) e<sup>jωt</sup>}; j = e<sup>jπ/2</sup>: Re{j e<sup>j(ωt−kz)</sup>} = cos(ωt − kz + π/2) = −sin(ωt − kz).</div></div>
+<div class="blk"><span class="lab">D · Main concept — why it matters</span><p>Asked in five sheet tasks. Each component gets its own phase; the j between x and y is what makes circular polarization.</p></div>
+<div class="blk"><span class="lab">E · Key points to memorise</span><ul><li>Re{e<sup>j(ωt−kz)</sup>} = cos(ωt − kz)</li><li>Re{j·e<sup>j(ωt−kz)</sup>} = −sin(ωt − kz)</li><li>Re{−j·e<sup>j(ωt−kz)</sup>} = +sin(ωt − kz)</li></ul></div>
+<div class="blk ex"><span class="lab">F · Real-world example</span><p>Old sheet 2a (official): E = E₀(e<sub>x</sub> + j e<sub>y</sub>)e<sup>j(ωt−kz)</sup> ⇒ E(z,t) = E₀[cos(ωt−kz) e<sub>x</sub> − sin(ωt−kz) e<sub>y</sub>].</p></div>
+<div class="blk mem"><span class="lab">H · Memory hook</span><div class="d">“j = jump a quarter turn ahead”: cos → −sin.</div></div>
+<div class="blk vis full"><span class="lab">G · Visual memory</span><div class="flow"><span class="n">1</span><span class="ar">→</span><span class="n a">cos</span><span class="ar">|</span><span class="n">j</span><span class="ar">→</span><span class="n a">−sin</span><span class="ar">|</span><span class="n">−j</span><span class="ar">→</span><span class="n a">+sin</span></div></div>
+<div class="blk qa full"><span class="lab">I · Exam question <span class="src practice">practice</span></span><p>Write the instantaneous field of E = 3 e<sub>y</sub> e<sup>−j2πz</sup> e<sup>−jπ/4</sup> V/m in air (f = 300 MHz, so k = 2π rad/m).</p>
+<details class="ans"><summary>J · Show the perfect answer</summary><p>E(z,t) = Re{3 e<sup>−jπ/4</sup> e<sup>j(ωt − 2πz)</sup>} e<sub>y</sub> = 3 cos(2π·3·10⁸ t − 2πz − π/4) e<sub>y</sub> V/m.</p></details></div>
+<div class="blk mist"><span class="lab">K · Common mistake</span><p>Taking the real part before multiplying with e<sup>jωt</sup>.</p></div>
+<div class="blk trick"><span class="lab">L · Professor’s trick</span><p>“The time dependence can be neglected” (old 2) — for b and c, but part a still wants the real-valued field.</p></div>
+</div></section><section class="topic" id="t2-5">
+<div class="topic-h"><span class="no">2.5</span><h3>Polarization and the Jones vector</h3><span class="slides">slides 2.18–2.21</span>
+<div class="track noprint" data-id="t2-5"><button type="button" data-v="ok" class="ok">✓ mastered</button><button type="button" data-v="weak" class="weak">⚑ weak — revise</button></div></div>
+<div class="grid">
+<div class="blk simple"><span class="lab">B · In simple words</span><p>Polarization is the path the tip of the E-vector draws over time at one place: a line, a circle or an ellipse.</p></div>
+<div class="blk defn"><span class="lab">C · Exam definition</span><div class="d">E = E₀(e<sub>x</sub>, e<sub>y</sub>)ᵀe<sup>−jkz</sup>e<sup>jωt</sup>, (e<sub>x</sub>, e<sub>y</sub>) = Jones vector. Slide 2.20: right-hand circular (clockwise) (1/√2)(1, −j); left-hand circular (counter-clockwise) (1/√2)(1, +j); linear: equal phases; elliptical: otherwise.</div></div>
+<div class="blk"><span class="lab">D · Main concept — why it matters</span><p>Equal amplitudes + 90° phase difference = circular. Sum of a right-hand and a left-hand circular wave of equal amplitude = linear (sheet #3.4).</p></div>
+<div class="blk"><span class="lab">E · Key points to memorise</span><ul><li>(1, 0), (0, 1), (1, 1): linear</li><li>(1, −j): RHC (clockwise) · (1, +j): LHC — slide 2.20 convention</li><li>unequal amplitudes or phase ≠ 0, 90°: elliptical</li></ul></div>
+<div class="blk ex"><span class="lab">F · Real-world example</span><p>Satellite TV uses circular polarization so the receiving dish does not need to be rotated.</p></div>
+<div class="blk mem"><span class="lab">H · Memory hook</span><div class="d">“<b>Minus</b> j → clockwise like a <b>m</b>inute hand → <b>right</b>-hand (slide 2.20).”</div></div>
+<div class="blk vis full"><span class="lab">G · Visual memory</span><div class="tw"><table class="t"><tr><th>Jones</th><th>(1, 0)</th><th>(1, 1)/√2</th><th>(1, −j)/√2</th><th>(1, +j)/√2</th><th>(2, j)</th></tr><tr><td>type</td><td>linear x</td><td>linear 45°</td><td>right-hand circ.</td><td>left-hand circ.</td><td>elliptical</td></tr></table></div></div>
+<div class="blk qa full"><span class="lab">I · Exam question <span class="src practice">practice</span></span><p>Add a right-hand and a left-hand circular wave of equal amplitude E₀/√2. Result?</p>
+<details class="ans"><summary>J · Show the perfect answer</summary><p>(1, −j) + (1, +j) = (2, 0) ⇒ linear polarization along x with amplitude √2·E₀ (sheet #3.4).</p></details></div>
+<div class="blk mist"><span class="lab">K · Common mistake</span><p>Mixing the hand convention between sources — always use the slide 2.20 one in this exam.</p></div>
+<div class="blk trick"><span class="lab">L · Professor’s trick</span><p>Reflection at normal incidence: the reflected wave keeps the same Jones vector (both components × r) but travels the other way — relative to its new direction of travel it rotates the other way, so it has the <b>opposite</b> hand. (The practice file “Twisted Questions” Q6 says it keeps its hand — that is wrong.)</p></div>
+</div></section><section class="topic" id="t2-6">
+<div class="topic-h"><span class="no">2.6</span><h3>Waves in lossy media: α, β, good conductor, skin depth</h3><span class="slides">slides 2.22–2.32</span>
+<div class="track noprint" data-id="t2-6"><button type="button" data-v="ok" class="ok">✓ mastered</button><button type="button" data-v="weak" class="weak">⚑ weak — revise</button></div></div>
+<div class="grid">
+<div class="blk simple"><span class="lab">B · In simple words</span><p>In a lossy material the wave gets weaker as it travels. α says how fast it dies away, β how fast its phase turns. In a metal it dies within the skin depth δ.</p></div>
+<div class="blk defn"><span class="lab">C · Exam definition</span><div class="d">Complex permittivity ε = ε − jσ/ω (2.23); k = β − jα, E = E₀e<sup>−αz</sup>e<sup>−jβz</sup> (2.27); α = ω√(με/2)·√(√(1+(σ/ωε)²) − 1), β = ω√(με/2)·√(√(1+(σ/ωε)²) + 1) (2.28); good conductor σ ≫ ωε: α ≈ β ≈ √(ωμσ/2); δ = 1/α = √(2/(ωμσ)) = 1/√(πfμσ) (2.32).</div></div>
+<div class="blk"><span class="lab">D · Main concept — why it matters</span><p>Always check σ/(ωε) first: ≫ 1 good conductor (short formulas), ≪ 1 low loss, around 1 — only the general formula of slide 2.28 is valid.</p></div>
+<div class="blk"><span class="lab">E · Key points to memorise</span><ul><li>δ = 1/α always; √(2/ωμσ) only for good conductors</li><li>after δ the field is 1/e = 37 %, the power 13.5 %</li><li>copper at 1 GHz: δ ≈ 2.1 µm</li><li>σ/(ωε) = loss tangent tan δ (slide 5.28)</li></ul></div>
+<div class="blk ex"><span class="lab">F · Real-world example</span><p>Microwave oven door mesh and the copper wall of sheet #3.5: three skin depths (≈ 4 µm at 2.45 GHz) already damp the field by e⁻³ ≈ 5 %.</p></div>
+<div class="blk mem"><span class="lab">H · Memory hook</span><div class="d">“<b>Check the ratio before the formula</b>” — σ over ωε.</div></div>
+<div class="blk vis full"><span class="lab">G · Visual memory</span><div class="flow"><span class="n">compute σ/(ωε)</span><span class="ar">→</span><span class="n g">≫ 1: good conductor, √(ωμσ/2)</span><span class="ar">|</span><span class="n r">≈ 0.01…10: general 2.28</span><span class="ar">|</span><span class="n a">σ = 0: lossless</span></div></div>
+<div class="blk qa full"><span class="lab">I · Exam question <span class="src practice">practice</span></span><p>Steak at 2.45 GHz (σ = 1 S/m, εᵣ = 40): skin depth? (new sheet #6.4, official)</p>
+<details class="ans"><summary>J · Show the perfect answer</summary><p>σ/(ωε) = 1/(2π·2.45·10⁹·8.854·10⁻¹²·40) = 0.18 — not a good conductor ⇒ general α (2.28): α = 29.7 1/m ⇒ δ = 1/α = 33.7 mm. (Good-conductor formula would give a wrong 10.2 mm.)</p></details></div>
+<div class="blk mist"><span class="lab">K · Common mistake</span><p>Using δ = √(2/(ωμσ)) for every material.</p></div>
+<div class="blk trick"><span class="lab">L · Professor’s trick</span><p>He gives σ “= 1” without units and a high εᵣ, so σ/(ωε) is small — exactly where the shortcut fails.</p></div>
+</div></section>
+<h2 id="compare">Side by side — do not mix these up</h2><div class="tw"><table class="t"><tr><th></th><th>lossless dielectric</th><th>lossy (general)</th><th>good conductor</th></tr>
+<tr><td>condition</td><td>σ = 0</td><td>any σ/(ωε)</td><td>σ ≫ ωε</td></tr>
+<tr><td>α</td><td>0</td><td>slide 2.28</td><td>√(ωμσ/2)</td></tr>
+<tr><td>β</td><td>ω√(με)</td><td>slide 2.28</td><td>√(ωμσ/2)</td></tr>
+<tr><td>Z</td><td>√(μ/ε) real</td><td>complex</td><td>(1 + j)√(ωμ/(2σ))</td></tr></table></div>
+<div class="tw"><table class="t"><tr><th>linear</th><th>circular</th><th>elliptical</th></tr><tr><td>components in phase (0° or 180°)</td><td>equal amplitude, ±90°</td><td>everything else</td></tr></table></div>
+<h2 id="sheets">How the professor asks this chapter</h2><div class="tw"><table class="t"><tr><th>Sheet task</th><th>Pattern</th></tr>
+<tr><td>#3.1 (official)</td><td>k, λ, Z, v at 20 MHz, εᵣ = 9</td></tr>
+<tr><td>#3.2 (official)</td><td>given H(z,t) = 2e<sub>x</sub> cos(ωt − kz) at 1 GHz in ε = 5ε₀ → k and E via Maxwell</td></tr>
+<tr><td>#3.3, old 2a (official)</td><td>instantaneous field of a complex field with j</td></tr>
+<tr><td>#3.4 (official)</td><td>LHCP + RHCP = linear</td></tr>
+<tr><td>#3.5 (official)</td><td>copper oven wall: thickness = 3δ</td></tr>
+<tr><td>suppl. a, b (official)</td><td>H, f and E(z,t) from a given field; oblique k = (k<sub>x</sub> + k<sub>z</sub>)/√2 direction → E(r), E(r,t)</td></tr></table></div>
+<h2 id="daily">Daily revision sheet</h2><div class="daily"><div class="cols">
+<div><h4>Essential definitions</h4><ul><li>TEM: E and H transverse to k</li><li>phasor: ∂/∂t → jω</li><li>Jones vector: (e<sub>x</sub>, e<sub>y</sub>) amplitudes + phases</li><li>skin depth δ = depth where the field is 1/e</li></ul></div>
+<div><h4>Formulas (with slide)</h4><div class="eq">k = ω√(με) = 2π/λ, v = 1/√(με) = c/n (2.14–2.17)</div><div class="eq">Z = √(μ/ε), Z₀ = 376.73 Ω (2.15)</div><div class="eq">S = ½E×H*, |S| = |E₀|²/(2Z) (2.11, 2.12)</div><div class="eq">k = β − jα, α/β slide 2.28</div><div class="eq">δ = 1/α = √(2/(ωμσ)) (2.32)</div></div>
+<div><h4>Must-remember facts</h4><ul><li>f does not change in a new medium</li><li>RHC (1, −j) clockwise, LHC (1, +j) — slide 2.20</li><li>good conductor: α = β</li><li>Z₀ ≈ 120π Ω</li></ul></div>
+<div><h4>Exam traps</h4><ul><li>Z = Z₀/√εᵣ, not /εᵣ</li><li>check σ/(ωε) before using a shortcut</li><li>reflected circular wave flips its hand</li><li>e<sup>+jkz</sup> = wave in −z</li></ul></div>
+</div></div>
+<h2 id="rapid">Rapid fire — answer aloud, then check</h2><ol class="rf"><li>k in a medium with n = 2 at 1 GHz?<details class="ans"><summary>answer</summary>k = 2π·10⁹·2/(3·10⁸) = 41.9 rad/m.</details></li><li>Z of a non-magnetic medium with εᵣ = 4?<details class="ans"><summary>answer</summary>376.7/2 = 188.4 Ω.</details></li><li>Which Jones vector is left-hand circular on the slides?<details class="ans"><summary>answer</summary>(1, +j)/√2 (slide 2.20).</details></li><li>Re{j e<sup>j(ωt−kz)</sup>} = ?<details class="ans"><summary>answer</summary>−sin(ωt − kz).</details></li><li>Good-conductor condition?<details class="ans"><summary>answer</summary>σ ≫ ωε.</details></li><li>Field left after 3 skin depths?<details class="ans"><summary>answer</summary>e⁻³ ≈ 5 %.</details></li><li>|S| for E₀ = 100 V/m in air?<details class="ans"><summary>answer</summary>100²/(2·376.7) = 13.3 W/m².</details></li><li>Does f change when the wave enters glass?<details class="ans"><summary>answer</summary>No — λ and v change, f stays.</details></li></ol>
+<h2 class="noprint">Spaced repetition for this page</h2><p class="legend noprint">Tick each revision when done (saved in this browser). Day 1 learn · Day 2 first revision · Day 4 · Day 7 · Day 14 · Day 30 long-term test. Revise the topics marked ⚑ weak first.</p><div class="sched noprint"><label><input type="checkbox" value="1">Day 1</label><label><input type="checkbox" value="2">Day 2</label><label><input type="checkbox" value="4">Day 4</label><label><input type="checkbox" value="7">Day 7</label><label><input type="checkbox" value="14">Day 14</label><label><input type="checkbox" value="30">Day 30</label></div>
+<footer>FTO master cheat sheet · built from the professor’s slides (Lectures 1–9, WS 2026/27) and exercise sheets. Practice questions are marked “practice”; nothing here is presented as a real past exam question.</footer>
+<script>
+(function(){
+  const KEY='cs.track.'+document.body.dataset.page;
+  const load=()=>{try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return {}}};
+  const save=(v)=>{try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}};
+  const st=load();
+  document.querySelectorAll('.track').forEach((t)=>{
+    const id=t.dataset.id;
+    const paint=()=>t.querySelectorAll('button').forEach((b)=>b.classList.toggle('on',st[id]===b.dataset.v));
+    t.querySelectorAll('button').forEach((b)=>b.addEventListener('click',()=>{st[id]=st[id]===b.dataset.v?undefined:b.dataset.v;save(st);paint();summary();}));
+    paint();
+  });
+  document.querySelectorAll('.sched input').forEach((c)=>{c.checked=!!st['day'+c.value];c.addEventListener('change',()=>{st['day'+c.value]=c.checked;save(st);});});
+  function summary(){const el=document.getElementById('trackSum');if(!el)return;const ids=[...document.querySelectorAll('.track')].map(t=>t.dataset.id);
+    const ok=ids.filter(i=>st[i]==='ok').length,weak=ids.filter(i=>st[i]==='weak');
+    el.innerHTML=`<b>${ok}/${ids.length}</b> topics mastered · <b>${weak.length}</b> marked weak`+(weak.length?' — revise first: '+weak.map(i=>{const h=document.querySelector(`[data-id="${i}"]`).closest('.topic').querySelector('h3').textContent;return `<a href="#${i}">${h}</a>`}).join(', '):'');}
+  summary();
+  const all=document.getElementById('openAll');
+  if(all)all.addEventListener('click',()=>{const open=all.dataset.open!=='1';document.querySelectorAll('details.ans').forEach(d=>d.open=open);all.dataset.open=open?'1':'0';all.textContent=open?'Hide all answers':'Show all answers';});
+  window.addEventListener('beforeprint',()=>document.querySelectorAll('details.ans').forEach(d=>d.open=true));
+})();
+</script>
+</body></html>

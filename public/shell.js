@@ -4,7 +4,7 @@
 
 const Shell = (() => {
   const { esc, ICONS, store } = Hub;
-  const SHORT = { lectures: 'Lecture slides', newexercises: 'New exercises', exercises: 'Exercises', books: 'Book', guides: 'Exam guides', concepts: 'Concepts', reference: 'Reference', other: 'Other' };
+  const SHORT = { lectures: 'Lecture slides', newexercises: 'New exercises', cheatsheet: 'Cheat sheet', exercises: 'Exercises', books: 'Book', guides: 'Exam guides', concepts: 'Concepts', reference: 'Reference', other: 'Other' };
   const SS = (k, v) => { try { if (v === undefined) return sessionStorage.getItem(k); sessionStorage.setItem(k, v); } catch { return null; } };
   const narrow = () => matchMedia('(max-width: 900px)').matches;
   let side, nav, data = null, active = null, filter = '';
@@ -22,7 +22,7 @@ const Shell = (() => {
     if (filter) return true;
     const m = openMap();
     if (id in m) return m[id];
-    return active ? id === active.category : id === 'lectures' || id === 'newexercises' || id === 'exercises';
+    return active ? id === active.category : id === 'lectures' || id === 'newexercises' || id === 'cheatsheet' || id === 'exercises';
   }
   function setOpen(id, on) { const m = openMap(); m[id] = on; store.set('hub.side.open', m); }
 

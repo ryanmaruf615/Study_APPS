@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FTO Cheat Sheet 8 — Impedance, efficiency, arrays and link budgets</title><style>
+:root{--paper:#fbfaf6;--ink:#1d2433;--ink2:#4a5468;--line:#d9dde6;--acc:#2f5597;--acc2:#0f7b6c;--warn:#a2401a;--warnbg:#fff1e8;--okbg:#eaf6f2;--qbg:#eef3fc;--card:#ffffff;--hl:#fff6cc;
+  --mono:"JetBrains Mono","Cascadia Code",Consolas,Menlo,monospace;--sans:"Inter","Segoe UI",system-ui,-apple-system,sans-serif;--serif:Georgia,"Times New Roman",serif}
+*{box-sizing:border-box}
+html{background:var(--paper)}
+body{margin:0 auto;max-width:1060px;padding:26px 22px 60px;font:15px/1.6 var(--sans);color:var(--ink);background:var(--paper)}
+h1{font:700 30px/1.2 var(--serif);margin:6px 0 8px}
+h2{font:700 21px/1.3 var(--serif);margin:34px 0 10px;padding-top:8px;border-top:2px solid var(--ink)}
+h3{font:700 17px/1.35 var(--sans);margin:0}
+h4{font:700 14px/1.4 var(--sans);margin:14px 0 4px}
+a{color:var(--acc)}
+code,.m{font-family:var(--mono);font-size:.92em}
+.kick{font:600 12px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--acc2)}
+.lede{color:var(--ink2);font-size:15.5px;margin:4px 0 12px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0 6px}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:7px 13px;border-radius:9px;border:1px solid var(--acc);background:var(--acc);color:#fff;text-decoration:none;font:600 13px/1 var(--sans);cursor:pointer}
+.btn.ghost{background:transparent;color:var(--acc)}
+.legend{font-size:12.5px;color:var(--ink2)}
+.toc{display:flex;flex-wrap:wrap;gap:6px 14px;font:12.5px/1.5 var(--mono);margin:10px 0 4px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff}
+.toc a{text-decoration:none}
+.note{background:var(--qbg);border-left:4px solid var(--acc);padding:10px 14px;border-radius:0 8px 8px 0;margin:10px 0}
+.warn{background:var(--warnbg);border-left:4px solid var(--warn);padding:10px 14px;border-radius:0 8px 8px 0;margin:10px 0}
+.ok{background:var(--okbg);border-left:4px solid var(--acc2);padding:10px 14px;border-radius:0 8px 8px 0;margin:10px 0}
+.src{display:inline-block;font:600 10.5px/1 var(--mono);padding:3px 6px;border-radius:5px;background:#e8ecf4;color:var(--acc);vertical-align:1px;margin-left:4px;white-space:nowrap}
+.src.official{background:#e3f3ee;color:var(--acc2)}.src.practice{background:#f6ecdf;color:#8a4b12}.src.bg{background:#f3e6f3;color:#7a2f7a}
+table.t{border-collapse:collapse;width:100%;margin:8px 0 14px;font-size:14px;background:#fff}
+table.t th,table.t td{border:1px solid var(--line);padding:6px 9px;vertical-align:top;text-align:left}
+table.t th{background:#eef1f7;font-weight:700}
+.tw{overflow-x:auto}
+.eq{font-family:var(--mono);background:#fff;border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:6px;padding:7px 11px;margin:6px 0;font-size:13.5px;overflow-x:auto}
+/* topic card */
+.topic{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:16px 0;break-inside:avoid-page}
+.topic-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 12px;margin-bottom:6px}
+.topic-h .no{font:700 12px/1 var(--mono);color:#fff;background:var(--ink);border-radius:6px;padding:5px 7px}
+.topic-h .slides{font:12px var(--mono);color:var(--ink2)}
+.track{margin-left:auto;display:flex;gap:6px}
+.track button{font:600 11.5px var(--sans);border:1px solid var(--line);background:#fff;border-radius:7px;padding:4px 8px;cursor:pointer;color:var(--ink2)}
+.track button.on.ok{background:var(--okbg);border-color:var(--acc2);color:var(--acc2)}
+.track button.on.weak{background:var(--warnbg);border-color:var(--warn);color:var(--warn)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px}
+.blk{margin:0}
+.blk>.lab{display:inline-block;font:700 10.5px/1 var(--mono);letter-spacing:.05em;text-transform:uppercase;color:#fff;background:var(--acc);border-radius:5px;padding:4px 6px;margin-bottom:4px}
+.blk.simple>.lab{background:#0f7b6c}.blk.defn>.lab{background:#1d2433}.blk.mem>.lab{background:#8e44ad}.blk.mist>.lab{background:var(--warn)}.blk.trick>.lab{background:#c0392b}.blk.qa>.lab{background:#2f5597}.blk.ex>.lab{background:#b8860b}.blk.vis>.lab{background:#5d6d7e}
+.blk p{margin:2px 0 6px}.blk ul{margin:2px 0 6px;padding-left:20px}
+.blk.full{grid-column:1/-1}
+.defn .d{font-family:var(--serif);font-size:15.5px;background:#f4f6fa;border-radius:6px;padding:6px 10px}
+.mem .d{background:#f6effa;border-radius:6px;padding:6px 10px;font-weight:600}
+details.ans{margin:6px 0;border:1px dashed var(--acc);border-radius:8px;padding:6px 10px;background:#fbfcff}
+details.ans>summary{cursor:pointer;font:600 13px var(--sans);color:var(--acc)}
+details.ans[open]>summary{margin-bottom:4px}
+/* visuals */
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:6px 0}
+.flow .n{border:2px solid var(--ink);border-radius:9px;padding:5px 9px;background:#fff;font-size:13px;font-weight:600}
+.flow .n.a{border-color:var(--acc);color:var(--acc)}.flow .n.g{border-color:var(--acc2);color:var(--acc2)}.flow .n.r{border-color:var(--warn);color:var(--warn)}
+.flow .ar{font-weight:700;color:var(--ink2)}
+.mind{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:10px 0}
+.mind .hub{grid-column:1/-1;text-align:center;font:700 16px var(--serif);border:3px solid var(--ink);border-radius:999px;padding:8px;background:#fff}
+.mind .br{border:1px solid var(--line);border-top:4px solid var(--acc);border-radius:10px;padding:8px 10px;background:#fff;font-size:13.5px}
+.mind .br b{display:block;margin-bottom:2px}
+.mind .br:nth-child(3n){border-top-color:var(--acc2)}.mind .br:nth-child(3n+1){border-top-color:#8e44ad}
+.daily{background:#fff;border:2px solid var(--ink);border-radius:14px;padding:14px 18px;margin:18px 0}
+.daily h3{margin-bottom:6px}
+.cols{columns:2;column-gap:26px}.cols>*{break-inside:avoid}
+.rf li{margin:4px 0}
+.sched{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin:8px 0}
+.sched label{border:1px solid var(--line);border-radius:8px;padding:6px;text-align:center;background:#fff;font-size:12.5px;cursor:pointer}
+.sched input{margin-right:4px}
+footer{margin-top:34px;font-size:12.5px;color:var(--ink2);border-top:1px solid var(--line);padding-top:10px}
+@media (max-width:760px){.grid{grid-template-columns:1fr}.cols{columns:1}.sched{grid-template-columns:repeat(3,1fr)}h1{font-size:25px}.track{margin-left:0}}
+@media print{body{max-width:none;padding:0 4mm;font-size:11.5px}.bar,.track,.sched,.noprint{display:none!important}
+  .topic{break-inside:avoid-page;border-color:#bbb}h2{break-after:avoid}details.ans>summary{display:none}details.ans{border:none;padding:0;background:none}
+  a{color:var(--ink);text-decoration:none}.toc{display:none}}
+@page{size:A4;margin:12mm 11mm 14mm}
+</style></head>
+<body data-page="cheat-sheet-8">
+<div class="kick">FTO cheat sheet · chapter 8 · Lecture 8 · slides 8.1–8.44</div><h1>Impedance, efficiency, arrays and link budgets</h1><p class="lede">Feeding an antenna (input impedance, radiation and loss resistance, efficiency), combining antennas (pattern multiplication, linear and phased arrays) and connecting them (effective aperture, Friis equation, link budget in dB).</p>
+<div class="bar noprint"><a class="btn" href="/assets/cheatsheet/FTO-cheat-sheet-8.pdf" download>⤓ PDF of this page</a><a class="btn ghost" href="/assets/cheatsheet/FTO-Master-Cheat-Sheet.pdf" download>⤓ Complete cheat sheet (PDF)</a><button class="btn ghost" type="button" id="openAll">Show all answers</button><a class="btn ghost" href="/page/lecture-8" target="_top">Open Lecture 8 slides</a></div>
+<div class="note"><b>Sources.</b> Lecture 8 (slides 8.1–8.44), old sheets 9, 11, 12 and 14 (WS 2025/26), practice file “Antenna Array Exam Exercise”. Formulas carry their slide number; <span class="src official">official</span> = from the professor’s slides or sheets, <span class="src practice">practice</span> = practice question written for this cheat sheet, <span class="src bg">background</span> = beyond the slides.</div>
+<p class="legend noprint" id="trackSum"></p>
+<nav class="toc"><a href="#t8-1">8.1 Impedance &amp; efficiency</a><a href="#t8-2">8.2 Pattern multiplication</a><a href="#t8-3">8.3 Linear array</a><a href="#t8-4">8.4 Phased array</a><a href="#t8-5">8.5 Friis &amp; link budget</a><a href="#t8-6">8.6 Effective aperture</a><a href="#map">Mind map</a><a href="#compare">Side by side</a><a href="#sheets">Professor’s tasks</a><a href="#daily">Daily sheet</a><a href="#rapid">Rapid fire</a></nav>
+<h2 id="map">Mind map of the chapter</h2><div class="mind"><div class="hub">From the transmitter to the receiver</div>
+<div class="br"><b>Feed</b>Z<sub>A</sub> = R<sub>A</sub> + jX<sub>A</sub>, R<sub>A</sub> = R<sub>L</sub> + R<sub>rad</sub> (8.2)</div>
+<div class="br"><b>Efficiency</b>ε<sub>rad</sub> = R<sub>rad</sub>/(R<sub>rad</sub> + R<sub>L</sub>) (8.4)</div>
+<div class="br"><b>Arrays</b>pattern = element factor × array factor (8.10)</div>
+<div class="br"><b>N elements</b>AF = sin(Nψ/2)/(N sin(ψ/2)), ψ = kd cosθ + α (8.28)</div>
+<div class="br"><b>Beam numbers</b>HPBW ≈ 0.886λ/(Nd), D₀ ≈ 2Nd/λ, SLL (8.22–8.24)</div>
+<div class="br"><b>Link</b>P<sub>R</sub> = P<sub>T</sub> G<sub>T</sub> G<sub>R</sub> (λ/4πr)², a<sub>e</sub> = λ²G/4π (8.40, 8.41)</div></div>
+<h2>Topics (A–L)</h2><section class="topic" id="t8-1">
+<div class="topic-h"><span class="no">8.1</span><h3>Input impedance, radiation and loss resistance, radiation efficiency</h3><span class="slides">slides 8.2–8.5</span>
+<div class="track noprint" data-id="t8-1"><button type="button" data-v="ok" class="ok">✓ mastered</button><button type="button" data-v="weak" class="weak">⚑ weak — revise</button></div></div>
+<div class="grid">
+<div class="blk simple"><span class="lab">B · In simple words</span><p>Seen from the cable, an antenna looks like a resistor plus a reactance. Part of the resistance stands for power that is radiated (good), part for power that heats the wire (loss).</p></div>
+<div class="blk defn"><span class="lab">C · Exam definition</span><div class="d">Z<sub>A</sub> = R<sub>A</sub> + jX<sub>A</sub>, R<sub>A</sub> = R<sub>L</sub> + R<sub>rad</sub> (8.2); R<sub>rad</sub> = 2P<sub>rad</sub>/|I<sub>A</sub>|²; ideal dipole R<sub>rad</sub> = 80π²(Δl/λ)², short dipole R<sub>rad</sub> = 20π²(l/λ)² (8.3); R<sub>L,ideal</sub> ≈ (l/(2πa))R<sub>s</sub>, R<sub>s</sub> = √(ωμ/(2σ)), R<sub>L,short</sub> = ⅓R<sub>L,ideal</sub>; ε<sub>rad</sub> = R<sub>rad</sub>/(R<sub>rad</sub> + R<sub>L</sub>) (8.4).</div></div>
+<div class="blk"><span class="lab">D · Main concept — why it matters</span><p>Short antennas have a tiny R<sub>rad</sub> (∝ (l/λ)²) while R<sub>L</sub> stays — so electrically short antennas are inefficient.</p></div>
+<div class="blk"><span class="lab">E · Key points to memorise</span><ul><li>R<sub>rad</sub> ∝ f², R<sub>L</sub> ∝ √f ⇒ efficiency rises with f</li><li>a = wire RADIUS in R<sub>L</sub></li><li>matching: Z<sub>T</sub> = Z<sub>A</sub>* for maximum power</li></ul></div>
+<div class="blk ex"><span class="lab">F · Real-world example</span><p>Old sheet 9 (official): car antenna l = 1.575 m, diameter 1.59 mm, steel σ = 2·10⁶ S/m, short-dipole model: ε<sub>rad</sub> = 3.6 % at 1 MHz, 76.7 % at 20 MHz.</p></div>
+<div class="blk mem"><span class="lab">H · Memory hook</span><div class="d">“<b>Short = shy</b>: R<sub>rad</sub> shrinks with (l/λ)².”</div></div>
+<div class="blk vis full"><span class="lab">G · Visual memory</span><div class="flow"><span class="n">P<sub>in</sub></span><span class="ar">→</span><span class="n g">R<sub>rad</sub>: radiated</span><span class="ar">+</span><span class="n r">R<sub>L</sub>: heat</span></div></div>
+<div class="blk qa full"><span class="lab">I · Exam question <span class="src practice">practice</span></span><p>Old sheet 9 at 1 MHz (official): compute R<sub>rad</sub>, R<sub>L</sub> and ε<sub>rad</sub>.</p>
+<details class="ans"><summary>J · Show the perfect answer</summary><p>λ = 300 m: R<sub>rad</sub> = 20π²(1.575/300)² = 5.44 mΩ. R<sub>s</sub> = √(2π·10⁶·4π·10⁻⁷/(2·2·10⁶)) = 1.40 mΩ; R<sub>L,i</sub> = 1.575/(2π·0.795·10⁻³)·1.40·10⁻³ = 0.443 Ω ⇒ R<sub>L,s</sub> = 0.148 Ω. ε<sub>rad</sub> = 5.44·10⁻³/(5.44·10⁻³ + 0.148) = 3.6 %.</p></details></div>
+<div class="blk mist"><span class="lab">K · Common mistake</span><p>Using the diameter as a, or the ideal-dipole R<sub>rad</sub> for a short dipole.</p></div>
+<div class="blk trick"><span class="lab">L · Professor’s trick</span><p>“Assume a short dipole model” changes two formulas at once: R<sub>rad</sub> (20π²) and R<sub>L</sub> (⅓).</p></div>
+</div></section><section class="topic" id="t8-2">
+<div class="topic-h"><span class="no">8.2</span><h3>Double dipole and pattern multiplication</h3><span class="slides">slides 8.8–8.15</span>
+<div class="track noprint" data-id="t8-2"><button type="button" data-v="ok" class="ok">✓ mastered</button><button type="button" data-v="weak" class="weak">⚑ weak — revise</button></div></div>
+<div class="grid">
+<div class="blk simple"><span class="lab">B · In simple words</span><p>Two identical antennas side by side: the total pattern is the pattern of one antenna times an “array factor” that depends only on spacing and phase.</p></div>
+<div class="blk defn"><span class="lab">C · Exam definition</span><div class="d">Far field of two ideal dipoles at ±d/2 on z: E = 2E(e<sup>−jkr</sup>/r) sinθ cos(k(d/2)cosθ) (8.9) ⇒ F = element factor × array factor, AF₂ = 2cos(k(d/2)cosθ) (8.10). Nulls: from the element (sinθ = 0) and from the AF: θ<sub>N</sub> = cos⁻¹(±(n + ½)λ/d) (8.14, 8.15).</div></div>
+<div class="blk"><span class="lab">D · Main concept — why it matters</span><p>Pattern multiplication is the tool for every array (and for image theory in Ch. 9).</p></div>
+<div class="blk"><span class="lab">E · Key points to memorise</span><ul><li>total nulls = nulls of EF ∪ nulls of AF</li><li>AF depends on d/λ and α, not on the element</li><li>θ measured from the array axis</li></ul></div>
+<div class="blk ex"><span class="lab">F · Real-world example</span><p>Old sheet 11b (official): replace isotropic elements by x-oriented dipoles — the array factor is unchanged, the dipole pattern multiplies it and adds nulls along x.</p></div>
+<div class="blk mem"><span class="lab">H · Memory hook</span><div class="d">“<b>One × arrangement = all.</b>”</div></div>
+<div class="blk vis full"><span class="lab">G · Visual memory</span><div class="flow"><span class="n a">element factor (one antenna)</span><span class="ar">×</span><span class="n g">array factor (geometry, phase)</span><span class="ar">=</span><span class="n">total pattern</span></div></div>
+<div class="blk qa full"><span class="lab">I · Exam question <span class="src practice">practice</span></span><p>Two ideal z-dipoles, d = λ/2, in phase. Where are the nulls?</p>
+<details class="ans"><summary>J · Show the perfect answer</summary><p>Element: θ = 0°, 180°. AF: cos((π/2)cosθ) = 0 ⇒ cosθ = ±1 ⇒ θ = 0°, 180° (same). Total nulls only along the axis; maximum at θ = 90°.</p></details></div>
+<div class="blk mist"><span class="lab">K · Common mistake</span><p>Adding the patterns instead of multiplying.</p></div>
+<div class="blk trick"><span class="lab">L · Professor’s trick</span><p>He changes the element orientation (z → x dipole) to see whether you keep the AF and only swap the element factor.</p></div>
+</div></section><section class="topic" id="t8-3">
+<div class="topic-h"><span class="no">8.3</span><h3>Linear array of N elements: AF, nulls, HPBW, SLL, directivity</h3><span class="slides">slides 8.17–8.24</span>
+<div class="track noprint" data-id="t8-3"><button type="button" data-v="ok" class="ok">✓ mastered</button><button type="button" data-v="weak" class="weak">⚑ weak — revise</button></div></div>
+<div class="grid">
+<div class="blk simple"><span class="lab">B · In simple words</span><p>More equal antennas in a row make a narrower main beam and more, smaller side lobes.</p></div>
+<div class="blk defn"><span class="lab">C · Exam definition</span><div class="d">AF = Σ I<sub>n</sub> e<sup>jnψ</sup>, ψ = kd cosθ; equal currents: |AF| = |sin(Nψ/2)/(N sin(ψ/2))| (8.18, normalized). Nulls θ<sub>n</sub> = cos⁻¹(±nλ/(Nd)); maxima θ<sub>m</sub> = cos⁻¹(±mλ/d); FNBW = 2sin⁻¹(λ/(Nd)), HPBW ≈ 0.886λ/(Nd) (8.22); SLL = 20log[(1/N)/sin(3π/(2N))] (8.23); D₀ ≈ 2Nd/λ for Nd ≫ λ (8.24).</div></div>
+<div class="blk"><span class="lab">D · Main concept — why it matters</span><p>Grating lobes appear when d ≥ λ (maxima for m ≥ 1 enter the visible range) — keep d ≤ λ/2 … λ for broadside.</p></div>
+<div class="blk"><span class="lab">E · Key points to memorise</span><ul><li>N = 4: SLL = −11.35 dB; large N → −13.3 dB</li><li>HPBW in radians</li><li>broadside main lobe ⊥ array axis (α = 0)</li></ul></div>
+<div class="blk ex"><span class="lab">F · Real-world example</span><p>Old sheet 11 (official): N = 4, d = λ/2, equal currents: main lobe broadside, SLL = −11.35 dB; array length 20λ ⇒ HPBW ≈ 0.886/20 rad = 2.54°.</p></div>
+<div class="blk mem"><span class="lab">H · Memory hook</span><div class="d">“<b>N narrows</b> — 0.886 over N·d in wavelengths.”</div></div>
+<div class="blk vis full"><span class="lab">G · Visual memory</span><div class="tw"><table class="t"><tr><th>more N (same d)</th><th>HPBW</th><th>D₀</th><th>side lobes</th></tr><tr><td>effect</td><td>narrower (∝ 1/N)</td><td>larger (∝ N)</td><td>more, SLL → −13.3 dB</td></tr></table></div></div>
+<div class="blk qa full"><span class="lab">I · Exam question <span class="src practice">practice</span></span><p>N = 8, d = λ/2, broadside: HPBW, D₀ and SLL?</p>
+<details class="ans"><summary>J · Show the perfect answer</summary><p>HPBW ≈ 0.886/(8·0.5) = 0.2215 rad = 12.7°; D₀ ≈ 2·8·0.5 = 8 = 9.0 dBi; SLL = 20log[(1/8)/sin(3π/16)] = 20log(0.225) = −12.96 dB.</p></details></div>
+<div class="blk mist"><span class="lab">K · Common mistake</span><p>Calculator in degrees for 3π/(2N) or for 0.886λ/(Nd).</p></div>
+<div class="blk trick"><span class="lab">L · Professor’s trick</span><p>“What happens if N increases?” (old 11c) — narrower beam, higher D, more side lobes, SLL slowly approaching −13.3 dB.</p></div>
+</div></section><section class="topic" id="t8-4">
+<div class="topic-h"><span class="no">8.4</span><h3>Phased array and beam steering</h3><span class="slides">slides 8.27–8.31</span>
+<div class="track noprint" data-id="t8-4"><button type="button" data-v="ok" class="ok">✓ mastered</button><button type="button" data-v="weak" class="weak">⚑ weak — revise</button></div></div>
+<div class="grid">
+<div class="blk simple"><span class="lab">B · In simple words</span><p>Feed each antenna a little later than its neighbour and the beam tilts — electronic steering without moving anything.</p></div>
+<div class="blk defn"><span class="lab">C · Exam definition</span><div class="d">Constant progressive phase α: ψ = kd cosθ + α (8.27); |AF| = (1/N)|sin(Nψ/2)/sin(ψ/2)| (8.28); main beam where ψ = 0 ⇒ cosθ<sub>m</sub> = −α/(kd).</div></div>
+<div class="blk"><span class="lab">D · Main concept — why it matters</span><p>α = 0 gives broadside, α = −kd gives end-fire along +axis. Steering far from broadside widens the beam and can bring grating lobes in.</p></div>
+<div class="blk"><span class="lab">E · Key points to memorise</span><ul><li>θ<sub>m</sub> = cos⁻¹(−α/(kd))</li><li>SLL does not change with steering (uniform amplitudes)</li><li>MIMO/5G base stations use phased arrays</li></ul></div>
+<div class="blk ex"><span class="lab">F · Real-world example</span><p>Practice file “Antenna Array Exam Exercise”: N = 4, d = λ/2, α = −π/2 ⇒ cosθ<sub>m</sub> = (π/2)/π = 0.5 ⇒ θ<sub>m</sub> = 60°.</p></div>
+<div class="blk mem"><span class="lab">H · Memory hook</span><div class="d">“<b>Delay steers</b>: cosθ<sub>m</sub> = −α/kd.”</div></div>
+<div class="blk vis full"><span class="lab">G · Visual memory</span><div class="flow"><span class="n">α = 0</span><span class="ar">→</span><span class="n g">broadside (90°)</span><span class="ar">|</span><span class="n">α = −kd</span><span class="ar">→</span><span class="n a">end-fire (0°)</span></div></div>
+<div class="blk qa full"><span class="lab">I · Exam question <span class="src practice">practice</span></span><p>d = λ/2. Which α steers the beam to θ = 45°?</p>
+<details class="ans"><summary>J · Show the perfect answer</summary><p>kd = π ⇒ α = −kd cosθ<sub>m</sub> = −π·0.707 = −2.22 rad = −127°.</p></details></div>
+<div class="blk mist"><span class="lab">K · Common mistake</span><p>Sign of α (+ instead of −).</p></div>
+<div class="blk trick"><span class="lab">L · Professor’s trick</span><p>θ is measured from the ARRAY AXIS (z), not from broadside — “30° off broadside” = θ = 60°.</p></div>
+</div></section><section class="topic" id="t8-5">
+<div class="topic-h"><span class="no">8.5</span><h3>Friis equation, free-space loss and dB link budgets</h3><span class="slides">slides 8.39–8.44</span>
+<div class="track noprint" data-id="t8-5"><button type="button" data-v="ok" class="ok">✓ mastered</button><button type="button" data-v="weak" class="weak">⚑ weak — revise</button></div></div>
+<div class="grid">
+<div class="blk simple"><span class="lab">B · In simple words</span><p>Received power = sent power + antenna gains − the spreading loss of the path. In dB everything is just added and subtracted.</p></div>
+<div class="blk defn"><span class="lab">C · Exam definition</span><div class="d">S = P<sub>T</sub> G/(4πr²) (8.39); P<sub>R</sub> = P<sub>T</sub> G<sub>T</sub> G<sub>R</sub> (λ/(4πr))² (Friis, 8.41); free-space loss a<sub>f</sub> = 20 log(4πr/λ) dB (8.42); P<sub>R</sub>(dBm) = P<sub>T</sub>(dBm) + G<sub>T</sub>(dB) + G<sub>R</sub>(dB) − a<sub>f</sub>(dB) (8.43).</div></div>
+<div class="blk"><span class="lab">D · Main concept — why it matters</span><p>The free-space loss grows 6 dB per doubling of distance and per doubling of frequency (with fixed gains).</p></div>
+<div class="blk"><span class="lab">E · Key points to memorise</span><ul><li>dBm + dB = dBm; dBm − dBm = dB</li><li>split power among N users: −10 log N</li><li>example slide 8.43: 50 + 34 + 36 − 205 = −85 dBm</li></ul></div>
+<div class="blk ex"><span class="lab">F · Real-world example</span><p>Old sheet 12 (official): 42 dBm for 8 users ⇒ 33.0 dBm each; with G<sub>BS</sub> = 10 dB, short dipole 1.76 dBi at 1 GHz and P<sub>min</sub> = −80 dBm ⇒ a<sub>f,max</sub> = 124.7 dB ⇒ r<sub>max</sub> = 41 km.</p></div>
+<div class="blk mem"><span class="lab">H · Memory hook</span><div class="d">“<b>Send, boost, boost, lose</b>.”</div></div>
+<div class="blk vis full"><span class="lab">G · Visual memory</span><div class="flow"><span class="n">P<sub>T</sub> dBm</span><span class="ar">+ G<sub>T</sub></span><span class="ar">+ G<sub>R</sub></span><span class="ar">− 20log(4πr/λ)</span><span class="ar">=</span><span class="n g">P<sub>R</sub> dBm</span></div></div>
+<div class="blk qa full"><span class="lab">I · Exam question <span class="src practice">practice</span></span><p>Old sheet 14b (official): P<sub>T</sub> = 10 dBm, G<sub>T</sub> = 16.4 dB, r = 5 m, 10 GHz, measured P<sub>R</sub> = −14 dBm. Receiver gain?</p>
+<details class="ans"><summary>J · Show the perfect answer</summary><p>a<sub>f</sub> = 20log(4π·5/0.03) = 66.4 dB ⇒ G<sub>R</sub> = P<sub>R</sub> − P<sub>T</sub> − G<sub>T</sub> + a<sub>f</sub> = −14 − 10 − 16.4 + 66.4 = 26.0 dB.</p></details></div>
+<div class="blk mist"><span class="lab">K · Common mistake</span><p>Using 10 log for the free-space loss with λ and r (it is 20 log of a field-type ratio).</p></div>
+<div class="blk trick"><span class="lab">L · Professor’s trick</span><p>He gives powers in W for one side and dBm for the other — convert first (0 dBm = 1 mW).</p></div>
+</div></section><section class="topic" id="t8-6">
+<div class="topic-h"><span class="no">8.6</span><h3>Effective aperture and aperture efficiency</h3><span class="slides">slide 8.40</span>
+<div class="track noprint" data-id="t8-6"><button type="button" data-v="ok" class="ok">✓ mastered</button><button type="button" data-v="weak" class="weak">⚑ weak — revise</button></div></div>
+<div class="grid">
+<div class="blk simple"><span class="lab">B · In simple words</span><p>A receiving antenna behaves like a catching area: received power = incoming power density × this effective area.</p></div>
+<div class="blk defn"><span class="lab">C · Exam definition</span><div class="d">a<sub>e</sub> = (P<sub>r</sub>/S<sub>av</sub>)·cos²ψ<sub>P</sub> (polarization loss factor) (8.40); fundamental relation a<sub>e</sub> = (λ²/4π)G. Aperture efficiency ε<sub>ap</sub> = a<sub>e</sub>/A<sub>physical</sub> (old sheet 14d).</div></div>
+<div class="blk"><span class="lab">D · Main concept — why it matters</span><p>The same antenna gain means a much smaller effective area at high frequency (λ² factor).</p></div>
+<div class="blk"><span class="lab">E · Key points to memorise</span><ul><li>a<sub>e</sub> = λ²G/(4π)</li><li>polarization mismatch: × cos²ψ<sub>P</sub></li><li>dish: A = πD²/4</li></ul></div>
+<div class="blk ex"><span class="lab">F · Real-world example</span><p>Old sheet 14c, d (official): G<sub>R</sub> = 26.0 dB at 10 GHz ⇒ a<sub>e</sub> = 0.03²·398/(4π) = 0.0287 m²; dish D = 25 cm: A = 0.0491 m² ⇒ ε<sub>ap</sub> = 58 %.</p></div>
+<div class="blk mem"><span class="lab">H · Memory hook</span><div class="d">“<b>λ² G over 4π</b> — the antenna’s catching net.”</div></div>
+<div class="blk vis full"><span class="lab">G · Visual memory</span><div class="flow"><span class="n">S<sub>av</sub> [W/m²]</span><span class="ar">× a<sub>e</sub> [m²] =</span><span class="n g">P<sub>r</sub> [W]</span></div></div>
+<div class="blk qa full"><span class="lab">I · Exam question <span class="src practice">practice</span></span><p>Effective aperture of the transmitting horn of old sheet 14 (G<sub>T</sub> = 16.4 dB, 10 GHz)?</p>
+<details class="ans"><summary>J · Show the perfect answer</summary><p>G<sub>T</sub> = 10<sup>1.64</sup> = 43.7 ⇒ a<sub>e</sub> = 0.03²·43.7/(4π) = 3.13·10⁻³ m² = 31.3 cm².</p></details></div>
+<div class="blk mist"><span class="lab">K · Common mistake</span><p>Using G in dB inside a<sub>e</sub> = λ²G/(4π).</p></div>
+<div class="blk trick"><span class="lab">L · Professor’s trick</span><p>An aperture efficiency above 100 % means a mistake (usually G in dB or the diameter used as radius).</p></div>
+</div></section>
+<h2 id="compare">Side by side — do not mix these up</h2><div class="tw"><table class="t"><tr><th></th><th>ideal dipole</th><th>short dipole</th></tr><tr><td>current</td><td>uniform</td><td>triangular</td></tr><tr><td>R<sub>rad</sub></td><td>80π²(Δl/λ)²</td><td>20π²(l/λ)²</td></tr><tr><td>R<sub>L</sub></td><td>(l/2πa)R<sub>s</sub></td><td>⅓ of that</td></tr><tr><td>D₀</td><td>1.5</td><td>1.5</td></tr></table></div>
+<div class="tw"><table class="t"><tr><th>broadside</th><th>end-fire</th><th>phased</th></tr><tr><td>α = 0, beam ⊥ axis</td><td>α = −kd, beam along axis</td><td>any α, cosθ<sub>m</sub> = −α/kd</td></tr></table></div>
+<h2 id="sheets">How the professor asks this chapter</h2><div class="tw"><table class="t"><tr><th>Sheet task (old WS 2025/26)</th><th>Pattern</th></tr>
+<tr><td>9 (official)</td><td>radiation efficiency of a car antenna at two frequencies (short-dipole model)</td></tr>
+<tr><td>11 (official)</td><td>AF of 4 isotropic elements, main lobe, SLL; dipoles instead; more elements; HPBW for 20λ</td></tr>
+<tr><td>12 (official)</td><td>short-dipole gain, power per user in dBm, maximum distance, required extra gain</td></tr>
+<tr><td>14 (official)</td><td>far field, receiver gain from measured power, effective areas, aperture efficiency</td></tr>
+<tr><td>“Antenna Array Exam Exercise” (practice)</td><td>phased N = 4 array: λ, k, currents, r<sub>ff</sub>, AF, θ<sub>m</sub> = 60°, SLL, HPBW 25.4°, D₀ = 4, total pattern</td></tr></table></div>
+<h2 id="daily">Daily revision sheet</h2><div class="daily"><div class="cols">
+<div><h4>Essential definitions</h4><ul><li>R<sub>rad</sub>: resistance that represents radiated power</li><li>array factor: pattern of isotropic elements at the array positions</li><li>phased array: progressive phase α steers the beam</li><li>effective aperture: catching area</li></ul></div>
+<div><h4>Formulas (with slide)</h4><div class="eq">ε<sub>rad</sub> = R<sub>rad</sub>/(R<sub>rad</sub> + R<sub>L</sub>) (8.4)</div><div class="eq">AF = sin(Nψ/2)/(N sin(ψ/2)), ψ = kd cosθ + α (8.28)</div><div class="eq">HPBW ≈ 0.886λ/(Nd), D₀ ≈ 2Nd/λ, SLL (8.22–8.24)</div><div class="eq">P<sub>R</sub> = P<sub>T</sub> G<sub>T</sub> G<sub>R</sub> (λ/4πr)², a<sub>f</sub> = 20log(4πr/λ) (8.41, 8.42)</div><div class="eq">a<sub>e</sub> = λ²G/(4π) (8.40)</div></div>
+<div><h4>Must-remember facts</h4><ul><li>N = 4: SLL −11.35 dB</li><li>grating lobes for d ≥ λ (broadside)</li><li>0 dBm = 1 mW</li><li>free-space loss +6 dB per doubling of r</li></ul></div>
+<div><h4>Exam traps</h4><ul><li>a = radius</li><li>radians in HPBW and 3π/(2N)</li><li>θ from the array axis</li><li>G linear inside a<sub>e</sub></li></ul></div>
+</div></div>
+<h2 id="rapid">Rapid fire — answer aloud, then check</h2><ol class="rf"><li>R<sub>rad</sub> of a short dipole l = λ/10?<details class="ans"><summary>answer</summary>20π²·0.01 = 1.97 Ω.</details></li><li>Total pattern of an array?<details class="ans"><summary>answer</summary>Element factor × array factor.</details></li><li>Main beam for α = 0?<details class="ans"><summary>answer</summary>Broadside (θ = 90° from the axis).</details></li><li>HPBW for Nd = 10λ?<details class="ans"><summary>answer</summary>0.0886 rad = 5.1°.</details></li><li>Free-space loss for r = 1 km at λ = 0.1 m?<details class="ans"><summary>answer</summary>20log(4π·10⁴) = 102 dB.</details></li><li>a<sub>e</sub> of an antenna with G = 1 at λ = 1 m?<details class="ans"><summary>answer</summary>1/(4π) = 0.080 m².</details></li><li>42 dBm shared by 8 users?<details class="ans"><summary>answer</summary>33.0 dBm each.</details></li><li>Does steering change the SLL of a uniform array?<details class="ans"><summary>answer</summary>No.</details></li></ol>
+<h2 class="noprint">Spaced repetition for this page</h2><p class="legend noprint">Tick each revision when done (saved in this browser). Day 1 learn · Day 2 first revision · Day 4 · Day 7 · Day 14 · Day 30 long-term test. Revise the topics marked ⚑ weak first.</p><div class="sched noprint"><label><input type="checkbox" value="1">Day 1</label><label><input type="checkbox" value="2">Day 2</label><label><input type="checkbox" value="4">Day 4</label><label><input type="checkbox" value="7">Day 7</label><label><input type="checkbox" value="14">Day 14</label><label><input type="checkbox" value="30">Day 30</label></div>
+<footer>FTO master cheat sheet · built from the professor’s slides (Lectures 1–9, WS 2026/27) and exercise sheets. Practice questions are marked “practice”; nothing here is presented as a real past exam question.</footer>
+<script>
+(function(){
+  const KEY='cs.track.'+document.body.dataset.page;
+  const load=()=>{try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return {}}};
+  const save=(v)=>{try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}};
+  const st=load();
+  document.querySelectorAll('.track').forEach((t)=>{
+    const id=t.dataset.id;
+    const paint=()=>t.querySelectorAll('button').forEach((b)=>b.classList.toggle('on',st[id]===b.dataset.v));
+    t.querySelectorAll('button').forEach((b)=>b.addEventListener('click',()=>{st[id]=st[id]===b.dataset.v?undefined:b.dataset.v;save(st);paint();summary();}));
+    paint();
+  });
+  document.querySelectorAll('.sched input').forEach((c)=>{c.checked=!!st['day'+c.value];c.addEventListener('change',()=>{st['day'+c.value]=c.checked;save(st);});});
+  function summary(){const el=document.getElementById('trackSum');if(!el)return;const ids=[...document.querySelectorAll('.track')].map(t=>t.dataset.id);
+    const ok=ids.filter(i=>st[i]==='ok').length,weak=ids.filter(i=>st[i]==='weak');
+    el.innerHTML=`<b>${ok}/${ids.length}</b> topics mastered · <b>${weak.length}</b> marked weak`+(weak.length?' — revise first: '+weak.map(i=>{const h=document.querySelector(`[data-id="${i}"]`).closest('.topic').querySelector('h3').textContent;return `<a href="#${i}">${h}</a>`}).join(', '):'');}
+  summary();
+  const all=document.getElementById('openAll');
+  if(all)all.addEventListener('click',()=>{const open=all.dataset.open!=='1';document.querySelectorAll('details.ans').forEach(d=>d.open=open);all.dataset.open=open?'1':'0';all.textContent=open?'Hide all answers':'Show all answers';});
+  window.addEventListener('beforeprint',()=>document.querySelectorAll('details.ans').forEach(d=>d.open=true));
+})();
+</script>
+</body></html>

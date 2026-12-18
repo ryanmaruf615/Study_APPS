@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FTO Cheat Sheet 4 — Waveguides I — the parallel-plate guide</title><style>
+:root{--paper:#fbfaf6;--ink:#1d2433;--ink2:#4a5468;--line:#d9dde6;--acc:#2f5597;--acc2:#0f7b6c;--warn:#a2401a;--warnbg:#fff1e8;--okbg:#eaf6f2;--qbg:#eef3fc;--card:#ffffff;--hl:#fff6cc;
+  --mono:"JetBrains Mono","Cascadia Code",Consolas,Menlo,monospace;--sans:"Inter","Segoe UI",system-ui,-apple-system,sans-serif;--serif:Georgia,"Times New Roman",serif}
+*{box-sizing:border-box}
+html{background:var(--paper)}
+body{margin:0 auto;max-width:1060px;padding:26px 22px 60px;font:15px/1.6 var(--sans);color:var(--ink);background:var(--paper)}
+h1{font:700 30px/1.2 var(--serif);margin:6px 0 8px}
+h2{font:700 21px/1.3 var(--serif);margin:34px 0 10px;padding-top:8px;border-top:2px solid var(--ink)}
+h3{font:700 17px/1.35 var(--sans);margin:0}
+h4{font:700 14px/1.4 var(--sans);margin:14px 0 4px}
+a{color:var(--acc)}
+code,.m{font-family:var(--mono);font-size:.92em}
+.kick{font:600 12px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--acc2)}
+.lede{color:var(--ink2);font-size:15.5px;margin:4px 0 12px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0 6px}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:7px 13px;border-radius:9px;border:1px solid var(--acc);background:var(--acc);color:#fff;text-decoration:none;font:600 13px/1 var(--sans);cursor:pointer}
+.btn.ghost{background:transparent;color:var(--acc)}
+.legend{font-size:12.5px;color:var(--ink2)}
+.toc{display:flex;flex-wrap:wrap;gap:6px 14px;font:12.5px/1.5 var(--mono);margin:10px 0 4px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff}
+.toc a{text-decoration:none}
+.note{background:var(--qbg);border-left:4px solid var(--acc);padding:10px 14px;border-radius:0 8px 8px 0;margin:10px 0}
+.warn{background:var(--warnbg);border-left:4px solid var(--warn);padding:10px 14px;border-radius:0 8px 8px 0;margin:10px 0}
+.ok{background:var(--okbg);border-left:4px solid var(--acc2);padding:10px 14px;border-radius:0 8px 8px 0;margin:10px 0}
+.src{display:inline-block;font:600 10.5px/1 var(--mono);padding:3px 6px;border-radius:5px;background:#e8ecf4;color:var(--acc);vertical-align:1px;margin-left:4px;white-space:nowrap}
+.src.official{background:#e3f3ee;color:var(--acc2)}.src.practice{background:#f6ecdf;color:#8a4b12}.src.bg{background:#f3e6f3;color:#7a2f7a}
+table.t{border-collapse:collapse;width:100%;margin:8px 0 14px;font-size:14px;background:#fff}
+table.t th,table.t td{border:1px solid var(--line);padding:6px 9px;vertical-align:top;text-align:left}
+table.t th{background:#eef1f7;font-weight:700}
+.tw{overflow-x:auto}
+.eq{font-family:var(--mono);background:#fff;border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:6px;padding:7px 11px;margin:6px 0;font-size:13.5px;overflow-x:auto}
+/* topic card */
+.topic{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:16px 0;break-inside:avoid-page}
+.topic-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 12px;margin-bottom:6px}
+.topic-h .no{font:700 12px/1 var(--mono);color:#fff;background:var(--ink);border-radius:6px;padding:5px 7px}
+.topic-h .slides{font:12px var(--mono);color:var(--ink2)}
+.track{margin-left:auto;display:flex;gap:6px}
+.track button{font:600 11.5px var(--sans);border:1px solid var(--line);background:#fff;border-radius:7px;padding:4px 8px;cursor:pointer;color:var(--ink2)}
+.track button.on.ok{background:var(--okbg);border-color:var(--acc2);color:var(--acc2)}
+.track button.on.weak{background:var(--warnbg);border-color:var(--warn);color:var(--warn)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px}
+.blk{margin:0}
+.blk>.lab{display:inline-block;font:700 10.5px/1 var(--mono);letter-spacing:.05em;text-transform:uppercase;color:#fff;background:var(--acc);border-radius:5px;padding:4px 6px;margin-bottom:4px}
+.blk.simple>.lab{background:#0f7b6c}.blk.defn>.lab{background:#1d2433}.blk.mem>.lab{background:#8e44ad}.blk.mist>.lab{background:var(--warn)}.blk.trick>.lab{background:#c0392b}.blk.qa>.lab{background:#2f5597}.blk.ex>.lab{background:#b8860b}.blk.vis>.lab{background:#5d6d7e}
+.blk p{margin:2px 0 6px}.blk ul{margin:2px 0 6px;padding-left:20px}
+.blk.full{grid-column:1/-1}
+.defn .d{font-family:var(--serif);font-size:15.5px;background:#f4f6fa;border-radius:6px;padding:6px 10px}
+.mem .d{background:#f6effa;border-radius:6px;padding:6px 10px;font-weight:600}
+details.ans{margin:6px 0;border:1px dashed var(--acc);border-radius:8px;padding:6px 10px;background:#fbfcff}
+details.ans>summary{cursor:pointer;font:600 13px var(--sans);color:var(--acc)}
+details.ans[open]>summary{margin-bottom:4px}
+/* visuals */
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:6px 0}
+.flow .n{border:2px solid var(--ink);border-radius:9px;padding:5px 9px;background:#fff;font-size:13px;font-weight:600}
+.flow .n.a{border-color:var(--acc);color:var(--acc)}.flow .n.g{border-color:var(--acc2);color:var(--acc2)}.flow .n.r{border-color:var(--warn);color:var(--warn)}
+.flow .ar{font-weight:700;color:var(--ink2)}
+.mind{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:10px 0}
+.mind .hub{grid-column:1/-1;text-align:center;font:700 16px var(--serif);border:3px solid var(--ink);border-radius:999px;padding:8px;background:#fff}
+.mind .br{border:1px solid var(--line);border-top:4px solid var(--acc);border-radius:10px;padding:8px 10px;background:#fff;font-size:13.5px}
+.mind .br b{display:block;margin-bottom:2px}
+.mind .br:nth-child(3n){border-top-color:var(--acc2)}.mind .br:nth-child(3n+1){border-top-color:#8e44ad}
+.daily{background:#fff;border:2px solid var(--ink);border-radius:14px;padding:14px 18px;margin:18px 0}
+.daily h3{margin-bottom:6px}
+.cols{columns:2;column-gap:26px}.cols>*{break-inside:avoid}
+.rf li{margin:4px 0}
+.sched{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin:8px 0}
+.sched label{border:1px solid var(--line);border-radius:8px;padding:6px;text-align:center;background:#fff;font-size:12.5px;cursor:pointer}
+.sched input{margin-right:4px}
+footer{margin-top:34px;font-size:12.5px;color:var(--ink2);border-top:1px solid var(--line);padding-top:10px}
+@media (max-width:760px){.grid{grid-template-columns:1fr}.cols{columns:1}.sched{grid-template-columns:repeat(3,1fr)}h1{font-size:25px}.track{margin-left:0}}
+@media print{body{max-width:none;padding:0 4mm;font-size:11.5px}.bar,.track,.sched,.noprint{display:none!important}
+  .topic{break-inside:avoid-page;border-color:#bbb}h2{break-after:avoid}details.ans>summary{display:none}details.ans{border:none;padding:0;background:none}
+  a{color:var(--ink);text-decoration:none}.toc{display:none}}
+@page{size:A4;margin:12mm 11mm 14mm}
+</style></head>
+<body data-page="cheat-sheet-4">
+<div class="kick">FTO cheat sheet · chapter 4 · Lecture 4 · slides 4.1–4.23</div><h1>Waveguides I — the parallel-plate guide</h1><p class="lede">Two metal plates guide a wave: the walls allow only standing waves across the gap (k<sub>x</sub> = mπ/b), what is left of k travels along z. That gives modes, a cut-off frequency per mode, evanescent waves below cut-off and the special TM₀ = TEM mode.</p>
+<div class="bar noprint"><a class="btn" href="/assets/cheatsheet/FTO-cheat-sheet-4.pdf" download>⤓ PDF of this page</a><a class="btn ghost" href="/assets/cheatsheet/FTO-Master-Cheat-Sheet.pdf" download>⤓ Complete cheat sheet (PDF)</a><button class="btn ghost" type="button" id="openAll">Show all answers</button><a class="btn ghost" href="/page/lecture-4" target="_top">Open Lecture 4 slides</a></div>
+<div class="note"><b>Sources.</b> Lecture 4 (slides 4.1–4.23), new sheet #5, old sheet 4, supplementary e. Formulas carry their slide number; <span class="src official">official</span> = from the professor’s slides or sheets, <span class="src practice">practice</span> = practice question written for this cheat sheet, <span class="src bg">background</span> = beyond the slides.</div>
+<p class="legend noprint" id="trackSum"></p>
+<nav class="toc"><a href="#t4-1">4.1 k<sub>x</sub> and k<sub>z</sub></a><a href="#t4-2">4.2 TE<sub>m</sub> fields</a><a href="#t4-3">4.3 Cut-off &amp; modes</a><a href="#t4-4">4.4 Below cut-off</a><a href="#t4-5">4.5 TM<sub>m</sub> &amp; TEM</a><a href="#map">Mind map</a><a href="#compare">Side by side</a><a href="#sheets">Professor’s tasks</a><a href="#daily">Daily sheet</a><a href="#rapid">Rapid fire</a></nav>
+<h2 id="map">Mind map of the chapter</h2><div class="mind"><div class="hub">Plates at x = 0 and x = b, wave along z</div>
+<div class="br"><b>Split k</b>k² = ω²με = k<sub>x</sub>² + k<sub>z</sub>² (4.8, 4.9)</div>
+<div class="br"><b>Walls fix k<sub>x</sub></b>E<sub>tan</sub> = 0 ⇒ k<sub>x</sub> = mπ/b (4.11)</div>
+<div class="br"><b>TE<sub>m</sub></b>E<sub>y</sub> = E₀ sin(mπx/b)e<sup>−jk<sub>z</sub> z</sup>, m = 1, 2, … (4.12, 4.16)</div>
+<div class="br"><b>TM<sub>m</sub></b>H<sub>y</sub> = H₀ cos(mπx/b)e<sup>−jk<sub>z</sub> z</sup>, m = 0, 1, … (4.20, 4.22)</div>
+<div class="br"><b>Cut-off</b>k<sub>z</sub> = √(ω²με − (mπ/b)²), f<sub>c,m</sub> = m/(2b√(με)) (4.19)</div>
+<div class="br"><b>Below cut-off</b>k<sub>z</sub> = −jα ⇒ e<sup>−αz</sup>, loss 8.686·α·l dB</div></div>
+<h2>Topics (A–L)</h2><section class="topic" id="t4-1">
+<div class="topic-h"><span class="no">4.1</span><h3>How walls create modes: k² = k<sub>x</sub>² + k<sub>z</sub>² and k<sub>x</sub> = mπ/b</h3><span class="slides">slides 4.4–4.11</span>
+<div class="track noprint" data-id="t4-1"><button type="button" data-v="ok" class="ok">✓ mastered</button><button type="button" data-v="weak" class="weak">⚑ weak — revise</button></div></div>
+<div class="grid">
+<div class="blk simple"><span class="lab">B · In simple words</span><p>Between the plates the wave bounces up and down. Only patterns that fit exactly (whole numbers of half waves across the gap) survive. The rest of the wave number carries the wave along the guide.</p></div>
+<div class="blk defn"><span class="lab">C · Exam definition</span><div class="d">From the wave equation ∂²E<sub>y</sub>/∂x² + k<sub>x</sub>²E<sub>y</sub> = 0 with k<sub>x</sub>² = ω²με − k<sub>z</sub>² (4.8); boundary condition E<sub>y</sub>(0) = E<sub>y</sub>(b) = 0 ⇒ E<sub>y</sub> ∝ sin(k<sub>x</sub> x) with k<sub>x</sub> = mπ/b (4.11).</div></div>
+<div class="blk"><span class="lab">D · Main concept — why it matters</span><p>k (fixed by f and the material) is shared between the transverse direction (k<sub>x</sub>, fixed by the walls) and the guide axis (k<sub>z</sub>). This one sentence explains cut-off, dispersion and evanescence.</p></div>
+<div class="blk"><span class="lab">E · Key points to memorise</span><ul><li>k = √(k<sub>x</sub>² + k<sub>z</sub>²) (4.9)</li><li>k<sub>x</sub> = mπ/b: m half waves across b</li><li>k<sub>z</sub> = what is left for propagation</li></ul></div>
+<div class="blk ex"><span class="lab">F · Real-world example</span><p>A guitar string fixed at both ends: only whole numbers of half waves fit — same rule across the plate gap.</p></div>
+<div class="blk mem"><span class="lab">H · Memory hook</span><div class="d">“<b>Walls take their share first</b> — k<sub>x</sub> = mπ/b — the rest (k<sub>z</sub>) may travel.”</div></div>
+<div class="blk vis full"><span class="lab">G · Visual memory</span><div class="flow"><span class="n">k (given by f, ε, μ)</span><span class="ar">=</span><span class="n a">k<sub>x</sub> = mπ/b (walls)</span><span class="ar">⊕</span><span class="n g">k<sub>z</sub> (travels)</span></div><p>Right triangle: hypotenuse k, legs k<sub>x</sub> and k<sub>z</sub>.</p></div>
+<div class="blk qa full"><span class="lab">I · Exam question <span class="src practice">practice</span></span><p>Why must E<sub>y</sub> vanish at x = 0 and x = b?</p>
+<details class="ans"><summary>J · Show the perfect answer</summary><p>E<sub>y</sub> is tangential to the PEC plates; tangential E must be zero at a perfect conductor (slide 3.1 / 4.10). Hence E<sub>y</sub> ∝ sin(mπx/b).</p></details></div>
+<div class="blk mist"><span class="lab">K · Common mistake</span><p>Using cos(mπx/b) for E<sub>y</sub> — it would not vanish at x = 0.</p></div>
+<div class="blk trick"><span class="lab">L · Professor’s trick</span><p>He calls the spacing b and puts the plates at x = 0 and x = b; check his figure, not your memory of a.</p></div>
+</div></section><section class="topic" id="t4-2">
+<div class="topic-h"><span class="no">4.2</span><h3>TE<sub>m</sub> modes: all field components and the sketch</h3><span class="slides">slides 4.12–4.16</span>
+<div class="track noprint" data-id="t4-2"><button type="button" data-v="ok" class="ok">✓ mastered</button><button type="button" data-v="weak" class="weak">⚑ weak — revise</button></div></div>
+<div class="grid">
+<div class="blk simple"><span class="lab">B · In simple words</span><p>In a TE mode the E-field points only along the plates (y) and has the shape of m half sines across the gap. H has an x part and a z part.</p></div>
+<div class="blk defn"><span class="lab">C · Exam definition</span><div class="d">E<sub>y</sub> = E₀ sin(mπx/b)e<sup>−jk<sub>z</sub> z</sup>, E<sub>x</sub> = E<sub>z</sub> = 0; H<sub>x</sub> = −E₀(k<sub>z</sub>/ωμ) sin(mπx/b)e<sup>−jk<sub>z</sub> z</sup>; H<sub>z</sub> = jE₀(k<sub>x</sub>/ωμ) cos(mπx/b)e<sup>−jk<sub>z</sub> z</sup>; m = 1, 2, 3 … (slide 4.16). TE₀ does not exist (E would be zero everywhere).</div></div>
+<div class="blk"><span class="lab">D · Main concept — why it matters</span><p>Sketch (sheet #5.1c): arrows along ±y whose length follows sin(mπx/b); m = number of half waves; zero at both plates; the picture reverses every half guide wavelength along z.</p></div>
+<div class="blk"><span class="lab">E · Key points to memorise</span><ul><li>TE: E<sub>z</sub> = 0, but H<sub>z</sub> ≠ 0</li><li>TE₁ is the fundamental TE mode</li><li>H from E with Faraday (4.6)</li></ul></div>
+<div class="blk ex"><span class="lab">F · Real-world example</span><p>Sheet #5.1c (official): at 10 GHz with b = 5 cm draw TE₁ (one half sine), TE₂ (two, zero in the middle), TE₃ (three).</p></div>
+<div class="blk mem"><span class="lab">H · Memory hook</span><div class="d">“<b>TE</b> = E <b>T</b>ransverse only — its E has no z part.”</div></div>
+<div class="blk vis full"><span class="lab">G · Visual memory</span><div class="flow"><span class="n a">TE₁: ↑↑↑ one arch</span><span class="n a">TE₂: ↑↑ ↓↓ zero in the middle</span><span class="n a">TE₃: ↑ ↓ ↑</span></div></div>
+<div class="blk qa full"><span class="lab">I · Exam question <span class="src practice">practice</span></span><p>Derive H<sub>x</sub> of TE<sub>m</sub> from E<sub>y</sub> with Faraday’s law.</p>
+<details class="ans"><summary>J · Show the perfect answer</summary><p>(curl E)<sub>x</sub> = −∂E<sub>y</sub>/∂z = jk<sub>z</sub> E<sub>y</sub> (E<sub>z</sub> = 0). Faraday: curl E = −jωμH ⇒ H<sub>x</sub> = −(k<sub>z</sub>/ωμ)E<sub>y</sub> = −E₀(k<sub>z</sub>/ωμ)sin(mπx/b)e<sup>−jk<sub>z</sub> z</sup> (slide 4.16).</p></details></div>
+<div class="blk mist"><span class="lab">K · Common mistake</span><p>Counting TE₀ as a mode.</p></div>
+<div class="blk trick"><span class="lab">L · Professor’s trick</span><p>“How many modes propagate?” for “a TE wave” — count TE only (3 at 10 GHz for b = 5 cm), not TE + TM.</p></div>
+</div></section><section class="topic" id="t4-3">
+<div class="topic-h"><span class="no">4.3</span><h3>Dispersion relation, cut-off frequency, number of modes, filling</h3><span class="slides">slide 4.19</span>
+<div class="track noprint" data-id="t4-3"><button type="button" data-v="ok" class="ok">✓ mastered</button><button type="button" data-v="weak" class="weak">⚑ weak — revise</button></div></div>
+<div class="grid">
+<div class="blk simple"><span class="lab">B · In simple words</span><p>Each mode needs a minimum frequency. Below it the wave cannot travel, only decay. A dielectric filling lowers every cut-off by √εᵣ, so more modes fit.</p></div>
+<div class="blk defn"><span class="lab">C · Exam definition</span><div class="d">k<sub>z</sub> = √(ω²με − (mπ/b)²) (4.19); propagation if ω√(με) &gt; mπ/b; f<sub>c,m</sub> = m/(2b√(με)) = m·c₀/(2b√εᵣ) (μᵣ = 1).</div></div>
+<div class="blk"><span class="lab">D · Main concept — why it matters</span><p>Count modes by listing f<sub>c,m</sub> = m·f<sub>c,1</sub> and comparing with f. Filling with εᵣ divides all cut-offs by √εᵣ = n.</p></div>
+<div class="blk"><span class="lab">E · Key points to memorise</span><ul><li>b = 5 cm air: f<sub>c,1</sub> = 3 GHz; at 10 GHz TE₁, TE₂, TE₃ (sheet #5.1)</li><li>εᵣ = 4: f<sub>c,1</sub> = 1.5 GHz, 6 TE modes (#5.1d)</li><li>TEM only below 5 GHz ⇒ b ≤ 3 cm (#5.2)</li><li>cut-offs of TE<sub>m</sub> and TM<sub>m</sub> are equal</li></ul></div>
+<div class="blk ex"><span class="lab">F · Real-world example</span><p>A metal pipe or slot that is too narrow blocks low frequencies — the reason microwave-oven door holes stop 2.45 GHz but pass light.</p></div>
+<div class="blk mem"><span class="lab">H · Memory hook</span><div class="d">“<b>f<sub>c,m</sub> = m × the first one</b> — line them up and count below f.”</div></div>
+<div class="blk vis full"><span class="lab">G · Visual memory</span><div class="tw"><table class="t"><tr><th>b = 5 cm, air</th><th>TE₁</th><th>TE₂</th><th>TE₃</th><th>TE₄</th></tr><tr><td>f<sub>c</sub></td><td>3 GHz</td><td>6 GHz</td><td>9 GHz</td><td>12 GHz</td></tr><tr><td>at 10 GHz</td><td>✓</td><td>✓</td><td>✓</td><td>✗ cut off</td></tr></table></div></div>
+<div class="blk qa full"><span class="lab">I · Exam question <span class="src practice">practice</span></span><p>Sheet #5.1 (official): b = 5 cm, air. f<sub>c</sub> of the fundamental mode, number of TE modes at 10 GHz; then filled with εᵣ = 4.</p>
+<details class="ans"><summary>J · Show the perfect answer</summary><p>f<sub>c,1</sub> = c₀/(2b) = 3·10⁸/0.1 = 3.0 GHz; f<sub>c,m</sub> = m·3 GHz ⇒ TE₁, TE₂, TE₃ propagate (9 &lt; 10 &lt; 12 GHz) ⇒ 3 modes. Filled: f<sub>c,1</sub> = 3/√4 = 1.5 GHz ⇒ m·1.5 &lt; 10 ⇒ m ≤ 6 ⇒ 6 TE modes.</p></details></div>
+<div class="blk mist"><span class="lab">K · Common mistake</span><p>Dividing by εᵣ instead of √εᵣ.</p></div>
+<div class="blk trick"><span class="lab">L · Professor’s trick</span><p>“Only TEM below 5 GHz” is an inequality — b ≤ 3 cm, and later parts use the largest allowed b.</p></div>
+</div></section><section class="topic" id="t4-4">
+<div class="topic-h"><span class="no">4.4</span><h3>Evanescent modes: attenuation below cut-off (in dB)</h3><span class="slides">slides 4.19, 2.27, 5.26</span>
+<div class="track noprint" data-id="t4-4"><button type="button" data-v="ok" class="ok">✓ mastered</button><button type="button" data-v="weak" class="weak">⚑ weak — revise</button></div></div>
+<div class="grid">
+<div class="blk simple"><span class="lab">B · In simple words</span><p>Below its cut-off a mode does not travel; its field just dies away exponentially along the guide.</p></div>
+<div class="blk defn"><span class="lab">C · Exam definition</span><div class="d">f &lt; f<sub>c,m</sub> ⇒ k<sub>z</sub> = √(k² − k<sub>x</sub>²) imaginary = −jα, α = √(k<sub>x</sub>² − k²); field ∝ e<sup>−αz</sup>; attenuation A = 20 log₁₀(e<sup>αl</sup>) = 8.686·α·l dB.</div></div>
+<div class="blk"><span class="lab">D · Main concept — why it matters</span><p>This is a favourite exam twist (sheet #5.2, supplementary e): a mode that does not propagate still has a well-defined decay.</p></div>
+<div class="blk"><span class="lab">E · Key points to memorise</span><ul><li>α = √((mπ/b)² − k²)</li><li>field ratio e<sup>−αl</sup>; dB with 20 log (amplitude)</li><li>at the TM₃ cut-off, TM₄ has α = √(4² − 3²)·π/b = √7·π/b (#5.2)</li></ul></div>
+<div class="blk ex"><span class="lab">F · Real-world example</span><p>Supplementary e (official): b = 3 cm, TE₁ at 2.5 GHz, 1 cm: k = 52.4 rad/m, k<sub>x</sub> = π/0.03 = 104.7 rad/m ⇒ α = 90.7 1/m ⇒ 8.686·90.7·0.01 = 7.88 dB.</p></div>
+<div class="blk mem"><span class="lab">H · Memory hook</span><div class="d">“<b>Below cut-off: no wave, only a fade</b> — 8.686 dB per neper.”</div></div>
+<div class="blk vis full"><span class="lab">G · Visual memory</span><div class="flow"><span class="n g">f &gt; f<sub>c</sub>: k<sub>z</sub> real → travels</span><span class="ar">|</span><span class="n r">f &lt; f<sub>c</sub>: k<sub>z</sub> = −jα → e<sup>−αz</sup></span></div></div>
+<div class="blk qa full"><span class="lab">I · Exam question <span class="src practice">practice</span></span><p>Sheet #5.2 (official): air guide b = 3 cm, then filled with n = 3.2. Cut-off of TM₃? Attenuation of TM₄ over 2 cm at that frequency?</p>
+<details class="ans"><summary>J · Show the perfect answer</summary><p>f<sub>c,3</sub> = 3c₀/(2bn) = 9·10⁸/(2·0.03·3.2) = 4.69 GHz. At f<sub>c,3</sub>: k = 3π/b ⇒ α = √((4π/b)² − (3π/b)²) = √7·π/0.03 = 277.1 1/m ⇒ A = 8.686·277.1·0.02 = 48.1 dB.</p></details></div>
+<div class="blk mist"><span class="lab">K · Common mistake</span><p>10 log instead of 20 log (gives only 24.1 dB).</p></div>
+<div class="blk trick"><span class="lab">L · Professor’s trick</span><p>The filling cancels out of α because the frequency is chosen at the cut-off of the same filling.</p></div>
+</div></section><section class="topic" id="t4-5">
+<div class="topic-h"><span class="no">4.5</span><h3>TM modes and TM₀ = TEM</h3><span class="slides">slides 4.20–4.23</span>
+<div class="track noprint" data-id="t4-5"><button type="button" data-v="ok" class="ok">✓ mastered</button><button type="button" data-v="weak" class="weak">⚑ weak — revise</button></div></div>
+<div class="grid">
+<div class="blk simple"><span class="lab">B · In simple words</span><p>In TM modes the magnetic field lies only along the plates. The lowest one, TM₀, has no cut-off at all — it is the ordinary TEM wave of a transmission line.</p></div>
+<div class="blk defn"><span class="lab">C · Exam definition</span><div class="d">H<sub>y</sub> = H₀ cos(mπx/b)e<sup>−jk<sub>z</sub> z</sup>, m = 0, 1, 2 …; E<sub>x</sub> = H₀(k<sub>z</sub>/ωε)cos(mπx/b)e<sup>−jk<sub>z</sub> z</sup>, E<sub>z</sub> = H₀(k<sub>x</sub>/ωε) sin(mπx/b)e<sup>−jk<sub>z</sub> z</sup> (4.22). m = 0: only E<sub>x</sub>, H<sub>y</sub>, f<sub>c</sub> = 0 ⇒ TEM.</div></div>
+<div class="blk"><span class="lab">D · Main concept — why it matters</span><p>Same cut-off formula as TE. Because TM₀ exists, a parallel-plate guide always carries something — the TEM mode.</p></div>
+<div class="blk"><span class="lab">E · Key points to memorise</span><ul><li>TM: H<sub>z</sub> = 0, E<sub>z</sub> ≠ 0 (for m ≥ 1)</li><li>TM₀ = TEM, f<sub>c</sub> = 0</li><li>TE₀ does not exist, TM₀ does</li></ul></div>
+<div class="blk ex"><span class="lab">F · Real-world example</span><p>A microstrip or a two-wire line carries (quasi-)TEM down to DC — the TM₀ idea.</p></div>
+<div class="blk mem"><span class="lab">H · Memory hook</span><div class="d">“TE starts at <b>one</b>, TM starts at <b>zero</b> — and zero is TEM.”</div></div>
+<div class="blk vis full"><span class="lab">G · Visual memory</span><div class="tw"><table class="t"><tr><th></th><th>TE<sub>m</sub></th><th>TM<sub>m</sub></th></tr><tr><td>m starts at</td><td>1</td><td>0 (TM₀ = TEM)</td></tr><tr><td>shape</td><td>E<sub>y</sub> ∝ sin</td><td>H<sub>y</sub> ∝ cos</td></tr><tr><td>z-component</td><td>H<sub>z</sub></td><td>E<sub>z</sub></td></tr></table></div></div>
+<div class="blk qa full"><span class="lab">I · Exam question <span class="src practice">practice</span></span><p>Which mode is the fundamental mode of a parallel-plate guide if TE and TM are allowed?</p>
+<details class="ans"><summary>J · Show the perfect answer</summary><p>TM₀ (= TEM), cut-off 0 Hz. If only TE is excited: TE₁ with f<sub>c</sub> = c₀/(2b√εᵣ).</p></details></div>
+<div class="blk mist"><span class="lab">K · Common mistake</span><p>Saying the guide cannot carry anything below f<sub>c,1</sub> — TEM always propagates.</p></div>
+<div class="blk trick"><span class="lab">L · Professor’s trick</span><p>“How many modes in total?” — TE₁–TE₃ plus TM₀–TM₃ = 7 at 10 GHz for b = 5 cm.</p></div>
+</div></section>
+<h2 id="compare">Side by side — do not mix these up</h2><div class="tw"><table class="t"><tr><th></th><th>propagating</th><th>evanescent</th></tr><tr><td>condition</td><td>f &gt; f<sub>c</sub></td><td>f &lt; f<sub>c</sub></td></tr><tr><td>k<sub>z</sub></td><td>real</td><td>−jα</td></tr><tr><td>field along z</td><td>e<sup>−jk<sub>z</sub> z</sup> (phase turns)</td><td>e<sup>−αz</sup> (amplitude falls)</td></tr><tr><td>power transport</td><td>yes</td><td>no (lossless guide)</td></tr></table></div>
+<div class="tw"><table class="t"><tr><th>parallel plate (Ch. 4)</th><th>rectangular (Ch. 5)</th></tr><tr><td>one index m, k<sub>x</sub> = mπ/b</td><td>two indices m, n, k<sub>x</sub> = mπ/a, k<sub>y</sub> = nπ/b</td></tr><tr><td>TM₀ = TEM exists</td><td>no TEM; TE₁₀ fundamental</td></tr></table></div>
+<h2 id="sheets">How the professor asks this chapter</h2><div class="tw"><table class="t"><tr><th>Sheet task</th><th>Pattern</th></tr>
+<tr><td>old 4 = #5.1 (official, reused 1:1)</td><td>f<sub>c</sub>, number of modes at 10 GHz, sketch, filling εᵣ = 4</td></tr>
+<tr><td>#5.2 (official)</td><td>TEM-only design (b ≤ 3 cm), TM₃ cut-off with n = 3.2, TM₄ attenuation in dB</td></tr>
+<tr><td>suppl. e (official)</td><td>TE₁ below cut-off: attenuation over 1 cm at 2.5 GHz</td></tr></table></div>
+<h2 id="daily">Daily revision sheet</h2><div class="daily"><div class="cols">
+<div><h4>Essential definitions</h4><ul><li>mode = field pattern that fits the walls</li><li>cut-off = frequency where k<sub>z</sub> = 0</li><li>evanescent = decays without propagating</li><li>TEM = no E or H along z</li></ul></div>
+<div><h4>Formulas (with slide)</h4><div class="eq">k<sub>x</sub> = mπ/b (4.11)</div><div class="eq">k<sub>z</sub> = √(ω²με − (mπ/b)²) (4.19)</div><div class="eq">f<sub>c,m</sub> = m/(2b√(με)) (4.19)</div><div class="eq">TE<sub>m</sub>: E<sub>y</sub> = E₀sin(mπx/b)e<sup>−jk<sub>z</sub> z</sup> (4.16)</div><div class="eq">A[dB] = 8.686·α·l</div></div>
+<div><h4>Must-remember facts</h4><ul><li>TE₀ does not exist; TM₀ = TEM</li><li>b = 5 cm air: 3, 6, 9, 12 GHz</li><li>filling: f<sub>c</sub> ÷ √εᵣ</li><li>TE<sub>m</sub> and TM<sub>m</sub> share cut-offs</li></ul></div>
+<div><h4>Exam traps</h4><ul><li>√εᵣ not εᵣ</li><li>20 log for fields</li><li>count TE only if “a TE wave”</li><li>design inequality b ≤ …</li></ul></div>
+</div></div>
+<h2 id="rapid">Rapid fire — answer aloud, then check</h2><ol class="rf"><li>f<sub>c</sub> of TE₁ for b = 2 cm, air?<details class="ans"><summary>answer</summary>c₀/(2b) = 7.5 GHz.</details></li><li>Which mode has no cut-off?<details class="ans"><summary>answer</summary>TM₀ = TEM.</details></li><li>k<sub>x</sub> of TE₃?<details class="ans"><summary>answer</summary>3π/b.</details></li><li>Effect of εᵣ = 9 on all cut-offs?<details class="ans"><summary>answer</summary>Divided by 3.</details></li><li>E<sub>y</sub> of TE₂ at x = b/2?<details class="ans"><summary>answer</summary>sin(π) = 0 — zero in the middle.</details></li><li>Attenuation of a field that decays as e<sup>−2</sup>?<details class="ans"><summary>answer</summary>8.686·2 = 17.4 dB.</details></li><li>Is E<sub>z</sub> zero in TE modes?<details class="ans"><summary>answer</summary>Yes (H<sub>z</sub> is not).</details></li><li>Number of TE modes at 20 GHz for b = 2 cm?<details class="ans"><summary>answer</summary>f<sub>c</sub> = 7.5, 15, 22.5 GHz ⇒ 2.</details></li></ol>
+<h2 class="noprint">Spaced repetition for this page</h2><p class="legend noprint">Tick each revision when done (saved in this browser). Day 1 learn · Day 2 first revision · Day 4 · Day 7 · Day 14 · Day 30 long-term test. Revise the topics marked ⚑ weak first.</p><div class="sched noprint"><label><input type="checkbox" value="1">Day 1</label><label><input type="checkbox" value="2">Day 2</label><label><input type="checkbox" value="4">Day 4</label><label><input type="checkbox" value="7">Day 7</label><label><input type="checkbox" value="14">Day 14</label><label><input type="checkbox" value="30">Day 30</label></div>
+<footer>FTO master cheat sheet · built from the professor’s slides (Lectures 1–9, WS 2026/27) and exercise sheets. Practice questions are marked “practice”; nothing here is presented as a real past exam question.</footer>
+<script>
+(function(){
+  const KEY='cs.track.'+document.body.dataset.page;
+  const load=()=>{try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return {}}};
+  const save=(v)=>{try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}};
+  const st=load();
+  document.querySelectorAll('.track').forEach((t)=>{
+    const id=t.dataset.id;
+    const paint=()=>t.querySelectorAll('button').forEach((b)=>b.classList.toggle('on',st[id]===b.dataset.v));
+    t.querySelectorAll('button').forEach((b)=>b.addEventListener('click',()=>{st[id]=st[id]===b.dataset.v?undefined:b.dataset.v;save(st);paint();summary();}));
+    paint();
+  });
+  document.querySelectorAll('.sched input').forEach((c)=>{c.checked=!!st['day'+c.value];c.addEventListener('change',()=>{st['day'+c.value]=c.checked;save(st);});});
+  function summary(){const el=document.getElementById('trackSum');if(!el)return;const ids=[...document.querySelectorAll('.track')].map(t=>t.dataset.id);
+    const ok=ids.filter(i=>st[i]==='ok').length,weak=ids.filter(i=>st[i]==='weak');
+    el.innerHTML=`<b>${ok}/${ids.length}</b> topics mastered · <b>${weak.length}</b> marked weak`+(weak.length?' — revise first: '+weak.map(i=>{const h=document.querySelector(`[data-id="${i}"]`).closest('.topic').querySelector('h3').textContent;return `<a href="#${i}">${h}</a>`}).join(', '):'');}
+  summary();
+  const all=document.getElementById('openAll');
+  if(all)all.addEventListener('click',()=>{const open=all.dataset.open!=='1';document.querySelectorAll('details.ans').forEach(d=>d.open=open);all.dataset.open=open?'1':'0';all.textContent=open?'Hide all answers':'Show all answers';});
+  window.addEventListener('beforeprint',()=>document.querySelectorAll('details.ans').forEach(d=>d.open=true));
+})();
+</script>
+</body></html>

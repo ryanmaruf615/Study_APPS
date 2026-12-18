@@ -15,6 +15,11 @@
       "blurb": "The professor’s new exercise sheets #1–#6 (Winter 2026/27): every task solved step by step with the slide equations only, with the sheet’s figures, explorers, twists and the Study Coach."
     },
     {
+      "id": "cheatsheet",
+      "name": "Cheat Sheet (exam master)",
+      "blurb": "Exam master cheat sheet: syllabus map, the professor’s question patterns, exam-hall guide, and one revision sheet per lecture — every topic explained simply, defined exactly, with memory hooks, exam questions, traps and rapid-fire recall. Download as PDF."
+    },
+    {
       "id": "exercises",
       "name": "Exercises",
       "blurb": "One page per exercise — worked solutions, simulations and exam twists."
@@ -243,6 +248,138 @@
         "Losses",
         "New sheet"
       ]
+    },
+    {
+      "file": "cheatsheet_0_start.html",
+      "slug": "cheat-sheet-start",
+      "category": "cheatsheet",
+      "title": "Start here — exam patterns, syllabus map, exam-hall guide",
+      "description": "What your material contains, the professor’s task patterns counted over all sheet tasks, reused tasks, his wording decoded, priorities, exam-hall survival guide and the study roadmap.",
+      "tags": [
+        "Cheat sheet",
+        "Exam strategy",
+        "Roadmap"
+      ],
+      "number": "0"
+    },
+    {
+      "file": "cheatsheet_1_maxwell.html",
+      "slug": "cheat-sheet-1",
+      "category": "cheatsheet",
+      "title": "Ch. 1 — Maxwell’s equations, fields and materials",
+      "description": "Gauß (electric and magnetic), Faraday, Ampère in words and formulas; D = εE, B = μH, J = σE; displacement current; static and free-space forms; div/grad/curl identities — with memory hooks, exam questions and the true/false traps of sheet #2.",
+      "tags": [
+        "Cheat sheet",
+        "Maxwell",
+        "Chapter 1"
+      ],
+      "number": "1"
+    },
+    {
+      "file": "cheatsheet_2_plane_waves.html",
+      "slug": "cheat-sheet-2",
+      "category": "cheatsheet",
+      "title": "Ch. 2 — Plane waves, polarization and lossy media",
+      "description": "Wave equation, phasors, TEM plane wave, k/λ/Z/v/n, Poynting vector, instantaneous field from the complex one, linear/circular polarization (Jones), lossy media α and β, good conductor, skin depth — exam questions, traps and memory hooks.",
+      "tags": [
+        "Cheat sheet",
+        "Plane waves",
+        "Chapter 2"
+      ],
+      "number": "2"
+    },
+    {
+      "file": "cheatsheet_3_interfaces.html",
+      "slug": "cheat-sheet-3",
+      "category": "cheatsheet",
+      "title": "Ch. 3 — Boundary conditions and waves at interfaces",
+      "description": "Boundary conditions, r and t, PEC standing wave, wire grid, TE vs TM at oblique incidence (Fresnel), Snell, critical angle, Brewster angle — with the sign and order traps of the sheets.",
+      "tags": [
+        "Cheat sheet",
+        "Interfaces",
+        "Chapter 3"
+      ],
+      "number": "3"
+    },
+    {
+      "file": "cheatsheet_4_parallel_plate.html",
+      "slug": "cheat-sheet-4",
+      "category": "cheatsheet",
+      "title": "Ch. 4 — Waveguides I — the parallel-plate guide",
+      "description": "Six Maxwell components, TE_m and TM_m modes, k_x = mπ/b, all field components, dispersion relation, cut-off, number of modes, dielectric filling, evanescent attenuation in dB, TM₀ = TEM — with the sheet #5 / supplementary e traps.",
+      "tags": [
+        "Cheat sheet",
+        "Waveguides",
+        "Chapter 4"
+      ],
+      "number": "4"
+    },
+    {
+      "file": "cheatsheet_5_rectangular.html",
+      "slug": "cheat-sheet-5",
+      "category": "cheatsheet",
+      "title": "Ch. 5 — Waveguides II — the rectangular waveguide and losses",
+      "description": "E_z/H_z method, TE_mn and TM_mn fields, meaning of m and n, field patterns, cut-off, single-mode band, E-or-H picture questions, ohmic and dielectric loss, loss tangent — the most frequent exam task type.",
+      "tags": [
+        "Cheat sheet",
+        "Waveguides",
+        "Chapter 5"
+      ],
+      "number": "5"
+    },
+    {
+      "file": "cheatsheet_6_optical.html",
+      "slug": "cheat-sheet-6",
+      "category": "cheatsheet",
+      "title": "Ch. 6 — Optical waveguides and fibre transmission",
+      "description": "Fibre attenuation and dB/km, slab waveguide guiding condition and characteristic equations, number of modes V/π, numerical aperture, modal dispersion → bandwidth → bit rate, single-mode cut-off wavelength, mode field diameter, material/waveguide/chromatic dispersion, DCF, WDM — new this semester, no exercise sheet yet.",
+      "tags": [
+        "Cheat sheet",
+        "Optical fibres",
+        "Chapter 6"
+      ],
+      "number": "6"
+    },
+    {
+      "file": "cheatsheet_7_antenna_basics.html",
+      "slug": "cheat-sheet-7",
+      "category": "cheatsheet",
+      "title": "Ch. 7 — Antenna parameters and the ideal dipole",
+      "description": "Field regions and 2D²/λ, Poynting vector and radiated power, pattern, HPBW/FNBW/SLL, directivity D₀ = 4π/∫∫|F|²sinθ, beam solid angle (cone exercise), efficiency and gain in dB, Hertzian and short dipole (D₀ = 1.5).",
+      "tags": [
+        "Cheat sheet",
+        "Antennas",
+        "Chapter 7"
+      ],
+      "number": "7"
+    },
+    {
+      "file": "cheatsheet_8_arrays_links.html",
+      "slug": "cheat-sheet-8",
+      "category": "cheatsheet",
+      "title": "Ch. 8 — Impedance, efficiency, arrays and link budgets",
+      "description": "Z_A = R_rad + R_L + jX, R_rad of ideal and short dipole, loss resistance and efficiency (car antenna), double dipole and array factor, N-element AF, nulls, HPBW, SLL, D₀, phased array steering, effective aperture, Friis, free-space loss, dB link budgets.",
+      "tags": [
+        "Cheat sheet",
+        "Arrays",
+        "Link budget",
+        "Chapter 8"
+      ],
+      "number": "8"
+    },
+    {
+      "file": "cheatsheet_9_dipoles_apertures.html",
+      "slug": "cheat-sheet-9",
+      "category": "cheatsheet",
+      "title": "Ch. 9 — Finite dipoles, line sources, image theory and aperture antennas",
+      "description": "Element × space factor, sinusoidal current, λ/2 dipole (D₀ = 1.64, 78°, 73 Ω), HPBW/D table, line sources and tapering (50.8°·λ/l), image theory, monopole (D₀ = 3.28 = 5.16 dBi), rectangular aperture D₀ ≈ πD_xD_y, 38571/(HPBW_x·HPBW_y), horns.",
+      "tags": [
+        "Cheat sheet",
+        "Antennas",
+        "Apertures",
+        "Chapter 9"
+      ],
+      "number": "9"
     },
     {
       "file": "exercise2_simulation.html",

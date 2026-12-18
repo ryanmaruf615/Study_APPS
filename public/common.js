@@ -26,6 +26,7 @@ const Hub = (() => {
     moon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>',
     print: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 9V3h10v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M7 14h10v7H7z"/></svg>',
     // category glyphs
+    cheatsheet: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4"/><path d="M9 11h7M9 14.5h7M9 18h4"/><path d="m3.5 8 1 1 2-2"/></svg>',
     guides: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v16H5.5A1.5 1.5 0 0 1 4 18.5z"/><path d="M20 5.5A1.5 1.5 0 0 0 18.5 4H13v16h5.5a1.5 1.5 0 0 0 1.5-1.5z"/></svg>',
     lectures: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M8 20h8M12 16v4"/></svg>',
     concepts: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V6"/><path d="M12 20 4 15"/><path d="M12 20l8-5"/><path d="m9 8 3-3 3 3"/></svg>',
@@ -42,6 +43,9 @@ const Hub = (() => {
   function badge(page) {
     if (page.category === 'exercises' && page.number) {
       return `<span class="badge"><span class="k">Ex</span><span class="v${page.number.length > 2 ? ' sm' : ''}">${esc(page.number)}</span></span>`;
+    }
+    if (page.category === 'cheatsheet' && page.number) {
+      return `<span class="badge"><span class="k">Cheat</span><span class="v${page.number.length > 2 ? ' sm' : ''}">${esc(page.number)}</span></span>`;
     }
     if (page.category === 'newexercises' && page.number) {
       return `<span class="badge"><span class="k">New</span><span class="v">${esc(String(page.number).replace(/^N/, ''))}</span></span>`;
@@ -115,6 +119,7 @@ const Hub = (() => {
     if (page.category === 'lectures') return `L${page.number}`;
     if (page.category === 'books') return page.number;
     if (page.category === 'newexercises') return `New ${String(page.number).replace(/^N/, '')}`;
+    if (page.category === 'cheatsheet') return page.number === '0' ? 'Start' : `Ch ${page.number}`;
     return `Ex ${page.number}`;
   }
 
