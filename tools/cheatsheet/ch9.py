@@ -2,7 +2,7 @@ PAGE = {
  'n': 9, 'file': 'cheatsheet_9_dipoles_apertures.html', 'lecture': 'lecture-9', 'lecture_label': 'Lecture 9 · slides 9.1–9.41',
  'title': 'Finite dipoles, line sources, image theory and aperture antennas',
  'lede': 'Real antennas are long: a finite dipole is a chain of ideal dipoles (element factor × space factor); λ/2 dipole numbers; long line sources and tapering; image theory and the λ/4 monopole; and aperture antennas (rectangular aperture, TE₁₀ waveguide opening, horns).',
- 'description': 'Element × space factor, sinusoidal current, λ/2 dipole (D₀ = 1.64, 78°, 73 Ω), HPBW/D table, line sources and tapering (50.8°·λ/l), image theory, monopole (D₀ = 3.28 = 5.16 dBi), rectangular aperture D₀ ≈ πD_xD_y, 38571/(HPBW_x·HPBW_y), horns.',
+ 'description': 'Element × space factor, sinusoidal current, λ/2 dipole (D₀ = 1.64, 78°, 73 Ω), HPBW/D table, line sources and tapering (50.8°·λ/l), image theory, monopole (D₀ = 3.28 = 5.16 dBi), rectangular aperture D₀ ≈ πD_x·D_y, 38571/(HPBW_x·HPBW_y), horns.',
  'tags': ['Cheat sheet', 'Antennas', 'Apertures', 'Chapter 9'],
  'sources': 'Lecture 9 (slides 9.1–9.41), old sheet 15 (WS 2025/26).',
  'mindmap': '''<div class="mind"><div class="hub">Long antennas = sums of ideal dipoles</div>
@@ -11,7 +11,7 @@ PAGE = {
 <div class="br"><b>λ/2 dipole</b>F = cos((π/2)cosθ)/sinθ, D₀ = 1.64, HPBW 78° (9.10)</div>
 <div class="br"><b>Line sources</b>HPBW ≈ 50.8°·λ/l (uniform); taper ⇒ lower SLL, wider beam (9.14)</div>
 <div class="br"><b>Image theory</b>ground plane = mirror source ⇒ AF = 2cos(kd cosθ) (9.20)</div>
-<div class="br"><b>Apertures</b>D₀ ≈ πD_xD_y, D = c·2l/λ (9.31)</div></div>''',
+<div class="br"><b>Apertures</b>D₀ ≈ πD_x·D_y, D = c·2l/λ (9.31)</div></div>''',
  'topics': [
   {'short': 'Finite dipole', 'name': 'Finite-length dipole: element factor × space factor', 'slides': 'slides 9.1–9.8',
    'simple': 'Chop a long wire into many tiny ideal dipoles, each with its own current, and add their fields. The result: the ideal-dipole pattern (sinθ) times a “space factor” that comes from the current along the wire.',
@@ -93,7 +93,7 @@ PAGE = {
 <tr><td>13 (finite dipole — sheet not in your material)</td><td>a hub guide exists (exercise 13 finite dipole); check the original sheet with fellow students</td></tr></table></div>''',
  'daily': {
   'defs': ['space factor: Fourier transform of the current distribution', 'image theory: ground plane replaced by a mirror source', 'taper: current decreasing towards the ends', 'aperture efficiency / c-factor'],
-  'formulas': ['E_θ = EF × SF (9.3)', 'λ/2: |F| = cos((π/2)cosθ)/sinθ (9.24 shape)', 'uniform line: HPBW 50.8°λ/l, D = 2l/λ (9.14)', 'ground: AF = 2cos(kd cosθ) (9.20)', 'D₀ ≈ πD_xD_y ≈ 38571/(HPBW_x·HPBW_y) (9.31)'],
+  'formulas': ['E_θ = EF × SF (9.3)', 'λ/2: |F| = cos((π/2)cosθ)/sinθ (9.24 shape)', 'uniform line: HPBW 50.8°λ/l, D = 2l/λ (9.14)', 'ground: AF = 2cos(kd cosθ) (9.20)', 'D₀ ≈ πD_x·D_y ≈ 38571/(HPBW_x·HPBW_y) (9.31)'],
   'facts': ['λ/2: 1.64, 78°, ≈ 73 Ω', 'monopole: 3.28 = 5.16 dBi', 'c = 1 / 0.81 / 0.667', 'uniform SLL −13.2 dB'],
   'traps': ['0.886 not 0.866 (slide typo)', 'image spacing 2d', 'D = c·2l/λ (factor 2)', 'table D₀ vs dBi'],
  },

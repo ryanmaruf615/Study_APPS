@@ -372,7 +372,7 @@
       "slug": "cheat-sheet-9",
       "category": "cheatsheet",
       "title": "Ch. 9 — Finite dipoles, line sources, image theory and aperture antennas",
-      "description": "Element × space factor, sinusoidal current, λ/2 dipole (D₀ = 1.64, 78°, 73 Ω), HPBW/D table, line sources and tapering (50.8°·λ/l), image theory, monopole (D₀ = 3.28 = 5.16 dBi), rectangular aperture D₀ ≈ πD_xD_y, 38571/(HPBW_x·HPBW_y), horns.",
+      "description": "Element × space factor, sinusoidal current, λ/2 dipole (D₀ = 1.64, 78°, 73 Ω), HPBW/D table, line sources and tapering (50.8°·λ/l), image theory, monopole (D₀ = 3.28 = 5.16 dBi), rectangular aperture D₀ ≈ πD_x·D_y, 38571/(HPBW_x·HPBW_y), horns.",
       "tags": [
         "Cheat sheet",
         "Antennas",
