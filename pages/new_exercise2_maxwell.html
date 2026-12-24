@@ -182,7 +182,7 @@
       <img class="sheetfig" src="/assets/sheets/new/ex2-fields22.webp" width="1100" height="581" style="width:min(100%,550px)" alt="Figure of the exercise sheet"><p class="figcap">sheet figure 2.2 — left, middle, right</p>
       <div class="steps">
         <div class="step"><h4>Meaning of div (slides 1.24, 1.26, 1.28)</h4><p>div D = ρ: the divergence is the net flux <i>out of</i> a tiny volume. Field lines start at positive charges and end at negative charges (slide 1.26).</p></div>
-        <div class="step"><h4>Left: all arrows point <b>into</b> the point</h4><div class="eqline res">div E &lt; 0 &nbsp; <span class="c">(a sink — a negative charge, ρ &lt; 0)</span></div></div>
+        <div class="step"><h4>Left: all arrows point <b>into</b> the point</h4><div class="eqline f"><span class="c">formula</span> div D = ρ (Gauß, slide 1.24): div &gt; 0 source, div &lt; 0 sink, div = 0 no source</div><div class="eqline res">div E &lt; 0 &nbsp; <span class="c">(a sink — a negative charge, ρ &lt; 0)</span></div></div>
         <div class="step"><h4>Middle: all arrows point <b>away</b> from the point</h4><div class="eqline res">div E &gt; 0 &nbsp; <span class="c">(a source — a positive charge, ρ &gt; 0)</span></div></div>
         <div class="step"><h4>Right: parallel arrows of equal length</h4><div class="eqline res">div E = 0 &nbsp; <span class="c">(what flows into any small box also flows out — like between capacitor plates, slide 1.36)</span></div></div>
       </div>
@@ -195,9 +195,9 @@
   <section class="panel" id="tab-q3"><div class="card">
     <div class="qbox"><h3>2.3 &mdash; Explain, using an electric field, why the divergence of the curl is always zero.</h3></div>
     <div class="steps">
-      <div class="step"><h4>Start from Faraday’s law (slide 1.47 / 1.55)</h4><div class="eqline">curl E = −∂B/∂t</div></div>
-      <div class="step"><h4>Take the divergence of both sides</h4><div class="eqline">div(curl E) = −∂/∂t (div B)</div><p>The order of div and ∂/∂t can be swapped (space and time derivatives are independent).</p></div>
-      <div class="step"><h4>Gauß’s law for magnetism (slide 1.39)</h4><div class="eqline">div B = 0 &nbsp; ⇒ &nbsp; div(curl E) = −∂/∂t (0)</div><div class="eqline res">div(curl E) = 0</div></div>
+      <div class="step"><h4>Start from Faraday’s law (slide 1.47 / 1.55)</h4><div class="eqline f"><span class="c">formula</span> curl E = −∂B/∂t</div></div>
+      <div class="step"><h4>Take the divergence of both sides</h4><div class="eqline f"><span class="c">formula</span> div(∂B/∂t) = ∂/∂t(div B) (derivatives may be swapped)</div><div class="eqline">div(curl E) = −∂/∂t (div B)</div><p>The order of div and ∂/∂t can be swapped (space and time derivatives are independent).</p></div>
+      <div class="step"><h4>Gauß’s law for magnetism (slide 1.39)</h4><div class="eqline f"><span class="c">formula</span> div B = 0 (Gauß’s law for magnetism)</div><div class="eqline">div B = 0 &nbsp; ⇒ &nbsp; div(curl E) = −∂/∂t (0)</div><div class="eqline res">div(curl E) = 0</div></div>
       <div class="step"><h4>Mathematically (New Exercise 1.2) and in a picture</h4><p>With Nabla (slide 1.55) the terms of ∇•(∇ × E) cancel in pairs. Picture: the curl of a field (here −∂B/∂t) is a field of closed loops — like the magnetic flux lines of slide 1.40. Closed loops never start or end, so they have no source: their divergence is zero.</p></div>
     </div>
   </div></section>
@@ -205,9 +205,9 @@
   <section class="panel" id="tab-q4"><div class="card">
     <div class="qbox"><h3>2.4 &mdash; Explain why the curl of an electrostatic field is zero.</h3></div>
     <div class="steps">
-      <div class="step"><h4>Faraday’s law (slide 1.47)</h4><div class="eqline">curl E(r,t) = −∂B(r,t)/∂t</div></div>
+      <div class="step"><h4>Faraday’s law (slide 1.47)</h4><div class="eqline f"><span class="c">formula</span> curl E(r,t) = −∂B(r,t)/∂t</div></div>
       <div class="step"><h4>Electrostatic = nothing changes in time</h4><div class="eqline">∂B/∂t = 0 &nbsp; ⇒ &nbsp; curl E = 0 &nbsp; <span class="c">(slide 1.57: Maxwell’s equations for static fields)</span></div></div>
-      <div class="step"><h4>Integral form (slides 1.47, 1.48)</h4><div class="eqline res">∮E•dl = 0 &nbsp; — the voltage around any closed path is zero</div>
+      <div class="step"><h4>Integral form (slides 1.47, 1.48)</h4><div class="eqline f"><span class="c">formula</span> Stokes / integral form: ∮E•dl = ∬ curl E • dS</div><div class="eqline res">∮E•dl = 0 &nbsp; — the voltage around any closed path is zero</div>
         <p>A test charge carried once around a loop gets back exactly the energy it had: the field has an electric potential φ<sub>E</sub> (slide 1.18), E = −grad φ<sub>E</sub>, and curl grad ≡ 0 (New Exercise 1.2). Its field lines start on + and end on − charges (slide 1.38) — they never close on themselves.</p></div>
     </div>
   </div></section>
@@ -218,7 +218,7 @@
       <img class="sheetfig" src="/assets/sheets/new/ex2-curl25.webp" width="407" height="436" style="width:min(100%,260px)" alt="Figure of the exercise sheet"><p class="figcap">sheet figure 2.5</p>
       <div class="steps">
         <div class="step"><h4>Read the picture</h4><p>The arrows run around the centre in closed circles; nothing starts or ends at the dot.</p></div>
-        <div class="step"><h4>Integral around one circle</h4><div class="eqline">∮E•dl = |E| · 2πr ≠ 0 &nbsp; (E is everywhere parallel to dl)</div></div>
+        <div class="step"><h4>Integral around one circle</h4><div class="eqline f"><span class="c">formula</span> ∮E•dl along a circle of radius r: dl ∥ E ⇒ ∮E•dl = |E|·2πr</div><div class="eqline">∮E•dl = |E| · 2πr ≠ 0 &nbsp; (E is everywhere parallel to dl)</div></div>
         <div class="step"><h4>Compare with the electrostatic condition (New 2.4, slide 1.57)</h4><div class="eqline res">curl E ≠ 0 ⇒ <b>not</b> an electrostatic field</div>
           <p>Electrostatic field lines begin and end on charges (slides 1.26, 1.38). A circulating E needs a changing magnetic flux through the circle (Faraday, slides 1.47/1.48) — it is an <i>induced</i> field.</p></div>
       </div>
@@ -239,10 +239,10 @@
   <section class="panel" id="tab-q7"><div class="card">
     <div class="qbox"><h3>2.7 &mdash; Prove the conservation of charges ∂ρ/∂t + div J = 0 using Maxwell’s equations.</h3></div>
     <div class="steps">
-      <div class="step"><h4>Ampère’s law (slide 1.50)</h4><div class="eqline">curl H = J + ∂D/∂t</div></div>
+      <div class="step"><h4>Ampère’s law (slide 1.50)</h4><div class="eqline f"><span class="c">formula</span> curl H = J + ∂D/∂t</div></div>
       <div class="step"><h4>Take the divergence of both sides</h4><div class="eqline">div(curl H) = div J + ∂/∂t (div D)</div></div>
-      <div class="step"><h4>Left side: div curl ≡ 0 (New 1.2 / 2.3)</h4><div class="eqline">0 = div J + ∂/∂t (div D)</div></div>
-      <div class="step"><h4>Gauß’s law (slide 1.24): div D = ρ</h4><div class="eqline res">∂ρ/∂t + div J = 0 &nbsp; ∎</div>
+      <div class="step"><h4>Left side: div curl ≡ 0 (New 1.2 / 2.3)</h4><div class="eqline f"><span class="c">formula</span> div(curl F) ≡ 0 for every field F</div><div class="eqline">0 = div J + ∂/∂t (div D)</div></div>
+      <div class="step"><h4>Gauß’s law (slide 1.24): div D = ρ</h4><div class="eqline f"><span class="c">formula</span> div D = ρ (Gauß, slide 1.24)</div><div class="eqline res">∂ρ/∂t + div J = 0 &nbsp; ∎</div>
         <p>Meaning: if current flows out of a volume (div J &gt; 0), the charge inside decreases (∂ρ/∂t &lt; 0). Without the displacement current ∂D/∂t (slide 1.54) this would not work — that is why Maxwell added it.</p></div>
     </div>
   </div></section>
@@ -254,10 +254,10 @@
     </div>
     <div class="card">
       <div class="steps">
-        <div class="step"><h4>Gauß’s law (slides 1.24, 1.35)</h4><div class="eqline">∯<sub>S</sub> D•dS = Q<sub>enclosed</sub></div><p>Choose a spherical surface of radius r around the centre. By symmetry D points radially (<span class="nvec">e</span><sub>r</sub>) and has the same size everywhere on it ⇒ ∯D•dS = D·4πr² (sphere surface, slide 7.17).</p></div>
-        <div class="step"><h4>Inside, r &lt; R</h4><div class="eqline">Q<sub>enclosed</sub> = 0 (all charge sits on the shell) ⇒ D·4πr² = 0</div><div class="eqline res">E = 0, D = 0 for r &lt; R</div></div>
+        <div class="step"><h4>Gauß’s law (slides 1.24, 1.35)</h4><div class="eqline f"><span class="c">formula</span> ∯<sub>S</sub> D•dS = Q<sub>enclosed</sub></div><p>Choose a spherical surface of radius r around the centre. By symmetry D points radially (<span class="nvec">e</span><sub>r</sub>) and has the same size everywhere on it ⇒ ∯D•dS = D·4πr² (sphere surface, slide 7.17).</p></div>
+        <div class="step"><h4>Inside, r &lt; R</h4><div class="eqline f"><span class="c">formula</span> on a sphere of radius r: D ⊥ surface and constant ⇒ ∯D•dS = D·4πr²</div><div class="eqline">Q<sub>enclosed</sub> = 0 (all charge sits on the shell) ⇒ D·4πr² = 0</div><div class="eqline res">E = 0, D = 0 for r &lt; R</div></div>
         <div class="step"><h4>Outside, r &gt; R</h4><div class="eqline">D·4πr² = Q ⇒ D = Q/(4πr²) <span class="nvec">e</span><sub>r</sub> &nbsp; <span class="c">(slide 1.36: single charge)</span></div>
-          <div class="eqline">LHI material: D = εE = ε<sub>0</sub>ε<sub>r</sub>E &nbsp; <span class="c">(slides 1.31, 1.32)</span></div>
+          <div class="eqline f"><span class="c">formula</span> LHI material: D = εE = ε<sub>0</sub>ε<sub>r</sub>E &nbsp; <span class="c">(slides 1.31, 1.32)</span></div>
           <div class="eqline res">E = Q/(4π ε<sub>0</sub> ε<sub>r</sub> r²) <span class="nvec">e</span><sub>r</sub> for r &gt; R</div></div>
         <div class="step"><h4>Check</h4><p>Outside, the shell acts like a point charge Q at the centre (Coulomb, slide 1.25). D does not depend on the material, E is reduced by ε<sub>r</sub> (slide 1.34: “electric field does decrease with increase of the permittivity, D remains constant”). E jumps from 0 to Q/(4πε<sub>0</sub>ε<sub>r</sub>R²) at r = R because of the surface charge.</p></div>
       </div>
@@ -267,7 +267,7 @@
   <section class="panel" id="tab-q9"><div class="card">
     <div class="qbox"><h3>2.9 &mdash; How can the general form of Ampère’s law be simplified i) in case of a good conductor and ii) in case of a non-conductive material?</h3></div>
     <div class="steps">
-      <div class="step"><h4>General form (slides 1.50, 1.52, 1.54, 2.23)</h4><div class="eqline">curl H = J + ∂D/∂t = σE + ε ∂E/∂t &nbsp; → phasor: curl H = σE + jωεE</div><p>Conduction current σE (free charges, slide 1.52) plus displacement current ∂D/∂t (bound charges, slide 1.54).</p></div>
+      <div class="step"><h4>General form (slides 1.50, 1.52, 1.54, 2.23)</h4><div class="eqline f"><span class="c">formula</span> curl H = J + ∂D/∂t = σE + ε ∂E/∂t &nbsp; → phasor: curl H = σE + jωεE</div><p>Conduction current σE (free charges, slide 1.52) plus displacement current ∂D/∂t (bound charges, slide 1.54).</p></div>
       <div class="step"><h4>i) Good conductor: σ ≫ ωε (slide 2.29)</h4><div class="eqline res">curl H ≈ J = σE</div><p>The displacement current is negligible compared with the conduction current.</p></div>
       <div class="step"><h4>ii) Non-conductive material (dielectric): σ = 0 (slide 2.29 “lossless dielectric”)</h4><div class="eqline res">curl H = ∂D/∂t = ε ∂E/∂t &nbsp; (phasor: jωεE)</div><p>No free charges can move, only the displacement current is left — exactly the free-space Ampère law of slides 1.58 / 2.2 with ε<sub>0</sub> → ε.</p></div>
     </div>
