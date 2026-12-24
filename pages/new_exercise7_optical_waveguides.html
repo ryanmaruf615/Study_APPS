@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Field Theory &mdash; New Exercise 7: Optical Waveguides</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,800&family=Spline+Sans+Mono:wght@400;500;600&family=Spline+Sans:wght@400;500;600;700&display=swap');
+  :root{--bg:#0d1117;--panel:#161b22;--panel-2:#1c2330;--ink:#e8edf4;--muted:#8b97a7;--line:#2a3240;
+    --e:#5b8cff;--h:#ff5c5c;--acc:#5fd0bd;--gold:#ffb347;--eq:#7aa2f7;--inc:#5b8cff;--ref:#ff8a5c;--tra:#5fd0bd}
+  *{box-sizing:border-box}
+  body{margin:0;background:radial-gradient(1200px 600px at 80% -10%, #1a2433 0%, transparent 60%), var(--bg);color:var(--ink);font-family:'Spline Sans',system-ui,sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1180px;margin:0 auto;padding:34px 22px 80px}
+  header.hero{border-bottom:1px solid var(--line);padding-bottom:24px;margin-bottom:8px}
+  .kicker{font-family:'Spline Sans Mono',monospace;font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--acc);margin:0 0 10px}
+  h1{font-family:'Fraunces',serif;font-weight:800;font-size:clamp(30px,5vw,52px);line-height:1.02;margin:0 0 12px;letter-spacing:-.01em}
+  h1 em{font-style:italic;color:var(--acc)}
+  .lede{color:var(--muted);max-width:800px;font-size:16.5px;margin:0}
+  nav.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:30px 0 22px}
+  nav.tabs button{font-family:'Spline Sans Mono',monospace;font-size:13px;background:var(--panel);color:var(--muted);border:1px solid var(--line);padding:10px 16px;border-radius:10px;cursor:pointer;transition:.18s;letter-spacing:.02em}
+  nav.tabs button:hover{color:var(--ink);border-color:#3a4658}
+  nav.tabs button.active{background:linear-gradient(180deg,#243042,#1a2230);color:var(--ink);border-color:var(--acc);box-shadow:0 0 0 1px var(--acc) inset,0 6px 18px -10px var(--acc)}
+  .panel{display:none;animation:fade .35s ease}.panel.show{display:block}
+  @keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  .grid{display:grid;grid-template-columns:1.05fr .95fr;gap:22px;align-items:start}
+  @media(max-width:880px){.grid{grid-template-columns:1fr}}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px 22px}
+  .stack>.card+.card{margin-top:22px}
+  .card h2{font-family:'Fraunces',serif;font-weight:600;font-size:22px;margin:0 0 4px}
+  .card h3{font-size:15px;margin:18px 0 8px;color:var(--acc);font-family:'Spline Sans Mono',monospace;letter-spacing:.03em;text-transform:uppercase;font-weight:500}
+  .card p,.card li{color:#cdd6e2;font-size:15px}
+  .card p{margin:8px 0}
+  .muted{color:var(--muted)}
+  svg{display:block;width:100%;height:auto;border-radius:12px;background:#0a0e14;border:1px solid var(--line)}
+  .controls{display:flex;flex-direction:column;gap:14px;margin-top:14px}
+  .ctrl label{display:flex;justify-content:space-between;font-size:13.5px;font-family:'Spline Sans Mono',monospace;color:var(--muted);margin-bottom:6px}
+  .ctrl label b{color:var(--ink);font-weight:600}
+  input[type=range]{width:100%;-webkit-appearance:none;height:5px;border-radius:5px;background:var(--line);outline:none}
+  input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;background:var(--acc);cursor:pointer;border:3px solid #0d1117;box-shadow:0 0 0 1px var(--acc)}
+  input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:var(--acc);cursor:pointer;border:3px solid #0d1117}
+  .readout{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+  .stat{background:var(--panel-2);border:1px solid var(--line);border-radius:10px;padding:11px 13px}
+  .stat .k{font-size:11.5px;color:var(--muted);font-family:'Spline Sans Mono',monospace}
+  .stat .v{font-size:18px;font-family:'Spline Sans Mono',monospace;margin-top:3px;font-weight:600}
+  .eqline{font-family:'Spline Sans Mono',monospace;background:#10151d;border:1px solid var(--line);border-left:3px solid var(--eq);border-radius:8px;padding:11px 14px;margin:10px 0;font-size:14.2px;color:#dbe5f0;overflow-x:auto;line-height:1.75}
+  .eqline .c{color:var(--muted)}
+  .eqline.res{border-left-color:var(--acc);background:#0f1b1b}
+  .steps{counter-reset:s}
+  .step{counter-increment:s;position:relative;padding-left:34px;margin:16px 0}
+  .step::before{content:counter(s);position:absolute;left:0;top:1px;width:24px;height:24px;border-radius:50%;background:var(--acc);color:#0d1117;font-weight:700;font-size:13px;display:grid;place-items:center;font-family:'Spline Sans Mono',monospace}
+  .step h4{margin:0 0 4px;font-size:15px}
+  .note{background:#16201a;border:1px solid #2a4030;border-left:3px solid var(--acc);border-radius:8px;padding:11px 14px;font-size:13.8px;color:#bfe3da;margin:14px 0}
+  .warn{background:#221b10;border:1px solid #4a3a1c;border-left:3px solid var(--gold);border-radius:8px;padding:11px 14px;font-size:13.8px;color:#f1dcb3;margin:14px 0}
+  .fix{background:#2a1418;border:1px solid #5a2a33;border-left:3px solid #ff5c7c;border-radius:8px;padding:11px 14px;font-size:13.8px;color:#ffd3db;margin:14px 0}
+  .legend{display:flex;gap:16px;flex-wrap:wrap;margin:12px 0 4px;font-size:13px;font-family:'Spline Sans Mono',monospace}
+  .legend span{display:flex;align-items:center;gap:7px;color:var(--muted)}
+  .dot{width:11px;height:11px;border-radius:3px;display:inline-block}
+  table.t{width:100%;border-collapse:collapse;font-size:14px;margin:10px 0}
+  table.t th,table.t td{border-bottom:1px solid var(--line);padding:8px 9px;text-align:left;vertical-align:top}
+  table.t th{font-family:'Spline Sans Mono',monospace;font-size:11.5px;letter-spacing:.06em;color:var(--muted);font-weight:500}
+  table.t td.m{font-family:'Spline Sans Mono',monospace;color:#dbe5f0}
+  .tw{overflow-x:auto}
+  .twists{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;margin-top:6px}
+  .twist{background:linear-gradient(180deg,var(--panel),#13181f);border:1px solid var(--line);border-radius:14px;padding:18px 19px;transition:.2s;position:relative;overflow:hidden}
+  .twist:hover{border-color:#3a4658;transform:translateY(-2px)}
+  .twist .num{font-family:'Spline Sans Mono',monospace;font-size:12px;color:var(--acc);letter-spacing:.1em}
+  .twist h4{font-family:'Fraunces',serif;font-size:18.5px;margin:6px 0 8px;font-weight:600;line-height:1.2}
+  .twist p{font-size:13.8px;color:#bcc7d4;margin:7px 0}
+  .twist .eq{font-family:'Spline Sans Mono',monospace;font-size:12.6px;color:var(--eq);background:#10151d;border-radius:7px;padding:8px 10px;margin-top:10px;border:1px solid var(--line);white-space:normal;word-break:break-word}
+  .twist .from{font-size:11.5px;color:var(--muted);margin-top:9px;font-family:'Spline Sans Mono',monospace}
+  .solbtn{margin-top:11px;font-family:'Spline Sans Mono',monospace;font-size:12px;background:#13201e;color:var(--acc);border:1px solid #2a4a44;padding:7px 13px;border-radius:8px;cursor:pointer;transition:.15s;width:100%;text-align:left}
+  .solbtn:hover{background:#15282e;border-color:var(--acc)}
+  .solbox{display:none;margin-top:10px;padding:12px 14px;background:#0c1418;border:1px solid #243b36;border-left:3px solid var(--acc);border-radius:8px}
+  .solbox.open{display:block;animation:fade .25s ease}
+  .solline{font-family:'Spline Sans Mono',monospace;font-size:12.8px;color:#cfe4dd;margin:5px 0;line-height:1.45}
+  .difficulty{position:absolute;top:14px;right:14px;display:flex;gap:3px}
+  .difficulty i{width:6px;height:6px;border-radius:50%;background:var(--line)}.difficulty i.f{background:var(--acc)}
+  .vec{display:inline-flex;align-items:center;gap:4px;font-family:'Spline Sans Mono',monospace;vertical-align:middle}
+  .vec .col{display:inline-flex;flex-direction:column;text-align:right;line-height:1.35;border-left:2px solid var(--acc);border-right:2px solid var(--acc);border-radius:6px;padding:2px 8px}
+  footer{margin-top:46px;padding-top:20px;border-top:1px solid var(--line);color:var(--muted);font-size:13px;font-family:'Spline Sans Mono',monospace}
+</style>
+<style>
+  .qbox{border-left:4px solid var(--gold);background:#1d1a12;border-radius:10px;padding:12px 16px;margin:0 0 14px}
+  .qbox h3{margin:0 0 6px!important;color:var(--gold)!important;text-transform:none!important;font-family:'Fraunces',serif!important;font-size:18px!important;letter-spacing:0!important}
+  .qbox p{margin:6px 0;color:#efe3c6}
+  .qbox ul{margin:6px 0;padding-left:20px}
+  .qbox .v{display:inline-block;font:600 11px 'Spline Sans Mono',monospace;color:#1b1503;background:var(--gold);border-radius:5px;padding:2px 6px;margin-right:6px;vertical-align:1px}
+  img.sheetfig{display:block;margin:10px auto 4px;background:#fff;border-radius:10px;border:1px solid var(--line);height:auto}
+  .figcap{text-align:center;font:12px 'Spline Sans Mono',monospace;color:var(--muted);margin:0 0 8px}
+  img.sheetpage{display:block;width:100%;max-width:820px;height:auto;margin:0 auto 14px;background:#fff;border-radius:10px;border:1px solid var(--line)}
+  .slides{font:12px 'Spline Sans Mono',monospace;color:var(--acc);margin:2px 0 0}
+  .slides a{color:var(--acc)}
+  .ans{display:inline-block;font:700 12px 'Spline Sans Mono',monospace;border-radius:6px;padding:2px 8px;margin-right:6px}
+  .ans.ok{background:#15362f;color:#7fe6cf;border:1px solid #2e6b5e}
+  .ans.no{background:#3a1820;color:#ff9fb0;border:1px solid #6b2e3a}
+  table.tf td:first-child{width:72px}
+  .ctlrow{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;margin:10px 0}
+  .ctlrow label{font:13px 'Spline Sans Mono',monospace;color:var(--muted);display:flex;align-items:center;gap:8px}
+  .ctlrow select,.ctlrow input[type=number]{background:var(--panel-2);color:var(--ink);border:1px solid var(--line);border-radius:7px;padding:5px 8px;font:13px 'Spline Sans Mono',monospace}
+  .ctlrow input[type=number]{width:110px}
+  .ctlrow input[type=range]{width:170px}
+  .ctlrow b{color:var(--ink);min-width:70px;display:inline-block}
+  .out{font:13.5px/1.7 'Spline Sans Mono',monospace;background:#10151d;border:1px solid var(--line);border-left:3px solid var(--acc);border-radius:8px;padding:10px 14px;margin:10px 0;color:#dbe5f0;overflow-x:auto}
+  .out b{color:var(--gold)}
+  .nvec,.nhat{position:relative;display:inline-block;line-height:1;padding-top:.34em;margin-top:-.2em}
+  .nvec::after{content:"";position:absolute;top:.02em;left:-.04em;right:-.12em;height:.36em;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 8'%3E%3Cpath d='M1 4H17M13 1L18 4L13 7' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat center/100% 100%;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 8'%3E%3Cpath d='M1 4H17M13 1L18 4L13 7' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat center/100% 100%}
+  .nul{text-decoration:underline;text-underline-offset:.16em}
+  /* professor twists: full question + complete worked solution */
+  .solbox .tw-fq{background:#101b2e;border:1px solid #2f4a78;border-left:4px solid #7aa2f7;border-radius:9px;padding:9px 12px;margin:4px 0 8px;color:#dbe6f7;line-height:1.6}
+  .solbox .tw-fq b{color:#9cc0ff}
+  .solbox .tw-given{background:#151d29;border:1px solid #2c3a4f;border-radius:8px;padding:7px 11px;margin:0 0 6px;color:#cfd9e6;font-size:14px}
+  .solbox .tw-given b{color:#8fb4ff}
+  .solbox .tw-step{display:flex;align-items:baseline;gap:8px;margin:10px 0 2px;color:var(--gold);font-weight:600;font-size:14px}
+  .solbox .tw-n{flex:none;display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--gold);color:#1b1503;font:700 11px 'Spline Sans Mono',monospace}
+  .solbox .tw-note{margin:6px 0;padding:6px 10px;border-left:3px solid #8bd17c;background:#16201a;border-radius:6px;color:#cfe8c9;font-size:13.5px}
+  .solbox .tw-res{margin:10px 0 2px;padding:8px 12px;border-radius:9px;background:#0e1d1c;border:1px solid #23504a;border-left:4px solid #4fd1c5;color:#bff5ec;font-size:14.5px}
+  .solbox .tw-res b{color:#4fd1c5}
+  @media print{nav.tabs{display:none}.panel{display:block!important}.solbox{display:block!important}}
+</style>
+
+</head>
+<body>
+<!-- SLIDE-CHECK:BEGIN -->
+<details open id="slide-check" style="max-width:1100px;margin:14px auto 6px;padding:12px 16px;border:1px solid #2f5f56;border-left:4px solid #5fd0bd;border-radius:12px;background:#0f1f1d;color:#d8efe9;font:14px/1.55 Inter,Segoe UI,system-ui,sans-serif;position:relative;z-index:2"><summary style="cursor:pointer;font-weight:700;color:#5fd0bd">✓ Slide check — the solution on this page uses only the professor’s slides</summary><ul style="margin:8px 0 0;padding-left:20px"><li style="margin:3px 0"><a href="/page/lecture-6#s6-25" target="_top" style="color:#7fd9c8">6.25</a> symmetric slab of thickness h, <a href="/page/lecture-6#s6-26" target="_top" style="color:#7fd9c8">6.26</a> a symmetric slab always guides one mode, <a href="/page/lecture-6#s6-29" target="_top" style="color:#7fd9c8">6.29</a> modes = V/π rounded up, V = hk₀√(n<sub>c</sub>² − n<sub>s</sub>²)</li><li style="margin:3px 0"><a href="/page/lecture-6#s6-36" target="_top" style="color:#7fd9c8">6.36</a> NA = √(n<sub>c</sub>² − n<sub>s</sub>²), <a href="/page/lecture-6#s6-38" target="_top" style="color:#7fd9c8">6.38</a> t<sub>min</sub> = Ln<sub>c</sub>/c, Δt = (Ln<sub>c</sub>/c)(n<sub>c</sub> − n<sub>s</sub>)/n<sub>s</sub>, <a href="/page/lecture-6#s6-40" target="_top" style="color:#7fd9c8">6.40</a> B ≈ 0.44/Δt, C = 2B log₂M</li><li style="margin:3px 0"><a href="/page/lecture-6#s6-34" target="_top" style="color:#7fd9c8">6.34</a> chromatic dispersion in ps/(nm·km): Δt ≈ D·L·Δλ, <a href="/page/lecture-6#s6-42" target="_top" style="color:#7fd9c8">6.42</a> round fibre: λ<sub>c</sub> ≈ 2πa·NA/2.405 (twist 1)</li><li style="margin:3px 0"><a href="/page/lecture-6#s6-55" target="_top" style="color:#7fd9c8">6.55</a> dispersion map of a span, <a href="/page/lecture-6#s6-56" target="_top" style="color:#7fd9c8">6.56</a> L<sub>SSMF</sub>D<sub>SSMF</sub> + L<sub>DCF</sub>D<sub>DCF</sub> = 0</li><li style="margin:3px 0">LED linewidth Δλ = λ²k<sub>B</sub>T/(hc) (7.3) — printed on the exercise sheet itself, with its constants</li></ul></details>
+<!-- SLIDE-CHECK:END -->
+
+<div class="wrap">
+  <header class="hero">
+    <p class="kicker">Field Theory &middot; New exercise sheet #7 &middot; Winter 2026/27</p>
+    <h1>Optical <em>waveguides</em></h1>
+    <p class="lede">Single-mode thickness of a slab waveguide, numerical aperture and bit rate of a multimode fibre from its pulse broadening, the linewidth of an LED and how far it can send 500 Mbit/s, the linewidth a 10 Gbit/s source may have, and the loss of a dispersion-compensated span. Every step uses the formulas of Lecture 6.</p>
+  </header>
+  <nav class="tabs">
+    <button data-tab="sheet" class="active">Sheet</button>
+    <button data-tab="q1">7.1 &middot; single-mode slab</button>
+    <button data-tab="q2">V 7.2 &middot; NA, data rate</button>
+    <button data-tab="q3">7.3 &middot; LED over SSMF</button>
+    <button data-tab="q4">7.4 &middot; max. linewidth</button>
+    <button data-tab="q5">7.5 &middot; DCF span loss</button>
+    <button data-tab="exp">Fibre calculator</button>
+    <button data-tab="chk">&#9888; Sheet notes</button>
+    <button data-tab="tw">Twists</button>
+    <button data-tab="sum">&check; Summary</button>
+  </nav>
+
+  <section class="panel show" id="tab-sheet"><div class="card">
+    <h2>The exercise sheet</h2><p class="muted">Exercise sheet #7: Optical waveguides (Lecture 6). “V” = task for volunteering.</p>
+    <img class="sheetpage" src="/assets/sheets/new/ex7-p1.webp" width="1100" height="1556" loading="lazy" alt="Exercise sheet #7, page 1"><img class="sheetpage" src="/assets/sheets/new/ex7-p2.webp" width="1100" height="1556" loading="lazy" alt="Exercise sheet #7, page 2">
+    <div class="note">Formulas used (Lecture 6): number of slab modes = V/π rounded up with V = h·k<sub>0</sub>·√(n<sub>c</sub>² − n<sub>s</sub>²) (slide 6.29, the slide misses the square root) · NA = √(n<sub>c</sub>² − n<sub>s</sub>²) (slide 6.36) · Δt = (L n<sub>c</sub>/c)·(n<sub>c</sub> − n<sub>s</sub>)/n<sub>s</sub> (slide 6.38) · B ≈ 0.44/Δt and C = 2B log<sub>2</sub>M (slide 6.40) · chromatic broadening Δt ≈ D·L·Δλ (slide 6.34) · L<sub>SSMF</sub>D<sub>SSMF</sub> + L<sub>DCF</sub>D<sub>DCF</sub> = 0 (slide 6.56).</div>
+  </div></section>
+
+  <section class="panel" id="tab-q1"><div class="grid">
+    <div class="card">
+      <div class="qbox"><h3>7.1 &mdash; Maximum thickness for single-mode operation</h3><p>Consider an optical waveguide with n<sub>c</sub> = 1,5 and n<sub>s</sub> = 1,49. What is the maximum thickness of the waveguide to obtain single-mode operation at i) λ = 1 µm and ii) λ = 1.5 µm?</p></div>
+      <div class="steps">
+        <div class="step"><h4>Which waveguide? (slides 6.25, 6.26)</h4><p>“Thickness” is the film thickness h of the symmetric slab waveguide of slide 6.25: a core n<sub>c</sub> between −h/2 and h/2, cladding n<sub>s</sub> on both sides. A symmetric slab always carries at least one mode (slide 6.26), so “single-mode” means: <b>the second mode must not be guided</b>.</p></div>
+        <div class="step"><h4>Number of modes (slide 6.29)</h4><div class="eqline">V = h·k<sub>0</sub>·√(n<sub>c</sub>² − n<sub>s</sub>²) = h·k<sub>0</sub>·NA, &nbsp; number of modes = V/π rounded up</div><div class="eqline">single-mode ⇔ V/π ≤ 1 ⇔ V ≤ π</div></div>
+        <div class="step"><h4>NA of the slab (slide 6.36)</h4><div class="eqline">NA = √(1.5² − 1.49²) = √(2.25 − 2.2201) = √0.0299</div><div class="eqline res">NA = 0.1729</div></div>
+        <div class="step"><h4>Solve V ≤ π for h (k<sub>0</sub> = 2π/λ)</h4><div class="eqline">h·(2π/λ)·NA ≤ π &nbsp;⇒&nbsp; h ≤ λ/(2·NA) = λ/0.3458</div></div>
+        <div class="step"><h4>i) λ = 1 µm</h4><div class="eqline">h<sub>max</sub> = 1 µm/(2 · 0.1729)</div><div class="eqline res">h<sub>max</sub> = 2.89 µm</div></div>
+        <div class="step"><h4>ii) λ = 1.5 µm</h4><div class="eqline">h<sub>max</sub> = 1.5 µm/(2 · 0.1729)</div><div class="eqline res">h<sub>max</sub> = 4.34 µm</div></div>
+      </div>
+    </div>
+    <div class="card"><h3>What the result means</h3>
+      <ul>
+        <li><b>h<sub>max</sub> ∝ λ:</b> a longer wavelength “sees” a thinner guide, so the guide may be thicker.</li>
+        <li><b>Design for the shortest wavelength:</b> a 4 µm slab is single-mode at 1.5 µm but carries 2 modes at 1 µm (V = 4·6.283·0.1729 = 4.35, V/π = 1.38 ⇒ 2 modes).</li>
+        <li><b>Small index step ⇒ thicker single-mode guide:</b> NA is small (0.17), so h<sub>max</sub> is a few wavelengths. The same idea gives the ≈ 9 µm core of the single-mode fibre (slides 6.42, 6.44).</li>
+        <li><b>Check:</b> h = 2.89 µm at 1 µm ⇒ V = 2.89 · 6.283 · 0.1729 = 3.14 = π ✓.</li>
+      </ul>
+      <div class="note">The slide prints V = hk<sub>0</sub>(n<sub>c</sub>² − n<sub>s</sub>²) without the root. Without it you get h<sub>max</sub> = λ/(2·0.0299) = 16.7 µm at 1 µm, which the slide 6.26 example (5 modes) contradicts. Use the square root.</div>
+    </div>
+  </div></section>
+
+  <section class="panel" id="tab-q2"><div class="grid">
+    <div class="card">
+      <div class="qbox"><h3>V 7.2 &mdash; Multimode fibre, L = 10 km, n<sub>c</sub> = 1.5</h3><p>i) Calculate the numerical aperture of the fiber, if the pulses broaden about 167 ns when transmitted over the fiber. ii) What is the maximum data rate if a binary signal is used?</p></div>
+      <div class="steps">
+        <div class="step"><h4>i) Fastest ray (slide 6.38)</h4><div class="eqline">t<sub>min</sub> = L n<sub>c</sub>/c = 10<sup>4</sup> m · 1.5 / 3·10<sup>8</sup> m/s = 50 µs</div></div>
+        <div class="step"><h4>Pulse broadening (slide 6.38) — solve for n<sub>s</sub></h4><div class="eqline">Δt = (L n<sub>c</sub>/c)·(n<sub>c</sub> − n<sub>s</sub>)/n<sub>s</sub> &nbsp;⇒&nbsp; (n<sub>c</sub> − n<sub>s</sub>)/n<sub>s</sub> = Δt/t<sub>min</sub> = 167 ns/50 µs = 3.34·10<sup>−3</sup></div><div class="eqline">n<sub>c</sub>/n<sub>s</sub> = 1.00334 &nbsp;⇒&nbsp; n<sub>s</sub> = 1.5/1.00334 = 1.4950</div></div>
+        <div class="step"><h4>Numerical aperture (slide 6.36)</h4><div class="eqline">NA = √(n<sub>c</sub>² − n<sub>s</sub>²) = √(2.25 − 2.2350) = √0.01495</div><div class="eqline res">NA ≈ 0.122 &nbsp; (acceptance angle α<sub>max</sub> = sin<sup>−1</sup>0.122 = 7.0° in air)</div></div>
+        <div class="step"><h4>ii) Bandwidth from the broadening (slide 6.40)</h4><div class="eqline">B ≈ 0.44/Δt = 0.44/167 ns = 2.63 MHz</div></div>
+        <div class="step"><h4>Maximum data rate, binary ⇒ M = 2 (slide 6.40)</h4><div class="eqline">C = 2B log<sub>2</sub>M = 2 · 2.63 MHz · 1</div><div class="eqline res">C ≈ 5.27 Mbit/s</div></div>
+      </div>
+    </div>
+    <div class="card"><h3>Short cut and meaning</h3>
+      <ul>
+        <li><b>Short cut</b> (n<sub>c</sub> ≈ n<sub>s</sub>): n<sub>c</sub> − n<sub>s</sub> = (n<sub>c</sub>² − n<sub>s</sub>²)/(n<sub>c</sub> + n<sub>s</sub>) ≈ NA²/(2n<sub>s</sub>), so Δt ≈ L·NA²/(2c·n<sub>s</sub>) and NA ≈ √(2c n<sub>s</sub> Δt/L) = √(2·3·10<sup>8</sup>·1.495·167·10<sup>−9</sup>/10<sup>4</sup>) = 0.122 — the same answer.</li>
+        <li><b>Per kilometre:</b> 16.7 ns/km — the order of the “≈ 50 ns/km” of slide 6.34.</li>
+        <li><b>Why only 5 Mbit/s:</b> the fast and slow rays arrive 167 ns apart, so the bits overlap (slides 6.19, 6.20). Long links therefore use single-mode fibre (slide 6.41).</li>
+        <li><b>Δt ∝ L:</b> 1 km of the same fibre gives 16.7 ns ⇒ 52.7 Mbit/s.</li>
+      </ul>
+    </div>
+  </div></section>
+
+  <section class="panel" id="tab-q3"><div class="grid">
+    <div class="card">
+      <div class="qbox"><h3>7.3 &mdash; LED at 1.5 µm, 300 K, SSMF with D = 17 ps/(nm·km), 500 Mbit/s binary</h3><p>The linewidth of a LED is approx. given by Δλ = λ²k<sub>B</sub>T/(hc). A LED with a center wavelength of 1,5 µm is operated at 300 K. What is the maximum transmission distance over a SSMF with D = 17 ps/(nm km), if a binary signal is used to transmit a data rate of 500 Mbit/s?</p></div>
+      <img class="sheetfig" src="/assets/sheets/new/ex7-led73.webp" width="1056" height="283" style="width:min(100%,528px)" alt="Figure of the exercise sheet"><p class="figcap">sheet formula 7.3 — h = 6.626·10⁻³⁴ Js, k<sub>B</sub> = 1.38·10⁻²³ J/K</p>
+      <div class="steps">
+        <div class="step"><h4>Linewidth of the LED (given formula)</h4><div class="eqline">Δλ = λ² k<sub>B</sub>T/(hc) = (1.5·10<sup>−6</sup>)² · 1.38·10<sup>−23</sup> · 300 / (6.626·10<sup>−34</sup> · 3·10<sup>8</sup>)</div><div class="eqline">= 9.315·10<sup>−33</sup> / 1.988·10<sup>−25</sup> m = 4.69·10<sup>−8</sup> m</div><div class="eqline res">Δλ ≈ 46.9 nm</div></div>
+        <div class="step"><h4>Bandwidth needed for 500 Mbit/s, binary (slide 6.40)</h4><div class="eqline">C = 2B log<sub>2</sub>2 = 2B &nbsp;⇒&nbsp; B = C/2 = 250 MHz</div></div>
+        <div class="step"><h4>Largest allowed broadening (slide 6.40)</h4><div class="eqline">B ≈ 0.44/Δt &nbsp;⇒&nbsp; Δt<sub>max</sub> = 0.44/250 MHz = 1.76 ns</div></div>
+        <div class="step"><h4>Chromatic broadening (slide 6.34): Δt = D·L·Δλ</h4><div class="eqline">L<sub>max</sub> = Δt<sub>max</sub>/(D·Δλ) = 1760 ps / (17 ps/(nm·km) · 46.9 nm) = 1760/796.6 km</div><div class="eqline res">L<sub>max</sub> ≈ 2.2 km</div></div>
+      </div>
+    </div>
+    <div class="card"><h3>What the result means</h3>
+      <ul>
+        <li><b>An LED is a poor source for a single-mode fibre:</b> its spectrum is ≈ 47 nm wide, so all its colours spread by 17 ps per nm per km. After 2.2 km they are 1.76 ns apart, the length of one allowed pulse.</li>
+        <li><b>The linewidth grows with λ² and T:</b> at 350 K it is 54.7 nm (L<sub>max</sub> = 1.9 km).</li>
+        <li><b>A laser</b> with Δλ = 0.1 nm reaches 1035 km at the same data rate (twist 4) — this is why lasers with a narrow linewidth are a research topic (slide 6.15) and why slide 6.18 says the distance depends on the bit rate and the linewidth of the source.</li>
+        <li><b>Unit check:</b> ps/(nm·km) · km · nm = ps ✓.</li>
+      </ul>
+    </div>
+  </div></section>
+
+  <section class="panel" id="tab-q4"><div class="grid">
+    <div class="card">
+      <div class="qbox"><h3>7.4 &mdash; Maximum linewidth for 10 Gbit/s over 40 km SSMF</h3><p>What is the maximum linewidth (in nm) of an optical source, if a bit rate of 10 Gbit/s should be transferred over a SSMF of 40 km length? Assume the chromatic dispersion to be D = 17 ps/(nm km).</p></div>
+      <div class="steps">
+        <div class="step"><h4>Bandwidth (slide 6.40), binary signal assumed</h4><div class="eqline">C = 2B ⇒ B = 10 Gbit/s / 2 = 5 GHz</div></div>
+        <div class="step"><h4>Largest allowed broadening (slide 6.40)</h4><div class="eqline">Δt<sub>max</sub> = 0.44/B = 0.44/5·10<sup>9</sup> Hz = 88 ps</div></div>
+        <div class="step"><h4>Δt = D·L·Δλ (slide 6.34) — solve for Δλ</h4><div class="eqline">Δλ<sub>max</sub> = Δt<sub>max</sub>/(D·L) = 88 ps / (17 ps/(nm·km) · 40 km) = 88/680 nm</div><div class="eqline res">Δλ<sub>max</sub> ≈ 0.13 nm</div></div>
+      </div>
+    </div>
+    <div class="card"><h3>What the result means</h3>
+      <ul>
+        <li><b>Only a narrow-linewidth laser works:</b> the LED of 7.3 (47 nm) is 360 times too wide.</li>
+        <li><b>In frequency</b> (at 1550 nm, slide 6.61): Δf = cΔλ/λ² = 3·10<sup>8</sup>·0.13·10<sup>−9</sup>/(1.55·10<sup>−6</sup>)² ≈ 16 GHz.</li>
+        <li><b>Scaling:</b> Δλ<sub>max</sub> ∝ 1/(C·L). Four times the bit rate (40 Gbit/s) ⇒ 0.032 nm; twice the length ⇒ half the linewidth.</li>
+        <li>Or, as in 7.5: compensate the dispersion with a DCF (slides 6.53–6.56).</li>
+      </ul>
+    </div>
+  </div></section>
+
+  <section class="panel" id="tab-q5"><div class="grid">
+    <div class="card">
+      <div class="qbox"><h3>7.5 &mdash; Loss of one dispersion-compensated span</h3><p>The table below shows the data of the optical fibers used in an optical transmission system. Calculate the total loss of one span, if the dispersion is fully compensated.</p></div>
+      <img class="sheetfig" src="/assets/sheets/new/ex7-table75.webp" width="1100" height="194" style="width:min(100%,550px)" alt="Figure of the exercise sheet"><p class="figcap">sheet table 7.5 — “a” is the attenuation α in dB/km</p>
+      <div class="steps">
+        <div class="step"><h4>Dispersion collected in the SMF (slide 6.55)</h4><div class="eqline">L<sub>SMF</sub>·D<sub>SMF</sub> = 20 km · 17 ps/(nm·km) = 340 ps/nm</div></div>
+        <div class="step"><h4>Full compensation (slide 6.56)</h4><div class="eqline">L<sub>SMF</sub>D<sub>SMF</sub> + L<sub>DCF</sub>D<sub>DCF</sub> = 0 &nbsp;⇒&nbsp; L<sub>DCF</sub> = −340 ps/nm / (−80 ps/(nm·km))</div><div class="eqline res">L<sub>DCF</sub> = 4.25 km</div></div>
+        <div class="step"><h4>Losses in dB add up (attenuation in dB/km, slides 6.9, 6.31)</h4><div class="eqline">A<sub>SMF</sub> = 0.2 dB/km · 20 km = 4.0 dB</div><div class="eqline">A<sub>DCF</sub> = 0.5 dB/km · 4.25 km = 2.125 dB</div><div class="eqline res">A<sub>span</sub> = 4.0 + 2.125 ≈ 6.13 dB</div></div>
+      </div>
+    </div>
+    <div class="card"><h3>What the result means</h3>
+      <ul>
+        <li><b>The DCF is short but lossy:</b> 4.25 km of DCF add 2.1 dB — more than half of what the 20 km of SMF lose. Compensation is paid for with loss, so an amplifier must make up 6.13 dB per span.</li>
+        <li><b>Power ratio:</b> 10<sup>−0.613</sup> = 0.24 ⇒ 24 % of the power leaves the span.</li>
+        <li><b>Why the DCF sign is negative:</b> its index profile makes short wavelengths faster (slide 6.54), the opposite of the SSMF.</li>
+        <li><b>Check:</b> 4.25 km · (−80) = −340 ps/nm, which cancels the +340 ps/nm of the SMF ✓.</li>
+      </ul>
+    </div>
+  </div></section>
+
+  <section class="panel" id="tab-exp"><div class="grid">
+    <div class="card"><h2>Slab waveguide (slides 6.29, 6.36)</h2>
+      <div class="ctlrow"><label>n<sub>c</sub> <input type="number" id="s_nc" value="1.5" step="any"></label><label>n<sub>s</sub> <input type="number" id="s_ns" value="1.49" step="any"></label></div>
+      <div class="ctlrow"><label>λ [µm] <input type="number" id="s_l" value="1" step="any"></label><label>h [µm] <input type="number" id="s_h" value="2.89" step="any"></label></div>
+      <div class="out" id="s_out"></div>
+      <p class="muted">7.1: n<sub>c</sub> = 1.5, n<sub>s</sub> = 1.49, λ = 1 or 1.5 µm · slide 6.26: 1.49 / 1.485, λ = 0.8, h = 15.</p></div>
+    <div class="card"><h2>Fibre link (slides 6.34, 6.38–6.40)</h2>
+      <div class="ctlrow"><label>bit rate C [Mbit/s] <input type="number" id="f_c" value="500" step="any"></label><label>levels M <input type="number" id="f_m" value="2" step="1" min="2"></label></div>
+      <div class="ctlrow"><label>D [ps/(nm·km)] <input type="number" id="f_d" value="17" step="any"></label><label>linewidth Δλ [nm] <input type="number" id="f_dl" value="46.86" step="any"></label></div>
+      <div class="ctlrow"><label>LED: λ [µm] <input type="number" id="f_led_l" value="1.5" step="any"></label><label>T [K] <input type="number" id="f_led_t" value="300" step="any"></label><button id="f_led">use LED formula</button></div>
+      <div class="ctlrow"><label>length L [km] <input type="number" id="f_len" value="40" step="any"></label></div>
+      <div class="out" id="f_out"></div>
+      <p class="muted">7.3: C = 500, D = 17, LED 1.5 µm / 300 K · 7.4: C = 10000, L = 40.</p></div>
+    <div class="card"><h2>Multimode fibre (slides 6.36–6.40)</h2>
+      <div class="ctlrow"><label>n<sub>c</sub> <input type="number" id="m_nc" value="1.5" step="any"></label><label>Δt [ns] <input type="number" id="m_dt" value="167" step="any"></label><label>L [km] <input type="number" id="m_l" value="10" step="any"></label></div>
+      <div class="out" id="m_out"></div>
+      <p class="muted">7.2: n<sub>c</sub> = 1.5, Δt = 167 ns, L = 10 km.</p></div>
+    <div class="card"><h2>Dispersion-compensated span (slide 6.56)</h2>
+      <div class="ctlrow"><label>L<sub>SMF</sub> [km] <input type="number" id="d_l" value="20" step="any"></label><label>D<sub>SMF</sub> <input type="number" id="d_d1" value="17" step="any"></label><label>α<sub>SMF</sub> [dB/km] <input type="number" id="d_a1" value="0.2" step="any"></label></div>
+      <div class="ctlrow"><label>D<sub>DCF</sub> <input type="number" id="d_d2" value="-80" step="any"></label><label>α<sub>DCF</sub> [dB/km] <input type="number" id="d_a2" value="0.5" step="any"></label></div>
+      <div class="out" id="d_out"></div>
+      <p class="muted">7.5: 20 km, 17, 0.2 · −80, 0.5.</p></div>
+  </div></section>
+
+  <section class="panel" id="tab-chk"><div class="card"><h2>Notes on the sheet</h2><div class="tw"><table class="t"><tr><th>task</th><th>note</th></tr>
+    <tr><td>7.1</td><td>“Thickness” = the film thickness h of the symmetric slab of slide 6.25 (not a radius). The mode count uses V of slide 6.29 <b>with</b> the square root; the slide prints it without. At exactly V = π the second mode is at its cut-off, so “maximum thickness” = λ/(2NA).</td></tr>
+    <tr><td>V 7.2</td><td>Only n<sub>c</sub> is given — n<sub>s</sub> follows from Δt with the formula of slide 6.38, then NA from slide 6.36. The exact way and the short cut Δt ≈ L·NA²/(2cn<sub>s</sub>) both give 0.122.</td></tr>
+    <tr><td>7.2 ii, 7.3, 7.4</td><td>The hub uses the slide 6.40 pair B ≈ 0.44/Δt and C = 2B log<sub>2</sub>M, as in the worked example of slide 6.40. Slide 6.40 states B ≈ 0.44/Δt for Gaussian pulses in general; using it for the chromatic broadening of 7.3 and 7.4 is our reading (reasonable interpretation). Other textbooks use rules like C ≈ 1/(2Δt) or 1/(4Δt), which give different numbers — in the exam, use the slides’ pair and write it down.</td></tr>
+    <tr><td>7.3</td><td>The LED formula is given on the sheet, not on the slides. Use c = 3·10<sup>8</sup> m/s, h = 6.626·10<sup>−34</sup> Js, k<sub>B</sub> = 1.38·10<sup>−23</sup> J/K exactly as printed. Δt = D·L·Δλ is the reading of the unit ps/(nm·km) of slide 6.34.</td></tr>
+    <tr><td>7.4</td><td>“Bit rate” without the number of levels: the hub assumes a binary signal (M = 2), as in 7.2 and 7.3. With M = 4 the bandwidth halves and Δλ<sub>max</sub> doubles to 0.26 nm.</td></tr>
+    <tr><td>7.5</td><td>“a” in the table is the attenuation α (dB/km). “Total loss of one span” = SMF + DCF; no splice, connector or amplifier values are given, so none are added.</td></tr>
+  </table></div></div></section>
+
+  <section class="panel" id="tab-tw"><div class="card"><h2>Professor twists</h2><div class="twists">
+    <div class="twist"><div class="num">TWIST 1</div><h4>7.1 as a round fibre</h4><p>Largest core diameter for single-mode at 1.5 µm?</p><button class="solbtn">Show full question + complete solution ▾</button><div class="solbox"><div class="tw-fq"><b>Full question.</b> A step-index fibre has n<sub>c</sub> = 1.5 and n<sub>s</sub> = 1.49 (as in 7.1). What is the largest core diameter for single-mode operation at λ = 1.5 µm?</div><div class="tw-given"><b>Given:</b> NA = 0.1729, λ = 1.5 µm. <b>Find:</b> 2a<sub>max</sub>.</div><div class="tw-step"><span class="tw-n">1</span>Single-mode condition of the round fibre (slide 6.42)</div><div class="solline">λ &gt; λ<sub>c</sub> = 2πa·NA/2.405 ⇔ a &lt; 2.405·λ/(2π·NA)</div><div class="tw-step"><span class="tw-n">2</span>Insert</div><div class="solline">a &lt; 2.405 · 1.5 µm/(2π · 0.1729) = 3.608/1.086 µm = 3.32 µm</div><div class="tw-note">The round fibre uses 2.405 (a Bessel zero), the slab uses π — do not mix the two.</div><div class="tw-res"><b>Result:</b> a &lt; 3.32 µm ⇒ core diameter &lt; 6.64 µm.</div></div><div class="from">slide 6.42</div></div>
+    <div class="twist"><div class="num">TWIST 2</div><h4>7.1 slab with h = 10 µm at 1.5 µm</h4><p>How many modes?</p><button class="solbtn">Show full question + complete solution ▾</button><div class="solbox"><div class="tw-fq"><b>Full question.</b> The slab of 7.1 (n<sub>c</sub> = 1.5, n<sub>s</sub> = 1.49) is made h = 10 µm thick. How many modes are guided at λ = 1.5 µm?</div><div class="tw-given"><b>Given:</b> h = 10 µm, λ = 1.5 µm, NA = 0.1729. <b>Find:</b> number of modes.</div><div class="tw-step"><span class="tw-n">1</span>V-number (slide 6.29)</div><div class="solline">V = h·(2π/λ)·NA = 10 · 4.189 · 0.1729 = 7.24</div><div class="tw-step"><span class="tw-n">2</span>Modes = V/π rounded up</div><div class="solline">V/π = 2.31 ⇒ 3</div><div class="tw-res"><b>Result:</b> 3 guided modes (2 even, 1 odd).</div></div><div class="from">slide 6.29</div></div>
+    <div class="twist"><div class="num">TWIST 3</div><h4>7.2 reversed: how long for 100 Mbit/s?</h4><p>Same fibre, binary signal.</p><button class="solbtn">Show full question + complete solution ▾</button><div class="solbox"><div class="tw-fq"><b>Full question.</b> The multimode fibre of 7.2 broadens pulses by 16.7 ns per km. Up to which length can it carry 100 Mbit/s with a binary signal?</div><div class="tw-given"><b>Given:</b> Δt/L = 16.7 ns/km, C = 100 Mbit/s, M = 2. <b>Find:</b> L<sub>max</sub>.</div><div class="tw-step"><span class="tw-n">1</span>Bandwidth and allowed broadening (slide 6.40)</div><div class="solline">B = C/2 = 50 MHz ⇒ Δt<sub>max</sub> = 0.44/50 MHz = 8.8 ns</div><div class="tw-step"><span class="tw-n">2</span>Δt ∝ L (slide 6.38)</div><div class="solline">L<sub>max</sub> = 8.8 ns/(16.7 ns/km) = 0.527 km</div><div class="tw-res"><b>Result:</b> about 530 m.</div></div><div class="from">slides 6.38, 6.40</div></div>
+    <div class="twist"><div class="num">TWIST 4</div><h4>7.3 with a laser (Δλ = 0.1 nm)</h4><p>Maximum distance for 500 Mbit/s?</p><button class="solbtn">Show full question + complete solution ▾</button><div class="solbox"><div class="tw-fq"><b>Full question.</b> The LED of 7.3 is replaced by a laser with a linewidth of 0.1 nm. What is the maximum transmission distance over the SSMF (D = 17 ps/(nm·km)) for 500 Mbit/s, binary?</div><div class="tw-given"><b>Given:</b> Δλ = 0.1 nm, D = 17 ps/(nm·km), C = 500 Mbit/s. <b>Find:</b> L<sub>max</sub>.</div><div class="tw-step"><span class="tw-n">1</span>Allowed broadening (as in 7.3)</div><div class="solline">B = 250 MHz ⇒ Δt<sub>max</sub> = 1.76 ns</div><div class="tw-step"><span class="tw-n">2</span>Δt = D·L·Δλ (slide 6.34)</div><div class="solline">L<sub>max</sub> = 1760 ps/(17 · 0.1 ps/km) = 1035 km</div><div class="tw-note">Dispersion alone allows 1035 km; the attenuation (0.2 dB/km ⇒ 207 dB) needs amplifiers long before that.</div><div class="tw-res"><b>Result:</b> ≈ 1035 km — 469 times farther than the LED.</div></div><div class="from">slides 6.34, 6.40</div></div>
+    <div class="twist"><div class="num">TWIST 5</div><h4>7.3 with a warm LED (350 K)</h4><p>New linewidth and distance?</p><button class="solbtn">Show full question + complete solution ▾</button><div class="solbox"><div class="tw-fq"><b>Full question.</b> The LED of 7.3 heats up to 350 K. What are its linewidth and the maximum distance for 500 Mbit/s now?</div><div class="tw-given"><b>Given:</b> λ = 1.5 µm, T = 350 K. <b>Find:</b> Δλ, L<sub>max</sub>.</div><div class="tw-step"><span class="tw-n">1</span>Δλ ∝ T (sheet formula)</div><div class="solline">Δλ = 46.86 nm · 350/300 = 54.7 nm</div><div class="tw-step"><span class="tw-n">2</span>L<sub>max</sub> ∝ 1/Δλ</div><div class="solline">L<sub>max</sub> = 1760 ps/(17 · 54.7 ps/km) = 1.89 km</div><div class="tw-res"><b>Result:</b> Δλ = 54.7 nm, L<sub>max</sub> ≈ 1.9 km.</div></div><div class="from">sheet formula, slide 6.34</div></div>
+    <div class="twist"><div class="num">TWIST 6</div><h4>7.4 at 40 Gbit/s</h4><p>Maximum linewidth over the same 40 km?</p><button class="solbtn">Show full question + complete solution ▾</button><div class="solbox"><div class="tw-fq"><b>Full question.</b> Task 7.4 with 40 Gbit/s instead of 10 Gbit/s (40 km SSMF, D = 17 ps/(nm·km), binary). What is the maximum linewidth?</div><div class="tw-given"><b>Given:</b> C = 40 Gbit/s, L = 40 km. <b>Find:</b> Δλ<sub>max</sub>.</div><div class="tw-step"><span class="tw-n">1</span>Bandwidth and broadening (slide 6.40)</div><div class="solline">B = 20 GHz ⇒ Δt<sub>max</sub> = 0.44/20 GHz = 22 ps</div><div class="tw-step"><span class="tw-n">2</span>Δλ<sub>max</sub> = Δt/(D·L) (slide 6.34)</div><div class="solline">22 ps/(17 · 40 ps/nm) = 0.032 nm</div><div class="tw-res"><b>Result:</b> 0.032 nm — a quarter of the 10 Gbit/s value (Δλ<sub>max</sub> ∝ 1/C).</div></div><div class="from">slides 6.34, 6.40</div></div>
+    <div class="twist"><div class="num">TWIST 7</div><h4>7.5 with 80 km SMF and D<sub>DCF</sub> = −100</h4><p>DCF length and span loss?</p><button class="solbtn">Show full question + complete solution ▾</button><div class="solbox"><div class="tw-fq"><b>Full question.</b> A span has 80 km SMF (17 ps/(nm·km), 0.2 dB/km) and a DCF with −100 ps/(nm·km) and 0.5 dB/km. How long is the DCF for full compensation, and what is the loss of the span?</div><div class="tw-given"><b>Given:</b> L<sub>SMF</sub> = 80 km. <b>Find:</b> L<sub>DCF</sub>, A<sub>span</sub>.</div><div class="tw-step"><span class="tw-n">1</span>Compensation (slide 6.56)</div><div class="solline">L<sub>DCF</sub> = 80 · 17/100 = 13.6 km</div><div class="tw-step"><span class="tw-n">2</span>Losses in dB add</div><div class="solline">80 · 0.2 + 13.6 · 0.5 = 16 + 6.8 = 22.8 dB</div><div class="tw-res"><b>Result:</b> 13.6 km of DCF, 22.8 dB per span.</div></div><div class="from">slide 6.56</div></div>
+    <div class="twist"><div class="num">TWIST 8</div><h4>7.5 with only 4 km of DCF</h4><p>Residual dispersion and broadening?</p><button class="solbtn">Show full question + complete solution ▾</button><div class="solbox"><div class="tw-fq"><b>Full question.</b> In 7.5 only 4 km of DCF are installed. What dispersion is left after the span, and how much does a pulse from a 0.1 nm laser broaden?</div><div class="tw-given"><b>Given:</b> L<sub>DCF</sub> = 4 km, Δλ = 0.1 nm. <b>Find:</b> residual dispersion, Δt.</div><div class="tw-step"><span class="tw-n">1</span>Sum of the dispersions (slide 6.56)</div><div class="solline">20 · 17 + 4 · (−80) = 340 − 320 = +20 ps/nm</div><div class="tw-step"><span class="tw-n">2</span>Broadening (slide 6.34)</div><div class="solline">Δt = 20 ps/nm · 0.1 nm = 2 ps</div><div class="tw-res"><b>Result:</b> +20 ps/nm left (under-compensated) ⇒ 2 ps broadening per span; the loss is 4 + 2 = 6.0 dB.</div></div><div class="from">slides 6.34, 6.56</div></div>
+  </div></div></section>
+
+  <section class="panel" id="tab-sum"><div class="card"><h2>Summary</h2><div class="tw"><table class="t">
+    <tr><th>task</th><th>result</th></tr>
+    <tr><td>7.1</td><td class="m">NA = 0.1729 · single-mode ⇔ V ≤ π ⇔ h ≤ λ/(2NA): i) 2.89 µm · ii) 4.34 µm</td></tr>
+    <tr><td>V 7.2 i</td><td class="m">t<sub>min</sub> = 50 µs, (n<sub>c</sub> − n<sub>s</sub>)/n<sub>s</sub> = 3.34·10⁻³ ⇒ n<sub>s</sub> = 1.4950 ⇒ NA ≈ 0.122</td></tr>
+    <tr><td>V 7.2 ii</td><td class="m">B ≈ 0.44/167 ns = 2.63 MHz ⇒ C = 2B = 5.27 Mbit/s</td></tr>
+    <tr><td>7.3</td><td class="m">Δλ = λ²k<sub>B</sub>T/(hc) = 46.9 nm · B = 250 MHz ⇒ Δt = 1.76 ns ⇒ L = Δt/(DΔλ) ≈ 2.2 km</td></tr>
+    <tr><td>7.4</td><td class="m">B = 5 GHz ⇒ Δt = 88 ps ⇒ Δλ = 88/(17·40) ≈ 0.13 nm</td></tr>
+    <tr><td>7.5</td><td class="m">L<sub>DCF</sub> = 340/80 = 4.25 km · loss 4.0 + 2.125 ≈ 6.13 dB</td></tr>
+  </table></div></div></section>
+  <footer>New Exercise #7 (WS 2026/27) · solved with the professor’s slides 6.25, 6.26, 6.29, 6.34, 6.36, 6.38, 6.40, 6.42, 6.55 and 6.56 and the LED formula of the sheet.</footer>
+</div>
+<script>
+const tabs=document.querySelectorAll('nav.tabs button'),panels=document.querySelectorAll('.panel');
+tabs.forEach(b=>b.addEventListener('click',()=>{tabs.forEach(x=>x.classList.remove('active'));panels.forEach(p=>p.classList.remove('show'));b.classList.add('active');document.getElementById('tab-'+b.dataset.tab).classList.add('show');}));
+const NS='http://www.w3.org/2000/svg';
+function el(t,a,x){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(x!=null)e.textContent=x;return e;}
+function clr(s){while(s.firstChild)s.removeChild(s.firstChild);}
+function arr(s,x1,y1,x2,y2,c,w,op){if(Math.hypot(x2-x1,y2-y1)<1.5)return;s.appendChild(el('line',{x1,y1,x2,y2,stroke:c,'stroke-width':w||2,opacity:op??1,'stroke-linecap':'round'}));const a=Math.atan2(y2-y1,x2-x1),h=7;s.appendChild(el('polygon',{points:`${x2},${y2} ${x2-h*Math.cos(a-.45)},${y2-h*Math.sin(a-.45)} ${x2-h*Math.cos(a+.45)},${y2-h*Math.sin(a+.45)}`,fill:c,opacity:op??1}));}
+function txt(s,x,y,t,c,sz,anc){s.appendChild(el('text',{x,y,fill:c||'#8b97a7','font-size':sz||12,'font-family':'monospace','text-anchor':anc||'start'},t));}
+
+// ---- shared helpers of the "New Exercises" pages
+// twist cards: "Show solution" toggles the solution box below the button
+document.querySelectorAll('.solbtn').forEach((b) => b.addEventListener('click', () => {
+  const box = b.nextElementSibling; const on = box.classList.toggle('open');
+  b.textContent = on ? 'Hide solution ▴' : 'Show solution ▾';
+}));
+// open a tab from the URL hash (#tab-q2) — used by the links of the Study Coach and the summary
+(function () { const h = location.hash.replace('#', ''); const b = h && document.querySelector(`nav.tabs button[data-tab="${h.replace(/^tab-/, '')}"]`); if (b) b.click(); })();
+document.querySelectorAll('[data-goto]').forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); const b = document.querySelector(`nav.tabs button[data-tab="${a.dataset.goto}"]`); if (b) { b.click(); scrollTo({ top: 0, behavior: 'smooth' }); } }));
+// every "slide 2.15" / "slides 3.17, 3.19" in the solution text becomes a link to that slide on its lecture page
+document.querySelectorAll('.step h4, .step p, .slides, .note, .warn, .eqline .c, td, .solline, .twist .from').forEach((n) => {
+  if (n.querySelector('a')) return;
+  n.innerHTML = n.innerHTML.replace(/(slides?\s+)((?:[1-9]\.\d{1,2}(?:\s*(?:,|\/|–|and|&amp;)\s*)?)+)/gi, (m, pre, list) =>
+    pre + list.replace(/([1-9])\.(\d{1,2})/g, (k, d, s) => `<a href="/page/lecture-${d}#s${d}-${s}" target="_top" style="color:inherit;text-decoration:underline dotted">${d}.${s}</a>`));
+});
+const fmtN =(v, d = 3) => { if (!isFinite(v)) return '∞'; const a = Math.abs(v); if (a !== 0 && (a < 1e-3 || a >= 1e6)) { const e = Math.floor(Math.log10(a)); return (v / 10 ** e).toFixed(d - 1) + '·10' + String(e).replace('-', '⁻').replace(/\d/g, (c) => '⁰¹²³⁴⁵⁶⁷⁸⁹'[c]); } return (+v.toPrecision(d + 1)).toString(); };
+const MU0 = 1.2566e-6, EPS0 = 8.8541e-12, C0 = 1 / Math.sqrt(MU0 * EPS0), Z0 = Math.sqrt(MU0 / EPS0);   // slides 1.32, 1.43, 2.15, 2.16
+
+// 2-D vector-field plotter: arrows of F(x, y) on a grid, plus div F and (curl F)_z at a clicked point (central differences)
+function fieldPlot(svg, F, opt = {}) {
+  clr(svg);
+  const W = 420, H = 420, R = opt.range || 2, N = opt.n || 11, s = (W - 40) / (2 * R);
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  const X = (x) => W / 2 + x * s, Y = (y) => H / 2 - y * s;
+  svg.appendChild(el('line', { x1: 10, y1: H / 2, x2: W - 10, y2: H / 2, stroke: '#2a3240' }));
+  svg.appendChild(el('line', { x1: W / 2, y1: 10, x2: W / 2, y2: H - 10, stroke: '#2a3240' }));
+  txt(svg, W - 18, H / 2 - 6, 'x'); txt(svg, W / 2 + 6, 16, 'y');
+  let mx = 1e-12; const pts = [];
+  for (let i = 0; i < N; i++) for (let j = 0; j < N; j++) {
+    const x = -R + (2 * R * (i + 0.5)) / N, y = -R + (2 * R * (j + 0.5)) / N, [fx, fy] = F(x, y);
+    const m = Math.hypot(fx, fy); mx = Math.max(mx, m); pts.push([x, y, fx, fy, m]);
+  }
+  const L = (2 * R / N) * s * 0.85;
+  pts.forEach(([x, y, fx, fy, m]) => { if (m < 1e-9) { svg.appendChild(el('circle', { cx: X(x), cy: Y(y), r: 1.5, fill: '#55606f' })); return; }
+    const l = L * (opt.norm ? 1 : m / mx); arr(svg, X(x) - (fx / m) * l / 2, Y(y) + (fy / m) * l / 2, X(x) + (fx / m) * l / 2, Y(y) - (fy / m) * l / 2, opt.color || '#5b8cff', 1.6); });
+  const mark = el('circle', { r: 6, fill: 'none', stroke: '#ffb347', 'stroke-width': 2, cx: -50, cy: -50 }); svg.appendChild(mark);
+  const probe = (x, y) => {
+    const h = 1e-4, d = (g, dx, dy) => (g(x + dx, y + dy) - g(x - dx, y - dy)) / (2 * h);
+    const fx = (a, b) => F(a, b)[0], fy = (a, b) => F(a, b)[1];
+    const div = d(fx, h, 0) + d(fy, 0, h), curl = d(fy, h, 0) - d(fx, 0, h);
+    mark.setAttribute('cx', X(x)); mark.setAttribute('cy', Y(y));
+    if (opt.onProbe) opt.onProbe({ x, y, F: F(x, y), div, curl });
+  };
+  svg.onclick = (e) => { const r = svg.getBoundingClientRect(); probe(((e.clientX - r.left) * W / r.width - W / 2) / s, -((e.clientY - r.top) * H / r.height - H / 2) / s); };
+  probe(opt.px ?? 0.6, opt.py ?? 0.4);
+}
+
+(function(){
+  const $=(i)=>document.getElementById(i), v=(i)=>parseFloat($(i).value), c=3e8;
+  function slab(){
+    const nc=v('s_nc'),ns=v('s_ns'),l=v('s_l'),h=v('s_h');
+    if(!(nc>ns)){$('s_out').innerHTML='<span class="ans no">needs n<sub>c</sub> &gt; n<sub>s</sub></span>';return;}
+    const NA=Math.sqrt(nc*nc-ns*ns),V=h*2*Math.PI/l*NA,N=Math.max(1,Math.ceil(V/Math.PI-1e-9));
+    $('s_out').innerHTML=`NA = √(n<sub>c</sub>² − n<sub>s</sub>²) = <b>${fmtN(NA,4)}</b><br>V = h·k<sub>0</sub>·NA = <b>${fmtN(V)}</b> · V/π = ${fmtN(V/Math.PI)} ⇒ <b>${N}</b> mode${N>1?'s':''} ${N===1?'<span class="ans ok">single-mode</span>':'<span class="ans no">multimode</span>'}<br>single-mode up to h<sub>max</sub> = λ/(2NA) = <b>${fmtN(l/(2*NA))} µm</b>`;
+  }
+  function link(){
+    const C=v('f_c')*1e6,M=Math.max(2,Math.round(v('f_m'))||2),D=v('f_d'),dl=v('f_dl'),L=v('f_len');
+    const B=C/(2*Math.log2(M)),dt=0.44/B*1e12; // ps
+    $('f_out').innerHTML=`B = C/(2 log<sub>2</sub>M) = <b>${fmtN(B/1e6)} MHz</b> · Δt<sub>max</sub> = 0.44/B = <b>${fmtN(dt)} ps</b><br>max. distance with Δλ = ${fmtN(dl)} nm: L<sub>max</sub> = Δt/(D·Δλ) = <b>${fmtN(dt/(D*dl))} km</b><br>max. linewidth over L = ${fmtN(L)} km: Δλ<sub>max</sub> = Δt/(D·L) = <b>${fmtN(dt/(D*L))} nm</b>`;
+  }
+  function led(){const l=v('f_led_l')*1e-6,T=v('f_led_t');$('f_dl').value=(+(l*l*1.38e-23*T/(6.626e-34*c)*1e9).toPrecision(4));link();}
+  function mm(){
+    const nc=v('m_nc'),dt=v('m_dt')*1e-9,L=v('m_l')*1e3,t0=L*nc/c,r=dt/t0,ns=nc/(1+r),NA=Math.sqrt(nc*nc-ns*ns),B=0.44/dt;
+    $('m_out').innerHTML=`t<sub>min</sub> = Ln<sub>c</sub>/c = ${fmtN(t0*1e6)} µs · (n<sub>c</sub> − n<sub>s</sub>)/n<sub>s</sub> = ${fmtN(r)}<br>n<sub>s</sub> = <b>${fmtN(ns,5)}</b> · NA = <b>${fmtN(NA)}</b> (α<sub>max</sub> = ${fmtN(Math.asin(Math.min(1,NA))*180/Math.PI)}°)<br>B ≈ 0.44/Δt = <b>${fmtN(B/1e6)} MHz</b> · binary C = 2B = <b>${fmtN(2*B/1e6)} Mbit/s</b>`;
+  }
+  function dcf(){
+    const l=v('d_l'),d1=v('d_d1'),a1=v('d_a1'),d2=v('d_d2'),a2=v('d_a2');
+    if(!(d1*d2<0)){$('d_out').innerHTML='<span class="ans no">D<sub>DCF</sub> must have the opposite sign of D<sub>SMF</sub></span>';return;}
+    const ld=-l*d1/d2,A=l*a1+ld*a2;
+    $('d_out').innerHTML=`accumulated in the SMF: ${fmtN(l*d1)} ps/nm<br>L<sub>DCF</sub> = −L<sub>SMF</sub>D<sub>SMF</sub>/D<sub>DCF</sub> = <b>${fmtN(ld)} km</b><br>loss = ${fmtN(l*a1)} + ${fmtN(ld*a2)} = <b>${fmtN(A)} dB</b> · ${fmtN(100*10**(-A/10))} % of the power is left`;
+  }
+  ['s_nc','s_ns','s_l','s_h'].forEach(i=>$(i).addEventListener('input',slab));
+  ['f_c','f_m','f_d','f_dl','f_len'].forEach(i=>$(i).addEventListener('input',link));
+  ['f_led_l','f_led_t'].forEach(i=>$(i).addEventListener('input',led));$('f_led').addEventListener('click',led);
+  ['m_nc','m_dt','m_l'].forEach(i=>$(i).addEventListener('input',mm));
+  ['d_l','d_d1','d_a1','d_d2','d_a2'].forEach(i=>$(i).addEventListener('input',dcf));
+  slab();link();mm();dcf();
+})();
+</script>
+</body>
+</html>

@@ -1,6 +1,6 @@
 # Start page of the cheat sheet: material analysis, syllabus map, exam-pattern analysis, exam-hall guide, roadmap.
 # Every statement about the professor's habits is backed by the sheets listed in the tables (old WS 2025/26 sheets 2–15,
-# new WS 2026/27 sheets #1–#6, supplementary exercises a–g of 07.01.2026). No past exam paper was available.
+# new WS 2026/27 sheets #1–#7, supplementary exercises a–g of 07.01.2026). No past exam paper was available.
 
 def body(download_bar, src, schedule_html):
     O, P_, B = src('official', 'official'), src('practice', 'practice'), src('bg', 'background')
@@ -16,7 +16,7 @@ which topics matter most, and how to work through the nine chapter sheets. Then 
 <div class="tw"><table class="t">
 <tr><th>Material</th><th>Status</th><th>Used for</th></tr>
 <tr><td>Professor’s slides, Lectures 1–9 (Parts 1–6 new WS 2026/27, antenna decks 7–9 from WS 2025/26)</td><td>{O}</td><td>every definition and formula (slide numbers given everywhere)</td></tr>
-<tr><td>New exercise sheets #1–#6 (WS 2026/27)</td><td>{O}</td><td>question style, wording, typical numbers</td></tr>
+<tr><td>New exercise sheets #1–#7 (WS 2026/27)</td><td>{O}</td><td>question style, wording, typical numbers</td></tr>
 <tr><td>Old exercise sheets 2–15 (WS 2025/26; sheet 13 not in the material)</td><td>{O}</td><td>which task types return year after year</td></tr>
 <tr><td>Supplementary exercises a–g (07.01.2026 — just before last year’s exam)</td><td>{O}</td><td>the closest thing to an exam paper you have</td></tr>
 <tr><td>“Antenna Array Exam Exercise”, “Exercise 2 Twisted Questions”</td><td>{P_} worked practice, not an official paper</td><td>they quote equations of the <b>WS 2025/26 exam equation sheet</b> — so an equation sheet is handed out in the exam</td></tr>
@@ -43,7 +43,7 @@ which topics matter most, and how to work through the nine chapter sheets. Then 
 </table></div>
 
 <h2 id="pattern">3 · How the professor builds his tasks — evidence from every sheet task</h2>
-<p>Every task of the old sheets 2–15, the new sheets #1–#6 and the supplementary exercises a–g was sorted by type. The count is how many sheet tasks (or sub-tasks) contain that type {O} — one task can count for two types — and it is <b>not</b> a count of past exam questions (none available).</p>
+<p>Every task of the old sheets 2–15, the new sheets #1–#7 and the supplementary exercises a–g was sorted by type. The count is how many sheet tasks (or sub-tasks) contain that type {O} — one task can count for two types — and it is <b>not</b> a count of past exam questions (none available).</p>
 <div class="tw"><table class="t">
 <tr><th>Task type</th><th>Where it appears</th><th>Count</th><th>What is really tested</th><th>Typical trap</th></tr>
 <tr><td><b>Second field from the first via Maxwell</b> (H from E with Faraday, E from H with Ampère)</td><td>old 2b, 3a, 7b · new 3.2, 4.3, 6.3c · suppl. a, f, g</td><td><b>9</b></td><td>curl in components, −jωμ / jωε, direction of k, Z = E/H</td><td>sign of H; forgetting e<sup>−jkz</sup> (“do not forget the dependency on the direction of propagation”)</td></tr>
@@ -61,7 +61,7 @@ which topics matter most, and how to work through the nine chapter sheets. Then 
 <tr><td>Arrays (AF, main lobe, SLL, HPBW, element factor)</td><td>old 11 (+ practice “array exam”)</td><td>1</td><td>ψ = kd cosθ + α, pattern multiplication</td><td>θ measured from the array axis</td></tr>
 <tr><td>Link budget, Friis, effective aperture</td><td>old 12, 14</td><td>2</td><td>dB bookkeeping, a<sub>e</sub> = λ²G/4π</td><td>dBm + dB, free-space loss sign</td></tr>
 <tr><td>Aperture antenna directivity / HPBW / FNBW</td><td>old 15</td><td>1</td><td>D<sub>0</sub> ≈ πD<sub>x</sub>D<sub>y</sub></td><td>l in wavelengths</td></tr>
-<tr><td>Optical fibres (new Part 6)</td><td>— (no sheet yet)</td><td>0</td><td>expect NA, slab modes, modal dispersion → bit rate, λ<sub>c</sub></td><td>missing √ in V; t<sub>max</sub> factor n<sub>c</sub>/n<sub>s</sub></td></tr>
+<tr><td>Optical fibres (new Part 6): single-mode slab, NA from Δt, bit rate, chromatic dispersion → distance / linewidth, DCF span loss</td><td>new 7.1–7.5</td><td>5</td><td>V = hk₀NA ≤ π, Δt formulas of 6.34/6.38, B ≈ 0.44/Δt, C = 2B, L<sub>S</sub>D<sub>S</sub> + L<sub>D</sub>D<sub>D</sub> = 0</td><td>missing √ in V; t<sub>max</sub> factor n<sub>c</sub>/n<sub>s</sub></td></tr>
 </table></div>
 <h4>He reuses tasks — with a twist {O}</h4>
 <div class="tw"><table class="t"><tr><th>Earlier task</th><th>Later task</th><th>What changed</th></tr>
@@ -95,7 +95,7 @@ which topics matter most, and how to work through the nine chapter sheets. Then 
 <tr><td>★★</td><td>Plane-wave parameters, instantaneous field, polarization (Ch. 2)</td><td>quick points, frequent</td></tr>
 <tr><td>★★</td><td>Losses: skin depth, tan δ, α<sub>c</sub>, α<sub>d</sub> (Ch. 2, 5)</td><td>new sheet #6 has three loss tasks</td></tr>
 <tr><td>★★</td><td>Antennas: D, G, HPBW, far field, arrays, Friis (Ch. 7–9)</td><td>8 old sheets; exam equation sheet contains these formulas</td></tr>
-<tr><td>★★ (new)</td><td>Optical fibres: NA, modal dispersion, bit rate, single-mode cut-off (Ch. 6)</td><td>new this semester — no sheet yet, so likely to get one; easy points with the formulas</td></tr>
+<tr><td>★★ (new)</td><td>Optical fibres: NA, modal dispersion, bit rate, single-mode cut-off (Ch. 6)</td><td>new this semester — sheet #7 has five calculation tasks; easy points with the formulas</td></tr>
 <tr><td>difficult</td><td>signs and conventions (e<sup>−jkz</sup>, j ↔ 90°, H direction, TE/TM)</td><td>the main cause of lost points under time pressure</td></tr>
 </table></div>
 

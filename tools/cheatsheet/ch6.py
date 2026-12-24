@@ -2,9 +2,9 @@ PAGE = {
  'n': 6, 'file': 'cheatsheet_6_optical.html', 'lecture': 'lecture-6', 'lecture_label': 'Lecture 6 · slides 6.1–6.62',
  'title': 'Optical waveguides and fibre transmission',
  'lede': 'Light in glass: why fibres win, the dielectric slab waveguide and its modes, the numerical aperture, how modal dispersion limits the bit rate, the single-mode fibre, chromatic dispersion and its compensation, and wavelength multiplexing.',
- 'description': 'Fibre attenuation and dB/km, slab waveguide guiding condition and characteristic equations, number of modes V/π, numerical aperture, modal dispersion → bandwidth → bit rate, single-mode cut-off wavelength, mode field diameter, material/waveguide/chromatic dispersion, DCF, WDM — new this semester, no exercise sheet yet.',
+ 'description': 'Fibre attenuation and dB/km, slab waveguide guiding condition and characteristic equations, number of modes V/π, numerical aperture, modal dispersion → bandwidth → bit rate, single-mode cut-off wavelength, mode field diameter, material/waveguide/chromatic dispersion, DCF, WDM — new this semester, with new sheet #7 (optical waveguides).',
  'tags': ['Cheat sheet', 'Optical fibres', 'Chapter 6'],
- 'sources': 'Lecture 6 (slides 6.1–6.62). No exercise sheet exists yet for this chapter — all questions are practice questions built on the slides’ own examples.',
+ 'sources': 'Lecture 6 (slides 6.1–6.62) and new sheet #7 (optical waveguides). Questions marked “sheet” are the professor’s tasks; the rest are practice questions built on the slides’ own examples.',
  'mindmap': '''<div class="mind"><div class="hub">Optical waveguide: core n_c &gt; cladding n_s</div>
 <div class="br"><b>Why glass</b>≈ 0.2 dB/km at 1.55 µm, loss independent of bit rate (6.7–6.9)</div>
 <div class="br"><b>Guiding</b>total reflection ⇔ k₀n_s &lt; β &lt; k₀n_c (6.24)</div>
@@ -45,8 +45,8 @@ PAGE = {
    'example': 'Slide 6.26 guide: k₀ = 7.854 µm⁻¹, NA = 0.122, h = 15 µm ⇒ V = 14.37 ⇒ 5 modes.',
    'visual': '<div class="flow"><span class="n">thicker h</span><span class="ar">or</span><span class="n">larger NA</span><span class="ar">or</span><span class="n">shorter λ</span><span class="ar">→</span><span class="n r">larger V → more modes</span></div>',
    'memory': '“<b>V</b> = <b>V</b>olume of room for modes: h·k₀·NA.”',
-   'q': 'Same slab as slide 6.26 but h = 3 µm. How many modes?',
-   'a': '<p>V = 3·7.854·0.122 = 2.87 &lt; π ⇒ one mode (single-mode slab).</p>',
+   'q': 'Sheet #7.1 (official): n_c = 1.5, n_s = 1.49. Maximum thickness for single-mode operation at λ = 1 µm and 1.5 µm?',
+   'a': '<p>NA = √(2.25 − 2.2201) = 0.1729. Single-mode ⇔ V = hk₀NA ≤ π ⇔ h ≤ λ/(2NA): 1 µm ⇒ 2.89 µm, 1.5 µm ⇒ 4.34 µm.</p>',
    'mistake': 'Using the printed V without the root (gives absurd results).',
    'trick': '“Does the number of modes depend on the wavelength?” — yes, through k₀ = 2π/λ.'},
   {'short': 'Numerical aperture', 'name': 'Numerical aperture and acceptance angle', 'slides': 'slides 6.35–6.37',
@@ -69,8 +69,8 @@ PAGE = {
    'example': 'n_c = 1.48, n_s = 1.46, L = 1 km: Δt = 67.6 ns ⇒ B ≈ 6.5 MHz ⇒ C ≈ 13 Mbit/s.',
    'visual': '<div class="flow"><span class="n">index step</span><span class="ar">→</span><span class="n">Δt</span><span class="ar">→ 0.44/Δt →</span><span class="n">B</span><span class="ar">→ 2B log₂M →</span><span class="n g">C</span></div>',
    'memory': '“<b>Longer path, later arrival</b>: factor n_c/n_s.”',
-   'q': 'Same fibre, 10 km. Bit rate for M = 4 levels?',
-   'a': '<p>Δt = 676 ns ⇒ B = 0.44/676 ns = 0.65 MHz ⇒ C = 2·0.65·log₂4 = 2.6 Mbit/s.</p>',
+   'q': 'Sheet #V 7.2 (official): 10 km multimode fibre, n_c = 1.5, pulses broaden by 167 ns. NA? Maximum binary data rate?',
+   'a': '<p>t_min = Ln_c/c = 50 µs ⇒ (n_c − n_s)/n_s = 167 ns/50 µs = 3.34·10⁻³ ⇒ n_s = 1.4950 ⇒ NA = √(n_c² − n_s²) ≈ 0.122. B ≈ 0.44/167 ns = 2.63 MHz ⇒ C = 2B = 5.27 Mbit/s.</p>',
    'mistake': 't_max = Ln_s/c (the slowest ray is not in the cladding).',
    'trick': '“Increase the bit rate of a multimode link” — shorter link, smaller index step, graded-index or single-mode fibre (6.18, 6.41).'},
   {'short': 'Single-mode fibre', 'name': 'Single-mode fibre: cut-off wavelength and mode field diameter', 'slides': 'slides 6.41–6.45',
@@ -93,8 +93,8 @@ PAGE = {
    'example': '80 km SSMF (D = 17) = 1360 ps/nm ⇒ with a DCF of −100 ps/(nm·km): 13.6 km of DCF.',
    'visual': '<div class="flow"><span class="n a">material D_m</span><span class="ar">+</span><span class="n a">waveguide D_w</span><span class="ar">=</span><span class="n">chromatic D</span><span class="ar">→ + DCF →</span><span class="n g">≈ 0</span></div>',
    'memory': '“<b>Colours race</b> — DCF makes the winners wait.”',
-   'q': 'A 0.1 nm wide source at 1550 nm, 100 km of standard SMF (D = 17 ps/(nm·km)). Pulse broadening?',
-   'a': '<p>Δt ≈ D·L·Δλ = 17·100·0.1 = 170 ps.</p>',
+   'q': 'Sheet #7.5 (official): 20 km SMF (17 ps/(nm·km), 0.2 dB/km) compensated by a DCF (−80 ps/(nm·km), 0.5 dB/km). Loss of one span?',
+   'a': '<p>L_DCF = 20·17/80 = 4.25 km (slide 6.56). Loss = 20·0.2 + 4.25·0.5 = 4.0 + 2.125 ≈ 6.13 dB.</p>',
    'mistake': 'Thinking single-mode fibres have no dispersion at all.',
    'trick': '“Single-mode fibres have no modal dispersion” — true; “no dispersion” — false (chromatic).'},
   {'short': 'WDM', 'name': 'Multiplexing: TDM, WDM, CWDM/DWDM', 'slides': 'slides 6.57–6.62',
@@ -114,7 +114,14 @@ PAGE = {
 <tr><td>core</td><td>50–100 µm (also 62.5)</td><td>≈ 9–10 µm</td></tr><tr><td>analysis</td><td>ray optics</td><td>wave optics (one Gaussian mode)</td></tr>
 <tr><td>main dispersion</td><td>modal ≈ 50 ns/km</td><td>chromatic ≈ 17 ps/(nm·km) at 1550</td></tr><tr><td>use</td><td>short links</td><td>long distance</td></tr></table></div>
 <div class="tw"><table class="t"><tr><th>metal waveguide (Ch. 4–5)</th><th>dielectric waveguide (Ch. 6)</th></tr><tr><td>walls: E_tan = 0</td><td>total reflection, field leaks into cladding</td></tr><tr><td>k_x = mπ/b exactly</td><td>k_x from tan equations</td></tr><tr><td>cut-off frequency</td><td>cut-off wavelength / V-number</td></tr></table></div>''',
- 'sheets': '''<div class="warn">No exercise sheet on optical waveguides exists yet in your material. Expect (reasonable interpretation, not certain): NA and acceptance angle, number of slab modes from V, modal pulse broadening → bandwidth → bit rate, single-mode cut-off wavelength, dB/km budget — the slides contain worked examples for each (6.26, 6.38–6.42).</div>''',
+ 'sheets': '''<div class="tw"><table class="t"><tr><th>sheet task</th><th>what is tested</th><th>result</th></tr>
+<tr><td>new 7.1</td><td>single-mode slab: V = hk₀·NA ≤ π ⇒ h ≤ λ/(2NA) (6.29, 6.36)</td><td>NA = 0.1729 · 2.89 µm (1 µm) · 4.34 µm (1.5 µm)</td></tr>
+<tr><td>new V 7.2</td><td>n<sub>s</sub> from Δt = (Ln<sub>c</sub>/c)(n<sub>c</sub>−n<sub>s</sub>)/n<sub>s</sub>, then NA; B ≈ 0.44/Δt, C = 2B (6.38–6.40)</td><td>NA ≈ 0.122 · 5.27 Mbit/s</td></tr>
+<tr><td>new 7.3</td><td>LED Δλ = λ²k<sub>B</sub>T/(hc) (sheet), Δt = D·L·Δλ (6.34) with B = C/2, Δt = 0.44/B</td><td>46.9 nm · 1.76 ns · ≈ 2.2 km</td></tr>
+<tr><td>new 7.4</td><td>largest linewidth: Δλ = Δt/(D·L)</td><td>88 ps ⇒ ≈ 0.13 nm</td></tr>
+<tr><td>new 7.5</td><td>DCF length L<sub>SMF</sub>D<sub>SMF</sub> + L<sub>DCF</sub>D<sub>DCF</sub> = 0 (6.56), losses in dB add</td><td>4.25 km · 4.0 + 2.125 ≈ 6.13 dB</td></tr>
+</table></div>
+<div class="warn">Using B ≈ 0.44/Δt (slide 6.40, Gaussian pulses) also for the chromatic broadening of 7.3/7.4 is the hub’s reading (reasonable interpretation) — write the relation down in the exam. Not on the sheet yet: number of modes for a given h, the round-fibre cut-off λ<sub>c</sub> (6.42) and the acceptance angle — expect them as twists.</div>''',
  'daily': {
   'defs': ['NA = sine of the acceptance half-angle (air)', 'modal dispersion: different path lengths of modes', 'chromatic dispersion = material + waveguide', 'MFD: 1/e width of the mode field'],
   'formulas': ['guided: k₀n_s &lt; β &lt; k₀n_c (6.24)', 'tan(k_x h/2) = α/k_x (even), −k_x/α (odd) (6.25)', 'V = hk₀√(n_c²−n_s²), modes ≈ V/π (6.29)', 'NA = √(n_c² − n_s²) (6.36)', 'Δt = (Ln_c/c)(n_c−n_s)/n_s, B ≈ 0.44/Δt, C = 2B log₂M (6.38, 6.40)', 'λ_c ≈ 2πa·NA/2.405 (6.42)'],

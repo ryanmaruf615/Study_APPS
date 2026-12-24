@@ -352,6 +352,13 @@ CHECKS = {
         s('4.22', 'TM<sub>m</sub> cut-off, TM₀ = TEM with f<sub>c</sub> = 0') + ', ' + s('4.10', 'PEC: tangential E = 0'),
         s('2.17', 'n = √(μᵣεᵣ)') + ', ' + s('2.27', 'k = β − jα, E ∝ e<sup>−αz</sup>') + ', ' + s('5.26', 'dB factor 8.686'),
     ], []),
+    'new_exercise7_optical_waveguides.html': ([
+        s('6.25', 'symmetric slab of thickness h') + ', ' + s('6.26', 'a symmetric slab always guides one mode') + ', ' + s('6.29', 'modes = V/π rounded up, V = hk₀√(n<sub>c</sub>² − n<sub>s</sub>²)'),
+        s('6.36', 'NA = √(n<sub>c</sub>² − n<sub>s</sub>²)') + ', ' + s('6.38', 't<sub>min</sub> = Ln<sub>c</sub>/c, Δt = (Ln<sub>c</sub>/c)(n<sub>c</sub> − n<sub>s</sub>)/n<sub>s</sub>') + ', ' + s('6.40', 'B ≈ 0.44/Δt, C = 2B log₂M'),
+        s('6.34', 'chromatic dispersion in ps/(nm·km): Δt ≈ D·L·Δλ') + ', ' + s('6.42', 'round fibre: λ<sub>c</sub> ≈ 2πa·NA/2.405 (twist 1)'),
+        s('6.55', 'dispersion map of a span') + ', ' + s('6.56', 'L<sub>SSMF</sub>D<sub>SSMF</sub> + L<sub>DCF</sub>D<sub>DCF</sub> = 0'),
+        'LED linewidth Δλ = λ²k<sub>B</sub>T/(hc) (7.3) — printed on the exercise sheet itself, with its constants',
+    ], []),
     'Exercise5_extended.html': ([
         s('3.20', 'critical angle'),
         s('3.16', 'TM field components') + ', ' + s('3.17', 'Snell / TM coefficients') + ', ' + s('3.18', 'TE coefficients'),

@@ -149,8 +149,8 @@ A new model = one file in `public/v3d/scenes/` + one line in `SCENES` and the sl
 **Figures** — every graph, sketch, photo and simulation plot of the slides (all 8 decks, 168 figures) is shown inside its slide card, under
 the transcribed text; click a figure to enlarge it, the **Figures** switch in the top bar hides them.
 
-**New exercises** (menu “New exercises”, right after the lecture slides) — the professor’s WS 2026/27 sheets #1–#6
-(vector calculus, Maxwell’s equations, plane waves, interfaces, parallel-plate and rectangular waveguides). Each page shows the sheet itself,
+**New exercises** (menu “New exercises”, right after the lecture slides) — the professor’s WS 2026/27 sheets #1–#7
+(vector calculus, Maxwell’s equations, plane waves, interfaces, parallel-plate and rectangular waveguides, optical waveguides). Each page shows the sheet itself,
 one tab per task solved step by step with the slide equations (every “slide x.y” is a link), explorers, twists with solutions,
 notes on the sheet and a summary; the Study Coach works on #1–#5.
 

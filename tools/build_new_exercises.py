@@ -1,4 +1,4 @@
-"""Build the "New Exercises" section (professor's WS 2026/27 exercise sheets #1-#6, pdfs/new pdfs/).
+"""Build the "New Exercises" section (professor's WS 2026/27 exercise sheets #1-#7, pdfs/new pdfs/).
 
 1. Renders every sheet page (public/sheets/new/ex<n>-p<k>.webp) and cuts the sheet's own figures
    (public/sheets/new/ex<n>-<name>.webp) so the pages can show the question exactly as printed.
@@ -22,7 +22,7 @@ CSS = (TOOLS / 'ex4style_css.html').read_text(encoding='utf-8')
 JS = (TOOLS / 'ex4style_js.js').read_text(encoding='utf-8')
 
 CATEGORY = {'id': 'newexercises', 'name': 'New Exercises (WS 2026/27)',
-            'blurb': 'The professor’s new exercise sheets #1–#6 (Winter 2026/27): every task solved step by step with the slide equations only, with the sheet’s figures, explorers, twists and the Study Coach.'}
+            'blurb': 'The professor’s new exercise sheets #1–#7 (Winter 2026/27): every task solved step by step with the slide equations only, with the sheet’s figures, explorers, twists and the Study Coach.'}
 
 # figure crops (page, x0, y0, x1, y1) as fractions of the sheet page
 FIGS = {
@@ -32,6 +32,7 @@ FIGS = {
     5: {'ppwg51': (1, 0.22, 0.268, 0.722, 0.405)},
     6: {'modes61': (1, 0.135, 0.262, 0.835, 0.39), 'loop62': (1, 0.29, 0.568, 0.68, 0.728),
         'pattern63': (2, 0.095, 0.18, 0.87, 0.335)},
+    7: {'led73': (1, 0.33, 0.585, 0.81, 0.676), 'table75': (2, 0.175, 0.172, 0.80, 0.25)},
 }
 
 PAGES = [
@@ -53,13 +54,16 @@ PAGES = [
     ('new_exercise6_rect_waveguides.html', 6, {'slug': 'new-exercise-6', 'number': 'N6', 'title': 'Rectangular Waveguides',
      'description': 'New sheet #6: TE₂₀ (28.04 GHz) and TE₀₂ (69.77 GHz) from their patterns; a closed H-loop = TM₁₁ (5.59 GHz, propagates at 6 GHz); E or H? TE₀₁ fields via Faraday; steak at 2.45 GHz (tan δ = 0.18, δ = 33.7 mm); PCB ε_r = 4.2 − j0.076, σ = 8.4 mS/m; filled copper guide 3.46 dB/m; mode and loss explorer.',
      'tags': ['Interactive', 'Waveguides', 'Losses', 'New sheet']}),
+    ('new_exercise7_optical_waveguides.html', 7, {'slug': 'new-exercise-7', 'number': 'N7', 'title': 'Optical Waveguides',
+     'description': 'New sheet #7: single-mode slab thickness h ≤ λ/(2NA) = 2.89 / 4.34 µm; multimode fibre NA ≈ 0.122 from 167 ns broadening and 5.27 Mbit/s; LED linewidth 46.9 nm ⇒ 2.2 km at 500 Mbit/s; max. linewidth 0.13 nm for 10 Gbit/s over 40 km; DCF 4.25 km and span loss 6.13 dB; fibre calculator.',
+     'tags': ['Interactive', 'Optical fibres', 'Dispersion', 'New sheet']}),
 ]
 
 
 def render_sheets():
     OUT.mkdir(parents=True, exist_ok=True)
     sheets = {}
-    for n in range(1, 7):
+    for n in range(1, 8):
         doc = pdfium.PdfDocument(str(PDFS / f'Field theory - Exercise {n}.pdf'))
         pages = []
         cache = {}

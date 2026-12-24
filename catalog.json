@@ -12,7 +12,7 @@
     {
       "id": "newexercises",
       "name": "New Exercises (WS 2026/27)",
-      "blurb": "The professor’s new exercise sheets #1–#6 (Winter 2026/27): every task solved step by step with the slide equations only, with the sheet’s figures, explorers, twists and the Study Coach."
+      "blurb": "The professor’s new exercise sheets #1–#7 (Winter 2026/27): every task solved step by step with the slide equations only, with the sheet’s figures, explorers, twists and the Study Coach."
     },
     {
       "id": "cheatsheet",
@@ -250,6 +250,20 @@
       ]
     },
     {
+      "file": "new_exercise7_optical_waveguides.html",
+      "category": "newexercises",
+      "slug": "new-exercise-7",
+      "number": "N7",
+      "title": "Optical Waveguides",
+      "description": "New sheet #7: single-mode slab thickness h ≤ λ/(2NA) = 2.89 / 4.34 µm; multimode fibre NA ≈ 0.122 from 167 ns broadening and 5.27 Mbit/s; LED linewidth 46.9 nm ⇒ 2.2 km at 500 Mbit/s; max. linewidth 0.13 nm for 10 Gbit/s over 40 km; DCF 4.25 km and span loss 6.13 dB; fibre calculator.",
+      "tags": [
+        "Interactive",
+        "Optical fibres",
+        "Dispersion",
+        "New sheet"
+      ]
+    },
+    {
       "file": "cheatsheet_0_start.html",
       "slug": "cheat-sheet-start",
       "category": "cheatsheet",
@@ -332,7 +346,7 @@
       "slug": "cheat-sheet-6",
       "category": "cheatsheet",
       "title": "Ch. 6 — Optical waveguides and fibre transmission",
-      "description": "Fibre attenuation and dB/km, slab waveguide guiding condition and characteristic equations, number of modes V/π, numerical aperture, modal dispersion → bandwidth → bit rate, single-mode cut-off wavelength, mode field diameter, material/waveguide/chromatic dispersion, DCF, WDM — new this semester, no exercise sheet yet.",
+      "description": "Fibre attenuation and dB/km, slab waveguide guiding condition and characteristic equations, number of modes V/π, numerical aperture, modal dispersion → bandwidth → bit rate, single-mode cut-off wavelength, mode field diameter, material/waveguide/chromatic dispersion, DCF, WDM — new this semester, with new sheet #7 (optical waveguides).",
       "tags": [
         "Cheat sheet",
         "Optical fibres",
