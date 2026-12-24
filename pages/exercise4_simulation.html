@@ -142,6 +142,7 @@
 
 
 
+
 <div class="wrap">
 
   <header class="hero">
@@ -166,7 +167,7 @@
         <h2>The geometry</h2>
         <p>Two infinite perfectly-conducting plates lie parallel, separated by <b>b</b> in the <b>x</b>-direction. The guide is open in <b>y</b>, and the wave travels along <b>z</b>. A TE wave means the electric field has <b>no component along z</b> &mdash; here E points purely along <b>y</b>.</p>
         <div class="eqline">plate spacing: &nbsp; b = 5 cm = 0.05 m</div>
-        <div class="eqline">propagation: &nbsp; along +z &nbsp;&middot;&nbsp; E only in y &nbsp;&rArr;&nbsp; TE</div>
+        <div class="eqline">propagation: &nbsp; along +z&nbsp;&nbsp;;&nbsp;&nbsp;E only in y &nbsp;&rArr;&nbsp; TE</div>
         <h3>Reading the diagram</h3>
         <p><b style="color:var(--e)">E<sub>0</sub></b> (blue) and <b style="color:var(--h)">H<sub>0</sub></b> (red) are drawn swapped from the original slide, per your request &mdash; toggle them below to compare. The dark arrow is the wave vector <span class="vec arr">k</span>, tilted because the guided wave is really two plane waves zig-zagging between the plates.</p>
         <div class="note">A TE wave is the superposition of an up-going and a down-going plane wave reflecting off the plates. Their tilt sets <b>k<sub>x</sub></b> (across the gap) and <b>k<sub>z</sub></b> (down the guide), with k&sup2; = k<sub>x</sub>&sup2; + k<sub>z</sub>&sup2;.</p>
@@ -200,7 +201,7 @@
             <div class="eqline">f<sub>c,1</sub> = 1 / (2b &radic;(&mu;<sub>0</sub>&epsilon;<sub>0</sub>)) = c / (2b)</div>
           </div>
           <div class="step"><h4>Plug in b = 0.05 m, c = 3&times;10&#8312; m/s</h4>
-            <div class="eqline">f<sub>c,1</sub> = (3&times;10&#8312;) / (2 &middot; 0.05) = 3 &times; 10&#8313; Hz</div>
+            <div class="eqline">f<sub>c,1</sub> = (3&times;10&#8312;) / (2 * 0.05) = 3 &times; 10&#8313; Hz</div>
           </div>
         </div>
         <div class="note" style="font-size:15px;color:#d8f0e9"><b>f<sub>c,1</sub> = 3 GHz</b> &mdash; below this frequency, nothing propagates in the guide.</div>
@@ -225,7 +226,7 @@
         <p>A mode propagates only if its cut-off is below the operating frequency: <b>f<sub>c,m</sub> &lt; f</b>. Since f<sub>c,m</sub> = m &middot; 3 GHz, solve for the largest integer m:</p>
         <div class="steps">
           <div class="step"><h4>Condition</h4>
-            <div class="eqline f"><span class="c">formula</span> a mode propagates if f &gt; f<sub>c,m</sub> = m·f<sub>c,1</sub></div><div class="eqline">m &middot; 3 GHz &lt; 10 GHz &nbsp;&rArr;&nbsp; m &lt; 3.33</div>
+            <div class="eqline f"><span class="c">formula</span> a mode propagates if f &gt; f<sub>c,m</sub> = m*f<sub>c,1</sub></div><div class="eqline">m * 3 GHz &lt; 10 GHz &nbsp;&rArr;&nbsp; m &lt; 3.33</div>
           </div>
           <div class="step"><h4>Integer modes</h4>
             <div class="eqline">m = 1, 2, 3 &nbsp; (f<sub>c</sub> = 3, 6, 9 GHz, all &lt; 10)</div>
@@ -278,11 +279,11 @@
         <p>Filling the guide changes &radic;(&mu;&epsilon;) = &radic;(&mu;<sub>0</sub>&epsilon;<sub>0</sub>) &middot; &radic;(&mu;<sub>r</sub>&epsilon;<sub>r</sub>). With &mu;<sub>r</sub>=1, &epsilon;<sub>r</sub>=4 &rArr; &radic;(&mu;<sub>r</sub>&epsilon;<sub>r</sub>) = 2, so every cut-off drops by a factor of 2:</p>
         <div class="steps">
           <div class="step"><h4>New cut-off</h4>
-            <div class="eqline f"><span class="c">formula</span> √(με) = √(μ<sub>r</sub>ε<sub>r</sub>)/c &nbsp;·&nbsp; μ<sub>r</sub> = 1</div><div class="eqline">f<sub>c,m</sub> = m / (2b &radic;(&mu;&epsilon;)) = m &middot; c / (2b &middot; &radic;&epsilon;<sub>r</sub>) = m &middot; 3 / 2 GHz</div>
+            <div class="eqline f"><span class="c">formula</span> √(με) = √(μ<sub>r</sub>ε<sub>r</sub>)/c&nbsp;&nbsp;;&nbsp;&nbsp;μ<sub>r</sub> = 1</div><div class="eqline">f<sub>c,m</sub> = m / (2b &radic;(&mu;&epsilon;)) = m * c / (2b * &radic;&epsilon;<sub>r</sub>) = m * 3 / 2 GHz</div>
             <div class="eqline">f<sub>c,1</sub> = 1.5 GHz <span class="c">// was 3 GHz</span></div>
           </div>
           <div class="step"><h4>Modes at 10 GHz</h4>
-            <div class="eqline">m &middot; 1.5 GHz &lt; 10 GHz &rArr; m &lt; 6.67</div>
+            <div class="eqline">m * 1.5 GHz &lt; 10 GHz &rArr; m &lt; 6.67</div>
             <div class="eqline">m = 1 &hellip; 6 &nbsp;&rArr;&nbsp; 6 modes propagate</div>
           </div>
         </div>

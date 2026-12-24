@@ -14,7 +14,7 @@ document.querySelectorAll('.step h4, .step p, .slides, .note, .warn, .eqline .c,
   n.innerHTML = n.innerHTML.replace(/(slides?\s+)((?:[1-9]\.\d{1,2}(?:\s*(?:,|\/|–|and|&amp;)\s*)?)+)/gi, (m, pre, list) =>
     pre + list.replace(/([1-9])\.(\d{1,2})/g, (k, d, s) => `<a href="/page/lecture-${d}#s${d}-${s}" target="_top" style="color:inherit;text-decoration:underline dotted">${d}.${s}</a>`));
 });
-const fmtN =(v, d = 3) => { if (!isFinite(v)) return '∞'; const a = Math.abs(v); if (a !== 0 && (a < 1e-3 || a >= 1e6)) { const e = Math.floor(Math.log10(a)); return (v / 10 ** e).toFixed(d - 1) + '·10' + String(e).replace('-', '⁻').replace(/\d/g, (c) => '⁰¹²³⁴⁵⁶⁷⁸⁹'[c]); } return (+v.toPrecision(d + 1)).toString(); };
+const fmtN =(v, d = 3) => { if (!isFinite(v)) return '∞'; const a = Math.abs(v); if (a !== 0 && (a < 1e-3 || a >= 1e6)) { const e = Math.floor(Math.log10(a)); return (v / 10 ** e).toFixed(d - 1) + '*10' + String(e).replace('-', '⁻').replace(/\d/g, (c) => '⁰¹²³⁴⁵⁶⁷⁸⁹'[c]); } return (+v.toPrecision(d + 1)).toString(); };
 const MU0 = 1.2566e-6, EPS0 = 8.8541e-12, C0 = 1 / Math.sqrt(MU0 * EPS0), Z0 = Math.sqrt(MU0 / EPS0);   // slides 1.32, 1.43, 2.15, 2.16
 
 // 2-D vector-field plotter: arrows of F(x, y) on a grid, plus div F and (curl F)_z at a clicked point (central differences)

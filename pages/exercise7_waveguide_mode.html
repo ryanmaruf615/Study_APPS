@@ -127,6 +127,7 @@
 
 
 
+
 <div class="wrap">
   <header class="hero">
     <p class="kicker">Field Theory &middot; Exercise 7 &middot; Rectangular waveguide mode</p>
@@ -205,15 +206,15 @@
             <div class="eqline f"><span class="c">formula</span> &nabla; &times; E = &minus;j&omega;&mu;<sub>0</sub>H &nbsp;&rArr;&nbsp; H = (j/&omega;&mu;<sub>0</sub>) &nabla; &times; E</div>
             <div class="eqline">&nabla; &times; (E<sub>y</sub><b>y</b>) = (&part;E<sub>z</sub>/&part;y &minus; &part;E<sub>y</sub>/&part;z)<b>x</b> + (&part;E<sub>x</sub>/&part;z &minus; &part;E<sub>z</sub>/&part;x)<b>y</b> + (&part;E<sub>y</sub>/&part;x &minus; &part;E<sub>x</sub>/&part;y)<b>z</b> = &minus;(&part;E<sub>y</sub>/&part;z)<b>x</b> + (&part;E<sub>y</sub>/&part;x)<b>z</b></div></div>
           <div class="step"><h4>Wave in +z (e<sup>&minus;j&beta;z</sup>)</h4>
-            <div class="eqline f"><span class="c">formula</span> ∂/∂z e<sup>−jβz</sup> = −jβ e<sup>−jβz</sup> &nbsp;·&nbsp; ∂/∂x sin(πx/b) = (π/b) cos(πx/b)</div><div class="eqline">&part;E<sub>y</sub>/&part;z = &minus;j&beta;E<sub>y</sub> &nbsp;&nbsp; &part;E<sub>y</sub>/&part;x = (&pi;/b)E<sub>0</sub>cos(&pi;x/b)e<sup>&minus;j&beta;z</sup></div>
+            <div class="eqline f"><span class="c">formula</span> ∂/∂z e<sup>−jβz</sup> = −jβ e<sup>−jβz</sup>&nbsp;&nbsp;;&nbsp;&nbsp;∂/∂x sin(πx/b) = (π/b) cos(πx/b)</div><div class="eqline">&part;E<sub>y</sub>/&part;z = &minus;j&beta;E<sub>y</sub> &nbsp;&nbsp; &part;E<sub>y</sub>/&part;x = (&pi;/b)E<sub>0</sub>cos(&pi;x/b)e<sup>&minus;j&beta;z</sup></div>
             <div class="eqline res">H<sub>x</sub> = (j/&omega;&mu;<sub>0</sub>)(j&beta;E<sub>y</sub>) = &minus;(&beta;/&omega;&mu;<sub>0</sub>) E<sub>0</sub> sin(&pi;x/b) e<sup>&minus;j&beta;z</sup><br>
-              H<sub>z</sub> = (j/&omega;&mu;<sub>0</sub>)(&pi;/b)E<sub>0</sub>cos(&pi;x/b)e<sup>&minus;j&beta;z</sup> = j&middot;(&pi;/(&omega;&mu;<sub>0</sub>b)) E<sub>0</sub> cos(&pi;x/b) e<sup>&minus;j&beta;z</sup><br>
+              H<sub>z</sub> = (j/&omega;&mu;<sub>0</sub>)(&pi;/b)E<sub>0</sub>cos(&pi;x/b)e<sup>&minus;j&beta;z</sup> = j*(&pi;/(&omega;&mu;<sub>0</sub>b)) E<sub>0</sub> cos(&pi;x/b) e<sup>&minus;j&beta;z</sup><br>
               H<sub>y</sub> = 0</div></div>
           <div class="step"><h4>Wave in &minus;z (e<sup>+j&beta;z</sup>)</h4>
             <div class="eqline res">H<sub>x</sub> = +(&beta;/&omega;&mu;<sub>0</sub>) E<sub>0</sub> sin(&pi;x/b) e<sup>+j&beta;z</sup> &nbsp;&nbsp; H<sub>z</sub> = j(&pi;/(&omega;&mu;<sub>0</sub>b)) E<sub>0</sub> cos(&pi;x/b) e<sup>+j&beta;z</sup></div>
             <p class="muted" style="font-size:13.5px">Only H<sub>x</sub> (the component containing &beta;) changes sign &mdash; as it must, because E &times; H has to point in the new direction of travel.</p></div>
           <div class="step"><h4>Checks</h4>
-            <div class="eqline">&nabla;&middot;H = &part;H<sub>x</sub>/&part;x + &part;H<sub>z</sub>/&part;z = &minus;(&beta;&pi;/(&omega;&mu;<sub>0</sub>b))E<sub>0</sub>cos(&middot;) + (&beta;&pi;/(&omega;&mu;<sub>0</sub>b))E<sub>0</sub>cos(&middot;) = 0 &check;<br>
+            <div class="eqline">&nabla;*H = &part;H<sub>x</sub>/&part;x + &part;H<sub>z</sub>/&part;z = &minus;(&beta;&pi;/(&omega;&mu;<sub>0</sub>b))E<sub>0</sub>cos(*) + (&beta;&pi;/(&omega;&mu;<sub>0</sub>b))E<sub>0</sub>cos(*) = 0 &check;<br>
               wave impedance: Z<sub>TE</sub> = &minus;E<sub>y</sub>/H<sub>x</sub> = &omega;&mu;<sub>0</sub>/&beta; = Z<sub>0</sub>/&radic;(1 &minus; (f<sub>c</sub>/f)&sup2;) &check;<br>
               H<sub>x</sub> = 0 at x = 0, b (normal to the side walls) &check; &nbsp; H<sub>z</sub> &ne; 0 at the walls (tangential, allowed) &check;</div></div>
         </div>
@@ -243,7 +244,7 @@
           <div class="step"><h4>Count half-waves along x (m)</h4><p>One hump across the horizontal side &rArr; <b>m = 1</b>.</p></div>
           <div class="step"><h4>Count half-waves along y (n)</h4><p>Constant across the vertical side &rArr; <b>n = 0</b>.</p></div>
           <div class="step"><h4>Name and cut-off</h4>
-            <div class="eqline res">Mode: <b>TE<sub>10</sub></b> (m along x, n along y) &nbsp;&nbsp; f<sub>c</sub> = c<sub>0</sub>/(2&middot;b) &nbsp; <span class="c">// b = side along x in THIS figure</span></div></div>
+            <div class="eqline res">Mode: <b>TE<sub>10</sub></b> (m along x, n along y) &nbsp;&nbsp; f<sub>c</sub> = c<sub>0</sub>/(2*b) &nbsp; <span class="c">// b = side along x in THIS figure</span></div></div>
         </div>
         <div class="warn"><b>Label trap:</b> in the usual textbook notation the wide side is a and the fundamental mode has f<sub>c</sub> = c/(2a). In this exercise the horizontal side is called <b>b</b>. Write the answer with the professor&rsquo;s letters and say it explicitly: &ldquo;one half-wave along x (side b), none along y (side a) &rArr; TE<sub>10</sub>, f<sub>c</sub> = c/(2b)&rdquo;. Since the drawn guide is wider than it is tall, this is the fundamental mode.</div>
         <div class="note">General rules to name any mode from a picture: (1) wall test &rarr; E or H; (2) closed loops inside the cross-section &rarr; H of a TM mode; (3) count humps along each axis &rarr; m, n; (4) TM needs m, n &ge; 1.</div>
@@ -268,9 +269,9 @@
       <div class="card">
         <h2>Put numbers in &mdash; cut-off, &beta;, &lambda;<sub>g</sub>, Z<sub>TE</sub></h2>
         <p>The exercise gives no dimensions, so here is the standard X-band guide WR-90 as an example: side along x = <b>b = 2.286 cm</b>, side along y = <b>a = 1.016 cm</b>, air-filled, f = 10 GHz.</p>
-        <div class="eqline f"><span class="c">formula</span> f<sub>c,mn</sub> = (c<sub>0</sub>/2)√((m/b)² + (n/a)²) (here b is the side along x) ⇒ f<sub>c,10</sub> = c<sub>0</sub>/(2b)</div><div class="eqline">f<sub>c,10</sub> = c<sub>0</sub>/(2b) = 3&middot;10<sup>8</sup>/(2&middot;0.02286) = 6.56 GHz</div>
-        <div class="eqline f"><span class="c">formula</span> k<sub>0</sub> = 2πf/c<sub>0</sub> &nbsp;·&nbsp; k<sub>c</sub> = π/b &nbsp;·&nbsp; β = √(k<sub>0</sub>² − k<sub>c</sub>²)</div><div class="eqline">k<sub>0</sub> = 2&pi;f/c<sub>0</sub> = 209.4 m<sup>&minus;1</sup> &nbsp; k<sub>c</sub> = &pi;/b = 137.4 m<sup>&minus;1</sup> &nbsp; &beta; = &radic;(209.4&sup2; &minus; 137.4&sup2;) = 158.0 m<sup>&minus;1</sup></div>
-        <div class="eqline f"><span class="c">formula</span> λ<sub>g</sub> = 2π/β &nbsp;·&nbsp; Z<sub>TE</sub> = Z<sub>0</sub>k<sub>0</sub>/β &nbsp;·&nbsp; v<sub>p</sub> = ω/β = c·k<sub>0</sub>/β &nbsp;·&nbsp; v<sub>g</sub> = c·β/k<sub>0</sub></div><div class="eqline">&lambda;<sub>g</sub> = 2&pi;/&beta; = 3.98 cm (&gt; &lambda;<sub>0</sub> = 3 cm) &nbsp; Z<sub>TE</sub> = Z<sub>0</sub>k<sub>0</sub>/&beta; = 499 &Omega; &nbsp; v<sub>p</sub> = 1.33c, v<sub>g</sub> = 0.75c</div>
+        <div class="eqline f"><span class="c">formula</span> f<sub>c,mn</sub> = (c<sub>0</sub>/2)√((m/b)² + (n/a)²) (here b is the side along x) ⇒ f<sub>c,10</sub> = c<sub>0</sub>/(2b)</div><div class="eqline">f<sub>c,10</sub> = c<sub>0</sub>/(2b) = 3*10<sup>8</sup>/(2*0.02286) = 6.56 GHz</div>
+        <div class="eqline f"><span class="c">formula</span> k<sub>0</sub> = 2πf/c<sub>0</sub>&nbsp;&nbsp;;&nbsp;&nbsp;k<sub>c</sub> = π/b&nbsp;&nbsp;;&nbsp;&nbsp;β = √(k<sub>0</sub>² − k<sub>c</sub>²)</div><div class="eqline">k<sub>0</sub> = 2&pi;f/c<sub>0</sub> = 209.4 m<sup>&minus;1</sup> &nbsp; k<sub>c</sub> = &pi;/b = 137.4 m<sup>&minus;1</sup> &nbsp; &beta; = &radic;(209.4&sup2; &minus; 137.4&sup2;) = 158.0 m<sup>&minus;1</sup></div>
+        <div class="eqline f"><span class="c">formula</span> λ<sub>g</sub> = 2π/β&nbsp;&nbsp;;&nbsp;&nbsp;Z<sub>TE</sub> = Z<sub>0</sub>k<sub>0</sub>/β&nbsp;&nbsp;;&nbsp;&nbsp;v<sub>p</sub> = ω/β = c*k<sub>0</sub>/β&nbsp;&nbsp;;&nbsp;&nbsp;v<sub>g</sub> = c*β/k<sub>0</sub></div><div class="eqline">&lambda;<sub>g</sub> = 2&pi;/&beta; = 3.98 cm (&gt; &lambda;<sub>0</sub> = 3 cm) &nbsp; Z<sub>TE</sub> = Z<sub>0</sub>k<sub>0</sub>/&beta; = 499 &Omega; &nbsp; v<sub>p</sub> = 1.33c, v<sub>g</sub> = 0.75c</div>
         <div class="eqline">next modes: TE<sub>20</sub> 13.12 GHz, TE<sub>01</sub> 14.76 GHz &rArr; single-mode band 6.56 &hellip; 13.12 GHz</div>
       </div>
       <div class="card">

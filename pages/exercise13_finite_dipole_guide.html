@@ -98,6 +98,7 @@ footer{padding:30px 0;text-align:center;color:var(--dim);font-family:var(--mono)
 
 
 
+
 <nav class="nav"><div class="nav-inner">
 <span class="nav-brand">EXERCISE 13</span>
 <a href="#problem">Problem</a><a href="#theory">Theory</a><a href="#table">Master Table</a>
@@ -146,11 +147,11 @@ footer{padding:30px 0;text-align:center;color:var(--dim);font-family:var(--mono)
 </div>
 <div class="card">
 <div class="name">Power and resistance formulas (exam sheet)</div>
-<div class="formula">Ideal: P_rad,i = (&pi;/3)&middot;Z&#8320;&middot;I&#8320;&sup2;&middot;(&Delta;l/&lambda;)&sup2; &nbsp;&nbsp;|&nbsp;&nbsp; R_rad,i = 80&pi;&sup2;(&Delta;l/&lambda;)&sup2;</div>
-<div class="formula">Short: P_rad,s = (&pi;/12)&middot;Z&#8320;&middot;I&#8320;&sup2;&middot;(l/&lambda;)&sup2; &nbsp;&nbsp;|&nbsp;&nbsp; R_rad,s = 20&pi;&sup2;(l/&lambda;)&sup2;</div>
+<div class="formula">Ideal: P_rad,i = (&pi;/3)*Z&#8320;*I&#8320;&sup2;*(&Delta;l/&lambda;)&sup2; &nbsp;&nbsp;|&nbsp;&nbsp; R_rad,i = 80&pi;&sup2;(&Delta;l/&lambda;)&sup2;</div>
+<div class="formula">Short: P_rad,s = (&pi;/12)*Z&#8320;*I&#8320;&sup2;*(l/&lambda;)&sup2; &nbsp;&nbsp;|&nbsp;&nbsp; R_rad,s = 20&pi;&sup2;(l/&lambda;)&sup2;</div>
 <div class="desc">Note the factor of 4: R_rad,s = R_rad,i/4 for the same length. The triangular current distribution has half the average current, and power goes as current squared.</div>
-<div class="formula">R_L,i &asymp; (l / 2&pi;a)&middot;&radic;(&omega;&mu;/2&sigma;) &nbsp;&nbsp;|&nbsp;&nbsp; R_L,s &asymp; (1/3)&middot;R_L,i</div>
-<div class="formula">&epsilon;_rad = R_rad / (R_rad + R_L) &nbsp;&nbsp;|&nbsp;&nbsp; G = &epsilon;_rad &middot; D&#8320;</div>
+<div class="formula">R_L,i &asymp; (l / 2&pi;a)*&radic;(&omega;&mu;/2&sigma;) &nbsp;&nbsp;|&nbsp;&nbsp; R_L,s &asymp; (1/3)*R_L,i</div>
+<div class="formula">&epsilon;_rad = R_rad / (R_rad + R_L) &nbsp;&nbsp;|&nbsp;&nbsp; G = &epsilon;_rad * D&#8320;</div>
 </div>
 </div></section>
 
@@ -189,7 +190,7 @@ footer{padding:30px 0;text-align:center;color:var(--dim);font-family:var(--mono)
 <div class="step"><div class="step-num">2</div><div class="step-content">
 <div class="stitle">Loss resistance comes from skin effect</div>
 <div class="desc">The &radic;(&omega;&mu;/2&sigma;) term is the surface resistance R_s. Because it grows as &radic;f while R_rad grows as f&sup2; (through (l/&lambda;)&sup2;), efficiency generally improves with frequency for a fixed physical length.</div>
-<div class="formula">R_s = &radic;(&omega;&mu;/2&sigma;) &nbsp;&nbsp;|&nbsp;&nbsp; R_L,i = (l/2&pi;a)&middot;R_s</div>
+<div class="formula">R_s = &radic;(&omega;&mu;/2&sigma;) &nbsp;&nbsp;|&nbsp;&nbsp; R_L,i = (l/2&pi;a)*R_s</div>
 </div></div>
 <div class="step"><div class="step-num">3</div><div class="step-content">
 <div class="stitle">Efficiency is the competition between them</div>
@@ -203,7 +204,7 @@ footer{padding:30px 0;text-align:center;color:var(--dim);font-family:var(--mono)
 <div class="sec-head"><span class="bar"></span><h2>The Quarter-Wave Monopole</h2></div>
 <div class="card">
 <div class="name">Image theory: half the antenna, double the directivity</div>
-<div class="formula">F(&theta;) = cos(&pi;/2 &middot; cos&theta;) / sin&theta; &nbsp;&rarr;&nbsp; D&#8320; = 3.28 = 5.16 dBi</div>
+<div class="formula">F(&theta;) = cos(&pi;/2&nbsp;&nbsp;;&nbsp;&nbsp;cos&theta;) / sin&theta; &nbsp;&rarr;&nbsp; D&#8320; = 3.28 = 5.16 dBi</div>
 <div class="desc">A &lambda;/4 monopole over a perfect ground plane radiates only into the upper hemisphere. The ground plane's image makes it behave electrically like a &lambda;/2 dipole, but with all the power confined to half the space. Same total power into half the solid angle &rArr; exactly double the directivity of the half-wave dipole (1.64 &times; 2 = 3.28).</div>
 <div class="tbl-wrap"><table>
 <tr><th>Property</th><th>&lambda;/2 dipole</th><th>&lambda;/4 monopole</th><th>Relation</th></tr>

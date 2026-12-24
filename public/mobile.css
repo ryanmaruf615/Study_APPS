@@ -1,5 +1,15 @@
-/* Phone layout for every study page (added by server.js / scripts/build-static.js after the page's own CSS).
-   Only touches screens narrower than 760 px — desktop and tablet keep the page's own look. */
+/* Narrow-window and phone layout for every study page (added by server.js / scripts/build-static.js after the
+   page's own CSS). Wide desktop windows keep the page's own look. */
+
+/* Windows narrower than 1000 px (half-screen laptop window, tablet): less empty margin around the
+   calculation boxes, so an equation fits on one line more often. */
+@media (max-width: 1000px) {
+  .wrap { padding-left: 12px !important; padding-right: 12px !important; }
+  .card { padding-left: 14px !important; padding-right: 14px !important; }
+  .step { padding-left: 30px !important; }
+  .eqline, .solline, .formula { padding-left: 11px !important; padding-right: 11px !important; }
+}
+
 @media (max-width: 760px) {
   html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 

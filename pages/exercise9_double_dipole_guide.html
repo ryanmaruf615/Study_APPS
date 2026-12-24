@@ -102,6 +102,7 @@ footer{padding:30px 0;text-align:center;color:var(--dim);font-family:var(--mono)
 
 
 
+
 <nav class="nav">
   <div class="nav-inner">
     <span class="nav-brand">EXERCISE 9</span>
@@ -125,7 +126,7 @@ footer{padding:30px 0;text-align:center;color:var(--dim);font-family:var(--mono)
   <div class="card">
     <div class="name">Setup</div>
     <div class="desc">Two identical, parallel dipoles lie along the z-axis, separated by a distance d along the y-axis, both fed with equal amplitude and phase. Using the far-field approximation (&theta;&#8321;&asymp;&theta;&#8322;&asymp;&theta; and equal amplitudes E&#8321;=E&#8322;=E), superposition of their fields gives one combined pattern.</div>
-    <div class="formula">E_tot = E&#8321; + E&#8322; = 2E &middot; (e<sup>-jkr</sup>/r) &middot; sin&theta; &middot; cos(kd/2 &middot; cos&theta;)</div>
+    <div class="formula">E_tot = E&#8321; + E&#8322; = 2E * (e<sup>-jkr</sup>/r) * sin&theta; * cos(kd/2 * cos&theta;)</div>
     <div class="name" style="margin-top:14px">Find</div>
     <div class="desc">
       (a) The normalized total pattern, as element pattern &times; array factor &nbsp;&middot;&nbsp;
@@ -150,7 +151,7 @@ footer{padding:30px 0;text-align:center;color:var(--dim);font-family:var(--mono)
     <div class="step-num">2</div>
     <div class="step-content">
       <div class="stitle">Add the two fields (phasors)</div>
-      <div class="formula">E_tot = E&middot;e<sup>+j(kd/2)cos&theta;</sup> + E&middot;e<sup>-j(kd/2)cos&theta;</sup> = 2E&middot;cos(kd/2&middot;cos&theta;)</div>
+      <div class="formula">E_tot = E*e<sup>+j(kd/2)cos&theta;</sup> + E*e<sup>-j(kd/2)cos&theta;</sup> = 2E*cos(kd/2*cos&theta;)</div>
       <div class="desc">Placing the origin at the array's midpoint makes the two path-length differences symmetric (&plusmn;d/2), which is what turns the sum of two exponentials into a clean cosine (Euler's formula: e<sup>jx</sup>+e<sup>-jx</sup>=2cos x).</div>
     </div>
   </div>
@@ -159,7 +160,7 @@ footer{padding:30px 0;text-align:center;color:var(--dim);font-family:var(--mono)
     <div class="step-content">
       <div class="stitle">Multiply by the single-element pattern</div>
       <div class="desc">Each dipole individually radiates with pattern sin&theta;. The array factor above just describes how the two sources interfere &mdash; it says nothing about how a single dipole radiates on its own. Total pattern = element pattern &times; array factor.</div>
-      <div class="formula">F(&theta;) = F_element(&theta;) &middot; AF(&theta;) = sin&theta; &middot; cos(kd/2&middot;cos&theta;)</div>
+      <div class="formula">F(&theta;) = F_element(&theta;)&nbsp;&nbsp;;&nbsp;&nbsp;AF(&theta;) = sin&theta; * cos(kd/2*cos&theta;)</div>
       <div class="note">This is the exact same principle used in every array exercise (10, 11): never add patterns, always multiply element &times; array factor.</div>
     </div>
   </div>
@@ -197,7 +198,7 @@ footer{padding:30px 0;text-align:center;color:var(--dim);font-family:var(--mono)
     <div class="step-content">
       <div class="stitle">Nulls from the array factor cos(kd/2&middot;cos&theta;)</div>
       <div class="desc">cos(x)=0 when x=&plusmn;&pi;/2, &plusmn;3&pi;/2, &plusmn;5&pi;/2, ... i.e. x=(m+&frac12;)&pi; for integer m.</div>
-      <div class="formula">kd/2 &middot; cos&theta; = (m+&frac12;)&pi; &nbsp;&rArr;&nbsp; cos&theta; = (2m+1)&lambda; / (2d) &nbsp;,&nbsp; m = 0,&plusmn;1,&plusmn;2,...</div>
+      <div class="formula">kd/2 * cos&theta; = (m+&frac12;)&pi; &nbsp;&rArr;&nbsp; cos&theta; = (2m+1)&lambda; / (2d) &nbsp;,&nbsp; m = 0,&plusmn;1,&plusmn;2,...</div>
       <div class="desc">Only values of m that keep the right-hand side inside [&minus;1, 1] give real (visible) nulls &mdash; this is exactly why more nulls appear as d grows.</div>
     </div>
   </div>

@@ -82,10 +82,6 @@
 </style>
 </head>
 <body>
-<!-- SLIDE-CHECK:BEGIN -->
-<details open id="slide-check" style="max-width:1100px;margin:14px auto 6px;padding:12px 16px;border:1px solid #2f5f56;border-left:4px solid #5fd0bd;border-radius:12px;background:#0f1f1d;color:#d8efe9;font:14px/1.55 Inter,Segoe UI,system-ui,sans-serif;position:relative;z-index:2"><summary style="cursor:pointer;font-weight:700;color:#5fd0bd">✓ Slide check — the solution on this page uses only the professor’s slides</summary><ul style="margin:8px 0 0;padding-left:20px"><li style="margin:3px 0"><a href="/page/lecture-7#s7-46" target="_top" style="color:#7fd9c8">7.46</a> short dipole D₀ = 3/2 = 1.76 dBi (<a href="/page/lecture-7#s7-48" target="_top" style="color:#7fd9c8">7.48</a> same pattern as the ideal dipole)</li><li style="margin:3px 0"><a href="/page/lecture-7#s7-38" target="_top" style="color:#7fd9c8">7.38</a> lossless ⇒ G = D</li><li style="margin:3px 0"><a href="/page/lecture-8#s8-41" target="_top" style="color:#7fd9c8">8.41</a> Friis P<sub>R</sub> = P<sub>T</sub>G<sub>T</sub>G<sub>E</sub>(λ/4πr)², <a href="/page/lecture-8#s8-42" target="_top" style="color:#7fd9c8">8.42</a> α<sub>f</sub>[dB] = 20 log(4πr/λ)</li><li style="margin:3px 0"><a href="/page/lecture-8#s8-43" target="_top" style="color:#7fd9c8">8.43</a> budget in dB: P<sub>R</sub> = P<sub>T</sub> + G<sub>T</sub> + G<sub>E</sub> − α<sub>f</sub></li><li style="margin:3px 0"><a href="/page/lecture-8#s8-40" target="_top" style="color:#7fd9c8">8.40</a> effective aperture a<sub>e</sub> = λ²G/4π</li></ul><div style="margin-top:10px;padding:8px 12px;border-radius:9px;background:#2a1d0c;border:1px solid #5a4318;color:#f3dcae"><b>Not on the slides — background only, do not use as the exam method:</b><ul style="margin:6px 0 0;padding-left:20px"><li style="margin:3px 0">The term EIRP (= P<sub>T</sub>·G<sub>T</sub>) is not used on the slides.</li></ul></div></details>
-<!-- SLIDE-CHECK:END -->
-
 <div class="wrap">
   <header class="hero">
     <p class="kicker">Field Theory &middot; Exercise 12 &middot; Line-of-sight cellular downlink</p>
@@ -130,8 +126,8 @@
         <h2>Part (a) &mdash; gain of a lossless short dipole</h2>
         <div class="steps">
           <div class="step"><h4>Pattern</h4><div class="eqline">F(&theta;) = sin&theta; (same for ideal and short dipole)</div></div>
-          <div class="step"><h4>Directivity</h4><div class="eqline f"><span class="c">formula</span> Ω<sub>A</sub> = ∬|F|² sin θ dθ dφ &nbsp;·&nbsp; ∫<sub>0</sub><sup>π</sup> sin³θ dθ = 4/3 &nbsp;·&nbsp; D<sub>0</sub> = 4π/Ω<sub>A</sub></div><div class="eqline">&Omega;<sub>A</sub> = 2&pi;&int;<sub>0</sub><sup>&pi;</sup>sin&sup3;&theta; d&theta; = 2&pi;&middot;4/3 = 8&pi;/3 &nbsp;&rArr;&nbsp; D<sub>0</sub> = 4&pi;/(8&pi;/3) = 1.5</div></div>
-          <div class="step"><h4>Lossless &rArr; G = D</h4><div class="eqline f"><span class="c">formula</span> G = ε<sub>rad</sub>·D, lossless ε<sub>rad</sub> = 1 &nbsp;·&nbsp; G[dBi] = 10 log<sub>10</sub>G</div><div class="eqline res">G<sub>MS</sub> = 1.5 &nbsp;&rArr;&nbsp; 10log(1.5) = <b>1.76 dBi</b></div></div>
+          <div class="step"><h4>Directivity</h4><div class="eqline f"><span class="c">formula</span> Ω<sub>A</sub> = ∬|F|² sin θ dθ dφ&nbsp;&nbsp;;&nbsp;&nbsp;∫<sub>0</sub><sup>π</sup> sin³θ dθ = 4/3&nbsp;&nbsp;;&nbsp;&nbsp;D<sub>0</sub> = 4π/Ω<sub>A</sub></div><div class="eqline">&Omega;<sub>A</sub> = 2&pi;&int;<sub>0</sub><sup>&pi;</sup>sin&sup3;&theta; d&theta; = 2&pi;*4/3 = 8&pi;/3 &nbsp;&rArr;&nbsp; D<sub>0</sub> = 4&pi;/(8&pi;/3) = 1.5</div></div>
+          <div class="step"><h4>Lossless &rArr; G = D</h4><div class="eqline f"><span class="c">formula</span> G = ε<sub>rad</sub>*D, lossless ε<sub>rad</sub> = 1&nbsp;&nbsp;;&nbsp;&nbsp;G[dBi] = 10 log<sub>10</sub>G</div><div class="eqline res">G<sub>MS</sub> = 1.5 &nbsp;&rArr;&nbsp; 10log(1.5) = <b>1.76 dBi</b></div></div>
         </div>
       </div>
       <div class="card"><h3>sin&theta; pattern of the mobile antenna</h3><svg id="dipSvg" viewBox="0 0 440 240"></svg></div>
@@ -159,8 +155,8 @@
         <h2>Part (c) &mdash; maximum distance</h2>
         <div class="steps">
           <div class="step"><h4>Largest tolerable path loss</h4><div class="eqline f"><span class="c">formula</span> P<sub>MS</sub> ≥ P<sub>min</sub> ⇒ L<sub>fs,max</sub> = P<sub>ch</sub> + G<sub>BS</sub> + G<sub>MS</sub> − P<sub>min</sub></div><div class="eqline">L<sub>fs,max</sub> = P<sub>ch</sub> + G<sub>BS</sub> + G<sub>MS</sub> &minus; P<sub>min</sub> = 32.97 + 10 + 1.76 &minus; (&minus;80) = 124.73 dB</div></div>
-          <div class="step"><h4>Wavelength</h4><div class="eqline f"><span class="c">formula</span> λ = c/f</div><div class="eqline">&lambda; = c/f = 3&middot;10<sup>8</sup>/10<sup>9</sup> = 0.3 m</div></div>
-          <div class="step"><h4>Solve L<sub>fs</sub> = 20log(4&pi;R/&lambda;) for R</h4><div class="eqline f"><span class="c">formula</span> L<sub>fs</sub> = 20 log<sub>10</sub>(4πR/λ) ⇒ 4πR/λ = 10<sup>L<sub>fs</sub>/20</sup> ⇒ R = 10<sup>L<sub>fs</sub>/20</sup>·λ/(4π)</div><div class="eqline">4&pi;R/&lambda; = 10<sup>124.73/20</sup> = 10<sup>6.2365</sup> = 1.724&middot;10<sup>6</sup> &nbsp;&rArr;&nbsp; R = 1.724&middot;10<sup>6</sup>&middot;0.3/(4&pi;)</div></div>
+          <div class="step"><h4>Wavelength</h4><div class="eqline f"><span class="c">formula</span> λ = c/f</div><div class="eqline">&lambda; = c/f = 3*10<sup>8</sup>/10<sup>9</sup> = 0.3 m</div></div>
+          <div class="step"><h4>Solve L<sub>fs</sub> = 20log(4&pi;R/&lambda;) for R</h4><div class="eqline f"><span class="c">formula</span> L<sub>fs</sub> = 20 log<sub>10</sub>(4πR/λ) ⇒ 4πR/λ = 10<sup>L<sub>fs</sub>/20</sup> ⇒ R = 10<sup>L<sub>fs</sub>/20</sup>*λ/(4π)</div><div class="eqline">4&pi;R/&lambda; = 10<sup>124.73/20</sup> = 10<sup>6.2365</sup> = 1.724*10<sup>6</sup> &nbsp;&rArr;&nbsp; R = 1.724*10<sup>6</sup>*0.3/(4&pi;)</div></div>
           <div class="step"><h4>Result</h4><div class="eqline res">R<sub>max</sub> &asymp; <b>41.2 km</b></div></div>
         </div>
         <div class="note">Linear check: P<sub>MS</sub> = P<sub>ch</sub>G<sub>BS</sub>G<sub>MS</sub>(&lambda;/4&pi;R)&sup2; = 1.98&middot;10&middot;1.5&middot;(0.3/(4&pi;&middot;41154))&sup2; = 1.0&middot;10<sup>&minus;11</sup> W = &minus;80 dBm &check;</div>

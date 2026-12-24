@@ -98,6 +98,7 @@ footer{padding:30px 0;text-align:center;color:var(--dim);font-family:var(--mono)
 
 
 
+
 <nav class="nav"><div class="nav-inner">
 <span class="nav-brand">EXERCISE 15</span>
 <a href="#problem">Problem</a><a href="#theory">Theory</a><a href="#solution">Solution</a>
@@ -125,23 +126,23 @@ footer{padding:30px 0;text-align:center;color:var(--dim);font-family:var(--mono)
 <div class="card">
 <div class="name">The aperture is a continuous array</div>
 <div class="desc">Where a discrete array sums contributions from N elements, a continuous aperture integrates over its surface. The array factor becomes the <b>space factor</b>:</div>
-<div class="formula">SF = &int;&int; I(x,y)&middot;e<sup>j&alpha;(x,y)</sup>&middot;e<sup>jk(x sin&theta;cos&phi; &minus; y sin&theta;sin&phi;)</sup> dx dy</div>
+<div class="formula">SF = &int;&int; I(x,y)*e<sup>j&alpha;(x,y)</sup>*e<sup>jk(x sin&theta;cos&phi; &minus; y sin&theta;sin&phi;)</sup> dx dy</div>
 <div class="desc">For a uniform rectangular aperture this integral separates into x and y parts, each producing a sinc function.</div>
 </div>
 <div class="card">
 <div class="name">Resulting far field (uniform rectangular aperture)</div>
-<div class="formula">E(&theta;,&phi;) &prop; sin&theta; &middot; a&middot;b &middot; si(&frac12;ka sin&theta;cos&phi;) &middot; si(&frac12;kb sin&theta;sin&phi;)</div>
+<div class="formula">E(&theta;,&phi;) &prop; sin&theta; * a*b * si(&frac12;ka sin&theta;cos&phi;) * si(&frac12;kb sin&theta;sin&phi;)</div>
 <div class="desc">si(x) = sin(x)/x. The pattern is a product of two sinc functions &mdash; one per aperture dimension &mdash; which is why the two principal planes can be analysed completely independently.</div>
 </div>
 <div class="card">
 <div class="name">Directivity of a rectangular aperture (exam sheet)</div>
-<div class="formula">D&#8320; &asymp; &pi; &middot; D&#8339; &middot; D&#8342; &nbsp;&nbsp;with&nbsp;&nbsp; D&#8339; = c&#8339;&middot;(2l&#8339;/&lambda;) &nbsp;,&nbsp; D&#8342; = c&#8342;&middot;(2l&#8342;/&lambda;)</div>
+<div class="formula">D&#8320; &asymp; &pi; * D&#8339; * D&#8342; &nbsp;&nbsp;with&nbsp;&nbsp; D&#8339; = c&#8339;*(2l&#8339;/&lambda;) &nbsp;,&nbsp; D&#8342; = c&#8342;*(2l&#8342;/&lambda;)</div>
 <div class="tip">Why the factor 2l/&lambda;? Because an aperture of physical length l behaves like an array of effective length l, and the "2" carries the same role as in the array formula D&#8320;&asymp;2Nd/&lambda;. Apertures and arrays are the same physics.</div>
 </div>
 <div class="card">
 <div class="name">Beamwidths for a uniform aperture</div>
-<div class="formula">FNBW: first null where si(&middot;)=0 &rArr; sin&theta; = &lambda;/l &nbsp;&rArr;&nbsp; &theta;_null = sin&#8315;&sup1;(&lambda;/l)</div>
-<div class="formula">HPBW &asymp; 0.886&middot;&lambda;/l (rad) for a uniform line source, and FNBW &asymp; 2&times;HPBW</div>
+<div class="formula">FNBW: first null where si(*)=0 &rArr; sin&theta; = &lambda;/l &nbsp;&rArr;&nbsp; &theta;_null = sin&#8315;&sup1;(&lambda;/l)</div>
+<div class="formula">HPBW &asymp; 0.886*&lambda;/l (rad) for a uniform line source, and FNBW &asymp; 2&times;HPBW</div>
 <div class="desc">These are the same relations as the large-array case with Nd replaced by the aperture length l &mdash; again showing the array/aperture equivalence.</div>
 </div>
 </div></section>
@@ -156,14 +157,14 @@ footer{padding:30px 0;text-align:center;color:var(--dim);font-family:var(--mono)
 </div></div>
 <div class="step"><div class="step-num">2</div><div class="step-content">
 <div class="stitle">Directivity &mdash; uniform taper means c = 1</div>
-<div class="formula">D&#8339; = c&#8339;&middot;2l&#8339;/&lambda; = 1&times;2&times;4 = 8 &nbsp;&nbsp;|&nbsp;&nbsp; D&#8342; = 1&times;2&times;4 = 8</div>
-<div class="formula">D&#8320; &asymp; &pi;&middot;D&#8339;&middot;D&#8342; = &pi;&times;8&times;8 = 64&pi; = 201.06</div>
+<div class="formula">D&#8339; = c&#8339;*2l&#8339;/&lambda; = 1&times;2&times;4 = 8 &nbsp;&nbsp;|&nbsp;&nbsp; D&#8342; = 1&times;2&times;4 = 8</div>
+<div class="formula">D&#8320; &asymp; &pi;*D&#8339;*D&#8342; = &pi;&times;8&times;8 = 64&pi; = 201.06</div>
 <div class="formula">D&#8320;(dBi) = 10log&#8321;&#8320;(201.06) = 23.03 dBi</div>
 <div class="desc">Note that l&#8339;/&lambda; = 4 is dimensionless, so &lambda; cancels &mdash; the frequency was only needed to find the physical size, not the directivity.</div>
 </div></div>
 <div class="step"><div class="step-num">3</div><div class="step-content">
 <div class="stitle">HPBW &mdash; using the uniform line-source approximation</div>
-<div class="formula">&theta;_HPBW &asymp; 0.886&middot;&lambda;/l = 0.886/4 = 0.2215 rad</div>
+<div class="formula">&theta;_HPBW &asymp; 0.886*&lambda;/l = 0.886/4 = 0.2215 rad</div>
 <div class="formula">&rarr; 0.2215 &times; 180/&pi; = 12.69&deg;</div>
 <div class="desc">Symmetric aperture, so HPBW is the same in both principal planes.</div>
 </div></div>
@@ -171,7 +172,7 @@ footer{padding:30px 0;text-align:center;color:var(--dim);font-family:var(--mono)
 <div class="stitle">FNBW &mdash; from the first sinc null</div>
 <div class="formula">sin&theta;_null = &lambda;/l = 1/4 = 0.25 &rArr; &theta;_null = sin&#8315;&sup1;(0.25) = 14.48&deg;</div>
 <div class="formula">FNBW = 2&times;&theta;_null = 28.96&deg; &asymp; 29&deg;</div>
-<div class="formula" style="border-left-color:#5fd0bd">Slide 9.14 (uniform line source, l &raquo; &lambda;): FNBW &asymp; 114.6&deg;&middot;&lambda;/l = 114.6&deg;/4 = <b>28.65&deg;</b> &nbsp;and&nbsp; HPBW &asymp; 50.8&deg;&middot;&lambda;/l = 12.7&deg; &mdash; the table values of the slides. The exact first null 2&middot;sin<sup>&minus;1</sup>(&lambda;/l) = 28.96&deg; is the same relation as slide 8.22 (2&middot;sin<sup>&minus;1</sup>(&lambda;/Nd)). Either is accepted; quote the slide you use.</div>
+<div class="formula" style="border-left-color:#5fd0bd">Slide 9.14 (uniform line source, l &raquo; &lambda;): FNBW &asymp; 114.6&deg;*&lambda;/l = 114.6&deg;/4 = <b>28.65&deg;</b> &nbsp;and&nbsp; HPBW &asymp; 50.8&deg;*&lambda;/l = 12.7&deg; &mdash; the table values of the slides. The exact first null 2*sin<sup>&minus;1</sup>(&lambda;/l) = 28.96&deg; is the same relation as slide 8.22 (2*sin<sup>&minus;1</sup>(&lambda;/Nd)). Either is accepted; quote the slide you use.</div>
 <div class="desc">Cross-check with the slide relation HPBW &asymp; FNBW/2: 28.96/2 = 14.5&deg;, versus the 12.69&deg; computed above. The two approximations agree to within about 1.8&deg;, which is expected since each is a different idealization.</div>
 </div></div>
 <div class="result-box"><div class="rlabel">Results</div><div class="rval">D&#8320; = 201 (23.0 dBi) &nbsp;|&nbsp; HPBW &asymp; 12.7&deg; &nbsp;|&nbsp; FNBW &asymp; 28.65&deg; (slide 9.14) / 28.96&deg; (exact) &nbsp;|&nbsp; aperture 12 cm &times; 12 cm</div></div>
@@ -208,12 +209,12 @@ footer{padding:30px 0;text-align:center;color:var(--dim);font-family:var(--mono)
 <div class="sec-head"><span class="bar"></span><h2>Two Ways to Get D&#8320; &mdash; Know Which to Use</h2></div>
 <div class="card">
 <div class="name">Method 1: from physical dimensions</div>
-<div class="formula">D&#8320; &asymp; &pi;&middot;c&#8339;(2l&#8339;/&lambda;)&middot;c&#8342;(2l&#8342;/&lambda;)</div>
+<div class="formula">D&#8320; &asymp; &pi;*c&#8339;(2l&#8339;/&lambda;)*c&#8342;(2l&#8342;/&lambda;)</div>
 <div class="desc">Use when the question gives you the aperture SIZE and the illumination type. This is the Exercise 15 default.</div>
 </div>
 <div class="card">
 <div class="name">Method 2: from measured beamwidths</div>
-<div class="formula">D&#8320; &asymp; 4&pi;(0.935)/(HPBW&#8339;&middot;HPBW&#8342;) [rad&sup2;] &nbsp;&nbsp;=&nbsp;&nbsp; 38571/(HPBW&#8339;&middot;HPBW&#8342;) [deg&sup2;]</div>
+<div class="formula">D&#8320; &asymp; 4&pi;(0.935)/(HPBW&#8339;*HPBW&#8342;) [rad&sup2;] &nbsp;&nbsp;=&nbsp;&nbsp; 38571/(HPBW&#8339;*HPBW&#8342;) [deg&sup2;]</div>
 <div class="desc">Use when the question gives you MEASURED beamwidths and no physical size (the Exercise 14 measurement context).</div>
 </div>
 <div class="card">

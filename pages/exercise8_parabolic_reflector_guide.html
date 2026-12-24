@@ -101,6 +101,7 @@ footer{padding:30px 0;text-align:center;color:var(--dim);font-family:var(--mono)
 
 
 
+
 <nav class="nav">
   <div class="nav-inner">
     <span class="nav-brand">EXERCISE 8</span>
@@ -212,7 +213,7 @@ footer{padding:30px 0;text-align:center;color:var(--dim);font-family:var(--mono)
     <div class="step-content">
       <div class="stitle">Compute D&#8320;</div>
       <div class="formula">D&#8320; = 2 / (1 &minus; cos5&deg;) = 2 / (1 &minus; 0.99619) = 2 / 0.00381 &asymp; 525</div>
-      <div class="formula">D&#8320;(dBi) = 10&middot;log&#8320;&#8320;(525) = 27.2 dBi</div>
+      <div class="formula">D&#8320;(dBi) = 10*log&#8320;&#8320;(525) = 27.2 dBi</div>
     </div>
   </div>
   <div class="result-box"><div class="rlabel">Result</div><div class="rval" id="partb-result">D&#8320; &asymp; 525 (27.2 dBi)</div></div>
@@ -225,7 +226,7 @@ footer{padding:30px 0;text-align:center;color:var(--dim);font-family:var(--mono)
     <div class="step-num">1</div>
     <div class="step-content">
       <div class="stitle">Apply G = &epsilon;_rad &middot; D&#8320;</div>
-      <div class="formula">G = &epsilon;<sub>ap</sub>&middot;D<sub>0</sub> = 0.62 &times; 525 &asymp; 325</div>
+      <div class="formula">G = &epsilon;<sub>ap</sub>*D<sub>0</sub> = 0.62 &times; 525 &asymp; 325</div>
     </div>
   </div>
   <div class="step">
@@ -233,7 +234,7 @@ footer{padding:30px 0;text-align:center;color:var(--dim);font-family:var(--mono)
     <div class="step-content">
       <div class="stitle">Convert to dBi (shortcut: add the dB of efficiency)</div>
       <div class="desc">Instead of recomputing 10&middot;log&#8320;&#8320;(325) from scratch, use: G(dBi) = D&#8320;(dBi) + 10&middot;log&#8320;&#8320;(&epsilon;_rad).</div>
-      <div class="formula">G(dBi) = D<sub>0</sub>(dBi) + 10&middot;log&#8321;&#8320;(&epsilon;<sub>ap</sub>) = 27.2 + 10&middot;log&#8321;&#8320;(0.62) = 27.2 &minus; 2.08 = 25.1 dBi</div>
+      <div class="formula">G(dBi) = D<sub>0</sub>(dBi) + 10*log&#8321;&#8320;(&epsilon;<sub>ap</sub>) = 27.2 + 10*log&#8321;&#8320;(0.62) = 27.2 &minus; 2.08 = 25.1 dBi</div>
     </div>
   </div>
   <div class="result-box"><div class="rlabel">Result</div><div class="rval" id="partc-result">G &asymp; 325 (25.1 dBi)</div></div>

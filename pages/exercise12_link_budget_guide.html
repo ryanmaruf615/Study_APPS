@@ -100,6 +100,7 @@ footer{padding:30px 0;text-align:center;color:var(--dim);font-family:var(--mono)
 
 
 
+
 <nav class="nav"><div class="nav-inner">
 <span class="nav-brand">EXERCISE 12</span>
 <a href="#problem">Problem</a><a href="#theory">Theory</a><a href="#units">Units</a>
@@ -133,13 +134,13 @@ footer{padding:30px 0;text-align:center;color:var(--dim);font-family:var(--mono)
 <div class="sec-head"><span class="bar"></span><h2>Theory &mdash; Friis in Two Forms</h2></div>
 <div class="card">
 <div class="name">Linear form (from the slides)</div>
-<div class="formula">P_r = P_t &middot; G_t &middot; G_r &middot; (&lambda; / 4&pi;R)&sup2;</div>
+<div class="formula">P_r = P_t * G_t * G_r * (&lambda; / 4&pi;R)&sup2;</div>
 <div class="desc">The (&lambda;/4&pi;R)&sup2; factor is the "spreading" term: power radiated isotropically spreads over a sphere of area 4&pi;R&sup2;, and the receiving antenna captures it over its effective aperture a_e=&lambda;&sup2;G_r/4&pi;. Multiply those together and the &lambda;&sup2;/(4&pi;R)&sup2; falls out.</div>
 </div>
 <div class="card">
 <div class="name">dB form &mdash; the one you actually use</div>
 <div class="formula">P_r(dBm) = P_t(dBm) + G_t(dBi) + G_r(dBi) &minus; L_fs(dB)</div>
-<div class="formula">L_fs(dB) = 20&middot;log&#8321;&#8320;(4&pi;R / &lambda;)</div>
+<div class="formula">L_fs(dB) = 20*log&#8321;&#8320;(4&pi;R / &lambda;)</div>
 <div class="desc">Taking 10log of the linear form turns every multiplication into an addition. Gains add, losses subtract. This is why link budgets are always done in dB &mdash; it becomes simple arithmetic instead of scientific-notation juggling.</div>
 <div class="tip">Every link budget is: start at P_t, add all gains, subtract all losses, end at P_r. Extra terms (cable loss, connector loss, rain fade, fade margin) simply insert into the same chain as more subtractions.</div>
 </div>
@@ -160,7 +161,7 @@ footer{padding:30px 0;text-align:center;color:var(--dim);font-family:var(--mono)
 </table></div>
 <div class="card" style="margin-top:14px">
 <div class="name">Conversion quick-reference</div>
-<div class="formula">P(dBm) = 10&middot;log&#8321;&#8320;(P in mW) &nbsp;&nbsp;|&nbsp;&nbsp; P(mW) = 10^(P(dBm)/10)</div>
+<div class="formula">P(dBm) = 10*log&#8321;&#8320;(P in mW) &nbsp;&nbsp;|&nbsp;&nbsp; P(mW) = 10^(P(dBm)/10)</div>
 <div class="tbl-wrap"><table>
 <tr><th>Power</th><th>dBm</th><th>Power</th><th>dBm</th></tr>
 <tr><td class="mono">1 mW</td><td class="mono">0</td><td class="mono">1 W</td><td class="mono">30</td></tr>

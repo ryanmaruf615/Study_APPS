@@ -113,6 +113,7 @@
 
 
 
+
 <div class="wrap">
   <header class="hero">
     <p class="kicker">Field Theory &middot; Exercise 6 &middot; Rectangular waveguide modes</p>
@@ -156,7 +157,7 @@
         <h2>The big idea &mdash; what m and n mean</h2>
         <div class="eqline res"><b style="color:var(--m)">m</b> = number of half-waves across the <b>wide</b> side (a, x-direction)<br><b style="color:var(--n)">n</b> = number of half-waves across the <b>short</b> side (b, y-direction)</div>
         <p>A &ldquo;half-wave&rdquo; is one hump of a sine: zero at one metal wall, a peak, back to zero at the opposite wall. Count the humps in each direction and you have the mode number &mdash; no pictures to memorize.</p>
-        <div class="eqline">m = 0: flat across x &nbsp;&middot;&nbsp; m = 1: one hump &nbsp;&middot;&nbsp; m = 2: up-then-down (two humps) &nbsp;&middot;&nbsp; m = 3: three humps<br>n = 0: flat across y &nbsp;&middot;&nbsp; n = 1: one hump &nbsp;&middot;&nbsp; n = 2: two humps</div>
+        <div class="eqline">m = 0: flat across x&nbsp;&nbsp;;&nbsp;&nbsp;m = 1: one hump&nbsp;&nbsp;;&nbsp;&nbsp;m = 2: up-then-down (two humps)&nbsp;&nbsp;;&nbsp;&nbsp;m = 3: three humps<br>n = 0: flat across y&nbsp;&nbsp;;&nbsp;&nbsp;n = 1: one hump&nbsp;&nbsp;;&nbsp;&nbsp;n = 2: two humps</div>
         <div class="eqline f"><span class="c">formula</span> k<sub>x</sub> = m&pi;/a &nbsp;&nbsp; k<sub>y</sub> = n&pi;/b &nbsp;&nbsp; k<sub>c</sub>&sup2; = k<sub>x</sub>&sup2; + k<sub>y</sub>&sup2;</div>
         <div class="warn"><b>Why TE<sub>00</sub> does not exist:</b> with m = n = 0 the field has no variation anywhere and the boundary conditions force it to vanish (slide: &ldquo;TE<sub>0</sub> mode does not exist&rdquo;). TE needs at least one of m, n &ne; 0; TE<sub>10</sub> or TE<sub>01</sub> are fine.</div>
       </div>
@@ -223,11 +224,11 @@
       <div class="card">
         <h2>Cut-off frequencies</h2>
         <p>Below f<sub>c</sub> a mode is cut off (evanescent, k<sub>z</sub> imaginary). From the exam sheet:</p>
-        <div class="eqline f"><span class="c">formula</span> f<sub>c,mn</sub> = (1/(2&pi;&radic;(&mu;&epsilon;)))&middot;&radic;((m&pi;/a)&sup2; + (n&pi;/b)&sup2;) &nbsp;&rArr;&nbsp; (air) f<sub>c,mn</sub> = (c/2)&radic;((m/a)&sup2; + (n/b)&sup2;)</div>
+        <div class="eqline f"><span class="c">formula</span> f<sub>c,mn</sub> = (1/(2&pi;&radic;(&mu;&epsilon;)))*&radic;((m&pi;/a)&sup2; + (n&pi;/b)&sup2;) &nbsp;&rArr;&nbsp; (air) f<sub>c,mn</sub> = (c/2)&radic;((m/a)&sup2; + (n/b)&sup2;)</div>
         <div class="steps">
-          <div class="step"><h4>TE<sub>10</sub></h4><div class="eqline f"><span class="c">formula</span> f<sub>c,10</sub> = (c/2)·(1/a)</div><div class="eqline">f<sub>c</sub> = c/(2a) = 3&middot;10<sup>8</sup>/(2&middot;0.0107) = 14.02 GHz</div></div>
-          <div class="step"><h4>TE<sub>20</sub></h4><div class="eqline f"><span class="c">formula</span> f<sub>c,20</sub> = (c/2)·(2/a)</div><div class="eqline">f<sub>c</sub> = c/a = 3&middot;10<sup>8</sup>/0.0107 = 28.04 GHz</div></div>
-          <div class="step"><h4>TE<sub>01</sub></h4><div class="eqline f"><span class="c">formula</span> f<sub>c,01</sub> = (c/2)·(1/b)</div><div class="eqline">f<sub>c</sub> = c/(2b) = 3&middot;10<sup>8</sup>/(2&middot;0.0043) = 34.88 GHz</div></div>
+          <div class="step"><h4>TE<sub>10</sub></h4><div class="eqline f"><span class="c">formula</span> f<sub>c,10</sub> = (c/2)*(1/a)</div><div class="eqline">f<sub>c</sub> = c/(2a) = 3*10<sup>8</sup>/(2*0.0107) = 14.02 GHz</div></div>
+          <div class="step"><h4>TE<sub>20</sub></h4><div class="eqline f"><span class="c">formula</span> f<sub>c,20</sub> = (c/2)*(2/a)</div><div class="eqline">f<sub>c</sub> = c/a = 3*10<sup>8</sup>/0.0107 = 28.04 GHz</div></div>
+          <div class="step"><h4>TE<sub>01</sub></h4><div class="eqline f"><span class="c">formula</span> f<sub>c,01</sub> = (c/2)*(1/b)</div><div class="eqline">f<sub>c</sub> = c/(2b) = 3*10<sup>8</sup>/(2*0.0043) = 34.88 GHz</div></div>
         </div>
         <div class="eqline res">Answer: top-left = TE<sub>10</sub> (14.02 GHz), top-right = TE<sub>20</sub> (28.04 GHz), bottom-left = TE<sub>01</sub> (34.88 GHz)</div>
       </div>
@@ -246,7 +247,7 @@
       <div class="card">
         <h2>TM modes &mdash; the other wave type</h2>
         <p>TE: no E along the guide (E<sub>z</sub> = 0). TM: no H along the guide (H<sub>z</sub> = 0). The m, n meaning and the cut-off formula are <b>identical</b> &rArr; TE<sub>mn</sub> and TM<sub>mn</sub> share f<sub>c</sub> (degenerate). What differs: the field shape, and which modes may exist.</p>
-        <div class="eqline f"><span class="c">formula</span> TM: E<sub>z</sub> = E<sub>0</sub>&middot;sin(m&pi;x/a)&middot;sin(n&pi;y/b) &nbsp;&nbsp; (TE: H<sub>z</sub> = H<sub>0</sub>&middot;cos(m&pi;x/a)&middot;cos(n&pi;y/b))</div>
+        <div class="eqline f"><span class="c">formula</span> TM: E<sub>z</sub> = E<sub>0</sub>*sin(m&pi;x/a)*sin(n&pi;y/b) &nbsp;&nbsp; (TE: H<sub>z</sub> = H<sub>0</sub>*cos(m&pi;x/a)*cos(n&pi;y/b))</div>
         <div class="warn"><b>TM needs both m &ge; 1 and n &ge; 1.</b> sin(0) = 0, so m = 0 or n = 0 makes the whole TM field vanish: no TM<sub>10</sub>, TM<sub>20</sub>, TM<sub>01</sub>. The lowest TM mode is TM<sub>11</sub>.</div>
         <div class="tw"><table class="t">
           <tr><th>index situation</th><th>TE</th><th>TM</th></tr>

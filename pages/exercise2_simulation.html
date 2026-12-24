@@ -151,6 +151,7 @@
 
 
 
+
 <div class="wrap">
 
   <header class="hero">
@@ -183,10 +184,10 @@
             <div class="eqline">E&#770;<sub>i</sub> = E<sub>0</sub>(<span class="vec arr">x</span> + e<sup>j&pi;/2</sup> <span class="vec arr">y</span>) e<sup>j(&omega;t&minus;k<sub>z</sub>z)</sup> <span class="c">// j = e^(j&pi;/2)</span></div>
           </div>
           <div class="step"><h4>Drop time dependence (allowed by the problem)</h4>
-            <div class="eqline f"><span class="c">formula</span> e<sup>jα</sup>·e<sup>jβ</sup> = e<sup>j(α+β)</sup>; drop the common factor e<sup>jωt</sup></div><div class="eqline">= E<sub>0</sub> <span class="vec arr">x</span> e<sup>&minus;jk<sub>z</sub>z</sup> + E<sub>0</sub> <span class="vec arr">y</span> e<sup>j(&pi;/2 &minus; k<sub>z</sub>z)</sup></div>
+            <div class="eqline f"><span class="c">formula</span> e<sup>jα</sup>*e<sup>jβ</sup> = e<sup>j(α+β)</sup>; drop the common factor e<sup>jωt</sup></div><div class="eqline">= E<sub>0</sub> <span class="vec arr">x</span> e<sup>&minus;jk<sub>z</sub>z</sup> + E<sub>0</sub> <span class="vec arr">y</span> e<sup>j(&pi;/2 &minus; k<sub>z</sub>z)</sup></div>
           </div>
           <div class="step"><h4>Take the real part</h4>
-            <div class="eqline f"><span class="c">formula</span> Re{e<sup>jφ</sup>} = cos φ &nbsp;·&nbsp; cos(π/2 − x) = sin x</div><div class="eqline">Re{E&#770;<sub>i</sub>} = E<sub>0</sub> <span class="vec arr">x</span> cos(k<sub>z</sub>z) + E<sub>0</sub> <span class="vec arr">y</span> cos(&pi;/2 &minus; k<sub>z</sub>z)</div>
+            <div class="eqline f"><span class="c">formula</span> Re{e<sup>jφ</sup>} = cos φ&nbsp;&nbsp;;&nbsp;&nbsp;cos(π/2 − x) = sin x</div><div class="eqline">Re{E&#770;<sub>i</sub>} = E<sub>0</sub> <span class="vec arr">x</span> cos(k<sub>z</sub>z) + E<sub>0</sub> <span class="vec arr">y</span> cos(&pi;/2 &minus; k<sub>z</sub>z)</div>
             <div class="eqline">= E<sub>0</sub> <span class="vec arr">x</span> cos(k<sub>z</sub>z) + E<sub>0</sub> <span class="vec arr">y</span> sin(k<sub>z</sub>z) <span class="c">// cos(&pi;/2&minus;x)=sin x</span></div>
           </div>
         </div>
@@ -222,13 +223,13 @@
         <p>With only E<sub>x</sub>(z) present, the curl has just one surviving term, and only <b>H<sub>y</sub></b> is non-zero (H<sub>x</sub>=H<sub>z</sub>=0):</p>
         <div class="steps">
           <div class="step"><h4>Curl picks out &part;E<sub>x</sub>/&part;z</h4>
-            <div class="eqline f"><span class="c">formula</span> (curl E)<sub>y</sub> = ∂E<sub>x</sub>/∂z − ∂E<sub>z</sub>/∂x &nbsp;·&nbsp; curl E = −jωμH</div><div class="eqline">E<sub>z</sub> = 0 ⇒ (curl E)<sub>y</sub> = &part;E<sub>x</sub>/&part;z = &minus;j&omega;&mu; H<sub>y</sub></div>
+            <div class="eqline f"><span class="c">formula</span> (curl E)<sub>y</sub> = ∂E<sub>x</sub>/∂z − ∂E<sub>z</sub>/∂x&nbsp;&nbsp;;&nbsp;&nbsp;curl E = −jωμH</div><div class="eqline">E<sub>z</sub> = 0 ⇒ (curl E)<sub>y</sub> = &part;E<sub>x</sub>/&part;z = &minus;j&omega;&mu; H<sub>y</sub></div>
           </div>
           <div class="step"><h4>Differentiate E<sub>x</sub> = E<sub>0</sub>e<sup>&minus;jk<sub>z</sub>z</sup></h4>
-            <div class="eqline f"><span class="c">formula</span> ∂/∂z e<sup>−jk<sub>z</sub>z</sup> = −jk<sub>z</sub> e<sup>−jk<sub>z</sub>z</sup></div><div class="eqline">H<sub>y</sub> = &minus;(1/j&omega;&mu;)&middot;&part;/&part;z (E<sub>0</sub>e<sup>&minus;jk<sub>z</sub>z</sup>) = &minus;(1/j&omega;&mu;)(&minus;jk<sub>z</sub>)E<sub>0</sub>e<sup>&minus;jk<sub>z</sub>z</sup> = (k<sub>z</sub>/&omega;&mu;) E<sub>0</sub> e<sup>&minus;jk<sub>z</sub>z</sup></div>
+            <div class="eqline f"><span class="c">formula</span> ∂/∂z e<sup>−jk<sub>z</sub>z</sup> = −jk<sub>z</sub> e<sup>−jk<sub>z</sub>z</sup></div><div class="eqline">H<sub>y</sub> = &minus;(1/j&omega;&mu;)*&part;/&part;z (E<sub>0</sub>e<sup>&minus;jk<sub>z</sub>z</sup>) = &minus;(1/j&omega;&mu;)(&minus;jk<sub>z</sub>)E<sub>0</sub>e<sup>&minus;jk<sub>z</sub>z</sup> = (k<sub>z</sub>/&omega;&mu;) E<sub>0</sub> e<sup>&minus;jk<sub>z</sub>z</sup></div>
           </div>
           <div class="step"><h4>Impedance Z = E/H</h4>
-            <div class="eqline f"><span class="c">formula</span> Z = E/H (wave impedance) &nbsp;·&nbsp; k = ω√(με)</div><div class="eqline">Z = E<sub>x</sub>/H<sub>y</sub> = &omega;&mu; / k<sub>z</sub></div>
+            <div class="eqline f"><span class="c">formula</span> Z = E/H (wave impedance)&nbsp;&nbsp;;&nbsp;&nbsp;k = ω√(με)</div><div class="eqline">Z = E<sub>x</sub>/H<sub>y</sub> = &omega;&mu; / k<sub>z</sub></div>
             <div class="eqline">with k = &omega;&radic;(&mu;&epsilon;) &rArr; Z = &radic;(&mu;/&epsilon;) <span class="c">// matches the sheet</span></div>
           </div>
         </div>
