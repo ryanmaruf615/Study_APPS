@@ -78,22 +78,37 @@
   const rawUrl = `/raw/${encodeURIComponent(slug)}${location.hash || ''}`;
   frame.src = rawUrl;
   $('open').href = `/raw/${encodeURIComponent(slug)}`;
-  // ---- Keep your place inside the page: coming back (Back button / Prev-Next) restores the scroll position.
+  // ---- Keep your place inside the page: reload, the Reload button and Back/Forward bring you back to
+  // the same tab (e.g. "4.4" instead of the sheet) and the same scroll position.
   const SS = (k, v) => { try { if (v === undefined) return sessionStorage.getItem(k); sessionStorage.setItem(k, v); } catch { return null; } };
-  const posKey = 'hub.page.pos.' + slug;
+  const posKey = 'hub.page.state.' + slug;
+  const getState = () => { try { return JSON.parse(SS(posKey)) || {}; } catch { return {}; } };
+  const putState = (o) => SS(posKey, JSON.stringify(Object.assign(getState(), o)));
   const navType = ((performance.getEntriesByType && performance.getEntriesByType('navigation')[0]) || {}).type;
+  let frameReload = false;   // set by the toolbar's Reload button
   frame.addEventListener('load', () => {
     try {
-      const w = frame.contentWindow;
-      let t = null;
-      w.addEventListener('scroll', () => { clearTimeout(t); t = setTimeout(() => SS(posKey, String(Math.round(w.scrollY))), 150); }, { passive: true });
-      w.addEventListener('pagehide', () => SS(posKey, String(Math.round(w.scrollY))));
-      const y = +SS(posKey);
-      if (navType === 'back_forward' && y && !location.hash) {
-        w.history.scrollRestoration = 'manual';
-        const go = () => w.scrollTo(0, y);
-        go(); setTimeout(go, 350); setTimeout(go, 1000);   // again after the page's own scripts have built their content
+      const w = frame.contentWindow, d = frame.contentDocument;
+      const restore = (navType === 'back_forward' || navType === 'reload' || frameReload) && !location.hash;
+      frameReload = false;
+      let restoring = restore, t = null;
+      w.addEventListener('scroll', () => { if (restoring) return; clearTimeout(t); t = setTimeout(() => putState({ y: Math.round(w.scrollY) }), 150); }, { passive: true });
+      w.addEventListener('pagehide', () => { if (!restoring) putState({ y: Math.round(w.scrollY) }); });
+      // remember the tab the user clicks (programmatic clicks are ignored)
+      d.addEventListener('click', (e) => {
+        const b = e.isTrusted && e.target.closest && e.target.closest('nav.tabs [data-tab], .tabs [data-tab]');
+        if (b) { restoring = false; putState({ tab: b.dataset.tab, y: Math.round(w.scrollY) }); }
+      }, true);
+      if (!restore) return;
+      const st = getState();
+      if (st.tab) {
+        const b = [...d.querySelectorAll('nav.tabs [data-tab], .tabs [data-tab]')].find((x) => x.dataset.tab === st.tab);
+        if (b && !b.classList.contains('active')) b.click();
       }
+      const y = +st.y || 0;
+      w.history.scrollRestoration = 'manual';
+      const go = () => w.scrollTo(0, y);
+      go(); setTimeout(go, 350); setTimeout(() => { go(); restoring = false; }, 1000);   // again after the page's own scripts have built their content
     } catch { /* not same-origin */ }
   });
   // Dashboard button / H key: come back to the same spot of the dashboard
@@ -170,7 +185,7 @@
 
   $('prev').addEventListener('click', () => go(idx - 1));
   $('next').addEventListener('click', () => go(idx + 1));
-  $('reload').addEventListener('click', () => { $('loading').classList.remove('done'); frame.contentWindow.location.reload(); });
+  $('reload').addEventListener('click', () => { $('loading').classList.remove('done'); frameReload = true; frame.contentWindow.location.reload(); });
   $('print').addEventListener('click', () => { frame.contentWindow.focus(); frame.contentWindow.print(); });
   $('focus').addEventListener('click', () => setFocus(true));
   $('focus-exit').addEventListener('click', () => setFocus(false));
