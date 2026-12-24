@@ -39,7 +39,7 @@
       </div>
       <div class="card">
         <h3>The link (dB form of Friis)</h3>
-        <div class="eqline res">P<sub>MS</sub>[dBm] = P<sub>ch</sub>[dBm] + G<sub>BS</sub>[dB] + G<sub>MS</sub>[dBi] &minus; L<sub>fs</sub>[dB], &nbsp; L<sub>fs</sub> = 20log(4&pi;R/&lambda;)</div>
+        <div class="eqline f"><span class="c">formula</span> P<sub>MS</sub>[dBm] = P<sub>ch</sub>[dBm] + G<sub>BS</sub>[dB] + G<sub>MS</sub>[dBi] &minus; L<sub>fs</sub>[dB], &nbsp; L<sub>fs</sub> = 20log(4&pi;R/&lambda;)</div>
         <svg id="linkSvg" viewBox="0 0 440 200"></svg>
       </div>
     </div>
@@ -51,8 +51,8 @@
         <h2>Part (a) &mdash; gain of a lossless short dipole</h2>
         <div class="steps">
           <div class="step"><h4>Pattern</h4><div class="eqline">F(&theta;) = sin&theta; (same for ideal and short dipole)</div></div>
-          <div class="step"><h4>Directivity</h4><div class="eqline">&Omega;<sub>A</sub> = 2&pi;&int;<sub>0</sub><sup>&pi;</sup>sin&sup3;&theta; d&theta; = 2&pi;&middot;4/3 = 8&pi;/3 &nbsp;&rArr;&nbsp; D<sub>0</sub> = 4&pi;/(8&pi;/3) = 1.5</div></div>
-          <div class="step"><h4>Lossless &rArr; G = D</h4><div class="eqline res">G<sub>MS</sub> = 1.5 &nbsp;&rArr;&nbsp; 10log(1.5) = <b>1.76 dBi</b></div></div>
+          <div class="step"><h4>Directivity</h4><div class="eqline f"><span class="c">formula</span> Ω<sub>A</sub> = ∬|F|² sin θ dθ dφ &nbsp;·&nbsp; ∫<sub>0</sub><sup>π</sup> sin³θ dθ = 4/3 &nbsp;·&nbsp; D<sub>0</sub> = 4π/Ω<sub>A</sub></div><div class="eqline">&Omega;<sub>A</sub> = 2&pi;&int;<sub>0</sub><sup>&pi;</sup>sin&sup3;&theta; d&theta; = 2&pi;&middot;4/3 = 8&pi;/3 &nbsp;&rArr;&nbsp; D<sub>0</sub> = 4&pi;/(8&pi;/3) = 1.5</div></div>
+          <div class="step"><h4>Lossless &rArr; G = D</h4><div class="eqline f"><span class="c">formula</span> G = ε<sub>rad</sub>·D, lossless ε<sub>rad</sub> = 1 &nbsp;·&nbsp; G[dBi] = 10 log<sub>10</sub>G</div><div class="eqline res">G<sub>MS</sub> = 1.5 &nbsp;&rArr;&nbsp; 10log(1.5) = <b>1.76 dBi</b></div></div>
         </div>
       </div>
       <div class="card"><h3>sin&theta; pattern of the mobile antenna</h3><svg id="dipSvg" viewBox="0 0 440 240"></svg></div>
@@ -64,8 +64,8 @@
       <div class="card">
         <h2>Part (b) &mdash; power per user channel</h2>
         <div class="steps">
-          <div class="step"><h4>Total power in watts</h4><div class="eqline">P<sub>BS</sub> = 42 dBm = 10<sup>4.2</sup> mW = 15.85 W</div></div>
-          <div class="step"><h4>Split equally into 8 channels</h4><div class="eqline">P<sub>ch</sub> = P<sub>BS</sub>/8 &nbsp;&rArr;&nbsp; in dB: P<sub>ch</sub> = 42 dBm &minus; 10log(8) = 42 &minus; 9.03</div></div>
+          <div class="step"><h4>Total power in watts</h4><div class="eqline f"><span class="c">formula</span> P[mW] = 10<sup>P[dBm]/10</sup></div><div class="eqline">P<sub>BS</sub> = 42 dBm = 10<sup>4.2</sup> mW = 15.85 W</div></div>
+          <div class="step"><h4>Split equally into 8 channels</h4><div class="eqline f"><span class="c">formula</span> dividing by 8 ⇒ subtract 10 log<sub>10</sub>8 = 9.03 dB</div><div class="eqline">P<sub>ch</sub> = P<sub>BS</sub>/8 &nbsp;&rArr;&nbsp; in dB: P<sub>ch</sub> = 42 dBm &minus; 10log(8) = 42 &minus; 9.03</div></div>
           <div class="step"><h4>Result</h4><div class="eqline res">P<sub>ch</sub> = <b>32.97 dBm</b> &nbsp;(= 1.98 W)</div></div>
         </div>
         <div class="note">Dividing a power by N subtracts 10log(N) dB: halving = &minus;3 dB, &divide;8 = &minus;9 dB. (With the antenna gain the radiated EIRP per channel is 32.97 + 10 = 42.97 dBm.)</div>
@@ -79,9 +79,9 @@
       <div class="card">
         <h2>Part (c) &mdash; maximum distance</h2>
         <div class="steps">
-          <div class="step"><h4>Largest tolerable path loss</h4><div class="eqline">L<sub>fs,max</sub> = P<sub>ch</sub> + G<sub>BS</sub> + G<sub>MS</sub> &minus; P<sub>min</sub> = 32.97 + 10 + 1.76 &minus; (&minus;80) = 124.73 dB</div></div>
-          <div class="step"><h4>Wavelength</h4><div class="eqline">&lambda; = c/f = 3&middot;10<sup>8</sup>/10<sup>9</sup> = 0.3 m</div></div>
-          <div class="step"><h4>Solve L<sub>fs</sub> = 20log(4&pi;R/&lambda;) for R</h4><div class="eqline">4&pi;R/&lambda; = 10<sup>124.73/20</sup> = 10<sup>6.2365</sup> = 1.724&middot;10<sup>6</sup> &nbsp;&rArr;&nbsp; R = 1.724&middot;10<sup>6</sup>&middot;0.3/(4&pi;)</div></div>
+          <div class="step"><h4>Largest tolerable path loss</h4><div class="eqline f"><span class="c">formula</span> P<sub>MS</sub> ≥ P<sub>min</sub> ⇒ L<sub>fs,max</sub> = P<sub>ch</sub> + G<sub>BS</sub> + G<sub>MS</sub> − P<sub>min</sub></div><div class="eqline">L<sub>fs,max</sub> = P<sub>ch</sub> + G<sub>BS</sub> + G<sub>MS</sub> &minus; P<sub>min</sub> = 32.97 + 10 + 1.76 &minus; (&minus;80) = 124.73 dB</div></div>
+          <div class="step"><h4>Wavelength</h4><div class="eqline f"><span class="c">formula</span> λ = c/f</div><div class="eqline">&lambda; = c/f = 3&middot;10<sup>8</sup>/10<sup>9</sup> = 0.3 m</div></div>
+          <div class="step"><h4>Solve L<sub>fs</sub> = 20log(4&pi;R/&lambda;) for R</h4><div class="eqline f"><span class="c">formula</span> L<sub>fs</sub> = 20 log<sub>10</sub>(4πR/λ) ⇒ 4πR/λ = 10<sup>L<sub>fs</sub>/20</sup> ⇒ R = 10<sup>L<sub>fs</sub>/20</sup>·λ/(4π)</div><div class="eqline">4&pi;R/&lambda; = 10<sup>124.73/20</sup> = 10<sup>6.2365</sup> = 1.724&middot;10<sup>6</sup> &nbsp;&rArr;&nbsp; R = 1.724&middot;10<sup>6</sup>&middot;0.3/(4&pi;)</div></div>
           <div class="step"><h4>Result</h4><div class="eqline res">R<sub>max</sub> &asymp; <b>41.2 km</b></div></div>
         </div>
         <div class="note">Linear check: P<sub>MS</sub> = P<sub>ch</sub>G<sub>BS</sub>G<sub>MS</sub>(&lambda;/4&pi;R)&sup2; = 1.98&middot;10&middot;1.5&middot;(0.3/(4&pi;&middot;41154))&sup2; = 1.0&middot;10<sup>&minus;11</sup> W = &minus;80 dBm &check;</div>
