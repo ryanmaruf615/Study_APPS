@@ -30,10 +30,10 @@ HP = ('h', f'6.626*{p(-34)} J*s')
 G = {
     3: {
         'q1': ([('f', '20 MHz', f'2*{p(7)} Hz'), ('ε<sub>r</sub>', '9', ''), ('μ<sub>r</sub>', '1 (non-magnetic)', '')],
-               'k, λ, Z, v<sub>p</sub>', [C0, Z0]),
+               'wave number k, wavelength λ, wave impedance Z, phase velocity v<sub>p</sub>', [C0, Z0]),
         'q2': ([('f', '1 GHz', f'1*{p(9)} Hz'), ('ε', '5ε<sub>0</sub> (ε<sub>r</sub> = 5)', ''), ('μ', 'μ<sub>0</sub> (μ<sub>r</sub> = 1)', ''),
                 ('σ', '0 (lossless)', ''), ('H', '2 e<sub>x</sub> cos(ωt − kz) A/m', 'amplitude 2 A/m')],
-               'k and E(z,t)', [C0, MU0, EPS0]),
+               'wave number k and electric field E(z,t)', [C0, MU0, EPS0]),
         'q3': ([('E', 'E<sub>0</sub>(e<sub>x</sub> + j e<sub>y</sub>) e<sup>j(ωt − k<sub>z</sub>z)</sup> V/m', ''),
                 ('hint', 'j = e<sup>jπ/2</sup>', '')],
                'real field E(z,t)', []),
@@ -45,60 +45,60 @@ G = {
     },
     4: {
         'q1': ([('ε<sub>r1</sub>', '1 (air)', ''), ('ε<sub>r2</sub>', '4', ''), ('μ<sub>r</sub>', '1', ''), ('φ<sub>i</sub>', '0° (normal)', '')],
-               'r and t', [Z0]),
+               'reflection coefficient r and transmission coefficient t', [Z0]),
         'q2': ([('f', '1 GHz', f'1*{p(9)} Hz (not needed)'), ('φ<sub>i</sub>', '40°', ''), ('ε<sub>r2</sub>', '5', ''), ('μ<sub>r2</sub>', '1', ''),
                 ('wave', 'TM', '')],
-               'r<sub>TM</sub>, t<sub>TM</sub>, φ<sub>B</sub>', [Z0]),
+               'reflection r<sub>TM</sub>, transmission t<sub>TM</sub>, Brewster angle φ<sub>B</sub>', [Z0]),
         'q3': ([('E<sub>i</sub>', 'E<sub>0</sub> e<sub>x</sub> e<sup>−j2πz</sup> e<sup>jωt</sup>', 'k = 2π rad/m, λ = 1 m'),
                 ('medium 1', 'ε<sub>0</sub>, μ<sub>0</sub>', ''), ('medium 2', 'σ = ∞ (PEC)', 'r = −1'), ('z', '−0.5 m', '')],
-               'H(z,t) at z = −0.5 m', [Z0]),
+               'magnetic field H(z,t) at z = −0.5 m', [Z0]),
         'q4': ([('φ<sub>i</sub>', '45°', ''), ('wave', 'TE (E ⊥ plane)', ''), ('|E<sub>in</sub>|', '100 V/m', f'1*{p(2)} V/m'),
                 ('f', '100 MHz', f'1*{p(8)} Hz'), ('ε<sub>r1</sub>, μ<sub>r1</sub>', '1, 1', ''), ('ε<sub>r2</sub>, μ<sub>r2</sub>', '9, 1', ''),
                 ('P', '(1, 0, 1) m', '')],
-               'E(P); |H<sub>i</sub>|, |H<sub>r</sub>|, |H<sub>t</sub>|', [C0, Z0]),
+               'electric field E at P; magnetic amplitudes |H<sub>i</sub>| (incident), |H<sub>r</sub>| (reflected), |H<sub>t</sub>| (transmitted)', [C0, Z0]),
     },
     5: {
         'q1': ([('b', '5 cm', f'5*{p(-2)} m'), ('plates', 'PEC, air', ''), ('f', '10 GHz', f'1*{p(10)} Hz')],
-               'f<sub>c,1</sub>; number of modes at 10 GHz', [C0]),
+               'cut-off frequency f<sub>c,1</sub> of the fundamental mode; number of modes at 10 GHz', [C0]),
         'q1c': ([('b', '5 cm', f'5*{p(-2)} m'), ('f', '10 GHz', f'1*{p(10)} Hz')],
                 'sketch of E<sub>y</sub> for TE<sub>1</sub>, TE<sub>2</sub>, TE<sub>3</sub>', []),
         'q1d': ([('b', '5 cm', f'5*{p(-2)} m'), ('ε<sub>r</sub>', '4', ''), ('μ<sub>r</sub>', '1', ''), ('f', '10 GHz', f'1*{p(10)} Hz')],
-                'f<sub>c,1</sub> and number of modes again', [C0]),
+                'cut-off frequency f<sub>c,1</sub> and number of modes again', [C0]),
         'q2': ([('f<sub>TEM</sub>', 'below 5 GHz', f'5*{p(9)} Hz'), ('n', '3.2', 'ε<sub>r</sub> = n² = 10.24'), ('μ<sub>r</sub>', '1', ''),
                 ('l', '2 cm', f'2*{p(-2)} m'), ('f', 'f<sub>c</sub> of TM<sub>3</sub>', '')],
-               'b; f<sub>c</sub>(TM<sub>3</sub>); attenuation of TM<sub>4</sub> in dB', [C0]),
+               'plate spacing b; cut-off frequency f<sub>c</sub> of TM<sub>3</sub>; attenuation A of TM<sub>4</sub> in dB', [C0]),
     },
     6: {
         'q1': ([('a', '1.07 cm', f'1.07*{p(-2)} m'), ('b', '0.43 cm', f'4.3*{p(-3)} m'), ('filling', 'air', '')],
-               'mode numbers and f<sub>c</sub>', [C0]),
+               'mode numbers m, n and cut-off frequencies f<sub>c</sub>', [C0]),
         'q2': ([('a', '6 cm', f'6*{p(-2)} m'), ('b', '3 cm', f'3*{p(-2)} m'), ('f', '6 GHz', f'6*{p(9)} Hz'), ('filling', 'ε<sub>0</sub>, μ<sub>0</sub>', '')],
-               'mode; propagates?; H components', [C0]),
+               'mode; does it propagate (f > f<sub>c</sub>)?; magnetic field components', [C0]),
         'q3': ([('a', '10 cm', f'1*{p(-1)} m'), ('b', '5 cm', f'5*{p(-2)} m'), ('filling', 'air', '')],
                'E or H?; mode; all field components', [C0, MU0]),
         'q4': ([('f', '2.45 GHz', f'2.45*{p(9)} Hz'), ('σ', '1 S/m', ''), ('ε<sub>r</sub>', '40', ''), ('μ', 'μ<sub>0</sub>', '')],
-               'skin depth δ; loss tangent tan δ', [MU0, EPS0, C0]),
+               'skin depth δ (penetration depth); loss tangent tan δ', [MU0, EPS0, C0]),
         'q5': ([('ε<sub>r</sub>′', '4.2', ''), ('tan δ', '0.018', f'1.8*{p(-2)}'), ('f', '2 GHz', f'2*{p(9)} Hz')],
-               'complex ε<sub>r</sub>; conductivity σ', [EPS0]),
+               'complex relative permittivity ε<sub>r</sub> = ε<sub>r</sub>′ − jε<sub>r</sub>″; conductivity σ', [EPS0]),
         'q6': ([('mode', 'TE<sub>10</sub>', ''), ('a', '0.048 m', f'4.8*{p(-2)} m'), ('b', '0.024 m', f'2.4*{p(-2)} m'),
                 ('ε<sub>r</sub>', '2.4', ''), ('tan δ', '0.006', f'6*{p(-3)}'), ('f', '3 GHz', f'3*{p(9)} Hz'),
                 ('ρ (Cu)', f'1.72*{p(-8)} Ωm', 'σ = 1/ρ = 5.81*' + p(7) + ' S/m')],
-               'total attenuation α (dB/m)', [C0, MU0, Z0]),
+               'total attenuation α = α<sub>d</sub> (dielectric) + α<sub>c</sub> (copper walls), in dB/m', [C0, MU0, Z0]),
     },
     7: {
         'q1': ([('n<sub>c</sub>', '1.5', ''), ('n<sub>s</sub>', '1.49', ''), ('λ<sub>1</sub>', '1 µm', f'1*{p(-6)} m'),
                 ('λ<sub>2</sub>', '1.5 µm', f'1.5*{p(-6)} m')],
-               'maximum thickness h for single-mode', []),
+               'maximum core thickness h for single-mode operation', []),
         'q2': ([('L', '10 km', f'1*{p(4)} m'), ('n<sub>c</sub>', '1.5', ''), ('Δt', '167 ns', f'1.67*{p(-7)} s'), ('signal', 'binary', 'M = 2')],
-               'NA; maximum data rate C', [C3]),
+               'numerical aperture NA; maximum data rate C', [C3]),
         'q3': ([('λ', '1.5 µm', f'1.5*{p(-6)} m'), ('T', '300 K', ''), ('D', '17 ps/(nm*km)', f'1.7*{p(-5)} s/m²'),
                 ('C', '500 Mbit/s', f'5*{p(8)} bit/s'), ('signal', 'binary', 'M = 2')],
-               'maximum distance L', [KB, HP, C3]),
+               'maximum transmission distance L', [KB, HP, C3]),
         'q4': ([('C', '10 Gbit/s', f'1*{p(10)} bit/s'), ('L', '40 km', f'4*{p(4)} m'), ('D', '17 ps/(nm*km)', f'1.7*{p(-5)} s/m²'),
                 ('signal', 'binary', 'M = 2')],
-               'maximum linewidth Δλ (nm)', []),
+               'maximum spectral linewidth Δλ of the source (nm)', []),
         'q5': ([('L<sub>SMF</sub>', '20 km', f'2*{p(4)} m'), ('D<sub>SMF</sub>', '17 ps/(nm*km)', ''), ('α<sub>SMF</sub>', '0.2 dB/km', ''),
                 ('D<sub>DCF</sub>', '−80 ps/(nm*km)', ''), ('α<sub>DCF</sub>', '0.5 dB/km', '')],
-               'loss of one span, dispersion fully compensated', []),
+               'total loss A<sub>span</sub> of one span (SMF + DCF), dispersion fully compensated', []),
     },
 }
 PREFIXES = (f'k = {p(3)} · M = {p(6)} · G = {p(9)} · c = {p(-2)} · m = {p(-3)} · µ = {p(-6)} · '
@@ -197,20 +197,99 @@ PATH = {
 }
 
 
-def path_html(nodes):
+# symbols that first appear in the solution path (not in Given): shown as a key under the path
+PATH_KEYS = {
+    3: {'q1': 'ω angular frequency ; n refractive index ; k wave number ; λ wavelength ; Z wave impedance ; v_p phase velocity',
+        'q2': 'k wave number ; Z wave impedance ; E_y y-component of E ; e^{jωt} time factor (Re{…} gives the real field)',
+        'q3': 'φ phase (= ωt − k_z z) ; e_x, e_y unit vectors ; Re{…} real part (instantaneous field)',
+        'q4': 'E_R right-hand wave ; E_L left-hand wave ; (1, ±j) Jones vectors',
+        'q5': 'ω angular frequency ; σ/(ωε_0) conductor test ; δ skin depth ; d wall thickness'},
+    4: {'q1': 'Z_1, Z_2 wave impedances of medium 1 and 2 ; r reflection coefficient ; t transmission coefficient',
+        'q2': 'n refractive index ; Z wave impedance ; φ_t angle of the transmitted wave ; r_TM, t_TM TM coefficients ; φ_B Brewster angle',
+        'q3': 'k wave number ; r = −1 reflection at a perfect conductor ; H_0 = E_0/Z_0 incident H amplitude ; Z_0 free-space impedance',
+        'q4': 'ω angular frequency ; k_1, k_2 wave numbers ; Z_1, Z_2 wave impedances ; φ_t transmission angle ; r_TE, t_TE TE coefficients ; k•r phase at the point r'},
+    5: {'q1': 'f_{c,m} cut-off frequency of mode m ; k wave number ; k_{z,m} propagation constant along z',
+        'q1c': 'E_y transverse electric field ; m mode number (number of half-waves)',
+        'q1d': 'f_{c,m} cut-off frequency of mode m',
+        'q2': 'f_{c,m} cut-off frequency ; k_{z,4} propagation constant of TM_4 ; β phase constant ; α attenuation constant ; A attenuation in dB'},
+    6: {'q1': 'm, n half-waves along x and y ; f_c cut-off frequency',
+        'q2': 'f_c cut-off frequency ; k wave number ; k_c cut-off wave number ; k_z propagation constant ; λ_g guide wavelength',
+        'q3': 'E_x x-component of E ; k_z propagation constant ; curl(E) curl of E (Faraday: curl E = −jωμ_0H) ; H_y, H_z components of H',
+        'q4': 'ω angular frequency ; tan&nbsp;δ loss tangent ; α attenuation constant ; δ skin depth',
+        'q5': 'ε_r″ imaginary part of ε_r ; σ conductivity',
+        'q6': 'f_c cut-off frequency ; λ wavelength in the filling ; λ_c cut-off wavelength ; α_d dielectric loss ; δ skin depth ; R_s surface resistance ; α_c wall (copper) loss ; Z wave impedance of the filling'},
+    7: {'q1': 'NA numerical aperture ; V normalized frequency ; k_0 = 2π/λ wave number in vacuum ; h core thickness',
+        'q2': 't_{min} travel time of the fastest (axial) ray ; n_s cladding index ; NA numerical aperture ; B bandwidth ; C data rate ; M number of signal levels',
+        'q3': 'Δλ spectral linewidth ; B bandwidth ; C data rate ; Δt_{max} largest allowed pulse broadening ; L distance',
+        'q4': 'B bandwidth ; Δt_{max} largest allowed broadening ; Δλ linewidth of the source',
+        'q5': 'L_SMF*D_SMF dispersion collected in the SMF ; L_DCF length of DCF needed ; A attenuation (loss) in dB ; α attenuation per km'},
+}
+
+
+def key_html(txt):
+    rows = []
+    for part in txt.split(' ; '):
+        m = re.match(r'^([^\s,]+(?:,\s*[^\s,]+)*(?:\s=\s\S+)?)\s+(.*)$', part)
+        sym, name = (m.group(1), m.group(2)) if m else (part, '')
+        rows.append(f'<tr><td class="s">{_s(sym)}</td><td>{_s(name)}</td></tr>')
+    return '<h5 class="k">Symbols</h5><table class="key">' + ''.join(rows) + '</table>'
+
+
+def path_html(nodes, key=''):
     items = []
     for nd in nodes:
         eq, res = _s(nd[0]), _s(nd[1])
         cls = ' class="par"' if len(nd) > 2 and nd[2] else ''
         items.append(f'<li{cls}><span class="pe">{eq}</span>' + (f'<span class="pr">→ {res}</span>' if res else '') + '</li>')
-    return '<div class="path"><h5>Solution path</h5><ol>' + ''.join(items) + '</ol></div>'
+    return '<div class="path"><h5>Solution path</h5><ol>' + ''.join(items) + '</ol>' + (key_html(key) if key else '') + '</div>'
 
 
-def box(rows, asked, consts, path=''):
-    tr = ''.join(f'<tr><td class="s">{s}</td><td>{v}' + (f'<span class="si">= {si}</span>' if si and si[0].isdigit() else
+# what each symbol stands for (shown above its value); per-exercise entries win
+NAMES = {
+    'f': 'frequency', 'ε<sub>r</sub>': 'relative permittivity', 'μ<sub>r</sub>': 'relative permeability',
+    'σ': 'conductivity', 'ε': 'permittivity', 'μ': 'permeability', 'H': 'magnetic field', 'E': 'electric field',
+    'hint': 'hint from the sheet', 'RHCP': 'right-hand circular polarization', 'LHCP': 'left-hand circular polarization',
+    'd': 'wall thickness', 'ε<sub>r1</sub>': 'relative permittivity, medium 1 (air)', 'ε<sub>r2</sub>': 'relative permittivity, medium 2',
+    'μ<sub>r2</sub>': 'relative permeability, medium 2', 'φ<sub>i</sub>': 'angle of incidence', 'wave': 'polarization of the wave',
+    'E<sub>i</sub>': 'incident electric field', 'medium 1': 'material in front of the plane', 'medium 2': 'material of the plane',
+    'z': 'position on the z-axis', '|E<sub>in</sub>|': 'amplitude of the incident E-field',
+    'ε<sub>r1</sub>, μ<sub>r1</sub>': 'material of medium 1', 'ε<sub>r2</sub>, μ<sub>r2</sub>': 'material of medium 2',
+    'P': 'point where E is asked', 'plates': 'plate material and filling', 'f<sub>TEM</sub>': 'only TEM up to this frequency',
+    'n': 'refractive index of the filling', 'l': 'length of the waveguide', 'a': 'waveguide width (broad side)',
+    'b': 'waveguide height (narrow side)', 'filling': 'material inside the waveguide', 'ε<sub>r</sub>′': 'real part of ε<sub>r</sub>',
+    'tan δ': 'loss tangent', 'mode': 'propagating mode', 'ρ (Cu)': 'resistivity of the copper walls',
+    'n<sub>c</sub>': 'refractive index of the core', 'n<sub>s</sub>': 'refractive index of the cladding',
+    'λ<sub>1</sub>': 'wavelength, case i)', 'λ<sub>2</sub>': 'wavelength, case ii)', 'λ': 'centre wavelength of the LED',
+    'L': 'fibre length', 'Δt': 'pulse broadening (spread in arrival time)', 'signal': 'signal type (M = number of levels)',
+    'T': 'temperature of the LED', 'D': 'chromatic dispersion parameter of the SSMF', 'C': 'data rate (bit rate)',
+    'L<sub>SMF</sub>': 'length of the standard single-mode fibre', 'D<sub>SMF</sub>': 'dispersion of the SMF',
+    'α<sub>SMF</sub>': 'attenuation of the SMF', 'D<sub>DCF</sub>': 'dispersion of the dispersion-compensating fibre',
+    'α<sub>DCF</sub>': 'attenuation of the DCF',
+    # constants
+    'c<sub>0</sub>': 'speed of light in vacuum', 'c': 'speed of light (rounded)', 'μ<sub>0</sub>': 'permeability of vacuum',
+    'ε<sub>0</sub>': 'permittivity of vacuum', 'Z<sub>0</sub>': 'wave impedance of free space', 'k<sub>B</sub>': 'Boltzmann constant',
+    'h': 'Planck constant',
+}
+NAMES_EX = {
+    3: {'d': 'wall thickness of the oven', 'μ': 'permeability'},
+    5: {'b': 'spacing between the plates', 'f': 'operating frequency', 'l': 'length of the filled waveguide'},
+    6: {'ε<sub>r</sub>': 'relative permittivity (of the steak / filling)'},
+    7: {},
+}
+
+
+def name_of(n, sym):
+    return NAMES_EX.get(n, {}).get(sym) or NAMES.get(sym, '')
+
+
+def box(rows, asked, consts, path='', n=0):
+    def nm(sym):
+        t = name_of(n, sym)
+        return f'<span class="nm">{t}</span>' if t else ''
+    tr = ''.join(f'<tr><td class="s">{s}</td><td>{nm(s)}{v}' + (f'<span class="si">= {si}</span>' if si and si[0].isdigit() else
                                                           (f'<span class="si">{si}</span>' if si else '')) + '</td></tr>'
                  for s, v, si in rows)
-    cs = ''.join(f'<tr><td class="s">{s}</td><td>{v}</td></tr>' for s, v in consts)
+    cs = ''.join(f'<tr><td class="s">{s}</td><td>{nm(s)}{v}</td></tr>' for s, v in consts)
     return ('<!--GIVEN--><aside class="gv-side"><div class="given">'
             f'<h5>Given</h5><table>{tr}</table>'
             f'<h5>Asked</h5><p>{asked}</p>'
@@ -230,7 +309,7 @@ def main():
             m = re.search(rf'(<section class="panel" id="tab-{t}">)(.*?)(</section>)', s, re.S)
             if not m:
                 raise SystemExit(f'no panel tab-{t} in {path}')
-            body, b = m.group(2), box(rows, asked, consts, path_html(PATH[n][t]) if t in PATH.get(n, {}) else '')
+            body, b = m.group(2), box(rows, asked, consts, path_html(PATH[n][t], PATH_KEYS.get(n, {}).get(t, '')) if t in PATH.get(n, {}) else '', n)
             cards = [c.start() for c in re.finditer(r'\n    <div class="card"', body)]
             if body.lstrip().startswith('<div class="grid">') and len(cards) >= 2:
                 # two-column task: the box goes on top of the right-hand column
