@@ -295,6 +295,10 @@ def convert(html):
             nb = idx
             da = idx + 1
             db = _atom_end(toks, idx + 1)
+            # a number in scientific form stays together: x/2.5*10^8 means x/(2.5*10^8)
+            if (re.fullmatch(r'[−-]?[0-9.,]+', _plain(''.join(toks[da:db])) or '') and db + 3 < len(toks)
+                    and toks[db] == '*' and toks[db + 1] == '1' and toks[db + 2] == '0' and OPEN_S.fullmatch(toks[db + 3])):
+                db = _skip_fwd(toks, db + 3)
         num = ''.join(toks[na:nb])
         den = ''.join(toks[da:db])
         pn, pd = _plain(num), _plain(den)
