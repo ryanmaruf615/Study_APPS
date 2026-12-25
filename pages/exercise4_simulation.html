@@ -199,10 +199,10 @@
         <div class="eqline f"><span class="c">formula</span> f<sub>c,m</sub> = <span class="fr"><span class="nu">m</span><span class="de">(2b &radic;(&mu;&epsilon;)) <span class="c">// exam sheet, parallel-plate form</span></span></span></div>
         <div class="steps">
           <div class="step"><h4>Fundamental mode is m = 1</h4>
-            <div class="eqline">f<sub>c,1</sub> = <span class="fr"><span class="nu">1</span><span class="de">2b &radic;(&mu;<sub>0</sub>&epsilon;<sub>0</sub>)</span></span> = <span class="fr"><span class="nu">c</span><span class="de">2b</span></span></div>
+            <div class="eqline">f<sub>c,1</sub> = <span class="fr"><span class="nu">1</span><span class="de">2b &radic;(&mu;<sub>0</sub>&epsilon;<sub>0</sub>)</span></span></div><div class="eqline res">f<sub>c,1</sub> = <span class="fr"><span class="nu">c</span><span class="de">2b</span></span></div>
           </div>
           <div class="step"><h4>Plug in b = 0.05 m, c = 3&times;10&#8312; m/s</h4>
-            <div class="eqline">f<sub>c,1</sub> = <span class="fr"><span class="nu">3&times;10&#8312;</span><span class="de">2 * 0.05</span></span> = 3 &times; 10&#8313; Hz</div>
+            <div class="eqline">f<sub>c,1</sub> = <span class="fr"><span class="nu">3&times;10&#8312;</span><span class="de">2 * 0.05</span></span></div><div class="eqline res">f<sub>c,1</sub> = 3 &times; 10&#8313; Hz</div>
           </div>
         </div>
         <div class="note" style="font-size:15px;color:#d8f0e9"><b>f<sub>c,1</sub> = 3 GHz</b> &mdash; below this frequency, nothing propagates in the guide.</div>
@@ -227,11 +227,11 @@
         <p>A mode propagates only if its cut-off is below the operating frequency: <b>f<sub>c,m</sub> &lt; f</b>. Since f<sub>c,m</sub> = m &middot; 3 GHz, solve for the largest integer m:</p>
         <div class="steps">
           <div class="step"><h4>Condition</h4>
-            <div class="eqline f"><span class="c">formula</span> a mode propagates if f &gt; f<sub>c,m</sub> = m*f<sub>c,1</sub></div><div class="eqline">m * 3 GHz &lt; 10 GHz &nbsp;&rArr;&nbsp; m &lt; 3.33</div>
+            <div class="eqline f"><span class="c">formula</span> a mode propagates if f &gt; f<sub>c,m</sub> = m*f<sub>c,1</sub></div><div class="eqline">m * 3 GHz &lt; 10 GHz</div><div class="eqline">⇒ m &lt; 3.33</div>
           </div>
           <div class="step"><h4>Integer modes</h4>
-            <div class="eqline">m = 1, 2, 3 &nbsp; (f<sub>c</sub> = 3, 6, 9 GHz, all &lt; 10)</div>
-            <div class="eqline">m = 4 would need 12 GHz &mdash; blocked</div>
+            <div class="eqline res">m = 1, 2, 3</div><div class="eqline">(f<sub>c</sub> = 3, 6, 9 GHz, all &lt; 10)</div>
+            <div class="eqline res">m = 4 would need 12 GHz &mdash; blocked</div>
           </div>
         </div>
         <div class="note" style="font-size:15px;color:#d8f0e9"><b>3 modes propagate</b>: TE<sub>1</sub>, TE<sub>2</sub>, TE<sub>3</sub>.</div>
@@ -280,12 +280,12 @@
         <p>Filling the guide changes &radic;(&mu;&epsilon;) = &radic;(&mu;<sub>0</sub>&epsilon;<sub>0</sub>) &middot; &radic;(&mu;<sub>r</sub>&epsilon;<sub>r</sub>). With &mu;<sub>r</sub>=1, &epsilon;<sub>r</sub>=4 &rArr; &radic;(&mu;<sub>r</sub>&epsilon;<sub>r</sub>) = 2, so every cut-off drops by a factor of 2:</p>
         <div class="steps">
           <div class="step"><h4>New cut-off</h4>
-            <div class="eqline f"><span class="c">formula</span> √(με) = <span class="fr"><span class="nu">√(μ<sub>r</sub>ε<sub>r</sub>)</span><span class="de">c</span></span>&nbsp;&nbsp;;&nbsp;&nbsp;μ<sub>r</sub> = 1</div><div class="eqline">f<sub>c,m</sub> = <span class="fr"><span class="nu">m</span><span class="de">2b &radic;(&mu;&epsilon;)</span></span> = <span class="fr"><span class="nu">m * c</span><span class="de">2b * &radic;&epsilon;<sub>r</sub></span></span> = <span class="fr"><span class="nu">m * 3</span><span class="de">2 GHz</span></span></div>
-            <div class="eqline">f<sub>c,1</sub> = 1.5 GHz <span class="c">// was 3 GHz</span></div>
+            <div class="eqline f"><span class="c">formula</span> √(με) = <span class="fr"><span class="nu">√(μ<sub>r</sub>ε<sub>r</sub>)</span><span class="de">c</span></span>&nbsp;&nbsp;;&nbsp;&nbsp;μ<sub>r</sub> = 1</div><div class="eqline">f<sub>c,m</sub> = <span class="fr"><span class="nu">m</span><span class="de">2b &radic;(&mu;&epsilon;)</span></span></div><div class="eqline">= <span class="fr"><span class="nu">m * c</span><span class="de">2b * &radic;&epsilon;<sub>r</sub></span></span></div><div class="eqline res">f<sub>c,m</sub> = <span class="fr"><span class="nu">m * 3</span><span class="de">2 GHz</span></span></div>
+            <div class="eqline res">f<sub>c,1</sub> = 1.5 GHz <span class="c">// was 3 GHz</span></div>
           </div>
           <div class="step"><h4>Modes at 10 GHz</h4>
-            <div class="eqline">m * 1.5 GHz &lt; 10 GHz &rArr; m &lt; 6.67</div>
-            <div class="eqline">m = 1 &hellip; 6 &nbsp;&rArr;&nbsp; 6 modes propagate</div>
+            <div class="eqline">m * 1.5 GHz &lt; 10 GHz</div><div class="eqline">⇒ m &lt; 6.67</div>
+            <div class="eqline res">m = 1 &hellip; 6</div><div class="eqline">⇒ 6 modes propagate</div>
           </div>
         </div>
         <div class="note" style="font-size:15px;color:#d8f0e9">Dielectric &rArr; <b>f<sub>c,1</sub> = 1.5 GHz</b> and <b>6 modes</b> (TE<sub>1</sub>&hellip;TE<sub>6</sub>) at 10 GHz. Higher &epsilon;<sub>r</sub> packs more modes into the same band.</div>

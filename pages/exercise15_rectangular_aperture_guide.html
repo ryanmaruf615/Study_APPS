@@ -71,7 +71,7 @@ td.mono{font-family:var(--mono)}
 .catcount{display:inline-block;background:var(--bg4);color:var(--acc);font-family:var(--mono);font-size:11px;padding:3px 10px;border-radius:12px;margin-left:8px}
 ul.tips{padding-left:20px;color:var(--text2);font-size:13px;line-height:2}
 footer{padding:30px 0;text-align:center;color:var(--dim);font-family:var(--mono);font-size:11px}
-</style><!-- STACKFRAC-CSS:BEGIN --><style>.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 .14em;line-height:1.15}.fr>.nu{padding:0 .2em .08em}.fr>.de{padding:.1em .2em 0;border-top:1.5px solid currentColor}.fr .fr{font-size:.92em}</style><!-- STACKFRAC-CSS:END --></head><body>
+</style><!-- GUIDESTEPS-CSS:BEGIN --><style>.formula:has(> .gline){display:block!important}.formula .gline{display:block;padding:2px 0}.formula .gline b{color:#7fe6cf}</style><!-- GUIDESTEPS-CSS:END --><!-- STACKFRAC-CSS:BEGIN --><style>.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 .14em;line-height:1.15}.fr>.nu{padding:0 .2em .08em}.fr>.de{padding:.1em .2em 0;border-top:1.5px solid currentColor}.fr .fr{font-size:.92em}</style><!-- STACKFRAC-CSS:END --></head><body>
 <!-- SLIDE-CHECK:BEGIN -->
 <details open id="slide-check" style="max-width:1100px;margin:14px auto 6px;padding:12px 16px;border:1px solid #2f5f56;border-left:4px solid #5fd0bd;border-radius:12px;background:#0f1f1d;color:#d8efe9;font:14px/1.55 Inter,Segoe UI,system-ui,sans-serif;position:relative;z-index:2"><summary style="cursor:pointer;font-weight:700;color:#5fd0bd">✓ Slide check — the solution on this page uses only the professor’s slides</summary><ul style="margin:8px 0 0;padding-left:20px"><li style="margin:3px 0"><a href="/page/lecture-9#s9-27" target="_top" style="color:#7fd9c8">9.27</a> aperture space factor, <a href="/page/lecture-9#s9-28" target="_top" style="color:#7fd9c8">9.28</a> SF = SF<sub>x</sub>·SF<sub>y</sub>, <a href="/page/lecture-9#s9-29" target="_top" style="color:#7fd9c8">9.29</a> uniform aperture: si pattern</li><li style="margin:3px 0"><a href="/page/lecture-9#s9-31" target="_top" style="color:#7fd9c8">9.31</a> D₀ ≈ πD<sub>x</sub>D<sub>y</sub>, D<sub>x</sub> = c·2l<sub>x</sub>/λ, c = 1 / 0.81 / 0.667; 38571/(HPBW<sub>x</sub>HPBW<sub>y</sub>)</li><li style="margin:3px 0"><a href="/page/lecture-9#s9-14" target="_top" style="color:#7fd9c8">9.14</a> line source table: HPBW 50.8°·λ/l, FNBW 114.6°·λ/l, SLL −13.2 dB</li><li style="margin:3px 0"><a href="/page/lecture-8#s8-22" target="_top" style="color:#7fd9c8">8.22</a> exact null form 2 sin⁻¹(λ/l)</li><li style="margin:3px 0">Note: slide 9.14 prints 0.866·λ/l for the uniform HPBW in radians — a typo; its own degree value 50.8°·λ/l corresponds to 0.886 rad (as on slide 8.22).</li></ul></details>
 <!-- SLIDE-CHECK:END -->
@@ -118,7 +118,7 @@ footer{padding:30px 0;text-align:center;color:var(--dim);font-family:var(--mono)
 <div class="card">
 <div class="name">Given (original exercise wording)</div>
 <div class="desc">A rectangular aperture with the dimensions l&#8339; = l&#8342; = 4&lambda; is operated at a frequency of 10 GHz. Calculate the directivity, the HPBW and the FNBW for a uniform current distribution.</div>
-<div class="formula">l&#8339; = l&#8342; = 4&lambda; &nbsp;|&nbsp; f = 10 GHz &nbsp;|&nbsp; uniform distribution (c&#8339; = c&#8342; = 1)</div>
+<div class="formula"><span class="gline">l&#8339; = l&#8342;</span><span class="gline"><b>l&#8339; = 4&lambda;</b></span><span class="gline">f = 10 GHz</span><span class="gline">uniform distribution (c&#8339; = c&#8342; = 1)</span></div>
 </div>
 </div></section>
 
@@ -152,15 +152,15 @@ footer{padding:30px 0;text-align:center;color:var(--dim);font-family:var(--mono)
 <div class="sec-head"><span class="bar"></span><h2>Complete Solution</h2></div>
 <div class="step"><div class="step-num">1</div><div class="step-content">
 <div class="stitle">Wavelength and physical size</div>
-<div class="formula">&lambda; = <span class="fr"><span class="nu">c</span><span class="de">f</span></span> = 3&times;<span class="fr"><span class="nu">10&#8312;</span><span class="de">10&times;10&#8313;</span></span> = 0.03 m = 3 cm</div>
-<div class="formula">l&#8339; = l&#8342; = 4&lambda; = 4&times;0.03 = 0.12 m = 12 cm</div>
+<div class="formula"><span class="gline">&lambda; = <span class="fr"><span class="nu">c</span><span class="de">f</span></span></span><span class="gline">&nbsp;&nbsp;&nbsp;= 3&times;<span class="fr"><span class="nu">10&#8312;</span><span class="de">10&times;10&#8313;</span></span></span><span class="gline">&nbsp;&nbsp;&nbsp;= 0.03 m</span><span class="gline"><b>&lambda; = 3 cm</b></span></div>
+<div class="formula"><span class="gline">l&#8339; = l&#8342;</span><span class="gline">&nbsp;&nbsp;&nbsp;= 4&lambda;</span><span class="gline">&nbsp;&nbsp;&nbsp;= 4&times;0.03</span><span class="gline">&nbsp;&nbsp;&nbsp;= 0.12 m</span><span class="gline"><b>l&#8339; = 12 cm</b></span></div>
 <div class="desc">A 12 cm &times; 12 cm aperture &mdash; a typical horn-antenna mouth at X-band.</div>
 </div></div>
 <div class="step"><div class="step-num">2</div><div class="step-content">
 <div class="stitle">Directivity &mdash; uniform taper means c = 1</div>
-<div class="formula">D&#8339; = <span class="fr"><span class="nu">c&#8339;*2l&#8339;</span><span class="de">&lambda;</span></span> = 1&times;2&times;4 = 8 &nbsp;&nbsp;|&nbsp;&nbsp; D&#8342; = 1&times;2&times;4 = 8</div>
+<div class="formula"><span class="gline">D&#8339; = <span class="fr"><span class="nu">c&#8339;*2l&#8339;</span><span class="de">&lambda;</span></span></span><span class="gline">&nbsp;&nbsp;&nbsp;= 1&times;2&times;4</span><span class="gline"><b>D&#8339; = 8</b></span><span class="gline">D&#8342; = 1&times;2&times;4</span><span class="gline"><b>D&#8342; = 8</b></span></div>
 <div class="formula">D&#8320; &asymp; &pi;*D&#8339;*D&#8342; = &pi;&times;8&times;8 = 64&pi; = 201.06</div>
-<div class="formula">D&#8320;(dBi) = 10log&#8321;&#8320;(201.06) = 23.03 dBi</div>
+<div class="formula"><span class="gline">D&#8320;(dBi) = 10log&#8321;&#8320;(201.06)</span><span class="gline"><b>D&#8320;(dBi) = 23.03 dBi</b></span></div>
 <div class="desc">Note that l&#8339;/&lambda; = 4 is dimensionless, so &lambda; cancels &mdash; the frequency was only needed to find the physical size, not the directivity.</div>
 </div></div>
 <div class="step"><div class="step-num">3</div><div class="step-content">
@@ -172,7 +172,7 @@ footer{padding:30px 0;text-align:center;color:var(--dim);font-family:var(--mono)
 <div class="step"><div class="step-num">4</div><div class="step-content">
 <div class="stitle">FNBW &mdash; from the first sinc null</div>
 <div class="formula">sin&theta;_null = <span class="fr"><span class="nu">&lambda;</span><span class="de">l</span></span> = <span class="fr"><span class="nu">1</span><span class="de">4</span></span> = 0.25 &rArr; &theta;_null = sin&#8315;&sup1;(0.25) = 14.48&deg;</div>
-<div class="formula">FNBW = 2&times;&theta;_null = 28.96&deg; &asymp; 29&deg;</div>
+<div class="formula"><span class="gline">FNBW = 2&times;&theta;_null</span><span class="gline"><b>FNBW = 28.96&deg; &asymp; 29&deg;</b></span></div>
 <div class="formula" style="border-left-color:#5fd0bd">Slide 9.14 (uniform line source, l &raquo; &lambda;): FNBW &asymp; 114.6&deg;*&lambda;/l = 114.6&deg;/4 = <b>28.65&deg;</b> &nbsp;and&nbsp; HPBW &asymp; 50.8&deg;*&lambda;/l = 12.7&deg; &mdash; the table values of the slides. The exact first null 2*sin<sup>&minus;1</sup>(&lambda;/l) = 28.96&deg; is the same relation as slide 8.22 (2*sin<sup>&minus;1</sup>(&lambda;/Nd)). Either is accepted; quote the slide you use.</div>
 <div class="desc">Cross-check with the slide relation HPBW &asymp; FNBW/2: 28.96/2 = 14.5&deg;, versus the 12.69&deg; computed above. The two approximations agree to within about 1.8&deg;, which is expected since each is a different idealization.</div>
 </div></div>

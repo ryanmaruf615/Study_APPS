@@ -70,7 +70,7 @@ canvas{width:100%;background:var(--bg2);border:1px solid var(--border2);border-r
 .controls-row input[type=range]{width:130px}
 footer{padding:30px 0;text-align:center;color:var(--dim);font-family:var(--mono);font-size:11px}
 </style>
-<!-- STACKFRAC-CSS:BEGIN --><style>.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 .14em;line-height:1.15}.fr>.nu{padding:0 .2em .08em}.fr>.de{padding:.1em .2em 0;border-top:1.5px solid currentColor}.fr .fr{font-size:.92em}</style><!-- STACKFRAC-CSS:END --></head>
+<!-- GUIDESTEPS-CSS:BEGIN --><style>.formula:has(> .gline){display:block!important}.formula .gline{display:block;padding:2px 0}.formula .gline b{color:#7fe6cf}</style><!-- GUIDESTEPS-CSS:END --><!-- STACKFRAC-CSS:BEGIN --><style>.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 .14em;line-height:1.15}.fr>.nu{padding:0 .2em .08em}.fr>.de{padding:.1em .2em 0;border-top:1.5px solid currentColor}.fr .fr{font-size:.92em}</style><!-- STACKFRAC-CSS:END --></head>
 <body>
 <!-- SLIDE-CHECK:BEGIN -->
 <details open id="slide-check" style="max-width:1100px;margin:14px auto 6px;padding:12px 16px;border:1px solid #2f5f56;border-left:4px solid #5fd0bd;border-radius:12px;background:#0f1f1d;color:#d8efe9;font:14px/1.55 Inter,Segoe UI,system-ui,sans-serif;position:relative;z-index:2"><summary style="cursor:pointer;font-weight:700;color:#5fd0bd">✓ Slide check — the solution on this page uses only the professor’s slides</summary><ul style="margin:8px 0 0;padding-left:20px"><li style="margin:3px 0"><a href="/page/lecture-7#s7-31" target="_top" style="color:#7fd9c8">7.31</a> reading the pattern: main lobe, side lobes, SLL in dB</li><li style="margin:3px 0"><a href="/page/lecture-7#s7-32" target="_top" style="color:#7fd9c8">7.32</a> HPBW = angle between the −3 dB directions</li><li style="margin:3px 0"><a href="/page/lecture-7#s7-36" target="_top" style="color:#7fd9c8">7.36</a> D₀ = 4π / ∫∫|F|² sin θ dθ dφ (cone: F = 1 inside)</li><li style="margin:3px 0"><a href="/page/lecture-7#s7-37" target="_top" style="color:#7fd9c8">7.37</a> D(dB) = 10 log D</li><li style="margin:3px 0"><a href="/page/lecture-7#s7-38" target="_top" style="color:#7fd9c8">7.38</a> G = ε<sub>rad</sub>·D</li><li style="margin:3px 0"><a href="/page/lecture-7#s7-24" target="_top" style="color:#7fd9c8">7.24</a> far field r &gt; 2D²/λ</li></ul><div style="margin-top:10px;padding:8px 12px;border-radius:9px;background:#2a1d0c;border:1px solid #5a4318;color:#f3dcae"><b>Not on the slides — background only, do not use as the exam method:</b><ul style="margin:6px 0 0;padding-left:20px"><li style="margin:3px 0">Interpretation of the cone: the project uses θ ≤ HPBW/2 = 5° (D₀ ≈ 525, 27.2 dBi) because θ is measured from the beam axis. Slide 7.32 names the full HPBW “θ<sub>−3dB</sub>”; read literally as θ ≤ 10° the result would be D₀ ≈ 132 (21.2 dBi) — state your choice in the exam. Slide 9.31 (directivity from measured beamwidths, 38571/(10°·10°) ≈ 386 = 25.9 dB) supports the half-angle reading.</li></ul></div></details>
@@ -173,7 +173,7 @@ footer{padding:30px 0;text-align:center;color:var(--dim);font-family:var(--mono)
     <div class="step-content">
       <div class="stitle">Compute SLL as a difference</div>
       <div class="desc">SLL is always <b>(side lobe peak) &minus; (main lobe peak)</b> &mdash; a difference, so it comes out negative.</div>
-      <div class="formula">SLL = (side-lobe level) &minus; (main-lobe level) = &minus;28 &minus; (&minus;14) = &minus;14 dB</div>
+      <div class="formula"><span class="gline">SLL = (side-lobe level) &minus; (main-lobe level)</span><span class="gline">&nbsp;&nbsp;&nbsp;= &minus;28 &minus; (&minus;14)</span><span class="gline"><b>SLL = &minus;14 dB</b></span></div>
     </div>
   </div>
   <div class="result-box"><div class="rlabel">Result</div><div class="rval" id="parta-result">HPBW = 10&deg; &nbsp;|&nbsp; SLL = &minus;14 dB</div></div>
@@ -198,7 +198,7 @@ footer{padding:30px 0;text-align:center;color:var(--dim);font-family:var(--mono)
     <div class="step-content">
       <div class="stitle">Evaluate the integral</div>
       <div class="desc">&int;&#8320;<sup>2&pi;</sup>d&phi; = 2&pi;. &int;&#8320;<sup>&theta;3dB</sup> sin&theta; d&theta; = 1 &minus; cos&theta;<sub>3dB</sub>.</div>
-      <div class="formula">D&#8320; = <span class="fr"><span class="nu">4&pi;</span><span class="de">[2&pi;(1 &minus; cos&theta;<sub>3dB</sub>)]</span></span> = <span class="fr"><span class="nu">2</span><span class="de">1 &minus; cos&theta;<sub>3dB</sub></span></span></div>
+      <div class="formula"><span class="gline">D&#8320; = <span class="fr"><span class="nu">4&pi;</span><span class="de">[2&pi;(1 &minus; cos&theta;<sub>3dB</sub>)]</span></span></span><span class="gline"><b>D&#8320; = <span class="fr"><span class="nu">2</span><span class="de">(1 &minus; cos&theta;<sub>3dB</sub>)</b></span></span></span></div>
     </div>
   </div>
   <div class="step">
@@ -213,8 +213,8 @@ footer{padding:30px 0;text-align:center;color:var(--dim);font-family:var(--mono)
     <div class="step-num">4</div>
     <div class="step-content">
       <div class="stitle">Compute D&#8320;</div>
-      <div class="formula">D&#8320; = <span class="fr"><span class="nu">2</span><span class="de">1 &minus; cos5&deg;</span></span> = <span class="fr"><span class="nu">2</span><span class="de">1 &minus; 0.99619</span></span> = <span class="fr"><span class="nu">2</span><span class="de">0.00381</span></span> &asymp; 525</div>
-      <div class="formula">D&#8320;(dBi) = 10*log&#8320;&#8320;(525) = 27.2 dBi</div>
+      <div class="formula"><span class="gline">D&#8320; = <span class="fr"><span class="nu">2</span><span class="de">1 &minus; cos5&deg;</span></span></span><span class="gline">&nbsp;&nbsp;&nbsp;= <span class="fr"><span class="nu">2</span><span class="de">1 &minus; 0.99619</span></span></span><span class="gline"><b>D&#8320; = <span class="fr"><span class="nu">2</span><span class="de">0.00381</span></span> &asymp; 525</b></span></div>
+      <div class="formula"><span class="gline">D&#8320;(dBi) = 10*log&#8320;&#8320;(525)</span><span class="gline"><b>D&#8320;(dBi) = 27.2 dBi</b></span></div>
     </div>
   </div>
   <div class="result-box"><div class="rlabel">Result</div><div class="rval" id="partb-result">D&#8320; &asymp; 525 (27.2 dBi)</div></div>
@@ -227,7 +227,7 @@ footer{padding:30px 0;text-align:center;color:var(--dim);font-family:var(--mono)
     <div class="step-num">1</div>
     <div class="step-content">
       <div class="stitle">Apply G = &epsilon;_rad &middot; D&#8320;</div>
-      <div class="formula">G = &epsilon;<sub>ap</sub>*D<sub>0</sub> = 0.62 &times; 525 &asymp; 325</div>
+      <div class="formula"><span class="gline">G = &epsilon;<sub>ap</sub>*D<sub>0</sub></span><span class="gline"><b>G = 0.62 &times; 525 &asymp; 325</b></span></div>
     </div>
   </div>
   <div class="step">
@@ -235,7 +235,7 @@ footer{padding:30px 0;text-align:center;color:var(--dim);font-family:var(--mono)
     <div class="step-content">
       <div class="stitle">Convert to dBi (shortcut: add the dB of efficiency)</div>
       <div class="desc">Instead of recomputing 10&middot;log&#8320;&#8320;(325) from scratch, use: G(dBi) = D&#8320;(dBi) + 10&middot;log&#8320;&#8320;(&epsilon;_rad).</div>
-      <div class="formula">G(dBi) = D<sub>0</sub>(dBi) + 10*log&#8321;&#8320;(&epsilon;<sub>ap</sub>) = 27.2 + 10*log&#8321;&#8320;(0.62) = 27.2 &minus; 2.08 = 25.1 dBi</div>
+      <div class="formula"><span class="gline">G(dBi) = D<sub>0</sub>(dBi) + 10*log&#8321;&#8320;(&epsilon;<sub>ap</sub>)</span><span class="gline">&nbsp;&nbsp;&nbsp;= 27.2 + 10*log&#8321;&#8320;(0.62)</span><span class="gline">&nbsp;&nbsp;&nbsp;= 27.2 &minus; 2.08</span><span class="gline"><b>G(dBi) = 25.1 dBi</b></span></div>
     </div>
   </div>
   <div class="result-box"><div class="rlabel">Result</div><div class="rval" id="partc-result">G &asymp; 325 (25.1 dBi)</div></div>
@@ -248,7 +248,7 @@ footer{padding:30px 0;text-align:center;color:var(--dim);font-family:var(--mono)
     <div class="step-num">1</div>
     <div class="step-content">
       <div class="stitle">Compute the wavelength</div>
-      <div class="formula">&lambda; = <span class="fr"><span class="nu">c</span><span class="de">f</span></span> = <span class="fr"><span class="nu">3&times;10&#8312;</span><span class="de">10&times;10&#8313;</span></span> = 0.03 m</div>
+      <div class="formula"><span class="gline">&lambda; = <span class="fr"><span class="nu">c</span><span class="de">f</span></span></span><span class="gline">&nbsp;&nbsp;&nbsp;= <span class="fr"><span class="nu">3&times;10&#8312;</span><span class="de">10&times;10&#8313;</span></span></span><span class="gline"><b>&lambda; = 0.03 m</b></span></div>
     </div>
   </div>
   <div class="step">

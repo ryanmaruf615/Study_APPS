@@ -313,6 +313,7 @@ def convert(html):
 
 
 SELECTORS = [
+    (r'<span class="gline">', 'span'),            # one worked line of a study-guide box
     # (regex for the opening tag, tag name) — innermost text of these elements is converted
     (r'<div class="eqline(?: f| res)?">', 'div'),
     (r'<div class="(?:solline|formula|calc|eq)[^"]*">', 'div'),
@@ -337,6 +338,10 @@ def _convert_elements(doc, open_re, tag):
                 k = mm.start()
                 break
         inner = doc[start:k]
+        if tag == 'div' and 'class="gline"' in inner:   # lines were converted one by one
+            out.append(doc[pos:k])
+            pos = k
+            continue
         # protect a leading FORMULA label
         lab = re.match(r'(\s*<span class="c">[^<]*</span>)', inner)
         head = lab.group(1) if lab else ''
