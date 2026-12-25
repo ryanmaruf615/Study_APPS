@@ -1,4 +1,4 @@
-"""'Given' box beside every task of the New Exercises: the data of the task, each value also in SI units
+"""'Given' box and 'Solution path' beside every task of the New Exercises: the data of the task, each value also in SI units
 with powers of ten, the quantity asked for and the constants the solution uses.
 
 Run once after editing the data below:  python tools/new_exercises/given_boxes.py
@@ -105,7 +105,108 @@ PREFIXES = (f'k = {p(3)} · M = {p(6)} · G = {p(9)} · c = {p(-2)} · m = {p(-3
             f'n = {p(-9)} · p = {p(-12)}').replace(' · ', '&nbsp;&nbsp;')
 
 
-def box(rows, asked, consts):
+# ---- Solution path: the order of the calculation, equations only ----
+# node = (equation, result) or (equation, result, 1) for a parallel branch; ('#', label) starts a part
+def _s(x):
+    """tiny markup: a_b -> a<sub>b</sub> (b: one character, a number or capitals; braces for more), ^x -> <sup>x</sup>"""
+    x = re.sub(r'_\{([^}]*)\}', r'<sub>\1</sub>', x)
+    x = re.sub(r'_([0-9]+|[A-Z]{2,}(?![a-z])|[^\W_]|[″′])', r'<sub>\1</sub>', x)
+    x = re.sub(r'\^\{([^}]*)\}', r'<sup>\1</sup>', x)
+    x = re.sub(r'\^([−\-0-9]+)', r'<sup>\1</sup>', x)
+    return x.replace('<sup>-', '<sup>−')
+
+
+PATH = {
+    3: {
+        'q1': [('ω = 2πf', '1.257*10^8 1/s'), ('n = √(μ_r ε_r)', '3'),
+               ('k = (ω/c_0)*n', '1.257 rad/m'), ('λ = 2π/k', '5.00 m'),
+               ('Z = Z_0/n', '125.6 Ω'), ('v_p = c_0/n', '1.0*10^8 m/s')],
+        'q2': [('k = (ω/c_0)*√ε_r', '46.86 rad/m'), ('H(z) = 2 e^{−jkz} e_x', 'read phasor'),
+               ('curl H = jωεE ⇒ E = curl H/(jωε)', 'E_y = −2Z e^{−jkz}'),
+               ('Z = Z_0/√ε_r', '168.5 Ω'), ('E(z,t) = Re{E e^{jωt}}', '−337 cos(ωt − kz) e_y V/m')],
+        'q3': [('j = e^{jπ/2}', ''), ('E = E_0[e_x e^{jφ} + e_y e^{j(φ+π/2)}]', 'φ = ωt − k_z z'),
+               ('E(z,t) = Re{E}', ''), ('cos(φ + π/2) = −sin φ', 'E_0 cos φ e_x − E_0 sin φ e_y')],
+        'q4': [('E_R = (E_0/√2)(1, −j)', ''), ('E_L = (E_0/√2)(1, +j)', ''),
+               ('E = E_R + E_L', '√2 E_0 (1, 0) ⇒ linear')],
+        'q5': [('σ: S/cm → S/m (×100)', '5.8*10^7 S/m'), ('σ/(ωε_0) ≫ 1 ?', '4.3*10^8 ⇒ good conductor'),
+               ('δ = 1/√(πfμσ)', '1.335 µm'), ('d = 3δ', '4.0 µm')],
+    },
+    4: {
+        'q1': [('Z = Z_0/√ε_r', 'Z_1 = 376.73 Ω, Z_2 = 188.4 Ω'), ('r = (Z_2 − Z_1)/(Z_2 + Z_1)', '−0.333'),
+               ('t = 2Z_2/(Z_2 + Z_1)', '0.667'), ('check: 1 + r = t', '✓')],
+        'q2': [('n = √ε_r ; Z = Z_0/n', 'n_2 = 2.236'), ('sin φ_t = (n_1/n_2) sin φ_i', 'φ_t = 16.71°'),
+               ('cos φ = √(1 − sin²φ)', 'cos φ_i, cos φ_t'),
+               ('r_TM = (Z_2cos φ_t − Z_1cos φ_i)/(Z_2cos φ_t + Z_1cos φ_i)', '−0.283'),
+               ('t_TM = 2Z_2cos φ_i/(Z_2cos φ_t + Z_1cos φ_i)', '0.574'),
+               ('φ_B = tan^{−1}√(ε_2/ε_1)', '65.9°')],
+        'q3': [('k from e^{−jkz}', 'k = 2π rad/m'), ('PEC: r = −1', ''),
+               ('H_1 = H_0(e^{−jkz} − r e^{+jkz}), H_0 = E_0/Z_0', '(2E_0/Z_0) cos(kz) e_y'),
+               ('H(z,t) = Re{H e^{jωt}}', ''), ('z = −0.5 m: cos(−π) = −1', '−(2E_0/Z_0) cos(ωt) e_y')],
+        'q4': [('ω = 2πf ; k = (ω/c_0)*n', 'k_1 = 2.096, k_2 = 6.287 rad/m'), ('Z = Z_0*√(μ_r/ε_r)', 'Z_1 = 376.73, Z_2 = 125.58 Ω'),
+               ('sin φ_t = (n_1/n_2) sin φ_i', 'φ_t = 13.63°'),
+               ('r_TE = (Z_2cos φ_i − Z_1cos φ_t)/(Z_2cos φ_i + Z_1cos φ_t)', '−0.610'),
+               ('t_TE = 1 + r_TE', '0.390'), ('k = k*(unit vector)', 'k_i, k_r, k_t'),
+               ('E = E_0 e^{−jk•r}, E_r = r*E_0, E_t = t*E_0', ''),
+               ('e^{−jφ} = cos φ − j sin φ at P', ''), ('E(P) = E_i + E_r', '160.4 V/m ∠3.85°'),
+               ('|H| = |E|/Z', '0.265 ; 0.162 ; 0.311 A/m')],
+    },
+    5: {
+        'q1': [('f_{c,m} = m*c_0/(2b)', 'f_{c,1} = 3.0 GHz'), ('propagates if f > f_{c,m}', 'TE_1, TE_2, TE_3'),
+               ('k_{z,m} = √(k² − (mπ/b)²)', '199.9 ; 167.7 ; 91.6 rad/m')],
+        'q1c': [('E_y = E_0 sin(mπx/b)', 'm half-waves across b')],
+        'q1d': [('f_{c,m} = m*c_0/(2b√ε_r)', 'f_{c,1} = 1.5 GHz'), ('propagates if f > f_{c,m}', 'TE_1 … TE_6')],
+        'q2': [('only TEM ⇔ f < c_0/(2b)', 'b ≤ 3.0 cm'), ('f_{c,m} = m*c_0/(2bn)', 'f_{c,3} = 4.69 GHz'),
+               ('k_{z,4} = √(ω²με − (4π/b)²)', '−j√7*π/b'), ('k_z = β − jα', 'α = 277.1 1/m'),
+               ('A = 8.686*α*l', '48.1 dB')],
+    },
+    6: {
+        'q1': [('count half-waves along x (m) and y (n)', 'TE_02, TE_20'), ('f_c = (c_0/2)*√((m/a)² + (n/b)²)', ''),
+               ('TE_20: f_c = c_0/a', '28.04 GHz', 1), ('TE_02: f_c = c_0/b', '69.77 GHz', 1)],
+        'q2': [('closed loops ⇒ H of a TM mode', ''), ('count half-waves', 'TM_11'),
+               ('f_c = (c_0/2)*√((m/a)² + (n/b)²)', '5.59 GHz < 6 GHz ✓'),
+               ('k = 2πf/c_0 ; k_c = √((mπ/a)² + (nπ/b)²)', '125.7 ; 117.1 rad/m'),
+               ('k_z = √(k² − k_c²) ; λ_g = 2π/k_z', '45.6 rad/m ; 13.8 cm'),
+               ('H_x, H_y from slide 5.23 ; H_z = 0', '')],
+        'q3': [('E ends ⊥ on the walls ⇒ E field', ''), ('count half-waves', 'TE_01'),
+               ('E_x = E_0 sin(πy/b) e<sup>−jk<sub>z</sub>z</sup>', ''), ('H = (j/(ωμ_0))*curl E', ''),
+               ('(curl E)_y = ∂E_x/∂z', 'H_y = (k_z/(ωμ_0))E_0 sin(πy/b)…', 1),
+               ('(curl E)_z = −∂E_x/∂y', 'H_z = −j(π/(bωμ_0))E_0 cos(πy/b)…', 1)],
+        'q4': [('ω = 2πf', '1.539*10^10 1/s'), ('tan δ = σ/(ωε_0ε_r)', '0.183'),
+               ('α = ω√(με/2)*√(√(1 + tan²δ) − 1)', '29.7 1/m'), ('δ = 1/α', '33.7 mm')],
+        'q5': [('ε_r″ = ε_r′*tan δ', '0.0756'), ('ε_r = ε_r′ − jε_r″', '4.2 − j0.0756'),
+               ('σ = ωε_0ε_r″', '8.41*10^{−3} S/m')],
+        'q6': [('f_c = c_0/(2a√ε_r) ; λ = c_0/(f√ε_r) ; λ_c = 2a', '2.017 GHz ; 6.45 cm ; 9.6 cm'),
+               ('α_d = 27.26*tan δ/(λ√(1 − (λ/λ_c)²))', '3.42 dB/m'),
+               ('δ = 1/√(πfμ_0σ) ; R_s = 1/(σδ)', '1.21 µm ; 0.0143 Ω'),
+               ('α_c = 8.686R_s(1 + (2b/a)(f_c/f)²)/(bZ√(1 − (f_c/f)²))', '0.042 dB/m'),
+               ('α = α_d + α_c', '3.46 dB/m')],
+    },
+    7: {
+        'q1': [('NA = √(n_c² − n_s²)', '0.1729'), ('V = h*k_0*NA ≤ π, k_0 = 2π/λ', ''),
+               ('h ≤ λ/(2*NA)', ''), ('λ = 1 µm', '2.89 µm', 1), ('λ = 1.5 µm', '4.34 µm', 1)],
+        'q2': [('t_{min} = L*n_c/c', '50 µs'), ('Δt/t_{min} = (n_c − n_s)/n_s', 'n_s = 1.4950'),
+               ('NA = √(n_c² − n_s²)', '0.122'), ('B ≈ 0.44/Δt', '2.63 MHz'),
+               ('C = 2B*log_2M (M = 2)', '5.27 Mbit/s')],
+        'q3': [('Δλ = λ²k_{B}T/(hc)', '46.9 nm'), ('C = 2B*log_2M ⇒ B = C/2', '250 MHz'),
+               ('Δt_{max} = 0.44/B', '1.76 ns'), ('L = Δt_{max}/(D*Δλ)', '2.2 km')],
+        'q4': [('C = 2B ⇒ B = C/2', '5 GHz'), ('Δt_{max} = 0.44/B', '88 ps'),
+               ('Δλ = Δt_{max}/(D*L)', '0.13 nm')],
+        'q5': [('L_SMF*D_SMF', '340 ps/nm'), ('L_DCF = −L_SMF*D_SMF/D_DCF', '4.25 km'),
+               ('A = α*L for each fibre', '4.0 dB ; 2.125 dB'), ('A_{span} = A_SMF + A_DCF', '6.13 dB')],
+    },
+}
+
+
+def path_html(nodes):
+    items = []
+    for nd in nodes:
+        eq, res = _s(nd[0]), _s(nd[1])
+        cls = ' class="par"' if len(nd) > 2 and nd[2] else ''
+        items.append(f'<li{cls}><span class="pe">{eq}</span>' + (f'<span class="pr">→ {res}</span>' if res else '') + '</li>')
+    return '<div class="path"><h5>Solution path</h5><ol>' + ''.join(items) + '</ol></div>'
+
+
+def box(rows, asked, consts, path=''):
     tr = ''.join(f'<tr><td class="s">{s}</td><td>{v}' + (f'<span class="si">= {si}</span>' if si and si[0].isdigit() else
                                                           (f'<span class="si">{si}</span>' if si else '')) + '</td></tr>'
                  for s, v, si in rows)
@@ -114,7 +215,7 @@ def box(rows, asked, consts):
             f'<h5>Given</h5><table>{tr}</table>'
             f'<h5>Asked</h5><p>{asked}</p>'
             + (f'<h5>Constants</h5><table>{cs}</table>' if cs else '')
-            + f'<p class="pre">{PREFIXES}</p></div></aside><!--/GIVEN-->')
+            + f'<p class="pre">{PREFIXES}</p></div>{path}</aside><!--/GIVEN-->')
 
 
 def main():
@@ -129,7 +230,7 @@ def main():
             m = re.search(rf'(<section class="panel" id="tab-{t}">)(.*?)(</section>)', s, re.S)
             if not m:
                 raise SystemExit(f'no panel tab-{t} in {path}')
-            body, b = m.group(2), box(rows, asked, consts)
+            body, b = m.group(2), box(rows, asked, consts, path_html(PATH[n][t]) if t in PATH.get(n, {}) else '')
             cards = [c.start() for c in re.finditer(r'\n    <div class="card"', body)]
             if body.lstrip().startswith('<div class="grid">') and len(cards) >= 2:
                 # two-column task: the box goes on top of the right-hand column
