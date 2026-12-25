@@ -5,7 +5,42 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Field Theory &mdash; Exercise 14 Interactive</title>
 @@CSS@@
-<!-- OLDSTEPS-CSS:BEGIN --><style>.eqline .c.st{background:#1d3a5c;color:#9fd0ff;border-radius:4px;padding:0 5px;margin-right:6px;font-size:.78em;text-transform:uppercase;letter-spacing:.06em}.eqline+.eqline{margin-top:4px}</style><!-- OLDSTEPS-CSS:END --></head>
+<!-- OLDSTEPS-CSS:BEGIN --><style>.eqline .c.st{background:#1d3a5c;color:#9fd0ff;border-radius:4px;padding:0 5px;margin-right:6px;font-size:.78em;text-transform:uppercase;letter-spacing:.06em}.eqline+.eqline{margin-top:4px}</style><!-- OLDSTEPS-CSS:END --><!-- OLDGIVEN-CSS:BEGIN --><style>
+/* "Given" box beside each task (tools/new_exercises/given_boxes.py) */
+  .gv{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:18px;align-items:start}
+  .gv-side{position:sticky;top:12px}
+  .gv-col{display:flex;flex-direction:column;gap:18px;min-width:0}
+  .gv-col .gv-side{position:static}
+  .given{background:#111a24;border:1px solid #2c3f57;border-left:4px solid #7aa2f7;border-radius:12px;padding:10px 14px 12px;color:#dbe5f0;font-size:14px}
+  .given h5{margin:8px 0 4px;font:700 11px 'Spline Sans Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:#9cc0ff}
+  .given h5:first-child{margin-top:0}
+  .given table{width:100%;border-collapse:collapse}
+  .given td{padding:3px 0;vertical-align:top;border-bottom:1px dashed #263446;line-height:1.45}
+  .given .nm{display:block;color:#8a9bb0;font-size:12px;line-height:1.3;margin-bottom:1px}
+  .given td.s{width:68px;padding-right:8px;color:#ffd479;font-weight:600;white-space:nowrap}
+  .given .si{display:block;color:#7fe6cf;font:13px 'Spline Sans Mono',monospace}
+  .given p{margin:2px 0}
+  .given p.pre{margin-top:10px;padding-top:6px;border-top:1px solid #263446;color:#8a9bb0;font:11.5px/1.6 'Spline Sans Mono',monospace}
+  .path{margin-top:14px;background:#12181f;border:1px solid #2f4a3f;border-left:4px solid #4fd1c5;border-radius:12px;padding:10px 14px 12px;color:#dbe5f0}
+  .path h5{margin:0 0 8px;font:700 11px 'Spline Sans Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:#7fe6cf}
+  .path ol{list-style:none;margin:0;padding:0;counter-reset:ps}
+  .path li{position:relative;counter-increment:ps;padding:0 0 14px 30px}
+  .path li::before{content:counter(ps);position:absolute;left:0;top:1px;width:20px;height:20px;border-radius:50%;background:#4fd1c5;color:#0b1716;font:700 11px/20px 'Spline Sans Mono',monospace;text-align:center}
+  .path li:not(:last-child)::after{content:"";position:absolute;left:9px;top:23px;bottom:3px;border-left:2px solid #2f6b62}
+  .path li:not(:last-child) .pe::after{content:" ↓";color:#4fd1c5;display:none}
+  .path h5.k{margin:4px 0 4px;padding-top:8px;border-top:1px solid #23403b}
+  .path table.key{width:100%;border-collapse:collapse;font-size:12.5px}
+  .path table.key td{padding:2px 0;vertical-align:top;border-bottom:1px dashed #223a36;color:#b9c7d6;line-height:1.4}
+  .path table.key td.s{width:72px;padding-right:8px;color:#ffe3a3;font:12.5px 'Spline Sans Mono',monospace;white-space:nowrap}
+  .path li.par{margin-left:18px}
+  .path li.par::before{background:#ffd479;content:"↳";font-size:12px}
+  .path .pe{display:block;font:13px/1.5 'Spline Sans Mono',monospace;color:#ffe3a3}
+  .path .pr{display:block;font:13px/1.5 'Spline Sans Mono',monospace;color:#7fe6cf}
+  .path li:last-child .pr{font-weight:700}
+  .eqline .c.st{background:#1d3a5c;color:#9fd0ff;border-color:#2f5f8f}
+  @media(max-width:1000px){.gv{grid-template-columns:1fr}.gv-side{position:static;order:-1}}
+  @media(max-width:880px){.gv-col{display:contents}}
+</style><!-- OLDGIVEN-CSS:END --></head>
 <body>
 <div class="wrap">
   <header class="hero">
@@ -52,7 +87,7 @@
         </div>
         <div class="note">Meaning of 2D&sup2;/&lambda;: at this distance the spherical wave front deviates from a plane by at most &lambda;/16 over the aperture (phase error &pi;/8 = 22.5&deg;), so the measured gain and pattern are correct.</div>
       </div>
-      <div class="card"><h3>Phase error across the aperture vs distance</h3><svg id="ffSvg" viewBox="0 0 440 260"></svg></div>
+      <div class="gv-col"><!--GIVEN--><aside class="gv-side"><div class="given"><h5>Given</h5><table><tr><td class="s">P<sub>T</sub></td><td><span class="nm">transmitter power</span>10 dBm</td></tr><tr><td class="s">G<sub>T</sub></td><td><span class="nm">transmitter gain</span>16.4 dB</td></tr><tr><td class="s">r</td><td><span class="nm">distance</span>5 m</td></tr><tr><td class="s">D</td><td><span class="nm">diameter of the receiver</span>250 mm<span class="si">= 0.25 m</span></td></tr><tr><td class="s">f</td><td><span class="nm">frequency</span>10 GHz<span class="si">= 1*10<sup>10</sup> Hz</span></td></tr><tr><td class="s">P<sub>R</sub></td><td><span class="nm">measured received power</span>−14 dBm</td></tr></table><h5>Asked</h5><p>far-field condition</p><h5>Constants</h5><table><tr><td class="s">c</td><td><span class="nm">speed of light (rounded)</span>3*10<sup>8</sup> m/s</td></tr></table><p class="pre">k = 10<sup>3</sup>&nbsp;&nbsp;M = 10<sup>6</sup>&nbsp;&nbsp;G = 10<sup>9</sup>&nbsp;&nbsp;c = 10<sup>−2</sup>&nbsp;&nbsp;m = 10<sup>−3</sup>&nbsp;&nbsp;µ = 10<sup>−6</sup>&nbsp;&nbsp;n = 10<sup>−9</sup>&nbsp;&nbsp;p = 10<sup>−12</sup></p></div><div class="path"><h5>Solution path</h5><ol><li><span class="pe">λ = c/f</span><span class="pr">→ 0.03 m</span></li><li><span class="pe">r<sub>ff</sub> = 2D²/λ</span><span class="pr">→ 4.17 m</span></li><li><span class="pe">r > r<sub>ff</sub></span><span class="pr">→ 5 m > 4.17 m ✓</span></li></ol></div></aside><!--/GIVEN--><div class="card"><h3>Phase error across the aperture vs distance</h3><svg id="ffSvg" viewBox="0 0 440 260"></svg></div></div><!--/gv-col-->
     </div>
   </section>
 
@@ -67,7 +102,7 @@
         </div>
         <div class="note">Linear check: P<sub>R</sub> = P<sub>T</sub>G<sub>T</sub>G<sub>R</sub>(&lambda;/4&pi;r)&sup2; = 10 mW&middot;43.65&middot;400&middot;(0.03/62.83)&sup2; = 0.0398 mW = &minus;14.0 dBm &check;</div>
       </div>
-      <div class="card"><h3>Link budget waterfall</h3><svg id="wfSvg" viewBox="0 0 440 260"></svg></div>
+      <div class="gv-col"><!--GIVEN--><aside class="gv-side"><div class="given"><h5>Given</h5><table><tr><td class="s">P<sub>T</sub></td><td><span class="nm">transmitter power</span>10 dBm</td></tr><tr><td class="s">G<sub>T</sub></td><td><span class="nm">transmitter gain</span>16.4 dB</td></tr><tr><td class="s">r</td><td><span class="nm">distance</span>5 m</td></tr><tr><td class="s">D</td><td><span class="nm">diameter of the receiver</span>250 mm<span class="si">= 0.25 m</span></td></tr><tr><td class="s">f</td><td><span class="nm">frequency</span>10 GHz<span class="si">= 1*10<sup>10</sup> Hz</span></td></tr><tr><td class="s">P<sub>R</sub></td><td><span class="nm">measured received power</span>−14 dBm</td></tr></table><h5>Asked</h5><p>gain of the receiving antenna G<sub>R</sub></p><h5>Constants</h5><table><tr><td class="s">c</td><td><span class="nm">speed of light (rounded)</span>3*10<sup>8</sup> m/s</td></tr></table><p class="pre">k = 10<sup>3</sup>&nbsp;&nbsp;M = 10<sup>6</sup>&nbsp;&nbsp;G = 10<sup>9</sup>&nbsp;&nbsp;c = 10<sup>−2</sup>&nbsp;&nbsp;m = 10<sup>−3</sup>&nbsp;&nbsp;µ = 10<sup>−6</sup>&nbsp;&nbsp;n = 10<sup>−9</sup>&nbsp;&nbsp;p = 10<sup>−12</sup></p></div><div class="path"><h5>Solution path</h5><ol><li><span class="pe">P<sub>R</sub> = P<sub>T</sub> + G<sub>T</sub> + G<sub>R</sub> − L<sub>fs</sub></span><span class="pr">→ Friis in dB</span></li><li><span class="pe">L<sub>fs</sub> = 20log(4πr/λ)</span><span class="pr">→ 66.42 dB</span></li><li><span class="pe">G<sub>R</sub> = P<sub>R</sub> − P<sub>T</sub> − G<sub>T</sub> + L<sub>fs</sub></span><span class="pr">→ 26.0 dB ≈ 400</span></li></ol></div></aside><!--/GIVEN--><div class="card"><h3>Link budget waterfall</h3><svg id="wfSvg" viewBox="0 0 440 260"></svg></div></div><!--/gv-col-->
     </div>
   </section>
 
@@ -82,7 +117,7 @@
         </div>
         <div class="note">The effective area is the &ldquo;catching area&rdquo;: P<sub>R</sub> = S&middot;A<sub>e,R</sub>, with the power density S = P<sub>T</sub>G<sub>T</sub>/(4&pi;r&sup2;) = 10<sup>&minus;2</sup>&middot;43.65/(314.2) = 1.39 mW/m&sup2; &rArr; P<sub>R</sub> = 1.39&middot;0.0287 = 0.0398 mW &check;</div>
       </div>
-      <div class="card"><h3>Physical vs effective area (receiver)</h3><svg id="aeSvg" viewBox="0 0 440 260"></svg></div>
+      <div class="gv-col"><!--GIVEN--><aside class="gv-side"><div class="given"><h5>Given</h5><table><tr><td class="s">P<sub>T</sub></td><td><span class="nm">transmitter power</span>10 dBm</td></tr><tr><td class="s">G<sub>T</sub></td><td><span class="nm">transmitter gain</span>16.4 dB</td></tr><tr><td class="s">r</td><td><span class="nm">distance</span>5 m</td></tr><tr><td class="s">D</td><td><span class="nm">diameter of the receiver</span>250 mm<span class="si">= 0.25 m</span></td></tr><tr><td class="s">f</td><td><span class="nm">frequency</span>10 GHz<span class="si">= 1*10<sup>10</sup> Hz</span></td></tr><tr><td class="s">P<sub>R</sub></td><td><span class="nm">measured received power</span>−14 dBm</td></tr></table><h5>Asked</h5><p>effective areas A<sub>e,T</sub> and A<sub>e,R</sub></p><h5>Constants</h5><table><tr><td class="s">c</td><td><span class="nm">speed of light (rounded)</span>3*10<sup>8</sup> m/s</td></tr></table><p class="pre">k = 10<sup>3</sup>&nbsp;&nbsp;M = 10<sup>6</sup>&nbsp;&nbsp;G = 10<sup>9</sup>&nbsp;&nbsp;c = 10<sup>−2</sup>&nbsp;&nbsp;m = 10<sup>−3</sup>&nbsp;&nbsp;µ = 10<sup>−6</sup>&nbsp;&nbsp;n = 10<sup>−9</sup>&nbsp;&nbsp;p = 10<sup>−12</sup></p></div><div class="path"><h5>Solution path</h5><ol><li><span class="pe">G<sub>T</sub> = 10<sup>16.4/10</sup></span><span class="pr">→ 43.65</span></li><li><span class="pe">A<sub>e</sub> = Gλ²/(4π)</span></li><li class="par"><span class="pe">A<sub>e,T</sub></span><span class="pr">→ 3.13*10<sup>−3</sup> m²</span></li><li class="par"><span class="pe">A<sub>e,R</sub></span><span class="pr">→ 2.87*10<sup>−2</sup> m²</span></li></ol></div></aside><!--/GIVEN--><div class="card"><h3>Physical vs effective area (receiver)</h3><svg id="aeSvg" viewBox="0 0 440 260"></svg></div></div><!--/gv-col-->
     </div>
   </section>
 
@@ -96,7 +131,7 @@
         </div>
         <div class="note">Typical for a reflector or horn (50&ndash;70 %): tapered illumination, spill-over and blockage keep it below 100 %. A uniformly illuminated, lossless aperture would reach 100 % (G = 4&pi;A/&lambda;&sup2; = 685 = 28.4 dBi).</div>
       </div>
-      <div class="card"><div class="readout" id="dOut"></div></div>
+      <div class="gv-col"><!--GIVEN--><aside class="gv-side"><div class="given"><h5>Given</h5><table><tr><td class="s">P<sub>T</sub></td><td><span class="nm">transmitter power</span>10 dBm</td></tr><tr><td class="s">G<sub>T</sub></td><td><span class="nm">transmitter gain</span>16.4 dB</td></tr><tr><td class="s">r</td><td><span class="nm">distance</span>5 m</td></tr><tr><td class="s">D</td><td><span class="nm">diameter of the receiver</span>250 mm<span class="si">= 0.25 m</span></td></tr><tr><td class="s">f</td><td><span class="nm">frequency</span>10 GHz<span class="si">= 1*10<sup>10</sup> Hz</span></td></tr><tr><td class="s">P<sub>R</sub></td><td><span class="nm">measured received power</span>−14 dBm</td></tr></table><h5>Asked</h5><p>aperture efficiency ε<sub>ap</sub> of the receiver</p><p class="pre">k = 10<sup>3</sup>&nbsp;&nbsp;M = 10<sup>6</sup>&nbsp;&nbsp;G = 10<sup>9</sup>&nbsp;&nbsp;c = 10<sup>−2</sup>&nbsp;&nbsp;m = 10<sup>−3</sup>&nbsp;&nbsp;µ = 10<sup>−6</sup>&nbsp;&nbsp;n = 10<sup>−9</sup>&nbsp;&nbsp;p = 10<sup>−12</sup></p></div><div class="path"><h5>Solution path</h5><ol><li><span class="pe">A = πD²/4</span><span class="pr">→ 0.0491 m²</span></li><li><span class="pe">ε<sub>ap</sub> = A<sub>e,R</sub>/A</span><span class="pr">→ 58.4 %</span></li></ol></div></aside><!--/GIVEN--><div class="card"><div class="readout" id="dOut"></div></div></div><!--/gv-col-->
     </div>
   </section>
 

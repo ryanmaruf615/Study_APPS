@@ -5,7 +5,42 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Field Theory &mdash; Exercise 9 Interactive</title>
 @@CSS@@
-<!-- OLDSTEPS-CSS:BEGIN --><style>.eqline .c.st{background:#1d3a5c;color:#9fd0ff;border-radius:4px;padding:0 5px;margin-right:6px;font-size:.78em;text-transform:uppercase;letter-spacing:.06em}.eqline+.eqline{margin-top:4px}</style><!-- OLDSTEPS-CSS:END --></head>
+<!-- OLDSTEPS-CSS:BEGIN --><style>.eqline .c.st{background:#1d3a5c;color:#9fd0ff;border-radius:4px;padding:0 5px;margin-right:6px;font-size:.78em;text-transform:uppercase;letter-spacing:.06em}.eqline+.eqline{margin-top:4px}</style><!-- OLDSTEPS-CSS:END --><!-- OLDGIVEN-CSS:BEGIN --><style>
+/* "Given" box beside each task (tools/new_exercises/given_boxes.py) */
+  .gv{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:18px;align-items:start}
+  .gv-side{position:sticky;top:12px}
+  .gv-col{display:flex;flex-direction:column;gap:18px;min-width:0}
+  .gv-col .gv-side{position:static}
+  .given{background:#111a24;border:1px solid #2c3f57;border-left:4px solid #7aa2f7;border-radius:12px;padding:10px 14px 12px;color:#dbe5f0;font-size:14px}
+  .given h5{margin:8px 0 4px;font:700 11px 'Spline Sans Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:#9cc0ff}
+  .given h5:first-child{margin-top:0}
+  .given table{width:100%;border-collapse:collapse}
+  .given td{padding:3px 0;vertical-align:top;border-bottom:1px dashed #263446;line-height:1.45}
+  .given .nm{display:block;color:#8a9bb0;font-size:12px;line-height:1.3;margin-bottom:1px}
+  .given td.s{width:68px;padding-right:8px;color:#ffd479;font-weight:600;white-space:nowrap}
+  .given .si{display:block;color:#7fe6cf;font:13px 'Spline Sans Mono',monospace}
+  .given p{margin:2px 0}
+  .given p.pre{margin-top:10px;padding-top:6px;border-top:1px solid #263446;color:#8a9bb0;font:11.5px/1.6 'Spline Sans Mono',monospace}
+  .path{margin-top:14px;background:#12181f;border:1px solid #2f4a3f;border-left:4px solid #4fd1c5;border-radius:12px;padding:10px 14px 12px;color:#dbe5f0}
+  .path h5{margin:0 0 8px;font:700 11px 'Spline Sans Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:#7fe6cf}
+  .path ol{list-style:none;margin:0;padding:0;counter-reset:ps}
+  .path li{position:relative;counter-increment:ps;padding:0 0 14px 30px}
+  .path li::before{content:counter(ps);position:absolute;left:0;top:1px;width:20px;height:20px;border-radius:50%;background:#4fd1c5;color:#0b1716;font:700 11px/20px 'Spline Sans Mono',monospace;text-align:center}
+  .path li:not(:last-child)::after{content:"";position:absolute;left:9px;top:23px;bottom:3px;border-left:2px solid #2f6b62}
+  .path li:not(:last-child) .pe::after{content:" ↓";color:#4fd1c5;display:none}
+  .path h5.k{margin:4px 0 4px;padding-top:8px;border-top:1px solid #23403b}
+  .path table.key{width:100%;border-collapse:collapse;font-size:12.5px}
+  .path table.key td{padding:2px 0;vertical-align:top;border-bottom:1px dashed #223a36;color:#b9c7d6;line-height:1.4}
+  .path table.key td.s{width:72px;padding-right:8px;color:#ffe3a3;font:12.5px 'Spline Sans Mono',monospace;white-space:nowrap}
+  .path li.par{margin-left:18px}
+  .path li.par::before{background:#ffd479;content:"↳";font-size:12px}
+  .path .pe{display:block;font:13px/1.5 'Spline Sans Mono',monospace;color:#ffe3a3}
+  .path .pr{display:block;font:13px/1.5 'Spline Sans Mono',monospace;color:#7fe6cf}
+  .path li:last-child .pr{font-weight:700}
+  .eqline .c.st{background:#1d3a5c;color:#9fd0ff;border-color:#2f5f8f}
+  @media(max-width:1000px){.gv{grid-template-columns:1fr}.gv-side{position:static;order:-1}}
+  @media(max-width:880px){.gv-col{display:contents}}
+</style><!-- OLDGIVEN-CSS:END --></head>
 <body>
 <div class="wrap">
   <header class="hero">
@@ -74,10 +109,10 @@
         </div>
         <div class="note">Only 3.6 % of the input power is radiated &mdash; 96 % heats the antenna. For reception this matters less (the receiver noise is dominated by atmospheric noise at 1 MHz), which is why such short AM antennas still work.</div>
       </div>
-      <div class="card">
+      <div class="gv-col"><!--GIVEN--><aside class="gv-side"><div class="given"><h5>Given</h5><table><tr><td class="s">l</td><td><span class="nm">antenna length</span>1.575 m</td></tr><tr><td class="s">d</td><td><span class="nm">wire diameter</span>0.159 cm<span class="si">= 1.59*10<sup>−3</sup> m</span></td></tr><tr><td class="s">a</td><td><span class="nm">wire radius a = d/2</span>0.0795 cm<span class="si">= 7.95*10<sup>−4</sup> m</span></td></tr><tr><td class="s">σ</td><td><span class="nm">conductivity of steel</span>2*10<sup>6</sup> S/m</td></tr><tr><td class="s">μ</td><td><span class="nm">permeability</span>μ<sub>0</sub></td></tr><tr><td class="s">f</td><td><span class="nm">frequency, part a</span>1 MHz<span class="si">= 1*10<sup>6</sup> Hz</span></td></tr></table><h5>Asked</h5><p>radiation efficiency ε<sub>rad</sub> at 1 MHz (short dipole)</p><h5>Constants</h5><table><tr><td class="s">c</td><td><span class="nm">speed of light (rounded)</span>3*10<sup>8</sup> m/s</td></tr><tr><td class="s">μ<sub>0</sub></td><td><span class="nm">permeability of vacuum</span>4π*10<sup>−7</sup> = 1.2566*10<sup>−6</sup> H/m</td></tr></table><p class="pre">k = 10<sup>3</sup>&nbsp;&nbsp;M = 10<sup>6</sup>&nbsp;&nbsp;G = 10<sup>9</sup>&nbsp;&nbsp;c = 10<sup>−2</sup>&nbsp;&nbsp;m = 10<sup>−3</sup>&nbsp;&nbsp;µ = 10<sup>−6</sup>&nbsp;&nbsp;n = 10<sup>−9</sup>&nbsp;&nbsp;p = 10<sup>−12</sup></p></div><div class="path"><h5>Solution path</h5><ol><li><span class="pe">λ = c/f</span><span class="pr">→ 300 m</span></li><li><span class="pe">l/λ</span><span class="pr">→ 5.25*10<sup>−3</sup> ≪ 0.1</span></li><li><span class="pe">R<sub>rad,s</sub> = 20π²(l/λ)²</span><span class="pr">→ 5.44*10<sup>−3</sup> Ω</span></li><li><span class="pe">R<sub>s</sub> = √(ωμ<sub>0</sub>/(2σ))</span><span class="pr">→ 1.405*10<sup>−3</sup> Ω</span></li><li><span class="pe">R<sub>L,i</sub> = (l/(2πa))*R<sub>s</sub></span><span class="pr">→ 0.443 Ω</span></li><li><span class="pe">R<sub>L,s</sub> = R<sub>L,i</sub>/3</span><span class="pr">→ 0.148 Ω</span></li><li><span class="pe">ε<sub>rad</sub> = R<sub>rad,s</sub>/(R<sub>rad,s</sub> + R<sub>L,s</sub>)</span><span class="pr">→ 3.6 % (−14.5 dB)</span></li></ol></div></aside><!--/GIVEN--><div class="card">
         <h3>Where does the power go? (1 MHz)</h3>
         <svg id="pieA" viewBox="0 0 440 240"></svg>
-      </div>
+      </div></div><!--/gv-col-->
     </div>
   </section>
 
@@ -94,10 +129,10 @@
         <div class="note">Going from 1 to 20 MHz: R<sub>rad</sub> grows by 20&sup2; = 400, R<sub>L</sub> only by &radic;20 = 4.47 &rArr; the efficiency jumps from 3.6 % to 76.7 %.</div>
         <div class="warn">If the loss resistance of the uniform-current (ideal) dipole is used instead (R<sub>L</sub> = R<sub>L,i</sub>), the results are 1.2 % and 52.4 %. Use the short-dipole value R<sub>L,s</sub> = R<sub>L,i</sub>/3 as the exercise asks for the short-dipole model.</div>
       </div>
-      <div class="card">
+      <div class="gv-col"><!--GIVEN--><aside class="gv-side"><div class="given"><h5>Given</h5><table><tr><td class="s">l</td><td><span class="nm">antenna length</span>1.575 m</td></tr><tr><td class="s">d</td><td><span class="nm">wire diameter</span>0.159 cm<span class="si">= 1.59*10<sup>−3</sup> m</span></td></tr><tr><td class="s">a</td><td><span class="nm">wire radius a = d/2</span>0.0795 cm<span class="si">= 7.95*10<sup>−4</sup> m</span></td></tr><tr><td class="s">σ</td><td><span class="nm">conductivity of steel</span>2*10<sup>6</sup> S/m</td></tr><tr><td class="s">μ</td><td><span class="nm">permeability</span>μ<sub>0</sub></td></tr><tr><td class="s">f</td><td><span class="nm">frequency, part b</span>20 MHz<span class="si">= 2*10<sup>7</sup> Hz</span></td></tr></table><h5>Asked</h5><p>radiation efficiency ε<sub>rad</sub> at 20 MHz (short dipole)</p><h5>Constants</h5><table><tr><td class="s">c</td><td><span class="nm">speed of light (rounded)</span>3*10<sup>8</sup> m/s</td></tr><tr><td class="s">μ<sub>0</sub></td><td><span class="nm">permeability of vacuum</span>4π*10<sup>−7</sup> = 1.2566*10<sup>−6</sup> H/m</td></tr></table><p class="pre">k = 10<sup>3</sup>&nbsp;&nbsp;M = 10<sup>6</sup>&nbsp;&nbsp;G = 10<sup>9</sup>&nbsp;&nbsp;c = 10<sup>−2</sup>&nbsp;&nbsp;m = 10<sup>−3</sup>&nbsp;&nbsp;µ = 10<sup>−6</sup>&nbsp;&nbsp;n = 10<sup>−9</sup>&nbsp;&nbsp;p = 10<sup>−12</sup></p></div><div class="path"><h5>Solution path</h5><ol><li><span class="pe">λ = c/f</span><span class="pr">→ 15 m</span></li><li><span class="pe">l/λ</span><span class="pr">→ 0.105 ≈ 0.1</span></li><li><span class="pe">R<sub>rad,s</sub> = 20π²(l/λ)²</span><span class="pr">→ 2.176 Ω</span></li><li><span class="pe">R<sub>s</sub> = √(ωμ<sub>0</sub>/(2σ))</span><span class="pr">→ 6.283*10<sup>−3</sup> Ω</span></li><li><span class="pe">R<sub>L,i</sub> = (l/(2πa))*R<sub>s</sub></span><span class="pr">→ 1.981 Ω</span></li><li><span class="pe">R<sub>L,s</sub> = R<sub>L,i</sub>/3</span><span class="pr">→ 0.660 Ω</span></li><li><span class="pe">ε<sub>rad</sub> = R<sub>rad,s</sub>/(R<sub>rad,s</sub> + R<sub>L,s</sub>)</span><span class="pr">→ 76.7 % (−1.15 dB)</span></li></ol></div></aside><!--/GIVEN--><div class="card">
         <h3>Where does the power go? (20 MHz)</h3>
         <svg id="pieB" viewBox="0 0 440 240"></svg>
-      </div>
+      </div></div><!--/gv-col-->
     </div>
   </section>
 

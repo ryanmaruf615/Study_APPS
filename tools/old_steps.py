@@ -87,14 +87,44 @@ def chain_lines(piece, fs):
     out.append(eq(f'{lhs} = {rest[0]}'))
     for r in rest[1:-1]:
         out.append(eq(f'= {r}'))
-    out.append(eq(f'{lhs} = {rest[-1]}', 'res'))
+    long_lhs = len(plain(lhs)) > 14 or ':' in plain_sp(lhs)
+    out.append(eq(f'= {rest[-1]}' if long_lhs else f'{lhs} = {rest[-1]}', 'res'))
     return out
+
+
+CMP = re.compile(r'\s(?:&gt;|&lt;|>|<|≫|≪|»|«|&raquo;|&laquo;|&Gt;|&Lt;)\s')
+
+
+def split_compare(p):
+    """'a = b = 1.6 > c = 1.5' -> ['a = b = 1.6', '> c = 1.5'] (comparison with a second equation)"""
+    t = re.sub(r'<[^>]+>', lambda m: ' ' * len(m.group(0)), p)   # hide tags, keep positions
+    for m in CMP.finditer(t):
+        if ' = ' in t[:m.start()] and ' = ' in t[m.end():]:
+            return [p[:m.start()].strip(), p[m.start():].strip()]
+    return [p]
+
+
+def split_results(p):
+    """'a = 1, b = 2' -> ['a = 1', 'b = 2'] (only where the part after ', ' is its own short equation)"""
+    parts = split_top(p, ', ')
+    out = []
+    for q in parts:
+        b = split_top(q)
+        new_eq = len(b) >= 2 and len(plain(b[0])) <= 12 and not re.search(r'\b(check|with|if|for|where|and|on|in)\b', plain_sp(b[0]))
+        if out and new_eq:
+            out.append(q)
+        elif out:
+            out[-1] += ', ' + q
+        else:
+            out.append(q)
+    return out if all(' = ' in x for x in out) else [p]
 
 
 def convert_step(step):
     if 'class="c st"' in step:
         return step
     fs = formulas(step)
+    started = set()
 
     def line(m):
         inner = m.group(2)
@@ -106,7 +136,19 @@ def convert_step(step):
                 q = clean(q)
                 if not q:
                     continue
-                lines = chain_lines(q, fs)
+                lines = []
+                for r in [z for y in split_compare(q) for z in split_results(y)]:
+                    if re.match(r'(?:&gt;|&lt;|>|<|≫|≪|»|«|&raquo;|&laquo;)\s', r):
+                        lines.append(eq(r))
+                        continue
+                    ls = chain_lines(r, fs)
+                    key = plain(split_top(r)[0])
+                    if 'class="c st"' in ls[0] and key in started:
+                        ls = ls[1:]
+                    started.add(key)
+                    lines += ls
+                if not lines:
+                    continue
                 if k > 0 and 'class="c st"' not in lines[0]:
                     lines[0] = lines[0].replace('">', '">⇒ ', 1)
                 out += lines

@@ -118,7 +118,42 @@
     padding:11px 14px;font-size:13.5px;color:#bfe3da;margin:14px 0}
 .eqline.f{border-left-color:#ffb347;background:#18150f}.eqline.f .c{color:#ffb347;font-weight:700;margin-right:6px;text-transform:uppercase;font-size:11px;letter-spacing:.06em}
 </style>
-<!-- OLDSTEPS-CSS:BEGIN --><style>.eqline .c.st{background:#1d3a5c;color:#9fd0ff;border-radius:4px;padding:0 5px;margin-right:6px;font-size:.78em;text-transform:uppercase;letter-spacing:.06em}.eqline+.eqline{margin-top:4px}</style><!-- OLDSTEPS-CSS:END --><!-- STACKFRAC-CSS:BEGIN --><style>.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 .14em;line-height:1.15}.fr>.nu{padding:0 .2em .08em}.fr>.de{padding:.1em .2em 0;border-top:1.5px solid currentColor}.fr .fr{font-size:.92em}</style><!-- STACKFRAC-CSS:END --></head>
+<!-- OLDSTEPS-CSS:BEGIN --><style>.eqline .c.st{background:#1d3a5c;color:#9fd0ff;border-radius:4px;padding:0 5px;margin-right:6px;font-size:.78em;text-transform:uppercase;letter-spacing:.06em}.eqline+.eqline{margin-top:4px}</style><!-- OLDSTEPS-CSS:END --><!-- OLDGIVEN-CSS:BEGIN --><style>
+/* "Given" box beside each task (tools/new_exercises/given_boxes.py) */
+  .gv{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:18px;align-items:start}
+  .gv-side{position:sticky;top:12px}
+  .gv-col{display:flex;flex-direction:column;gap:18px;min-width:0}
+  .gv-col .gv-side{position:static}
+  .given{background:#111a24;border:1px solid #2c3f57;border-left:4px solid #7aa2f7;border-radius:12px;padding:10px 14px 12px;color:#dbe5f0;font-size:14px}
+  .given h5{margin:8px 0 4px;font:700 11px 'Spline Sans Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:#9cc0ff}
+  .given h5:first-child{margin-top:0}
+  .given table{width:100%;border-collapse:collapse}
+  .given td{padding:3px 0;vertical-align:top;border-bottom:1px dashed #263446;line-height:1.45}
+  .given .nm{display:block;color:#8a9bb0;font-size:12px;line-height:1.3;margin-bottom:1px}
+  .given td.s{width:68px;padding-right:8px;color:#ffd479;font-weight:600;white-space:nowrap}
+  .given .si{display:block;color:#7fe6cf;font:13px 'Spline Sans Mono',monospace}
+  .given p{margin:2px 0}
+  .given p.pre{margin-top:10px;padding-top:6px;border-top:1px solid #263446;color:#8a9bb0;font:11.5px/1.6 'Spline Sans Mono',monospace}
+  .path{margin-top:14px;background:#12181f;border:1px solid #2f4a3f;border-left:4px solid #4fd1c5;border-radius:12px;padding:10px 14px 12px;color:#dbe5f0}
+  .path h5{margin:0 0 8px;font:700 11px 'Spline Sans Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:#7fe6cf}
+  .path ol{list-style:none;margin:0;padding:0;counter-reset:ps}
+  .path li{position:relative;counter-increment:ps;padding:0 0 14px 30px}
+  .path li::before{content:counter(ps);position:absolute;left:0;top:1px;width:20px;height:20px;border-radius:50%;background:#4fd1c5;color:#0b1716;font:700 11px/20px 'Spline Sans Mono',monospace;text-align:center}
+  .path li:not(:last-child)::after{content:"";position:absolute;left:9px;top:23px;bottom:3px;border-left:2px solid #2f6b62}
+  .path li:not(:last-child) .pe::after{content:" ↓";color:#4fd1c5;display:none}
+  .path h5.k{margin:4px 0 4px;padding-top:8px;border-top:1px solid #23403b}
+  .path table.key{width:100%;border-collapse:collapse;font-size:12.5px}
+  .path table.key td{padding:2px 0;vertical-align:top;border-bottom:1px dashed #223a36;color:#b9c7d6;line-height:1.4}
+  .path table.key td.s{width:72px;padding-right:8px;color:#ffe3a3;font:12.5px 'Spline Sans Mono',monospace;white-space:nowrap}
+  .path li.par{margin-left:18px}
+  .path li.par::before{background:#ffd479;content:"↳";font-size:12px}
+  .path .pe{display:block;font:13px/1.5 'Spline Sans Mono',monospace;color:#ffe3a3}
+  .path .pr{display:block;font:13px/1.5 'Spline Sans Mono',monospace;color:#7fe6cf}
+  .path li:last-child .pr{font-weight:700}
+  .eqline .c.st{background:#1d3a5c;color:#9fd0ff;border-color:#2f5f8f}
+  @media(max-width:1000px){.gv{grid-template-columns:1fr}.gv-side{position:static;order:-1}}
+  @media(max-width:880px){.gv-col{display:contents}}
+</style><!-- OLDGIVEN-CSS:END --><!-- STACKFRAC-CSS:BEGIN --><style>.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 .14em;line-height:1.15}.fr>.nu{padding:0 .2em .08em}.fr>.de{padding:.1em .2em 0;border-top:1.5px solid currentColor}.fr .fr{font-size:.92em}</style><!-- STACKFRAC-CSS:END --></head>
 <body>
 <!-- SLIDE-CHECK:BEGIN -->
 <details open id="slide-check" style="max-width:1100px;margin:14px auto 6px;padding:12px 16px;border:1px solid #2f5f56;border-left:4px solid #5fd0bd;border-radius:12px;background:#0f1f1d;color:#d8efe9;font:14px/1.55 Inter,Segoe UI,system-ui,sans-serif;position:relative;z-index:2"><summary style="cursor:pointer;font-weight:700;color:#5fd0bd">✓ Slide check — the solution on this page uses only the professor’s slides</summary><ul style="margin:8px 0 0;padding-left:20px"><li style="margin:3px 0"><a href="/page/lecture-2#s2-20" target="_top" style="color:#7fd9c8">2.20</a> Jones vector, circular polarization — (1, j) = left-hand circular</li><li style="margin:3px 0"><a href="/page/lecture-2#s2-4" target="_top" style="color:#7fd9c8">2.4</a> Maxwell in phasor form, curl E = −jωμH (H from E, part b)</li><li style="margin:3px 0"><a href="/page/lecture-2#s2-15" target="_top" style="color:#7fd9c8">2.15</a> wave impedance Z = E/H = √(μ/ε)</li><li style="margin:3px 0"><a href="/page/lecture-2#s2-6" target="_top" style="color:#7fd9c8">2.6</a> forward wave e<sup>−jkz</sup>, backward (reflected) wave e<sup>+jkz</sup></li><li style="margin:3px 0"><a href="/page/lecture-3#s3-1" target="_top" style="color:#7fd9c8">3.1</a> tangential E and H continuous</li><li style="margin:3px 0"><a href="/page/lecture-3#s3-3" target="_top" style="color:#7fd9c8">3.3</a> fields in region I and II with r and t</li><li style="margin:3px 0"><a href="/page/lecture-3#s3-4" target="_top" style="color:#7fd9c8">3.4</a> r = (Z₂ − Z₁)/(Z₂ + Z₁), t = 2Z₂/(Z₂ + Z₁)</li><li style="margin:3px 0"><a href="/page/lecture-2#s2-29" target="_top" style="color:#7fd9c8">2.29</a> good-conductor α ≈ √(ωμσ/2) and <a href="/page/lecture-2#s2-32" target="_top" style="color:#7fd9c8">2.32</a> δ = 1/α (twist with a metal)</li></ul><div style="margin-top:10px;padding:8px 12px;border-radius:9px;background:#2a1d0c;border:1px solid #5a4318;color:#f3dcae"><b>Not on the slides — background only, do not use as the exam method:</b><ul style="margin:6px 0 0;padding-left:20px"><li style="margin:3px 0">Power fractions T = |t|²·Z₁/Z₂ and the power-balance plots — the slides only say “these coefficients are for amplitude, not for power” (slide 3.3).</li></ul></div></details>
@@ -195,7 +230,7 @@
         <div class="note">Because x leads with <b>cos</b> and y lags by <b>sin</b>, the tip of the E-vector traces a <b>circle</b> as it moves in z &mdash; the circular polarization the slides write as the <span class="muted">(1, &plusmn;j)/&radic;2</span> form.</div>
       </div>
 
-      <div class="card">
+      <div class="gv-col"><!--GIVEN--><aside class="gv-side"><div class="given"><h5>Given</h5><table><tr><td class="s">E<sub>i</sub></td><td><span class="nm">incident electric field</span>E<sub>0</sub>(x + jy) e<sup>j(ωt − k<sub>z</sub> z)</sup></td></tr></table><h5>Asked</h5><p>real-valued field Re{E<sub>i</sub>}</p><p class="pre">k = 10<sup>3</sup>&nbsp;&nbsp;M = 10<sup>6</sup>&nbsp;&nbsp;G = 10<sup>9</sup>&nbsp;&nbsp;c = 10<sup>−2</sup>&nbsp;&nbsp;m = 10<sup>−3</sup>&nbsp;&nbsp;µ = 10<sup>−6</sup>&nbsp;&nbsp;n = 10<sup>−9</sup>&nbsp;&nbsp;p = 10<sup>−12</sup></p></div><div class="path"><h5>Solution path</h5><ol><li><span class="pe">j = e<sup>jπ/2</sup></span><span class="pr">→ j as a phase</span></li><li><span class="pe">E<sub>i</sub> = E<sub>0</sub> x e<sup>−jk<sub>z</sub> z</sup> + E<sub>0</sub> y e<sup>j(π/2 − k<sub>z</sub> z)</sup></span><span class="pr">→ e<sup>jωt</sup> dropped</span></li><li><span class="pe">Re{e<sup>jφ</sup>} = cos φ</span></li><li><span class="pe">cos(<span class="fr"><span class="nu">π</span><span class="de">2</span></span> − x) = sin x</span></li><li><span class="pe">Re{E<sub>i</sub>} = E<sub>0</sub> x cos(k<sub>z</sub> z) + E<sub>0</sub> y sin(k<sub>z</sub> z)</span><span class="pr">→ circular</span></li></ol></div></aside><!--/GIVEN--><div class="card">
         <h3>Watch the E-vector rotate</h3>
         <p class="muted" style="margin-top:0;font-size:13.5px">The amber arrow is the real E-field tip in the x&ndash;y plane at the slice z you choose. As z advances, it spirals &mdash; that&rsquo;s the corkscrew of a circular wave.</p>
         <svg id="svgA" viewBox="0 0 420 300"></svg>
@@ -210,7 +245,7 @@
           <span><i class="dot" style="background:var(--ref)"></i> E<sub>x</sub> = cos</span>
           <span><i class="dot" style="background:var(--tra)"></i> E<sub>y</sub> = sin</span>
         </div>
-      </div>
+      </div></div><!--/gv-col-->
     </div>
   </section>
 
@@ -231,13 +266,13 @@
           </div>
           <div class="step"><h4>Impedance Z = E/H</h4>
             <div class="eqline f"><span class="c">formula</span> Z = <span class="fr"><span class="nu">E</span><span class="de">H</span></span> (wave impedance)&nbsp;&nbsp;;&nbsp;&nbsp;k = ω√(με)</div><div class="eqline"><span class="c st">start</span> Z = <span class="fr"><span class="nu">E</span><span class="de">H</span></span> (wave impedance)</div><div class="eqline">Z = <span class="fr"><span class="nu">E<sub>x</sub></span><span class="de">H<sub>y</sub></span></span></div><div class="eqline res">Z = <span class="fr"><span class="nu">&omega;&mu;</span><span class="de">k<sub>z</sub></span></span></div>
-            <div class="eqline res">with k = &omega;&radic;(&mu;&epsilon;)</div><div class="eqline"><span class="c st">start</span> Z = <span class="fr"><span class="nu">E</span><span class="de">H</span></span> (wave impedance)</div><div class="eqline res">Z = &radic;(<span class="fr"><span class="nu">&mu;</span><span class="de">&epsilon;</span></span>) <span class="c">// matches the sheet</span></div>
+            <div class="eqline res">with k = &omega;&radic;(&mu;&epsilon;)</div><div class="eqline res">⇒ Z = &radic;(<span class="fr"><span class="nu">&mu;</span><span class="de">&epsilon;</span></span>) <span class="c">// matches the sheet</span></div>
           </div>
         </div>
         <div class="note">In free space Z = &radic;(&mu;<sub>0</sub>/&epsilon;<sub>0</sub>) &asymp; <b>377 &Omega;</b>. Both <b>Z = &radic;(&mu;/&epsilon;)</b> and <b>k = &omega;&radic;(&mu;&epsilon;)</b> are printed on your exam sheet &mdash; no extra formulas needed.</div>
       </div>
 
-      <div class="card">
+      <div class="gv-col"><!--GIVEN--><aside class="gv-side"><div class="given"><h5>Given</h5><table><tr><td class="s">E</td><td><span class="nm">electric field (linear, x only)</span>E<sub>0</sub> x e<sup>−jk<sub>z</sub> z</sup><span class="si">E<sub>y</sub> = 0</span></td></tr><tr><td class="s">μ, ε</td><td><span class="nm">material of the medium</span>μ, ε</td></tr></table><h5>Asked</h5><p>magnetic field H and wave impedance Z</p><p class="pre">k = 10<sup>3</sup>&nbsp;&nbsp;M = 10<sup>6</sup>&nbsp;&nbsp;G = 10<sup>9</sup>&nbsp;&nbsp;c = 10<sup>−2</sup>&nbsp;&nbsp;m = 10<sup>−3</sup>&nbsp;&nbsp;µ = 10<sup>−6</sup>&nbsp;&nbsp;n = 10<sup>−9</sup>&nbsp;&nbsp;p = 10<sup>−12</sup></p></div><div class="path"><h5>Solution path</h5><ol><li><span class="pe">curl E = −jωμH</span><span class="pr">→ Faraday</span></li><li><span class="pe">(curl E)<sub>y</sub> = <span class="fr"><span class="nu">∂E<sub>x</sub></span><span class="de">∂z</span></span></span><span class="pr">→ only term left</span></li><li><span class="pe"><span class="fr"><span class="nu">∂E<sub>x</sub></span><span class="de">∂z</span></span> = −jk<sub>z</sub> E<sub>x</sub></span></li><li><span class="pe">H<sub>y</sub> = (<span class="fr"><span class="nu">k<sub>z</sub></span><span class="de">ωμ</span></span>) E<sub>0</sub> e<sup>−jk<sub>z</sub> z</sup></span></li><li><span class="pe">Z = <span class="fr"><span class="nu">E<sub>x</sub></span><span class="de">H<sub>y</sub></span></span> = <span class="fr"><span class="nu">ωμ</span><span class="de">k<sub>z</sub></span></span></span></li><li><span class="pe">k<sub>z</sub> = ω√(με)</span></li><li><span class="pe">Z = √(<span class="fr"><span class="nu">μ</span><span class="de">ε</span></span>)</span></li></ol></div></aside><!--/GIVEN--><div class="card">
         <h3>E and H, locked together</h3>
         <p class="muted" style="margin-top:0;font-size:13.5px">E (amber) and H (teal) are in phase, perpendicular, and travel together in +z. Change the medium and watch the wavelength &amp; the E/H amplitude ratio (= impedance) change.</p>
         <svg id="svgB" viewBox="0 0 420 240"></svg>
@@ -251,7 +286,7 @@
           <div class="stat"><div class="k">Impedance Z</div><div class="v" id="zout" style="color:var(--inc)">377 &Omega;</div></div>
           <div class="stat"><div class="k">wavelength (rel.)</div><div class="v" id="lamout" style="color:var(--tra)">1.00</div></div>
         </div>
-      </div>
+      </div></div><!--/gv-col-->
     </div>
   </section>
 
@@ -270,7 +305,7 @@
         <div class="note">Sanity checks: if Z<sub>2</sub>=Z<sub>1</sub> &rArr; r=0, t=1 (no reflection). If Z<sub>2</sub>=0 (perfect conductor) &rArr; r=&minus;1, t=0 (full reflection, phase flip).</div>
       </div>
 
-      <div class="card">
+      <div class="gv-col"><!--GIVEN--><aside class="gv-side"><div class="given"><h5>Given</h5><table><tr><td class="s">Z<sub>1</sub></td><td><span class="nm">wave impedance, medium 1</span>Z<sub>1</sub></td></tr><tr><td class="s">Z<sub>2</sub></td><td><span class="nm">wave impedance, medium 2</span>Z<sub>2</sub></td></tr><tr><td class="s">z = 0</td><td><span class="nm">position of the interface</span>boundary</td></tr></table><h5>Asked</h5><p>reflection coefficient r and transmission coefficient t</p><p class="pre">k = 10<sup>3</sup>&nbsp;&nbsp;M = 10<sup>6</sup>&nbsp;&nbsp;G = 10<sup>9</sup>&nbsp;&nbsp;c = 10<sup>−2</sup>&nbsp;&nbsp;m = 10<sup>−3</sup>&nbsp;&nbsp;µ = 10<sup>−6</sup>&nbsp;&nbsp;n = 10<sup>−9</sup>&nbsp;&nbsp;p = 10<sup>−12</sup></p></div><div class="path"><h5>Solution path</h5><ol><li><span class="pe">1 + r = t</span><span class="pr">→ tangential E continuous</span></li><li><span class="pe"><span class="fr"><span class="nu">1 − r</span><span class="de">Z<sub>1</sub></span></span> = <span class="fr"><span class="nu">t</span><span class="de">Z<sub>2</sub></span></span></span><span class="pr">→ tangential H continuous</span></li><li><span class="pe">r = <span class="fr"><span class="nu">Z<sub>2</sub> − Z<sub>1</sub></span><span class="de">Z<sub>2</sub> + Z<sub>1</sub></span></span></span></li><li><span class="pe">t = <span class="fr"><span class="nu">2Z<sub>2</sub></span><span class="de">Z<sub>1</sub> + Z<sub>2</sub></span></span></span></li></ol></div></aside><!--/GIVEN--><div class="card">
         <h3>Two media, one boundary</h3>
         <p class="muted" style="margin-top:0;font-size:13.5px">Slide the impedance of medium 2. See how much wave bounces back (pink) vs passes through (teal). The boundary is the vertical line.</p>
         <svg id="svgC" viewBox="0 0 420 240"></svg>
@@ -286,7 +321,7 @@
           <div class="stat"><div class="k">power refl. |r|&sup2;</div><div class="v" id="rpow">0%</div></div>
           <div class="stat"><div class="k">power trans. 1&minus;|r|&sup2;</div><div class="v" id="tpow">100%</div></div>
         </div>
-      </div>
+      </div></div><!--/gv-col-->
     </div>
   </section>
 

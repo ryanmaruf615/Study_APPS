@@ -127,7 +127,42 @@
   .pill{display:inline-block;font-family:'Spline Sans Mono',monospace;font-size:11.5px;padding:2px 8px;border-radius:999px;border:1px solid var(--line);color:var(--muted);margin-right:6px}
 .eqline.f{border-left-color:#ffb347;background:#18150f}.eqline.f .c{color:#ffb347;font-weight:700;margin-right:6px;text-transform:uppercase;font-size:11px;letter-spacing:.06em}
 </style>
-<!-- OLDSTEPS-CSS:BEGIN --><style>.eqline .c.st{background:#1d3a5c;color:#9fd0ff;border-radius:4px;padding:0 5px;margin-right:6px;font-size:.78em;text-transform:uppercase;letter-spacing:.06em}.eqline+.eqline{margin-top:4px}</style><!-- OLDSTEPS-CSS:END --><!-- STACKFRAC-CSS:BEGIN --><style>.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 .14em;line-height:1.15}.fr>.nu{padding:0 .2em .08em}.fr>.de{padding:.1em .2em 0;border-top:1.5px solid currentColor}.fr .fr{font-size:.92em}</style><!-- STACKFRAC-CSS:END --></head>
+<!-- OLDSTEPS-CSS:BEGIN --><style>.eqline .c.st{background:#1d3a5c;color:#9fd0ff;border-radius:4px;padding:0 5px;margin-right:6px;font-size:.78em;text-transform:uppercase;letter-spacing:.06em}.eqline+.eqline{margin-top:4px}</style><!-- OLDSTEPS-CSS:END --><!-- OLDGIVEN-CSS:BEGIN --><style>
+/* "Given" box beside each task (tools/new_exercises/given_boxes.py) */
+  .gv{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:18px;align-items:start}
+  .gv-side{position:sticky;top:12px}
+  .gv-col{display:flex;flex-direction:column;gap:18px;min-width:0}
+  .gv-col .gv-side{position:static}
+  .given{background:#111a24;border:1px solid #2c3f57;border-left:4px solid #7aa2f7;border-radius:12px;padding:10px 14px 12px;color:#dbe5f0;font-size:14px}
+  .given h5{margin:8px 0 4px;font:700 11px 'Spline Sans Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:#9cc0ff}
+  .given h5:first-child{margin-top:0}
+  .given table{width:100%;border-collapse:collapse}
+  .given td{padding:3px 0;vertical-align:top;border-bottom:1px dashed #263446;line-height:1.45}
+  .given .nm{display:block;color:#8a9bb0;font-size:12px;line-height:1.3;margin-bottom:1px}
+  .given td.s{width:68px;padding-right:8px;color:#ffd479;font-weight:600;white-space:nowrap}
+  .given .si{display:block;color:#7fe6cf;font:13px 'Spline Sans Mono',monospace}
+  .given p{margin:2px 0}
+  .given p.pre{margin-top:10px;padding-top:6px;border-top:1px solid #263446;color:#8a9bb0;font:11.5px/1.6 'Spline Sans Mono',monospace}
+  .path{margin-top:14px;background:#12181f;border:1px solid #2f4a3f;border-left:4px solid #4fd1c5;border-radius:12px;padding:10px 14px 12px;color:#dbe5f0}
+  .path h5{margin:0 0 8px;font:700 11px 'Spline Sans Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:#7fe6cf}
+  .path ol{list-style:none;margin:0;padding:0;counter-reset:ps}
+  .path li{position:relative;counter-increment:ps;padding:0 0 14px 30px}
+  .path li::before{content:counter(ps);position:absolute;left:0;top:1px;width:20px;height:20px;border-radius:50%;background:#4fd1c5;color:#0b1716;font:700 11px/20px 'Spline Sans Mono',monospace;text-align:center}
+  .path li:not(:last-child)::after{content:"";position:absolute;left:9px;top:23px;bottom:3px;border-left:2px solid #2f6b62}
+  .path li:not(:last-child) .pe::after{content:" ↓";color:#4fd1c5;display:none}
+  .path h5.k{margin:4px 0 4px;padding-top:8px;border-top:1px solid #23403b}
+  .path table.key{width:100%;border-collapse:collapse;font-size:12.5px}
+  .path table.key td{padding:2px 0;vertical-align:top;border-bottom:1px dashed #223a36;color:#b9c7d6;line-height:1.4}
+  .path table.key td.s{width:72px;padding-right:8px;color:#ffe3a3;font:12.5px 'Spline Sans Mono',monospace;white-space:nowrap}
+  .path li.par{margin-left:18px}
+  .path li.par::before{background:#ffd479;content:"↳";font-size:12px}
+  .path .pe{display:block;font:13px/1.5 'Spline Sans Mono',monospace;color:#ffe3a3}
+  .path .pr{display:block;font:13px/1.5 'Spline Sans Mono',monospace;color:#7fe6cf}
+  .path li:last-child .pr{font-weight:700}
+  .eqline .c.st{background:#1d3a5c;color:#9fd0ff;border-color:#2f5f8f}
+  @media(max-width:1000px){.gv{grid-template-columns:1fr}.gv-side{position:static;order:-1}}
+  @media(max-width:880px){.gv-col{display:contents}}
+</style><!-- OLDGIVEN-CSS:END --><!-- STACKFRAC-CSS:BEGIN --><style>.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 .14em;line-height:1.15}.fr>.nu{padding:0 .2em .08em}.fr>.de{padding:.1em .2em 0;border-top:1.5px solid currentColor}.fr .fr{font-size:.92em}</style><!-- STACKFRAC-CSS:END --></head>
 <body>
 <!-- SLIDE-CHECK:BEGIN -->
 <details open id="slide-check" style="max-width:1100px;margin:14px auto 6px;padding:12px 16px;border:1px solid #2f5f56;border-left:4px solid #5fd0bd;border-radius:12px;background:#0f1f1d;color:#d8efe9;font:14px/1.55 Inter,Segoe UI,system-ui,sans-serif;position:relative;z-index:2"><summary style="cursor:pointer;font-weight:700;color:#5fd0bd">✓ Slide check — the solution on this page uses only the professor’s slides</summary><ul style="margin:8px 0 0;padding-left:20px"><li style="margin:3px 0"><a href="/page/lecture-1#s1-52" target="_top" style="color:#7fd9c8">1.52</a> J = σE (σ = ∞ ⇒ E<sub>y</sub> must vanish)</li><li style="margin:3px 0"><a href="/page/lecture-3#s3-5" target="_top" style="color:#7fd9c8">3.5</a> PEC: Z₂ = 0 ⇒ r = −1, t = 0</li><li style="margin:3px 0"><a href="/page/lecture-2#s2-4" target="_top" style="color:#7fd9c8">2.4</a> H from Faraday, curl E = −jωμH</li><li style="margin:3px 0"><a href="/page/lecture-3#s3-17" target="_top" style="color:#7fd9c8">3.17</a> Snell’s law and r<sub>TM</sub>, t<sub>TM</sub></li><li style="margin:3px 0"><a href="/page/lecture-3#s3-18" target="_top" style="color:#7fd9c8">3.18</a> r<sub>TE</sub>, t<sub>TE</sub> (denominator Z₂cosφᵢ + Z₁cosφₜ)</li><li style="margin:3px 0"><a href="/page/lecture-3#s3-19" target="_top" style="color:#7fd9c8">3.19</a> checks 1 + r<sub>TE</sub> = t<sub>TE</sub>, 1 + r<sub>TM</sub> = (cosφₜ/cosφᵢ)t<sub>TM</sub></li><li style="margin:3px 0"><a href="/page/lecture-3#s3-21" target="_top" style="color:#7fd9c8">3.21</a> Brewster angle φ<sub>B</sub> = tan⁻¹√(ε₂/ε₁) = 60°</li><li style="margin:3px 0"><a href="/page/lecture-2#s2-28" target="_top" style="color:#7fd9c8">2.28</a> general α for the lossy soil, <a href="/page/lecture-2#s2-32" target="_top" style="color:#7fd9c8">2.32</a> δ = 1/α = 30.7 m</li><li style="margin:3px 0"><a href="/page/lecture-2#s2-29" target="_top" style="color:#7fd9c8">2.29</a> good-conductor case only for σ ≫ ωε (not the soil at 100 MHz)</li></ul><div style="margin-top:10px;padding:8px 12px;border-radius:9px;background:#2a1d0c;border:1px solid #5a4318;color:#f3dcae"><b>Not on the slides — background only, do not use as the exam method:</b><ul style="margin:6px 0 0;padding-left:20px"><li style="margin:3px 0">Power fractions with (Z₁/Z₂)(cosφₜ/cosφᵢ)|t|² — not on the slides (slide 3.3: amplitude coefficients only).</li><li style="margin:3px 0">Evanescent field above the surface in the “reverse direction” twist — the slides only state total reflection for φ &gt; φ<sub>C</sub> (slide 3.20).</li></ul></div></details>
@@ -221,7 +256,7 @@
         <div class="warn"><b>Trap:</b> students often think &ldquo;the wires are along y, so y passes through&rdquo;. It is the opposite: <b>E parallel to the wires is blocked</b>, E perpendicular passes.</div>
       </div>
 
-      <div class="card">
+      <div class="gv-col"><!--GIVEN--><aside class="gv-side"><div class="given"><h5>Given</h5><table><tr><td class="s">σ</td><td><span class="nm">conductivity of region II (rod wall)</span>(0, ∞, 0)<span class="si">σ<sub>x</sub> = 0, σ<sub>y</sub> = ∞, σ<sub>z</sub> = 0</span></td></tr><tr><td class="s">region I</td><td><span class="nm">material in front of the wall</span>vacuum (ε<sub>0</sub>, μ<sub>0</sub>)</td></tr><tr><td class="s">E<sub>i</sub></td><td><span class="nm">incident electric field</span>(E<sub>x0</sub> x + E<sub>y0</sub> y) e<sup>−jk<sub>0</sub> z</sup></td></tr></table><h5>Asked</h5><p>what σ = (0, ∞, 0) means; r and t for the x- and y-parts</p><h5>Constants</h5><table><tr><td class="s">Z<sub>0</sub></td><td><span class="nm">wave impedance of free space</span>376.73 Ω</td></tr></table><p class="pre">k = 10<sup>3</sup>&nbsp;&nbsp;M = 10<sup>6</sup>&nbsp;&nbsp;G = 10<sup>9</sup>&nbsp;&nbsp;c = 10<sup>−2</sup>&nbsp;&nbsp;m = 10<sup>−3</sup>&nbsp;&nbsp;µ = 10<sup>−6</sup>&nbsp;&nbsp;n = 10<sup>−9</sup>&nbsp;&nbsp;p = 10<sup>−12</sup></p></div><div class="path"><h5>Solution path</h5><ol><li><span class="pe">J = σE per component</span></li><li><span class="pe">σ<sub>y</sub> = ∞, J<sub>y</sub> finite</span><span class="pr">→ E<sub>y</sub> = 0 ⇒ Z<sub>2,y</sub> = 0</span></li><li><span class="pe">r<sub>y</sub> = <span class="fr"><span class="nu">0 − Z<sub>0</sub></span><span class="de">0 + Z<sub>0</sub></span></span></span><span class="pr">→ r<sub>y</sub> = −1, t<sub>y</sub> = 0</span></li><li><span class="pe">σ<sub>x</sub> = 0 ⇒ Z<sub>2,x</sub> = Z<sub>0</sub></span></li><li><span class="pe">r<sub>x</sub> = 0, t<sub>x</sub> = 1</span><span class="pr">→ x-part passes</span></li></ol></div></aside><!--/GIVEN--><div class="card">
         <h3>See the polarizer work</h3>
         <p class="muted" style="margin-top:0;font-size:13.5px">Left: looking along +z at the incident E-vector (amber) and its x/y parts. Right: what survives behind the rods. Rotate the incident polarization and switch the rod direction.</p>
         <svg id="svgA1" viewBox="0 0 440 250"></svg>
@@ -239,7 +274,7 @@
           <div class="stat"><div class="k">reflected power</div><div class="v" id="pR" style="color:var(--ref)">33%</div></div>
         </div>
         <p class="muted" style="font-size:12.8px;margin-top:10px">With E<sub>x0</sub> = E<sub>0</sub>cos&psi;, E<sub>y0</sub> = E<sub>0</sub>sin&psi;: transmitted fraction = cos&sup2;&psi; (rods along y) &mdash; the same law (Malus) an optical polarizer obeys.</p>
-      </div>
+      </div></div><!--/gv-col-->
     </div>
   </section>
 
@@ -286,7 +321,7 @@
         </div>
       </div>
 
-      <div class="card">
+      <div class="gv-col"><!--GIVEN--><aside class="gv-side"><div class="given"><h5>Given</h5><table><tr><td class="s">σ</td><td><span class="nm">conductivity of region II (rod wall)</span>(0, ∞, 0)<span class="si">σ<sub>x</sub> = 0, σ<sub>y</sub> = ∞, σ<sub>z</sub> = 0</span></td></tr><tr><td class="s">region I</td><td><span class="nm">material in front of the wall</span>vacuum (ε<sub>0</sub>, μ<sub>0</sub>)</td></tr><tr><td class="s">E<sub>i</sub></td><td><span class="nm">incident electric field</span>(E<sub>x0</sub> x + E<sub>y0</sub> y) e<sup>−jk<sub>0</sub> z</sup></td></tr></table><h5>Asked</h5><p>E and H in regions I and II</p><h5>Constants</h5><table><tr><td class="s">Z<sub>0</sub></td><td><span class="nm">wave impedance of free space</span>376.73 Ω</td></tr></table><p class="pre">k = 10<sup>3</sup>&nbsp;&nbsp;M = 10<sup>6</sup>&nbsp;&nbsp;G = 10<sup>9</sup>&nbsp;&nbsp;c = 10<sup>−2</sup>&nbsp;&nbsp;m = 10<sup>−3</sup>&nbsp;&nbsp;µ = 10<sup>−6</sup>&nbsp;&nbsp;n = 10<sup>−9</sup>&nbsp;&nbsp;p = 10<sup>−12</sup></p></div><div class="path"><h5>Solution path</h5><ol><li><span class="pe">E<sub>I,x</sub> = E<sub>x0</sub> e<sup>−jk<sub>0</sub> z</sup></span><span class="pr">→ passes</span></li><li><span class="pe">E<sub>I,y</sub> = E<sub>y0</sub>(e<sup>−jk<sub>0</sub> z</sup> − e<sup>+jk<sub>0</sub> z</sup>)</span><span class="pr">→ r<sub>y</sub> = −1</span></li><li><span class="pe">= −2jE<sub>y0</sub> sin(k<sub>0</sub> z)</span><span class="pr">→ standing wave</span></li><li><span class="pe">H from curl E = −jωμ<sub>0</sub> H</span></li><li><span class="pe">E<sub>II</sub> = E<sub>x0</sub> e<sup>−jk<sub>0</sub> z</sup> x</span><span class="pr">→ E<sub>y</sub> = 0</span></li></ol></div></aside><!--/GIVEN--><div class="card">
         <h3>Fields along z &mdash; animate in time</h3>
         <p class="muted" style="margin-top:0;font-size:13.5px">Region I left of the rods (z &lt; 0), region II right. Solid = instantaneous value, dashed = envelope. E<sub>y</sub> has fixed nodes at z = &minus;n&lambda;/2 (and at the rods); H<sub>x</sub> has its maxima exactly there.</p>
         <svg id="svgA2" viewBox="0 0 440 330"></svg>
@@ -303,7 +338,7 @@
           <span><i class="dot" style="background:var(--ref)"></i> y-component</span>
           <span><i class="dot" style="background:var(--rod)"></i> rods (z = 0)</span>
         </div>
-      </div>
+      </div></div><!--/gv-col-->
     </div>
   </section>
 
@@ -322,18 +357,18 @@
             <div class="eqline f"><span class="c">formula</span> the TE and TM formulas need these four products Z*cos φ</div><div class="eqline">Z<sub>2</sub>cos&phi;<sub>i</sub> = 217.7*0.7660</div><div class="eqline res">Z<sub>2</sub>cos&phi;<sub>i</sub> = 166.7 &Omega;</div><div class="eqline">Z<sub>1</sub>cos&phi;<sub>t</sub> = 377*0.9286</div><div class="eqline res">Z<sub>1</sub>cos&phi;<sub>t</sub> = 350.1 &Omega;</div><div class="eqline">Z<sub>2</sub>cos&phi;<sub>t</sub> = 217.7*0.9286</div><div class="eqline res">Z<sub>2</sub>cos&phi;<sub>t</sub> = 202.1 &Omega;</div><div class="eqline">Z<sub>1</sub>cos&phi;<sub>i</sub> = 377*0.7660</div><div class="eqline res">Z<sub>1</sub>cos&phi;<sub>i</sub> = 288.8 &Omega;</div></div>
           <div class="step"><h4>i) TE wave (E &perp; plane of incidence)</h4>
             <div class="eqline f"><span class="c">formula</span> r<sub>TE</sub> = <span class="fr"><span class="nu">Z<sub>2</sub>cos φ<sub>i</sub> − Z<sub>1</sub>cos φ<sub>t</sub></span><span class="de">Z<sub>2</sub>cos φ<sub>i</sub> + Z<sub>1</sub>cos φ<sub>t</sub></span></span>&nbsp;&nbsp;;&nbsp;&nbsp;t<sub>TE</sub> = <span class="fr"><span class="nu">2Z<sub>2</sub>cos φ<sub>i</sub></span><span class="de">Z<sub>2</sub>cos φ<sub>i</sub> + Z<sub>1</sub>cos φ<sub>t</sub></span></span></div><div class="eqline">r<sub>TE</sub> = <span class="fr"><span class="nu">Z<sub>2</sub>cos&phi;<sub>i</sub> &minus; Z<sub>1</sub>cos&phi;<sub>t</sub></span><span class="de">Z<sub>2</sub>cos&phi;<sub>i</sub> + Z<sub>1</sub>cos&phi;<sub>t</sub></span></span></div><div class="eqline res">r<sub>TE</sub> = <span class="fr"><span class="nu">166.7 &minus; 350.1</span><span class="de">516.8</span></span></div>
-            <div class="eqline"><span class="c st">start</span> r<sub>TE</sub> = <span class="fr"><span class="nu">Z<sub>2</sub>cos φ<sub>i</sub> − Z<sub>1</sub>cos φ<sub>t</sub></span><span class="de">Z<sub>2</sub>cos φ<sub>i</sub> + Z<sub>1</sub>cos φ<sub>t</sub></span></span></div><div class="eqline res">r<sub>TE</sub> = <b>&minus;0.355</b></div><div class="eqline"><span class="c st">start</span> t<sub>TE</sub> = <span class="fr"><span class="nu">2Z<sub>2</sub>cos φ<sub>i</sub></span><span class="de">Z<sub>2</sub>cos φ<sub>i</sub> + Z<sub>1</sub>cos φ<sub>t</sub></span></span></div><div class="eqline">t<sub>TE</sub> = <span class="fr"><span class="nu">2Z<sub>2</sub>cos&phi;<sub>i</sub></span><span class="de">&hellip;</span></span></div><div class="eqline">= <span class="fr"><span class="nu">333.5</span><span class="de">516.8</span></span></div><div class="eqline res">t<sub>TE</sub> = <b>0.645</b></div>
+            <div class="eqline res">r<sub>TE</sub> = <b>&minus;0.355</b></div><div class="eqline"><span class="c st">start</span> t<sub>TE</sub> = <span class="fr"><span class="nu">2Z<sub>2</sub>cos φ<sub>i</sub></span><span class="de">Z<sub>2</sub>cos φ<sub>i</sub> + Z<sub>1</sub>cos φ<sub>t</sub></span></span></div><div class="eqline">t<sub>TE</sub> = <span class="fr"><span class="nu">2Z<sub>2</sub>cos&phi;<sub>i</sub></span><span class="de">&hellip;</span></span></div><div class="eqline">= <span class="fr"><span class="nu">333.5</span><span class="de">516.8</span></span></div><div class="eqline res">t<sub>TE</sub> = <b>0.645</b></div>
             <p class="muted" style="font-size:13.5px">Check: 1 + r<sub>TE</sub> = 0.645 = t<sub>TE</sub> &check;</p></div>
           <div class="step"><h4>ii) TM wave (E in the plane of incidence)</h4>
             <div class="eqline f"><span class="c">formula</span> r<sub>TM</sub> = <span class="fr"><span class="nu">Z<sub>2</sub>cos φ<sub>t</sub> − Z<sub>1</sub>cos φ<sub>i</sub></span><span class="de">Z<sub>2</sub>cos φ<sub>t</sub> + Z<sub>1</sub>cos φ<sub>i</sub></span></span>&nbsp;&nbsp;;&nbsp;&nbsp;t<sub>TM</sub> = <span class="fr"><span class="nu">2Z<sub>2</sub>cos φ<sub>i</sub></span><span class="de">Z<sub>2</sub>cos φ<sub>t</sub> + Z<sub>1</sub>cos φ<sub>i</sub></span></span></div><div class="eqline">r<sub>TM</sub> = <span class="fr"><span class="nu">Z<sub>2</sub>cos&phi;<sub>t</sub> &minus; Z<sub>1</sub>cos&phi;<sub>i</sub></span><span class="de">Z<sub>2</sub>cos&phi;<sub>t</sub> + Z<sub>1</sub>cos&phi;<sub>i</sub></span></span></div><div class="eqline res">r<sub>TM</sub> = <span class="fr"><span class="nu">202.1 &minus; 288.8</span><span class="de">490.9</span></span></div>
-            <div class="eqline"><span class="c st">start</span> r<sub>TM</sub> = <span class="fr"><span class="nu">Z<sub>2</sub>cos φ<sub>t</sub> − Z<sub>1</sub>cos φ<sub>i</sub></span><span class="de">Z<sub>2</sub>cos φ<sub>t</sub> + Z<sub>1</sub>cos φ<sub>i</sub></span></span></div><div class="eqline res">r<sub>TM</sub> = <b>&minus;0.177</b></div><div class="eqline">t<sub>TM</sub> = <span class="fr"><span class="nu">2Z<sub>2</sub>cos&phi;<sub>i</sub></span><span class="de">Z<sub>2</sub>cos&phi;<sub>t</sub> + Z<sub>1</sub>cos&phi;<sub>i</sub></span></span></div><div class="eqline">= <span class="fr"><span class="nu">333.5</span><span class="de">490.9</span></span></div><div class="eqline res">t<sub>TM</sub> = <b>0.679</b></div>
+            <div class="eqline res">r<sub>TM</sub> = <b>&minus;0.177</b></div><div class="eqline">t<sub>TM</sub> = <span class="fr"><span class="nu">2Z<sub>2</sub>cos&phi;<sub>i</sub></span><span class="de">Z<sub>2</sub>cos&phi;<sub>t</sub> + Z<sub>1</sub>cos&phi;<sub>i</sub></span></span></div><div class="eqline">= <span class="fr"><span class="nu">333.5</span><span class="de">490.9</span></span></div><div class="eqline res">t<sub>TM</sub> = <b>0.679</b></div>
             <p class="muted" style="font-size:13.5px">Check (sheet): 1 + r<sub>TM</sub> = (cos&phi;<sub>t</sub>/cos&phi;<sub>i</sub>)&middot;t<sub>TM</sub> &rArr; 0.823 = 1.212&middot;0.679 = 0.823 &check;</p></div>
         </div>
         <div class="note"><b>Interpretation:</b> TM reflects much less than TE (|r<sub>TM</sub>| &lt; |r<sub>TE</sub>|) because 40&deg; is already approaching the Brewster angle &phi;<sub>B</sub> = arctan&radic;3 = <b>60&deg;</b>, where r<sub>TM</sub> = 0. Reflected power: |r<sub>TE</sub>|&sup2; = 12.6 %, |r<sub>TM</sub>|&sup2; = 3.1 %.</div>
         <div class="warn"><b>Don&rsquo;t</b> check power with |t|&sup2;: for oblique incidence the transmitted power fraction is |t|&sup2;&middot;(Z<sub>1</sub>/Z<sub>2</sub>)&middot;(cos&phi;<sub>t</sub>/cos&phi;<sub>i</sub>) = 87.4 % (TE), 96.9 % (TM) &mdash; and R + T = 1 &check;.</div>
       </div>
 
-      <div class="card">
+      <div class="gv-col"><!--GIVEN--><aside class="gv-side"><div class="given"><h5>Given</h5><table><tr><td class="s">f</td><td><span class="nm">frequency</span>100 MHz<span class="si">= 1*10<sup>8</sup> Hz</span></td></tr><tr><td class="s">φ<sub>i</sub></td><td><span class="nm">angle of incidence</span>40°</td></tr><tr><td class="s">region 1</td><td><span class="nm">material in front of the soil</span>free space</td></tr><tr><td class="s">ε<sub>r</sub></td><td><span class="nm">relative permittivity of the soil</span>3</td></tr><tr><td class="s">μ<sub>r</sub></td><td><span class="nm">relative permeability</span>1</td></tr></table><h5>Asked</h5><p>r<sub>TE</sub>, t<sub>TE</sub>, r<sub>TM</sub>, t<sub>TM</sub></p><h5>Constants</h5><table><tr><td class="s">Z<sub>0</sub></td><td><span class="nm">wave impedance of free space</span>376.73 Ω</td></tr></table><p class="pre">k = 10<sup>3</sup>&nbsp;&nbsp;M = 10<sup>6</sup>&nbsp;&nbsp;G = 10<sup>9</sup>&nbsp;&nbsp;c = 10<sup>−2</sup>&nbsp;&nbsp;m = 10<sup>−3</sup>&nbsp;&nbsp;µ = 10<sup>−6</sup>&nbsp;&nbsp;n = 10<sup>−9</sup>&nbsp;&nbsp;p = 10<sup>−12</sup></p></div><div class="path"><h5>Solution path</h5><ol><li><span class="pe">Z<sub>2</sub> = <span class="fr"><span class="nu">Z<sub>0</sub></span><span class="de">√ε<sub>r</sub></span></span></span><span class="pr">→ 217.7 Ω</span></li><li><span class="pe">n<sub>2</sub> = √ε<sub>r</sub></span><span class="pr">→ 1.732</span></li><li><span class="pe">sin φ<sub>t</sub> = (<span class="fr"><span class="nu">n<sub>1</sub></span><span class="de">n<sub>2</sub></span></span>) sin φ<sub>i</sub></span><span class="pr">→ φ<sub>t</sub> = 21.78°</span></li><li><span class="pe">cos φ<sub>i</sub>, cos φ<sub>t</sub></span><span class="pr">→ 0.7660; 0.9286</span></li><li class="par"><span class="pe">r<sub>TE</sub> = <span class="fr"><span class="nu">Z<sub>2</sub>cosφ<sub>i</sub> − Z<sub>1</sub>cosφ<sub>t</sub></span><span class="de">Z<sub>2</sub>cosφ<sub>i</sub> + Z<sub>1</sub>cosφ<sub>t</sub></span></span></span><span class="pr">→ −0.355</span></li><li class="par"><span class="pe">t<sub>TE</sub> = 1 + r<sub>TE</sub></span><span class="pr">→ 0.645</span></li><li class="par"><span class="pe">r<sub>TM</sub> = <span class="fr"><span class="nu">Z<sub>2</sub>cosφ<sub>t</sub> − Z<sub>1</sub>cosφ<sub>i</sub></span><span class="de">Z<sub>2</sub>cosφ<sub>t</sub> + Z<sub>1</sub>cosφ<sub>i</sub></span></span></span><span class="pr">→ −0.177</span></li><li class="par"><span class="pe">t<sub>TM</sub> = <span class="fr"><span class="nu">2Z<sub>2</sub>cosφ<sub>i</sub></span><span class="de">Z<sub>2</sub>cosφ<sub>t</sub> + Z<sub>1</sub>cosφ<sub>i</sub></span></span></span><span class="pr">→ 0.679</span></li></ol></div></aside><!--/GIVEN--><div class="card">
         <h3>Geometry &amp; live coefficients</h3>
         <svg id="svgB1" viewBox="0 0 440 250"></svg>
         <div class="controls">
@@ -354,7 +389,7 @@
           <span><i class="dot" style="background:#ffd99a"></i> t<sub>TE</sub></span>
           <span><i class="dot" style="background:#a6ece5"></i> t<sub>TM</sub></span>
         </div>
-      </div>
+      </div></div><!--/gv-col-->
     </div>
   </section>
 
@@ -381,7 +416,7 @@
         <div class="note"><b>Also worth knowing:</b> with &sigma; = 3&middot;10<sup>&minus;4</sup> S/m the reflection/transmission coefficients of part (a) hardly change (the complex &epsilon; = &epsilon;<sub>0</sub>&epsilon;<sub>r</sub>(1 &minus; j&middot;0.018) is almost real). Wavelength in the soil: &lambda; = 2&pi;/&beta; = 1.73 m (= &lambda;<sub>0</sub>/&radic;3).</div>
       </div>
 
-      <div class="card">
+      <div class="gv-col"><!--GIVEN--><aside class="gv-side"><div class="given"><h5>Given</h5><table><tr><td class="s">f</td><td><span class="nm">frequency</span>100 MHz<span class="si">= 1*10<sup>8</sup> Hz</span></td></tr><tr><td class="s">ε<sub>r</sub></td><td><span class="nm">relative permittivity of the soil</span>3</td></tr><tr><td class="s">σ</td><td><span class="nm">conductivity of the soil</span>3*10<sup>−4</sup> S/m</td></tr></table><h5>Asked</h5><p>attenuation α and skin depth δ</p><h5>Constants</h5><table><tr><td class="s">ε<sub>0</sub></td><td><span class="nm">permittivity of vacuum</span>8.854*10<sup>−12</sup> F/m</td></tr><tr><td class="s">μ<sub>0</sub></td><td><span class="nm">permeability of vacuum</span>4π*10<sup>−7</sup> = 1.2566*10<sup>−6</sup> H/m</td></tr></table><p class="pre">k = 10<sup>3</sup>&nbsp;&nbsp;M = 10<sup>6</sup>&nbsp;&nbsp;G = 10<sup>9</sup>&nbsp;&nbsp;c = 10<sup>−2</sup>&nbsp;&nbsp;m = 10<sup>−3</sup>&nbsp;&nbsp;µ = 10<sup>−6</sup>&nbsp;&nbsp;n = 10<sup>−9</sup>&nbsp;&nbsp;p = 10<sup>−12</sup></p></div><div class="path"><h5>Solution path</h5><ol><li><span class="pe">ω = 2πf</span><span class="pr">→ 6.283*10<sup>8</sup> 1/s</span></li><li><span class="pe"><span class="fr"><span class="nu">σ</span><span class="de">ωε</span></span></span><span class="pr">→ 0.018 ≪ 1 ⇒ low-loss dielectric</span></li><li><span class="pe">α = ω√(<span class="fr"><span class="nu">με</span><span class="de">2</span></span>) [√(1 + (<span class="fr"><span class="nu">σ</span><span class="de">ωε</span></span>)²) − 1]<sup>1/2</sup></span><span class="pr">→ 0.0326 <span class="fr"><span class="nu">Np</span><span class="de">m</span></span></span></li><li><span class="pe">δ = <span class="fr"><span class="nu">1</span><span class="de">α</span></span></span><span class="pr">→ 30.7 m</span></li></ol></div></aside><!--/GIVEN--><div class="card">
         <h3>Skin-depth explorer</h3>
         <p class="muted" style="margin-top:0;font-size:13.5px">Exact &delta; = 1/&alpha; (teal) vs. the good-conductor formula (pink, dashed). They only agree left of the line where &sigma;/&omega;&epsilon; = 1.</p>
         <svg id="svgB2" viewBox="0 0 440 260"></svg>
@@ -398,7 +433,7 @@
         <p id="regime" class="muted" style="font-size:13px;margin-top:10px"></p>
         <h3>Amplitude decay into the soil</h3>
         <svg id="svgB2d" viewBox="0 0 440 150"></svg>
-      </div>
+      </div></div><!--/gv-col-->
     </div>
   </section>
 
