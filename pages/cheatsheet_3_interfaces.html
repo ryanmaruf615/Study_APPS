@@ -75,16 +75,16 @@ footer{margin-top:34px;font-size:12.5px;color:var(--ink2);border-top:1px solid v
 @page{size:A4;margin:12mm 11mm 14mm}
 </style></head>
 <body data-page="cheat-sheet-3">
-<div class="kick">FTO cheat sheet · chapter 3 · Lecture 3 · slides 3.1–3.22</div><h1>Boundary conditions and waves at interfaces</h1><p class="lede">What happens when a wave hits a new material: the boundary conditions, reflection and transmission at normal incidence, the perfect conductor, the wire-grid polarizer, oblique incidence for TE and TM, Snell’s law, total reflection and the Brewster angle.</p>
+<div class="kick">FTO cheat sheet&nbsp;&nbsp;;&nbsp;&nbsp;chapter 3&nbsp;&nbsp;;&nbsp;&nbsp;Lecture 3&nbsp;&nbsp;;&nbsp;&nbsp;slides 3.1–3.22</div><h1>Boundary conditions and waves at interfaces</h1><p class="lede">What happens when a wave hits a new material: the boundary conditions, reflection and transmission at normal incidence, the perfect conductor, the wire-grid polarizer, oblique incidence for TE and TM, Snell’s law, total reflection and the Brewster angle.</p>
 <div class="bar noprint"><a class="btn" href="/assets/cheatsheet/FTO-cheat-sheet-3.pdf" download>⤓ PDF of this page</a><a class="btn ghost" href="/assets/cheatsheet/FTO-Master-Cheat-Sheet.pdf" download>⤓ Complete cheat sheet (PDF)</a><button class="btn ghost" type="button" id="openAll">Show all answers</button><a class="btn ghost" href="/page/lecture-3" target="_top">Open Lecture 3 slides</a></div>
 <div class="note"><b>Sources.</b> Lecture 3 (slides 3.1–3.22), new sheet #4, old sheets 2c, 3, 5, supplementary c and d. Formulas carry their slide number; <span class="src official">official</span> = from the professor’s slides or sheets, <span class="src practice">practice</span> = practice question written for this cheat sheet, <span class="src bg">background</span> = beyond the slides.</div>
 <p class="legend noprint" id="trackSum"></p>
 <nav class="toc"><a href="#t3-1">3.1 Boundary conditions</a><a href="#t3-2">3.2 Normal incidence</a><a href="#t3-3">3.3 Wire grid</a><a href="#t3-4">3.4 Oblique TE/TM</a><a href="#t3-5">3.5 Critical angle</a><a href="#t3-6">3.6 Brewster angle</a><a href="#map">Mind map</a><a href="#compare">Side by side</a><a href="#sheets">Professor’s tasks</a><a href="#daily">Daily sheet</a><a href="#rapid">Rapid fire</a></nav>
 <h2 id="map">Mind map of the chapter</h2><div class="mind"><div class="hub">Wave meets an interface (z = 0)</div>
-<div class="br"><b>Always valid</b>tangential E, H continuous · normal D, B continuous · tangential k continuous (3.1)</div>
+<div class="br"><b>Always valid</b>tangential E, H continuous&nbsp;&nbsp;;&nbsp;&nbsp;normal D, B continuous&nbsp;&nbsp;;&nbsp;&nbsp;tangential k continuous (3.1)</div>
 <div class="br"><b>Normal incidence</b>r = (Z₂−Z₁)/(Z₂+Z₁), t = 2Z₂/(Z₂+Z₁), 1 + r = t</div>
 <div class="br"><b>PEC</b>Z₂ = 0 ⇒ r = −1, t = 0, standing wave</div>
-<div class="br"><b>Oblique</b>Snell sinφᵢ/sinφₜ = n₂/n₁ · TE ≠ TM (Fresnel 3.17, 3.18)</div>
+<div class="br"><b>Oblique</b>Snell sinφᵢ/sinφₜ = n₂/n₁&nbsp;&nbsp;;&nbsp;&nbsp;TE ≠ TM (Fresnel 3.17, 3.18)</div>
 <div class="br"><b>Critical angle</b>dense → thin, φ<sub>C</sub> = arcsin(n₂/n₁): total reflection</div>
 <div class="br"><b>Brewster</b>TM only, φ<sub>B</sub> = arctan√(ε₂/ε₁): no reflection</div></div>
 <h2>Topics (A–L)</h2><section class="topic" id="t3-1">
@@ -122,7 +122,7 @@ footer{margin-top:34px;font-size:12.5px;color:var(--ink2);border-top:1px solid v
 <div class="track noprint" data-id="t3-3"><button type="button" data-v="ok" class="ok">✓ mastered</button><button type="button" data-v="weak" class="weak">⚑ weak — revise</button></div></div>
 <div class="grid">
 <div class="blk simple"><span class="lab">B · In simple words</span><p>Parallel metal wires short-circuit the field component along the wires (it is reflected) and let the component across the wires pass.</p></div>
-<div class="blk defn"><span class="lab">C · Exam definition</span><div class="d">Half-space with σ = (0, ∞, 0) (wires along y): E<sub>y</sub> is totally reflected (r = −1), E<sub>x</sub> passes unchanged (t = 1). Region I: E = E<sub>x</sub> e<sub>x</sub> e<sup>j(ωt−kz)</sup> + 2E<sub>y</sub> e<sub>y</sub> sin(kz)e<sup>jωt</sup>·(phase); region II: only E<sub>x</sub> (slide 3.9).</div></div>
+<div class="blk defn"><span class="lab">C · Exam definition</span><div class="d">Half-space with σ = (0, ∞, 0) (wires along y): E<sub>y</sub> is totally reflected (r = −1), E<sub>x</sub> passes unchanged (t = 1). Region I: E = E<sub>x</sub> e<sub>x</sub> e<sup>j(ωt−kz)</sup> + 2E<sub>y</sub> e<sub>y</sub> sin(kz)e<sup>jωt</sup>*(phase); region II: only E<sub>x</sub> (slide 3.9).</div></div>
 <div class="blk"><span class="lab">D · Main concept — why it matters</span><p>Each field component sees its own boundary condition — the same idea that later separates TE and TM.</p></div>
 <div class="blk"><span class="lab">E · Key points to memorise</span><ul><li>field ∥ wires → reflected</li><li>field ⊥ wires → transmitted</li><li>H from Faraday separately for each component (3.10)</li></ul></div>
 <div class="blk ex"><span class="lab">F · Real-world example</span><p>The metal grid in a microwave-oven door and the wire grids of radar polarizers.</p></div>
@@ -139,12 +139,12 @@ footer{margin-top:34px;font-size:12.5px;color:var(--ink2);border-top:1px solid v
 <div class="blk simple"><span class="lab">B · In simple words</span><p>At an angle the wave bends (Snell). How much is reflected now depends on how E is oriented: E perpendicular to the plane of incidence (TE) or lying in it (TM).</p></div>
 <div class="blk defn"><span class="lab">C · Exam definition</span><div class="d">φᵢ = φᵣ, sinφᵢ/sinφₜ = n₂/n₁ (3.17). TE: r<sub>TE</sub> = (Z₂cosφᵢ − Z₁cosφₜ)/(Z₂cosφᵢ + Z₁cosφₜ), t<sub>TE</sub> = 2Z₂cosφᵢ/(Z₂cosφᵢ + Z₁cosφₜ) (3.18). TM: r<sub>TM</sub> = (Z₂cosφₜ − Z₁cosφᵢ)/(Z₂cosφₜ + Z₁cosφᵢ), t<sub>TM</sub> = 2Z₂cosφᵢ/(Z₂cosφₜ + Z₁cosφᵢ) (3.17).</div></div>
 <div class="blk"><span class="lab">D · Main concept — why it matters</span><p>TE: E only along y (⊥ plane of incidence x–z). TM: H only along y, E has x and z parts (3.16). The cosines pair differently: in TE, Z₂ goes with cosφᵢ; in TM, Z₂ goes with cosφₜ.</p></div>
-<div class="blk"><span class="lab">E · Key points to memorise</span><ul><li>first φₜ from Snell, then cosφᵢ, cosφₜ</li><li>TE: Z₂·cos(i) — TM: Z₂·cos(t)</li><li>both t’s have the numerator 2Z₂cosφᵢ</li><li>φ = 0 ⇒ both reduce to normal incidence (TM sign convention may differ)</li></ul></div>
+<div class="blk"><span class="lab">E · Key points to memorise</span><ul><li>first φₜ from Snell, then cosφᵢ, cosφₜ</li><li>TE: Z₂*cos(i) — TM: Z₂*cos(t)</li><li>both t’s have the numerator 2Z₂cosφᵢ</li><li>φ = 0 ⇒ both reduce to normal incidence (TM sign convention may differ)</li></ul></div>
 <div class="blk ex"><span class="lab">F · Real-world example</span><p>Sheet #4.2 (official): air → dry wall εᵣ = 5 at 40°: φₜ = 16.7°, r<sub>TM</sub> = −0.283, t<sub>TM</sub> = 0.574.</p></div>
 <div class="blk mem"><span class="lab">H · Memory hook</span><div class="d">“<b>TE</b>: <b>E</b> sticks out of the plane like a <b>t</b>able leg (y). TM: Z₂ meets the <b>t</b>ransmitted cosine.”</div></div>
 <div class="blk vis full"><span class="lab">G · Visual memory</span><div class="tw"><table class="t"><tr><th></th><th>TE (s, ⊥)</th><th>TM (p, ∥)</th></tr><tr><td>field ⊥ plane of incidence</td><td>E (E<sub>y</sub>)</td><td>H (H<sub>y</sub>)</td></tr><tr><td>r numerator</td><td>Z₂cosφᵢ − Z₁cosφₜ</td><td>Z₂cosφₜ − Z₁cosφᵢ</td></tr><tr><td>Brewster angle?</td><td>no (μ₁ = μ₂)</td><td>yes</td></tr></table></div></div>
 <div class="blk qa full"><span class="lab">I · Exam question <span class="src practice">practice</span></span><p>Sheet #4.2 (official): wave from air at 40° onto εᵣ = 5, μᵣ = 1. Compute r<sub>TM</sub>, t<sub>TM</sub>.</p>
-<details class="ans"><summary>J · Show the perfect answer</summary><p>sinφₜ = sin40°/√5 = 0.2875 ⇒ φₜ = 16.7°, cosφₜ = 0.958, cosφᵢ = 0.766; Z₂ = 376.7/√5 = 168.5 Ω.<br>r<sub>TM</sub> = (168.5·0.958 − 376.7·0.766)/(168.5·0.958 + 376.7·0.766) = (161.4 − 288.6)/450.0 = −0.283; t<sub>TM</sub> = 2·168.5·0.766/450.0 = 0.574.</p></details></div>
+<details class="ans"><summary>J · Show the perfect answer</summary><p>sinφₜ = sin40°/√5 = 0.2875 ⇒ φₜ = 16.7°, cosφₜ = 0.958, cosφᵢ = 0.766; Z₂ = 376.7/√5 = 168.5 Ω.<br>r<sub>TM</sub> = (168.5*0.958 − 376.7*0.766)/(168.5*0.958 + 376.7*0.766) = (161.4 − 288.6)/450.0 = −0.283; t<sub>TM</sub> = 2*168.5*0.766/450.0 = 0.574.</p></details></div>
 <div class="blk mist"><span class="lab">K · Common mistake</span><p>Using the TE formula for a TM wave (or mixing cosφᵢ and cosφₜ).</p></div>
 <div class="blk trick"><span class="lab">L · Professor’s trick</span><p>He describes polarization by the field direction (“E-vector in the plane of incidence”) instead of saying TM.</p></div>
 </div></section><section class="topic" id="t3-5">
@@ -193,7 +193,7 @@ footer{margin-top:34px;font-size:12.5px;color:var(--ink2);border-top:1px solid v
 <tr><td>suppl. c, d (official)</td><td>fields at z = ±1 m; r, t at 60° and tangential E in both regions</td></tr></table></div>
 <h2 id="daily">Daily revision sheet</h2><div class="daily"><div class="cols">
 <div><h4>Essential definitions</h4><ul><li>plane of incidence: contains k and the normal</li><li>TE: E ⊥ plane of incidence; TM: H ⊥ plane</li><li>total reflection: |r| = 1 beyond φ<sub>C</sub></li><li>Brewster: r<sub>TM</sub> = 0</li></ul></div>
-<div><h4>Formulas (with slide)</h4><div class="eq">r = (Z₂−Z₁)/(Z₂+Z₁), t = 2Z₂/(Z₂+Z₁) (3.4)</div><div class="eq">sinφᵢ/sinφₜ = n₂/n₁ (3.17)</div><div class="eq">r<sub>TE</sub>, t<sub>TE</sub> (3.18) · r<sub>TM</sub>, t<sub>TM</sub> (3.17)</div><div class="eq">φ<sub>C</sub> = arcsin(n₂/n₁) (3.20), φ<sub>B</sub> = arctan√(ε₂/ε₁) (3.21)</div></div>
+<div><h4>Formulas (with slide)</h4><div class="eq">r = (Z₂−Z₁)/(Z₂+Z₁), t = 2Z₂/(Z₂+Z₁) (3.4)</div><div class="eq">sinφᵢ/sinφₜ = n₂/n₁ (3.17)</div><div class="eq">r<sub>TE</sub>, t<sub>TE</sub> (3.18)&nbsp;&nbsp;;&nbsp;&nbsp;r<sub>TM</sub>, t<sub>TM</sub> (3.17)</div><div class="eq">φ<sub>C</sub> = arcsin(n₂/n₁) (3.20), φ<sub>B</sub> = arctan√(ε₂/ε₁) (3.21)</div></div>
 <div><h4>Must-remember facts</h4><ul><li>PEC: r = −1, t = 0</li><li>air → εᵣ = 4: r = −1/3</li><li>dense → thin: r &gt; 0</li><li>φ<sub>B</sub> + φₜ = 90°</li></ul></div>
 <div><h4>Exam traps</h4><ul><li>order Z₂ − Z₁</li><li>TE vs TM cosines</li><li>critical angle only dense → thin</li><li>power = |r|², not |r|</li></ul></div>
 </div></div>

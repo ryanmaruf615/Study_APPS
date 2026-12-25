@@ -144,7 +144,7 @@ body.no-easy .easy,body.no-viz .viz,body.no-books .bookbox{display:none}
 <body>
 <div class="wrap">
 <header class="hero">
-  <div class="kick">Professor’s slides · Deck 8 · 44 slides</div>
+  <div class="kick">Professor’s slides&nbsp;&nbsp;;&nbsp;&nbsp;Deck 8&nbsp;&nbsp;;&nbsp;&nbsp;44 slides</div>
   <h1>Lecture 8 — Antenna Design 2: Impedance, Arrays, Link Budget</h1>
   <p class="lede">Input impedance, radiation and loss resistance, radiation efficiency, antenna reactance; the double dipole and the array factor; linear and phased arrays (nulls, maxima, HPBW, FNBW, SLL, directivity); massive MIMO; the effective aperture and the Friis link budget.</p>
   <div class="rule"><b>Array geometry on the slides:</b> ideal dipoles along z, stacked on the z-axis with spacing d, θ measured from the z-axis (= the array axis). If an exercise puts the array on another axis, use the angle from <i>that</i> axis.</div>
@@ -163,7 +163,7 @@ body.no-easy .easy,body.no-viz .viz,body.no-books .bookbox{display:none}
 <section class="sl" data-s="8.3"><div class="sl-h"><span class="sl-n">8.3</span><h3>Radiation resistance</h3></div>
 <div class="eq">P<sub>in</sub> = ½R<sub>A</sub>|I<sub>A</sub>|² = ½R<sub>r</sub>|I<sub>A</sub>|² (= P<sub>rad</sub>) + ½R<sub>L</sub>|I<sub>A</sub>|² (= P<sub>L</sub>)</div>
 <div class="eq key">R<sub>rad</sub> = 2P<sub>rad</sub>/|I<sub>A</sub>|²        ideal dipole:  R<sub>rad,i</sub> = 80π² (Δl/λ)²        short dipole:  R<sub>rad,s</sub> = 20π² (l/λ)²</div>
-<p>Insert P<sub>rad</sub> of slide 7.48 with Z<sub>0</sub> = 120π: (2/I<sub>0</sub>²)·(π/3)·120π·I<sub>0</sub>²(Δl/λ)² = 80π²(Δl/λ)²; the short dipole has ¼ of that.</p></section>
+<p>Insert P<sub>rad</sub> of slide 7.48 with Z<sub>0</sub> = 120π: (2/I<sub>0</sub>²)*(π/3)*120π*I<sub>0</sub>²(Δl/λ)² = 80π²(Δl/λ)²; the short dipole has ¼ of that.</p></section>
 
 <section class="sl" data-s="8.4"><div class="sl-h"><span class="sl-n">8.4</span><h3>Loss resistance and radiation efficiency</h3></div>
 <div class="eq">R<sub>L</sub> = 2P<sub>L</sub>/|I<sub>A</sub>|² = 2(P<sub>in</sub> − P<sub>rad</sub>)/|I<sub>A</sub>|²</div>
@@ -172,7 +172,7 @@ body.no-easy .easy,body.no-viz .viz,body.no-books .bookbox{display:none}
 
 <section class="sl" data-s="8.5"><div class="sl-h"><span class="sl-n">8.5</span><h3>Antenna reactance</h3></div>
 <p>The reactive part of the input impedance represents the power stored in the near field (imaginary part of the near-field power).</p>
-<div class="eq">ideal dipole:  X<sub>A,i</sub>(Ω) ≈ −Z<sub>0</sub> (π/3)(Δl/λ)² · 1/(kr)³        short dipole:  X<sub>A,s</sub>(Ω) ≈ −(120/(π l/λ)) [ln(l/(2a)) − 1]</div>
+<div class="eq">ideal dipole:  X<sub>A,i</sub>(Ω) ≈ −Z<sub>0</sub> (π/3)(Δl/λ)²&nbsp;&nbsp;;&nbsp;&nbsp;1/(kr)³        short dipole:  X<sub>A,s</sub>(Ω) ≈ −(120/(π l/λ)) [ln(l/(2a)) − 1]</div>
 <p>Short dipoles are strongly capacitive (large negative X<sub>A</sub>).</p></section>
 
 <section class="sl" data-s="8.6"><div class="sl-h"><span class="sl-n">8.6</span><h3>Exercise 9 + 10</h3></div><p>Lecture position of <a href="/page/exercise-9" target="_top">Exercise 9</a> (car antenna efficiency) and <a href="/page/exercise-10" target="_top">Exercise 10</a> (directivity of a 45° cone).</p></section>
@@ -200,7 +200,7 @@ body.no-easy .easy,body.no-viz .viz,body.no-books .bookbox{display:none}
 <p>Analytical vs simulated pattern (d = λ) agree. Basic properties (main lobe, HPBW, FNBW) can be described with simple analytical expressions.</p></section>
 
 <section class="sl" data-s="8.12"><div class="sl-h"><span class="sl-n">8.12</span><h3>What the array factor depends on</h3></div>
-<p>Number of elements · their geometrical arrangement · their relative magnitudes · their relative phase · their spacing.</p></section>
+<p>Number of elements&nbsp;&nbsp;;&nbsp;&nbsp;their geometrical arrangement&nbsp;&nbsp;;&nbsp;&nbsp;their relative magnitudes&nbsp;&nbsp;;&nbsp;&nbsp;their relative phase&nbsp;&nbsp;;&nbsp;&nbsp;their spacing.</p></section>
 
 <section class="sl" data-s="8.13"><div class="sl-h"><span class="sl-n">8.13</span><h3>Array factor of two point sources</h3></div>
 <p>Each array has its own factor, independent of the directional characteristics of the elements — so the elements can be replaced by isotropic radiators (point sources).</p>
@@ -222,17 +222,17 @@ body.no-easy .easy,body.no-viz .viz,body.no-books .bookbox{display:none}
 
 <section class="sl" data-s="8.17"><div class="sl-h"><span class="sl-n">8.17</span><h3>Linear arrays with equal spacing</h3></div>
 <div class="eq key">AF = I<sub>0</sub>e<sup>jψ<sub>0</sub></sup> + I<sub>1</sub>e<sup>jψ<sub>1</sub></sup> + … + I<sub>N−1</sub>e<sup>jψ<sub>N−1</sub></sup> = Σ<sub>n=0</sub><sup>N−1</sup> I<sub>n</sub> e<sup>jψ<sub>n</sub></sup>,    ψ<sub>n</sub> = nkd cos θ</div>
-<div class="eq">array of N discrete ideal dipoles:  E(θ) = jZ<sub>0</sub> (kI<sub>0</sub>Δl/4π)(e<sup>−jkr</sup>/r) sin θ  ·  Σ I<sub>n</sub> e<sup>jnkd cos θ</sup>    <span class="c">(element factor × array factor)</span></div></section>
+<div class="eq">array of N discrete ideal dipoles:  E(θ) = jZ<sub>0</sub> (kI<sub>0</sub>Δl/4π)(e<sup>−jkr</sup>/r) sin θ * Σ I<sub>n</sub> e<sup>jnkd cos θ</sup>    <span class="c">(element factor × array factor)</span></div></section>
 
 <section class="sl" data-s="8.18"><div class="sl-h"><span class="sl-n">8.18</span><h3>Identical currents — closed form</h3></div>
 <div class="eq">AF = I<sub>0</sub> Σ e<sup>jnkd cos θ</sup> = I<sub>0</sub> Σ e<sup>jψ<sub>n</sub></sup></div>
 <div class="eq key">AF = sin((N/2) kd cos θ) / sin((1/2) kd cos θ)</div>
-<div class="eq">E(θ) = jZ<sub>0</sub> (kI<sub>0</sub>Δl/4π)(e<sup>−jkr</sup>/r) sin θ · (1/N) · sin((N/2)kd cos θ) / sin((1/2)kd cos θ)    <span class="c">element factor × normalized array factor</span></div></section>
+<div class="eq">E(θ) = jZ<sub>0</sub> (kI<sub>0</sub>Δl/4π)(e<sup>−jkr</sup>/r) sin θ * (1/N) * sin((N/2)kd cos θ) / sin((1/2)kd cos θ)    <span class="c">element factor × normalized array factor</span></div></section>
 
 <section class="sl ex" data-s="8.19"><div class="sl-h"><span class="sl-n">8.19</span><h3>Double dipole vs 5-element array</h3><span class="sl-tag">Example</span></div><p>3D and polar patterns: with 5 elements the main lobe (broadside) is much narrower and more side lobes appear.</p></section>
 
 <section class="sl ex" data-s="8.20"><div class="sl-h"><span class="sl-n">8.20</span><h3>Design parameter N (d = λ)</h3><span class="sl-tag">Example</span></div>
-<p>N = 3, 5, 10: <b>main lobe direction remains identical · directivity increases with the number of elements (∝ N) · number of side lobes increases (∝ N).</b> — the answer to Exercise 11c.</p></section>
+<p>N = 3, 5, 10: <b>main lobe direction remains identical&nbsp;&nbsp;;&nbsp;&nbsp;directivity increases with the number of elements (∝ N)&nbsp;&nbsp;;&nbsp;&nbsp;number of side lobes increases (∝ N).</b> — the answer to Exercise 11c.</p></section>
 
 <section class="sl ex" data-s="8.21"><div class="sl-h"><span class="sl-n">8.21</span><h3>Design parameter d (N = 5)</h3><span class="sl-tag">Example</span></div>
 <p>d = λ/2, λ, 2λ: main lobe direction identical; position, number and magnitude of the side lobes change (at d = 2λ additional strong lobes appear).</p></section>
@@ -243,12 +243,12 @@ body.no-easy .easy,body.no-viz .viz,body.no-books .bookbox{display:none}
 <p>Exercise 11d: Nd = 20λ ⇒ θ<sub>HPBW</sub> ≈ 0.886/20 = 0.0443 rad = 2.54°.</p></section>
 
 <section class="sl" data-s="8.23"><div class="sl-h"><span class="sl-n">8.23</span><h3>Side lobe level of the first maxima</h3></div>
-<div class="eq key">SLL = 20 log[ (1/N) · 1 / sin(3π/(2N)) ]</div>
+<div class="eq key">SLL = 20 log[ (1/N) * 1 / sin(3π/(2N)) ]</div>
 <div class="tw"><table class="t"><tr><th>N</th><td>3</td><td>5</td><td>10</td><td>20</td><td>∞</td></tr><tr><th>SLL (dB)</th><td>−9.54</td><td>−12.14</td><td>−13.14</td><td>−13.38</td><td>−13.46</td></tr></table></div>
 <p>Exercise 11a (N = 4): 20 log[1/(4 sin(3π/8))] = −11.35 dB.</p></section>
 
 <section class="sl" data-s="8.24"><div class="sl-h"><span class="sl-n">8.24</span><h3>Directivity of an array</h3></div>
-<div class="eq">D<sub>0</sub> = 4π / ∫∫ |F(θ,φ)|² sin θ dθ dφ = 4π / ∫∫ |EF(θ,φ)·AF(θ,φ)|² sin θ dθ dφ</div>
+<div class="eq">D<sub>0</sub> = 4π / ∫∫ |F(θ,φ)|² sin θ dθ dφ = 4π / ∫∫ |EF(θ,φ)*AF(θ,φ)|² sin θ dθ dφ</div>
 <div class="eq key">for L = Nd ≫ λ:   D<sub>0</sub> ≈ 2 Nd/λ</div></section>
 
 <section class="sl" data-s="8.25"><div class="sl-h"><span class="sl-n">8.25</span><h3>Exercise 11</h3></div><p>Lecture position of <a href="/page/exercise-11" target="_top">Exercise 11</a> (linear array of isotropic radiators, N = 4, d = λ/2).</p></section>
@@ -263,7 +263,7 @@ body.no-easy .easy,body.no-viz .viz,body.no-books .bookbox{display:none}
 <div class="eq key">identical amplitudes, constant progressive phase:  AF = I<sub>0</sub> Σ e<sup>jψ<sub>n</sub></sup>,   ψ<sub>n</sub> = n(kd cos θ + α)</div></section>
 
 <section class="sl" data-s="8.28"><div class="sl-h"><span class="sl-n">8.28</span><h3>Normalized AF of a phased array</h3></div>
-<div class="eq key">AF = (1/N) · sin((N/2)[kd cos θ + α]) / sin((1/2)[kd cos θ + α])</div>
+<div class="eq key">AF = (1/N) * sin((N/2)[kd cos θ + α]) / sin((1/2)[kd cos θ + α])</div>
 <p>Total field with ideal dipoles = element factor jZ<sub>0</sub>(kI<sub>0</sub>Δl/4π)(e<sup>−jkr</sup>/r) sin θ × this normalized AF. The main lobe lies where kd cos θ + α = 0.</p></section>
 
 <section class="sl ex" data-s="8.29"><div class="sl-h"><span class="sl-n">8.29</span><h3>Beam steering with a 1D phased array</h3><span class="sl-tag">Example</span></div>
@@ -300,7 +300,7 @@ body.no-easy .easy,body.no-viz .viz,body.no-books .bookbox{display:none}
 
 <section class="sl ex" data-s="8.43"><div class="sl-h"><span class="sl-n">8.43</span><h3>Example: power budget calculation</h3><span class="sl-tag">Example</span></div>
 <p>Satellite transmit power 50 dBm, G<sub>S</sub> = 34 dBi, earth station G<sub>E</sub> = 36 dBi, r = 36 000 km, f = 12 GHz (λ = 2.5 cm):</p>
-<div class="eq">α<sub>f</sub> = 20 log(4π · 3.6·10<sup>7</sup> m / 0.025 m) ≈ 205 dB</div>
+<div class="eq">α<sub>f</sub> = 20 log(4π * 3.6*10<sup>7</sup> m / 0.025 m) ≈ 205 dB</div>
 <div class="eq key">P<sub>R</sub>(dBm) = P<sub>T</sub> + G<sub>S</sub> + G<sub>E</sub> − α<sub>f</sub> = 50 + 34 + 36 − 205 = −85 dBm        P<sub>R</sub> = 3.16 pW</div>
 <p>Exactly the method of Exercise 12 (and Exercise 14b solved for the gain).</p></section>
 

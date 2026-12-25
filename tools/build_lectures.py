@@ -1,7 +1,7 @@
 """Build the lecture pages (one per slide deck) from tools/lectures/L<n>.html.
 The catalog entry is written BEFORE the page, so a new page never shows up under "Other".
 usage: python tools/build_lectures.py            (builds every L<n>.html that exists)"""
-import json, os
+import json, os, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ROOT, 'tools', 'lectures')
@@ -63,6 +63,10 @@ def update_catalog(numbers):
         f.write('\n')
 
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from mulstar import star_html  # noqa: E402  (multiplication as *)
+
+
 def main():
     template = open(os.path.join(SRC, 'template.html'), encoding='utf-8').read()
     numbers = [n for n in LECTURES if os.path.exists(os.path.join(SRC, f'L{n}.html'))]
@@ -70,7 +74,7 @@ def main():
     for n in numbers:
         file, slug, title, *_ = LECTURES[n]
         body = open(os.path.join(SRC, f'L{n}.html'), encoding='utf-8').read()
-        html = template.replace('@@TITLE@@', title).replace('@@DECK@@', n).replace('@@BODY@@', body)
+        html = star_html(template.replace('@@TITLE@@', title).replace('@@DECK@@', n).replace('@@BODY@@', body))
         with open(os.path.join(ROOT, 'pages', file), 'w', encoding='utf-8') as f:
             f.write(html)
         print('built', file)

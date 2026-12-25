@@ -14,6 +14,9 @@ Afterwards run:  python tools/fix_notation.py"""
 import html, importlib.util, json, os, re, subprocess, sys
 from pathlib import Path
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from mulstar import star_html  # noqa: E402  (multiplication as *)
+
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / 'tools' / 'cheatsheet'
 PDF_DIR = ROOT / 'public' / 'cheatsheet'
@@ -259,7 +262,7 @@ def main():
     (ROOT / 'pages').mkdir(exist_ok=True)
     for P in pages:
         body = start['body'](download_bar, src_tag, schedule_html) if P is start else chapter_body(P)
-        (ROOT / 'pages' / P['file']).write_text(page_html(P, notation(body)), encoding='utf-8')
+        (ROOT / 'pages' / P['file']).write_text(star_html(page_html(P, notation(body))), encoding='utf-8')
         print('built', P['file'])
     if '--no-pdf' not in sys.argv:
         PDF_DIR.mkdir(parents=True, exist_ok=True)

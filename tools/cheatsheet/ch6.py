@@ -115,11 +115,11 @@ PAGE = {
 <tr><td>main dispersion</td><td>modal ≈ 50 ns/km</td><td>chromatic ≈ 17 ps/(nm·km) at 1550</td></tr><tr><td>use</td><td>short links</td><td>long distance</td></tr></table></div>
 <div class="tw"><table class="t"><tr><th>metal waveguide (Ch. 4–5)</th><th>dielectric waveguide (Ch. 6)</th></tr><tr><td>walls: E_tan = 0</td><td>total reflection, field leaks into cladding</td></tr><tr><td>k_x = mπ/b exactly</td><td>k_x from tan equations</td></tr><tr><td>cut-off frequency</td><td>cut-off wavelength / V-number</td></tr></table></div>''',
  'sheets': '''<div class="tw"><table class="t"><tr><th>sheet task</th><th>what is tested</th><th>result</th></tr>
-<tr><td>new 7.1</td><td>single-mode slab: V = hk₀·NA ≤ π ⇒ h ≤ λ/(2NA) (6.29, 6.36)</td><td>NA = 0.1729 · 2.89 µm (1 µm) · 4.34 µm (1.5 µm)</td></tr>
+<tr><td>new 7.1</td><td>single-mode slab: V = hk₀·NA ≤ π ⇒ h ≤ λ/(2NA) (6.29, 6.36)</td><td>NA = 0.1729 ; 2.89 µm (1 µm) ; 4.34 µm (1.5 µm)</td></tr>
 <tr><td>new V 7.2</td><td>n<sub>s</sub> from Δt = (Ln<sub>c</sub>/c)(n<sub>c</sub>−n<sub>s</sub>)/n<sub>s</sub>, then NA; B ≈ 0.44/Δt, C = 2B (6.38–6.40)</td><td>NA ≈ 0.122 · 5.27 Mbit/s</td></tr>
-<tr><td>new 7.3</td><td>LED Δλ = λ²k<sub>B</sub>T/(hc) (sheet), Δt = D·L·Δλ (6.34) with B = C/2, Δt = 0.44/B</td><td>46.9 nm · 1.76 ns · ≈ 2.2 km</td></tr>
+<tr><td>new 7.3</td><td>LED Δλ = λ²k<sub>B</sub>T/(hc) (sheet), Δt = D·L·Δλ (6.34) with B = C/2, Δt = 0.44/B</td><td>46.9 nm ; 1.76 ns ; ≈ 2.2 km</td></tr>
 <tr><td>new 7.4</td><td>largest linewidth: Δλ = Δt/(D·L)</td><td>88 ps ⇒ ≈ 0.13 nm</td></tr>
-<tr><td>new 7.5</td><td>DCF length L<sub>SMF</sub>D<sub>SMF</sub> + L<sub>DCF</sub>D<sub>DCF</sub> = 0 (6.56), losses in dB add</td><td>4.25 km · 4.0 + 2.125 ≈ 6.13 dB</td></tr>
+<tr><td>new 7.5</td><td>DCF length L<sub>SMF</sub>D<sub>SMF</sub> + L<sub>DCF</sub>D<sub>DCF</sub> = 0 (6.56), losses in dB add</td><td>4.25 km ; 4.0 + 2.125 ≈ 6.13 dB</td></tr>
 </table></div>
 <div class="warn">Using B ≈ 0.44/Δt (slide 6.40, Gaussian pulses) also for the chromatic broadening of 7.3/7.4 is the hub’s reading (reasonable interpretation) — write the relation down in the exam. Not on the sheet yet: number of modes for a given h, the round-fibre cut-off λ<sub>c</sub> (6.42) and the acceptance angle — expect them as twists.</div>''',
  'daily': {

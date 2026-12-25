@@ -76,7 +76,7 @@ footer{margin-top:34px;font-size:12.5px;color:var(--ink2);border-top:1px solid v
 </style></head>
 <body data-page="cheat-sheet-start">
 
-<div class="kick">FTO master cheat sheet · start here</div>
+<div class="kick">FTO master cheat sheet&nbsp;&nbsp;;&nbsp;&nbsp;start here</div>
 <h1>Field Theory for Optical and Microwave Systems — exam master plan</h1>
 <p class="lede">Read this page first. It shows what your material contains, how the professor builds his tasks (from evidence, not guesses),
 which topics matter most, and how to work through the nine chapter sheets. Then go chapter by chapter: learn → mark ✓ / ⚑ → revise on day 2, 4, 7, 14, 30.</p>
@@ -107,7 +107,7 @@ which topics matter most, and how to work through the nine chapter sheets. Then 
 <tr><td>3</td><td>Interfaces (3.1–3.22)</td><td>boundary conditions, normal incidence, PEC, wire grid, oblique TE/TM, Fresnel, Snell, critical &amp; Brewster angle</td><td>r = (Z<sub>2</sub>−Z<sub>1</sub>)/(Z<sub>2</sub>+Z<sub>1</sub>), t = 2Z<sub>2</sub>/(Z<sub>2</sub>+Z<sub>1</sub>), r<sub>TE</sub>, r<sub>TM</sub>, φ<sub>C</sub>, φ<sub>B</sub></td></tr>
 <tr><td>4</td><td>Parallel-plate guide (4.1–4.23)</td><td>six Maxwell components, TE<sub>m</sub>/TM<sub>m</sub>, k<sub>x</sub> = mπ/b, dispersion, cut-off, TM<sub>0</sub> = TEM</td><td>k<sub>z</sub> = √(ω²με − (mπ/b)²), f<sub>c,m</sub> = m/(2b√(με))</td></tr>
 <tr><td>5</td><td>Rectangular guide (5.1–5.30)</td><td>E<sub>z</sub>/H<sub>z</sub> method, TE<sub>mn</sub>/TM<sub>mn</sub>, m, n meaning, patterns, cut-off, losses, tan δ</td><td>f<sub>c</sub> = (c/2)√((m/a)² + (n/b)²), α<sub>c</sub>, α<sub>d</sub>, tan δ = ε″/ε′</td></tr>
-<tr><td>6</td><td>Optical waveguides (6.1–6.62)</td><td>fibre system, attenuation, slab modes, NA, modal dispersion, bandwidth, single-mode fibre, chromatic dispersion, compensation, WDM</td><td>NA = √(n<sub>c</sub>² − n<sub>s</sub>²), Δt = (Ln<sub>c</sub>/c)(n<sub>c</sub>−n<sub>s</sub>)/n<sub>s</sub>, B ≈ 0.44/Δt, λ<sub>c</sub> ≈ 2πa·NA/2.405</td></tr>
+<tr><td>6</td><td>Optical waveguides (6.1–6.62)</td><td>fibre system, attenuation, slab modes, NA, modal dispersion, bandwidth, single-mode fibre, chromatic dispersion, compensation, WDM</td><td>NA = √(n<sub>c</sub>² − n<sub>s</sub>²), Δt = (Ln<sub>c</sub>/c)(n<sub>c</sub>−n<sub>s</sub>)/n<sub>s</sub>, B ≈ 0.44/Δt, λ<sub>c</sub> ≈ 2πa*NA/2.405</td></tr>
 <tr><td>7</td><td>Antenna design 1 (7.1–7.48)</td><td>antenna types, field regions, Poynting/power, pattern, HPBW/FNBW, directivity, efficiency, gain, ideal &amp; short dipole</td><td>r &gt; 2D²/λ, D = 4πr²S/P<sub>rad</sub>, D<sub>0</sub> = 4π/∫∫|F|²sinθ, G = ε<sub>rad</sub>D, dipole D<sub>0</sub> = 1.5</td></tr>
 <tr><td>8</td><td>Antenna design 2 (8.1–8.44)</td><td>input impedance, R<sub>rad</sub>, R<sub>L</sub>, efficiency, double dipole, array factor, linear &amp; phased arrays, Friis, effective aperture</td><td>AF, ψ = kd cosθ + α, SLL, HPBW ≈ 0.886λ/(Nd), D<sub>0</sub> ≈ 2Nd/λ, P<sub>R</sub> = P<sub>T</sub>G<sub>T</sub>G<sub>R</sub>(λ/4πr)²</td></tr>
 <tr><td>9</td><td>Finite dipoles &amp; apertures (9.1–9.41)</td><td>space factor, sinusoidal current, λ/2 dipole, line sources, image theory, monopole, rectangular aperture, TE<sub>10</sub> aperture, horns</td><td>F = cos((π/2)cosθ)/sinθ, AF ground = 2cos(kd cosθ), D<sub>0</sub> ≈ πD<sub>x</sub>D<sub>y</sub>, 38571/(HPBW<sub>x</sub>HPBW<sub>y</sub>)</td></tr>
@@ -117,15 +117,15 @@ which topics matter most, and how to work through the nine chapter sheets. Then 
 <p>Every task of the old sheets 2–15, the new sheets #1–#7 and the supplementary exercises a–g was sorted by type. The count is how many sheet tasks (or sub-tasks) contain that type <span class="src official">official</span> — one task can count for two types — and it is <b>not</b> a count of past exam questions (none available).</p>
 <div class="tw"><table class="t">
 <tr><th>Task type</th><th>Where it appears</th><th>Count</th><th>What is really tested</th><th>Typical trap</th></tr>
-<tr><td><b>Second field from the first via Maxwell</b> (H from E with Faraday, E from H with Ampère)</td><td>old 2b, 3a, 7b · new 3.2, 4.3, 6.3c · suppl. a, f, g</td><td><b>9</b></td><td>curl in components, −jωμ / jωε, direction of k, Z = E/H</td><td>sign of H; forgetting e<sup>−jkz</sup> (“do not forget the dependency on the direction of propagation”)</td></tr>
-<tr><td><b>Mode from a field picture</b> + E or H? + cut-off</td><td>old 6, 7 · new 6.1, 6.2, 6.3 · suppl. f, g</td><td><b>7</b></td><td>counting half-waves m, n; boundary conditions decide E vs H; TM needs m, n ≥ 1</td><td>swapping m and n; calling a closed loop E; wrong a/b</td></tr>
-<tr><td>Complex ↔ instantaneous field</td><td>old 2a · new 3.3, 4.3 · suppl. a, b</td><td><b>5</b></td><td>E(z,t) = Re{E e<sup>jωt</sup>}, j = e<sup>jπ/2</sup></td><td>losing the 90° shift; cos vs sin</td></tr>
-<tr><td>Normal incidence: r, t, fields in both regions</td><td>old 2c, 3a · new 4.1, 4.3 · suppl. c</td><td><b>5</b></td><td>Z of each medium, standing wave, PEC r = −1</td><td>Z<sub>2</sub> vs Z<sub>1</sub> order; using n instead of Z</td></tr>
-<tr><td>Oblique incidence TE/TM, Brewster, critical angle</td><td>old 3b, 5 · new 4.2, 4.4 · suppl. d</td><td><b>5</b></td><td>which formula is TE vs TM, Snell for φ<sub>t</sub>, tangential fields</td><td>TE/TM swapped; Brewster only for TM; critical only from dense → thin</td></tr>
-<tr><td>Wave parameters k, λ, Z, v<sub>p</sub>, f</td><td>new 3.1, 3.2 · suppl. a, b</td><td>4</td><td>k = ω√(με), Z = √(μ/ε), n</td><td>Z from ε<sub>r</sub> (divide by √ε<sub>r</sub>, not ε<sub>r</sub>)</td></tr>
-<tr><td>Parallel-plate guide: cut-off, number of modes, sketch, filling, evanescent loss</td><td>old 4 · new 5.1, 5.2 · suppl. e</td><td>4</td><td>f<sub>c,m</sub> = m/(2b√(με)), TE<sub>0</sub> does not exist, TM<sub>0</sub> = TEM</td><td>counting TE<sub>0</sub>; dB with 10 log instead of 20 log (8.686 dB per Np)</td></tr>
-<tr><td>Lossy media, skin depth, loss tangent, waveguide losses</td><td>old 3b · new 3.5, 6.4, 6.5, 6.6</td><td>5</td><td>σ/(ωε) decides the formula; tan δ = ε″/ε′; α<sub>c</sub> + α<sub>d</sub></td><td>good-conductor δ used for a poor conductor</td></tr>
-<tr><td>Polarization (Jones vector, circular)</td><td>old 2a · new 3.3, 3.4</td><td>3</td><td>(1, ±j), rotation sense</td><td>sign of j ↔ hand</td></tr>
+<tr><td><b>Second field from the first via Maxwell</b> (H from E with Faraday, E from H with Ampère)</td><td>old 2b, 3a, 7b&nbsp;&nbsp;;&nbsp;&nbsp;new 3.2, 4.3, 6.3c&nbsp;&nbsp;;&nbsp;&nbsp;suppl. a, f, g</td><td><b>9</b></td><td>curl in components, −jωμ / jωε, direction of k, Z = E/H</td><td>sign of H; forgetting e<sup>−jkz</sup> (“do not forget the dependency on the direction of propagation”)</td></tr>
+<tr><td><b>Mode from a field picture</b> + E or H? + cut-off</td><td>old 6, 7&nbsp;&nbsp;;&nbsp;&nbsp;new 6.1, 6.2, 6.3&nbsp;&nbsp;;&nbsp;&nbsp;suppl. f, g</td><td><b>7</b></td><td>counting half-waves m, n; boundary conditions decide E vs H; TM needs m, n ≥ 1</td><td>swapping m and n; calling a closed loop E; wrong a/b</td></tr>
+<tr><td>Complex ↔ instantaneous field</td><td>old 2a&nbsp;&nbsp;;&nbsp;&nbsp;new 3.3, 4.3&nbsp;&nbsp;;&nbsp;&nbsp;suppl. a, b</td><td><b>5</b></td><td>E(z,t) = Re{E e<sup>jωt</sup>}, j = e<sup>jπ/2</sup></td><td>losing the 90° shift; cos vs sin</td></tr>
+<tr><td>Normal incidence: r, t, fields in both regions</td><td>old 2c, 3a&nbsp;&nbsp;;&nbsp;&nbsp;new 4.1, 4.3&nbsp;&nbsp;;&nbsp;&nbsp;suppl. c</td><td><b>5</b></td><td>Z of each medium, standing wave, PEC r = −1</td><td>Z<sub>2</sub> vs Z<sub>1</sub> order; using n instead of Z</td></tr>
+<tr><td>Oblique incidence TE/TM, Brewster, critical angle</td><td>old 3b, 5&nbsp;&nbsp;;&nbsp;&nbsp;new 4.2, 4.4&nbsp;&nbsp;;&nbsp;&nbsp;suppl. d</td><td><b>5</b></td><td>which formula is TE vs TM, Snell for φ<sub>t</sub>, tangential fields</td><td>TE/TM swapped; Brewster only for TM; critical only from dense → thin</td></tr>
+<tr><td>Wave parameters k, λ, Z, v<sub>p</sub>, f</td><td>new 3.1, 3.2&nbsp;&nbsp;;&nbsp;&nbsp;suppl. a, b</td><td>4</td><td>k = ω√(με), Z = √(μ/ε), n</td><td>Z from ε<sub>r</sub> (divide by √ε<sub>r</sub>, not ε<sub>r</sub>)</td></tr>
+<tr><td>Parallel-plate guide: cut-off, number of modes, sketch, filling, evanescent loss</td><td>old 4&nbsp;&nbsp;;&nbsp;&nbsp;new 5.1, 5.2&nbsp;&nbsp;;&nbsp;&nbsp;suppl. e</td><td>4</td><td>f<sub>c,m</sub> = m/(2b√(με)), TE<sub>0</sub> does not exist, TM<sub>0</sub> = TEM</td><td>counting TE<sub>0</sub>; dB with 10 log instead of 20 log (8.686 dB per Np)</td></tr>
+<tr><td>Lossy media, skin depth, loss tangent, waveguide losses</td><td>old 3b&nbsp;&nbsp;;&nbsp;&nbsp;new 3.5, 6.4, 6.5, 6.6</td><td>5</td><td>σ/(ωε) decides the formula; tan δ = ε″/ε′; α<sub>c</sub> + α<sub>d</sub></td><td>good-conductor δ used for a poor conductor</td></tr>
+<tr><td>Polarization (Jones vector, circular)</td><td>old 2a&nbsp;&nbsp;;&nbsp;&nbsp;new 3.3, 3.4</td><td>3</td><td>(1, ±j), rotation sense</td><td>sign of j ↔ hand</td></tr>
 <tr><td>Vector calculus / Maxwell true–false statements</td><td>new 1, 2</td><td>2</td><td>which Maxwell equation confirms or falsifies a statement</td><td>“static”, “always”, “zero everywhere”</td></tr>
 <tr><td>Antenna parameters (HPBW, SLL, D, G, far field)</td><td>old 8, 10, 14a</td><td>3</td><td>read a pattern, D<sub>0</sub> by integration, r &gt; 2D²/λ</td><td>D in dB vs linear; HPBW full angle</td></tr>
 <tr><td>Radiation resistance / efficiency</td><td>old 9</td><td>1</td><td>short dipole model, R<sub>s</sub>, R<sub>L</sub></td><td>ideal vs short dipole formulas</td></tr>
@@ -138,7 +138,7 @@ which topics matter most, and how to work through the nine chapter sheets. Then 
 <div class="tw"><table class="t"><tr><th>Earlier task</th><th>Later task</th><th>What changed</th></tr>
 <tr><td>old Ex 4 (parallel plate, b = 5 cm, 10 GHz, sketch, ε<sub>r</sub> = 4)</td><td>new 5.1</td><td>identical — plus a new part 5.2 (TEM-only design, evanescent TM<sub>4</sub> in dB)</td></tr>
 <tr><td>old Ex 6 (assign 3 TE patterns, a = 1.07 cm, b = 0.43 cm)</td><td>new 6.1</td><td>same guide, two <i>different</i> patterns (TE<sub>20</sub>, TE<sub>02</sub>)</td></tr>
-<tr><td>old Ex 7 (E or H? E<sub>y</sub>, Faraday, which mode)</td><td>new 6.3 · suppl. f</td><td>other dimensions / other mode (TE<sub>01</sub>), “explain your choice briefly” added</td></tr>
+<tr><td>old Ex 7 (E or H? E<sub>y</sub>, Faraday, which mode)</td><td>new 6.3&nbsp;&nbsp;;&nbsp;&nbsp;suppl. f</td><td>other dimensions / other mode (TE<sub>01</sub>), “explain your choice briefly” added</td></tr>
 <tr><td>old Ex 3b (soil, 40°, TE and TM)</td><td>new 4.2</td><td>dry wall ε<sub>r</sub> = 5, 40°, TM + Brewster angle</td></tr>
 <tr><td>new 5.2 (TM<sub>4</sub> below cut-off, dB over 2 cm)</td><td>suppl. e</td><td>TE<sub>1</sub>, b = 3 cm, 2.5 GHz, 1 cm</td></tr>
 </table></div>
@@ -152,7 +152,7 @@ which topics matter most, and how to work through the nine chapter sheets. Then 
 <tr><td>“Which mode is it?”</td><td>TE<sub>mn</sub>/TM<sub>mn</sub> with both indices</td><td>count half-waves along a (m) and along b (n); TE or TM from E<sub>z</sub>/H<sub>z</sub></td></tr>
 <tr><td>“How many modes are propagating?”</td><td>a list of f<sub>c</sub> and a count</td><td>state whether TE only (the sheet says “a TE wave”) — TE<sub>0</sub> does not exist</td></tr>
 <tr><td>“instantaneous” / “real valued description”</td><td>E(z,t) = Re{… e<sup>jωt</sup>}</td><td>convert j into a +90° phase shift: cos → −sin</td></tr>
-<tr><td>“How much (in dB)”</td><td>amplitude ratio in dB</td><td>20 log<sub>10</sub>, or 8.686·α·l</td></tr>
+<tr><td>“How much (in dB)”</td><td>amplitude ratio in dB</td><td>20 log<sub>10</sub>, or 8.686*α*l</td></tr>
 <tr><td>“Are the following statements correct or wrong? Which of Maxwell’s equations confirms or falsifies…”</td><td>a verdict <i>and</i> the equation</td><td>a bare “wrong” is not enough</td></tr>
 <tr><td>“What happens if …” / “Recalculate a) and b)”</td><td>the trend and the new numbers</td><td>give both: “f<sub>c</sub> drops by √ε<sub>r</sub> ⇒ more modes”</td></tr>
 <tr><td>“Hint: …”</td><td>the step he expects</td><td>use it — the hint is usually the solution path</td></tr>
@@ -185,7 +185,7 @@ which topics matter most, and how to work through the nine chapter sheets. Then 
 <tr><td>fundamental mode</td><td>lowest cut-off</td><td>TE<sub>10</sub> (a &gt; b), TE<sub>1</sub> parallel plate, TM<sub>0</sub> = TEM if TM allowed</td></tr>
 </table></div>
 <h4>C · Calculation checklist (do it before you write the final number)</h4>
-<ul><li>ω = 2πf, never f; c<sub>0</sub> = 3·10<sup>8</sup> m/s; λ in the medium = λ<sub>0</sub>/n.</li><li>Z = Z<sub>0</sub>√(μ<sub>r</sub>/ε<sub>r</sub>) — the root!</li><li>Calculator in DEG or RAD? kd cosθ is in radians.</li><li>dB: power 10 log, field 20 log; dBm + dB = dBm.</li><li>Sign of k: e<sup>−jkz</sup> = wave along +z (time factor e<sup>jωt</sup>).</li><li>Is the answer physical? |r| ≤ 1 for lossless media, f<sub>c</sub> grows with m, D ≥ 1.</li></ul>
+<ul><li>ω = 2πf, never f; c<sub>0</sub> = 3*10<sup>8</sup> m/s; λ in the medium = λ<sub>0</sub>/n.</li><li>Z = Z<sub>0</sub>√(μ<sub>r</sub>/ε<sub>r</sub>) — the root!</li><li>Calculator in DEG or RAD? kd cosθ is in radians.</li><li>dB: power 10 log, field 20 log; dBm + dB = dBm.</li><li>Sign of k: e<sup>−jkz</sup> = wave along +z (time factor e<sup>jωt</sup>).</li><li>Is the answer physical? |r| ≤ 1 for lossless media, f<sub>c</sub> grows with m, D ≥ 1.</li></ul>
 <h4>D · When you are not sure</h4>
 <ul><li>Write the general formula and the set-up — method points are given even if the number is wrong.</li><li>Use a limiting case: ε<sub>r</sub> = 1 must give r = 0; f → ∞ must give k<sub>z</sub> → k; θ = 90° gives the dipole maximum.</li><li>Recall by chain: forgot TE<sub>mn</sub> f<sub>c</sub>? → k<sub>x</sub> = mπ/a, k<sub>y</sub> = nπ/b → k<sub>z</sub> = 0 at cut-off → f<sub>c</sub>.</li><li>Two answers look identical? Compare their limiting cases or units.</li></ul>
 <h4>E · Time</h4><p>Skim all tasks first (2 min). Do the familiar task types from section 3 first. Leave 10 % at the end for units, signs and “explain briefly”.</p>
@@ -198,7 +198,7 @@ which topics matter most, and how to work through the nine chapter sheets. Then 
 <tr><td>Week 4</td><td>7, 8, 9</td><td>antenna parameters, arrays, link budget, finite dipoles, apertures</td></tr>
 <tr><td>Week 5</td><td>all</td><td>re-solve every sheet task under time; twists; weak topics (⚑) first</td></tr>
 </table></div>
-<p>Spaced repetition per chapter page: <b>Day 1</b> learn · <b>Day 2</b> first revision · <b>Day 4</b> · <b>Day 7</b> · <b>Day 14</b> · <b>Day 30</b> long-term test. Each chapter page has the tick boxes and saves them in your browser.</p>
+<p>Spaced repetition per chapter page: <b>Day 1</b> learn&nbsp;&nbsp;;&nbsp;&nbsp;<b>Day 2</b> first revision&nbsp;&nbsp;;&nbsp;&nbsp;<b>Day 4</b>&nbsp;&nbsp;;&nbsp;&nbsp;<b>Day 7</b>&nbsp;&nbsp;;&nbsp;&nbsp;<b>Day 14</b>&nbsp;&nbsp;;&nbsp;&nbsp;<b>Day 30</b> long-term test. Each chapter page has the tick boxes and saves them in your browser.</p>
 
 <h2 id="how">8 · How to use the chapter pages</h2>
 <ul><li>Every topic card follows <b>A–L</b>: in simple words → exam definition → main concept → key points → example → visual → memory hook → exam question (answer folded away) → common mistake → professor’s trick.</li>

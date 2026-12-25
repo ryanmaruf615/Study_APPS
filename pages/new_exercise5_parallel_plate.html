@@ -118,6 +118,22 @@
   .solbox .tw-res b{color:#4fd1c5}
   @media print{nav.tabs{display:none}.panel{display:block!important}.solbox{display:block!important}}
 .eqline.f{border-left-color:#ffb347;background:#18150f}.eqline.f .c{color:#ffb347;font-weight:700;margin-right:6px;text-transform:uppercase;font-size:11px;letter-spacing:.06em}
+  /* "Given" box beside each task (tools/new_exercises/given_boxes.py) */
+  .gv{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:18px;align-items:start}
+  .gv-side{position:sticky;top:12px}
+  .gv-col{display:flex;flex-direction:column;gap:18px;min-width:0}
+  .gv-col .gv-side{position:static}
+  .given{background:#111a24;border:1px solid #2c3f57;border-left:4px solid #7aa2f7;border-radius:12px;padding:10px 14px 12px;color:#dbe5f0;font-size:14px}
+  .given h5{margin:8px 0 4px;font:700 11px 'Spline Sans Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:#9cc0ff}
+  .given h5:first-child{margin-top:0}
+  .given table{width:100%;border-collapse:collapse}
+  .given td{padding:3px 0;vertical-align:top;border-bottom:1px dashed #263446;line-height:1.45}
+  .given td.s{width:68px;padding-right:8px;color:#ffd479;font-weight:600;white-space:nowrap}
+  .given .si{display:block;color:#7fe6cf;font:13px 'Spline Sans Mono',monospace}
+  .given p{margin:2px 0}
+  .given p.pre{margin-top:10px;padding-top:6px;border-top:1px solid #263446;color:#8a9bb0;font:11.5px/1.6 'Spline Sans Mono',monospace}
+  @media(max-width:1000px){.gv{grid-template-columns:1fr}.gv-side{position:static;order:-1}}
+  @media(max-width:880px){.gv-col{display:contents}}
 </style>
 
 </head>
@@ -154,14 +170,14 @@
     <div class="card">
       <div class="qbox"><h3><span class="v">V</span>5.1 &mdash; TE wave between PEC plates, b = 5 cm</h3><p>A TE wave is guided by a parallel plate waveguide with perfectly conducting plates (PEC). Both plates are separated by b = 5 cm.<br>a) Calculate the cut-off frequency of the fundamental mode.<br>b) How many modes are propagating at a frequency of 10 GHz?</p></div>
       <img class="sheetfig" src="/assets/sheets/new/ex5-ppwg51.webp" width="1100" height="424" style="width:min(100%,550px)" alt="Figure of the exercise sheet"><p class="figcap">sheet figure 5.1 — plates at x = 0 and x = b, propagation along z</p>
-    </div>
+    </div><div class="gv-col"><!--GIVEN--><aside class="gv-side"><div class="given"><h5>Given</h5><table><tr><td class="s">b</td><td>5 cm<span class="si">= 5*10<sup>−2</sup> m</span></td></tr><tr><td class="s">plates</td><td>PEC, air</td></tr><tr><td class="s">f</td><td>10 GHz<span class="si">= 1*10<sup>10</sup> Hz</span></td></tr></table><h5>Asked</h5><p>f<sub>c,1</sub>; number of modes at 10 GHz</p><h5>Constants</h5><table><tr><td class="s">c<sub>0</sub></td><td>2.998*10<sup>8</sup> m/s</td></tr></table><p class="pre">k = 10<sup>3</sup>&nbsp;&nbsp;M = 10<sup>6</sup>&nbsp;&nbsp;G = 10<sup>9</sup>&nbsp;&nbsp;c = 10<sup>−2</sup>&nbsp;&nbsp;m = 10<sup>−3</sup>&nbsp;&nbsp;µ = 10<sup>−6</sup>&nbsp;&nbsp;n = 10<sup>−9</sup>&nbsp;&nbsp;p = 10<sup>−12</sup></p></div></aside><!--/GIVEN-->
     <div class="card"><div class="steps">
       <div class="step"><h4>a) Fundamental TE mode = TE<sub>1</sub> (slide 4.16: TE<sub>0</sub> does not exist)</h4><div class="eqline f"><span class="c">formula</span> f<sub>c,m</sub> = m/(2b√(με)) (slide 4.19)&nbsp;&nbsp;;&nbsp;&nbsp;air: √(μ<sub>0</sub>ε<sub>0</sub>) = 1/c<sub>0</sub> ⇒ f<sub>c,m</sub> = m*c<sub>0</sub>/(2b)</div><div class="eqline">f<sub>c,1</sub> = c<sub>0</sub>/(2b) = 2.998*10<sup>8</sup>/(2*0.05)</div><div class="eqline res">f<sub>c,1</sub> = 3.0 GHz</div></div>
       <div class="step"><h4>b) Propagation condition (slide 4.19): k<sub>z</sub> real ⇔ f &gt; f<sub>c,m</sub></h4><div class="eqline f"><span class="c">formula</span> a mode propagates if f &gt; f<sub>c,m</sub> (k<sub>z</sub> real)</div><div class="eqline">f<sub>c,m</sub> = m * 3.0 GHz: &nbsp; TE<sub>1</sub> 3.0&nbsp;&nbsp;;&nbsp;&nbsp;TE<sub>2</sub> 6.0&nbsp;&nbsp;;&nbsp;&nbsp;TE<sub>3</sub> 9.0&nbsp;&nbsp;;&nbsp;&nbsp;TE<sub>4</sub> 12.0 GHz</div><div class="eqline">10 GHz &gt; 9.0 GHz but &lt; 12.0 GHz ⇒ m = 1, 2, 3</div><div class="eqline res">3 TE modes propagate at 10 GHz: TE<sub>1</sub>, TE<sub>2</sub>, TE<sub>3</sub></div></div>
       <div class="step"><h4>Propagation constants at 10 GHz (slide 4.19)</h4><div class="eqline f"><span class="c">formula</span> k = 2πf/c<sub>0</sub>&nbsp;&nbsp;;&nbsp;&nbsp;k<sub>x</sub> = mπ/b&nbsp;&nbsp;;&nbsp;&nbsp;k<sub>z,m</sub> = √(k² − (mπ/b)²)</div><div class="eqline">k = 2π*10<sup>10</sup>/2.998*10<sup>8</sup> = 209.6 rad/m&nbsp;&nbsp;;&nbsp;&nbsp;π/b = π/0.05 = 62.8 rad/m</div><div class="eqline">k<sub>z,1</sub> = √(209.6² − 62.8²) = 199.9&nbsp;&nbsp;;&nbsp;&nbsp;k<sub>z,2</sub> = √(209.6² − 125.7²) = 167.7&nbsp;&nbsp;;&nbsp;&nbsp;k<sub>z,3</sub> = √(209.6² − 188.5²) = 91.6 rad/m</div><div class="eqline">TE<sub>4</sub>: 209.6² − 251.3² &lt; 0 ⇒ k<sub>z</sub> imaginary (attenuated)</div></div>
     </div>
     <div class="note">If TM modes were also excited (the sheet asks about a TE wave), TM<sub>0</sub> (= TEM), TM<sub>1</sub>, TM<sub>2</sub>, TM<sub>3</sub> would travel too (same cut-offs, slide 4.22) — 7 modes in total.</div></div>
-  </div></section>
+  </div><!--/gv-col--></div></section>
 
   <section class="panel" id="tab-q1c"><div class="grid">
     <div class="card">
@@ -170,20 +186,20 @@
         <div class="step"><h4>Field of TE<sub>m</sub> (slides 4.12, 4.16)</h4><div class="eqline f"><span class="c">formula</span> E<sub>x</sub> = 0, E<sub>z</sub> = 0, E<sub>y</sub> = E<sub>0</sub> sin(mπx/b) e<sup>−jk<sub>z</sub>z</sup></div><p>In the x–y cross-section the arrows point along ±y (parallel to the plates); their length follows sin(mπx/b) across the gap. It is zero at both plates (tangential E = 0 on PEC, slide 4.10).</p></div>
         <div class="step"><h4>How to draw (slide 4.13)</h4><ul><li><b>TE<sub>1</sub></b>: one half-sine — longest arrows in the middle (x = b/2).</li><li><b>TE<sub>2</sub></b>: two half-sines of opposite direction — zero in the middle.</li><li><b>TE<sub>3</sub></b>: three half-sines, directions +, −, + — zeros at x = b/3 and 2b/3.</li></ul><p>Half a guide wavelength further along z (z = π/k<sub>z</sub>) every arrow is reversed.</p></div>
       </div>
-    </div>
+    </div><div class="gv-col"><!--GIVEN--><aside class="gv-side"><div class="given"><h5>Given</h5><table><tr><td class="s">b</td><td>5 cm<span class="si">= 5*10<sup>−2</sup> m</span></td></tr><tr><td class="s">f</td><td>10 GHz<span class="si">= 1*10<sup>10</sup> Hz</span></td></tr></table><h5>Asked</h5><p>sketch of E<sub>y</sub> for TE<sub>1</sub>, TE<sub>2</sub>, TE<sub>3</sub></p><p class="pre">k = 10<sup>3</sup>&nbsp;&nbsp;M = 10<sup>6</sup>&nbsp;&nbsp;G = 10<sup>9</sup>&nbsp;&nbsp;c = 10<sup>−2</sup>&nbsp;&nbsp;m = 10<sup>−3</sup>&nbsp;&nbsp;µ = 10<sup>−6</sup>&nbsp;&nbsp;n = 10<sup>−9</sup>&nbsp;&nbsp;p = 10<sup>−12</sup></p></div></aside><!--/GIVEN-->
     <div class="card"><h3>The three sketches (z = 0)</h3><svg id="sk_svg" viewBox="0 0 520 300"></svg><p class="muted">Drawn like slide 4.13: x vertical (plate at x = 0 below, x = b above), y to the right, z into the page (⊗).</p></div>
-  </div></section>
+  </div><!--/gv-col--></div></section>
 
-  <section class="panel" id="tab-q1d"><div class="card">
+  <section class="panel" id="tab-q1d"><div class="gv"><div class="gv-main"><div class="card">
     <div class="qbox"><h3>5.1 d &mdash; Dielectric filling ε<sub>r</sub> = 4, μ<sub>r</sub> = 1</h3><p>The parallel plate waveguide is now filled with a dielectric material with ε<sub>r</sub> = 4 and μ<sub>r</sub> = 1. Recalculate a) and b).</p></div>
     <div class="steps">
       <div class="step"><h4>a) Cut-off with √(με) = √ε<sub>r</sub>/c<sub>0</sub> (slide 4.19)</h4><div class="eqline f"><span class="c">formula</span> √(με) = √(μ<sub>r</sub>ε<sub>r</sub>)/c<sub>0</sub> ⇒ f<sub>c,m</sub> = m*c<sub>0</sub>/(2b√ε<sub>r</sub>) (μ<sub>r</sub> = 1)</div><div class="eqline">f<sub>c,1</sub> = c<sub>0</sub>/(2b√ε<sub>r</sub>) = 3.0 GHz/√4</div><div class="eqline res">f<sub>c,1</sub> = 1.5 GHz</div></div>
       <div class="step"><h4>b) Modes at 10 GHz</h4><div class="eqline">f<sub>c,m</sub> = m * 1.5 GHz: 1.5&nbsp;&nbsp;;&nbsp;&nbsp;3.0&nbsp;&nbsp;;&nbsp;&nbsp;4.5&nbsp;&nbsp;;&nbsp;&nbsp;6.0&nbsp;&nbsp;;&nbsp;&nbsp;7.5&nbsp;&nbsp;;&nbsp;&nbsp;9.0&nbsp;&nbsp;;&nbsp;&nbsp;<s>10.5</s> GHz</div><div class="eqline res">6 TE modes propagate (TE<sub>1</sub> … TE<sub>6</sub>)</div></div>
     </div>
     <div class="note">The filling lowers every cut-off by √ε<sub>r</sub> = n = 2 — the same effect as slide 5.16 shows for the rectangular guide. Inside the material the wave is shorter (λ = λ<sub>0</sub>/n, slide 2.17), so more half-waves fit between the plates.</div>
-  </div></section>
+  </div></div><!--GIVEN--><aside class="gv-side"><div class="given"><h5>Given</h5><table><tr><td class="s">b</td><td>5 cm<span class="si">= 5*10<sup>−2</sup> m</span></td></tr><tr><td class="s">ε<sub>r</sub></td><td>4</td></tr><tr><td class="s">μ<sub>r</sub></td><td>1</td></tr><tr><td class="s">f</td><td>10 GHz<span class="si">= 1*10<sup>10</sup> Hz</span></td></tr></table><h5>Asked</h5><p>f<sub>c,1</sub> and number of modes again</p><h5>Constants</h5><table><tr><td class="s">c<sub>0</sub></td><td>2.998*10<sup>8</sup> m/s</td></tr></table><p class="pre">k = 10<sup>3</sup>&nbsp;&nbsp;M = 10<sup>6</sup>&nbsp;&nbsp;G = 10<sup>9</sup>&nbsp;&nbsp;c = 10<sup>−2</sup>&nbsp;&nbsp;m = 10<sup>−3</sup>&nbsp;&nbsp;µ = 10<sup>−6</sup>&nbsp;&nbsp;n = 10<sup>−9</sup>&nbsp;&nbsp;p = 10<sup>−12</sup></p></div></aside><!--/GIVEN--></div></section>
 
-  <section class="panel" id="tab-q2"><div class="card">
+  <section class="panel" id="tab-q2"><div class="gv"><div class="gv-main"><div class="card">
     <div class="qbox"><h3>5.2 &mdash; TEM-only design, TM<sub>3</sub> cut-off and the attenuated TM<sub>4</sub> mode</h3><p>An air-filled parallel plate waveguide shall be designed in such a way that only TEM-modes can propagate below a frequency of 5 GHz. What is the allowed spacing of the plates?<br>The waveguide is now filled with a dielectric material (n = 3,2; μ<sub>r</sub> = 1). What is the cut-off frequency of the TM<sub>3</sub>-mode?<br>How much (in dB) is the TM<sub>4</sub>-mode attenuated in the filled waveguide, if its length is 2 cm? (Hint: TM<sub>4</sub>-mode is excited at the cut-off frequency of the TM<sub>3</sub>-mode)</p></div>
     <div class="steps">
       <div class="step"><h4>Which mode is the TEM mode? (slide 4.22)</h4><p>TM<sub>0</sub> has only E<sub>x</sub> and H<sub>y</sub> — it is the TEM mode, its cut-off is zero, it always propagates. The next modes are TE<sub>1</sub> and TM<sub>1</sub>, both with f<sub>c,1</sub> = 1/(2b√(με)).</p></div>
@@ -194,7 +210,7 @@
         <p class="muted">Nice detail: α = √(4² − 3²)·π/b does not depend on n — the filling cancels out because the frequency was chosen at the TM<sub>3</sub> cut-off of the same filling.</p></div>
     </div>
     <div class="warn">“How much (in dB)” — the field (amplitude) decays with e<sup>−αz</sup>, so use 20·log<sub>10</sub> (= 8.686 dB per neper, as in slide 5.26). Using 10·log<sub>10</sub> would give only 24.1 dB.</div>
-  </div></section>
+  </div></div><!--GIVEN--><aside class="gv-side"><div class="given"><h5>Given</h5><table><tr><td class="s">f<sub>TEM</sub></td><td>below 5 GHz<span class="si">= 5*10<sup>9</sup> Hz</span></td></tr><tr><td class="s">n</td><td>3.2<span class="si">ε<sub>r</sub> = n² = 10.24</span></td></tr><tr><td class="s">μ<sub>r</sub></td><td>1</td></tr><tr><td class="s">l</td><td>2 cm<span class="si">= 2*10<sup>−2</sup> m</span></td></tr><tr><td class="s">f</td><td>f<sub>c</sub> of TM<sub>3</sub></td></tr></table><h5>Asked</h5><p>b; f<sub>c</sub>(TM<sub>3</sub>); attenuation of TM<sub>4</sub> in dB</p><h5>Constants</h5><table><tr><td class="s">c<sub>0</sub></td><td>2.998*10<sup>8</sup> m/s</td></tr></table><p class="pre">k = 10<sup>3</sup>&nbsp;&nbsp;M = 10<sup>6</sup>&nbsp;&nbsp;G = 10<sup>9</sup>&nbsp;&nbsp;c = 10<sup>−2</sup>&nbsp;&nbsp;m = 10<sup>−3</sup>&nbsp;&nbsp;µ = 10<sup>−6</sup>&nbsp;&nbsp;n = 10<sup>−9</sup>&nbsp;&nbsp;p = 10<sup>−12</sup></p></div></aside><!--/GIVEN--></div></section>
 
   <section class="panel" id="tab-exp"><div class="grid">
     <div class="card"><h2>Mode explorer (slides 4.19, 4.22)</h2>

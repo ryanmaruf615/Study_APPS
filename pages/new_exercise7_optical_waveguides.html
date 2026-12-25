@@ -118,6 +118,22 @@
   .solbox .tw-res b{color:#4fd1c5}
   @media print{nav.tabs{display:none}.panel{display:block!important}.solbox{display:block!important}}
 .eqline.f{border-left-color:#ffb347;background:#18150f}.eqline.f .c{color:#ffb347;font-weight:700;margin-right:6px;text-transform:uppercase;font-size:11px;letter-spacing:.06em}
+  /* "Given" box beside each task (tools/new_exercises/given_boxes.py) */
+  .gv{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:18px;align-items:start}
+  .gv-side{position:sticky;top:12px}
+  .gv-col{display:flex;flex-direction:column;gap:18px;min-width:0}
+  .gv-col .gv-side{position:static}
+  .given{background:#111a24;border:1px solid #2c3f57;border-left:4px solid #7aa2f7;border-radius:12px;padding:10px 14px 12px;color:#dbe5f0;font-size:14px}
+  .given h5{margin:8px 0 4px;font:700 11px 'Spline Sans Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:#9cc0ff}
+  .given h5:first-child{margin-top:0}
+  .given table{width:100%;border-collapse:collapse}
+  .given td{padding:3px 0;vertical-align:top;border-bottom:1px dashed #263446;line-height:1.45}
+  .given td.s{width:68px;padding-right:8px;color:#ffd479;font-weight:600;white-space:nowrap}
+  .given .si{display:block;color:#7fe6cf;font:13px 'Spline Sans Mono',monospace}
+  .given p{margin:2px 0}
+  .given p.pre{margin-top:10px;padding-top:6px;border-top:1px solid #263446;color:#8a9bb0;font:11.5px/1.6 'Spline Sans Mono',monospace}
+  @media(max-width:1000px){.gv{grid-template-columns:1fr}.gv-side{position:static;order:-1}}
+  @media(max-width:880px){.gv-col{display:contents}}
 </style>
 
 </head>
@@ -162,7 +178,7 @@
         <div class="step"><h4>i) λ = 1 µm</h4><div class="eqline">h<sub>max</sub> = 1 µm/(2 * 0.1729)</div><div class="eqline res">h<sub>max</sub> = 2.89 µm</div></div>
         <div class="step"><h4>ii) λ = 1.5 µm</h4><div class="eqline">h<sub>max</sub> = 1.5 µm/(2 * 0.1729)</div><div class="eqline res">h<sub>max</sub> = 4.34 µm</div></div>
       </div>
-    </div>
+    </div><div class="gv-col"><!--GIVEN--><aside class="gv-side"><div class="given"><h5>Given</h5><table><tr><td class="s">n<sub>c</sub></td><td>1.5</td></tr><tr><td class="s">n<sub>s</sub></td><td>1.49</td></tr><tr><td class="s">λ<sub>1</sub></td><td>1 µm<span class="si">= 1*10<sup>−6</sup> m</span></td></tr><tr><td class="s">λ<sub>2</sub></td><td>1.5 µm<span class="si">= 1.5*10<sup>−6</sup> m</span></td></tr></table><h5>Asked</h5><p>maximum thickness h for single-mode</p><p class="pre">k = 10<sup>3</sup>&nbsp;&nbsp;M = 10<sup>6</sup>&nbsp;&nbsp;G = 10<sup>9</sup>&nbsp;&nbsp;c = 10<sup>−2</sup>&nbsp;&nbsp;m = 10<sup>−3</sup>&nbsp;&nbsp;µ = 10<sup>−6</sup>&nbsp;&nbsp;n = 10<sup>−9</sup>&nbsp;&nbsp;p = 10<sup>−12</sup></p></div></aside><!--/GIVEN-->
     <div class="card"><h3>What the result means</h3>
       <ul>
         <li><b>h<sub>max</sub> ∝ λ:</b> a longer wavelength “sees” a thinner guide, so the guide may be thicker.</li>
@@ -172,7 +188,7 @@
       </ul>
       <div class="note">The slide prints V = hk<sub>0</sub>(n<sub>c</sub>² − n<sub>s</sub>²) without the root. Without it you get h<sub>max</sub> = λ/(2·0.0299) = 16.7 µm at 1 µm, which the slide 6.26 example (5 modes) contradicts. Use the square root.</div>
     </div>
-  </div></section>
+  </div><!--/gv-col--></div></section>
 
   <section class="panel" id="tab-q2"><div class="grid">
     <div class="card">
@@ -184,7 +200,7 @@
         <div class="step"><h4>ii) Bandwidth from the broadening (slide 6.40)</h4><div class="eqline f"><span class="c">formula</span> B ≈ 0.44/Δt&nbsp;&nbsp;;&nbsp;&nbsp;C = 2B log<sub>2</sub>M (M = 2 for binary)</div><div class="eqline">B ≈ 0.44/Δt = 0.44/167 ns = 2.63 MHz</div></div>
         <div class="step"><h4>Maximum data rate, binary ⇒ M = 2 (slide 6.40)</h4><div class="eqline">C = 2B log<sub>2</sub>M = 2 * 2.63 MHz * 1</div><div class="eqline res">C ≈ 5.27 Mbit/s</div></div>
       </div>
-    </div>
+    </div><div class="gv-col"><!--GIVEN--><aside class="gv-side"><div class="given"><h5>Given</h5><table><tr><td class="s">L</td><td>10 km<span class="si">= 1*10<sup>4</sup> m</span></td></tr><tr><td class="s">n<sub>c</sub></td><td>1.5</td></tr><tr><td class="s">Δt</td><td>167 ns<span class="si">= 1.67*10<sup>−7</sup> s</span></td></tr><tr><td class="s">signal</td><td>binary<span class="si">M = 2</span></td></tr></table><h5>Asked</h5><p>NA; maximum data rate C</p><h5>Constants</h5><table><tr><td class="s">c</td><td>3*10<sup>8</sup> m/s</td></tr></table><p class="pre">k = 10<sup>3</sup>&nbsp;&nbsp;M = 10<sup>6</sup>&nbsp;&nbsp;G = 10<sup>9</sup>&nbsp;&nbsp;c = 10<sup>−2</sup>&nbsp;&nbsp;m = 10<sup>−3</sup>&nbsp;&nbsp;µ = 10<sup>−6</sup>&nbsp;&nbsp;n = 10<sup>−9</sup>&nbsp;&nbsp;p = 10<sup>−12</sup></p></div></aside><!--/GIVEN-->
     <div class="card"><h3>Short cut and meaning</h3>
       <ul>
         <li><b>Short cut</b> (n<sub>c</sub> ≈ n<sub>s</sub>): n<sub>c</sub> − n<sub>s</sub> = (n<sub>c</sub>² − n<sub>s</sub>²)/(n<sub>c</sub> + n<sub>s</sub>) ≈ NA²/(2n<sub>s</sub>), so Δt ≈ L·NA²/(2c·n<sub>s</sub>) and NA ≈ √(2c n<sub>s</sub> Δt/L) = √(2·3·10<sup>8</sup>·1.495·167·10<sup>−9</sup>/10<sup>4</sup>) = 0.122 — the same answer.</li>
@@ -193,7 +209,7 @@
         <li><b>Δt ∝ L:</b> 1 km of the same fibre gives 16.7 ns ⇒ 52.7 Mbit/s.</li>
       </ul>
     </div>
-  </div></section>
+  </div><!--/gv-col--></div></section>
 
   <section class="panel" id="tab-q3"><div class="grid">
     <div class="card">
@@ -205,7 +221,7 @@
         <div class="step"><h4>Largest allowed broadening (slide 6.40)</h4><div class="eqline">B ≈ 0.44/Δt &nbsp;⇒&nbsp; Δt<sub>max</sub> = 0.44/250 MHz = 1.76 ns</div></div>
         <div class="step"><h4>Chromatic broadening (slide 6.34): Δt = D·L·Δλ</h4><div class="eqline">L<sub>max</sub> = Δt<sub>max</sub>/(D*Δλ) = 1760 ps / (17 ps/(nm*km) * 46.9 nm) = 1760/796.6 km</div><div class="eqline res">L<sub>max</sub> ≈ 2.2 km</div></div>
       </div>
-    </div>
+    </div><div class="gv-col"><!--GIVEN--><aside class="gv-side"><div class="given"><h5>Given</h5><table><tr><td class="s">λ</td><td>1.5 µm<span class="si">= 1.5*10<sup>−6</sup> m</span></td></tr><tr><td class="s">T</td><td>300 K</td></tr><tr><td class="s">D</td><td>17 ps/(nm*km)<span class="si">= 1.7*10<sup>−5</sup> s/m²</span></td></tr><tr><td class="s">C</td><td>500 Mbit/s<span class="si">= 5*10<sup>8</sup> bit/s</span></td></tr><tr><td class="s">signal</td><td>binary<span class="si">M = 2</span></td></tr></table><h5>Asked</h5><p>maximum distance L</p><h5>Constants</h5><table><tr><td class="s">k<sub>B</sub></td><td>1.38*10<sup>−23</sup> J/K</td></tr><tr><td class="s">h</td><td>6.626*10<sup>−34</sup> J*s</td></tr><tr><td class="s">c</td><td>3*10<sup>8</sup> m/s</td></tr></table><p class="pre">k = 10<sup>3</sup>&nbsp;&nbsp;M = 10<sup>6</sup>&nbsp;&nbsp;G = 10<sup>9</sup>&nbsp;&nbsp;c = 10<sup>−2</sup>&nbsp;&nbsp;m = 10<sup>−3</sup>&nbsp;&nbsp;µ = 10<sup>−6</sup>&nbsp;&nbsp;n = 10<sup>−9</sup>&nbsp;&nbsp;p = 10<sup>−12</sup></p></div></aside><!--/GIVEN-->
     <div class="card"><h3>What the result means</h3>
       <ul>
         <li><b>An LED is a poor source for a single-mode fibre:</b> its spectrum is ≈ 47 nm wide, so all its colours spread by 17 ps per nm per km. After 2.2 km they are 1.76 ns apart, the length of one allowed pulse.</li>
@@ -214,7 +230,7 @@
         <li><b>Unit check:</b> ps/(nm·km) · km · nm = ps ✓.</li>
       </ul>
     </div>
-  </div></section>
+  </div><!--/gv-col--></div></section>
 
   <section class="panel" id="tab-q4"><div class="grid">
     <div class="card">
@@ -224,7 +240,7 @@
         <div class="step"><h4>Largest allowed broadening (slide 6.40)</h4><div class="eqline">Δt<sub>max</sub> = 0.44/B = 0.44/5*10<sup>9</sup> Hz = 88 ps</div></div>
         <div class="step"><h4>Δt = D·L·Δλ (slide 6.34) — solve for Δλ</h4><div class="eqline">Δλ<sub>max</sub> = Δt<sub>max</sub>/(D*L) = 88 ps / (17 ps/(nm*km) * 40 km) = 88/680 nm</div><div class="eqline res">Δλ<sub>max</sub> ≈ 0.13 nm</div></div>
       </div>
-    </div>
+    </div><div class="gv-col"><!--GIVEN--><aside class="gv-side"><div class="given"><h5>Given</h5><table><tr><td class="s">C</td><td>10 Gbit/s<span class="si">= 1*10<sup>10</sup> bit/s</span></td></tr><tr><td class="s">L</td><td>40 km<span class="si">= 4*10<sup>4</sup> m</span></td></tr><tr><td class="s">D</td><td>17 ps/(nm*km)<span class="si">= 1.7*10<sup>−5</sup> s/m²</span></td></tr><tr><td class="s">signal</td><td>binary<span class="si">M = 2</span></td></tr></table><h5>Asked</h5><p>maximum linewidth Δλ (nm)</p><p class="pre">k = 10<sup>3</sup>&nbsp;&nbsp;M = 10<sup>6</sup>&nbsp;&nbsp;G = 10<sup>9</sup>&nbsp;&nbsp;c = 10<sup>−2</sup>&nbsp;&nbsp;m = 10<sup>−3</sup>&nbsp;&nbsp;µ = 10<sup>−6</sup>&nbsp;&nbsp;n = 10<sup>−9</sup>&nbsp;&nbsp;p = 10<sup>−12</sup></p></div></aside><!--/GIVEN-->
     <div class="card"><h3>What the result means</h3>
       <ul>
         <li><b>Only a narrow-linewidth laser works:</b> the LED of 7.3 (47 nm) is 360 times too wide.</li>
@@ -233,7 +249,7 @@
         <li>Or, as in 7.5: compensate the dispersion with a DCF (slides 6.53–6.56).</li>
       </ul>
     </div>
-  </div></section>
+  </div><!--/gv-col--></div></section>
 
   <section class="panel" id="tab-q5"><div class="grid">
     <div class="card">
@@ -244,7 +260,7 @@
         <div class="step"><h4>Full compensation (slide 6.56)</h4><div class="eqline">L<sub>SMF</sub>D<sub>SMF</sub> + L<sub>DCF</sub>D<sub>DCF</sub> = 0 &nbsp;⇒&nbsp; L<sub>DCF</sub> = −340 ps/nm / (−80 ps/(nm*km))</div><div class="eqline res">L<sub>DCF</sub> = 4.25 km</div></div>
         <div class="step"><h4>Losses in dB add up (attenuation in dB/km, slides 6.9, 6.31)</h4><div class="eqline">A<sub>SMF</sub> = 0.2 dB/km * 20 km = 4.0 dB</div><div class="eqline">A<sub>DCF</sub> = 0.5 dB/km * 4.25 km = 2.125 dB</div><div class="eqline res">A<sub>span</sub> = 4.0 + 2.125 ≈ 6.13 dB</div></div>
       </div>
-    </div>
+    </div><div class="gv-col"><!--GIVEN--><aside class="gv-side"><div class="given"><h5>Given</h5><table><tr><td class="s">L<sub>SMF</sub></td><td>20 km<span class="si">= 2*10<sup>4</sup> m</span></td></tr><tr><td class="s">D<sub>SMF</sub></td><td>17 ps/(nm*km)</td></tr><tr><td class="s">α<sub>SMF</sub></td><td>0.2 dB/km</td></tr><tr><td class="s">D<sub>DCF</sub></td><td>−80 ps/(nm*km)</td></tr><tr><td class="s">α<sub>DCF</sub></td><td>0.5 dB/km</td></tr></table><h5>Asked</h5><p>loss of one span, dispersion fully compensated</p><p class="pre">k = 10<sup>3</sup>&nbsp;&nbsp;M = 10<sup>6</sup>&nbsp;&nbsp;G = 10<sup>9</sup>&nbsp;&nbsp;c = 10<sup>−2</sup>&nbsp;&nbsp;m = 10<sup>−3</sup>&nbsp;&nbsp;µ = 10<sup>−6</sup>&nbsp;&nbsp;n = 10<sup>−9</sup>&nbsp;&nbsp;p = 10<sup>−12</sup></p></div></aside><!--/GIVEN-->
     <div class="card"><h3>What the result means</h3>
       <ul>
         <li><b>The DCF is short but lossy:</b> 4.25 km of DCF add 2.1 dB — more than half of what the 20 km of SMF lose. Compensation is paid for with loss, so an amplifier must make up 6.13 dB per span.</li>
@@ -253,7 +269,7 @@
         <li><b>Check:</b> 4.25 km · (−80) = −340 ps/nm, which cancels the +340 ps/nm of the SMF ✓.</li>
       </ul>
     </div>
-  </div></section>
+  </div><!--/gv-col--></div></section>
 
   <section class="panel" id="tab-exp"><div class="grid">
     <div class="card"><h2>Slab waveguide (slides 6.29, 6.36)</h2>

@@ -118,6 +118,22 @@
   .solbox .tw-res b{color:#4fd1c5}
   @media print{nav.tabs{display:none}.panel{display:block!important}.solbox{display:block!important}}
 .eqline.f{border-left-color:#ffb347;background:#18150f}.eqline.f .c{color:#ffb347;font-weight:700;margin-right:6px;text-transform:uppercase;font-size:11px;letter-spacing:.06em}
+  /* "Given" box beside each task (tools/new_exercises/given_boxes.py) */
+  .gv{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:18px;align-items:start}
+  .gv-side{position:sticky;top:12px}
+  .gv-col{display:flex;flex-direction:column;gap:18px;min-width:0}
+  .gv-col .gv-side{position:static}
+  .given{background:#111a24;border:1px solid #2c3f57;border-left:4px solid #7aa2f7;border-radius:12px;padding:10px 14px 12px;color:#dbe5f0;font-size:14px}
+  .given h5{margin:8px 0 4px;font:700 11px 'Spline Sans Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:#9cc0ff}
+  .given h5:first-child{margin-top:0}
+  .given table{width:100%;border-collapse:collapse}
+  .given td{padding:3px 0;vertical-align:top;border-bottom:1px dashed #263446;line-height:1.45}
+  .given td.s{width:68px;padding-right:8px;color:#ffd479;font-weight:600;white-space:nowrap}
+  .given .si{display:block;color:#7fe6cf;font:13px 'Spline Sans Mono',monospace}
+  .given p{margin:2px 0}
+  .given p.pre{margin-top:10px;padding-top:6px;border-top:1px solid #263446;color:#8a9bb0;font:11.5px/1.6 'Spline Sans Mono',monospace}
+  @media(max-width:1000px){.gv{grid-template-columns:1fr}.gv-side{position:static;order:-1}}
+  @media(max-width:880px){.gv-col{display:contents}}
 </style>
 
 <!-- NOTATION-CSS:BEGIN -->

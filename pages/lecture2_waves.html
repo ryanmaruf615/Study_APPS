@@ -153,7 +153,7 @@ body.no-easy .easy,body.no-viz .viz,body.no-books .bookbox{display:none}
 <body>
 <div class="wrap">
 <header class="hero">
-  <div class="kick">Professor’s slides · Deck 2 · Part 2 Plane Waves · 32 slides · WS 2026/27</div>
+  <div class="kick">Professor’s slides&nbsp;&nbsp;;&nbsp;&nbsp;Deck 2&nbsp;&nbsp;;&nbsp;&nbsp;Part 2 Plane Waves&nbsp;&nbsp;;&nbsp;&nbsp;32 slides&nbsp;&nbsp;;&nbsp;&nbsp;WS 2026/27</div>
   <h1>Lecture 2 — Electromagnetic Waves</h1>
   <p class="lede">From Maxwell’s equations to the wave equation, plane (TEM) waves, the Poynting vector and its magnitude, the wave parameters Z, n, λ, v, k, α, β, polarization with the Jones vector, and waves in lossy media with the skin depth. Every figure of the slides is shown inside its card.</p>
   <div class="rule"><b>Exam rule:</b> only these equations. Underlined symbols on the slides (<span class="nul">E</span>, <span class="nul">H</span>, <span class="nul">k</span>, <span class="nul">ε</span>) are complex quantities — written here as plain letters inside phasor equations.</div>
@@ -176,7 +176,7 @@ body.no-easy .easy,body.no-viz .viz,body.no-books .bookbox{display:none}
 <section class="sl" data-s="2.4"><div class="sl-h"><span class="sl-n">2.4</span><h3>Sinusoidal time dependence (phasors)</h3></div>
 <p>For further analysis we consider a sinusoidal time dependence only (∂/∂t → jω). Maxwell’s equations become:</p>
 <div class="eq key">div E(<span class="nvec">r</span>) = 0         div H(<span class="nvec">r</span>) = 0<br>curl E(<span class="nvec">r</span>) = −jωμ<sub>0</sub>H(<span class="nvec">r</span>)         curl H(<span class="nvec">r</span>) = jωε<sub>0</sub>E(<span class="nvec">r</span>)</div>
-<div class="note">Note on the slide: “the electric and the magnetic field are complex quantities now!” — this is the form used in every exercise (e.g. Faraday H = −(1/jωμ)·curl E in New Exercise 3.2).</div></section>
+<div class="note">Note on the slide: “the electric and the magnetic field are complex quantities now!” — this is the form used in every exercise (e.g. Faraday H = −(1/jωμ)*curl E in New Exercise 3.2).</div></section>
 
 <section class="sl" data-s="2.5"><div class="sl-h"><span class="sl-n">2.5</span><h3>Three decoupled equations</h3></div>
 <div class="eq">arbitrary time dependence:  Δ<span class="nvec">E</span>(<span class="nvec">r</span>,t) − μ<sub>0</sub>ε<sub>0</sub> ∂²<span class="nvec">E</span>(<span class="nvec">r</span>,t)/∂t² = 0<br>sinusoidal time dependence:  ΔE(<span class="nvec">r</span>) + ω²μ<sub>0</sub>ε<sub>0</sub>E(<span class="nvec">r</span>) = 0</div>
@@ -207,19 +207,19 @@ body.no-easy .easy,body.no-viz .viz,body.no-books .bookbox{display:none}
 
 <section class="sl" data-s="2.11"><div class="sl-h"><span class="sl-n">2.11</span><h3>Power flow: Poynting vector</h3></div>
 <p>The Poynting vector <span class="nvec">S</span> describes the energy flux density (the rate of energy transfer through a surface).</p>
-<div class="eq key"><span class="nvec">S</span>(r,t) = <span class="nvec">E</span>(r,t) × <span class="nvec">H</span>(r,t)   <span class="c">unit J/(s·m²) = W/m²</span><br>time-harmonic (complex) Poynting vector:  S(r) = ½ [E(r) × H*(r)]</div>
+<div class="eq key"><span class="nvec">S</span>(r,t) = <span class="nvec">E</span>(r,t) × <span class="nvec">H</span>(r,t)   <span class="c">unit J/(s*m²) = W/m²</span><br>time-harmonic (complex) Poynting vector:  S(r) = ½ [E(r) × H*(r)]</div>
 <p>For a TEM wave in free space <span class="nvec">S</span> points along <span class="nvec">k</span>, the direction of propagation — use it to check the sign of H (E × H must point in the direction of travel).</p></section>
 
 <section class="sl" data-s="2.12"><div class="sl-h"><span class="sl-n">2.12</span><h3>Poynting vector: magnitude</h3></div>
 <p>Magnitude of the Poynting vector for an EM wave in vacuum, propagating in z-direction:</p>
 <div class="eq">E(z) = E<sub>0</sub>e<sup>−jk<sub>z</sub>z</sup> <span class="nvec">e</span><sub>x</sub>        H(z) = H<sub>0</sub>e<sup>−jk<sub>z</sub>z</sup> <span class="nvec">e</span><sub>y</sub><br>S = ½ [E<sub>0</sub>e<sup>−jk<sub>z</sub>z</sup> <span class="nvec">e</span><sub>x</sub> × H<sub>0</sub>e<sup>+jk<sub>z</sub>z</sup> <span class="nvec">e</span><sub>y</sub>] = ½ [E<sub>0</sub>e<sup>−jk<sub>z</sub>z</sup> H<sub>0</sub>e<sup>+jk<sub>z</sub>z</sup> <span class="nvec">e</span><sub>z</sub>]</div>
-<div class="eq key">|S| = ½ · |E<sub>0</sub>|² / Z<sub>0</sub></div>
+<div class="eq key">|S| = ½ * |E<sub>0</sub>|² / Z<sub>0</sub></div>
 <p>The magnitude of the Poynting vector corresponds to the power density of an EM wave. (H<sub>0</sub> = E<sub>0</sub>/Z<sub>0</sub> from slide 2.15.)</p></section>
 
 <h2 class="sec" id="par">3 · Wave parameters</h2>
 
 <section class="sl" data-s="2.13"><div class="sl-h"><span class="sl-n">2.13</span><h3>Wave parameters — the list</h3></div>
-<p>Impedance Z · refractive index n · wavelength λ · velocity v · wave number k · attenuation constant α · phase constant β.</p></section>
+<p>Impedance Z&nbsp;&nbsp;;&nbsp;&nbsp;refractive index n&nbsp;&nbsp;;&nbsp;&nbsp;wavelength λ&nbsp;&nbsp;;&nbsp;&nbsp;velocity v&nbsp;&nbsp;;&nbsp;&nbsp;wave number k&nbsp;&nbsp;;&nbsp;&nbsp;attenuation constant α&nbsp;&nbsp;;&nbsp;&nbsp;phase constant β.</p></section>
 
 <section class="sl" data-s="2.14"><div class="sl-h"><span class="sl-n">2.14</span><h3>Wave parameters: TEM wave in free space</h3></div>
 <div class="eq key">|<span class="nvec">k</span>| = k = ω√(μ<sub>0</sub>ε<sub>0</sub>)   <span class="c">wave number</span>        k = 2π/λ<br>v<sub>p</sub> = ω/k = λf   <span class="c">phase velocity</span></div>
@@ -230,14 +230,14 @@ body.no-easy .easy,body.no-viz .viz,body.no-books .bookbox{display:none}
 <div class="eq key">Z = E/H        Z = √(μ/ε) = √(μ<sub>0</sub>μ<sub>r</sub> / (ε<sub>0</sub>ε<sub>r</sub>))        Z<sub>0</sub> = √(μ<sub>0</sub>/ε<sub>0</sub>) = 376,73 Ω   <span class="c">vacuum impedance</span></div></section>
 
 <section class="sl ex" data-s="2.16"><div class="sl-h"><span class="sl-n">2.16</span><h3>Wave parameters: (phase) velocity — the speed of light</h3><span class="sl-tag">Example</span></div>
-<p>Compare the EM wave equation Δ<span class="nvec">E</span> = μ<sub>0</sub>ε<sub>0</sub> ∂²<span class="nvec">E</span>/∂t² with the general wave equation ΔΥ = (1/v²)·∂²Υ/∂t² (v = speed of the wave):</p>
+<p>Compare the EM wave equation Δ<span class="nvec">E</span> = μ<sub>0</sub>ε<sub>0</sub> ∂²<span class="nvec">E</span>/∂t² with the general wave equation ΔΥ = (1/v²)*∂²Υ/∂t² (v = speed of the wave):</p>
 <div class="eq key">v = 1/√(μ<sub>0</sub>ε<sub>0</sub>)</div>
-<div class="eq">μ<sub>0</sub> = 1,2566·10<sup>−6</sup> N/A²,  ε<sub>0</sub> = 8,8541·10<sup>−12</sup> As/Vm  ⇒  v<sub>0</sub> = 299 798 365 m/s  <span class="c">(as printed; ≈ 3·10<sup>8</sup> m/s)</span></div>
+<div class="eq">μ<sub>0</sub> = 1,2566*10<sup>−6</sup> N/A²,  ε<sub>0</sub> = 8,8541*10<sup>−12</sup> As/Vm  ⇒  v<sub>0</sub> = 299 798 365 m/s  <span class="c">(as printed; ≈ 3*10<sup>8</sup> m/s)</span></div>
 <p>“Surprise: EM waves propagate with the speed of light in vacuum.”</p></section>
 
 <section class="sl" data-s="2.17"><div class="sl-h"><span class="sl-n">2.17</span><h3>Wave parameters: refractive index n</h3></div>
 <p>Lossless, linear material:</p>
-<div class="eq key">v = 1/√(με) = 1/√(μ<sub>0</sub>μ<sub>r</sub>ε<sub>0</sub>ε<sub>r</sub>) = (1/√(μ<sub>0</sub>ε<sub>0</sub>))·(1/n)<br>n = √(μ<sub>r</sub>ε<sub>r</sub>)        v = v<sub>0</sub>/n        λ<sub>1</sub> = λ<sub>0</sub>/n<sub>1</sub>,  λ<sub>2</sub> = λ<sub>0</sub>/n<sub>2</sub></div>
+<div class="eq key">v = 1/√(με) = 1/√(μ<sub>0</sub>μ<sub>r</sub>ε<sub>0</sub>ε<sub>r</sub>) = (1/√(μ<sub>0</sub>ε<sub>0</sub>))*(1/n)<br>n = √(μ<sub>r</sub>ε<sub>r</sub>)        v = v<sub>0</sub>/n        λ<sub>1</sub> = λ<sub>0</sub>/n<sub>1</sub>,  λ<sub>2</sub> = λ<sub>0</sub>/n<sub>2</sub></div>
 <div class="warn">“Note: the frequency does never change in a linear material!” — only λ and v change at an interface (figure: shorter waves in n<sub>2</sub> &gt; n<sub>1</sub>).</div></section>
 
 <h2 class="sec" id="pol">4 · Polarization</h2>
@@ -284,7 +284,7 @@ body.no-easy .easy,body.no-viz .viz,body.no-books .bookbox{display:none}
 <p>The same rule gives the decay of a waveguide mode below cut-off: an imaginary k<sub>z</sub> = −jα (slides 4.19, 5.17) means E ∝ e<sup>−αz</sup> — used in New Exercise 5.2.</p></section>
 
 <section class="sl" data-s="2.28"><div class="sl-h"><span class="sl-n">2.28</span><h3>α and β for a lossy material (general formulas)</h3></div>
-<div class="eq key">α = ω √(με/2) · √( √(1 + (σ/ωε)²) − 1 )   <span class="c">loss information</span><br>β = ω √(με/2) · √( √(1 + (σ/ωε)²) + 1 )   <span class="c">phase information</span></div>
+<div class="eq key">α = ω √(με/2)&nbsp;&nbsp;;&nbsp;&nbsp;√( √(1 + (σ/ωε)²) − 1 )   <span class="c">loss information</span><br>β = ω √(με/2) * √( √(1 + (σ/ωε)²) + 1 )   <span class="c">phase information</span></div>
 <p>Valid for <b>every</b> material.</p></section>
 
 <section class="sl" data-s="2.29"><div class="sl-h"><span class="sl-n">2.29</span><h3>Three limiting cases</h3></div>
