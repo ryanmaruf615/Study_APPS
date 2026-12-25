@@ -140,7 +140,7 @@ body.no-easy .easy,body.no-viz .viz,body.no-books .bookbox{display:none}
 @media print{.viz,#termtip{display:none!important}}
 </style>
 <!-- LEARN-CSS:END -->
-<!-- NOTATION-CSS:BEGIN -->
+<!-- STACKFRAC-CSS:BEGIN --><style>.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 .14em;line-height:1.15}.fr>.nu{padding:0 .2em .08em}.fr>.de{padding:.1em .2em 0;border-top:1.5px solid currentColor}.fr .fr{font-size:.92em}</style><!-- STACKFRAC-CSS:END --><!-- NOTATION-CSS:BEGIN -->
 <style>
 .nvec,.nhat{position:relative;display:inline-block;line-height:1;padding-top:.34em;margin-top:-.2em;font-style:inherit}
 .nvec::after,.nhat::after{content:"";position:absolute;top:.02em;background:currentColor;pointer-events:none}
@@ -178,19 +178,19 @@ body.no-easy .easy,body.no-viz .viz,body.no-books .bookbox{display:none}
 <div class="warn">On the slide: “Note: these coefficients are for amplitude not for power.”</div></section>
 
 <section class="sl" data-s="3.4"><div class="sl-h"><span class="sl-n">3.4</span><h3>Reflection and transmission coefficient</h3></div>
-<div class="eq key">r = (Z<sub>2</sub> − Z<sub>1</sub>)/(Z<sub>2</sub> + Z<sub>1</sub>)        t = 2Z<sub>2</sub>/(Z<sub>2</sub> + Z<sub>1</sub>)</div>
+<div class="eq key">r = <span class="fr"><span class="nu">Z<sub>2</sub> − Z<sub>1</sub></span><span class="de">Z<sub>2</sub> + Z<sub>1</sub></span></span>        t = <span class="fr"><span class="nu">2Z<sub>2</sub></span><span class="de">Z<sub>2</sub> + Z<sub>1</sub></span></span></div>
 <p>Derivation: E continuous at z = 0 ⇒ 1 + r = t; H continuous ⇒ (1 − r)/Z<sub>1</sub> = t/Z<sub>2</sub>; solve both. Used directly in <a href="/page/new-exercise-4" target="_top">New Exercise 4.1</a>.</p></section>
 
 <section class="sl ex" data-s="3.5"><div class="sl-h"><span class="sl-n">3.5</span><h3>Reflection from an air / perfect conductor (PEC) interface, σ = ∞</h3><span class="sl-tag">Example</span></div>
-<div class="eq">Z<sub>1</sub> = √(μ<sub>0</sub>/ε<sub>0</sub>) = 377 Ω        Z<sub>2</sub> = √(μ/ε) = √(μ/(ε + σ/jω)) = 0   <span class="c">(complex impedance)</span></div>
-<div class="eq key">r = (0 − 377 Ω)/(0 + 377 Ω) = −1        t = 2*0/(0 − 377 Ω) = 0   <span class="c">(denominator printed “0 − 377 Ω”; the result is 0 either way)</span></div>
+<div class="eq">Z<sub>1</sub> = √(<span class="fr"><span class="nu">μ<sub>0</sub></span><span class="de">ε<sub>0</sub></span></span>) = 377 Ω        Z<sub>2</sub> = √(<span class="fr"><span class="nu">μ</span><span class="de">ε</span></span>) = √(<span class="fr"><span class="nu">μ</span><span class="de">ε + <span class="fr"><span class="nu">σ</span><span class="de">jω</span></span></span></span>) = 0   <span class="c">(complex impedance)</span></div>
+<div class="eq key">r = <span class="fr"><span class="nu">0 − 377 Ω</span><span class="de">0 + 377 Ω</span></span> = −1        t = <span class="fr"><span class="nu">2*0</span><span class="de">0 − 377 Ω</span></span> = 0   <span class="c">(denominator printed “0 − 377 Ω”; the result is 0 either way)</span></div>
 <p>Total reflection with a phase flip — incident and reflected waves form a standing wave. Used in the wire-grid example (slides 3.7–3.10) and in <a href="/page/new-exercise-4" target="_top">New Exercise 4.3</a>.</p></section>
 
 <section class="sl" data-s="3.6"><div class="sl-h"><span class="sl-n">3.6</span><h3>Reflection from a good conductor (σ ≫ ωε)</h3></div>
 <p>Modelling of the waves:</p>
-<div class="eq">E(z) = E<sub>0</sub> e<sup>−αz</sup> e<sup>−jβz</sup>        α ≈ √(ωμσ/2)        β ≈ √(ωμσ/2)</div>
+<div class="eq">E(z) = E<sub>0</sub> e<sup>−αz</sup> e<sup>−jβz</sup>        α ≈ √(<span class="fr"><span class="nu">ωμσ</span><span class="de">2</span></span>)        β ≈ √(<span class="fr"><span class="nu">ωμσ</span><span class="de">2</span></span>)</div>
 <p>Identical procedure as before, but we need to take the complex impedance into account:</p>
-<div class="eq key">Z = √(μ/<span class="nul">ε</span>) = √( μ / (ε + σ/jω) )</div></section>
+<div class="eq key">Z = √(<span class="fr"><span class="nu">μ</span><span class="de"><span class="nul">ε</span></span></span>) = √( <span class="fr"><span class="nu">μ</span><span class="de">ε + <span class="fr"><span class="nu">σ</span><span class="de">jω</span></span></span></span> )</div></section>
 
 <h2 class="sec" id="grid">3 · Example: wire-grid polarizer</h2>
 
@@ -211,7 +211,7 @@ body.no-easy .easy,body.no-viz .viz,body.no-books .bookbox{display:none}
 
 <section class="sl ex" data-s="3.10"><div class="sl-h"><span class="sl-n">3.10</span><h3>Wire grid — magnetic field via Faraday’s law</h3><span class="sl-tag">Example</span></div>
 <p>Calculation of the magnetic field via Faraday’s law (curl E = −jωμ<sub>0</sub>H, slide 2.4). Total fields:</p>
-<div class="eq key">Region I:   E<sub>tot</sub><sup>I</sup>(z) = E<sub>x</sub> <span class="nvec">e</span><sub>x</sub> e<sup>j(ωt − k<sub>z</sub>z)</sup> + 2E<sub>y</sub> <span class="nvec">e</span><sub>y</sub> sin(k<sub>z</sub>z) e<sup>jωt</sup><br>              H<sub>tot</sub><sup>I</sup>(z) = −2j (E<sub>y</sub>/Z<sub>0</sub>) <span class="nvec">e</span><sub>x</sub> cos(k<sub>z</sub>z) e<sup>jωt</sup> + (E<sub>x</sub>/Z<sub>0</sub>) <span class="nvec">e</span><sub>y</sub> e<sup>j(ωt − k<sub>z</sub>z)</sup><br>Region II:   E<sub>tot</sub><sup>II</sup>(z) = E<sub>x</sub> <span class="nvec">e</span><sub>x</sub> e<sup>j(ωt − k<sub>z</sub>z)</sup>        H<sub>tot</sub><sup>II</sup>(z) = (E<sub>x</sub>/Z<sub>0</sub>) <span class="nvec">e</span><sub>y</sub> e<sup>j(ωt − k<sub>z</sub>z)</sup></div>
+<div class="eq key">Region I:   E<sub>tot</sub><sup>I</sup>(z) = E<sub>x</sub> <span class="nvec">e</span><sub>x</sub> e<sup>j(ωt − k<sub>z</sub>z)</sup> + 2E<sub>y</sub> <span class="nvec">e</span><sub>y</sub> sin(k<sub>z</sub>z) e<sup>jωt</sup><br>              H<sub>tot</sub><sup>I</sup>(z) = −2j (<span class="fr"><span class="nu">E<sub>y</sub></span><span class="de">Z<sub>0</sub></span></span>) <span class="nvec">e</span><sub>x</sub> cos(k<sub>z</sub>z) e<sup>jωt</sup> + (<span class="fr"><span class="nu">E<sub>x</sub></span><span class="de">Z<sub>0</sub></span></span>) <span class="nvec">e</span><sub>y</sub> e<sup>j(ωt − k<sub>z</sub>z)</sup><br>Region II:   E<sub>tot</sub><sup>II</sup>(z) = E<sub>x</sub> <span class="nvec">e</span><sub>x</sub> e<sup>j(ωt − k<sub>z</sub>z)</sup>        H<sub>tot</sub><sup>II</sup>(z) = (<span class="fr"><span class="nu">E<sub>x</sub></span><span class="de">Z<sub>0</sub></span></span>) <span class="nvec">e</span><sub>y</sub> e<sup>j(ωt − k<sub>z</sub>z)</sup></div>
 <p>For E<sub>x</sub> = E<sub>y</sub>, half of the signal is filtered out. The same Faraday step (standing E ⇒ H with cos, shifted by λ/4) is <a href="/page/new-exercise-4" target="_top">New Exercise 4.3</a>.</p></section>
 
 <h2 class="sec" id="oblique">4 · Oblique incidence — TE and TM</h2>
@@ -233,18 +233,18 @@ body.no-easy .easy,body.no-viz .viz,body.no-books .bookbox{display:none}
 <p>The tangential part k<sub>1</sub> sin φ<sub>i</sub> is the same for all three waves (slide 3.1) — the origin of Snell’s law. This is what you need to write the phase e<sup>−j<span class="nvec">k</span>•<span class="nvec">r</span></sup> at a point P in <a href="/page/new-exercise-4" target="_top">New Exercise 4.4</a>.</p></section>
 
 <section class="sl" data-s="3.16"><div class="sl-h"><span class="sl-n">3.16</span><h3>Oblique incidence (TM) — field components</h3></div>
-<div class="eq key">Incident:   E<sub>x,i</sub> = E<sub>0</sub> cos φ<sub>i</sub> e<sup>−j<span class="nvec">k</span><sub>i</sub>•<span class="nvec">r</span></sup>     E<sub>z,i</sub> = E<sub>0</sub> sin φ<sub>i</sub> e<sup>−j<span class="nvec">k</span><sub>i</sub>•<span class="nvec">r</span></sup>     H<sub>y,i</sub> = (E<sub>0</sub>/Z<sub>1</sub>) e<sup>−j<span class="nvec">k</span><sub>i</sub>•<span class="nvec">r</span></sup><br>Reflected:   E<sub>x,r</sub> = r E<sub>0</sub> cos φ<sub>r</sub> e<sup>−j<span class="nvec">k</span><sub>r</sub>•<span class="nvec">r</span></sup>     E<sub>z,r</sub> = −r E<sub>0</sub> sin φ<sub>r</sub> e<sup>−j<span class="nvec">k</span><sub>r</sub>•<span class="nvec">r</span></sup>     H<sub>y,r</sub> = −r (E<sub>0</sub>/Z<sub>1</sub>) e<sup>−j<span class="nvec">k</span><sub>r</sub>•<span class="nvec">r</span></sup><br>Transmitted:   E<sub>x,t</sub> = t E<sub>0</sub> cos φ<sub>t</sub> e<sup>−j<span class="nvec">k</span><sub>t</sub>•<span class="nvec">r</span></sup>     E<sub>z,t</sub> = t E<sub>0</sub> sin φ<sub>t</sub> e<sup>−j<span class="nvec">k</span><sub>t</sub>•<span class="nvec">r</span></sup>     H<sub>y,t</sub> = t (E<sub>0</sub>/Z<sub>2</sub>) e<sup>−j<span class="nvec">k</span><sub>t</sub>•<span class="nvec">r</span></sup></div>
+<div class="eq key">Incident:   E<sub>x,i</sub> = E<sub>0</sub> cos φ<sub>i</sub> e<sup>−j<span class="nvec">k</span><sub>i</sub>•<span class="nvec">r</span></sup>     E<sub>z,i</sub> = E<sub>0</sub> sin φ<sub>i</sub> e<sup>−j<span class="nvec">k</span><sub>i</sub>•<span class="nvec">r</span></sup>     H<sub>y,i</sub> = (<span class="fr"><span class="nu">E<sub>0</sub></span><span class="de">Z<sub>1</sub></span></span>) e<sup>−j<span class="nvec">k</span><sub>i</sub>•<span class="nvec">r</span></sup><br>Reflected:   E<sub>x,r</sub> = r E<sub>0</sub> cos φ<sub>r</sub> e<sup>−j<span class="nvec">k</span><sub>r</sub>•<span class="nvec">r</span></sup>     E<sub>z,r</sub> = −r E<sub>0</sub> sin φ<sub>r</sub> e<sup>−j<span class="nvec">k</span><sub>r</sub>•<span class="nvec">r</span></sup>     H<sub>y,r</sub> = −r (<span class="fr"><span class="nu">E<sub>0</sub></span><span class="de">Z<sub>1</sub></span></span>) e<sup>−j<span class="nvec">k</span><sub>r</sub>•<span class="nvec">r</span></sup><br>Transmitted:   E<sub>x,t</sub> = t E<sub>0</sub> cos φ<sub>t</sub> e<sup>−j<span class="nvec">k</span><sub>t</sub>•<span class="nvec">r</span></sup>     E<sub>z,t</sub> = t E<sub>0</sub> sin φ<sub>t</sub> e<sup>−j<span class="nvec">k</span><sub>t</sub>•<span class="nvec">r</span></sup>     H<sub>y,t</sub> = t (<span class="fr"><span class="nu">E<sub>0</sub></span><span class="de">Z<sub>2</sub></span></span>) e<sup>−j<span class="nvec">k</span><sub>t</sub>•<span class="nvec">r</span></sup></div>
 <div class="note">The signs belong to the slide’s drawing (incident wave arriving from the upper left, E<sub>0</sub> pointing up-right). If an exercise draws its axes differently, keep the magnitudes from this slide and fix the signs with E ⊥ k (slide 2.7) and the boundary conditions (slide 3.1). Every wave keeps |H| = |E|/Z of its own medium (slide 2.15).</div></section>
 
 <section class="sl" data-s="3.17"><div class="sl-h"><span class="sl-n">3.17</span><h3>TM — Snell’s law and the coefficients</h3></div>
 <p>From the boundary conditions it follows:</p>
-<div class="eq key">φ<sub>i</sub> = φ<sub>r</sub>        sin φ<sub>i</sub> / sin φ<sub>t</sub> = n<sub>2</sub>/n<sub>1</sub>   <span class="c">(Snell’s law)</span></div>
-<div class="eq key">r<sub>TM</sub> = (Z<sub>2</sub> cos φ<sub>t</sub> − Z<sub>1</sub> cos φ<sub>i</sub>) / (Z<sub>2</sub> cos φ<sub>t</sub> + Z<sub>1</sub> cos φ<sub>i</sub>)        t<sub>TM</sub> = 2Z<sub>2</sub> cos φ<sub>i</sub> / (Z<sub>2</sub> cos φ<sub>t</sub> + Z<sub>1</sub> cos φ<sub>i</sub>)</div>
+<div class="eq key">φ<sub>i</sub> = φ<sub>r</sub>        <span class="fr"><span class="nu">sin φ<sub>i</sub></span><span class="de">sin φ<sub>t</sub></span></span> = <span class="fr"><span class="nu">n<sub>2</sub></span><span class="de">n<sub>1</sub></span></span>   <span class="c">(Snell’s law)</span></div>
+<div class="eq key">r<sub>TM</sub> = <span class="fr"><span class="nu">Z<sub>2</sub> cos φ<sub>t</sub> − Z<sub>1</sub> cos φ<sub>i</sub></span><span class="de">Z<sub>2</sub> cos φ<sub>t</sub> + Z<sub>1</sub> cos φ<sub>i</sub></span></span>        t<sub>TM</sub> = <span class="fr"><span class="nu">2Z<sub>2</sub> cos φ<sub>i</sub></span><span class="de">Z<sub>2</sub> cos φ<sub>t</sub> + Z<sub>1</sub> cos φ<sub>i</sub></span></span></div>
 <p>Used in <a href="/page/new-exercise-4" target="_top">New Exercise 4.2</a> (dry wall, TM at 40°).</p></section>
 
 <section class="sl" data-s="3.18"><div class="sl-h"><span class="sl-n">3.18</span><h3>TE — the coefficients</h3></div>
 <p>From the boundary conditions it follows:</p>
-<div class="eq key">r<sub>TE</sub> = (Z<sub>2</sub> cos φ<sub>i</sub> − Z<sub>1</sub> cos φ<sub>t</sub>) / (Z<sub>2</sub> cos φ<sub>i</sub> + Z<sub>1</sub> cos φ<sub>t</sub>)        t<sub>TE</sub> = 2Z<sub>2</sub> cos φ<sub>i</sub> / (Z<sub>2</sub> cos φ<sub>i</sub> + Z<sub>1</sub> cos φ<sub>t</sub>)</div>
+<div class="eq key">r<sub>TE</sub> = <span class="fr"><span class="nu">Z<sub>2</sub> cos φ<sub>i</sub> − Z<sub>1</sub> cos φ<sub>t</sub></span><span class="de">Z<sub>2</sub> cos φ<sub>i</sub> + Z<sub>1</sub> cos φ<sub>t</sub></span></span>        t<sub>TE</sub> = <span class="fr"><span class="nu">2Z<sub>2</sub> cos φ<sub>i</sub></span><span class="de">Z<sub>2</sub> cos φ<sub>i</sub> + Z<sub>1</sub> cos φ<sub>t</sub></span></span></div>
 <div class="note">The WS 2026/27 version prints the r<sub>TE</sub> denominator correctly (Z<sub>2</sub> cos φ<sub>i</sub> + Z<sub>1</sub> cos φ<sub>t</sub>) — the old deck had a misprint here. Used in <a href="/page/new-exercise-4" target="_top">New Exercise 4.4</a> (E ⊥ plane of incidence = TE).</div></section>
 
 <section class="sl" data-s="3.19"><div class="sl-h"><span class="sl-n">3.19</span><h3>Fresnel equations — summary</h3></div>
@@ -260,13 +260,13 @@ body.no-easy .easy,body.no-viz .viz,body.no-books .bookbox{display:none}
 <section class="sl" data-s="3.20"><div class="sl-h"><span class="sl-n">3.20</span><h3>Critical angle</h3></div>
 <p>Critical angle: angle of transmission is exactly 90°.</p>
 <div class="eq">n<sub>1</sub> sin φ<sub>i</sub> = n<sub>2</sub> sin φ<sub>t</sub>   ⇒   n<sub>1</sub> sin φ<sub>C</sub> = n<sub>2</sub> sin(90°)</div>
-<div class="eq key">φ<sub>C</sub> = arcsin(n<sub>2</sub>/n<sub>1</sub>)        n<sub>1</sub> &gt; n<sub>2</sub></div>
+<div class="eq key">φ<sub>C</sub> = arcsin(<span class="fr"><span class="nu">n<sub>2</sub></span><span class="de">n<sub>1</sub></span></span>)        n<sub>1</sub> &gt; n<sub>2</sub></div>
 <p>For φ<sub>i</sub> &gt; φ<sub>C</sub> no transmitted angle exists: total reflection.</p></section>
 
 <section class="sl" data-s="3.21"><div class="sl-h"><span class="sl-n">3.21</span><h3>Brewster angle</h3></div>
 <p>Brewster angle: reflection vanishes for a TM wave.</p>
-<div class="eq">r<sub>TM</sub> = 0   ⇒   Z<sub>2</sub> cos φ<sub>t</sub> = Z<sub>1</sub> cos φ<sub>B</sub>   ⇒   Z<sub>2</sub>√(1 − sin²φ<sub>t</sub>) = Z<sub>1</sub> cos φ<sub>B</sub>   <span class="c">φ<sub>B</sub> = angle of incidence where r becomes zero</span><br>Snell:  n<sub>1</sub> sin φ<sub>B</sub> = n<sub>2</sub> sin φ<sub>t</sub>   ⇒   sin φ<sub>t</sub> = (n<sub>1</sub>/n<sub>2</sub>) sin φ<sub>B</sub></div>
-<div class="eq key">Brewster angle for μ<sub>1</sub> = μ<sub>2</sub>:   φ<sub>B</sub> = tan<sup>−1</sup>( √(ε<sub>2</sub>/ε<sub>1</sub>) )</div>
+<div class="eq">r<sub>TM</sub> = 0   ⇒   Z<sub>2</sub> cos φ<sub>t</sub> = Z<sub>1</sub> cos φ<sub>B</sub>   ⇒   Z<sub>2</sub>√(1 − sin²φ<sub>t</sub>) = Z<sub>1</sub> cos φ<sub>B</sub>   <span class="c">φ<sub>B</sub> = angle of incidence where r becomes zero</span><br>Snell:  n<sub>1</sub> sin φ<sub>B</sub> = n<sub>2</sub> sin φ<sub>t</sub>   ⇒   sin φ<sub>t</sub> = (<span class="fr"><span class="nu">n<sub>1</sub></span><span class="de">n<sub>2</sub></span></span>) sin φ<sub>B</sub></div>
+<div class="eq key">Brewster angle for μ<sub>1</sub> = μ<sub>2</sub>:   φ<sub>B</sub> = tan<sup>−1</sup>( √(<span class="fr"><span class="nu">ε<sub>2</sub></span><span class="de">ε<sub>1</sub></span></span>) )</div>
 <p>Example: air → dry wall (ε<sub>r</sub> = 5): tan<sup>−1</sup>√5 = 65.9° (<a href="/page/new-exercise-4" target="_top">New Exercise 4.2</a>).</p></section>
 
 <section class="sl ex" data-s="3.22"><div class="sl-h"><span class="sl-n">3.22</span><h3>Special angles — example plot</h3><span class="sl-tag">Example</span></div>

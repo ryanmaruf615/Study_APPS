@@ -11,6 +11,10 @@ Afterwards run:  python tools/slide_check.py   and   python tools/fix_notation.p
 usage: python tools/build_new_exercises.py      (needs pypdfium2 + pillow)"""
 import json, os
 from pathlib import Path
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from stackfrac import stack_html  # noqa: E402  (stacked fractions)
 import pypdfium2 as pdfium
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -122,7 +126,7 @@ def main():
     update_catalog()
     for file, n, _ in PAGES:
         src = (SRC / file).read_text(encoding='utf-8')
-        (ROOT / 'pages' / file).write_text(fill(src, n, sheets), encoding='utf-8')
+        (ROOT / 'pages' / file).write_text(stack_html(fill(src, n, sheets)), encoding='utf-8')
         print('built', file)
 
 

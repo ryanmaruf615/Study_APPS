@@ -65,6 +65,7 @@ def update_catalog(numbers):
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from mulstar import star_html  # noqa: E402  (multiplication as *)
+from stackfrac import stack_html  # noqa: E402  (stacked fractions)
 
 
 def main():
@@ -74,7 +75,7 @@ def main():
     for n in numbers:
         file, slug, title, *_ = LECTURES[n]
         body = open(os.path.join(SRC, f'L{n}.html'), encoding='utf-8').read()
-        html = star_html(template.replace('@@TITLE@@', title).replace('@@DECK@@', n).replace('@@BODY@@', body))
+        html = stack_html(star_html(template.replace('@@TITLE@@', title).replace('@@DECK@@', n).replace('@@BODY@@', body)))
         with open(os.path.join(ROOT, 'pages', file), 'w', encoding='utf-8') as f:
             f.write(html)
         print('built', file)

@@ -71,10 +71,11 @@ td.mono{font-family:var(--mono)}
 .catcount{display:inline-block;background:var(--bg4);color:var(--acc);font-family:var(--mono);font-size:11px;padding:3px 10px;border-radius:12px;margin-left:8px}
 ul.tips{padding-left:20px;color:var(--text2);font-size:13px;line-height:2}
 footer{padding:30px 0;text-align:center;color:var(--dim);font-family:var(--mono);font-size:11px}
-</style></head><body>
+</style><!-- STACKFRAC-CSS:BEGIN --><style>.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 .14em;line-height:1.15}.fr>.nu{padding:0 .2em .08em}.fr>.de{padding:.1em .2em 0;border-top:1.5px solid currentColor}.fr .fr{font-size:.92em}</style><!-- STACKFRAC-CSS:END --></head><body>
 <!-- SLIDE-CHECK:BEGIN -->
 <details open id="slide-check" style="max-width:1100px;margin:14px auto 6px;padding:12px 16px;border:1px solid #2f5f56;border-left:4px solid #5fd0bd;border-radius:12px;background:#0f1f1d;color:#d8efe9;font:14px/1.55 Inter,Segoe UI,system-ui,sans-serif;position:relative;z-index:2"><summary style="cursor:pointer;font-weight:700;color:#5fd0bd">✓ Slide check — the solution on this page uses only the professor’s slides</summary><ul style="margin:8px 0 0;padding-left:20px"><li style="margin:3px 0"><a href="/page/lecture-9#s9-27" target="_top" style="color:#7fd9c8">9.27</a> aperture space factor, <a href="/page/lecture-9#s9-28" target="_top" style="color:#7fd9c8">9.28</a> SF = SF<sub>x</sub>·SF<sub>y</sub>, <a href="/page/lecture-9#s9-29" target="_top" style="color:#7fd9c8">9.29</a> uniform aperture: si pattern</li><li style="margin:3px 0"><a href="/page/lecture-9#s9-31" target="_top" style="color:#7fd9c8">9.31</a> D₀ ≈ πD<sub>x</sub>D<sub>y</sub>, D<sub>x</sub> = c·2l<sub>x</sub>/λ, c = 1 / 0.81 / 0.667; 38571/(HPBW<sub>x</sub>HPBW<sub>y</sub>)</li><li style="margin:3px 0"><a href="/page/lecture-9#s9-14" target="_top" style="color:#7fd9c8">9.14</a> line source table: HPBW 50.8°·λ/l, FNBW 114.6°·λ/l, SLL −13.2 dB</li><li style="margin:3px 0"><a href="/page/lecture-8#s8-22" target="_top" style="color:#7fd9c8">8.22</a> exact null form 2 sin⁻¹(λ/l)</li><li style="margin:3px 0">Note: slide 9.14 prints 0.866·λ/l for the uniform HPBW in radians — a typo; its own degree value 50.8°·λ/l corresponds to 0.886 rad (as on slide 8.22).</li></ul></details>
 <!-- SLIDE-CHECK:END -->
+
 
 
 
@@ -136,13 +137,13 @@ footer{padding:30px 0;text-align:center;color:var(--dim);font-family:var(--mono)
 </div>
 <div class="card">
 <div class="name">Directivity of a rectangular aperture (exam sheet)</div>
-<div class="formula">D&#8320; &asymp; &pi; * D&#8339; * D&#8342; &nbsp;&nbsp;with&nbsp;&nbsp; D&#8339; = c&#8339;*(2l&#8339;/&lambda;) &nbsp;,&nbsp; D&#8342; = c&#8342;*(2l&#8342;/&lambda;)</div>
+<div class="formula">D&#8320; &asymp; &pi; * D&#8339; * D&#8342; &nbsp;&nbsp;with&nbsp;&nbsp; D&#8339; = c&#8339;*(<span class="fr"><span class="nu">2l&#8339;</span><span class="de">&lambda;</span></span>) &nbsp;,&nbsp; D&#8342; = c&#8342;*(<span class="fr"><span class="nu">2l&#8342;</span><span class="de">&lambda;</span></span>)</div>
 <div class="tip">Why the factor 2l/&lambda;? Because an aperture of physical length l behaves like an array of effective length l, and the "2" carries the same role as in the array formula D&#8320;&asymp;2Nd/&lambda;. Apertures and arrays are the same physics.</div>
 </div>
 <div class="card">
 <div class="name">Beamwidths for a uniform aperture</div>
-<div class="formula">FNBW: first null where si(*)=0 &rArr; sin&theta; = &lambda;/l &nbsp;&rArr;&nbsp; &theta;_null = sin&#8315;&sup1;(&lambda;/l)</div>
-<div class="formula">HPBW &asymp; 0.886*&lambda;/l (rad) for a uniform line source, and FNBW &asymp; 2&times;HPBW</div>
+<div class="formula">FNBW: first null where si(*)=0 &rArr; sin&theta; = <span class="fr"><span class="nu">&lambda;</span><span class="de">l</span></span> &nbsp;&rArr;&nbsp; &theta;_null = sin&#8315;&sup1;(<span class="fr"><span class="nu">&lambda;</span><span class="de">l</span></span>)</div>
+<div class="formula">HPBW &asymp; <span class="fr"><span class="nu">0.886*&lambda;</span><span class="de">l</span></span> (rad) for a uniform line source, and FNBW &asymp; 2&times;HPBW</div>
 <div class="desc">These are the same relations as the large-array case with Nd replaced by the aperture length l &mdash; again showing the array/aperture equivalence.</div>
 </div>
 </div></section>
@@ -151,26 +152,26 @@ footer{padding:30px 0;text-align:center;color:var(--dim);font-family:var(--mono)
 <div class="sec-head"><span class="bar"></span><h2>Complete Solution</h2></div>
 <div class="step"><div class="step-num">1</div><div class="step-content">
 <div class="stitle">Wavelength and physical size</div>
-<div class="formula">&lambda; = c/f = 3&times;10&#8312;/10&times;10&#8313; = 0.03 m = 3 cm</div>
+<div class="formula">&lambda; = <span class="fr"><span class="nu">c</span><span class="de">f</span></span> = 3&times;<span class="fr"><span class="nu">10&#8312;</span><span class="de">10&times;10&#8313;</span></span> = 0.03 m = 3 cm</div>
 <div class="formula">l&#8339; = l&#8342; = 4&lambda; = 4&times;0.03 = 0.12 m = 12 cm</div>
 <div class="desc">A 12 cm &times; 12 cm aperture &mdash; a typical horn-antenna mouth at X-band.</div>
 </div></div>
 <div class="step"><div class="step-num">2</div><div class="step-content">
 <div class="stitle">Directivity &mdash; uniform taper means c = 1</div>
-<div class="formula">D&#8339; = c&#8339;*2l&#8339;/&lambda; = 1&times;2&times;4 = 8 &nbsp;&nbsp;|&nbsp;&nbsp; D&#8342; = 1&times;2&times;4 = 8</div>
+<div class="formula">D&#8339; = <span class="fr"><span class="nu">c&#8339;*2l&#8339;</span><span class="de">&lambda;</span></span> = 1&times;2&times;4 = 8 &nbsp;&nbsp;|&nbsp;&nbsp; D&#8342; = 1&times;2&times;4 = 8</div>
 <div class="formula">D&#8320; &asymp; &pi;*D&#8339;*D&#8342; = &pi;&times;8&times;8 = 64&pi; = 201.06</div>
 <div class="formula">D&#8320;(dBi) = 10log&#8321;&#8320;(201.06) = 23.03 dBi</div>
 <div class="desc">Note that l&#8339;/&lambda; = 4 is dimensionless, so &lambda; cancels &mdash; the frequency was only needed to find the physical size, not the directivity.</div>
 </div></div>
 <div class="step"><div class="step-num">3</div><div class="step-content">
 <div class="stitle">HPBW &mdash; using the uniform line-source approximation</div>
-<div class="formula">&theta;_HPBW &asymp; 0.886*&lambda;/l = 0.886/4 = 0.2215 rad</div>
-<div class="formula">&rarr; 0.2215 &times; 180/&pi; = 12.69&deg;</div>
+<div class="formula">&theta;_HPBW &asymp; <span class="fr"><span class="nu">0.886*&lambda;</span><span class="de">l</span></span> = <span class="fr"><span class="nu">0.886</span><span class="de">4</span></span> = 0.2215 rad</div>
+<div class="formula">&rarr; 0.2215 &times; <span class="fr"><span class="nu">180</span><span class="de">&pi;</span></span> = 12.69&deg;</div>
 <div class="desc">Symmetric aperture, so HPBW is the same in both principal planes.</div>
 </div></div>
 <div class="step"><div class="step-num">4</div><div class="step-content">
 <div class="stitle">FNBW &mdash; from the first sinc null</div>
-<div class="formula">sin&theta;_null = &lambda;/l = 1/4 = 0.25 &rArr; &theta;_null = sin&#8315;&sup1;(0.25) = 14.48&deg;</div>
+<div class="formula">sin&theta;_null = <span class="fr"><span class="nu">&lambda;</span><span class="de">l</span></span> = <span class="fr"><span class="nu">1</span><span class="de">4</span></span> = 0.25 &rArr; &theta;_null = sin&#8315;&sup1;(0.25) = 14.48&deg;</div>
 <div class="formula">FNBW = 2&times;&theta;_null = 28.96&deg; &asymp; 29&deg;</div>
 <div class="formula" style="border-left-color:#5fd0bd">Slide 9.14 (uniform line source, l &raquo; &lambda;): FNBW &asymp; 114.6&deg;*&lambda;/l = 114.6&deg;/4 = <b>28.65&deg;</b> &nbsp;and&nbsp; HPBW &asymp; 50.8&deg;*&lambda;/l = 12.7&deg; &mdash; the table values of the slides. The exact first null 2*sin<sup>&minus;1</sup>(&lambda;/l) = 28.96&deg; is the same relation as slide 8.22 (2*sin<sup>&minus;1</sup>(&lambda;/Nd)). Either is accepted; quote the slide you use.</div>
 <div class="desc">Cross-check with the slide relation HPBW &asymp; FNBW/2: 28.96/2 = 14.5&deg;, versus the 12.69&deg; computed above. The two approximations agree to within about 1.8&deg;, which is expected since each is a different idealization.</div>
@@ -209,12 +210,12 @@ footer{padding:30px 0;text-align:center;color:var(--dim);font-family:var(--mono)
 <div class="sec-head"><span class="bar"></span><h2>Two Ways to Get D&#8320; &mdash; Know Which to Use</h2></div>
 <div class="card">
 <div class="name">Method 1: from physical dimensions</div>
-<div class="formula">D&#8320; &asymp; &pi;*c&#8339;(2l&#8339;/&lambda;)*c&#8342;(2l&#8342;/&lambda;)</div>
+<div class="formula">D&#8320; &asymp; &pi;*c&#8339;(<span class="fr"><span class="nu">2l&#8339;</span><span class="de">&lambda;</span></span>)*c&#8342;(<span class="fr"><span class="nu">2l&#8342;</span><span class="de">&lambda;</span></span>)</div>
 <div class="desc">Use when the question gives you the aperture SIZE and the illumination type. This is the Exercise 15 default.</div>
 </div>
 <div class="card">
 <div class="name">Method 2: from measured beamwidths</div>
-<div class="formula">D&#8320; &asymp; 4&pi;(0.935)/(HPBW&#8339;*HPBW&#8342;) [rad&sup2;] &nbsp;&nbsp;=&nbsp;&nbsp; 38571/(HPBW&#8339;*HPBW&#8342;) [deg&sup2;]</div>
+<div class="formula">D&#8320; &asymp; <span class="fr"><span class="nu">4&pi;(0.935)</span><span class="de">HPBW&#8339;*HPBW&#8342;</span></span> [rad&sup2;] &nbsp;&nbsp;=&nbsp;&nbsp; <span class="fr"><span class="nu">38571</span><span class="de">HPBW&#8339;*HPBW&#8342;</span></span> [deg&sup2;]</div>
 <div class="desc">Use when the question gives you MEASURED beamwidths and no physical size (the Exercise 14 measurement context).</div>
 </div>
 <div class="card">
@@ -253,7 +254,7 @@ footer{padding:30px 0;text-align:center;color:var(--dim);font-family:var(--mono)
 <div>
 <div class="calc-out-row"><span>&lambda;</span><span id="o-lam">0.0300 m</span></div>
 <div class="calc-out-row"><span>physical size</span><span id="o-size">0.120 &times; 0.120 m</span></div>
-<div class="calc-out-row"><span>D&#8339; / D&#8342;</span><span id="o-dxdy">8.00 / 8.00</span></div>
+<div class="calc-out-row"><span class="fr"><span class="nu"><span>D&#8339;</span><span class="de"><span class="fr"><span class="nu">D&#8342;</span><span id="o-dxdy">8.00</span><span class="de">8.00</span></span></span></span></span></div>
 <div class="calc-out-row"><span>D&#8320;</span><span id="o-d0">201.06 (23.03 dBi)</span></div>
 <div class="calc-out-row"><span>HPBW&#8339;</span><span id="o-hpx">12.69&deg;</span></div>
 <div class="calc-out-row"><span>HPBW&#8342;</span><span id="o-hpy">12.69&deg;</span></div>

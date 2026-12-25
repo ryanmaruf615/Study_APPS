@@ -184,11 +184,12 @@ svg [fill="#ffffff"],svg [fill="#fff"]{fill:#0d1117;}
 })();
 </script>
 <!-- DARK-THEME:END -->
-</head>
+<!-- STACKFRAC-CSS:BEGIN --><style>.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 .14em;line-height:1.15}.fr>.nu{padding:0 .2em .08em}.fr>.de{padding:.1em .2em 0;border-top:1.5px solid currentColor}.fr .fr{font-size:.92em}</style><!-- STACKFRAC-CSS:END --></head>
 <body>
 <!-- SLIDE-CHECK:BEGIN -->
 <details open id="slide-check" style="max-width:1100px;margin:14px auto 6px;padding:12px 16px;border:1px solid #2f5f56;border-left:4px solid #5fd0bd;border-radius:12px;background:#0f1f1d;color:#d8efe9;font:14px/1.55 Inter,Segoe UI,system-ui,sans-serif;position:relative;z-index:2"><summary style="cursor:pointer;font-weight:700;color:#5fd0bd">✓ Slide check — the solution on this page uses only the professor’s slides</summary><ul style="margin:8px 0 0;padding-left:20px"><li style="margin:3px 0"><a href="/page/lecture-3#s3-20" target="_top" style="color:#7fd9c8">3.20</a> critical angle</li><li style="margin:3px 0"><a href="/page/lecture-3#s3-16" target="_top" style="color:#7fd9c8">3.16</a> TM field components, <a href="/page/lecture-3#s3-17" target="_top" style="color:#7fd9c8">3.17</a> Snell / TM coefficients, <a href="/page/lecture-3#s3-18" target="_top" style="color:#7fd9c8">3.18</a> TE coefficients</li><li style="margin:3px 0"><a href="/page/lecture-2#s2-7" target="_top" style="color:#7fd9c8">2.7</a> E ⊥ k</li></ul><div style="margin-top:10px;padding:8px 12px;border-radius:9px;background:#2a1d0c;border:1px solid #5a4318;color:#f3dcae"><b>Not on the slides — background only, do not use as the exam method:</b><ul style="margin:6px 0 0;padding-left:20px"><li style="margin:3px 0">Evanescent field and Poynting-vector discussion for total internal reflection — background only (slide 3.20 only states total reflection).</li></ul></div></details>
 <!-- SLIDE-CHECK:END -->
+
 
 
 
@@ -380,20 +381,20 @@ medium 2 is below (z &gt; 0).</p>
 </figure>
 
 <p>Equations taken directly from the exam sheet and slides:</p>
-<div class="eq">Impedance:    Z = sqrt(mu/epsilon)   -->  Z = Z0/n   (non-magnetic media)
-              Z0 = sqrt(mu0/epsilon0) = 377 ohm
+<div class="eq">Impedance:    Z = sqrt(mu/epsilon)   -->  Z = <span class="fr"><span class="nu">Z0</span><span class="de">n</span></span>   (non-magnetic media)
+              Z0 = sqrt(<span class="fr"><span class="nu">mu0</span><span class="de">epsilon0</span></span>) = 377 ohm
 
-Snell law:    sin(theta_i) / sin(theta_t) = n2 / n1
+Snell law:    <span class="fr"><span class="nu">sin(theta_i)</span><span class="de">sin(theta_t)</span></span> = <span class="fr"><span class="nu">n2</span><span class="de">n1</span></span>
 
-TE:  r_TE = (Z2*cos_i - Z1*cos_t) / (Z2*cos_i + Z1*cos_t)
-     t_TE = 2*Z2*cos_i            / (Z2*cos_i + Z1*cos_t)
+TE:  r_TE = <span class="fr"><span class="nu">Z2*cos_i - Z1*cos_t</span><span class="de">Z2*cos_i + Z1*cos_t</span></span>
+     t_TE = <span class="fr"><span class="nu">2*Z2*cos_i</span><span class="de">Z2*cos_i + Z1*cos_t</span></span>
      identity:  1 + r_TE = t_TE
 
-TM:  r_TM = (Z2*cos_t - Z1*cos_i) / (Z2*cos_t + Z1*cos_i)
-     t_TM = 2*Z2*cos_i            / (Z2*cos_t + Z1*cos_i)
-     identity:  1 + r_TM = (cos_t/cos_i) * t_TM
+TM:  r_TM = <span class="fr"><span class="nu">Z2*cos_t - Z1*cos_i</span><span class="de">Z2*cos_t + Z1*cos_i</span></span>
+     t_TM = <span class="fr"><span class="nu">2*Z2*cos_i</span><span class="de">Z2*cos_t + Z1*cos_i</span></span>
+     identity:  1 + r_TM = (<span class="fr"><span class="nu">cos_t</span><span class="de">cos_i</span></span>) * t_TM
 
-H from Faraday:  curl E = -j*omega*mu*H  -->  |H| = |E| / Z</div>
+H from Faraday:  curl E = -j*omega*mu*H  -->  |H| = <span class="fr"><span class="nu">|E|</span><span class="de">Z</span></span></div>
 
 
 <!-- ===================== PART A ===================== -->
@@ -403,7 +404,7 @@ H from Faraday:  curl E = -j*omega*mu*H  -->  |H| = |E| / Z</div>
 From the slide &ldquo;Special angles at dielectric interfaces&rdquo;:</p>
 
 <div class="eq">n1*sin(theta_C) = n2*sin(90 deg)
-theta_C = arcsin(n2 / n1) = arcsin(1 / 1.5) = arcsin(0.6667)</div>
+theta_C = arcsin(<span class="fr"><span class="nu">n2</span><span class="de">n1</span></span>) = arcsin(<span class="fr"><span class="nu">1</span><span class="de">1.5</span></span>) = arcsin(0.6667)</div>
 
 <div class="note result">
   <span class="lab">Result</span>
@@ -456,9 +457,9 @@ to each polarisation independently, then add by superposition.</p>
 <div class="step">
   <strong>Compute the angles.</strong><br>
   From the slide Snell law:
-  <div class="eq">sin(theta_t) = (n1/n2)*sin(theta_i)
-             = (2 / 1.7) * sin(53.13 deg)
-             = (2 / 1.7) * 0.800
+  <div class="eq">sin(theta_t) = (<span class="fr"><span class="nu">n1</span><span class="de">n2</span></span>)*sin(theta_i)
+             = (<span class="fr"><span class="nu">2</span><span class="de">1.7</span></span>) * sin(53.13 deg)
+             = (<span class="fr"><span class="nu">2</span><span class="de">1.7</span></span>) * 0.800
              = 0.9412
 
 theta_t = arcsin(0.9412) = 70.25 deg
@@ -469,8 +470,8 @@ cos(theta_t) = cos(70.25 deg) = 0.338</div>
 
 <div class="step">
   <strong>Impedances (non-magnetic media, Z = Z0/n).</strong>
-  <div class="eq">Z1 = 377 / 2.0 = 188.5 ohm
-Z2 = 377 / 1.7 = 221.8 ohm</div>
+  <div class="eq">Z1 = <span class="fr"><span class="nu">377</span><span class="de">2.0</span></span> = 188.5 ohm
+Z2 = <span class="fr"><span class="nu">377</span><span class="de">1.7</span></span> = 221.8 ohm</div>
 </div>
 
 <div class="step">
@@ -479,8 +480,8 @@ Z2 = 377 / 1.7 = 221.8 ohm</div>
                               = 133.1 - 63.7 = 69.4
 Denominator:  Z2*cos_i + Z1*cos_t = 133.1 + 63.7 = 196.8
 
-r_TE = 69.4 / 196.8 = +0.3525
-t_TE = 2*221.8*0.600 / 196.8 = 266.2 / 196.8 = 1.3525
+r_TE = <span class="fr"><span class="nu">69.4</span><span class="de">196.8</span></span> = +0.3525
+t_TE = <span class="fr"><span class="nu">2*221.8*0.600</span><span class="de">196.8</span></span> = <span class="fr"><span class="nu">266.2</span><span class="de">196.8</span></span> = 1.3525
 
 Check:  1 + r_TE = 1.3525 = t_TE  [identity confirmed]</div>
 </div>
@@ -491,11 +492,11 @@ Check:  1 + r_TE = 1.3525 = t_TE  [identity confirmed]</div>
                               = 74.9 - 113.1 = -38.2
 Denominator:  Z2*cos_t + Z1*cos_i = 74.9 + 113.1 = 188.0
 
-r_TM = -38.2 / 188.0 = -0.2029
-t_TM = 2*221.8*0.600 / 188.0 = 266.2 / 188.0 = 1.4152
+r_TM = <span class="fr"><span class="nu">-38.2</span><span class="de">188.0</span></span> = -0.2029
+t_TM = <span class="fr"><span class="nu">2*221.8*0.600</span><span class="de">188.0</span></span> = <span class="fr"><span class="nu">266.2</span><span class="de">188.0</span></span> = 1.4152
 
 Check:  1 + r_TM = 0.797
-        (cos_t/cos_i)*t_TM = (0.338/0.600)*1.4152 = 0.797  [identity confirmed]</div>
+        (<span class="fr"><span class="nu">cos_t</span><span class="de">cos_i</span></span>)*t_TM = (<span class="fr"><span class="nu">0.338</span><span class="de">0.600</span></span>)*1.4152 = 0.797  [identity confirmed]</div>
 </div>
 </div>
 
@@ -604,21 +605,21 @@ and the direction is given by H = (k-hat x E) / Z.</p>
 </ul>
 
 <div class="eq">--- Incident (medium 1) ---
-TM part:  H_y_i   =  E0_TM / Z1  =  1 / 188.5  =  5.31e-3 * E0   [A/m if E0 in V/m]
-TE part:  |H_TE_i| = E0_TE / Z1  =  5.31e-3 * E0
+TM part:  H_y_i   =  <span class="fr"><span class="nu">E0_TM</span><span class="de">Z1</span></span>  =  <span class="fr"><span class="nu">1</span><span class="de">188.5</span></span>  =  5.31e-3 * E0   [A/m if E0 in V/m]
+TE part:  |H_TE_i| = <span class="fr"><span class="nu">E0_TE</span><span class="de">Z1</span></span>  =  5.31e-3 * E0
           direction: k_i x y-hat = (sin_i, 0, cos_i) x (0,1,0) = (-cos_i, 0, sin_i)
                    = (-0.600, 0, 0.800)
 
 --- Reflected (medium 1) ---
-TM part:  H_y_r   =  -r_TM * E0_TM / Z1  =  +0.2029 / 188.5  =  +1.08e-3 * E0
-          [sign flips: reflected H_y = -r_TM * E0/Z1, from slide 13]
-TE part:  |H_TE_r| = r_TE * E0_TE / Z1   =  0.3525 / 188.5  =  1.87e-3 * E0
+TM part:  H_y_r   =  <span class="fr"><span class="nu">-r_TM * E0_TM</span><span class="de">Z1</span></span>  =  <span class="fr"><span class="nu">+0.2029</span><span class="de">188.5</span></span>  =  +1.08e-3 * E0
+          [sign flips: reflected H_y = -r_TM * <span class="fr"><span class="nu">E0</span><span class="de">Z1</span></span>, from slide 13]
+TE part:  |H_TE_r| = <span class="fr"><span class="nu">r_TE * E0_TE</span><span class="de">Z1</span></span>   =  <span class="fr"><span class="nu">0.3525</span><span class="de">188.5</span></span>  =  1.87e-3 * E0
           direction: k_r x y-hat, where k_r = (sin_i, 0, -cos_i)
                    = (+0.600, 0, 0.800)   [z-component flips vs incident]
 
 --- Transmitted (medium 2) ---
-TM part:  H_y_t   =  t_TM * E0_TM / Z2  =  1.4152 / 221.8  =  6.38e-3 * E0
-TE part:  |H_TE_t| = t_TE * E0_TE / Z2  =  1.3525 / 221.8  =  6.10e-3 * E0
+TM part:  H_y_t   =  <span class="fr"><span class="nu">t_TM * E0_TM</span><span class="de">Z2</span></span>  =  <span class="fr"><span class="nu">1.4152</span><span class="de">221.8</span></span>  =  6.38e-3 * E0
+TE part:  |H_TE_t| = <span class="fr"><span class="nu">t_TE * E0_TE</span><span class="de">Z2</span></span>  =  <span class="fr"><span class="nu">1.3525</span><span class="de">221.8</span></span>  =  6.10e-3 * E0
           direction: k_t x y-hat, where k_t = (sin_t, 0, cos_t)
                    = (-cos_t, 0, sin_t) = (-0.338, 0, 0.941)</div>
 
@@ -694,13 +695,13 @@ The vertical grey dashed line marks our operating point &theta;<sub>i</sub> = 53
 <h2 id="n2"><span class="num">10</span>What happens if n<sub>2</sub> = 1.5?</h2>
 
 <div class="eq">Snell law check:
-sin(theta_t) = (n1/n2) * sin(theta_i)
-             = (2 / 1.5) * 0.800
+sin(theta_t) = (<span class="fr"><span class="nu">n1</span><span class="de">n2</span></span>) * sin(theta_i)
+             = (<span class="fr"><span class="nu">2</span><span class="de">1.5</span></span>) * 0.800
              = 1.067   &gt; 1  -- impossible for real angle!</div>
 
 <p>A sine value greater than 1 has no real solution. The critical angle for n<sub>1</sub>=2, n<sub>2</sub>=1.5 is:</p>
 
-<div class="eq">theta_C = arcsin(n2/n1) = arcsin(1.5/2) = arcsin(0.75) = 48.59 deg</div>
+<div class="eq">theta_C = arcsin(<span class="fr"><span class="nu">n2</span><span class="de">n1</span></span>) = arcsin(<span class="fr"><span class="nu">1.5</span><span class="de">2</span></span>) = arcsin(0.75) = 48.59 deg</div>
 
 <div class="note warn-box">
   <span class="lab" style="color:var(--warn);">Result &mdash; total internal reflection</span>

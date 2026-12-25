@@ -73,7 +73,7 @@ footer{margin-top:34px;font-size:12.5px;color:var(--ink2);border-top:1px solid v
   .topic{break-inside:avoid-page;border-color:#bbb}h2{break-after:avoid}details.ans>summary{display:none}details.ans{border:none;padding:0;background:none}
   a{color:var(--ink);text-decoration:none}.toc{display:none}}
 @page{size:A4;margin:12mm 11mm 14mm}
-</style></head>
+</style><!-- STACKFRAC-CSS:BEGIN --><style>.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 .14em;line-height:1.15}.fr>.nu{padding:0 .2em .08em}.fr>.de{padding:.1em .2em 0;border-top:1.5px solid currentColor}.fr .fr{font-size:.92em}</style><!-- STACKFRAC-CSS:END --></head>
 <body data-page="cheat-sheet-7">
 <div class="kick">FTO cheat sheet&nbsp;&nbsp;;&nbsp;&nbsp;chapter 7&nbsp;&nbsp;;&nbsp;&nbsp;Lecture 7&nbsp;&nbsp;;&nbsp;&nbsp;slides 7.1–7.48</div><h1>Antenna parameters and the ideal dipole</h1><p class="lede">How an antenna is described: field regions and the far-field distance, radiated power density, the radiation pattern with HPBW, FNBW and side lobes, directivity (and how to integrate it), efficiency and gain, and the ideal (Hertzian) and short dipole.</p>
 <div class="bar noprint"><a class="btn" href="/assets/cheatsheet/FTO-cheat-sheet-7.pdf" download>⤓ PDF of this page</a><a class="btn ghost" href="/assets/cheatsheet/FTO-Master-Cheat-Sheet.pdf" download>⤓ Complete cheat sheet (PDF)</a><button class="btn ghost" type="button" id="openAll">Show all answers</button><a class="btn ghost" href="/page/lecture-7" target="_top">Open Lecture 7 slides</a></div>
@@ -205,7 +205,7 @@ footer{margin-top:34px;font-size:12.5px;color:var(--ink2);border-top:1px solid v
 <tr><td>14a (official)</td><td>prove the far-field condition of a measurement set-up</td></tr></table></div>
 <h2 id="daily">Daily revision sheet</h2><div class="daily"><div class="cols">
 <div><h4>Essential definitions</h4><ul><li>far field: beyond 2D²/λ</li><li>HPBW: full angle between −3 dB points</li><li>directivity: radiation intensity vs isotropic</li><li>gain = efficiency × directivity</li></ul></div>
-<div><h4>Formulas (with slide)</h4><div class="eq">r<sub>ff</sub> = 2D²/λ (7.24)</div><div class="eq">S<sub>av</sub> = |E<sub>θ</sub>|²/(2Z₀) (7.19)</div><div class="eq">D₀ = 4π/∫∫|F|² sinθ dθdφ (7.36)</div><div class="eq">G = ε<sub>rad</sub> D (7.38)</div><div class="eq">ideal dipole: F = sinθ, D₀ = 1.5 (7.45, 7.46)</div></div>
+<div><h4>Formulas (with slide)</h4><div class="eq">r<sub>ff</sub> = <span class="fr"><span class="nu">2D²</span><span class="de">λ</span></span> (7.24)</div><div class="eq">S<sub>av</sub> = <span class="fr"><span class="nu">|E<sub>θ</sub>|²</span><span class="de">2Z₀</span></span> (7.19)</div><div class="eq">D₀ = <span class="fr"><span class="nu">4π</span><span class="de">∫∫|F|²</span></span> sinθ dθdφ (7.36)</div><div class="eq">G = ε<sub>rad</sub> D (7.38)</div><div class="eq">ideal dipole: F = sinθ, D₀ = 1.5 (7.45, 7.46)</div></div>
 <div><h4>Must-remember facts</h4><ul><li>isotropic = 0 dBi</li><li>ideal dipole 1.76 dBi, HPBW 90°</li><li>cone 45°: D₀ = 6.83</li><li>dB = 10 log for D and G</li></ul></div>
 <div><h4>Exam traps</h4><ul><li>HPBW full vs half angle</li><li>SLL relative to the peak</li><li>sinθ in the solid-angle integral</li><li>D = largest dimension</li></ul></div>
 </div></div>

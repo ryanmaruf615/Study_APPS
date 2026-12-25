@@ -112,11 +112,12 @@ tr:hover td{background:rgba(255,255,255,.02)}
 @media(max-width:900px){.g3,.g4{grid-template-columns:1fr 1fr}.hero{grid-template-columns:1fr 1fr}}
 @media(max-width:600px){.g2,.g3,.g4{grid-template-columns:1fr}.hero{grid-template-columns:1fr 1fr}}
 </style>
-</head>
+<!-- STACKFRAC-CSS:BEGIN --><style>.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 .14em;line-height:1.15}.fr>.nu{padding:0 .2em .08em}.fr>.de{padding:.1em .2em 0;border-top:1.5px solid currentColor}.fr .fr{font-size:.92em}</style><!-- STACKFRAC-CSS:END --></head>
 <body>
 <!-- SLIDE-CHECK:BEGIN -->
 <details open id="slide-check" style="max-width:1100px;margin:14px auto 6px;padding:12px 16px;border:1px solid #2f5f56;border-left:4px solid #5fd0bd;border-radius:12px;background:#0f1f1d;color:#d8efe9;font:14px/1.55 Inter,Segoe UI,system-ui,sans-serif;position:relative;z-index:2"><summary style="cursor:pointer;font-weight:700;color:#5fd0bd">✓ Slide check — the solution on this page uses only the professor’s slides</summary><ul style="margin:8px 0 0;padding-left:20px"><li style="margin:3px 0"><a href="/page/lecture-8#s8-18" target="_top" style="color:#7fd9c8">8.18</a> normalized array factor, <a href="/page/lecture-8#s8-22" target="_top" style="color:#7fd9c8">8.22</a> nulls, HPBW, FNBW</li><li style="margin:3px 0"><a href="/page/lecture-8#s8-23" target="_top" style="color:#7fd9c8">8.23</a> SLL formula and table (N = 4: −11.35 dB)</li><li style="margin:3px 0"><a href="/page/lecture-8#s8-24" target="_top" style="color:#7fd9c8">8.24</a> D₀ ≈ 2Nd/λ, <a href="/page/lecture-8#s8-10" target="_top" style="color:#7fd9c8">8.10</a> element × array factor</li></ul></details>
 <!-- SLIDE-CHECK:END -->
+
 
 
 
@@ -227,20 +228,20 @@ tr:hover td{background:rgba(255,255,255,.02)}
   <div class="g4">
     <div class="card gl"><div class="card-title">Given</div>
       <div class="eql">Elements</div><div class="eq kb">N = 4</div>
-      <div class="eql">Spacing</div><div class="eq kb">d = &#x3BB;/2</div>
+      <div class="eql">Spacing</div><div class="eq kb">d = <span class="fr"><span class="nu">&#x3BB;</span><span class="de">2</span></span></div>
       <div class="eql">Excitation</div><div class="eq kb">I&#x2099; = I = const.</div>
       <div class="eql">Phase shift</div><div class="eq kb">&#x3B1; = 0 (no steering)</div>
     </div>
     <div class="card ol"><div class="card-title">Phase Parameter &#x3C8;</div>
       <div class="eql">General</div><div class="eq ko">&#x3C8; = k&#xB7;d&#xB7;cos&#x3B8; + &#x3B1;</div>
-      <div class="eql">With d=&#x3BB;/2, &#x3B1;=0</div><div class="eq ko">&#x3C8; = (2&#x3C0;/&#x3BB;)&#xB7;(&#x3BB;/2)&#xB7;cos&#x3B8;</div>
+      <div class="eql">With d=<span class="fr"><span class="nu">&#x3BB;</span><span class="de">2</span></span>, &#x3B1;=0</div><div class="eq ko">&#x3C8; = (<span class="fr"><span class="nu">2&#x3C0;</span><span class="de">&#x3BB;</span></span>)&#xB7;(<span class="fr"><span class="nu">&#x3BB;</span><span class="de">2</span></span>)&#xB7;cos&#x3B8;</div>
       <div class="eq ko">&#x3C8; = &#x3C0;&#xB7;cos&#x3B8;</div>
     </div>
     <div class="card pl"><div class="card-title">Array Factor AF</div>
       <div class="eql">Closed form</div>
-      <div class="eq kp">AF = (1/N) &#xB7; sin(N&#x3C8;/2) / sin(&#x3C8;/2)</div>
+      <div class="eq kp">AF = <span class="fr"><span class="nu">(1/N) &#xB7; sin(<span class="fr"><span class="nu">N&#x3C8;</span><span class="de">2</span></span>)</span><span class="de">sin(<span class="fr"><span class="nu">&#x3C8;</span><span class="de">2</span></span>)</span></span></div>
       <div class="eql">For N=4</div>
-      <div class="eq kp">AF = (1/4) &#xB7; sin(2&#x3C8;) / sin(&#x3C8;/2)</div>
+      <div class="eq kp">AF = <span class="fr"><span class="nu">(<span class="fr"><span class="nu">1</span><span class="de">4</span></span>) &#xB7; sin(2&#x3C8;)</span><span class="de">sin(<span class="fr"><span class="nu">&#x3C8;</span><span class="de">2</span></span>)</span></span></div>
     </div>
     <div class="card yl"><div class="card-title">Main Beam</div>
       <div class="eql">Condition</div><div class="eq ky">&#x3C8; = 0</div>
@@ -265,7 +266,7 @@ tr:hover td{background:rgba(255,255,255,.02)}
         &#x3B1; = progressive phase shift [rad]
       </div>
       <div class="eql">Normalized AF</div>
-      <div class="eq kb">AF = (1/N) &#xB7; sin(N&#x3C8;/2) / sin(&#x3C8;/2)</div>
+      <div class="eq kb">AF = <span class="fr"><span class="nu">(1/N) &#xB7; sin(<span class="fr"><span class="nu">N&#x3C8;</span><span class="de">2</span></span>)</span><span class="de">sin(<span class="fr"><span class="nu">&#x3C8;</span><span class="de">2</span></span>)</span></span></div>
       <div class="eql">Total pattern (always multiply!)</div>
       <div class="eq kb">F = EF(&#x3B8;,&#x3C6;) &#xD7; AF(&#x3B8;,&#x3C6;)</div>
     </div>
@@ -276,11 +277,11 @@ tr:hover td{background:rgba(255,255,255,.02)}
       <div class="eql">Main beam (&#x3C8;=0)</div>
       <div class="eq kg">&#x3B8;_m = 90&#xB0; (broadside, &#x3B1;=0)</div>
       <div class="eql">Null positions (n=1,2,..., n&#x2260;N)</div>
-      <div class="eq kg">&#x3B8;_null = cos&#x207B;&#xB9;(&#xB12n/N) for N=4: &#xB1;60&#xB0;,&#xB1;120&#xB0;</div>
+      <div class="eq kg">&#x3B8;_null = cos&#x207B;&#xB9;(<span class="fr"><span class="nu">&#xB12n</span><span class="de">N</span></span>) for N=4: &#xB1;60&#xB0;,&#xB1;120&#xB0;</div>
       <div class="eql">SLL (N=4 from table)</div>
       <div class="eq kg">SLL = &#x2212;11.3 dB</div>
       <div class="eql">HPBW large array approx</div>
-      <div class="eq kg">&#x3B8;_HPBW &#x2248; 0.886&#x3BB;/(Nd) [rad]</div>
+      <div class="eq kg">&#x3B8;_HPBW &#x2248; <span class="fr"><span class="nu">0.886&#x3BB;</span><span class="de">Nd</span></span> [rad]</div>
     </div>
     <div class="card ol">
       <div class="card-title">Pattern Multiplication Rule</div>

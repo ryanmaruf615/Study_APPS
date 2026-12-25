@@ -7,7 +7,12 @@ BEFORE the pages are written so a new page never shows up under "Other" on the d
 Usage:  python tools/build_official_pages.py
 """
 import json
+import os
+import sys
 from pathlib import Path
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from stackfrac import stack_html  # noqa: E402  (stacked fractions)
 
 ROOT = Path(__file__).resolve().parent.parent
 TOOLS = ROOT / 'tools'
@@ -82,7 +87,7 @@ def main():
     cat_file.write_text(json.dumps(cat, ensure_ascii=False, indent=2), encoding='utf-8')
     for new_file in [*PAGES, *EXTRA]:
         src = (TOOLS / 'official' / new_file).read_text(encoding='utf-8')
-        (ROOT / 'pages' / new_file).write_text(src.replace('@@CSS@@', CSS).replace('@@JS@@', JS), encoding='utf-8')
+        (ROOT / 'pages' / new_file).write_text(stack_html(src.replace('@@CSS@@', CSS).replace('@@JS@@', JS)), encoding='utf-8')
         print('built', new_file)
 
 

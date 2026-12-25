@@ -118,11 +118,12 @@
     padding:11px 14px;font-size:13.5px;color:#bfe3da;margin:14px 0}
 .eqline.f{border-left-color:#ffb347;background:#18150f}.eqline.f .c{color:#ffb347;font-weight:700;margin-right:6px;text-transform:uppercase;font-size:11px;letter-spacing:.06em}
 </style>
-</head>
+<!-- STACKFRAC-CSS:BEGIN --><style>.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 .14em;line-height:1.15}.fr>.nu{padding:0 .2em .08em}.fr>.de{padding:.1em .2em 0;border-top:1.5px solid currentColor}.fr .fr{font-size:.92em}</style><!-- STACKFRAC-CSS:END --></head>
 <body>
 <!-- SLIDE-CHECK:BEGIN -->
 <details open id="slide-check" style="max-width:1100px;margin:14px auto 6px;padding:12px 16px;border:1px solid #2f5f56;border-left:4px solid #5fd0bd;border-radius:12px;background:#0f1f1d;color:#d8efe9;font:14px/1.55 Inter,Segoe UI,system-ui,sans-serif;position:relative;z-index:2"><summary style="cursor:pointer;font-weight:700;color:#5fd0bd">✓ Slide check — the solution on this page uses only the professor’s slides</summary><ul style="margin:8px 0 0;padding-left:20px"><li style="margin:3px 0"><a href="/page/lecture-2#s2-20" target="_top" style="color:#7fd9c8">2.20</a> Jones vector, circular polarization — (1, j) = left-hand circular</li><li style="margin:3px 0"><a href="/page/lecture-2#s2-4" target="_top" style="color:#7fd9c8">2.4</a> Maxwell in phasor form, curl E = −jωμH (H from E, part b)</li><li style="margin:3px 0"><a href="/page/lecture-2#s2-15" target="_top" style="color:#7fd9c8">2.15</a> wave impedance Z = E/H = √(μ/ε)</li><li style="margin:3px 0"><a href="/page/lecture-2#s2-6" target="_top" style="color:#7fd9c8">2.6</a> forward wave e<sup>−jkz</sup>, backward (reflected) wave e<sup>+jkz</sup></li><li style="margin:3px 0"><a href="/page/lecture-3#s3-1" target="_top" style="color:#7fd9c8">3.1</a> tangential E and H continuous</li><li style="margin:3px 0"><a href="/page/lecture-3#s3-3" target="_top" style="color:#7fd9c8">3.3</a> fields in region I and II with r and t</li><li style="margin:3px 0"><a href="/page/lecture-3#s3-4" target="_top" style="color:#7fd9c8">3.4</a> r = (Z₂ − Z₁)/(Z₂ + Z₁), t = 2Z₂/(Z₂ + Z₁)</li><li style="margin:3px 0"><a href="/page/lecture-2#s2-29" target="_top" style="color:#7fd9c8">2.29</a> good-conductor α ≈ √(ωμσ/2) and <a href="/page/lecture-2#s2-32" target="_top" style="color:#7fd9c8">2.32</a> δ = 1/α (twist with a metal)</li></ul><div style="margin-top:10px;padding:8px 12px;border-radius:9px;background:#2a1d0c;border:1px solid #5a4318;color:#f3dcae"><b>Not on the slides — background only, do not use as the exam method:</b><ul style="margin:6px 0 0;padding-left:20px"><li style="margin:3px 0">Power fractions T = |t|²·Z₁/Z₂ and the power-balance plots — the slides only say “these coefficients are for amplitude, not for power” (slide 3.3).</li></ul></div></details>
 <!-- SLIDE-CHECK:END -->
+
 
 
 
@@ -181,14 +182,14 @@
 
         <div class="steps">
           <div class="step"><h4>Write j as a phase</h4>
-            <div class="eqline">E&#770;<sub>i</sub> = E<sub>0</sub>(<span class="vec arr">x</span> + e<sup>j&pi;/2</sup> <span class="vec arr">y</span>) e<sup>j(&omega;t&minus;k<sub>z</sub>z)</sup> <span class="c">// j = e^(j&pi;/2)</span></div>
+            <div class="eqline">E&#770;<sub>i</sub> = E<sub>0</sub>(<span class="vec arr">x</span> + e<sup>j&pi;/2</sup> <span class="vec arr">y</span>) e<sup>j(&omega;t&minus;k<sub>z</sub>z)</sup> <span class="c">// j = e^(<span class="fr"><span class="nu">j&pi;</span><span class="de">2</span></span>)</span></div>
           </div>
           <div class="step"><h4>Drop time dependence (allowed by the problem)</h4>
             <div class="eqline f"><span class="c">formula</span> e<sup>jα</sup>*e<sup>jβ</sup> = e<sup>j(α+β)</sup>; drop the common factor e<sup>jωt</sup></div><div class="eqline">= E<sub>0</sub> <span class="vec arr">x</span> e<sup>&minus;jk<sub>z</sub>z</sup> + E<sub>0</sub> <span class="vec arr">y</span> e<sup>j(&pi;/2 &minus; k<sub>z</sub>z)</sup></div>
           </div>
           <div class="step"><h4>Take the real part</h4>
-            <div class="eqline f"><span class="c">formula</span> Re{e<sup>jφ</sup>} = cos φ&nbsp;&nbsp;;&nbsp;&nbsp;cos(π/2 − x) = sin x</div><div class="eqline">Re{E&#770;<sub>i</sub>} = E<sub>0</sub> <span class="vec arr">x</span> cos(k<sub>z</sub>z) + E<sub>0</sub> <span class="vec arr">y</span> cos(&pi;/2 &minus; k<sub>z</sub>z)</div>
-            <div class="eqline">= E<sub>0</sub> <span class="vec arr">x</span> cos(k<sub>z</sub>z) + E<sub>0</sub> <span class="vec arr">y</span> sin(k<sub>z</sub>z) <span class="c">// cos(&pi;/2&minus;x)=sin x</span></div>
+            <div class="eqline f"><span class="c">formula</span> Re{e<sup>jφ</sup>} = cos φ&nbsp;&nbsp;;&nbsp;&nbsp;cos(<span class="fr"><span class="nu">π</span><span class="de">2</span></span> − x) = sin x</div><div class="eqline">Re{E&#770;<sub>i</sub>} = E<sub>0</sub> <span class="vec arr">x</span> cos(k<sub>z</sub>z) + E<sub>0</sub> <span class="vec arr">y</span> cos(<span class="fr"><span class="nu">&pi;</span><span class="de">2</span></span> &minus; k<sub>z</sub>z)</div>
+            <div class="eqline">= E<sub>0</sub> <span class="vec arr">x</span> cos(k<sub>z</sub>z) + E<sub>0</sub> <span class="vec arr">y</span> sin(k<sub>z</sub>z) <span class="c">// cos(<span class="fr"><span class="nu">&pi;</span><span class="de">2</span></span>&minus;x)=sin x</span></div>
           </div>
         </div>
         <div class="note">Because x leads with <b>cos</b> and y lags by <b>sin</b>, the tip of the E-vector traces a <b>circle</b> as it moves in z &mdash; the circular polarization the slides write as the <span class="muted">(1, &plusmn;j)/&radic;2</span> form.</div>
@@ -219,18 +220,18 @@
       <div class="card">
         <h2>Part (b) &mdash; magnetic field &amp; wave impedance</h2>
         <p>Now set <b>E<sub>y</sub> = 0</b> (linear x-pol). We want H. Use <b>Faraday&rsquo;s law</b> from your sheet:</p>
-        <div class="eqline f"><span class="c">formula</span> curl <span class="vec arr">E</span> = &minus; &part;<span class="vec arr">B</span>/&part;t = &minus;j&omega;&mu; <span class="vec arr">H</span> <span class="c">// time-harmonic</span></div>
+        <div class="eqline f"><span class="c">formula</span> curl <span class="vec arr">E</span> = &minus; <span class="fr"><span class="nu">&part;<span class="vec arr">B</span></span><span class="de">&part;t</span></span> = &minus;j&omega;&mu; <span class="vec arr">H</span> <span class="c">// time-harmonic</span></div>
         <p>With only E<sub>x</sub>(z) present, the curl has just one surviving term, and only <b>H<sub>y</sub></b> is non-zero (H<sub>x</sub>=H<sub>z</sub>=0):</p>
         <div class="steps">
           <div class="step"><h4>Curl picks out &part;E<sub>x</sub>/&part;z</h4>
-            <div class="eqline f"><span class="c">formula</span> (curl E)<sub>y</sub> = ∂E<sub>x</sub>/∂z − ∂E<sub>z</sub>/∂x&nbsp;&nbsp;;&nbsp;&nbsp;curl E = −jωμH</div><div class="eqline">E<sub>z</sub> = 0 ⇒ (curl E)<sub>y</sub> = &part;E<sub>x</sub>/&part;z = &minus;j&omega;&mu; H<sub>y</sub></div>
+            <div class="eqline f"><span class="c">formula</span> (curl E)<sub>y</sub> = <span class="fr"><span class="nu">∂E<sub>x</sub></span><span class="de">∂z</span></span> − <span class="fr"><span class="nu">∂E<sub>z</sub></span><span class="de">∂x</span></span>&nbsp;&nbsp;;&nbsp;&nbsp;curl E = −jωμH</div><div class="eqline">E<sub>z</sub> = 0 ⇒ (curl E)<sub>y</sub> = <span class="fr"><span class="nu">&part;E<sub>x</sub></span><span class="de">&part;z</span></span> = &minus;j&omega;&mu; H<sub>y</sub></div>
           </div>
           <div class="step"><h4>Differentiate E<sub>x</sub> = E<sub>0</sub>e<sup>&minus;jk<sub>z</sub>z</sup></h4>
-            <div class="eqline f"><span class="c">formula</span> ∂/∂z e<sup>−jk<sub>z</sub>z</sup> = −jk<sub>z</sub> e<sup>−jk<sub>z</sub>z</sup></div><div class="eqline">H<sub>y</sub> = &minus;(1/j&omega;&mu;)*&part;/&part;z (E<sub>0</sub>e<sup>&minus;jk<sub>z</sub>z</sup>) = &minus;(1/j&omega;&mu;)(&minus;jk<sub>z</sub>)E<sub>0</sub>e<sup>&minus;jk<sub>z</sub>z</sup> = (k<sub>z</sub>/&omega;&mu;) E<sub>0</sub> e<sup>&minus;jk<sub>z</sub>z</sup></div>
+            <div class="eqline f"><span class="c">formula</span> <span class="fr"><span class="nu">∂</span><span class="de">∂z</span></span> e<sup>−jk<sub>z</sub>z</sup> = −jk<sub>z</sub> e<sup>−jk<sub>z</sub>z</sup></div><div class="eqline">H<sub>y</sub> = &minus;(<span class="fr"><span class="nu">1</span><span class="de">j&omega;&mu;</span></span>)*<span class="fr"><span class="nu">&part;</span><span class="de">&part;z</span></span> (E<sub>0</sub>e<sup>&minus;jk<sub>z</sub>z</sup>) = &minus;(<span class="fr"><span class="nu">1</span><span class="de">j&omega;&mu;</span></span>)(&minus;jk<sub>z</sub>)E<sub>0</sub>e<sup>&minus;jk<sub>z</sub>z</sup> = (<span class="fr"><span class="nu">k<sub>z</sub></span><span class="de">&omega;&mu;</span></span>) E<sub>0</sub> e<sup>&minus;jk<sub>z</sub>z</sup></div>
           </div>
           <div class="step"><h4>Impedance Z = E/H</h4>
-            <div class="eqline f"><span class="c">formula</span> Z = E/H (wave impedance)&nbsp;&nbsp;;&nbsp;&nbsp;k = ω√(με)</div><div class="eqline">Z = E<sub>x</sub>/H<sub>y</sub> = &omega;&mu; / k<sub>z</sub></div>
-            <div class="eqline">with k = &omega;&radic;(&mu;&epsilon;) &rArr; Z = &radic;(&mu;/&epsilon;) <span class="c">// matches the sheet</span></div>
+            <div class="eqline f"><span class="c">formula</span> Z = <span class="fr"><span class="nu">E</span><span class="de">H</span></span> (wave impedance)&nbsp;&nbsp;;&nbsp;&nbsp;k = ω√(με)</div><div class="eqline">Z = <span class="fr"><span class="nu">E<sub>x</sub></span><span class="de">H<sub>y</sub></span></span> = <span class="fr"><span class="nu">&omega;&mu;</span><span class="de">k<sub>z</sub></span></span></div>
+            <div class="eqline">with k = &omega;&radic;(&mu;&epsilon;) &rArr; Z = &radic;(<span class="fr"><span class="nu">&mu;</span><span class="de">&epsilon;</span></span>) <span class="c">// matches the sheet</span></div>
           </div>
         </div>
         <div class="note">In free space Z = &radic;(&mu;<sub>0</sub>/&epsilon;<sub>0</sub>) &asymp; <b>377 &Omega;</b>. Both <b>Z = &radic;(&mu;/&epsilon;)</b> and <b>k = &omega;&radic;(&mu;&epsilon;)</b> are printed on your exam sheet &mdash; no extra formulas needed.</div>
@@ -260,8 +261,8 @@
       <div class="card">
         <h2>Part (c) &mdash; reflection &amp; transmission</h2>
         <p>At z = 0 the <b>tangential</b> E and H must be continuous (boundary conditions from the slides). Matching them gives two equations:</p>
-        <div class="eqline f"><span class="c">formula</span> boundary conditions at the interface: tangential E and tangential H are continuous; H = E/Z, reflected H changes sign</div><div class="eqline">E: &nbsp; 1 + r = t <span class="c">// (i) tangential E continuous</span></div>
-        <div class="eqline">H: &nbsp; (1/Z<sub>1</sub>)(1 &minus; r) = t/Z<sub>2</sub> <span class="c">// (ii) tangential H, reflected H flips sign</span></div>
+        <div class="eqline f"><span class="c">formula</span> boundary conditions at the interface: tangential E and tangential H are continuous; H = <span class="fr"><span class="nu">E</span><span class="de">Z</span></span>, reflected H changes sign</div><div class="eqline">E: &nbsp; 1 + r = t <span class="c">// (i) tangential E continuous</span></div>
+        <div class="eqline">H: &nbsp; (<span class="fr"><span class="nu">1</span><span class="de">Z<sub>1</sub></span></span>)(1 &minus; r) = <span class="fr"><span class="nu">t</span><span class="de">Z<sub>2</sub></span></span> <span class="c">// (ii) tangential H, reflected H flips sign</span></div>
         <p>Solving the pair:</p>
         <div class="eqline" style="border-left-color:var(--ref)">r = (Z<sub>2</sub> &minus; Z<sub>1</sub>) / (Z<sub>1</sub> + Z<sub>2</sub>)</div>
         <div class="eqline" style="border-left-color:var(--tra)">t = 2Z<sub>2</sub> / (Z<sub>1</sub> + Z<sub>2</sub>)</div>

@@ -110,11 +110,12 @@
   footer{margin-top:46px;padding-top:20px;border-top:1px solid var(--line);color:var(--muted);font-size:13px;font-family:'Spline Sans Mono',monospace}
 .eqline.f{border-left-color:#ffb347;background:#18150f}.eqline.f .c{color:#ffb347;font-weight:700;margin-right:6px;text-transform:uppercase;font-size:11px;letter-spacing:.06em}
 </style>
-</head>
+<!-- STACKFRAC-CSS:BEGIN --><style>.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 .14em;line-height:1.15}.fr>.nu{padding:0 .2em .08em}.fr>.de{padding:.1em .2em 0;border-top:1.5px solid currentColor}.fr .fr{font-size:.92em}</style><!-- STACKFRAC-CSS:END --></head>
 <body>
 <!-- SLIDE-CHECK:BEGIN -->
 <details open id="slide-check" style="max-width:1100px;margin:14px auto 6px;padding:12px 16px;border:1px solid #2f5f56;border-left:4px solid #5fd0bd;border-radius:12px;background:#0f1f1d;color:#d8efe9;font:14px/1.55 Inter,Segoe UI,system-ui,sans-serif;position:relative;z-index:2"><summary style="cursor:pointer;font-weight:700;color:#5fd0bd">✓ Slide check — the solution on this page uses only the professor’s slides</summary><ul style="margin:8px 0 0;padding-left:20px"><li style="margin:3px 0"><a href="/page/lecture-4#s4-5" target="_top" style="color:#7fd9c8">4.5</a> parallel-plate guide: PEC plates at distance b</li><li style="margin:3px 0"><a href="/page/lecture-4#s4-8" target="_top" style="color:#7fd9c8">4.8</a> wave equation and k<sub>x</sub>² = k² − k<sub>z</sub>², <a href="/page/lecture-4#s4-9" target="_top" style="color:#7fd9c8">4.9</a> k = √(k<sub>x</sub>² + k<sub>z</sub>²), ray picture</li><li style="margin:3px 0"><a href="/page/lecture-4#s4-11" target="_top" style="color:#7fd9c8">4.11</a> E<sub>y</sub> = 0 at x = 0 and x = b ⇒ k<sub>x</sub> = mπ/b, m = 1, 2, 3 …</li><li style="margin:3px 0"><a href="/page/lecture-4#s4-12" target="_top" style="color:#7fd9c8">4.12</a> E<sub>y</sub> = E₀ sin(mπx/b) e<sup>−jk<sub>z</sub>z</sup>, <a href="/page/lecture-4#s4-13" target="_top" style="color:#7fd9c8">4.13</a> field sketches TE₁, TE₂</li><li style="margin:3px 0"><a href="/page/lecture-4#s4-19" target="_top" style="color:#7fd9c8">4.19</a> dispersion relation, cut-off f<sub>c,m</sub> = m/(2b√(με))</li><li style="margin:3px 0"><a href="/page/lecture-4#s4-16" target="_top" style="color:#7fd9c8">4.16</a> all field components; TE₀ does not exist</li><li style="margin:3px 0"><a href="/page/lecture-4#s4-22" target="_top" style="color:#7fd9c8">4.22</a> TM modes; TM₀ exists / <a href="/page/lecture-4#s4-22" target="_top" style="color:#7fd9c8">4.22</a> TM₀ = valid solution</li></ul><div style="margin-top:10px;padding:8px 12px;border-radius:9px;background:#2a1d0c;border:1px solid #5a4318;color:#f3dcae"><b>Not on the slides — background only, do not use as the exam method:</b><ul style="margin:6px 0 0;padding-left:20px"><li style="margin:3px 0">Group velocity v<sub>g</sub> = c²/v<sub>p</sub> and the check v<sub>p</sub>·v<sub>g</sub> = c² (twist “guide wavelength, phase and group velocity”) — not on the slides.</li></ul></div></details>
 <!-- SLIDE-CHECK:END -->
+
 
 
 
@@ -195,13 +196,13 @@
       <div class="card">
         <h2>Part (a) &mdash; cut-off of the fundamental mode</h2>
         <p>For a parallel-plate guide the cut-off frequency of mode TE<sub>m</sub> comes straight from your sheet (with a single dimension b):</p>
-        <div class="eqline f"><span class="c">formula</span> f<sub>c,m</sub> = m / (2b &radic;(&mu;&epsilon;)) <span class="c">// exam sheet, parallel-plate form</span></div>
+        <div class="eqline f"><span class="c">formula</span> f<sub>c,m</sub> = <span class="fr"><span class="nu">m</span><span class="de">(2b &radic;(&mu;&epsilon;)) <span class="c">// exam sheet, parallel-plate form</span></span></span></div>
         <div class="steps">
           <div class="step"><h4>Fundamental mode is m = 1</h4>
-            <div class="eqline">f<sub>c,1</sub> = 1 / (2b &radic;(&mu;<sub>0</sub>&epsilon;<sub>0</sub>)) = c / (2b)</div>
+            <div class="eqline">f<sub>c,1</sub> = <span class="fr"><span class="nu">1</span><span class="de">2b &radic;(&mu;<sub>0</sub>&epsilon;<sub>0</sub>)</span></span> = <span class="fr"><span class="nu">c</span><span class="de">2b</span></span></div>
           </div>
           <div class="step"><h4>Plug in b = 0.05 m, c = 3&times;10&#8312; m/s</h4>
-            <div class="eqline">f<sub>c,1</sub> = (3&times;10&#8312;) / (2 * 0.05) = 3 &times; 10&#8313; Hz</div>
+            <div class="eqline">f<sub>c,1</sub> = <span class="fr"><span class="nu">3&times;10&#8312;</span><span class="de">2 * 0.05</span></span> = 3 &times; 10&#8313; Hz</div>
           </div>
         </div>
         <div class="note" style="font-size:15px;color:#d8f0e9"><b>f<sub>c,1</sub> = 3 GHz</b> &mdash; below this frequency, nothing propagates in the guide.</div>
@@ -258,7 +259,7 @@
       <div class="card">
         <h2>Part (c) &mdash; transverse E-field sketch</h2>
         <p>Inside the guide the transverse electric field is a standing wave across the gap (your slide):</p>
-        <div class="eqline f"><span class="c">formula</span> E<sub>y</sub>(x) = E<sub>0</sub> sin( m&pi;x / b ) <span class="c">// 0 &le; x &le; b</span></div>
+        <div class="eqline f"><span class="c">formula</span> E<sub>y</sub>(x) = E<sub>0</sub> sin( <span class="fr"><span class="nu">m&pi;x</span><span class="de">b</span></span> ) <span class="c">// 0 &le; x &le; b</span></div>
         <p>It must be <b>zero at both PEC plates</b> (x = 0 and x = b), because tangential E vanishes on a conductor. The mode number <b>m</b> = number of half-sine humps across the gap.</p>
         <div class="note">TE<sub>1</sub>: one hump &middot; TE<sub>2</sub>: two humps (with a sign flip) &middot; TE<sub>3</sub>: three humps. Only these three exist at 10 GHz.</div>
       </div>
@@ -279,7 +280,7 @@
         <p>Filling the guide changes &radic;(&mu;&epsilon;) = &radic;(&mu;<sub>0</sub>&epsilon;<sub>0</sub>) &middot; &radic;(&mu;<sub>r</sub>&epsilon;<sub>r</sub>). With &mu;<sub>r</sub>=1, &epsilon;<sub>r</sub>=4 &rArr; &radic;(&mu;<sub>r</sub>&epsilon;<sub>r</sub>) = 2, so every cut-off drops by a factor of 2:</p>
         <div class="steps">
           <div class="step"><h4>New cut-off</h4>
-            <div class="eqline f"><span class="c">formula</span> √(με) = √(μ<sub>r</sub>ε<sub>r</sub>)/c&nbsp;&nbsp;;&nbsp;&nbsp;μ<sub>r</sub> = 1</div><div class="eqline">f<sub>c,m</sub> = m / (2b &radic;(&mu;&epsilon;)) = m * c / (2b * &radic;&epsilon;<sub>r</sub>) = m * 3 / 2 GHz</div>
+            <div class="eqline f"><span class="c">formula</span> √(με) = <span class="fr"><span class="nu">√(μ<sub>r</sub>ε<sub>r</sub>)</span><span class="de">c</span></span>&nbsp;&nbsp;;&nbsp;&nbsp;μ<sub>r</sub> = 1</div><div class="eqline">f<sub>c,m</sub> = <span class="fr"><span class="nu">m</span><span class="de">2b &radic;(&mu;&epsilon;)</span></span> = <span class="fr"><span class="nu">m * c</span><span class="de">2b * &radic;&epsilon;<sub>r</sub></span></span> = <span class="fr"><span class="nu">m * 3</span><span class="de">2 GHz</span></span></div>
             <div class="eqline">f<sub>c,1</sub> = 1.5 GHz <span class="c">// was 3 GHz</span></div>
           </div>
           <div class="step"><h4>Modes at 10 GHz</h4>

@@ -73,7 +73,7 @@ footer{margin-top:34px;font-size:12.5px;color:var(--ink2);border-top:1px solid v
   .topic{break-inside:avoid-page;border-color:#bbb}h2{break-after:avoid}details.ans>summary{display:none}details.ans{border:none;padding:0;background:none}
   a{color:var(--ink);text-decoration:none}.toc{display:none}}
 @page{size:A4;margin:12mm 11mm 14mm}
-</style></head>
+</style><!-- STACKFRAC-CSS:BEGIN --><style>.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 .14em;line-height:1.15}.fr>.nu{padding:0 .2em .08em}.fr>.de{padding:.1em .2em 0;border-top:1.5px solid currentColor}.fr .fr{font-size:.92em}</style><!-- STACKFRAC-CSS:END --></head>
 <body data-page="cheat-sheet-4">
 <div class="kick">FTO cheat sheet&nbsp;&nbsp;;&nbsp;&nbsp;chapter 4&nbsp;&nbsp;;&nbsp;&nbsp;Lecture 4&nbsp;&nbsp;;&nbsp;&nbsp;slides 4.1–4.23</div><h1>Waveguides I — the parallel-plate guide</h1><p class="lede">Two metal plates guide a wave: the walls allow only standing waves across the gap (k<sub>x</sub> = mπ/b), what is left of k travels along z. That gives modes, a cut-off frequency per mode, evanescent waves below cut-off and the special TM₀ = TEM mode.</p>
 <div class="bar noprint"><a class="btn" href="/assets/cheatsheet/FTO-cheat-sheet-4.pdf" download>⤓ PDF of this page</a><a class="btn ghost" href="/assets/cheatsheet/FTO-Master-Cheat-Sheet.pdf" download>⤓ Complete cheat sheet (PDF)</a><button class="btn ghost" type="button" id="openAll">Show all answers</button><a class="btn ghost" href="/page/lecture-4" target="_top">Open Lecture 4 slides</a></div>
@@ -171,7 +171,7 @@ footer{margin-top:34px;font-size:12.5px;color:var(--ink2);border-top:1px solid v
 <tr><td>suppl. e (official)</td><td>TE₁ below cut-off: attenuation over 1 cm at 2.5 GHz</td></tr></table></div>
 <h2 id="daily">Daily revision sheet</h2><div class="daily"><div class="cols">
 <div><h4>Essential definitions</h4><ul><li>mode = field pattern that fits the walls</li><li>cut-off = frequency where k<sub>z</sub> = 0</li><li>evanescent = decays without propagating</li><li>TEM = no E or H along z</li></ul></div>
-<div><h4>Formulas (with slide)</h4><div class="eq">k<sub>x</sub> = mπ/b (4.11)</div><div class="eq">k<sub>z</sub> = √(ω²με − (mπ/b)²) (4.19)</div><div class="eq">f<sub>c,m</sub> = m/(2b√(με)) (4.19)</div><div class="eq">TE<sub>m</sub>: E<sub>y</sub> = E₀sin(mπx/b)e<sup>−jk<sub>z</sub> z</sup> (4.16)</div><div class="eq">A[dB] = 8.686*α*l</div></div>
+<div><h4>Formulas (with slide)</h4><div class="eq">k<sub>x</sub> = <span class="fr"><span class="nu">mπ</span><span class="de">b</span></span> (4.11)</div><div class="eq">k<sub>z</sub> = √(ω²με − (<span class="fr"><span class="nu">mπ</span><span class="de">b</span></span>)²) (4.19)</div><div class="eq">f<sub>c,m</sub> = <span class="fr"><span class="nu">m</span><span class="de">2b√(με)</span></span> (4.19)</div><div class="eq">TE<sub>m</sub>: E<sub>y</sub> = E₀sin(<span class="fr"><span class="nu">mπx</span><span class="de">b</span></span>)e<sup>−jk<sub>z</sub> z</sup> (4.16)</div><div class="eq">A[dB] = 8.686*α*l</div></div>
 <div><h4>Must-remember facts</h4><ul><li>TE₀ does not exist; TM₀ = TEM</li><li>b = 5 cm air: 3, 6, 9, 12 GHz</li><li>filling: f<sub>c</sub> ÷ √εᵣ</li><li>TE<sub>m</sub> and TM<sub>m</sub> share cut-offs</li></ul></div>
 <div><h4>Exam traps</h4><ul><li>√εᵣ not εᵣ</li><li>20 log for fields</li><li>count TE only if “a TE wave”</li><li>design inequality b ≤ …</li></ul></div>
 </div></div>

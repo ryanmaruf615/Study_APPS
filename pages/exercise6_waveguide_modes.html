@@ -82,11 +82,12 @@
   footer{margin-top:46px;padding-top:20px;border-top:1px solid var(--line);color:var(--muted);font-size:13px;font-family:'Spline Sans Mono',monospace}
 .eqline.f{border-left-color:#ffb347;background:#18150f}.eqline.f .c{color:#ffb347;font-weight:700;margin-right:6px;text-transform:uppercase;font-size:11px;letter-spacing:.06em}
 </style>
-</head>
+<!-- STACKFRAC-CSS:BEGIN --><style>.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 .14em;line-height:1.15}.fr>.nu{padding:0 .2em .08em}.fr>.de{padding:.1em .2em 0;border-top:1.5px solid currentColor}.fr .fr{font-size:.92em}</style><!-- STACKFRAC-CSS:END --></head>
 <body>
 <!-- SLIDE-CHECK:BEGIN -->
 <details open id="slide-check" style="max-width:1100px;margin:14px auto 6px;padding:12px 16px;border:1px solid #2f5f56;border-left:4px solid #5fd0bd;border-radius:12px;background:#0f1f1d;color:#d8efe9;font:14px/1.55 Inter,Segoe UI,system-ui,sans-serif;position:relative;z-index:2"><summary style="cursor:pointer;font-weight:700;color:#5fd0bd">✓ Slide check — the solution on this page uses only the professor’s slides</summary><ul style="margin:8px 0 0;padding-left:20px"><li style="margin:3px 0"><a href="/page/lecture-5#s5-12" target="_top" style="color:#7fd9c8">5.12</a> TE<sub>mn</sub> field components, <a href="/page/lecture-5#s5-13" target="_top" style="color:#7fd9c8">5.13</a> m, n = number of half waves in x, y</li><li style="margin:3px 0"><a href="/page/lecture-5#s5-14" target="_top" style="color:#7fd9c8">5.14</a> electric field patterns of the TE modes (pattern ↔ mode)</li><li style="margin:3px 0"><a href="/page/lecture-5#s5-18" target="_top" style="color:#7fd9c8">5.18</a> k<sub>z</sub> = √(ω²με − (mπ/a)² − (nπ/b)²) ⇒ cut-off with k<sub>z</sub> = 0</li><li style="margin:3px 0"><a href="/page/lecture-5#s5-23" target="_top" style="color:#7fd9c8">5.23</a> TM modes, <a href="/page/lecture-5#s5-24" target="_top" style="color:#7fd9c8">5.24</a> TM needs m, n ≥ 1</li><li style="margin:3px 0"><a href="/page/lecture-5#s5-15" target="_top" style="color:#7fd9c8">5.15</a> dispersion diagram, single-mode band</li></ul><div style="margin-top:10px;padding:8px 12px;border-radius:9px;background:#2a1d0c;border:1px solid #5a4318;color:#f3dcae"><b>Not on the slides — background only, do not use as the exam method:</b><ul style="margin:6px 0 0;padding-left:20px"><li style="margin:3px 0">Wave impedance Z<sub>TE</sub>, phase velocity v<sub>p</sub>, group velocity v<sub>g</sub> and attenuation in Np/m below cut-off (calculator and twists) — not on the slides; the slides only say “attenuated wave” (slide 5.18).</li></ul></div></details>
 <!-- SLIDE-CHECK:END -->
+
 
 
 
@@ -158,7 +159,7 @@
         <div class="eqline res"><b style="color:var(--m)">m</b> = number of half-waves across the <b>wide</b> side (a, x-direction)<br><b style="color:var(--n)">n</b> = number of half-waves across the <b>short</b> side (b, y-direction)</div>
         <p>A &ldquo;half-wave&rdquo; is one hump of a sine: zero at one metal wall, a peak, back to zero at the opposite wall. Count the humps in each direction and you have the mode number &mdash; no pictures to memorize.</p>
         <div class="eqline">m = 0: flat across x&nbsp;&nbsp;;&nbsp;&nbsp;m = 1: one hump&nbsp;&nbsp;;&nbsp;&nbsp;m = 2: up-then-down (two humps)&nbsp;&nbsp;;&nbsp;&nbsp;m = 3: three humps<br>n = 0: flat across y&nbsp;&nbsp;;&nbsp;&nbsp;n = 1: one hump&nbsp;&nbsp;;&nbsp;&nbsp;n = 2: two humps</div>
-        <div class="eqline f"><span class="c">formula</span> k<sub>x</sub> = m&pi;/a &nbsp;&nbsp; k<sub>y</sub> = n&pi;/b &nbsp;&nbsp; k<sub>c</sub>&sup2; = k<sub>x</sub>&sup2; + k<sub>y</sub>&sup2;</div>
+        <div class="eqline f"><span class="c">formula</span> k<sub>x</sub> = <span class="fr"><span class="nu">m&pi;</span><span class="de">a</span></span> &nbsp;&nbsp; k<sub>y</sub> = <span class="fr"><span class="nu">n&pi;</span><span class="de">b</span></span> &nbsp;&nbsp; k<sub>c</sub>&sup2; = k<sub>x</sub>&sup2; + k<sub>y</sub>&sup2;</div>
         <div class="warn"><b>Why TE<sub>00</sub> does not exist:</b> with m = n = 0 the field has no variation anywhere and the boundary conditions force it to vanish (slide: &ldquo;TE<sub>0</sub> mode does not exist&rdquo;). TE needs at least one of m, n &ne; 0; TE<sub>10</sub> or TE<sub>01</sub> are fine.</div>
       </div>
       <div class="card">
@@ -224,11 +225,11 @@
       <div class="card">
         <h2>Cut-off frequencies</h2>
         <p>Below f<sub>c</sub> a mode is cut off (evanescent, k<sub>z</sub> imaginary). From the exam sheet:</p>
-        <div class="eqline f"><span class="c">formula</span> f<sub>c,mn</sub> = (1/(2&pi;&radic;(&mu;&epsilon;)))*&radic;((m&pi;/a)&sup2; + (n&pi;/b)&sup2;) &nbsp;&rArr;&nbsp; (air) f<sub>c,mn</sub> = (c/2)&radic;((m/a)&sup2; + (n/b)&sup2;)</div>
+        <div class="eqline f"><span class="c">formula</span> f<sub>c,mn</sub> = (<span class="fr"><span class="nu">1</span><span class="de">2&pi;&radic;(&mu;&epsilon;)</span></span>)*&radic;((<span class="fr"><span class="nu">m&pi;</span><span class="de">a</span></span>)&sup2; + (<span class="fr"><span class="nu">n&pi;</span><span class="de">b</span></span>)&sup2;) &nbsp;&rArr;&nbsp; (air) f<sub>c,mn</sub> = (<span class="fr"><span class="nu">c</span><span class="de">2</span></span>)&radic;((<span class="fr"><span class="nu">m</span><span class="de">a</span></span>)&sup2; + (<span class="fr"><span class="nu">n</span><span class="de">b</span></span>)&sup2;)</div>
         <div class="steps">
-          <div class="step"><h4>TE<sub>10</sub></h4><div class="eqline f"><span class="c">formula</span> f<sub>c,10</sub> = (c/2)*(1/a)</div><div class="eqline">f<sub>c</sub> = c/(2a) = 3*10<sup>8</sup>/(2*0.0107) = 14.02 GHz</div></div>
-          <div class="step"><h4>TE<sub>20</sub></h4><div class="eqline f"><span class="c">formula</span> f<sub>c,20</sub> = (c/2)*(2/a)</div><div class="eqline">f<sub>c</sub> = c/a = 3*10<sup>8</sup>/0.0107 = 28.04 GHz</div></div>
-          <div class="step"><h4>TE<sub>01</sub></h4><div class="eqline f"><span class="c">formula</span> f<sub>c,01</sub> = (c/2)*(1/b)</div><div class="eqline">f<sub>c</sub> = c/(2b) = 3*10<sup>8</sup>/(2*0.0043) = 34.88 GHz</div></div>
+          <div class="step"><h4>TE<sub>10</sub></h4><div class="eqline f"><span class="c">formula</span> f<sub>c,10</sub> = (<span class="fr"><span class="nu">c</span><span class="de">2</span></span>)*(<span class="fr"><span class="nu">1</span><span class="de">a</span></span>)</div><div class="eqline">f<sub>c</sub> = <span class="fr"><span class="nu">c</span><span class="de">2a</span></span> = <span class="fr"><span class="nu">3*10<sup>8</sup></span><span class="de">2*0.0107</span></span> = 14.02 GHz</div></div>
+          <div class="step"><h4>TE<sub>20</sub></h4><div class="eqline f"><span class="c">formula</span> f<sub>c,20</sub> = (<span class="fr"><span class="nu">c</span><span class="de">2</span></span>)*(<span class="fr"><span class="nu">2</span><span class="de">a</span></span>)</div><div class="eqline">f<sub>c</sub> = <span class="fr"><span class="nu">c</span><span class="de">a</span></span> = <span class="fr"><span class="nu">3*10<sup>8</sup></span><span class="de">0.0107</span></span> = 28.04 GHz</div></div>
+          <div class="step"><h4>TE<sub>01</sub></h4><div class="eqline f"><span class="c">formula</span> f<sub>c,01</sub> = (<span class="fr"><span class="nu">c</span><span class="de">2</span></span>)*(<span class="fr"><span class="nu">1</span><span class="de">b</span></span>)</div><div class="eqline">f<sub>c</sub> = <span class="fr"><span class="nu">c</span><span class="de">2b</span></span> = <span class="fr"><span class="nu">3*10<sup>8</sup></span><span class="de">2*0.0043</span></span> = 34.88 GHz</div></div>
         </div>
         <div class="eqline res">Answer: top-left = TE<sub>10</sub> (14.02 GHz), top-right = TE<sub>20</sub> (28.04 GHz), bottom-left = TE<sub>01</sub> (34.88 GHz)</div>
       </div>
@@ -247,7 +248,7 @@
       <div class="card">
         <h2>TM modes &mdash; the other wave type</h2>
         <p>TE: no E along the guide (E<sub>z</sub> = 0). TM: no H along the guide (H<sub>z</sub> = 0). The m, n meaning and the cut-off formula are <b>identical</b> &rArr; TE<sub>mn</sub> and TM<sub>mn</sub> share f<sub>c</sub> (degenerate). What differs: the field shape, and which modes may exist.</p>
-        <div class="eqline f"><span class="c">formula</span> TM: E<sub>z</sub> = E<sub>0</sub>*sin(m&pi;x/a)*sin(n&pi;y/b) &nbsp;&nbsp; (TE: H<sub>z</sub> = H<sub>0</sub>*cos(m&pi;x/a)*cos(n&pi;y/b))</div>
+        <div class="eqline f"><span class="c">formula</span> TM: E<sub>z</sub> = E<sub>0</sub>*sin(<span class="fr"><span class="nu">m&pi;x</span><span class="de">a</span></span>)*sin(<span class="fr"><span class="nu">n&pi;y</span><span class="de">b</span></span>) &nbsp;&nbsp; (TE: H<sub>z</sub> = H<sub>0</sub>*cos(<span class="fr"><span class="nu">m&pi;x</span><span class="de">a</span></span>)*cos(<span class="fr"><span class="nu">n&pi;y</span><span class="de">b</span></span>))</div>
         <div class="warn"><b>TM needs both m &ge; 1 and n &ge; 1.</b> sin(0) = 0, so m = 0 or n = 0 makes the whole TM field vanish: no TM<sub>10</sub>, TM<sub>20</sub>, TM<sub>01</sub>. The lowest TM mode is TM<sub>11</sub>.</div>
         <div class="tw"><table class="t">
           <tr><th>index situation</th><th>TE</th><th>TM</th></tr>
@@ -278,7 +279,7 @@
       <div class="card">
         <h2>Which mode is &ldquo;best&rdquo;? &mdash; the a/b rule</h2>
         <p>&ldquo;Best&rdquo; = the fundamental mode: the lowest cut-off, giving the widest single-mode band (only one mode, so the signal does not split into modes with different speeds).</p>
-        <div class="eqline">TE<sub>10</sub> uses only a: f<sub>c</sub> = c/(2a) &nbsp;&nbsp; TE<sub>01</sub> uses only b: f<sub>c</sub> = c/(2b) &nbsp;&rArr; the larger dimension gives the lower cut-off</div>
+        <div class="eqline">TE<sub>10</sub> uses only a: f<sub>c</sub> = <span class="fr"><span class="nu">c</span><span class="de">2a</span></span> &nbsp;&nbsp; TE<sub>01</sub> uses only b: f<sub>c</sub> = <span class="fr"><span class="nu">c</span><span class="de">2b</span></span> &nbsp;&rArr; the larger dimension gives the lower cut-off</div>
         <div class="steps">
           <div class="step"><h4>a &gt; b (wider than tall)</h4><p>TE<sub>10</sub> is the fundamental &mdash; our case.</p></div>
           <div class="step"><h4>b &gt; a (taller than wide)</h4><p>TE<sub>01</sub> would be the fundamental.</p></div>
@@ -290,7 +291,7 @@
           <tr><td>only b matters (m = 0)</td><td>TE<sub>0n</sub></td><td>k<sub>x</sub> = 0: f<sub>c</sub> = n&middot;c/(2b)</td></tr>
           <tr><td>both matter (m, n &ge; 1)</td><td>TE<sub>11</sub>, TE<sub>21</sub>, &hellip;</td><td>both terms &rArr; always above the single-index modes, never fundamental</td></tr>
         </table></div>
-        <div class="eqline res">a/b = 2.49: fundamental TE<sub>10</sub> (14.02 GHz); next TE<sub>20</sub> (28.04 GHz) &rArr; single-mode band 14.02 &hellip; 28.04 GHz</div>
+        <div class="eqline res"><span class="fr"><span class="nu">a</span><span class="de">b</span></span> = 2.49: fundamental TE<sub>10</sub> (14.02 GHz); next TE<sub>20</sub> (28.04 GHz) &rArr; single-mode band 14.02 &hellip; 28.04 GHz</div>
         <div class="note">TE<sub>20</sub> comes before TE<sub>01</sub> whenever a &gt; 2b (c/a &lt; c/(2b)). Here a/b = 2.49 &gt; 2 &rArr; TE<sub>20</sub> (28.0 GHz) is second, TE<sub>01</sub> (34.9 GHz) third.</div>
       </div>
       <div class="card">

@@ -140,7 +140,7 @@ body.no-easy .easy,body.no-viz .viz,body.no-books .bookbox{display:none}
 @media print{.viz,#termtip{display:none!important}}
 </style>
 <!-- LEARN-CSS:END -->
-<!-- NOTATION-CSS:BEGIN -->
+<!-- STACKFRAC-CSS:BEGIN --><style>.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 .14em;line-height:1.15}.fr>.nu{padding:0 .2em .08em}.fr>.de{padding:.1em .2em 0;border-top:1.5px solid currentColor}.fr .fr{font-size:.92em}</style><!-- STACKFRAC-CSS:END --><!-- NOTATION-CSS:BEGIN -->
 <style>
 .nvec,.nhat{position:relative;display:inline-block;line-height:1;padding-top:.34em;margin-top:-.2em;font-style:inherit}
 .nvec::after,.nhat::after{content:"";position:absolute;top:.02em;background:currentColor;pointer-events:none}
@@ -182,7 +182,7 @@ body.no-easy .easy,body.no-viz .viz,body.no-books .bookbox{display:none}
 
 <section class="sl" data-s="7.16"><div class="sl-h"><span class="sl-n">7.16</span><h3>Recap: surface element in spherical coordinates</h3></div>
 <p>“Length” of dA: r dθ; “width” of dA: r sin θ dφ — the width decreases towards the poles.</p>
-<div class="eq">in the x/y-plane:  dA = r dθ * r dφ</div>
+<div class="eq">in the <span class="fr"><span class="nu">x</span><span class="de">y</span></span>-plane:  dA = r dθ * r dφ</div>
 <div class="eq key">dA = r² sin θ dθ dφ</div></section>
 
 <section class="sl ex" data-s="7.17"><div class="sl-h"><span class="sl-n">7.17</span><h3>Example: surface of a sphere</h3><span class="sl-tag">Example</span></div>
@@ -194,8 +194,8 @@ body.no-easy .easy,body.no-viz .viz,body.no-books .bookbox{display:none}
 <div class="eq key"><span class="nvec">S</span><sub>av</sub> = ½ Re{ E(r,θ,φ) × H*(r,θ,φ) }   (W/m²)</div></section>
 
 <section class="sl" data-s="7.19"><div class="sl-h"><span class="sl-n">7.19</span><h3>Poynting vector of a spherical wave</h3></div>
-<div class="eq"><span class="nvec">S</span><sub>av</sub> = ½ Re{<span class="nvec">E</span>(r,θ) × <span class="nvec">H</span>*(r,φ)},   H(φ) = E(θ)/Z<sub>0</sub></div>
-<div class="eq key"><span class="nvec">S</span><sub>av</sub>(r,θ,φ) = <span class="nhat">r</span> * (1/(2Z<sub>0</sub>)) |E<sub>θ</sub>(r,θ,φ)|²</div></section>
+<div class="eq"><span class="nvec">S</span><sub>av</sub> = ½ Re{<span class="nvec">E</span>(r,θ) × <span class="nvec">H</span>*(r,φ)},   H(φ) = <span class="fr"><span class="nu">E(θ)</span><span class="de">Z<sub>0</sub></span></span></div>
+<div class="eq key"><span class="nvec">S</span><sub>av</sub>(r,θ,φ) = <span class="nhat">r</span> * (<span class="fr"><span class="nu">1</span><span class="de">2Z<sub>0</sub></span></span>) |E<sub>θ</sub>(r,θ,φ)|²</div></section>
 
 <section class="sl" data-s="7.20"><div class="sl-h"><span class="sl-n">7.20</span><h3>Radiated power</h3></div>
 <p>Integrate the average power density over a closed surface — a sphere of radius r:</p>
@@ -205,20 +205,20 @@ body.no-easy .easy,body.no-viz .viz,body.no-books .bookbox{display:none}
 <p>Radiation occurs if there is a time-varying current and/or an acceleration / deceleration of charges. Example, a wire: charges at rest — no current, no radiation; uniform velocity — no radiation for a straight infinite wire, but radiation if the wire is bent, discontinuous, truncated or terminated; oscillating charges radiate even on a straight wire.</p></section>
 
 <section class="sl" data-s="7.22"><div class="sl-h"><span class="sl-n">7.22</span><h3>Field regions — reactive near field</h3></div>
-<div class="eq key">r &lt; 0.62 √(D³/λ)    <span class="c">r = distance, D = largest dimension of the antenna, λ = wavelength</span></div>
+<div class="eq key">r &lt; 0.62 √(<span class="fr"><span class="nu">D³</span><span class="de">λ</span></span>)    <span class="c">r = distance, D = largest dimension of the antenna, λ = wavelength</span></div>
 <p>Region directly adjacent to the antenna; E and H are out of phase (evanescent); E ∝ 1/r³.</p></section>
 
 <section class="sl" data-s="7.23"><div class="sl-h"><span class="sl-n">7.23</span><h3>Radiative near field (Fresnel region)</h3></div>
-<div class="eq key">0.62 √(D³/λ) &lt; r &lt; 2D²/λ</div>
+<div class="eq key">0.62 √(<span class="fr"><span class="nu">D³</span><span class="de">λ</span></span>) &lt; r &lt; <span class="fr"><span class="nu">2D²</span><span class="de">λ</span></span></div>
 <p>Outer part of the near field; the angular field distribution varies with distance; E ∝ 1/r².</p></section>
 
 <section class="sl" data-s="7.24"><div class="sl-h"><span class="sl-n">7.24</span><h3>Far field</h3></div>
-<div class="eq key">r &gt; 2D²/λ</div>
+<div class="eq key">r &gt; <span class="fr"><span class="nu">2D²</span><span class="de">λ</span></span></div>
 <p>Angular field distribution independent of the distance; E ⊥ H; “spherical” TEM wave; E ∝ 1/r. <b>This is the far-field condition of Exercises 8d and 14a.</b></p></section>
 
 <section class="sl" data-s="7.25"><div class="sl-h"><span class="sl-n">7.25</span><h3>Isotropic radiator</h3></div>
 <p>Postulated antenna radiating the same energy in all directions:</p>
-<div class="eq key">S<sub>i</sub>(r) = P<sub>rad</sub> / (4πr²)   (W/m²)    <span class="c">P<sub>rad</sub> = total radiated power, S<sub>i</sub> = power density of the isotropic radiator</span></div></section>
+<div class="eq key">S<sub>i</sub>(r) = <span class="fr"><span class="nu">P<sub>rad</sub></span><span class="de">4πr²</span></span>   (W/m²)    <span class="c">P<sub>rad</sub> = total radiated power, S<sub>i</sub> = power density of the isotropic radiator</span></div></section>
 
 <h2 class="sec" id="param">3 · Radiation pattern, beamwidth, directivity, efficiency, gain</h2>
 
@@ -237,30 +237,30 @@ body.no-easy .easy,body.no-viz .viz,body.no-books .bookbox{display:none}
 
 <section class="sl" data-s="7.31"><div class="sl-h"><span class="sl-n">7.31</span><h3>Normalized field and power pattern</h3></div>
 <p>Figure: HPBW, FNBW, side lobe level (SLL) in dB, main lobe, side lobes, minor lobes, back lobes.</p>
-<div class="eq key">F(θ,φ) = E(θ,φ)/E<sub>0</sub>    <span class="c">normalized field strength pattern</span><br>P(θ,φ) = S(θ,φ)/S<sub>0</sub> = |F(θ,φ)|²    <span class="c">normalized power pattern</span></div>
+<div class="eq key">F(θ,φ) = <span class="fr"><span class="nu">E(θ,φ)</span><span class="de">E<sub>0</sub></span></span>    <span class="c">normalized field strength pattern</span><br>P(θ,φ) = <span class="fr"><span class="nu">S(θ,φ)</span><span class="de">S<sub>0</sub></span></span> = |F(θ,φ)|²    <span class="c">normalized power pattern</span></div>
 <p>SLL (dB) = level of the highest side lobe relative to the main lobe (Exercise 8a: −28 dBm − (−14 dBm) = −14 dB).</p></section>
 
 <section class="sl" data-s="7.32"><div class="sl-h"><span class="sl-n">7.32</span><h3>HPBW and FNBW</h3></div>
 <p><b>Half-power beam width (HPBW, θ<sub>−3dB</sub>):</b> angle between the two directions where the radiation intensity has dropped to half of its peak value. Other beamwidths (e.g. θ<sub>−10dB</sub>) exist, but a specified beamwidth always refers to the −3 dB points.</p>
 <p><b>First null beam width (FNBW):</b> angle between the first pattern nulls adjacent to the main lobe.</p>
-<div class="eq key">θ<sub>HPBW</sub> ≈ θ<sub>FNBW</sub>/2</div>
+<div class="eq key">θ<sub>HPBW</sub> ≈ <span class="fr"><span class="nu">θ<sub>FNBW</sub></span><span class="de">2</span></span></div>
 <div class="note">Exercise 8b uses “F = 1 for θ ≤ θ<sub>3dB</sub>”. θ is measured from the beam axis, so a beam with HPBW = 10° fills θ ≤ 5° (D<sub>0</sub> ≈ 525). Because this slide names the full HPBW θ<sub>−3dB</sub>, say in the exam which reading you use (literal θ ≤ 10° ⇒ D<sub>0</sub> ≈ 132).</div></section>
 
 <section class="sl" data-s="7.33"><div class="sl-h"><span class="sl-n">7.33</span><h3>Resolution of an antenna</h3></div>
 <p>The HPBW is often used to define the resolution capacity of an antenna (to distinguish two sources with a rotating antenna).</p>
-<div class="eq key">resolution criterion:  θ<sub>res</sub> = θ<sub>FNBW</sub>/2</div></section>
+<div class="eq key">resolution criterion:  θ<sub>res</sub> = <span class="fr"><span class="nu">θ<sub>FNBW</sub></span><span class="de">2</span></span></div></section>
 
 <section class="sl" data-s="7.34"><div class="sl-h"><span class="sl-n">7.34</span><h3>Directivity D</h3></div>
 <p>Ratio of the average power density in a given direction to the average power density integrated over all directions (a sphere):</p>
-<div class="eq key">D(θ,φ) = S<sub>av</sub>(θ,φ) / S<sub>i</sub>(r) = 4πr² * S<sub>av</sub>(θ,φ) / P<sub>rad</sub></div></section>
+<div class="eq key">D(θ,φ) = <span class="fr"><span class="nu">S<sub>av</sub>(θ,φ)</span><span class="de">S<sub>i</sub>(r)</span></span> = <span class="fr"><span class="nu">4πr² * S<sub>av</sub>(θ,φ)</span><span class="de">P<sub>rad</sub></span></span></div></section>
 
 <section class="sl" data-s="7.35"><div class="sl-h"><span class="sl-n">7.35</span><h3>Directivity as an integral</h3></div>
-<div class="eq">P<sub>rad</sub> = ∫<sub>0</sub><sup>2π</sup>∫<sub>0</sub><sup>π</sup> S<sub>av</sub>(θ,φ) r² sin θ dθ dφ   ⇒   D(θ,φ) = 4π S<sub>av</sub>(θ,φ) / ∫<sub>0</sub><sup>2π</sup>∫<sub>0</sub><sup>π</sup> S<sub>av</sub>(θ,φ) sin θ dθ dφ</div>
+<div class="eq">P<sub>rad</sub> = ∫<sub>0</sub><sup>2π</sup>∫<sub>0</sub><sup>π</sup> S<sub>av</sub>(θ,φ) r² sin θ dθ dφ   ⇒   D(θ,φ) = <span class="fr"><span class="nu">4π S<sub>av</sub>(θ,φ)</span><span class="de">∫<sub>0</sub><sup>2π</sup>∫<sub>0</sub><sup>π</sup> S<sub>av</sub>(θ,φ) sin θ dθ dφ</span></span></div>
 <p>Figure: narrow-beam antenna vs isotropic radiator: S(θ,φ) = D(θ,φ)*S<sub>i</sub>, S<sub>i</sub>(r) = P<sub>rad</sub>/(4πr²); D<sub>0</sub>(θ<sub>0</sub>,φ<sub>0</sub>) on the main-lobe axis.</p></section>
 
 <section class="sl" data-s="7.36"><div class="sl-h"><span class="sl-n">7.36</span><h3>Maximum directivity D<sub>0</sub></h3></div>
-<div class="eq">D(θ<sub>0</sub>,φ<sub>0</sub>) = 4πr² S<sub>0</sub>/P<sub>rad</sub>   ⇒   D<sub>0</sub> = 4π S<sub>0</sub> / ∫∫ S<sub>av</sub> sin θ dθ dφ = 4π / ∫∫ (S<sub>av</sub>/S<sub>0</sub>) sin θ dθ dφ</div>
-<div class="eq key">D<sub>0</sub>(θ<sub>0</sub>,φ<sub>0</sub>) = 4π / ∫<sub>0</sub><sup>2π</sup> ∫<sub>0</sub><sup>π</sup> |F(θ,φ)|² sin θ dθ dφ</div>
+<div class="eq">D(θ<sub>0</sub>,φ<sub>0</sub>) = 4πr² <span class="fr"><span class="nu">S<sub>0</sub></span><span class="de">P<sub>rad</sub></span></span>   ⇒   D<sub>0</sub> = <span class="fr"><span class="nu">4π S<sub>0</sub></span><span class="de">∫∫ S<sub>av</sub> sin θ dθ dφ</span></span> = <span class="fr"><span class="nu">4π</span><span class="de">∫∫ (<span class="fr"><span class="nu">S<sub>av</sub></span><span class="de">S<sub>0</sub></span></span>) sin θ dθ dφ</span></span></div>
+<div class="eq key">D<sub>0</sub>(θ<sub>0</sub>,φ<sub>0</sub>) = <span class="fr"><span class="nu">4π</span><span class="de">∫<sub>0</sub><sup>2π</sup> ∫<sub>0</sub><sup>π</sup> |F(θ,φ)|² sin θ dθ dφ</span></span></div>
 <p><b>The</b> directivity formula of the course: Exercise 8b (cone, F = 1 inside) and Exercise 10 (45° cone ⇒ 2/(1 − cos 45°) = 7.83).</p></section>
 
 <section class="sl" data-s="7.37"><div class="sl-h"><span class="sl-n">7.37</span><h3>Directivity of some antennas</h3></div>
@@ -269,7 +269,7 @@ body.no-easy .easy,body.no-viz .viz,body.no-books .bookbox{display:none}
 
 <section class="sl" data-s="7.38"><div class="sl-h"><span class="sl-n">7.38</span><h3>Efficiency and gain</h3></div>
 <p>Efficiency takes the losses of an antenna into account (horn sketch: P<sub>in</sub> at the input terminals = gain reference, P<sub>rad</sub> at the output = directivity reference, P<sub>Losses</sub> in between).</p>
-<div class="eq">r = (Z<sub>in</sub> − Z<sub>0</sub>)/(Z<sub>in</sub> + Z<sub>0</sub>)        ε<sub>r</sub> = (1 − |r|²)   <span class="c">reflection efficiency</span><br>ε<sub>c</sub> = conduction efficiency,  ε<sub>d</sub> = dielectric efficiency        total efficiency (as printed): ε<sub>tot</sub> = ε<sub>c</sub> + ε<sub>d</sub> + ε<sub>r</sub>,   ε<sub>c</sub>, ε<sub>d</sub> together = radiation efficiency ε<sub>rad</sub></div>
+<div class="eq">r = <span class="fr"><span class="nu">Z<sub>in</sub> − Z<sub>0</sub></span><span class="de">Z<sub>in</sub> + Z<sub>0</sub></span></span>        ε<sub>r</sub> = (1 − |r|²)   <span class="c">reflection efficiency</span><br>ε<sub>c</sub> = conduction efficiency,  ε<sub>d</sub> = dielectric efficiency        total efficiency (as printed): ε<sub>tot</sub> = ε<sub>c</sub> + ε<sub>d</sub> + ε<sub>r</sub>,   ε<sub>c</sub>, ε<sub>d</sub> together = radiation efficiency ε<sub>rad</sub></div>
 <div class="eq key">G = ε<sub>rad</sub> * D</div>
 <p>Exercise 8c: G = 0.62 * 525 ≈ 325 (25.1 dBi).</p></section>
 
@@ -284,30 +284,30 @@ body.no-easy .easy,body.no-viz .viz,body.no-books .bookbox{display:none}
 <ul><li>Short length Δl ≪ λ (Δl &lt; λ/50)</li><li>Infinitesimally small diameter</li><li>Constant current over the length Δl</li><li>Sinusoidal time dependence</li></ul></section>
 
 <section class="sl" data-s="7.42"><div class="sl-h"><span class="sl-n">7.42</span><h3>Hertzian dipole — complete fields</h3></div>
-<div class="eq">I(z) = I<sub>0</sub> for |z| &lt; Δl/2, 0 elsewhere</div>
-<div class="eq">E = (j/2) I<sub>0</sub> (Δl/λ) √(μ/ε) ( 2/(jkr) + 2/(jkr)² ) (e<sup>−jkr</sup>/r) cos θ <span class="nhat">r</span><br>   + (j/2) I<sub>0</sub> (Δl/λ) √(μ/ε) ( 1 + 1/(jkr) + 1/(jkr)² ) (e<sup>−jkr</sup>/r) sin θ <span class="nhat">θ</span><br>H = (j/2) I<sub>0</sub> (Δl/λ) ( 1 + 1/(jkr) ) (e<sup>−jkr</sup>/r) sin θ <span class="nhat">φ</span></div></section>
+<div class="eq">I(z) = I<sub>0</sub> for |z| &lt; <span class="fr"><span class="nu">Δl</span><span class="de">2</span></span>, 0 elsewhere</div>
+<div class="eq">E = (<span class="fr"><span class="nu">j</span><span class="de">2</span></span>) I<sub>0</sub> (<span class="fr"><span class="nu">Δl</span><span class="de">λ</span></span>) √(<span class="fr"><span class="nu">μ</span><span class="de">ε</span></span>) ( <span class="fr"><span class="nu">2</span><span class="de">jkr</span></span> + <span class="fr"><span class="nu">2</span><span class="de">(jkr)²</span></span> ) (<span class="fr"><span class="nu">e<sup>−jkr</sup></span><span class="de">r</span></span>) cos θ <span class="nhat">r</span><br>   + (<span class="fr"><span class="nu">j</span><span class="de">2</span></span>) I<sub>0</sub> (<span class="fr"><span class="nu">Δl</span><span class="de">λ</span></span>) √(<span class="fr"><span class="nu">μ</span><span class="de">ε</span></span>) ( 1 + <span class="fr"><span class="nu">1</span><span class="de">jkr</span></span> + <span class="fr"><span class="nu">1</span><span class="de">(jkr)²</span></span> ) (<span class="fr"><span class="nu">e<sup>−jkr</sup></span><span class="de">r</span></span>) sin θ <span class="nhat">θ</span><br>H = (<span class="fr"><span class="nu">j</span><span class="de">2</span></span>) I<sub>0</sub> (<span class="fr"><span class="nu">Δl</span><span class="de">λ</span></span>) ( 1 + <span class="fr"><span class="nu">1</span><span class="de">jkr</span></span> ) (<span class="fr"><span class="nu">e<sup>−jkr</sup></span><span class="de">r</span></span>) sin θ <span class="nhat">φ</span></div></section>
 
 <section class="sl" data-s="7.43"><div class="sl-h"><span class="sl-n">7.43</span><h3>Hertzian dipole — far field approximation</h3></div>
 <p>r very large: terms ∝ 1/r² and 1/r³ can be neglected compared with terms ∝ 1/r (struck out on the slide) — the radial E component disappears.</p></section>
 
 <section class="sl" data-s="7.44"><div class="sl-h"><span class="sl-n">7.44</span><h3>Hertzian dipole — far field</h3></div>
-<div class="eq key">E<sub>ff</sub> = (j/2) I<sub>0</sub> (Δl/λ) √(μ/ε) (e<sup>−jkr</sup>/r) sin θ <span class="nhat">θ</span>        H<sub>ff</sub> = (j/2) I<sub>0</sub> (Δl/λ) (e<sup>−jkr</sup>/r) sin θ <span class="nhat">φ</span></div>
-<div class="eq">E<sub>θ</sub> = √(μ/ε) H<sub>φ</sub>     √(μ/ε) = impedance of the medium (Z, η)</div>
+<div class="eq key">E<sub>ff</sub> = (<span class="fr"><span class="nu">j</span><span class="de">2</span></span>) I<sub>0</sub> (<span class="fr"><span class="nu">Δl</span><span class="de">λ</span></span>) √(<span class="fr"><span class="nu">μ</span><span class="de">ε</span></span>) (<span class="fr"><span class="nu">e<sup>−jkr</sup></span><span class="de">r</span></span>) sin θ <span class="nhat">θ</span>        H<sub>ff</sub> = (<span class="fr"><span class="nu">j</span><span class="de">2</span></span>) I<sub>0</sub> (<span class="fr"><span class="nu">Δl</span><span class="de">λ</span></span>) (<span class="fr"><span class="nu">e<sup>−jkr</sup></span><span class="de">r</span></span>) sin θ <span class="nhat">φ</span></div>
+<div class="eq">E<sub>θ</sub> = √(<span class="fr"><span class="nu">μ</span><span class="de">ε</span></span>) H<sub>φ</sub>     √(<span class="fr"><span class="nu">μ</span><span class="de">ε</span></span>) = impedance of the medium (Z, η)</div>
 <p>E has no radial component (θ-polarized); E ⊥ H; the resulting wave is a TEM wave.</p></section>
 
 <section class="sl" data-s="7.45"><div class="sl-h"><span class="sl-n">7.45</span><h3>Hertzian dipole — field pattern</h3></div>
-<div class="eq key">F(θ,φ) = E(θ,φ)/E<sub>0</sub> = sin θ        P(θ,φ) = |F(θ,φ)|² = sin²θ</div>
+<div class="eq key">F(θ,φ) = <span class="fr"><span class="nu">E(θ,φ)</span><span class="de">E<sub>0</sub></span></span> = sin θ        P(θ,φ) = |F(θ,φ)|² = sin²θ</div>
 <p>Omnidirectional pattern: doughnut in 3D, figure-eight in the elevation plane.</p></section>
 
 <section class="sl ex" data-s="7.46"><div class="sl-h"><span class="sl-n">7.46</span><h3>Hertzian dipole — maximum directivity and radiated power</h3><span class="sl-tag">Example</span></div>
-<div class="eq">D<sub>0</sub> = 4π / ∫<sub>0</sub><sup>2π</sup>∫<sub>0</sub><sup>π</sup> sin³θ dθ dφ = 4π / ( 2π [−cos θ + ⅓cos³θ]<sub>0</sub><sup>π</sup> )</div>
-<div class="eq key">D<sub>0</sub> = 3/2   (≡ 1.76 dBi)        P<sub>rad</sub> = (π/3) Z<sub>0</sub> I<sub>0</sub>² (Δl/λ)²</div>
+<div class="eq">D<sub>0</sub> = <span class="fr"><span class="nu">4π</span><span class="de">∫<sub>0</sub><sup>2π</sup>∫<sub>0</sub><sup>π</sup> sin³θ dθ dφ</span></span> = <span class="fr"><span class="nu">4π</span><span class="de"> 2π [−cos θ + ⅓cos³θ]<sub>0</sub><sup>π</sup> </span></span></div>
+<div class="eq key">D<sub>0</sub> = <span class="fr"><span class="nu">3</span><span class="de">2</span></span>   (≡ 1.76 dBi)        P<sub>rad</sub> = (<span class="fr"><span class="nu">π</span><span class="de">3</span></span>) Z<sub>0</sub> I<sub>0</sub>² (<span class="fr"><span class="nu">Δl</span><span class="de">λ</span></span>)²</div>
 <p>A complete worked example of slide 7.36 — the integral 2π*4/3 = 8π/3.</p></section>
 
 <section class="sl" data-s="7.47"><div class="sl-h"><span class="sl-n">7.47</span><h3>Short dipole</h3></div>
 <ul><li>Length λ/50 &lt; l &lt; λ/10</li><li>Current approximated by a triangular function</li></ul>
-<div class="eq">I(z) = I<sub>0</sub> [1 − 2|z|/l] for |z| ≤ l/2, 0 else</div>
-<div class="eq key">E<sub>ff</sub>(θ) = jZ<sub>0</sub> (kI<sub>0</sub>l/8π) (e<sup>−jkr</sup>/r) sin θ <span class="nhat">θ</span>        H<sub>ff</sub>(φ) = j (kI<sub>0</sub>l/8π) (e<sup>−jkr</sup>/r) sin θ <span class="nhat">φ</span></div></section>
+<div class="eq">I(z) = I<sub>0</sub> [1 − <span class="fr"><span class="nu">2|z|</span><span class="de">l</span></span>] for |z| ≤ <span class="fr"><span class="nu">l</span><span class="de">2</span></span>, 0 else</div>
+<div class="eq key">E<sub>ff</sub>(θ) = jZ<sub>0</sub> (<span class="fr"><span class="nu">kI<sub>0</sub>l</span><span class="de">8π</span></span>) (<span class="fr"><span class="nu">e<sup>−jkr</sup></span><span class="de">r</span></span>) sin θ <span class="nhat">θ</span>        H<sub>ff</sub>(φ) = j (<span class="fr"><span class="nu">kI<sub>0</sub>l</span><span class="de">8π</span></span>) (<span class="fr"><span class="nu">e<sup>−jkr</sup></span><span class="de">r</span></span>) sin θ <span class="nhat">φ</span></div></section>
 
 <section class="sl" data-s="7.48"><div class="sl-h"><span class="sl-n">7.48</span><h3>Comparison: Hertzian dipole vs short dipole</h3></div>
 <div class="tw"><table class="t"><tr><th>Hertzian dipole</th><th>Short dipole</th></tr>

@@ -159,11 +159,12 @@ input[type=range]::-moz-range-thumb{background:#0d1117 !important;}
 })();
 </script>
 <!-- DARK-THEME:END -->
-</head>
+<!-- STACKFRAC-CSS:BEGIN --><style>.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 .14em;line-height:1.15}.fr>.nu{padding:0 .2em .08em}.fr>.de{padding:.1em .2em 0;border-top:1.5px solid currentColor}.fr .fr{font-size:.92em}</style><!-- STACKFRAC-CSS:END --></head>
 <body>
 <!-- SLIDE-CHECK:BEGIN -->
 <details open id="slide-check" style="max-width:1100px;margin:14px auto 6px;padding:12px 16px;border:1px solid #2f5f56;border-left:4px solid #5fd0bd;border-radius:12px;background:#0f1f1d;color:#d8efe9;font:14px/1.55 Inter,Segoe UI,system-ui,sans-serif;position:relative;z-index:2"><summary style="cursor:pointer;font-weight:700;color:#5fd0bd">✓ Slide check — the solution on this page uses only the professor’s slides</summary><ul style="margin:8px 0 0;padding-left:20px"><li style="margin:3px 0"><a href="/page/lecture-5#s5-12" target="_top" style="color:#7fd9c8">5.12</a> TE<sub>mn</sub> field components, <a href="/page/lecture-5#s5-13" target="_top" style="color:#7fd9c8">5.13</a> mode indices</li><li style="margin:3px 0"><a href="/page/lecture-5#s5-14" target="_top" style="color:#7fd9c8">5.14</a> field patterns</li><li style="margin:3px 0"><a href="/page/lecture-5#s5-18" target="_top" style="color:#7fd9c8">5.18</a> cut-off from k<sub>z</sub> = 0</li></ul></details>
 <!-- SLIDE-CHECK:END -->
+
 
 
 
@@ -250,8 +251,8 @@ n = 1:  one hump across the short side
 n = 2:  two humps across the short side ...</div>
 
 <p>The wavenumbers follow immediately (slide formula):</p>
-<div class="eq">kx = m*pi / a       (controls the x / a-direction shape)
-ky = n*pi / b       (controls the y / b-direction shape)</div>
+<div class="eq">kx = <span class="fr"><span class="nu">m*pi</span><span class="de">a</span></span>       (<span class="fr"><span class="nu">controls the x</span><span class="de">a-direction shape</span></span>)
+ky = <span class="fr"><span class="nu">n*pi</span><span class="de">b</span></span>       (<span class="fr"><span class="nu">controls the y</span><span class="de">b-direction shape</span></span>)</div>
 
 <div class="note">
   <span class="lab">Why TE00 does not exist</span>
@@ -367,22 +368,22 @@ the three <em>lowest</em> TE modes (lowest cut-off frequencies), so we expect TE
 <p>The cut-off frequency is the lowest frequency at which a mode can propagate. Below it the mode is
 &ldquo;cut off&rdquo; (evanescent, k_z imaginary). From the exam equation sheet:</p>
 
-<div class="eq">f_c,mn = (1 / (2*pi*sqrt(mu*eps))) * sqrt( (m*pi/a)^2 + (n*pi/b)^2 )
+<div class="eq">f_c,mn = (<span class="fr"><span class="nu">1</span><span class="de">2*pi*sqrt(mu*eps)</span></span>) * sqrt( (<span class="fr"><span class="nu">m*pi</span><span class="de">a</span></span>)^2 + (<span class="fr"><span class="nu">n*pi</span><span class="de">b</span></span>)^2 )
 
-In vacuum (air-filled),  1/sqrt(mu*eps) = c = 3e8 m/s, so this simplifies to:
+In vacuum (air-filled),  <span class="fr"><span class="nu">1</span><span class="de">sqrt(mu*eps)</span></span> = c = 3e8 m/s, so this simplifies to:
 
-f_c,mn = (c/2) * sqrt( (m/a)^2 + (n/b)^2 )</div>
+f_c,mn = (<span class="fr"><span class="nu">c</span><span class="de">2</span></span>) * sqrt( (<span class="fr"><span class="nu">m</span><span class="de">a</span></span>)^2 + (<span class="fr"><span class="nu">n</span><span class="de">b</span></span>)^2 )</div>
 
 <p>With a = 1.07 cm = 0.0107 m and b = 0.43 cm = 0.0043 m:</p>
 
-<div class="eq">TE10:  f_c = (c/2)*sqrt((1/a)^2 + 0)   = c/(2a)
-            = 3e8 / (2 * 0.0107)      = 14.02 GHz
+<div class="eq">TE10:  f_c = (<span class="fr"><span class="nu">c</span><span class="de">2</span></span>)*sqrt((<span class="fr"><span class="nu">1</span><span class="de">a</span></span>)^2 + 0)   = <span class="fr"><span class="nu">c</span><span class="de">2a</span></span>
+            = <span class="fr"><span class="nu">3e8</span><span class="de">2 * 0.0107</span></span>      = 14.02 GHz
 
-TE20:  f_c = (c/2)*sqrt((2/a)^2 + 0)   = c/a
-            = 3e8 / 0.0107            = 28.04 GHz
+TE20:  f_c = (<span class="fr"><span class="nu">c</span><span class="de">2</span></span>)*sqrt((<span class="fr"><span class="nu">2</span><span class="de">a</span></span>)^2 + 0)   = <span class="fr"><span class="nu">c</span><span class="de">a</span></span>
+            = <span class="fr"><span class="nu">3e8</span><span class="de">0.0107</span></span>            = 28.04 GHz
 
-TE01:  f_c = (c/2)*sqrt(0 + (1/b)^2)   = c/(2b)
-            = 3e8 / (2 * 0.0043)      = 34.88 GHz</div>
+TE01:  f_c = (<span class="fr"><span class="nu">c</span><span class="de">2</span></span>)*sqrt(0 + (<span class="fr"><span class="nu">1</span><span class="de">b</span></span>)^2)   = <span class="fr"><span class="nu">c</span><span class="de">2b</span></span>
+            = <span class="fr"><span class="nu">3e8</span><span class="de">2 * 0.0043</span></span>      = 34.88 GHz</div>
 
 <table>
   <tr><th>Mode</th><th>m, n</th><th>Formula</th><th>Cut-off frequency</th></tr>
@@ -409,7 +410,7 @@ too, so here is the full picture. Flip the simulator to <b>TM mode</b> to follow
 <p>The m and n meaning is <em>identical</em> to TE &mdash; m counts half-waves across the wide side,
 n across the short side &mdash; and the cut-off formula is exactly the same:</p>
 
-<div class="eq">f_c,mn = (c/2) * sqrt( (m/a)^2 + (n/b)^2 )     same formula as TE</div>
+<div class="eq">f_c,mn = (<span class="fr"><span class="nu">c</span><span class="de">2</span></span>) * sqrt( (<span class="fr"><span class="nu">m</span><span class="de">a</span></span>)^2 + (<span class="fr"><span class="nu">n</span><span class="de">b</span></span>)^2 )     same formula as TE</div>
 
 <p>So <b>TE<sub>mn</sub> and TM<sub>mn</sub> with the same indices share the same cut-off frequency</b>
 (they are &ldquo;degenerate&rdquo;). What differs is the field shape and, crucially, which modes are

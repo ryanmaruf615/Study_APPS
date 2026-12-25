@@ -140,7 +140,7 @@ body.no-easy .easy,body.no-viz .viz,body.no-books .bookbox{display:none}
 @media print{.viz,#termtip{display:none!important}}
 </style>
 <!-- LEARN-CSS:END -->
-<!-- NOTATION-CSS:BEGIN -->
+<!-- STACKFRAC-CSS:BEGIN --><style>.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 .14em;line-height:1.15}.fr>.nu{padding:0 .2em .08em}.fr>.de{padding:.1em .2em 0;border-top:1.5px solid currentColor}.fr .fr{font-size:.92em}</style><!-- STACKFRAC-CSS:END --><!-- NOTATION-CSS:BEGIN -->
 <style>
 .nvec,.nhat{position:relative;display:inline-block;line-height:1;padding-top:.34em;margin-top:-.2em;font-style:inherit}
 .nvec::after,.nhat::after{content:"";position:absolute;top:.02em;background:currentColor;pointer-events:none}
@@ -249,7 +249,7 @@ body.no-easy .easy,body.no-viz .viz,body.no-books .bookbox{display:none}
 
 <section class="sl" data-s="1.21"><div class="sl-h"><span class="sl-n">1.21</span><h3>The four equations (integral form)</h3></div>
 <p>James Clerk Maxwell (1831–1879) unified electricity and magnetism into electromagnetism.</p>
-<div class="eq key">∯<sub>S</sub> <span class="nvec">D</span>(<span class="nvec">r</span>,t) • d<span class="nvec">S</span> = ∭<sub>V</sub> ρ(<span class="nvec">r</span>,t) dV<br>0 = ∯<sub>S</sub> <span class="nvec">B</span>(<span class="nvec">r</span>,t) • d<span class="nvec">S</span><br>∮ <span class="nvec">E</span>(<span class="nvec">r</span>,t) • d<span class="nvec">l</span> = −∬<sub>S</sub> ∂<span class="nvec">B</span>(<span class="nvec">r</span>,t)/∂t • d<span class="nvec">S</span><br>∮ <span class="nvec">H</span>(<span class="nvec">r</span>,t) • d<span class="nvec">l</span> = ∬<sub>S</sub> ( <span class="nvec">J</span>(<span class="nvec">r</span>,t) + ∂<span class="nvec">D</span>(<span class="nvec">r</span>,t)/∂t ) • d<span class="nvec">S</span></div></section>
+<div class="eq key">∯<sub>S</sub> <span class="nvec">D</span>(<span class="nvec">r</span>,t) • d<span class="nvec">S</span> = ∭<sub>V</sub> ρ(<span class="nvec">r</span>,t) dV<br>0 = ∯<sub>S</sub> <span class="nvec">B</span>(<span class="nvec">r</span>,t) • d<span class="nvec">S</span><br>∮ <span class="nvec">E</span>(<span class="nvec">r</span>,t) • d<span class="nvec">l</span> = −∬<sub>S</sub> <span class="fr"><span class="nu">∂<span class="nvec">B</span>(<span class="nvec">r</span>,t)</span><span class="de">∂t</span></span> • d<span class="nvec">S</span><br>∮ <span class="nvec">H</span>(<span class="nvec">r</span>,t) • d<span class="nvec">l</span> = ∬<sub>S</sub> ( <span class="nvec">J</span>(<span class="nvec">r</span>,t) + <span class="fr"><span class="nu">∂<span class="nvec">D</span>(<span class="nvec">r</span>,t)</span><span class="de">∂t</span></span> ) • d<span class="nvec">S</span></div></section>
 
 <section class="sl" data-s="1.22"><div class="sl-h"><span class="sl-n">1.22</span><h3>What Maxwell’s equations describe</h3></div>
 <p>A set of four equations which describe electric and magnetic fields, how these fields influence each other, and how charges and currents are affected by electric and magnetic fields and vice versa.</p>
@@ -266,9 +266,9 @@ body.no-easy .easy,body.no-viz .viz,body.no-books .bookbox{display:none}
 
 <section class="sl ex" data-s="1.25"><div class="sl-h"><span class="sl-n">1.25</span><h3>Recap: electric field (strength) — Coulomb’s law</h3><span class="sl-tag">Example</span></div>
 <p>Coulomb’s law describes the force <span class="nvec">F</span> with which two charges Q<sub>1</sub> and Q<sub>2</sub> attract (or repel) each other:</p>
-<div class="eq key">|F| = (1/(4πε))&nbsp;&nbsp;;&nbsp;&nbsp;|Q<sub>1</sub>Q<sub>2</sub>| / r²        <span class="c">ε = permittivity, r = distance</span></div>
+<div class="eq key">|F| = (<span class="fr"><span class="nu">1</span><span class="de">4πε</span></span>)&nbsp;&nbsp;;&nbsp;&nbsp;<span class="fr"><span class="nu">|Q<sub>1</sub>Q<sub>2</sub>|</span><span class="de">r²</span></span>        <span class="c">ε = permittivity, r = distance</span></div>
 <p>The electric field describes the force per unit charge on a small (positive) test charge:</p>
-<div class="eq key"><span class="nvec">E</span>(<span class="nvec">r</span>) = <span class="nvec">F</span>(<span class="nvec">r</span>)/Q = (1/(4πε)) * (Q/r²) <span class="nvec">e</span><sub>r</sub></div></section>
+<div class="eq key"><span class="nvec">E</span>(<span class="nvec">r</span>) = <span class="fr"><span class="nu"><span class="nvec">F</span>(<span class="nvec">r</span>)</span><span class="de">Q</span></span> = (<span class="fr"><span class="nu">1</span><span class="de">4πε</span></span>) * (<span class="fr"><span class="nu">Q</span><span class="de">r²</span></span>) <span class="nvec">e</span><sub>r</sub></div></section>
 
 <section class="sl" data-s="1.26"><div class="sl-h"><span class="sl-n">1.26</span><h3>Electric field (strength) — field lines</h3></div>
 <ul><li>Representation by field lines or vectors.</li><li>The density of field lines or the vector length represents the field strength.</li><li>The electric field <span class="nvec">E</span> always points from positive charges to negative charges by definition (figure: dipole field lines and vectors).</li></ul></section>
@@ -278,7 +278,7 @@ body.no-easy .easy,body.no-viz .viz,body.no-books .bookbox{display:none}
 
 <section class="sl" data-s="1.28"><div class="sl-h"><span class="sl-n">1.28</span><h3>Electric flux / electric flux density</h3></div>
 <p>The electric flux ψ indicates the extent to which a surface is penetrated by an electric field (“how many field lines pass through a given surface”, figure: lines through area A).</p>
-<div class="eq key"><span class="nvec">D</span> = (electric flux / area) * <span class="nvec">e</span><sub>r</sub>   [C/m²]</div></section>
+<div class="eq key"><span class="nvec">D</span> = (<span class="fr"><span class="nu">electric flux</span><span class="de">area</span></span>) * <span class="nvec">e</span><sub>r</sub>   [C/m²]</div></section>
 
 <section class="sl" data-s="1.29"><div class="sl-h"><span class="sl-n">1.29</span><h3>E vs D — what each one contains</h3></div>
 <ul><li><b>Electric field <span class="nvec">E</span>:</b> related to the force experienced by a charged particle while passing a medium; does not contain any information about the medium itself.</li><li><b>Electric flux density / electric displacement field <span class="nvec">D</span>:</b> does include how a material reacts to an electric field.</li></ul></section>
@@ -302,7 +302,7 @@ body.no-easy .easy,body.no-viz .viz,body.no-books .bookbox{display:none}
 
 <section class="sl ex" data-s="1.34"><div class="sl-h"><span class="sl-n">1.34</span><h3>Example: parallel plate capacitor</h3><span class="sl-tag">Example</span></div>
 <p>Free charges Q sit on the plates; inside the dielectric the dipoles form bound charges (figure).</p>
-<div class="eq key">E = Q/(εA)        D = Q/A</div>
+<div class="eq key">E = <span class="fr"><span class="nu">Q</span><span class="de">εA</span></span>        D = <span class="fr"><span class="nu">Q</span><span class="de">A</span></span></div>
 <ul><li><b>E</b> decreases when the permittivity increases — it is related to the bound and the free charges.</li><li><b>D</b> (the “D-field”) remains constant — it is related to the free charges only.</li></ul></section>
 
 <section class="sl" data-s="1.35"><div class="sl-h"><span class="sl-n">1.35</span><h3>Gauß’s law — two ways to get the enclosed charge</h3></div>
@@ -311,7 +311,7 @@ body.no-easy .easy,body.no-viz .viz,body.no-books .bookbox{display:none}
 
 <section class="sl ex" data-s="1.36"><div class="sl-h"><span class="sl-n">1.36</span><h3>Gauß’s law simplified by the geometry — examples</h3><span class="sl-tag">Example</span></div>
 <p>For many practical applications Gauß’s law can be simplified due to the geometry (and the missing time dependence):</p>
-<div class="eq key">Parallel-plate capacitor:  <span class="nvec">D</span> = (Q/A) <span class="nvec">e</span><sub>r</sub>        Single charge (i.e. positron):  <span class="nvec">D</span> = Q/(4πr²) <span class="nvec">e</span><sub>r</sub>        <span class="c"><span class="nvec">e</span><sub>r</sub> = unit vector</span></div>
+<div class="eq key">Parallel-plate capacitor:  <span class="nvec">D</span> = (<span class="fr"><span class="nu">Q</span><span class="de">A</span></span>) <span class="nvec">e</span><sub>r</sub>        Single charge (i.e. positron):  <span class="nvec">D</span> = <span class="fr"><span class="nu">Q</span><span class="de">4πr²</span></span> <span class="nvec">e</span><sub>r</sub>        <span class="c"><span class="nvec">e</span><sub>r</sub> = unit vector</span></div>
 <p>For the point charge the flux spreads over a sphere of area 4πr², so D drops with 1/r².</p></section>
 
 <h2 class="sec" id="gauss-m">5 · Gauß’s law for magnetism — H, B and materials</h2>
@@ -334,7 +334,7 @@ body.no-easy .easy,body.no-viz .viz,body.no-books .bookbox{display:none}
 
 <section class="sl" data-s="1.41"><div class="sl-h"><span class="sl-n">1.41</span><h3>Magnetic flux / magnetic flux density</h3></div>
 <p>The magnetic flux ϕ indicates the extent to which a surface is penetrated by a magnetic field (“how many field lines pass through a given surface”).</p>
-<div class="eq key"><span class="nvec">B</span> = (magnetic flux / area) * <span class="nvec">e</span><sub>r</sub>   [Tesla]</div></section>
+<div class="eq key"><span class="nvec">B</span> = (<span class="fr"><span class="nu">magnetic flux</span><span class="de">area</span></span>) * <span class="nvec">e</span><sub>r</sub>   [Tesla]</div></section>
 
 <section class="sl" data-s="1.42"><div class="sl-h"><span class="sl-n">1.42</span><h3>Magnetic polarisation of materials</h3></div>
 <p>Magnetic dipoles inside a material become aligned when a magnetic field is applied (figure: H = 0 random, H ≠ 0 aligned N–S). The magnetic polarization allows for the storage of magnetic energy:</p>
@@ -360,12 +360,12 @@ body.no-easy .easy,body.no-viz .viz,body.no-books .bookbox{display:none}
 
 <section class="sl" data-s="1.47"><div class="sl-h"><span class="sl-n">1.47</span><h3>Faraday’s law — integral and differential form</h3></div>
 <p>A time-varying magnetic field will generate an electric field.</p>
-<div class="eq key">∮ <span class="nvec">E</span>(<span class="nvec">r</span>,t) • d<span class="nvec">l</span> = −∬<sub>S</sub> ∂<span class="nvec">B</span>(<span class="nvec">r</span>,t)/∂t • d<span class="nvec">S</span>         curl <span class="nvec">E</span>(<span class="nvec">r</span>,t) = −∂<span class="nvec">B</span>(<span class="nvec">r</span>,t)/∂t</div>
+<div class="eq key">∮ <span class="nvec">E</span>(<span class="nvec">r</span>,t) • d<span class="nvec">l</span> = −∬<sub>S</sub> <span class="fr"><span class="nu">∂<span class="nvec">B</span>(<span class="nvec">r</span>,t)</span><span class="de">∂t</span></span> • d<span class="nvec">S</span>         curl <span class="nvec">E</span>(<span class="nvec">r</span>,t) = −<span class="fr"><span class="nu">∂<span class="nvec">B</span>(<span class="nvec">r</span>,t)</span><span class="de">∂t</span></span></div>
 <p>Related physical quantities: <span class="nvec">E</span>, <span class="nvec">B</span>, <span class="nvec">H</span>, μ. (With e<sup>jωt</sup> time dependence this becomes curl <span class="nvec">E</span> = −jωμ<span class="nvec">H</span> — slide 2.4/2.8; it is the equation used to get H from E in Exercises 2, 3, 7.)</p></section>
 
 <section class="sl" data-s="1.48"><div class="sl-h"><span class="sl-n">1.48</span><h3>Faraday’s law — induced voltage</h3></div>
 <p>The voltage along a closed contour is proportional to the time rate of change of the magnetic flux density through the surface delimited by the contour (figure: loop with voltmeter in a B field).</p>
-<div class="eq">V = −∬<sub>S</sub> ∂<span class="nvec">B</span>(<span class="nvec">r</span>,t)/∂t • d<span class="nvec">S</span>         V = ∮ <span class="nvec">E</span> • d<span class="nvec">s</span> <span class="c">  (relationship between voltage and electric field)</span></div></section>
+<div class="eq">V = −∬<sub>S</sub> <span class="fr"><span class="nu">∂<span class="nvec">B</span>(<span class="nvec">r</span>,t)</span><span class="de">∂t</span></span> • d<span class="nvec">S</span>         V = ∮ <span class="nvec">E</span> • d<span class="nvec">s</span> <span class="c">  (relationship between voltage and electric field)</span></div></section>
 
 <h2 class="sec" id="ampere">7 · Ampère’s law and currents</h2>
 
@@ -373,7 +373,7 @@ body.no-easy .easy,body.no-viz .viz,body.no-books .bookbox{display:none}
 
 <section class="sl" data-s="1.50"><div class="sl-h"><span class="sl-n">1.50</span><h3>Ampère’s law — integral and differential form</h3></div>
 <p>Moving charges (= current) will generate a magnetic field.</p>
-<div class="eq key">∮ <span class="nvec">H</span>(<span class="nvec">r</span>,t) • d<span class="nvec">l</span> = ∬<sub>S</sub> ( <span class="nvec">J</span>(<span class="nvec">r</span>,t) + ∂<span class="nvec">D</span>(<span class="nvec">r</span>,t)/∂t ) • d<span class="nvec">S</span>         curl <span class="nvec">H</span>(<span class="nvec">r</span>,t) = <span class="nvec">J</span>(<span class="nvec">r</span>,t) + ∂<span class="nvec">D</span>(<span class="nvec">r</span>,t)/∂t</div>
+<div class="eq key">∮ <span class="nvec">H</span>(<span class="nvec">r</span>,t) • d<span class="nvec">l</span> = ∬<sub>S</sub> ( <span class="nvec">J</span>(<span class="nvec">r</span>,t) + <span class="fr"><span class="nu">∂<span class="nvec">D</span>(<span class="nvec">r</span>,t)</span><span class="de">∂t</span></span> ) • d<span class="nvec">S</span>         curl <span class="nvec">H</span>(<span class="nvec">r</span>,t) = <span class="nvec">J</span>(<span class="nvec">r</span>,t) + <span class="fr"><span class="nu">∂<span class="nvec">D</span>(<span class="nvec">r</span>,t)</span><span class="de">∂t</span></span></div>
 <p>Related physical quantities: <span class="nvec">H</span>, <span class="nvec">J</span>, <span class="nvec">D</span>.</p></section>
 
 <section class="sl" data-s="1.51"><div class="sl-h"><span class="sl-n">1.51</span><h3>Current density / conduction current</h3></div>
@@ -390,10 +390,10 @@ body.no-easy .easy,body.no-viz .viz,body.no-books .bookbox{display:none}
 
 <section class="sl" data-s="1.54"><div class="sl-h"><span class="sl-n">1.54</span><h3>Currents II — displacement current</h3></div>
 <p>The polarization of a material due to a time-variant field causes a movement of bound charges — the displacement current (it flows even through a capacitor’s dielectric). The total current is therefore:</p>
-<div class="eq key"><span class="nvec">J</span><sub>D</sub> = d<span class="nvec">D</span>/dt         <span class="nvec">J</span><sub>tot</sub> = <span class="nvec">J</span> + d<span class="nvec">D</span>/dt</div></section>
+<div class="eq key"><span class="nvec">J</span><sub>D</sub> = <span class="fr"><span class="nu">d<span class="nvec">D</span></span><span class="de">dt</span></span>         <span class="nvec">J</span><sub>tot</sub> = <span class="nvec">J</span> + <span class="fr"><span class="nu">d<span class="nvec">D</span></span><span class="de">dt</span></span></div></section>
 
 <section class="sl" data-s="1.55"><div class="sl-h"><span class="sl-n">1.55</span><h3>Uniform notation with the Nabla (del) operator ∇</h3></div>
-<div class="eq key"><span class="nvec">∇</span> = ( ∂/∂x , ∂/∂y , ∂/∂z )<br>Gauß (electric):  div <span class="nvec">D</span> = <span class="nvec">∇</span> • <span class="nvec">D</span> = ρ<br>Gauß (magnetic):  div <span class="nvec">B</span> = <span class="nvec">∇</span> • <span class="nvec">B</span> = 0<br>Faraday:  curl <span class="nvec">E</span> = <span class="nvec">∇</span> × <span class="nvec">E</span> = −∂<span class="nvec">B</span>/∂t<br>Ampère:  curl <span class="nvec">H</span> = <span class="nvec">∇</span> × <span class="nvec">H</span> = <span class="nvec">J</span> + ∂<span class="nvec">D</span>/∂t</div></section>
+<div class="eq key"><span class="nvec">∇</span> = ( <span class="fr"><span class="nu">∂</span><span class="de">∂x</span></span> , <span class="fr"><span class="nu">∂</span><span class="de">∂y</span></span> , <span class="fr"><span class="nu">∂</span><span class="de">∂z</span></span> )<br>Gauß (electric):  div <span class="nvec">D</span> = <span class="nvec">∇</span> • <span class="nvec">D</span> = ρ<br>Gauß (magnetic):  div <span class="nvec">B</span> = <span class="nvec">∇</span> • <span class="nvec">B</span> = 0<br>Faraday:  curl <span class="nvec">E</span> = <span class="nvec">∇</span> × <span class="nvec">E</span> = −<span class="fr"><span class="nu">∂<span class="nvec">B</span></span><span class="de">∂t</span></span><br>Ampère:  curl <span class="nvec">H</span> = <span class="nvec">∇</span> × <span class="nvec">H</span> = <span class="nvec">J</span> + <span class="fr"><span class="nu">∂<span class="nvec">D</span></span><span class="de">∂t</span></span></div></section>
 
 <h2 class="sec" id="special">8 · Maxwell’s equations for special conditions</h2>
 
@@ -406,7 +406,7 @@ body.no-easy .easy,body.no-viz .viz,body.no-books .bookbox{display:none}
 
 <section class="sl" data-s="1.58"><div class="sl-h"><span class="sl-n">1.58</span><h3>Maxwell’s equations: free space</h3></div>
 <p>No charges and sources (J = 0; ρ = 0; ε<sub>r</sub> = 1; μ<sub>r</sub> = 1); linear, homogeneous and isotropic (LHI) medium. Maxwell’s equations simplify to:</p>
-<div class="eq key">div <span class="nvec">E</span>(<span class="nvec">r</span>,t) = 0         div <span class="nvec">H</span>(<span class="nvec">r</span>,t) = 0<br>curl <span class="nvec">E</span>(<span class="nvec">r</span>,t) = −μ<sub>0</sub> ∂<span class="nvec">H</span>(<span class="nvec">r</span>,t)/∂t         curl <span class="nvec">H</span>(<span class="nvec">r</span>,t) = ε<sub>0</sub> ∂<span class="nvec">E</span>(<span class="nvec">r</span>,t)/∂t</div>
+<div class="eq key">div <span class="nvec">E</span>(<span class="nvec">r</span>,t) = 0         div <span class="nvec">H</span>(<span class="nvec">r</span>,t) = 0<br>curl <span class="nvec">E</span>(<span class="nvec">r</span>,t) = −μ<sub>0</sub> <span class="fr"><span class="nu">∂<span class="nvec">H</span>(<span class="nvec">r</span>,t)</span><span class="de">∂t</span></span>         curl <span class="nvec">H</span>(<span class="nvec">r</span>,t) = ε<sub>0</sub> <span class="fr"><span class="nu">∂<span class="nvec">E</span>(<span class="nvec">r</span>,t)</span><span class="de">∂t</span></span></div>
 <p>These four lines are the starting point of Lecture 2 (wave equation).</p></section>
 
 <div class="use" id="use"><h2>Where Lecture 1 is used in the exercises</h2>

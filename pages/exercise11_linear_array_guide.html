@@ -71,10 +71,11 @@ td.mono{font-family:var(--mono)}
 .catcount{display:inline-block;background:var(--bg4);color:var(--acc);font-family:var(--mono);font-size:11px;padding:3px 10px;border-radius:12px;margin-left:8px}
 ul.tips{padding-left:20px;color:var(--text2);font-size:13px;line-height:2}
 footer{padding:30px 0;text-align:center;color:var(--dim);font-family:var(--mono);font-size:11px}
-</style></head><body>
+</style><!-- STACKFRAC-CSS:BEGIN --><style>.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 .14em;line-height:1.15}.fr>.nu{padding:0 .2em .08em}.fr>.de{padding:.1em .2em 0;border-top:1.5px solid currentColor}.fr .fr{font-size:.92em}</style><!-- STACKFRAC-CSS:END --></head><body>
 <!-- SLIDE-CHECK:BEGIN -->
 <details open id="slide-check" style="max-width:1100px;margin:14px auto 6px;padding:12px 16px;border:1px solid #2f5f56;border-left:4px solid #5fd0bd;border-radius:12px;background:#0f1f1d;color:#d8efe9;font:14px/1.55 Inter,Segoe UI,system-ui,sans-serif;position:relative;z-index:2"><summary style="cursor:pointer;font-weight:700;color:#5fd0bd">✓ Slide check — the solution on this page uses only the professor’s slides</summary><ul style="margin:8px 0 0;padding-left:20px"><li style="margin:3px 0"><a href="/page/lecture-8#s8-17" target="_top" style="color:#7fd9c8">8.17</a> AF = Σ I<sub>n</sub>e<sup>jψn</sup>, ψ<sub>n</sub> = nkd cos θ, <a href="/page/lecture-8#s8-18" target="_top" style="color:#7fd9c8">8.18</a> AF = sin((N/2)kd cos θ)/sin((1/2)kd cos θ)</li><li style="margin:3px 0"><a href="/page/lecture-8#s8-22" target="_top" style="color:#7fd9c8">8.22</a> nulls, maxima, θ<sub>HPBW</sub> ≈ 0.886λ/(Nd), θ<sub>FNBW</sub> = 2 sin⁻¹(λ/Nd)</li><li style="margin:3px 0"><a href="/page/lecture-8#s8-23" target="_top" style="color:#7fd9c8">8.23</a> SLL = 20 log[(1/N)/sin(3π/2N)] — N = 4: −11.35 dB, N → ∞: −13.46 dB</li><li style="margin:3px 0"><a href="/page/lecture-8#s8-24" target="_top" style="color:#7fd9c8">8.24</a> D₀ ≈ 2Nd/λ, <a href="/page/lecture-8#s8-20" target="_top" style="color:#7fd9c8">8.20</a> more elements: narrower beam, more side lobes</li><li style="margin:3px 0"><a href="/page/lecture-8#s8-10" target="_top" style="color:#7fd9c8">8.10</a> pattern multiplication: x-dipoles on the x-axis ⇒ EF = sin γ</li><li style="margin:3px 0"><a href="/page/lecture-8#s8-27" target="_top" style="color:#7fd9c8">8.27</a> phased array ψ<sub>n</sub> = n(kd cos θ + α), <a href="/page/lecture-8#s8-28" target="_top" style="color:#7fd9c8">8.28</a> normalized AF with α</li></ul><div style="margin-top:10px;padding:8px 12px;border-radius:9px;background:#2a1d0c;border:1px solid #5a4318;color:#f3dcae"><b>Not on the slides — background only, do not use as the exam method:</b><ul style="margin:6px 0 0;padding-left:20px"><li style="margin:3px 0">The exact sinc value −13.26 dB is not on the slides: use −13.46 dB for a discrete array (slide 8.23, N → ∞) and −13.2 dB for a continuous uniform line source (slide 9.14). Tapered distributions are on slide 9.14 (line sources only).</li></ul></div></details>
 <!-- SLIDE-CHECK:END -->
+
 
 
 
@@ -118,7 +119,7 @@ footer{padding:30px 0;text-align:center;color:var(--dim);font-family:var(--mono)
 <div class="card">
 <div class="name">Given</div>
 <div class="desc">A linear array of N = 4 isotropic radiators positioned along the y-axis at y = 0, d, 2d, 3d. Excitation currents are constant: I&#8345; = I = const., with uniform phase (no progressive phase shift, &alpha; = 0). Element spacing d = &lambda;/2.</div>
-<div class="formula">N = 4 &nbsp;|&nbsp; d = &lambda;/2 &nbsp;|&nbsp; I&#8345; = const. &nbsp;|&nbsp; &alpha; = 0</div>
+<div class="formula">N = 4 &nbsp;|&nbsp; d = <span class="fr"><span class="nu">&lambda;</span><span class="de">2</span></span> &nbsp;|&nbsp; I&#8345; = const. &nbsp;|&nbsp; &alpha; = 0</div>
 <div class="name" style="margin-top:14px">Find</div>
 <div class="desc">
 (a) Main lobe direction and the SLL &nbsp;&middot;&nbsp;
@@ -133,7 +134,7 @@ footer{padding:30px 0;text-align:center;color:var(--dim);font-family:var(--mono)
 <div class="sec-head"><span class="bar"></span><h2>Theory &mdash; The Array Factor Toolkit</h2></div>
 <div class="card">
 <div class="name">The two formulas everything reduces to</div>
-<div class="formula">AF = (1/N)&nbsp;&nbsp;;&nbsp;&nbsp;sin(N&psi;/2) / sin(&psi;/2) &nbsp;&nbsp;where&nbsp;&nbsp; &psi; = kd*cos&theta; + &alpha;</div>
+<div class="formula">AF = (1/N)&nbsp;&nbsp;;&nbsp;&nbsp;<span class="fr"><span class="nu">sin(<span class="fr"><span class="nu">N&psi;</span><span class="de">2</span></span>)</span><span class="de">sin(<span class="fr"><span class="nu">&psi;</span><span class="de">2</span></span>)</span></span> &nbsp;&nbsp;where&nbsp;&nbsp; &psi; = kd*cos&theta; + &alpha;</div>
 <div class="desc">&psi; is the total phase difference between adjacent elements as seen in direction &theta;. It bundles two things: the geometric path-length phase (kd cos&theta;) and the deliberately applied electronic phase (&alpha;). Every question about beam direction, nulls, steering, or grating lobes is really a question about &psi;.</div>
 <div class="tip">Master key: set &psi; = 0 to find the main beam. That single condition answers broadside/endfire/steering/&Delta;&alpha; questions.</div>
 </div>
@@ -165,12 +166,12 @@ footer{padding:30px 0;text-align:center;color:var(--dim);font-family:var(--mono)
 </div></div>
 <div class="step"><div class="step-num">3</div><div class="step-content">
 <div class="stitle">Find the nulls (to locate the side lobes)</div>
-<div class="formula">cos&theta;&#8345; = &plusmn;n&lambda;/(Nd) = &plusmn;n&lambda;/(4*&lambda;/2) = &plusmn;n/2</div>
+<div class="formula">cos&theta;&#8345; = &plusmn;<span class="fr"><span class="nu">n&lambda;</span><span class="de">Nd</span></span> = &plusmn;<span class="fr"><span class="nu">n&lambda;</span><span class="de"><span class="fr"><span class="nu">4*&lambda;</span><span class="de">2</span></span></span></span> = &plusmn;<span class="fr"><span class="nu">n</span><span class="de">2</span></span></div>
 <div class="desc">n=1: cos&theta;=&plusmn;0.5 &rArr; &theta; = 60&deg;, 120&deg;. n=2: cos&theta;=&plusmn;1 &rArr; &theta; = 0&deg;, 180&deg;. So nulls at 0&deg;, 60&deg;, 120&deg;, 180&deg;.</div>
 </div></div>
 <div class="step"><div class="step-num">4</div><div class="step-content">
 <div class="stitle">Compute the SLL from the formula</div>
-<div class="formula">SLL = 20log[(1/4)*1/sin(3&pi;/8)] = 20log[(0.25)(1/0.92388)] = 20log(0.27060) = &minus;11.35 dB</div>
+<div class="formula">SLL = 20log[(<span class="fr"><span class="nu">1</span><span class="de">4</span></span>)*<span class="fr"><span class="nu">1</span><span class="de">sin(<span class="fr"><span class="nu">3&pi;</span><span class="de">8</span></span>)</span></span>] = 20log[(0.25)(<span class="fr"><span class="nu">1</span><span class="de">0.92388</span></span>)] = 20log(0.27060) = &minus;11.35 dB</div>
 <div class="desc">The first side lobe peaks roughly halfway between the nulls at 60&deg; and 0&deg;, i.e. near &theta;&asymp;41&deg; (and mirrored at 139&deg;).</div>
 </div></div>
 <div class="result-box"><div class="rlabel">Part (a) result</div><div class="rval">Main lobe: &theta;&#8320; = 90&deg; (broadside) &nbsp;|&nbsp; SLL &asymp; &minus;11.3 dB &nbsp;|&nbsp; nulls at 0&deg;, 60&deg;, 120&deg;, 180&deg;</div></div>
@@ -186,7 +187,7 @@ footer{padding:30px 0;text-align:center;color:var(--dim);font-family:var(--mono)
 <div class="stitle">Insert the element pattern of an x-oriented dipole</div>
 <div class="desc">An ideal dipole radiates &prop; sin(angle between the observation direction and <b>its own axis</b>). The array lies along <b>y</b> (figure), &theta; is measured from the array axis (&psi; = kd&middot;cos&theta;), and the dipoles point along <b>x</b>. So the element factor depends on the plane you look in:</div>
 <div class="formula">y&ndash;z plane (&perp; to the dipoles): r&#770;*x&#770; = 0 &rArr; EF = 1 &rArr; F = AF</div>
-<div class="formula">x&ndash;y plane (plane of the figure): r&#770;*x&#770; = sin&theta; &rArr; EF = |cos&theta;| &rArr; F = |cos&theta;| * (1/4)*sin(4&psi;/2)/sin(&psi;/2)</div>
+<div class="formula">x&ndash;y plane (plane of the figure): r&#770;*x&#770; = sin&theta; &rArr; EF = |cos&theta;| &rArr; F = |cos&theta;| * (<span class="fr"><span class="nu">1</span><span class="de">4</span></span>)*<span class="fr"><span class="nu">sin(<span class="fr"><span class="nu">4&psi;</span><span class="de">2</span></span>)</span><span class="de">sin(<span class="fr"><span class="nu">&psi;</span><span class="de">2</span></span>)</span></span></div>
 </div></div>
 <div class="step"><div class="step-num">3</div><div class="step-content">
 <div class="stitle">Consequences</div>
@@ -215,11 +216,11 @@ footer{padding:30px 0;text-align:center;color:var(--dim);font-family:var(--mono)
 </div></div>
 <div class="step"><div class="step-num">2</div><div class="step-content">
 <div class="stitle">Apply the approximation (result in radians)</div>
-<div class="formula">&theta;_HPBW &asymp; 0.886*&lambda;/(Nd) = 0.886&lambda;/(20&lambda;) = 0.0443 rad</div>
+<div class="formula">&theta;_HPBW &asymp; <span class="fr"><span class="nu">0.886*&lambda;</span><span class="de">Nd</span></span> = <span class="fr"><span class="nu">0.886&lambda;</span><span class="de">20&lambda;</span></span> = 0.0443 rad</div>
 </div></div>
 <div class="step"><div class="step-num">3</div><div class="step-content">
 <div class="stitle">Convert to degrees</div>
-<div class="formula">0.0443 &times; 180/&pi; = 2.54&deg;</div>
+<div class="formula">0.0443 &times; <span class="fr"><span class="nu">180</span><span class="de">&pi;</span></span> = 2.54&deg;</div>
 </div></div>
 <div class="result-box"><div class="rlabel">Part (d) result</div><div class="rval">HPBW &asymp; 2.54&deg; &nbsp;(and D&#8320; &asymp; 2&times;20 = 40, i.e. 16.0 dBi)</div></div>
 </div>
@@ -242,7 +243,7 @@ footer{padding:30px 0;text-align:center;color:var(--dim);font-family:var(--mono)
 <div class="sec-head"><span class="bar"></span><h2>Beam Steering &mdash; The &psi;=0 Machine</h2></div>
 <div class="card">
 <div class="name">Every steering question in one line</div>
-<div class="formula">&psi; = 0 &rArr; kd*cos&theta;&#8320; + &alpha; = 0 &rArr; &alpha; = &minus;kd*cos&theta;&#8320; &nbsp;&nbsp;or&nbsp;&nbsp; cos&theta;&#8320; = &minus;&alpha;/(kd)</div>
+<div class="formula">&psi; = 0 &rArr; kd*cos&theta;&#8320; + &alpha; = 0 &rArr; &alpha; = &minus;kd*cos&theta;&#8320; &nbsp;&nbsp;or&nbsp;&nbsp; cos&theta;&#8320; = &minus;<span class="fr"><span class="nu">&alpha;</span><span class="de">kd</span></span></div>
 </div>
 <div class="tbl-wrap"><table>
 <tr><th>Case</th><th>&alpha;</th><th>Beam direction &theta;&#8320;</th></tr>
@@ -302,7 +303,7 @@ footer{padding:30px 0;text-align:center;color:var(--dim);font-family:var(--mono)
 <div>
 <div class="calc-out-row"><span>kd</span><span id="o-kd">3.1416 rad (180.0&deg;)</span></div>
 <div class="calc-out-row"><span>required &alpha;</span><span id="o-alpha">0.0&deg;</span></div>
-<div class="calc-out-row"><span>Nd/&lambda; (aperture)</span><span id="o-nd">2.00</span></div>
+<div class="calc-out-row"><span class="fr"><span class="nu"><span>Nd</span><span class="de">&lambda;</span></span> (aperture)</span><span id="o-nd">2.00</span></div>
 <div class="calc-out-row"><span>HPBW (large-array)</span><span id="o-hpbw">25.38&deg;</span></div>
 <div class="calc-out-row"><span>D&#8320;</span><span id="o-d0">4.00 (6.02 dBi)</span></div>
 <div class="calc-out-row"><span>SLL</span><span id="o-sll">-11.30 dB</span></div>

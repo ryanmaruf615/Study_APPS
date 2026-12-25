@@ -70,11 +70,12 @@ canvas{width:100%;background:var(--bg2);border:1px solid var(--border2);border-r
 .controls-row input[type=range]{width:130px}
 footer{padding:30px 0;text-align:center;color:var(--dim);font-family:var(--mono);font-size:11px}
 </style>
-</head>
+<!-- STACKFRAC-CSS:BEGIN --><style>.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 .14em;line-height:1.15}.fr>.nu{padding:0 .2em .08em}.fr>.de{padding:.1em .2em 0;border-top:1.5px solid currentColor}.fr .fr{font-size:.92em}</style><!-- STACKFRAC-CSS:END --></head>
 <body>
 <!-- SLIDE-CHECK:BEGIN -->
 <details open id="slide-check" style="max-width:1100px;margin:14px auto 6px;padding:12px 16px;border:1px solid #2f5f56;border-left:4px solid #5fd0bd;border-radius:12px;background:#0f1f1d;color:#d8efe9;font:14px/1.55 Inter,Segoe UI,system-ui,sans-serif;position:relative;z-index:2"><summary style="cursor:pointer;font-weight:700;color:#5fd0bd">✓ Slide check — the solution on this page uses only the professor’s slides</summary><ul style="margin:8px 0 0;padding-left:20px"><li style="margin:3px 0"><a href="/page/lecture-7#s7-31" target="_top" style="color:#7fd9c8">7.31</a> reading the pattern: main lobe, side lobes, SLL in dB</li><li style="margin:3px 0"><a href="/page/lecture-7#s7-32" target="_top" style="color:#7fd9c8">7.32</a> HPBW = angle between the −3 dB directions</li><li style="margin:3px 0"><a href="/page/lecture-7#s7-36" target="_top" style="color:#7fd9c8">7.36</a> D₀ = 4π / ∫∫|F|² sin θ dθ dφ (cone: F = 1 inside)</li><li style="margin:3px 0"><a href="/page/lecture-7#s7-37" target="_top" style="color:#7fd9c8">7.37</a> D(dB) = 10 log D</li><li style="margin:3px 0"><a href="/page/lecture-7#s7-38" target="_top" style="color:#7fd9c8">7.38</a> G = ε<sub>rad</sub>·D</li><li style="margin:3px 0"><a href="/page/lecture-7#s7-24" target="_top" style="color:#7fd9c8">7.24</a> far field r &gt; 2D²/λ</li></ul><div style="margin-top:10px;padding:8px 12px;border-radius:9px;background:#2a1d0c;border:1px solid #5a4318;color:#f3dcae"><b>Not on the slides — background only, do not use as the exam method:</b><ul style="margin:6px 0 0;padding-left:20px"><li style="margin:3px 0">Interpretation of the cone: the project uses θ ≤ HPBW/2 = 5° (D₀ ≈ 525, 27.2 dBi) because θ is measured from the beam axis. Slide 7.32 names the full HPBW “θ<sub>−3dB</sub>”; read literally as θ ≤ 10° the result would be D₀ ≈ 132 (21.2 dBi) — state your choice in the exam. Slide 9.31 (directivity from measured beamwidths, 38571/(10°·10°) ≈ 386 = 25.9 dB) supports the half-angle reading.</li></ul></div></details>
 <!-- SLIDE-CHECK:END -->
+
 
 
 
@@ -189,7 +190,7 @@ footer{padding:30px 0;text-align:center;color:var(--dim);font-family:var(--mono)
     <div class="step-num">1</div>
     <div class="step-content">
       <div class="stitle">Set up the integral with F=1 inside the cone, F=0 outside</div>
-      <div class="formula">D&#8320; = 4&pi; / &int;&#8320;<sup>2&pi;</sup>&int;&#8320;<sup>&theta;3dB</sup> sin&theta; d&theta; d&phi;</div>
+      <div class="formula">D&#8320; = <span class="fr"><span class="nu">4&pi;</span><span class="de">&int;&#8320;<sup>2&pi;</sup>&int;&#8320;<sup>&theta;3dB</sup> sin&theta; d&theta; d&phi;</span></span></div>
     </div>
   </div>
   <div class="step">
@@ -197,7 +198,7 @@ footer{padding:30px 0;text-align:center;color:var(--dim);font-family:var(--mono)
     <div class="step-content">
       <div class="stitle">Evaluate the integral</div>
       <div class="desc">&int;&#8320;<sup>2&pi;</sup>d&phi; = 2&pi;. &int;&#8320;<sup>&theta;3dB</sup> sin&theta; d&theta; = 1 &minus; cos&theta;<sub>3dB</sub>.</div>
-      <div class="formula">D&#8320; = 4&pi; / [2&pi;(1 &minus; cos&theta;<sub>3dB</sub>)] = 2 / (1 &minus; cos&theta;<sub>3dB</sub>)</div>
+      <div class="formula">D&#8320; = <span class="fr"><span class="nu">4&pi;</span><span class="de">[2&pi;(1 &minus; cos&theta;<sub>3dB</sub>)]</span></span> = <span class="fr"><span class="nu">2</span><span class="de">1 &minus; cos&theta;<sub>3dB</sub></span></span></div>
     </div>
   </div>
   <div class="step">
@@ -212,7 +213,7 @@ footer{padding:30px 0;text-align:center;color:var(--dim);font-family:var(--mono)
     <div class="step-num">4</div>
     <div class="step-content">
       <div class="stitle">Compute D&#8320;</div>
-      <div class="formula">D&#8320; = 2 / (1 &minus; cos5&deg;) = 2 / (1 &minus; 0.99619) = 2 / 0.00381 &asymp; 525</div>
+      <div class="formula">D&#8320; = <span class="fr"><span class="nu">2</span><span class="de">1 &minus; cos5&deg;</span></span> = <span class="fr"><span class="nu">2</span><span class="de">1 &minus; 0.99619</span></span> = <span class="fr"><span class="nu">2</span><span class="de">0.00381</span></span> &asymp; 525</div>
       <div class="formula">D&#8320;(dBi) = 10*log&#8320;&#8320;(525) = 27.2 dBi</div>
     </div>
   </div>
@@ -247,14 +248,14 @@ footer{padding:30px 0;text-align:center;color:var(--dim);font-family:var(--mono)
     <div class="step-num">1</div>
     <div class="step-content">
       <div class="stitle">Compute the wavelength</div>
-      <div class="formula">&lambda; = c/f = 3&times;10&#8312; / 10&times;10&#8313; = 0.03 m</div>
+      <div class="formula">&lambda; = <span class="fr"><span class="nu">c</span><span class="de">f</span></span> = <span class="fr"><span class="nu">3&times;10&#8312;</span><span class="de">10&times;10&#8313;</span></span> = 0.03 m</div>
     </div>
   </div>
   <div class="step">
     <div class="step-num">2</div>
     <div class="step-content">
       <div class="stitle">Apply the far-field distance formula</div>
-      <div class="formula">r &gt; 2D&sup2;/&lambda; = 2(0.25)&sup2; / 0.03 = 0.125 / 0.03 &asymp; 4.17 m</div>
+      <div class="formula">r &gt; <span class="fr"><span class="nu">2D&sup2;</span><span class="de">&lambda;</span></span> = <span class="fr"><span class="nu">2(0.25)&sup2;</span><span class="de">0.03</span></span> = <span class="fr"><span class="nu">0.125</span><span class="de">0.03</span></span> &asymp; 4.17 m</div>
       <div class="desc">D here is the reflector's physical diameter (0.25 m) &mdash; not the directivity from Part b. Don't confuse the two D's.</div>
     </div>
   </div>
@@ -306,7 +307,7 @@ footer{padding:30px 0;text-align:center;color:var(--dim);font-family:var(--mono)
         <div class="calc-out-row"><span>Gain</span><span id="c-gain">325.8 = 25.13 dBi</span></div>
         <div class="calc-out-row"><span>&lambda;</span><span id="c-lam">0.0300 m</span></div>
         <div class="calc-out-row"><span>Far-field r_min</span><span id="c-rff">4.167 m</span></div>
-        <div class="calc-out-row"><span>D/&lambda;</span><span id="c-dl">8.33</span></div>
+        <div class="calc-out-row"><span class="fr"><span class="nu"><span>D</span><span class="de">&lambda;</span><span id="c-dl">8.33</span></span></span></div>
       </div>
     </div>
   </div>

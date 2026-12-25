@@ -71,10 +71,11 @@ td.mono{font-family:var(--mono)}
 .catcount{display:inline-block;background:var(--bg4);color:var(--acc);font-family:var(--mono);font-size:11px;padding:3px 10px;border-radius:12px;margin-left:8px}
 ul.tips{padding-left:20px;color:var(--text2);font-size:13px;line-height:2}
 footer{padding:30px 0;text-align:center;color:var(--dim);font-family:var(--mono);font-size:11px}
-</style></head><body>
+</style><!-- STACKFRAC-CSS:BEGIN --><style>.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 .14em;line-height:1.15}.fr>.nu{padding:0 .2em .08em}.fr>.de{padding:.1em .2em 0;border-top:1.5px solid currentColor}.fr .fr{font-size:.92em}</style><!-- STACKFRAC-CSS:END --></head><body>
 <!-- SLIDE-CHECK:BEGIN -->
 <details open id="slide-check" style="max-width:1100px;margin:14px auto 6px;padding:12px 16px;border:1px solid #2f5f56;border-left:4px solid #5fd0bd;border-radius:12px;background:#0f1f1d;color:#d8efe9;font:14px/1.55 Inter,Segoe UI,system-ui,sans-serif;position:relative;z-index:2"><summary style="cursor:pointer;font-weight:700;color:#5fd0bd">✓ Slide check — the solution on this page uses only the professor’s slides</summary><ul style="margin:8px 0 0;padding-left:20px"><li style="margin:3px 0"><a href="/page/lecture-9#s9-6" target="_top" style="color:#7fd9c8">9.6</a> sinusoidal current I(z) = I₀ sin[k(l/2 − |z|)], <a href="/page/lecture-9#s9-7" target="_top" style="color:#7fd9c8">9.7</a> far field of a finite dipole</li><li style="margin:3px 0"><a href="/page/lecture-9#s9-8" target="_top" style="color:#7fd9c8">9.8</a> power patterns λ/2, λ, <a href="/page/lecture-9#s9-10" target="_top" style="color:#7fd9c8">9.10</a> HPBW / D₀ table</li><li style="margin:3px 0"><a href="/page/lecture-8#s8-3" target="_top" style="color:#7fd9c8">8.3</a> R<sub>rad</sub> of ideal and short dipole, <a href="/page/lecture-9#s9-13" target="_top" style="color:#7fd9c8">9.13</a> Re{Z<sub>A</sub>} plot (λ/2 ≈ 73 Ω)</li><li style="margin:3px 0"><a href="/page/lecture-8#s8-4" target="_top" style="color:#7fd9c8">8.4</a> R<sub>s</sub>, R<sub>L</sub>, ε<sub>rad</sub>, <a href="/page/lecture-7#s7-38" target="_top" style="color:#7fd9c8">7.38</a> G = ε<sub>rad</sub>D</li><li style="margin:3px 0"><a href="/page/lecture-9#s9-21" target="_top" style="color:#7fd9c8">9.21</a> quarter-wave monopole = λ/2 dipole, <a href="/page/lecture-9#s9-24" target="_top" style="color:#7fd9c8">9.24</a> D₀ = 5.16 dB</li></ul><div style="margin-top:10px;padding:8px 12px;border-radius:9px;background:#2a1d0c;border:1px solid #5a4318;color:#f3dcae"><b>Not on the slides — background only, do not use as the exam method:</b><ul style="margin:6px 0 0;padding-left:20px"><li style="margin:3px 0">The “typical setup” (λ/2 at 300 MHz, copper) is a model task — there is no official Exercise 13 sheet in the PDF folder.</li><li style="margin:3px 0">Monopole radiation resistance ≈ 36.5 Ω and exact values like 73.1 Ω — not stated on the slides (slide 9.13 only shows the plot).</li></ul></div></details>
 <!-- SLIDE-CHECK:END -->
+
 
 
 
@@ -117,7 +118,7 @@ footer{padding:30px 0;text-align:center;color:var(--dim);font-family:var(--mono)
 <div class="card">
 <div class="name">Typical setup</div>
 <div class="desc">A finite-length dipole of length l carries a sinusoidal current distribution and operates at frequency f. Given its electrical length l/&lambda;, wire radius a, and conductivity &sigma;, determine its radiation characteristics.</div>
-<div class="formula">Typical givens: l/&lambda; = 1/2 &nbsp;|&nbsp; f = 300 MHz &nbsp;|&nbsp; a = 1 mm &nbsp;|&nbsp; &sigma; = 5.8&times;10&#8311; S/m (copper)</div>
+<div class="formula">Typical givens: <span class="fr"><span class="nu">l</span><span class="de">&lambda;</span></span> = <span class="fr"><span class="nu">1</span><span class="de">2</span></span> &nbsp;|&nbsp; f = 300 MHz &nbsp;|&nbsp; a = 1 mm &nbsp;|&nbsp; &sigma; = 5.8&times;10&#8311; S/m (copper)</div>
 <div class="name" style="margin-top:14px">Find</div>
 <div class="desc">
 (a) The HPBW and directivity from the slide table &nbsp;&middot;&nbsp;
@@ -142,16 +143,16 @@ footer{padding:30px 0;text-align:center;color:var(--dim);font-family:var(--mono)
 </div>
 <div class="card">
 <div class="name">General finite-length dipole pattern</div>
-<div class="formula">F(&theta;) &prop; [cos(k(l/2)cos&theta;) &minus; cos(k l/2)] / sin&theta;</div>
+<div class="formula"><span class="fr"><span class="nu">F(&theta;) &prop; [cos(k(<span class="fr"><span class="nu">l</span><span class="de">2</span></span>)cos&theta;) &minus; cos(k <span class="fr"><span class="nu">l</span><span class="de">2</span></span>)]</span><span class="de">sin&theta;</span></span></div>
 <div class="desc">This is the exact normalized pattern for a sinusoidal current distribution. Setting l&rarr;0 recovers sin&theta;. It's the source of every value in the HPBW/D&#8320; table below.</div>
 </div>
 <div class="card">
 <div class="name">Power and resistance formulas (exam sheet)</div>
-<div class="formula">Ideal: P_rad,i = (&pi;/3)*Z&#8320;*I&#8320;&sup2;*(&Delta;l/&lambda;)&sup2; &nbsp;&nbsp;|&nbsp;&nbsp; R_rad,i = 80&pi;&sup2;(&Delta;l/&lambda;)&sup2;</div>
-<div class="formula">Short: P_rad,s = (&pi;/12)*Z&#8320;*I&#8320;&sup2;*(l/&lambda;)&sup2; &nbsp;&nbsp;|&nbsp;&nbsp; R_rad,s = 20&pi;&sup2;(l/&lambda;)&sup2;</div>
+<div class="formula">Ideal: P_rad,i = (<span class="fr"><span class="nu">&pi;</span><span class="de">3</span></span>)*Z&#8320;*I&#8320;&sup2;*(<span class="fr"><span class="nu">&Delta;l</span><span class="de">&lambda;</span></span>)&sup2; &nbsp;&nbsp;|&nbsp;&nbsp; R_rad,i = 80&pi;&sup2;(<span class="fr"><span class="nu">&Delta;l</span><span class="de">&lambda;</span></span>)&sup2;</div>
+<div class="formula">Short: P_rad,s = (<span class="fr"><span class="nu">&pi;</span><span class="de">12</span></span>)*Z&#8320;*I&#8320;&sup2;*(<span class="fr"><span class="nu">l</span><span class="de">&lambda;</span></span>)&sup2; &nbsp;&nbsp;|&nbsp;&nbsp; R_rad,s = 20&pi;&sup2;(<span class="fr"><span class="nu">l</span><span class="de">&lambda;</span></span>)&sup2;</div>
 <div class="desc">Note the factor of 4: R_rad,s = R_rad,i/4 for the same length. The triangular current distribution has half the average current, and power goes as current squared.</div>
-<div class="formula">R_L,i &asymp; (l / 2&pi;a)*&radic;(&omega;&mu;/2&sigma;) &nbsp;&nbsp;|&nbsp;&nbsp; R_L,s &asymp; (1/3)*R_L,i</div>
-<div class="formula">&epsilon;_rad = R_rad / (R_rad + R_L) &nbsp;&nbsp;|&nbsp;&nbsp; G = &epsilon;_rad * D&#8320;</div>
+<div class="formula">R_L,i &asymp; (<span class="fr"><span class="nu">l</span><span class="de">2&pi;a</span></span>)*&radic;(<span class="fr"><span class="nu">&omega;&mu;</span><span class="de">2&sigma;</span></span>) &nbsp;&nbsp;|&nbsp;&nbsp; R_L,s &asymp; (<span class="fr"><span class="nu">1</span><span class="de">3</span></span>)*R_L,i</div>
+<div class="formula">&epsilon;_rad = <span class="fr"><span class="nu">R_rad</span><span class="de">R_rad + R_L</span></span> &nbsp;&nbsp;|&nbsp;&nbsp; G = &epsilon;_rad * D&#8320;</div>
 </div>
 </div></section>
 
@@ -184,17 +185,17 @@ footer{padding:30px 0;text-align:center;color:var(--dim);font-family:var(--mono)
 <div class="step"><div class="step-num">1</div><div class="step-content">
 <div class="stitle">Radiation resistance grows with the SQUARE of electrical length</div>
 <div class="desc">R_rad,i = 80&pi;&sup2;(&Delta;l/&lambda;)&sup2; &asymp; 790(&Delta;l/&lambda;)&sup2;. A very short antenna has a tiny R_rad &mdash; which is exactly why electrically small antennas are inefficient.</div>
-<div class="formula">&Delta;l/&lambda; = 0.01 &rarr; R_rad = 790(0.0001) = 0.079 &Omega; &nbsp;(tiny!)</div>
-<div class="formula">&Delta;l/&lambda; = 0.1 &rarr; R_rad = 790(0.01) = 7.9 &Omega;</div>
+<div class="formula"><span class="fr"><span class="nu">&Delta;l</span><span class="de">&lambda;</span></span> = 0.01 &rarr; R_rad = 790(0.0001) = 0.079 &Omega; &nbsp;(tiny!)</div>
+<div class="formula"><span class="fr"><span class="nu">&Delta;l</span><span class="de">&lambda;</span></span> = 0.1 &rarr; R_rad = 790(0.01) = 7.9 &Omega;</div>
 </div></div>
 <div class="step"><div class="step-num">2</div><div class="step-content">
 <div class="stitle">Loss resistance comes from skin effect</div>
 <div class="desc">The &radic;(&omega;&mu;/2&sigma;) term is the surface resistance R_s. Because it grows as &radic;f while R_rad grows as f&sup2; (through (l/&lambda;)&sup2;), efficiency generally improves with frequency for a fixed physical length.</div>
-<div class="formula">R_s = &radic;(&omega;&mu;/2&sigma;) &nbsp;&nbsp;|&nbsp;&nbsp; R_L,i = (l/2&pi;a)*R_s</div>
+<div class="formula">R_s = &radic;(<span class="fr"><span class="nu">&omega;&mu;</span><span class="de">2&sigma;</span></span>) &nbsp;&nbsp;|&nbsp;&nbsp; R_L,i = (<span class="fr"><span class="nu">l</span><span class="de">2&pi;a</span></span>)*R_s</div>
 </div></div>
 <div class="step"><div class="step-num">3</div><div class="step-content">
 <div class="stitle">Efficiency is the competition between them</div>
-<div class="formula">&epsilon;_rad = R_rad/(R_rad+R_L)</div>
+<div class="formula">&epsilon;_rad = <span class="fr"><span class="nu">R_rad</span><span class="de">R_rad+R_L</span></span></div>
 <div class="desc">If R_rad &#8811; R_L, efficiency &rarr; 100%. If they're comparable (electrically small antennas), efficiency collapses. A thicker wire (larger a) lowers R_L and helps.</div>
 </div></div>
 <div class="note">The classic exam story: an antenna at l/&lambda;=0.01 might have R_rad=0.079 &Omega; against R_L=1 &Omega;, giving &epsilon;_rad=7.3% &mdash; over 90% of the input power turned into heat. This is why "electrically small antennas are inefficient" is a standard conceptual answer.</div>
@@ -204,7 +205,7 @@ footer{padding:30px 0;text-align:center;color:var(--dim);font-family:var(--mono)
 <div class="sec-head"><span class="bar"></span><h2>The Quarter-Wave Monopole</h2></div>
 <div class="card">
 <div class="name">Image theory: half the antenna, double the directivity</div>
-<div class="formula">F(&theta;) = cos(&pi;/2&nbsp;&nbsp;;&nbsp;&nbsp;cos&theta;) / sin&theta; &nbsp;&rarr;&nbsp; D&#8320; = 3.28 = 5.16 dBi</div>
+<div class="formula">F(&theta;) = <span class="fr"><span class="nu">cos(<span class="fr"><span class="nu">&pi;</span><span class="de">2</span></span>&nbsp;&nbsp;;&nbsp;&nbsp;cos&theta;)</span><span class="de">sin&theta;</span></span> &nbsp;&rarr;&nbsp; D&#8320; = 3.28 = 5.16 dBi</div>
 <div class="desc">A &lambda;/4 monopole over a perfect ground plane radiates only into the upper hemisphere. The ground plane's image makes it behave electrically like a &lambda;/2 dipole, but with all the power confined to half the space. Same total power into half the solid angle &rArr; exactly double the directivity of the half-wave dipole (1.64 &times; 2 = 3.28).</div>
 <div class="tbl-wrap"><table>
 <tr><th>Property</th><th>&lambda;/2 dipole</th><th>&lambda;/4 monopole</th><th>Relation</th></tr>
@@ -236,10 +237,10 @@ footer{padding:30px 0;text-align:center;color:var(--dim);font-family:var(--mono)
 <div class="sec-head"><span class="bar"></span><h2>Live Calculator</h2></div>
 <div class="calc-panel"><div class="calc-grid">
 <div>
-<div class="calc-row"><label>l/&lambda;</label><input type="number" id="c-ll" value="0.5" step="0.01"></div>
+<div class="calc-row"><span class="fr"><span class="nu"><label>l</span><span class="de">&lambda;</label><input type="number" id="c-ll" value="0.5" step="0.01"></span></span></div>
 <div class="calc-row"><label>f (MHz)</label><input type="number" id="c-f" value="300"></div>
 <div class="calc-row"><label>wire radius a (mm)</label><input type="number" id="c-a" value="1" step="0.1"></div>
-<div class="calc-row"><label>&sigma; (MS/m)</label><input type="number" id="c-sig" value="58"></div>
+<div class="calc-row"><label>&sigma; (<span class="fr"><span class="nu">MS</span><span class="de">m</span></span>)</label><input type="number" id="c-sig" value="58"></div>
 <div class="calc-row"><label>type
 <select id="c-type"><option value="s">Short (triangular)</option><option value="i">Ideal (uniform)</option></select></label></div>
 </div>

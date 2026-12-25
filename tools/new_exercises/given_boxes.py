@@ -8,6 +8,10 @@ replaced), then build with python tools/build_new_exercises.py.
 import glob
 import os
 import re
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from glance import G as GLANCE  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 
@@ -118,67 +122,54 @@ def _s(x):
 
 PATH = {
     3: {
-        'q1': [('ω = 2πf', '1.257*10^8 1/s'), ('n = √(μ_r ε_r)', '3'),
-               ('k = (ω/c_0)*n', '1.257 rad/m'), ('λ = 2π/k', '5.00 m'),
-               ('Z = Z_0/n', '125.6 Ω'), ('v_p = c_0/n', '1.0*10^8 m/s')],
-        'q2': [('k = (ω/c_0)*√ε_r', '46.86 rad/m'), ('H(z) = 2 e^{−jkz} e_x', 'read phasor'),
-               ('curl H = jωεE ⇒ E = curl H/(jωε)', 'E_y = −2Z e^{−jkz}'),
-               ('Z = Z_0/√ε_r', '168.5 Ω'), ('E(z,t) = Re{E e^{jωt}}', '−337 cos(ωt − kz) e_y V/m')],
+        'q1': [('√(με) = √ε_r/c_0', 'non-magnetic'), ('k = 2πf√ε_r/c_0', '1.257 rad/m'), ('λ = 2π/k = c_0/(f√ε_r)', '5.00 m'),
+               ('Z = Z_0/√ε_r', '125.6 Ω'), ('v_p = ω/k = c_0/√ε_r', '1.0*10^8 m/s')],
+        'q2': [('H(z) = H_0 e^{−jkz} e_x', 'phasor'), ('E = curl H/(jωε)', 'lossless'), ('curl H = (0, ∂H_x/∂z, 0)', ''),
+               ('E_y = −(k/(ωε))H_0 e^{−jkz}', ''), ('k/(ωε) = √(μ/ε) = Z', ''),
+               ('E(z,t) = −Z H_0 cos(ωt − kz) e_y', '−337 cos(ωt − 46.86z) e_y V/m')],
         'q3': [('j = e^{jπ/2}', ''), ('E = E_0[e_x e^{jφ} + e_y e^{j(φ+π/2)}]', 'φ = ωt − k_z z'),
                ('E(z,t) = Re{E}', ''), ('cos(φ + π/2) = −sin φ', 'E_0 cos φ e_x − E_0 sin φ e_y')],
         'q4': [('E_R = (E_0/√2)(1, −j)', ''), ('E_L = (E_0/√2)(1, +j)', ''),
                ('E = E_R + E_L', '√2 E_0 (1, 0) ⇒ linear')],
-        'q5': [('σ: S/cm → S/m (×100)', '5.8*10^7 S/m'), ('σ/(ωε_0) ≫ 1 ?', '4.3*10^8 ⇒ good conductor'),
-               ('δ = 1/√(πfμσ)', '1.335 µm'), ('d = 3δ', '4.0 µm')],
+        'q5': [('σ/(2πfε_0) ≫ 1 ?', 'good conductor'), ('d = 3δ = 3/√(πfμ_0σ)', 'final formula'),
+               ('σ: S/cm → S/m (×100)', '5.8*10^7 S/m'), ('numbers', '4.0 µm')],
     },
     4: {
-        'q1': [('Z = Z_0/√ε_r', 'Z_1 = 376.73 Ω, Z_2 = 188.4 Ω'), ('r = (Z_2 − Z_1)/(Z_2 + Z_1)', '−0.333'),
-               ('t = 2Z_2/(Z_2 + Z_1)', '0.667'), ('check: 1 + r = t', '✓')],
-        'q2': [('n = √ε_r ; Z = Z_0/n', 'n_2 = 2.236'), ('sin φ_t = (n_1/n_2) sin φ_i', 'φ_t = 16.71°'),
-               ('cos φ = √(1 − sin²φ)', 'cos φ_i, cos φ_t'),
-               ('r_TM = (Z_2cos φ_t − Z_1cos φ_i)/(Z_2cos φ_t + Z_1cos φ_i)', '−0.283'),
-               ('t_TM = 2Z_2cos φ_i/(Z_2cos φ_t + Z_1cos φ_i)', '0.574'),
-               ('φ_B = tan^{−1}√(ε_2/ε_1)', '65.9°')],
-        'q3': [('k from e^{−jkz}', 'k = 2π rad/m'), ('PEC: r = −1', ''),
-               ('H_1 = H_0(e^{−jkz} − r e^{+jkz}), H_0 = E_0/Z_0', '(2E_0/Z_0) cos(kz) e_y'),
-               ('H(z,t) = Re{H e^{jωt}}', ''), ('z = −0.5 m: cos(−π) = −1', '−(2E_0/Z_0) cos(ωt) e_y')],
-        'q4': [('ω = 2πf ; k = (ω/c_0)*n', 'k_1 = 2.096, k_2 = 6.287 rad/m'), ('Z = Z_0*√(μ_r/ε_r)', 'Z_1 = 376.73, Z_2 = 125.58 Ω'),
-               ('sin φ_t = (n_1/n_2) sin φ_i', 'φ_t = 13.63°'),
-               ('r_TE = (Z_2cos φ_i − Z_1cos φ_t)/(Z_2cos φ_i + Z_1cos φ_t)', '−0.610'),
-               ('t_TE = 1 + r_TE', '0.390'), ('k = k*(unit vector)', 'k_i, k_r, k_t'),
-               ('E = E_0 e^{−jk•r}, E_r = r*E_0, E_t = t*E_0', ''),
-               ('e^{−jφ} = cos φ − j sin φ at P', ''), ('E(P) = E_i + E_r', '160.4 V/m ∠3.85°'),
-               ('|H| = |E|/Z', '0.265 ; 0.162 ; 0.311 A/m')],
+        'q1': [('Z_1 = Z_0 ; Z_2 = Z_0/√ε_{r2}', ''), ('r = (1 − √ε_{r2})/(1 + √ε_{r2})', '−0.333'),
+               ('t = 2/(1 + √ε_{r2})', '0.667')],
+        'q2': [('cos φ_t = √(1 − (n_1/n_2)²sin²φ_i)', ''), ('r_TM = (n_1cos φ_t − n_2cos φ_i)/(n_1cos φ_t + n_2cos φ_i)', '−0.283'),
+               ('t_TM = 2n_1cos φ_i/(n_1cos φ_t + n_2cos φ_i)', '0.574'), ('φ_B = tan^{−1}(n_2/n_1)', '65.9°')],
+        'q3': [('H_1 = H_0(e^{−jkz} − r e^{+jkz}), r = −1', ''), ('e^{−jx} + e^{jx} = 2cos x', ''),
+               ('H(z,t) = (2E_0/Z_0)cos(kz)cos(ωt) e_y', 'final formula'), ('k = 2π, z = −0.5 m', '−(2E_0/Z_0)cos(ωt) e_y')],
+        'q4': [('cos φ_t = √(1 − (n_1/n_2)²sin²φ_i)', ''), ('r_TE, t_TE in n_1, n_2', '−0.610 ; 0.390'),
+               ('k_i•r = k_1(z sin φ_i − x cos φ_i)', '0 rad', 1), ('k_r•r = k_1(z sin φ_i + x cos φ_i)', '2.964 rad', 1),
+               ('E(P) = E_0[e^{−jk_i•r} + r_TE e^{−jk_r•r}]', '160.4 V/m ∠3.85°'),
+               ('|H| = n|E|/Z_0', '0.265 ; 0.162 ; 0.311 A/m')],
     },
     5: {
-        'q1': [('f_{c,m} = m*c_0/(2b)', 'f_{c,1} = 3.0 GHz'), ('propagates if f > f_{c,m}', 'TE_1, TE_2, TE_3'),
-               ('k_{z,m} = √(k² − (mπ/b)²)', '199.9 ; 167.7 ; 91.6 rad/m')],
+        'q1': [('f_{c,m} = m*c_0/(2b)', 'f_{c,1} = 3.0 GHz'), ('f > f_{c,m} ⇒ m < 2bf/c_0', 'TE_1, TE_2, TE_3'),
+               ('k_{z,m} = √((2πf/c_0)² − (mπ/b)²)', '199.9 ; 167.7 ; 91.6 rad/m')],
         'q1c': [('E_y = E_0 sin(mπx/b)', 'm half-waves across b')],
-        'q1d': [('f_{c,m} = m*c_0/(2b√ε_r)', 'f_{c,1} = 1.5 GHz'), ('propagates if f > f_{c,m}', 'TE_1 … TE_6')],
-        'q2': [('only TEM ⇔ f < c_0/(2b)', 'b ≤ 3.0 cm'), ('f_{c,m} = m*c_0/(2bn)', 'f_{c,3} = 4.69 GHz'),
-               ('k_{z,4} = √(ω²με − (4π/b)²)', '−j√7*π/b'), ('k_z = β − jα', 'α = 277.1 1/m'),
-               ('A = 8.686*α*l', '48.1 dB')],
+        'q1d': [('f_{c,m} = m*c_0/(2b√ε_r)', 'f_{c,1} = 1.5 GHz'), ('m < 2bf√ε_r/c_0', 'TE_1 … TE_6')],
+        'q2': [('b ≤ c_0/(2f_{TEM})', '3.0 cm'), ('f_{c,3} = 3f_{TEM}/n', '4.69 GHz'),
+               ('k_{z,4} = −j√7*π/b ⇒ α = √7π/b', ''), ('A = 8.686√7*π*l/b', '48.1 dB')],
     },
     6: {
         'q1': [('count half-waves along x (m) and y (n)', 'TE_02, TE_20'), ('f_c = (c_0/2)*√((m/a)² + (n/b)²)', ''),
                ('TE_20: f_c = c_0/a', '28.04 GHz', 1), ('TE_02: f_c = c_0/b', '69.77 GHz', 1)],
         'q2': [('closed loops ⇒ H of a TM mode', ''), ('count half-waves', 'TM_11'),
-               ('f_c = (c_0/2)*√((m/a)² + (n/b)²)', '5.59 GHz < 6 GHz ✓'),
-               ('k = 2πf/c_0 ; k_c = √((mπ/a)² + (nπ/b)²)', '125.7 ; 117.1 rad/m'),
-               ('k_z = √(k² − k_c²) ; λ_g = 2π/k_z', '45.6 rad/m ; 13.8 cm'),
+               ('f_c = (c_0/2)*√(1/a² + 1/b²)', '5.59 GHz < 6 GHz ✓'),
+               ('k_z = √((2πf/c_0)² − (π/a)² − (π/b)²)', '45.6 rad/m'), ('λ_g = 2π/k_z', '13.8 cm'),
                ('H_x, H_y from slide 5.23 ; H_z = 0', '')],
         'q3': [('E ends ⊥ on the walls ⇒ E field', ''), ('count half-waves', 'TE_01'),
                ('E_x = E_0 sin(πy/b) e<sup>−jk<sub>z</sub>z</sup>', ''), ('H = (j/(ωμ_0))*curl E', ''),
                ('(curl E)_y = ∂E_x/∂z', 'H_y = (k_z/(ωμ_0))E_0 sin(πy/b)…', 1),
                ('(curl E)_z = −∂E_x/∂y', 'H_z = −j(π/(bωμ_0))E_0 cos(πy/b)…', 1)],
-        'q4': [('ω = 2πf', '1.539*10^10 1/s'), ('tan δ = σ/(ωε_0ε_r)', '0.183'),
-               ('α = ω√(με/2)*√(√(1 + tan²δ) − 1)', '29.7 1/m'), ('δ = 1/α', '33.7 mm')],
-        'q5': [('ε_r″ = ε_r′*tan δ', '0.0756'), ('ε_r = ε_r′ − jε_r″', '4.2 − j0.0756'),
-               ('σ = ωε_0ε_r″', '8.41*10^{−3} S/m')],
-        'q6': [('f_c = c_0/(2a√ε_r) ; λ = c_0/(f√ε_r) ; λ_c = 2a', '2.017 GHz ; 6.45 cm ; 9.6 cm'),
-               ('α_d = 27.26*tan δ/(λ√(1 − (λ/λ_c)²))', '3.42 dB/m'),
-               ('δ = 1/√(πfμ_0σ) ; R_s = 1/(σδ)', '1.21 µm ; 0.0143 Ω'),
-               ('α_c = 8.686R_s(1 + (2b/a)(f_c/f)²)/(bZ√(1 − (f_c/f)²))', '0.042 dB/m'),
+        'q4': [('tan δ = σ/(2πfε_0ε_r)', '0.183'), ('α = (2πf√ε_r/(c_0√2))√(√(1 + tan²δ) − 1)', ''),
+               ('δ = 1/α', '33.7 mm')],
+        'q5': [('ε_r = ε_r′(1 − j tan δ)', '4.2 − j0.0756'), ('σ = 2πf ε_0 ε_r′ tan δ', '8.41*10^{−3} S/m')],
+        'q6': [('λ/λ_c = f_c/f', ''), ('α_d = 27.26 tan δ/(λ√(1 − (f_c/f)²))', '3.42 dB/m', 1),
+               ('R_s = √(πfμ_0ρ)', '0.0143 Ω', 1), ('α_c = 8.686R_s(1 + (2b/a)(f_c/f)²)/(bZ√(1 − (f_c/f)²))', '0.042 dB/m', 1),
                ('α = α_d + α_c', '3.46 dB/m')],
     },
     7: {
@@ -205,21 +196,21 @@ PATH_KEYS = {
         'q2': 'k wave number ; Z wave impedance ; E_y y-component of E ; e^{jωt} time factor (Re{…} gives the real field)',
         'q3': 'φ phase (= ωt − k_z z) ; e_x, e_y unit vectors ; Re{…} real part (instantaneous field)',
         'q4': 'E_R right-hand wave ; E_L left-hand wave ; (1, ±j) Jones vectors',
-        'q5': 'ω angular frequency ; σ/(ωε_0) conductor test ; δ skin depth ; d wall thickness'},
-    4: {'q1': 'Z_1, Z_2 wave impedances of medium 1 and 2 ; r reflection coefficient ; t transmission coefficient',
-        'q2': 'n refractive index ; Z wave impedance ; φ_t angle of the transmitted wave ; r_TM, t_TM TM coefficients ; φ_B Brewster angle',
+        'q5': 'σ/(2πfε_0) good-conductor test ; δ skin depth ; d wall thickness'},
+    4: {'q1': 'Z_1, Z_2 wave impedances of medium 1 and 2 ; Z_0 free-space impedance ; r reflection coefficient ; t transmission coefficient',
+        'q2': 'n_1, n_2 refractive indices (n = √ε_r) ; φ_t angle of the transmitted wave ; r_TM, t_TM TM coefficients ; φ_B Brewster angle',
         'q3': 'k wave number ; r = −1 reflection at a perfect conductor ; H_0 = E_0/Z_0 incident H amplitude ; Z_0 free-space impedance',
-        'q4': 'ω angular frequency ; k_1, k_2 wave numbers ; Z_1, Z_2 wave impedances ; φ_t transmission angle ; r_TE, t_TE TE coefficients ; k•r phase at the point r'},
+        'q4': 'n_1, n_2 refractive indices ; k_1 wave number in medium 1 ; φ_t transmission angle ; r_TE, t_TE TE coefficients ; k_i•r, k_r•r phases at the point r'},
     5: {'q1': 'f_{c,m} cut-off frequency of mode m ; k wave number ; k_{z,m} propagation constant along z',
         'q1c': 'E_y transverse electric field ; m mode number (number of half-waves)',
         'q1d': 'f_{c,m} cut-off frequency of mode m',
-        'q2': 'f_{c,m} cut-off frequency ; k_{z,4} propagation constant of TM_4 ; β phase constant ; α attenuation constant ; A attenuation in dB'},
+        'q2': 'f_{c,m} cut-off frequency ; f_{TEM} TEM-only limit ; k_{z,4} propagation constant of TM_4 ; β phase constant ; α attenuation constant ; A attenuation in dB'},
     6: {'q1': 'm, n half-waves along x and y ; f_c cut-off frequency',
         'q2': 'f_c cut-off frequency ; k wave number ; k_c cut-off wave number ; k_z propagation constant ; λ_g guide wavelength',
         'q3': 'E_x x-component of E ; k_z propagation constant ; curl(E) curl of E (Faraday: curl E = −jωμ_0H) ; H_y, H_z components of H',
         'q4': 'ω angular frequency ; tan&nbsp;δ loss tangent ; α attenuation constant ; δ skin depth',
         'q5': 'ε_r″ imaginary part of ε_r ; σ conductivity',
-        'q6': 'f_c cut-off frequency ; λ wavelength in the filling ; λ_c cut-off wavelength ; α_d dielectric loss ; δ skin depth ; R_s surface resistance ; α_c wall (copper) loss ; Z wave impedance of the filling'},
+        'q6': 'f_c cut-off frequency ; λ wavelength in the filling ; λ_c cut-off wavelength ; α_d dielectric loss ; ρ resistivity of copper ; R_s surface resistance ; α_c wall (copper) loss ; Z wave impedance of the filling'},
     7: {'q1': 'NA numerical aperture ; V normalized frequency ; k_0 = 2π/λ wave number in vacuum ; h core thickness',
         'q2': 'c speed of light ; n_s cladding index ; NA numerical aperture ; B bandwidth ; C data rate ; M number of signal levels',
         'q3': 'Δλ spectral linewidth of the LED ; B bandwidth ; Δt largest allowed pulse broadening ; L transmission distance ; h Planck constant ; k_{B} Boltzmann constant',
@@ -299,6 +290,26 @@ def box(rows, asked, consts, path='', n=0):
             + f'<p class="pre">{PREFIXES}</p></div>{path}</aside><!--/GIVEN-->')
 
 
+def _balanced(s, i):
+    depth = 0
+    for mm in re.finditer(r'<div\b|</div>', s[i:]):
+        depth += 1 if mm.group(0) == '<div' else -1
+        if depth == 0:
+            return i + mm.end()
+    raise ValueError('unbalanced div')
+
+
+def glance_html(lines):
+    rows = []
+    for eq, note in lines:
+        if eq == '→':
+            rows.append(f'<tr class="r"><td colspan="2">→ {_s(note)}</td></tr>')
+        else:
+            rows.append(f'<tr><td class="e">{_s(eq)}</td><td class="n">{_s(note)}</td></tr>')
+    return ('<!--GLANCE--><div class="glance"><h5>Derivation at a glance</h5><table>' + ''.join(rows)
+            + '</table></div><!--/GLANCE-->')
+
+
 def main():
     for n, tasks in G.items():
         path = glob.glob(os.path.join(HERE, f'new_exercise{n}_*.html'))[0]
@@ -307,11 +318,18 @@ def main():
         s = re.sub(r'<div class="gv"><div class="gv-main">(.*?)</div><!--GIVEN-->.*?<!--/GIVEN--></div>(?=</section>)',
                    r'\1', s, flags=re.S)
         s = re.sub(r'<div class="gv-col"><!--GIVEN-->.*?<!--/GIVEN-->(.*?)</div><!--/gv-col-->', r'\1', s, flags=re.S)
+        s = re.sub(r'<!--GLANCE-->.*?<!--/GLANCE-->', '', s, flags=re.S)
         for t, (rows, asked, consts) in tasks.items():
             m = re.search(rf'(<section class="panel" id="tab-{t}">)(.*?)(</section>)', s, re.S)
             if not m:
                 raise SystemExit(f'no panel tab-{t} in {path}')
-            body, b = m.group(2), box(rows, asked, consts, path_html(PATH[n][t], PATH_KEYS.get(n, {}).get(t, '')) if t in PATH.get(n, {}) else '', n)
+            body = m.group(2)
+            if t in GLANCE.get(n, {}):
+                i = body.find('<div class="steps">')
+                if i != -1:
+                    j = _balanced(body, i)
+                    body = body[:j] + glance_html(GLANCE[n][t]) + body[j:]
+            b = box(rows, asked, consts, path_html(PATH[n][t], PATH_KEYS.get(n, {}).get(t, '')) if t in PATH.get(n, {}) else '', n)
             cards = [c.start() for c in re.finditer(r'\n    <div class="card"', body)]
             if body.lstrip().startswith('<div class="grid">') and len(cards) >= 2:
                 # two-column task: the box goes on top of the right-hand column
