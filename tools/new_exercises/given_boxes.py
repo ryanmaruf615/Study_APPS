@@ -333,7 +333,7 @@ PATH[5]['q1'] = [('#', 'a) fundamental mode'), ('f_{c,1} = c_0/(2b)', '3.0 GHz')
 PATH[5]['q1d'] = [('#', 'a) fundamental mode'), ('f_{c,1} = c_0/(2b√ε_r)', '1.5 GHz'), ('#', 'b) modes at 10 GHz'),
                   ('m < 2bf√ε_r/c_0', '6.67 ⇒ m = 1 … 6')]
 PATH[5]['q2'] = [('#', 'a) spacing'), ('b ≤ c_0/(2f_TEM)', '3.0 cm'), ('#', 'b) TM_3 cut-off'), ('f_{c,3} = 3c_0/(2bn)', '4.69 GHz'),
-                 ('#', 'c) TM_4 attenuation'), ('α = √7*π/b', '277.3 1/m'), ('A = 8.686*α*l', '48.2 dB')]
+                 ('#', 'c) TM_4 attenuation'), ('k_{z,4} = √(k² − (4π/b)²), k = 3π/b', 'α = 277.3 1/m'), ('A = 8.686*α*l', '48.2 dB')]
 PATH[6]['q1'] = [('#', 'read the pictures'), ('left: m = 0, n = 2', 'TE_02'), ('right: m = 2, n = 0', 'TE_20'),
                  ('#', 'TE_20'), ('f_c = c_0/a', '28.04 GHz'), ('#', 'TE_02'), ('f_c = c_0/b', '69.77 GHz')]
 PATH[6]['q5'] = [('#', '1) ε_r'), ('ε_r″ = ε_r′*tan δ', '0.0756'), ('ε_r = ε_r′(1 − j tan δ)', '4.2 − j0.0756'),
