@@ -231,6 +231,9 @@ def key_html(txt):
 def path_html(nodes, key=''):
     items = []
     for nd in nodes:
+        if nd[0] == '#':
+            items.append(f'<li class="hd">{_s(nd[1])}</li>')
+            continue
         eq, res = _s(nd[0]), _s(nd[1])
         cls = ' class="par"' if len(nd) > 2 and nd[2] else ''
         items.append(f'<li{cls}><span class="pe">{eq}</span>' + (f'<span class="pr">→ {res}</span>' if res else '') + '</li>')
@@ -304,10 +307,37 @@ def glance_html(lines):
     for eq, note in lines:
         if eq == '→':
             rows.append(f'<tr class="r"><td colspan="2">→ {_s(note)}</td></tr>')
+        elif eq == '#':
+            rows.append(f'<tr class="h"><td colspan="2">{_s(note)}</td></tr>')
         else:
             rows.append(f'<tr><td class="e">{_s(eq)}</td><td class="n">{_s(note)}</td></tr>')
     return ('<!--GLANCE--><div class="glance"><h5>Derivation at a glance</h5><table>' + ''.join(rows)
             + '</table></div><!--/GLANCE-->')
+
+
+
+# ---- multi-part tasks: the path follows the parts in order ('#', label) ----
+PATH[3]['q1'] = [('#', 'i) wave number'), ('k = 2πf√ε_r/c_0', '1.257 rad/m'), ('#', 'ii) wavelength'), ('λ = c_0/(f√ε_r)', '5.00 m'),
+                 ('#', 'iii) impedance'), ('Z = Z_0/√ε_r', '125.6 Ω'), ('#', 'iv) phase velocity'), ('v_p = c_0/√ε_r', '1.0*10^8 m/s')]
+PATH[4]['q1'] = [('Z_2 = Z_0/√ε_{r2}', 'Z_1 = Z_0'), ('#', 'r'), ('r = (1 − √ε_{r2})/(1 + √ε_{r2})', '−0.333'),
+                 ('#', 't'), ('t = 2/(1 + √ε_{r2})', '0.667')]
+PATH[4]['q2'] = [('#', 'φ_t'), ('sin φ_t = (n_1/n_2) sin φ_i', 'φ_t = 16.71°'), ('#', 'r_TM'),
+                 ('r_TM = (n_1cosφ_t − n_2cosφ_i)/(n_1cosφ_t + n_2cosφ_i)', '−0.283'), ('#', 't_TM'),
+                 ('t_TM = 2n_1cosφ_i/(n_1cosφ_t + n_2cosφ_i)', '0.574'), ('#', 'Brewster'), ('φ_B = tan^{−1}(n_2/n_1)', '65.9°')]
+PATH[4]['q4'] = [('#', '1 angle'), ('k_1 = 2πf/c_0', '2.096 rad/m'), ('cos φ_t = √(1 − (n_1/n_2)² sin²φ_i)', '0.9718'),
+                 ('#', '2 r_TE'), ('r_TE = (n_1cosφ_i − n_2cosφ_t)/(…)', '−0.610'), ('#', '3 t_TE'), ('t_TE = 2n_1cosφ_i/(…)', '0.390'),
+                 ('#', '4 E at P'), ('E(P) = E_0[e^{−jk_i•r} + r_TE e^{−jk_r•r}]', '160.4 V/m ∠3.85°'),
+                 ('#', '5 |H|'), ('|H| = n|E|/Z_0', '0.265 ; 0.162 ; 0.311 A/m')]
+PATH[5]['q1'] = [('#', 'a) fundamental mode'), ('f_{c,1} = c_0/(2b)', '3.0 GHz'), ('#', 'b) modes at 10 GHz'),
+                 ('m < 2bf/c_0', '3.34 ⇒ m = 1, 2, 3'), ('k_{z,m} = √((2πf/c_0)² − (mπ/b)²)', '199.9 ; 167.7 ; 91.6 rad/m')]
+PATH[5]['q1d'] = [('#', 'a) fundamental mode'), ('f_{c,1} = c_0/(2b√ε_r)', '1.5 GHz'), ('#', 'b) modes at 10 GHz'),
+                  ('m < 2bf√ε_r/c_0', '6.67 ⇒ m = 1 … 6')]
+PATH[5]['q2'] = [('#', 'a) spacing'), ('b ≤ c_0/(2f_TEM)', '3.0 cm'), ('#', 'b) TM_3 cut-off'), ('f_{c,3} = 3f_TEM/n', '4.69 GHz'),
+                 ('#', 'c) TM_4 attenuation'), ('α = √7*π/b', '277.1 1/m'), ('A = 8.686*α*l', '48.1 dB')]
+PATH[6]['q1'] = [('#', 'read the pictures'), ('left: m = 0, n = 2', 'TE_02'), ('right: m = 2, n = 0', 'TE_20'),
+                 ('#', 'TE_20'), ('f_c = c_0/a', '28.04 GHz'), ('#', 'TE_02'), ('f_c = c_0/b', '69.77 GHz')]
+PATH[6]['q5'] = [('#', '1) ε_r'), ('ε_r″ = ε_r′*tan δ', '0.0756'), ('ε_r = ε_r′(1 − j tan δ)', '4.2 − j0.0756'),
+                 ('#', '2) σ'), ('σ = 2πfε_0ε_r″', '8.41*10^{−3} S/m')]
 
 
 def main():
