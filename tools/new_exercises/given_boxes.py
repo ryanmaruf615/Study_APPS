@@ -152,7 +152,7 @@ PATH = {
         'q1c': [('E_y = E_0 sin(mπx/b)', 'm half-waves across b')],
         'q1d': [('f_{c,m} = m*c_0/(2b√ε_r)', 'f_{c,1} = 1.5 GHz'), ('m < 2bf√ε_r/c_0', 'TE_1 … TE_6')],
         'q2': [('b ≤ c_0/(2f_{TEM})', '3.0 cm'), ('f_{c,3} = 3f_{TEM}/n', '4.69 GHz'),
-               ('k_{z,4} = −j√7*π/b ⇒ α = √7π/b', ''), ('A = 8.686√7*π*l/b', '48.1 dB')],
+               ('k_{z,4} = −j√7*π/b ⇒ α = √7π/b', ''), ('A = 8.686√7*π*l/b', '48.2 dB')],
     },
     6: {
         'q1': [('count half-waves along x (m) and y (n)', 'TE_02, TE_20'), ('f_c = (c_0/2)*√((m/a)² + (n/b)²)', ''),
@@ -317,8 +317,8 @@ def glance_html(lines):
 
 
 # ---- multi-part tasks: the path follows the parts in order ('#', label) ----
-PATH[3]['q1'] = [('#', 'i) wave number'), ('k = 2πf√ε_r/c_0', '1.257 rad/m'), ('#', 'ii) wavelength'), ('λ = c_0/(f√ε_r)', '5.00 m'),
-                 ('#', 'iii) impedance'), ('Z = Z_0/√ε_r', '125.6 Ω'), ('#', 'iv) phase velocity'), ('v_p = c_0/√ε_r', '1.0*10^8 m/s')]
+PATH[3]['q1'] = [('#', 'i) wave number'), ('k = 2πf√ε_r/c_0', '1.257 rad/m'), ('#', 'ii) wavelength'), ('λ = 2π/k', '5.00 m'),
+                 ('#', 'iii) impedance'), ('Z = Z_0/√ε_r', '125.6 Ω'), ('#', 'iv) phase velocity'), ('v_p = 2πf/k', '1.0*10^8 m/s')]
 PATH[4]['q1'] = [('Z_2 = Z_0/√ε_{r2}', 'Z_1 = Z_0'), ('#', 'r'), ('r = (1 − √ε_{r2})/(1 + √ε_{r2})', '−0.333'),
                  ('#', 't'), ('t = 2/(1 + √ε_{r2})', '0.667')]
 PATH[4]['q2'] = [('#', 'φ_t'), ('sin φ_t = (n_1/n_2) sin φ_i', 'φ_t = 16.71°'), ('#', 'r_TM'),
@@ -332,8 +332,8 @@ PATH[5]['q1'] = [('#', 'a) fundamental mode'), ('f_{c,1} = c_0/(2b)', '3.0 GHz')
                  ('m < 2bf/c_0', '3.34 ⇒ m = 1, 2, 3'), ('k_{z,m} = √((2πf/c_0)² − (mπ/b)²)', '199.9 ; 167.7 ; 91.6 rad/m')]
 PATH[5]['q1d'] = [('#', 'a) fundamental mode'), ('f_{c,1} = c_0/(2b√ε_r)', '1.5 GHz'), ('#', 'b) modes at 10 GHz'),
                   ('m < 2bf√ε_r/c_0', '6.67 ⇒ m = 1 … 6')]
-PATH[5]['q2'] = [('#', 'a) spacing'), ('b ≤ c_0/(2f_TEM)', '3.0 cm'), ('#', 'b) TM_3 cut-off'), ('f_{c,3} = 3f_TEM/n', '4.69 GHz'),
-                 ('#', 'c) TM_4 attenuation'), ('α = √7*π/b', '277.1 1/m'), ('A = 8.686*α*l', '48.1 dB')]
+PATH[5]['q2'] = [('#', 'a) spacing'), ('b ≤ c_0/(2f_TEM)', '3.0 cm'), ('#', 'b) TM_3 cut-off'), ('f_{c,3} = 3c_0/(2bn)', '4.69 GHz'),
+                 ('#', 'c) TM_4 attenuation'), ('α = √7*π/b', '277.3 1/m'), ('A = 8.686*α*l', '48.2 dB')]
 PATH[6]['q1'] = [('#', 'read the pictures'), ('left: m = 0, n = 2', 'TE_02'), ('right: m = 2, n = 0', 'TE_20'),
                  ('#', 'TE_20'), ('f_c = c_0/a', '28.04 GHz'), ('#', 'TE_02'), ('f_c = c_0/b', '69.77 GHz')]
 PATH[6]['q5'] = [('#', '1) ε_r'), ('ε_r″ = ε_r′*tan δ', '0.0756'), ('ε_r = ε_r′(1 − j tan δ)', '4.2 − j0.0756'),

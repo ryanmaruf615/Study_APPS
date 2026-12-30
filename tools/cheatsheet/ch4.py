@@ -58,7 +58,7 @@ PAGE = {
    'visual': '<div class="flow"><span class="n g">f &gt; f_c: k_z real → travels</span><span class="ar">|</span><span class="n r">f &lt; f_c: k_z = −jα → e^{−αz}</span></div>',
    'memory': '“<b>Below cut-off: no wave, only a fade</b> — 8.686 dB per neper.”',
    'q': 'Sheet #5.2 (official): air guide b = 3 cm, then filled with n = 3.2. Cut-off of TM₃? Attenuation of TM₄ over 2 cm at that frequency?',
-   'a': '<p>f_c,3 = 3c₀/(2bn) = 9·10⁸/(2·0.03·3.2) = 4.69 GHz. At f_c,3: k = 3π/b ⇒ α = √((4π/b)² − (3π/b)²) = √7·π/0.03 = 277.1 1/m ⇒ A = 8.686·277.1·0.02 = 48.1 dB.</p>',
+   'a': '<p>f_c,3 = 3c₀/(2bn) = 9·10⁸/(2·0.03·3.2) = 4.69 GHz. At f_c,3: k = 3π/b ⇒ α = √((4π/b)² − (3π/b)²) = √7·π/0.02998 = 277.3 1/m ⇒ A = 8.686·277.3·0.02 = 48.2 dB.</p>',
    'mistake': '10 log instead of 20 log (gives only 24.1 dB).',
    'trick': 'The filling cancels out of α because the frequency is chosen at the cut-off of the same filling.'},
   {'short': 'TM_m &amp; TEM', 'name': 'TM modes and TM₀ = TEM', 'slides': 'slides 4.20–4.23',
