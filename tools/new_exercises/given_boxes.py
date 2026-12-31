@@ -347,7 +347,7 @@ def main():
         # undo an earlier run (both layouts)
         s = re.sub(r'<div class="gv"><div class="gv-main">(.*?)</div><!--GIVEN-->.*?<!--/GIVEN--></div>(?=</section>)',
                    r'\1', s, flags=re.S)
-        s = re.sub(r'<div class="gv-col"><!--GIVEN-->.*?<!--/GIVEN-->(.*?)</div><!--/gv-col-->', r'\1', s, flags=re.S)
+        s = re.sub(r'<div class="gv-col">(.*?)<!--GIVEN-->.*?<!--/GIVEN-->(.*?)</div><!--/gv-col-->', r'\1\2', s, flags=re.S)
         s = re.sub(r'<!--GLANCE-->.*?<!--/GLANCE-->', '', s, flags=re.S)
         for t, (rows, asked, consts) in tasks.items():
             m = re.search(rf'(<section class="panel" id="tab-{t}">)(.*?)(</section>)', s, re.S)
@@ -364,7 +364,12 @@ def main():
             if body.lstrip().startswith('<div class="grid">') and len(cards) >= 2:
                 # two-column task: the box goes on top of the right-hand column
                 end = body.rstrip().rfind('</div>')
-                body = body[:cards[1]] + '<div class="gv-col">' + b + body[cards[1]:end] + '</div><!--/gv-col-->' + body[end:]
+                right = body[cards[1]:end]
+                if 'class="figcap"' in right:
+                    # the sheet's figure belongs next to the question: figure first, then Given and path
+                    body = body[:cards[1]] + '<div class="gv-col">' + right + b + '</div><!--/gv-col-->' + body[end:]
+                else:
+                    body = body[:cards[1]] + '<div class="gv-col">' + b + right + '</div><!--/gv-col-->' + body[end:]
             else:
                 # one-column task: the box sits on the right of the solution
                 body = '<div class="gv"><div class="gv-main">' + body + '</div>' + b + '</div>'
